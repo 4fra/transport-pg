@@ -14,87 +14,165 @@ const rendered = deck.cards.map((c) => ({
 }));
 ---
 <div class="card" id={uid} data-cards={JSON.stringify(rendered)}>
-  <div class="section-head">
-    <h3 style="margin:0;">{deck.title}</h3>
-    <span class="badge mono" data-fc-counter>1 / {rendered.length}</span>
+  <div class="section-head" style="gap:8px;">
+    <h3 style="margin:0;font-size:1rem;">{deck.title}</h3>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <button class="btn small" data-fc-undo type="button" disabled style="opacity:0.45;">↺ Cofnij</button>
+      <button class="btn small" data-fc-shuffle type="button">Tasuj</button>
+      <span class="badge mono" data-fc-counter>0 / {rendered.length} opanow.</span>
+    </div>
+  </div>
+
+  <div style="width:100%;height:3px;background:var(--line);margin-bottom:12px;">
+    <div data-fc-bar style="height:100%;width:0%;background:var(--ok);transition:width 180ms ease;"></div>
   </div>
 
   <button
     data-fc-card
     type="button"
-    style="width:100%;min-height:130px;padding:18px;border:1px solid var(--line-strong);background:var(--soft);color:var(--fg);font:inherit;text-align:left;cursor:pointer;"
+    style="width:100%;min-height:220px;padding:22px 18px;border:1px solid var(--line-strong);background:var(--soft);color:var(--fg);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:14px;touch-action:pan-y;max-width:100%;overflow-x:auto;"
   ></button>
 
-  <div data-fc-done hidden style="padding:18px;border:1px solid var(--ok);background:var(--soft);text-align:center;">
-    <p style="margin:0 0 10px;"><strong>Wszystkie fiszki opanowane!</strong></p>
-    <button class="btn primary small" data-fc-reset type="button">Resetuj talię</button>
+  <div data-fc-done hidden style="padding:24px 16px;border:1px solid var(--ok);background:var(--soft);text-align:center;">
+    <p style="margin:0 0 12px;font-size:1.05rem;"><strong>Wszystkie {rendered.length} fiszek opanowane!</strong></p>
+    <button class="btn primary" data-fc-reset type="button" style="min-height:48px;justify-content:center;text-align:center;">Ćwicz ponownie</button>
   </div>
 
-  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;" data-fc-controls>
-    <button class="btn small" data-fc-prev type="button">← Poprzednia</button>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button class="btn small" data-fc-shuffle type="button">Tasuj</button>
-      <button class="btn small" data-fc-flip type="button">Odwróć</button>
-      <button class="btn small" data-fc-know type="button">✓ Umiem (ukryj)</button>
+  <div data-fc-actions style="margin-top:12px;">
+    <button
+      class="btn primary"
+      data-fc-reveal
+      type="button"
+      style="width:100%;min-height:50px;justify-content:center;text-align:center;font-size:0.95rem;"
+    >Pokaż odpowiedź</button>
+
+    <div data-fc-rate hidden style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button
+        class="btn"
+        data-fc-again
+        type="button"
+        style="min-height:52px;justify-content:center;text-align:center;border-color:var(--warn);color:var(--warn);font-size:0.95rem;"
+      >↻ Powtórz</button>
+      <button
+        class="btn"
+        data-fc-know
+        type="button"
+        style="min-height:52px;justify-content:center;text-align:center;background:var(--ok);border-color:var(--ok);color:#fff;font-size:0.95rem;"
+      >✓ Umiem</button>
     </div>
-    <button class="btn small primary" data-fc-next type="button">Następna →</button>
   </div>
-  <p class="row-meta mono" style="margin:8px 0 0;">Spacja: obróć · ←/→: nawigacja · K: umiem</p>
+
+  <p class="row-meta mono" style="margin:10px 0 0;text-align:center;" data-fc-hint>
+    Dotknij karty: obróć · Przesuń ← powtórz · → umiem
+  </p>
 </div>
 
 <script is:inline define:vars={{ uid }}>
   (() => {
     const root = document.getElementById(uid);
     const cardBtn = root?.querySelector("[data-fc-card]");
+    const barEl = root?.querySelector("[data-fc-bar]");
     const doneBox = root?.querySelector("[data-fc-done]");
-    const controls = root?.querySelector("[data-fc-controls]");
+    const actionsBox = root?.querySelector("[data-fc-actions]");
+    const revealBtn = root?.querySelector("[data-fc-reveal]");
+    const rateRow = root?.querySelector("[data-fc-rate]");
+    const undoBtn = root?.querySelector("[data-fc-undo]");
     const counter = root?.querySelector("[data-fc-counter]");
-    if (!root || !cardBtn || !counter || !doneBox || !controls) return;
-    const allCards = JSON.parse(root.dataset.cards || "[]");
-    let deck = [...allCards];
-    let idx = 0;
-    let showBack = false;
+    const hintEl = root?.querySelector("[data-fc-hint]");
+    if (!root || !cardBtn || !counter || !doneBox || !actionsBox || !revealBtn || !rateRow || !undoBtn) return;
 
-    function render() {
-      const empty = deck.length === 0;
-      cardBtn.hidden = empty;
-      controls.style.display = empty ? "none" : "flex";
-      doneBox.hidden = !empty;
-      if (empty) {
-        counter.textContent = `0 / ${allCards.length}`;
-        return;
-      }
-      if (idx >= deck.length) idx = 0;
-      counter.textContent = `${idx + 1} / ${deck.length}`;
-      const c = deck[idx];
-      cardBtn.innerHTML = `<div class="muted" style="margin-bottom:6px;">${showBack ? "ODPOWIEDŹ" : "PYTANIE"}</div><div>${showBack ? c.backHtml : c.frontHtml}</div>`;
+    const allCards = JSON.parse(root.dataset.cards || "[]");
+    const total = allCards.length;
+    let queue = [...allCards];
+    let mastered = 0;
+    let showBack = false;
+    let history = [];
+
+    if (hintEl && window.matchMedia("(pointer: fine)").matches) {
+      hintEl.textContent = "Spacja: obróć · 1 / ←: powtórz · 2 / → / K: umiem · Z: cofnij";
     }
 
-    const flip = () => { if (!deck.length) return; showBack = !showBack; render(); };
-    const next = () => { if (!deck.length) return; idx = (idx + 1) % deck.length; showBack = false; render(); };
-    const prev = () => { if (!deck.length) return; idx = (idx - 1 + deck.length) % deck.length; showBack = false; render(); };
+    function snapshot() {
+      history.push({ queue: [...queue], mastered });
+      if (history.length > 40) history.shift();
+    }
+
+    function render() {
+      const empty = queue.length === 0;
+      cardBtn.style.display = empty ? "none" : "flex";
+      actionsBox.style.display = empty ? "none" : "block";
+      doneBox.hidden = !empty;
+      counter.textContent = `${mastered} / ${total} opanow.`;
+      if (barEl) barEl.style.width = total ? `${Math.round((mastered / total) * 100)}%` : "0%";
+      undoBtn.disabled = history.length === 0;
+      undoBtn.style.opacity = history.length === 0 ? "0.45" : "1";
+      if (empty) return;
+
+      const c = queue[0];
+      cardBtn.style.borderColor = showBack ? "var(--accent)" : "var(--line-strong)";
+      const label = showBack ? `ODPOWIEDŹ · zostało ${queue.length}` : `PYTANIE · zostało ${queue.length}`;
+      const foot = showBack ? "Przesuń ← powtórz · → umiem" : "Dotknij, aby zobaczyć odpowiedź";
+      cardBtn.innerHTML = `<div class="row-meta mono">${label}</div><div style="font-size:1.05rem;line-height:1.5;overflow-x:auto;max-width:100%;">${showBack ? c.backHtml : c.frontHtml}</div><div class="muted" style="font-size:0.78rem;">${foot}</div>`;
+      revealBtn.hidden = showBack;
+      rateRow.hidden = !showBack;
+      rateRow.style.display = showBack ? "grid" : "none";
+    }
+
+    const flip = () => { if (!queue.length) return; showBack = !showBack; render(); };
+    const markAgain = () => {
+      if (!queue.length) return;
+      snapshot();
+      const first = queue.shift();
+      queue.push(first);
+      showBack = false;
+      render();
+    };
     const markKnown = () => {
-      if (!deck.length) return;
-      deck.splice(idx, 1);
+      if (!queue.length) return;
+      snapshot();
+      queue.shift();
+      mastered += 1;
+      showBack = false;
+      render();
+    };
+    const undo = () => {
+      const prev = history.pop();
+      if (!prev) return;
+      queue = prev.queue;
+      mastered = prev.mastered;
       showBack = false;
       render();
     };
     const shuffle = () => {
-      for (let i = deck.length - 1; i > 0; i--) {
+      for (let i = queue.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
+        [queue[i], queue[j]] = [queue[j], queue[i]];
       }
-      idx = 0;
       showBack = false;
       render();
     };
-    const reset = () => { deck = [...allCards]; idx = 0; showBack = false; render(); };
+    const reset = () => { queue = [...allCards]; mastered = 0; history = []; showBack = false; render(); };
+
+    let tx = 0, ty = 0;
+    cardBtn.addEventListener("touchstart", (e) => {
+      tx = e.touches[0].clientX;
+      ty = e.touches[0].clientY;
+    }, { passive: true });
+    cardBtn.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - tx;
+      const dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
+        e.preventDefault();
+        if (dx < 0) markAgain();
+        else markKnown();
+      }
+    });
 
     cardBtn.addEventListener("click", flip);
-    root.querySelector("[data-fc-flip]")?.addEventListener("click", flip);
-    root.querySelector("[data-fc-next]")?.addEventListener("click", next);
-    root.querySelector("[data-fc-prev]")?.addEventListener("click", prev);
+    revealBtn.addEventListener("click", flip);
+    root.querySelector("[data-fc-again]")?.addEventListener("click", markAgain);
     root.querySelector("[data-fc-know]")?.addEventListener("click", markKnown);
+    undoBtn.addEventListener("click", undo);
     root.querySelector("[data-fc-shuffle]")?.addEventListener("click", shuffle);
     root.querySelector("[data-fc-reset]")?.addEventListener("click", reset);
 
@@ -102,9 +180,9 @@ const rendered = deck.cards.map((c) => ({
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) return;
       if (root.offsetParent === null) return;
       if (e.key === " ") { e.preventDefault(); flip(); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); next(); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
-      else if (e.key.toLowerCase() === "k") { markKnown(); }
+      else if (e.key === "1" || e.key === "ArrowLeft") { e.preventDefault(); markAgain(); }
+      else if (e.key === "2" || e.key === "ArrowRight" || e.key.toLowerCase() === "k") { e.preventDefault(); markKnown(); }
+      else if (e.key.toLowerCase() === "z") { undo(); }
     });
     render();
   })();
