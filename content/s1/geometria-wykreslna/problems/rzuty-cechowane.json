@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "rzuty-cechowane",
+  "title": "Rzuty cechowane, interwał i spadek — zadania",
+  "topic": "rzuty-cechowane",
+  "problems": [
+    {
+      "id": "interwal-ze-spadku",
+      "difficulty": 1,
+      "statementMd": "Skarpa nasypu drogowego ma nachylenie wyrażone stosunkiem $1:1{,}5$ (czyli spadek $p = \\frac{2}{3}$). Oblicz interwał $i$ tej skarpy w skali $1:1$.",
+      "hints": [
+        "Interwał jest odwrotnością spadku: $i = 1/p = l/\\Delta h$."
+      ],
+      "solutionStepsMd": [
+        "Z definicji spadku $p = \\frac{\\Delta h}{l} = \\frac{1}{1{,}5} = \\frac{2}{3}$.",
+        "Interwał wynosi $i = \\frac{1}{p} = 1{,}5$ (czyli poziomice różniące się o $1\\text{ m}$ leżą w odległości $1{,}5\\text{ m}$ na rzucie)."
+      ],
+      "answerMd": "$i = 1{,}5$",
+      "verificationPy": "p = sp.Rational(2, 3)\ni = 1 / p\nassert sp.simplify(i - sp.Rational(3, 2)) == 0"
+    },
+    {
+      "id": "kota-punktu-na-prostej",
+      "difficulty": 2,
+      "statementMd": "Prosta w rzucie cechowanym ma interwał $i = 2{,}5\\text{ m}$ i przechodzi przez punkt $A(4{,}0)$. Wyznacz kotę punktu $B$ położonego wyżej od $A$ w odległości poziomej $l = 7{,}5\\text{ m}$ na rzucie.",
+      "hints": [
+        "Z relacji $i = l / \\Delta h$ wyznacz przyrost wysokości $\\Delta h = l / i$."
+      ],
+      "solutionStepsMd": [
+        "Obliczamy przyrost koty: $\\Delta h = \\frac{l}{i} = \\frac{7{,}5}{2{,}5} = 3{,}0\\text{ m}$.",
+        "Dodajemy do koty punktu $A$: $z_B = 4{,}0 + 3{,}0 = 7{,}0\\text{ m}$."
+      ],
+      "answerMd": "$z_B = 7{,}0\\text{ m}$",
+      "verificationPy": "zA, l, i = sp.Rational(4), sp.Rational(15, 2), sp.Rational(5, 2)\nzB = zA + l / i\nassert sp.simplify(zB - 7) == 0"
+    },
+    {
+      "id": "odleglosc-warstwic",
+      "difficulty": 2,
+      "statementMd": "Kąt nachylenia płaszczyzny skarpy do poziomu wynosi $\\alpha = 45^\\circ$. Wyznacz odległość poziomą $l$ między warstwicami o kotach $z_1 = 10\\text{ m}$ i $z_2 = 14\\text{ m}$ (w skali $1:100$ w centymetrach).",
+      "hints": [
+        "Spadek $p = \\tan\\alpha$; potem przelicz metry w terenie na centymetry w skali $1:100$ ($1\\text{ m} \\to 1\\text{ cm}$)."
+      ],
+      "solutionStepsMd": [
+        "Spadek wynosi $p = \\tan 45^\\circ = 1$, więc interwał $i = 1$.",
+        "Różnica wysokości: $\\Delta h = 14 - 10 = 4\\text{ m}$, zatem w terenie $l = i \\cdot \\Delta h = 4\\text{ m}$.",
+        "W skali $1:100$ otrzymujemy $l_{\\text{rys}} = \\frac{400\\text{ cm}}{100} = 4\\text{ cm}$."
+      ],
+      "answerMd": "$l_{\\text{rys}} = 4\\text{ cm}$ (w terenie $4\\text{ m}$)",
+      "verificationPy": "alpha = sp.pi / 4\np = sp.tan(alpha)\ndh = sp.Rational(4)\nl_m = dh / p\nl_cm = l_m * 100 / 100\nassert sp.simplify(l_cm - 4) == 0"
+    },
+    {
+      "id": "dlugosc-rzeczywista-odcinka",
+      "difficulty": 3,
+      "statementMd": "Odcinek $AB$ ma rzut poziomy o długości $l = 12\\text{ m}$ oraz koty końców $A(3)$ i $B(8)$. Oblicz długość rzeczywistą odcinka $d_{AB}$ oraz jego spadek $p$.",
+      "hints": [
+        "Wykorzystaj trójkąt prostokątny o przyprostokątnych $l$ i $\\Delta h = |z_B - z_A|$."
+      ],
+      "solutionStepsMd": [
+        "Różnica wysokości: $\\Delta h = 8 - 3 = 5\\text{ m}$.",
+        "Z twierdzenia Pitagorasa: $d_{AB} = \\sqrt{12^2 + 5^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13\\text{ m}$.",
+        "Spadek odcinka: $p = \\frac{\\Delta h}{l} = \\frac{5}{12}$."
+      ],
+      "answerMd": "$d_{AB} = 13\\text{ m}, \\quad p = \\frac{5}{12}$",
+      "verificationPy": "l, dh = sp.Rational(12), sp.Rational(5)\nd = sp.sqrt(l**2 + dh**2)\np = dh / l\nassert sp.simplify(d - 13) == 0\nassert sp.simplify(p - sp.Rational(5, 12)) == 0"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "ruch-drgajacy",
+  "title": "Ruch drgający i tłumienie — zadania",
+  "topic": "ruch-drgajacy",
+  "problems": [
+    {
+      "id": "okres-oscylatora",
+      "difficulty": 1,
+      "statementMd": "Ciało o masie $m = 0{,}5\\text{ kg}$ zawieszono na sprężynie o współczynniku sprężystości $k = 200\\text{ N/m}$. Oblicz częstość własną $\\omega_0$ oraz okres drgań $T$.",
+      "hints": [
+        "Użyj wzorów $\\omega_0 = \\sqrt{k/m}$ oraz $T = 2\\pi / \\omega_0$."
+      ],
+      "solutionStepsMd": [
+        "Obliczamy częstość własną: $\\omega_0 = \\sqrt{\\frac{200}{0{,}5}} = \\sqrt{400} = 20\\text{ rad/s}$.",
+        "Wyznaczamy okres: $T = \\frac{2\\pi}{20} = \\frac{\\pi}{10}\\text{ s} \\approx 0{,}314\\text{ s}$."
+      ],
+      "answerMd": "$\\omega_0 = 20\\text{ rad/s}, \\quad T = \\frac{\\pi}{10}\\text{ s}$",
+      "verificationPy": "m, k = sp.Rational(1, 2), sp.Rational(200)\nw0 = sp.sqrt(k / m)\nT = 2 * sp.pi / w0\nassert sp.simplify(w0 - 20) == 0\nassert sp.simplify(T - sp.pi / 10) == 0"
+    },
+    {
+      "id": "vmax-amax-energia",
+      "difficulty": 2,
+      "statementMd": "Oscylator harmoniczny drga z amplitudą $A = 0{,}1\\text{ m}$ i częstością kołową $\\omega_0 = 10\\text{ rad/s}$. Oblicz maksymalną prędkość $v_{\\max}$ oraz maksymalne przyspieszenie $a_{\\max}$.",
+      "hints": [
+        "Maksimum prędkości osiągane jest w położeniu równowagi ($x = 0$), a przyspieszenia w skrajnym wychyleniu ($|x| = A$)."
+      ],
+      "solutionStepsMd": [
+        "$v_{\\max} = A\\omega_0 = 0{,}1 \\cdot 10 = 1\\text{ m/s}$.",
+        "$a_{\\max} = A\\omega_0^2 = 0{,}1 \\cdot 10^2 = 10\\text{ m/s}^2$."
+      ],
+      "answerMd": "$v_{\\max} = 1\\text{ m/s}, \\quad a_{\\max} = 10\\text{ m/s}^2$",
+      "verificationPy": "A, w0 = sp.Rational(1, 10), sp.Rational(10)\nassert sp.simplify(A * w0 - 1) == 0\nassert sp.simplify(A * w0**2 - 10) == 0"
+    },
+    {
+      "id": "wahadlo-matematyczne",
+      "difficulty": 2,
+      "statementMd": "Jaką długość $l$ powinno mieć wahadło matematyczne, aby jego okres drgań małych wynosił $T = 2\\text{ s}$? Przyjmij $\\pi^2 \\approx 10$ oraz $g = 10\\text{ m/s}^2$.",
+      "hints": [
+        "Przekształć wzór $T = 2\\pi\\sqrt{l/g}$ względem długości $l$."
+      ],
+      "solutionStepsMd": [
+        "Podnosimy do kwadratu: $T^2 = 4\\pi^2 \\frac{l}{g} \\implies l = \\frac{g T^2}{4\\pi^2}$.",
+        "Wstawiamy $g = 10$, $T = 2$, $\\pi^2 = 10$: $l = \\frac{10 \\cdot 4}{4 \\cdot 10} = 1\\text{ m}$."
+      ],
+      "answerMd": "$l = 1\\text{ m}$",
+      "verificationPy": "g, T, pi2 = sp.Rational(10), sp.Rational(2), sp.Rational(10)\nl = g * T**2 / (4 * pi2)\nassert sp.simplify(l - 1) == 0"
+    },
+    {
+      "id": "drgania-tlumione-beta",
+      "difficulty": 3,
+      "statementMd": "Układ o masie $m = 2\\text{ kg}$ i sztywności $k = 50\\text{ N/m}$ poddano tłumieniu o współczynniku oporu $b = 12\\text{ kg/s}$. Oblicz współczynnik tłumienia $\\beta = \\frac{b}{2m}$ oraz częstość drgań tłumionych $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$.",
+      "hints": [
+        "Najpierw policz $\\omega_0 = \\sqrt{k/m}$, a potem $\\beta = b/(2m)$."
+      ],
+      "solutionStepsMd": [
+        "Częstość własna: $\\omega_0 = \\sqrt{\\frac{50}{2}} = 5\\text{ rad/s}$.",
+        "Współczynnik tłumienia: $\\beta = \\frac{12}{2 \\cdot 2} = 3\\text{ s}^{-1}$.",
+        "Częstość drgań tłumionych: $\\omega = \\sqrt{5^2 - 3^2} = \\sqrt{16} = 4\\text{ rad/s}$."
+      ],
+      "answerMd": "$\\beta = 3\\text{ s}^{-1}, \\quad \\omega = 4\\text{ rad/s}$",
+      "verificationPy": "m, k, b = sp.Rational(2), sp.Rational(50), sp.Rational(12)\nw0_sq = k / m\nbeta = b / (2 * m)\nw = sp.sqrt(w0_sq - beta**2)\nassert sp.simplify(beta - 3) == 0\nassert sp.simplify(w - 4) == 0"
+    }
+  ]
+}

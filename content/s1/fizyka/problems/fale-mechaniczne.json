@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "fale-mechaniczne",
+  "title": "Fale mechaniczne i akustyka — zadania",
+  "topic": "fale-mechaniczne",
+  "problems": [
+    {
+      "id": "predkosc-fazowa-fali",
+      "difficulty": 1,
+      "statementMd": "Równanie fali harmonicznej ma postać $y(x,t) = 0{,}05\\sin(20\\pi t - 4\\pi x)\\text{ m}$. Wyznacz okres $T$, długość fali $\\lambda$ oraz prędkość fazową $v$.",
+      "hints": [
+        "Porównaj z postacią $y(x,t) = A\\sin(\\omega t - kx)$.",
+        "Użyj $T = 2\\pi/\\omega$, $\\lambda = 2\\pi/k$ oraz $v = \\omega/k$."
+      ],
+      "solutionStepsMd": [
+        "Odczytujemy $\\omega = 20\\pi\\text{ rad/s}$ oraz $k = 4\\pi\\text{ m}^{-1}$.",
+        "Okres: $T = \\frac{2\\pi}{20\\pi} = 0{,}1\\text{ s}$. Długość fali: $\\lambda = \\frac{2\\pi}{4\\pi} = 0{,}5\\text{ m}$.",
+        "Prędkość fazowa: $v = \\frac{\\omega}{k} = \\frac{20\\pi}{4\\pi} = 5\\text{ m/s}$."
+      ],
+      "answerMd": "$T = 0{,}1\\text{ s}, \\quad \\lambda = 0{,}5\\text{ m}, \\quad v = 5\\text{ m/s}$",
+      "verificationPy": "w = 20 * sp.pi\nk = 4 * sp.pi\nassert sp.simplify(2*sp.pi/w - sp.Rational(1, 10)) == 0\nassert sp.simplify(2*sp.pi/k - sp.Rational(1, 2)) == 0\nassert sp.simplify(w/k - 5) == 0"
+    },
+    {
+      "id": "fala-stojaca-struna",
+      "difficulty": 2,
+      "statementMd": "Struna o długości $L = 1{,}0\\text{ m}$ i gęstości liniowej masy $\\mu = 0{,}01\\text{ kg/m}$ jest napięta siłą $F_n = 100\\text{ N}$. Oblicz prędkość rozchodzenia się fali $v$ oraz częstotliwość podstawową $f_1$ fali stojącej.",
+      "hints": [
+        "Wzór na prędkość na strunie: $v = \\sqrt{F_n / \\mu}$.",
+        "Dla tonu podstawowego ($n = 1$) długość struny spełnia $L = \\lambda_1 / 2$."
+      ],
+      "solutionStepsMd": [
+        "Obliczamy prędkość: $v = \\sqrt{\\frac{100}{0{,}01}} = \\sqrt{10000} = 100\\text{ m/s}$.",
+        "Częstotliwość podstawowa: $f_1 = \\frac{v}{2L} = \\frac{100}{2 \\cdot 1} = 50\\text{ Hz}$."
+      ],
+      "answerMd": "$v = 100\\text{ m/s}, \\quad f_1 = 50\\text{ Hz}$",
+      "verificationPy": "Fn, mu, L = sp.Rational(100), sp.Rational(1, 100), sp.Rational(1)\nv = sp.sqrt(Fn / mu)\nf1 = v / (2 * L)\nassert sp.simplify(v - 100) == 0\nassert sp.simplify(f1 - 50) == 0"
+    },
+    {
+      "id": "efekt-dopplera-zblizanie",
+      "difficulty": 2,
+      "statementMd": "Pojazd uprzywilejowany jedzie z prędkością $v_Z = 34\\text{ m/s}$ w stronę nieruchomego obserwatora i emituje dźwięk o częstotliwości $f = 900\\text{ Hz}$. Przyjmij prędkość dźwięku $v = 340\\text{ m/s}$. Oblicz częstotliwość odbieraną $f'$.",
+      "hints": [
+        "Gdy źródło zbliża się do obserwatora, częstotliwość rośnie: $f' = f \\cdot \\frac{v}{v - v_Z}$."
+      ],
+      "solutionStepsMd": [
+        "Podstawiamy wartości: $f' = 900 \\cdot \\frac{340}{340 - 34} = 900 \\cdot \\frac{340}{306}$.",
+        "Po skróceniu $\\frac{340}{306} = \\frac{10}{9}$ otrzymujemy $f' = 900 \\cdot \\frac{10}{9} = 1000\\text{ Hz}$."
+      ],
+      "answerMd": "$f' = 1000\\text{ Hz}$",
+      "verificationPy": "f, v, vZ = sp.Rational(900), sp.Rational(340), sp.Rational(34)\nfp = f * v / (v - vZ)\nassert sp.simplify(fp - 1000) == 0"
+    },
+    {
+      "id": "poziom-natezenia-dzwieku",
+      "difficulty": 3,
+      "statementMd": "Natężenie dźwięku wynosi $I = 10^{-5}\\text{ W/m}^2$. Przy progu słyszalności $I_0 = 10^{-12}\\text{ W/m}^2$ oblicz poziom natężenia dźwięku $L$ w decybelach.",
+      "hints": [
+        "Użyj wzoru logarytmicznego $L = 10\\log_{10}\\left(\\frac{I}{I_0}\\right)$."
+      ],
+      "solutionStepsMd": [
+        "Obliczamy iloraz: $\\frac{I}{I_0} = \\frac{10^{-5}}{10^{-12}} = 10^7$.",
+        "Stąd $L = 10 \\cdot \\log_{10}(10^7) = 10 \\cdot 7 = 70\\text{ dB}$."
+      ],
+      "answerMd": "$L = 70\\text{ dB}$",
+      "verificationPy": "I, I0 = sp.Rational(1, 10**5), sp.Rational(1, 10**12)\nL = 10 * sp.log(I / I0, 10)\nassert sp.simplify(L - 70) == 0"
+    }
+  ]
+}

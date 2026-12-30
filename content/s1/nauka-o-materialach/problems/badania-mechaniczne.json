@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "badania-mechaniczne",
+  "title": "Badania mechaniczne: HB, rozciąganie i udarność — zadania",
+  "topic": "badania-mechaniczne-hb-kcv",
+  "problems": [
+    {
+      "id": "twardosc-brinella-hb",
+      "difficulty": 2,
+      "statementMd": "W próbie twardości Brinella zastosowano kulkę o średnicy $D = 10\\text{ mm}$ i obciążenie $F = 29430\\text{ N}$ ($3000\\text{ kG}$). Otrzymano odcisk o średnicy $d = 4{,}0\\text{ mm}$. Oblicz twardość $\\text{HB}$ ze wzoru $\\text{HB} = 0{,}102 \\cdot \\frac{2F}{\\pi D (D - \\sqrt{D^2 - d^2})}$ (zaokrąglij do liczby całkowitej).",
+      "hints": [
+        "Najpierw policz zagłębienie kulki $h = \\frac{D - \\sqrt{D^2 - d^2}}{2}$, a następnie pole czaszy $A = \\pi D h$."
+      ],
+      "solutionStepsMd": [
+        "Obliczamy $\\sqrt{D^2 - d^2} = \\sqrt{100 - 16} = \\sqrt{84} \\approx 9{,}165\\text{ mm}$.",
+        "Mianownik: $\\pi \\cdot 10 \\cdot (10 - 9{,}165) \\approx 26{,}228\\text{ mm}^2$.",
+        "Licznik: $0{,}102 \\cdot 2 \\cdot 29430 \\approx 6003{,}72\\text{ kG}$, zatem $\\text{HB} \\approx \\frac{6003{,}72}{26{,}228} \\approx 229$."
+      ],
+      "answerMd": "$\\text{HB} \\approx 229$",
+      "verificationPy": "D, d, F = sp.Float(10), sp.Float(4), sp.Float(29430)\nhb = 0.102 * (2 * F) / (sp.pi * D * (D - sp.sqrt(D**2 - d**2)))\nassert abs(float(hb.evalf()) - 228.9) < 0.5"
+    },
+    {
+      "id": "proba-rozciagania-rm-re",
+      "difficulty": 1,
+      "statementMd": "Próbka stalowa o początkowym przekroju $S_0 = 100\\text{ mm}^2$ osiągnęła w statycznej próbie rozciągania siłę na granicy plastyczności $F_e = 35\\text{ kN}$ oraz siłę maksymalną $F_m = 52\\text{ kN}$. Oblicz $R_e$ i $R_m$ w $\\text{MPa}$.",
+      "hints": [
+        "Pamiętaj, że $1\\text{ MPa} = 1\\text{ N/mm}^2$, więc przelicz siły z $\\text{kN}$ na $\\text{N}$."
+      ],
+      "solutionStepsMd": [
+        "$R_e = \\frac{F_e}{S_0} = \\frac{35000\\text{ N}}{100\\text{ mm}^2} = 350\\text{ MPa}$.",
+        "$R_m = \\frac{F_m}{S_0} = \\frac{52000\\text{ N}}{100\\text{ mm}^2} = 520\\text{ MPa}$."
+      ],
+      "answerMd": "$R_e = 350\\text{ MPa}, \\quad R_m = 520\\text{ MPa}$",
+      "verificationPy": "S0 = sp.Rational(100)\nassert sp.simplify(sp.Rational(35000) / S0 - 350) == 0\nassert sp.simplify(sp.Rational(52000) / S0 - 520) == 0"
+    },
+    {
+      "id": "wydluzenie-i-przewezenie",
+      "difficulty": 2,
+      "statementMd": "Próbka o długości pomiarowej $L_0 = 50\\text{ mm}$ i polu przekroju $S_0 = 80\\text{ mm}^2$ po zerwaniu miała długość $L_u = 61\\text{ mm}$ oraz najmniejszy przekrój w szyjce $S_u = 52\\text{ mm}^2$. Oblicz wydłużenie procentowe $A$ i przewężenie $Z$.",
+      "hints": [
+        "Wzory: $A = \\frac{L_u - L_0}{L_0} \\cdot 100\\%$ oraz $Z = \\frac{S_0 - S_u}{S_0} \\cdot 100\\%$."
+      ],
+      "solutionStepsMd": [
+        "$A = \\frac{61 - 50}{50} \\cdot 100\\% = \\frac{11}{50} \\cdot 100\\% = 22\\%$.",
+        "$Z = \\frac{80 - 52}{80} \\cdot 100\\% = \\frac{28}{80} \\cdot 100\\% = 35\\%$."
+      ],
+      "answerMd": "$A = 22\\%, \\quad Z = 35\\%$",
+      "verificationPy": "L0, Lu = sp.Rational(50), sp.Rational(61)\nS0, Su = sp.Rational(80), sp.Rational(52)\nA = (Lu - L0) / L0 * 100\nZ = (S0 - Su) / S0 * 100\nassert sp.simplify(A - 22) == 0\nassert sp.simplify(Z - 35) == 0"
+    },
+    {
+      "id": "udarnosc-kcv",
+      "difficulty": 1,
+      "statementMd": "W próbie udarności Charpy'ego próbka z karbem V o przekroju w miejscu karbu $S_0 = 80\\text{ mm}^2 = 0{,}8\\text{ cm}^2$ pochłonęła energię łamania $K = 48\\text{ J}$. Oblicz udarność $\\text{KCV}$ w $\\text{J/cm}^2$.",
+      "hints": [
+        "Przelicz przekrój z $\\text{mm}^2$ na $\\text{cm}^2$ ($1\\text{ cm}^2 = 100\\text{ mm}^2$)."
+      ],
+      "solutionStepsMd": [
+        "Pole przekroju w $\\text{cm}^2$: $S_0 = \\frac{80}{100} = 0{,}8\\text{ cm}^2$.",
+        "Udarność: $\\text{KCV} = \\frac{K}{S_0} = \\frac{48\\text{ J}}{0{,}8\\text{ cm}^2} = 60\\text{ J/cm}^2$."
+      ],
+      "answerMd": "$\\text{KCV} = 60\\text{ J/cm}^2$",
+      "verificationPy": "K, S0_cm2 = sp.Rational(48), sp.Rational(8, 10)\nassert sp.simplify(K / S0_cm2 - 60) == 0"
+    }
+  ]
+}

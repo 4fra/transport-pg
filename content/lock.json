@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "1155804eadbdb6bdd561cd42679621f49deb4cf6bde21b2ff6fa7bd7d185efca",
+      "sha256": "82ac303ebedc3c6cd5a070efc1373464265894f121e26c88855a98e8df8dbab3",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 42147
+      "bytes": 42387
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -25,11 +25,29 @@
       "kind": "media",
       "bytes": 28979
     },
+    "content/s1/fizyka/problems/bryla-sztywna.json": {
+      "sha256": "e6534fd7f29b089336b669d55090d3a2bea019ce80dd1deb1856e7a74db37077",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 4307
+    },
+    "content/s1/fizyka/problems/fale-mechaniczne.json": {
+      "sha256": "de622fffd53a5434650db9e76585fed581086b41206fce6d61875b1ce882a24a",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 4018
+    },
     "content/s1/fizyka/problems/kinematyka-dynamika.json": {
       "sha256": "21afc11522ebbd0eae26d4d65acd9359eb497aff23d10da4be2c7de64e042f27",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
       "bytes": 7194
+    },
+    "content/s1/fizyka/problems/ruch-drgajacy.json": {
+      "sha256": "9d432d791afeb2c8a3bb23137f995d5a1e758039522338edd8c735565491e25d",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 3850
     },
     "content/s1/fizyka/quizzes/bryla-sztywna.json": {
       "sha256": "fcec1aceb308153d37fc8c440354e3dc6b8a89f925e7d441bc46e9f9d97fb1a0",
@@ -78,6 +96,12 @@
       "normalizerVersion": "1.0.0",
       "kind": "media",
       "bytes": 18518
+    },
+    "content/s1/geometria-wykreslna/problems/rzuty-cechowane.json": {
+      "sha256": "ebe635772f63d461d54dcb5992ffb4cdb63152526d7fd7a77a085b5e673355b1",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 3752
     },
     "content/s1/geometria-wykreslna/quizzes/bryly-i-przenikanie.json": {
       "sha256": "47e04778026e03d41e1735d334d1b740bbce8f64bf70135687a2dd5e824ed87e",
@@ -204,6 +228,12 @@
       "normalizerVersion": "1.0.0",
       "kind": "media",
       "bytes": 3705
+    },
+    "content/s1/nauka-o-materialach/problems/badania-mechaniczne.json": {
+      "sha256": "4f3aa664178a4c3f7c1302e1bda9b8e56350eaf7b253fc317ec1279f14903882",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 4218
     },
     "content/s1/nauka-o-materialach/problems/uklad-fe-fe3c.json": {
       "sha256": "7ee10ef29f12db1b6e9d9c0a8d10f2e7d93094d28d7f2f38ac9ee351a98d98a7",
@@ -445,17 +475,53 @@
       "kind": "report-html",
       "bytes": 106464
     },
-    "public/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html": {
-      "sha256": "b37553aa729d43a43e36d619cc029842b1ab5427afad3c1e6e10d1eeec3770ea",
+    "public/reports/s1/nauka-o-materialach/defekty-i-dyfuzja.html": {
+      "sha256": "3706979a9f3c88d372e36e71bc379cf84da3900a3e68cd2084e0cb9b3372c416",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 131908
+      "bytes": 140108
+    },
+    "public/reports/s1/nauka-o-materialach/obrobka-cieplna-i-polimery.html": {
+      "sha256": "689b47283de0b6c9431b1fba22ed78758ef1ddd216b7456a5db1054340f5867a",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 133909
+    },
+    "public/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html": {
+      "sha256": "b0de5fe1e19fee6c8341ed7a044b96ce5c15811a537b14d3d597c3f2dafafe11",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 112031
+    },
+    "public/reports/s1/nauka-o-materialach/wiazania-i-krystalografia.html": {
+      "sha256": "8432ed5ee6cbe085439274265c9fd167db74fd33ba96b68ad35a87ed2780432a",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 149914
     },
     "public/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html": {
-      "sha256": "8b606b49e7164e7cf3264bb5db1ddd7316596a9535ef1432459cef806b41d0fc",
+      "sha256": "8c93bce533b816193dd3f00d1a331cc775d9bcf4c3d06d3b8786ba16e0642c1c",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 147744
+      "bytes": 105589
+    },
+    "public/reports/s1/podstawy-budownictwa/grunty-i-eurokod-7.html": {
+      "sha256": "521872e6f23290770f233fa71dbe974e7a77cb4bb68b7030c5873a20a07ab28a",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 108664
+    },
+    "public/reports/s1/podstawy-budownictwa/prawo-i-konstrukcje.html": {
+      "sha256": "712400b8006527a46fbc0476fbc8b487cf2cb8dba3a5d4a8c6416efedb0e5789",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 110514
+    },
+    "public/reports/s1/podstawy-budownictwa/sciany-oporowe-i-mosty.html": {
+      "sha256": "a7a3bdcd9308fc32a6832667f2d9e1699823d729e82fbe70c942f79d3d27da29",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 112475
     },
     "public/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html": {
       "sha256": "33fffe550782e35c0eadec7f52048b90aa6ea799ee208f282e6a813e4ec8f070",
@@ -510,6 +576,18 @@
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
       "bytes": 147123
+    },
+    "public/reports/s1/srodki-transportu/transport-drogowy-i-lotniczy.html": {
+      "sha256": "e648a54438635c7c26cbd0f2dcca67a128ddd0b20587baccce4bf9bf3afabefa",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 133326
+    },
+    "public/reports/s1/srodki-transportu/transport-wodny-i-statki.html": {
+      "sha256": "d6bfe15811fb481e0bd7447a441785fc0ca533ee01d5382e43b285b699862ffa",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 108124
     }
   }
 }

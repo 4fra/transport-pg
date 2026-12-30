@@ -82,7 +82,7 @@ semesters:
                 - "Walec pełny ($I_0 = \\frac{1}{2}mR^2$) i obręcz ($I_0 = mR^2$) mają różne przyspieszenia na tej samej równi."
                 - "W twierdzeniu Steinera $d$ to odległość osi od osi przechodzącej przez środek masy, nie dowolny promień."
             interactiveReportPath: "/reports/s1/fizyka/bryla-sztywna.html"
-            problemSetPath: "content/s1/fizyka/problems/kinematyka-dynamika.json"
+            problemSetPath: "content/s1/fizyka/problems/bryla-sztywna.json"
             quizPath: "content/s1/fizyka/quizzes/bryla-sztywna.json"
             updatedAt: "2026-12-30"
           - slug: ruch-drgajacy
@@ -104,6 +104,7 @@ semesters:
                 - "Prędkość maksymalna $v_{\\max} = A\\omega_0$ występuje w położeniu równowagi, a $a_{\\max} = A\\omega_0^2$ w wychyleniu maksymalnym."
                 - "W wahadle fizycznym podstawiasz odległość osi od środka masy $d$, nie całkowitą długość pręta."
             interactiveReportPath: "/reports/s1/fizyka/ruch-drgajacy.html"
+            problemSetPath: "content/s1/fizyka/problems/ruch-drgajacy.json"
             quizPath: "content/s1/fizyka/quizzes/ruch-drgajacy.json"
             updatedAt: "2026-12-30"
           - slug: fale-mechaniczne
@@ -125,6 +126,7 @@ semesters:
                 - "Nie myl prędkości fazowej fali $v = \\omega/k$ z maksymalną prędkością drgań cząstki $v_y = A\\omega$."
                 - "Odległość między sąsiednimi węzłami fali stojącej wynosi $\\lambda/2$, a nie $\\lambda$."
             interactiveReportPath: "/reports/s1/fizyka/fale-mechaniczne.html"
+            problemSetPath: "content/s1/fizyka/problems/fale-mechaniczne.json"
             quizPath: "content/s1/fizyka/quizzes/fale-mechaniczne.json"
             updatedAt: "2026-12-30"
       - slug: matematyka
@@ -352,6 +354,7 @@ semesters:
                 - "Mylenie spadku $p$ z jego odwrotnością — interwałem $i$."
                 - "Niezachowanie prostopadłości linii spadu do warstwic."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/rzuty-cechowane.html"
+            problemSetPath: "content/s1/geometria-wykreslna/problems/rzuty-cechowane.json"
             quizPath: "content/s1/geometria-wykreslna/quizzes/rzuty-cechowane.json"
             updatedAt: "2026-12-30"
       - slug: podstawy-budownictwa
