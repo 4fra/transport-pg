@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Rzuty Cechowane – Interaktywny Przewodnik na Wejściówkę i Ćwiczenie 5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Aurora: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Shared tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale -- Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      padding-bottom: var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.62;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .lede {
+      color: var(--on-surface-variant);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.58;
+      max-width: 65ch;
+    }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-accent {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Hero header */
+    .hero-header {
+      border-bottom: var(--hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .status-chip {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .cyan-chip {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .amber-chip {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border: 1px solid color-mix(in srgb, var(--data-3) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Metric tiles */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Module Index */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .nav-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Section structure */
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Recessed drawing wells */
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 280px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .btn-secondary:disabled,
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Dictionary Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-symbol {
+      font-family: var(--font-label);
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .td-warn {
+      color: var(--data-3);
+      font-size: 0.9rem;
+    }
+
+    /* Inputs & Calculator */
+    .controls-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiz cards */
+    .quiz-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .feedback-banner.is-visible {
+      display: block;
+    }
+
+    .feedback-banner.is-ok {
+      background: var(--sage-tint);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+      color: var(--on-surface);
+    }
+
+    .feedback-banner.is-bad {
+      background: var(--error-tint);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Callouts */
+    .callout {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .callout-warn {
+      border-left-color: var(--data-3);
+      background: var(--amber-tint);
+    }
+
+    .callout-sage {
+      border-left-color: var(--tertiary);
+      background: var(--sage-tint);
+    }
+
+    /* Stepper */
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .step-item {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .step-item.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .step-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .check-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-card:hover {
+      border-color: var(--outline);
+    }
+
+    .check-card.is-checked {
+      border-color: var(--tertiary);
+      background: var(--sage-tint);
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-body {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .check-title {
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: var(--on-surface);
+    }
+
+    .check-note {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.48;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* SVG classes (token-driven) */
+    .svg-bg { fill: var(--background); }
+    .svg-panel { fill: var(--surface-container-low); stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; opacity: 0.45; }
+    .svg-axis { stroke: var(--outline); stroke-width: 1.5; }
+    .svg-context { stroke: var(--data-context); stroke-width: 1.5; }
+    .svg-context-dash { stroke: var(--data-context); stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .svg-primary { stroke: var(--primary); stroke-width: 2.2; fill: none; }
+    .svg-primary-thin { stroke: var(--primary); stroke-width: 1.3; fill: none; }
+    .svg-primary-dash { stroke: var(--primary); stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; }
+    .svg-sage { stroke: var(--tertiary); stroke-width: 2.6; fill: none; }
+    .svg-sage-thin { stroke: var(--tertiary); stroke-width: 1.4; fill: none; }
+    .svg-amber { stroke: var(--data-3); stroke-width: 2.2; fill: none; }
+    .svg-amber-dash { stroke: var(--data-3); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+    .svg-coral { stroke: var(--data-4); stroke-width: 2.2; fill: none; }
+    .svg-coral-dash { stroke: var(--data-4); stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; }
+    .svg-white { stroke: var(--on-surface); stroke-width: 2; fill: none; }
+    .svg-dot-primary { fill: var(--primary); stroke: var(--background); stroke-width: 1.5; }
+    .svg-dot-sage { fill: var(--tertiary); stroke: var(--background); stroke-width: 1.5; }
+    .svg-dot-amber { fill: var(--data-3); stroke: var(--background); stroke-width: 1.5; }
+    .svg-dot-coral { fill: var(--data-4); stroke: var(--background); stroke-width: 1.5; }
+    .svg-dot-white { fill: var(--on-surface); stroke: var(--background); stroke-width: 1.5; }
+    .svg-fill-cyan { fill: var(--cyan-tint); stroke: var(--primary); stroke-width: 1.5; }
+    .svg-fill-sage { fill: var(--sage-tint); stroke: var(--tertiary); stroke-width: 1.5; }
+    .svg-fill-amber { fill: var(--amber-tint); stroke: var(--data-3); stroke-width: 1.5; }
+    .svg-text { fill: var(--on-surface); font-family: var(--font-label); font-size: 12px; font-weight: 500; }
+    .svg-text-primary { fill: var(--primary); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .svg-text-sage { fill: var(--tertiary); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .svg-text-amber { fill: var(--data-3); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .svg-text-coral { fill: var(--data-4); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+
+    /* Footer source note */
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 860px) {
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .input-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/geometria-wykreslna" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Geometria wykreślna</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Rzuty cechowane</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+  <main class="page-grid">
+    <header class="hero-header">
+      <div class="hero-meta-row">
+        <span class="cyan-chip">Geometria Wykreślna · Rzuty Cechowane</span>
+        <span class="status-chip">Ciemny motyw komfortowy dla oczu</span>
+      </div>
+      <h1>Rzuty Cechowane — Interaktywny Przewodnik na Wejściówkę i Ćwiczenie 5</h1>
+      <p class="lede">
+        Kompletny przewodnik przygotowujący do wejściówki z rzutów cechowanych oraz arkuszy ćwiczeniowych GW_CW05A, GW_CW05B i GW_CW05C. Zamiast dwóch rzutni Monge’a używamy jednej mapy wysokościowej — tutaj przećwiczysz jej oznaczenia, przeliczysz święty trójkąt i sprawdzisz widoczność na mijankach.
+      </p>
+
+      <div class="metrics-grid">
+        <div class="metric-tile">
+          <span class="data-label">Liczba rzutni</span>
+          <span class="metric-value">1 rzutnia π</span>
+          <span class="metric-delta">wysokość zapisana cechą w nawiasie</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Święty trójkąt</span>
+          <span class="metric-value">tg α = j / μ</span>
+          <span class="metric-delta">jednostka j · moduł μ · wielkość naturalna</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Krawędź płaszczyzn</span>
+          <span class="metric-value">α ∩ β</span>
+          <span class="metric-delta">przecięcie warstwic jednoimiennych</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Twój postęp powtórki</span>
+          <span class="metric-value" id="hero-progress-val">0 / 17</span>
+          <span class="metric-delta" id="hero-progress-note">quizy + checklista zapisują się automatycznie</span>
+        </div>
+      </div>
+
+      <nav class="module-nav" aria-label="Nawigacja po modułach">
+        <a class="nav-pill" href="#modul-1"><span class="nav-num">01</span> Mapa i słownik oznaczeń</a>
+        <a class="nav-pill" href="#modul-2"><span class="nav-num">02</span> Święty trójkąt i kalkulator μ</a>
+        <a class="nav-pill" href="#modul-3"><span class="nav-num">03</span> 4 żelazne algorytmy</a>
+        <a class="nav-pill" href="#modul-4"><span class="nav-num">04</span> Test widoczności</a>
+        <a class="nav-pill" href="#modul-5"><span class="nav-num">05</span> Kład płaszczyzny i checklista</a>
+      </nav>
+    </header>
+
+    <!-- MODUŁ 1 -->
+    <section id="modul-1" class="module-section">
+      <div class="section-head">
+        <span class="data-label">Moduł 1 · Podstawy na wejściówkę (Wykład 7 i 8)</span>
+        <h2>Mapa zamiast dwóch rzutni — intuicja, słownik pojęć i sprawdzian oznaczeń</h2>
+        <p>
+          W rzutach Monge’a potrzebujesz dwóch rzutni (π₁ i π₂), aby odtworzyć położenie punktu w przestrzeni. W rzutach cechowanych zostaje wyłącznie jedna rzutnia pozioma <strong>π</strong> (Twoja kartka), na którą rzutujesz prostopadle z góry, a trzeci wymiar — wysokość nad lub poniżej kartki — dopisujesz jako liczbę zwaną <strong>cechą</strong>.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="well">
+          <div class="hero-meta-row">
+            <span class="data-label">Interaktywny przekrój tortu warstwowego vs rzut na π</span>
+          </div>
+          <div class="btn-row" id="m1-btn-row">
+            <button type="button" class="btn-secondary is-active" onclick="selectM1Element('B')">Punkt B'(3)</button>
+            <button type="button" class="btn-secondary" onclick="selectM1Element('A')">Punkt A'(-1)</button>
+            <button type="button" class="btn-secondary" onclick="selectM1Element('L')">Prosta pozioma l'(2)</button>
+            <button type="button" class="btn-secondary" onclick="selectM1Element('P')">Prosta pionowa p'</button>
+          </div>
+          <div class="svg-stage">
+            <svg id="m1-svg" viewBox="0 0 680 320" role="img" aria-label="Porównanie warstw wysokościowych w przestrzeni i rzutu cechowanego na rzutnię poziomą">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+          </div>
+          <div class="callout" id="m1-inspector">
+            <strong id="m1-ins-title">Punkt B'(3) — 3 jednostki nad rzutnią π</strong>
+            <span id="m1-ins-desc">Wielka litera alfabetu z primem oraz liczba w nawiasie oznacza punkt. Dodatnia wartość (+3) mówi, że punkt leży trzy warstwy powyżej kartki.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="data-label">Złota zasada jednoznaczności (Wykład 7)</span>
+          <h3>Bez jednostki rysunek jest niepełny</h3>
+          <p>
+            Zapis <span class="mono-inline">B'(3)</span> mówi jedynie, że punkt wisi 3 warstwy nad kartką — nie wiesz jednak, czy jedna warstwa to 1 cm, 1,5 cm czy 100 m w terenie. Punkt, prosta i płaszczyzna są określone jednoznacznie dopiero wtedy, gdy podane są: <strong>rzut + cecha + jednostka j</strong>.
+          </p>
+          <div class="callout callout-warn">
+            <strong>Pułapka na wejściówce:</strong>
+            <span>Na kartce widzisz kropkę podpisaną małą literą <span class="mono-inline">a'</span>. To NIE jest punkt! To rzut prostej prostopadłej do rzutni π (pionowej). Wielkie litery i cyfry oznaczają punkty, a małe litery — proste.</span>
+          </div>
+          <div class="callout callout-sage">
+            <strong>Tort pokrojony w plastry:</strong>
+            <span>Przestrzeń tniemy poziomymi płaszczyznami (warstwami) w stałym odstępie równym jednostce <em>j</em>. Przecięcia prostej z tymi warstwami to <strong>stopnie</strong> (cechy całkowite), a przecięcia płaszczyzny to równoległe <strong>warstwice</strong>.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pojęcie / Element</th>
+              <th>Poprawny zapis</th>
+              <th>Znaczenie geometryczne</th>
+              <th>Najczęstszy błąd na wejściówce</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Punkt w przestrzeni</strong></td>
+              <td class="td-symbol">A'(3), B'(-1), 1'(2)</td>
+              <td>Wielka litera lub cyfra z primem; liczba w nawiasie oznacza liczbę jednostek <em>j</em> nad (+) lub pod (–) rzutnią π.</td>
+              <td class="td-warn">Pominięcie znaku minus dla punktu pod rzutnią lub brak podanej jednostki <em>j</em> na arkuszu.</td>
+            </tr>
+            <tr>
+              <td><strong>Jednostka (j)</strong></td>
+              <td class="td-symbol">j = 1 cm (lub 1 m)</td>
+              <td>Stała odległość między kolejnymi poziomymi warstwami przestrzeni.</td>
+              <td class="td-warn">Odmierzanie w milimetrach zamiast w jednostce zadania przy konstruowaniu kładu.</td>
+            </tr>
+            <tr>
+              <td><strong>Stopień prostej</strong></td>
+              <td class="td-symbol">0, 1, 2, 3… na l'</td>
+              <td>Punkt na prostej o całkowitej wartości cechy (miejsce przebicia kolejnej warstwy).</td>
+              <td class="td-warn">Opisywanie wyłącznie końców odcinka o cechach ułamkowych bez zaznaczenia stopni.</td>
+            </tr>
+            <tr>
+              <td><strong>Moduł (μ)</strong></td>
+              <td class="td-symbol">μl lub μp</td>
+              <td>Odległość mierzona na rzucie π pomiędzy dwoma kolejnymi stopniami prostej lub kolejnymi warstwicami płaszczyzny.</td>
+              <td class="td-warn">Mylenie modułu (rzutu poziomego) z długością naturalną przeciwprostokątnej.</td>
+            </tr>
+            <tr>
+              <td><strong>Prosta pionowa (rzutująca)</strong></td>
+              <td class="td-symbol">a' (punkt)</td>
+              <td>Prosta prostopadła do π; jej rzutem jest pojedynczy punkt bez modułu i strzałki spadku.</td>
+              <td class="td-warn">Podpisanie kropki wielką literą A' zamiast małą literą a'.</td>
+            </tr>
+            <tr>
+              <td><strong>Prosta pozioma</strong></td>
+              <td class="td-symbol">l'(2)</td>
+              <td>Prosta równoległa do π na stałej wysokości; zachowuje wielkość naturalną, nie ma stopni ani zwrotu spadku.</td>
+              <td class="td-warn">Dorysowywanie strzałki spadku lub szukanie modułu dla prostej poziomej.</td>
+            </tr>
+            <tr>
+              <td><strong>Płaszczyzna ogólna α</strong></td>
+              <td class="td-symbol">warstwice + skala spadu</td>
+              <td>Równoległe linie warstwowe (np. 0, 1, 2, 3) oraz prostopadła do nich linia spadu ze strzałką w dół.</td>
+              <td class="td-warn">Skierowanie strzałki w górę (do wyższej cechy) zamiast w dół spadku (do niższej cechy).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <h3>Mini-sprawdzian oznaczeń na wejściówkę</h3>
+        <p>Sprawdź, czy nie złapiesz się na żadną z pułapek sygnalizowanych na wykładzie.</p>
+      </div>
+
+      <div class="quiz-stack" id="m1-quiz-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- MODUŁ 2 -->
+    <section id="modul-2" class="module-section">
+      <div class="section-head">
+        <span class="data-label">Moduł 2 · Zależności metryczne (Wykład 7 i 8)</span>
+        <h2>Święty trójkąt rzutów cechowanych i interaktywny kalkulator modułu μ</h2>
+        <p>
+          Każde zadanie z nachyleniem, spadkiem i naturalną długością sprowadza się do jednego trójkąta prostokątnego. Pionowa przyprostokątna to jednostka <em>j</em> (różnica wysokości), pozioma przyprostokątna to <strong>moduł μ</strong> mierzony na kartce, a przeciwprostokątna to prawdziwa odległość w przestrzeni.
+        </p>
+      </div>
+
+      <div class="formula-box">
+        <span><span class="formula-accent">tg α = j / μ = i</span> &nbsp;(spadek)</span>
+        <span><span class="formula-accent">μ = j / tg α = j · ctg α</span></span>
+        <span><span class="formula-accent">d_nat = √(j² + μ²) = j / sin α</span></span>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <span class="data-label">Parametry odcinka lub płaszczyzny</span>
+          <div class="controls-grid">
+            <div class="control-group">
+              <label for="calc-unit-num">Jednostka wysokości j [cm]</label>
+              <div class="input-pair">
+                <input type="range" id="calc-unit-slider" min="0.5" max="4.0" step="0.1" value="1.0" oninput="syncUnitFromSlider(this.value)">
+                <input type="number" id="calc-unit-num" min="0.5" max="4.0" step="0.1" value="1.0" oninput="syncUnitFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="calc-angle-num">Kąt nachylenia do rzutni α [°]</label>
+              <div class="input-pair">
+                <input type="range" id="calc-angle-slider" min="10" max="80" step="0.5" value="35" oninput="syncAngleFromSlider(this.value)">
+                <input type="number" id="calc-angle-num" min="10" max="80" step="0.5" value="35" oninput="syncAngleFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="calc-steps-num">Liczba stopni różnicy cech Δc</label>
+              <div class="input-pair">
+                <input type="range" id="calc-steps-slider" min="1" max="5" step="1" value="1" oninput="syncStepsFromSlider(this.value)">
+                <input type="number" id="calc-steps-num" min="1" max="5" step="1" value="1" oninput="syncStepsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>Typowe nachylenia z zajęć i robót ziemnych</label>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary" onclick="applyCalcPreset(1.0, 35, 1)">Wykład (j=1, 35°)</button>
+                <button type="button" class="btn-secondary" onclick="applyCalcPreset(1.0, 45, 1)">1:1 (45°)</button>
+                <button type="button" class="btn-secondary" onclick="applyCalcPreset(1.0, 33.7, 1)">1:1,5 (Nasyp)</button>
+                <button type="button" class="btn-secondary" onclick="applyCalcPreset(1.0, 26.6, 1)">1:2 (Wykop)</button>
+                <button type="button" class="btn-secondary" onclick="applyCalcPreset(1.0, 60, 2)">60° (2 stopnie)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="data-label">Moduł 1 stopnia μ</span>
+              <span class="metric-value" id="out-mu">1.43 cm</span>
+              <span class="metric-delta" id="out-mu-total">rzut dla Δc=1: 1.43 cm</span>
+            </div>
+            <div class="metric-tile">
+              <span class="data-label">Długość naturalna</span>
+              <span class="metric-value" id="out-nat">1.74 cm</span>
+              <span class="metric-delta" id="out-ratio">skrócenie cos α = 0.819</span>
+            </div>
+            <div class="metric-tile">
+              <span class="data-label">Spadek i = tg α</span>
+              <span class="metric-value" id="out-slope">70.0%</span>
+              <span class="metric-delta" id="out-ratio-frac">nachylenie 1 : 1.43</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="well">
+          <span class="data-label">Podgląd dynamiczny świętego trójkąta</span>
+          <div class="svg-stage">
+            <svg id="m2-svg" viewBox="0 0 560 360" role="img" aria-label="Dynamiczny wykres świętego trójkąta rzutów cechowanych">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+          </div>
+          <p class="step-desc" id="m2-caption">
+            Gdy kąt α rośnie (prosta staje się bardziej stroma), moduł μ na kartce maleje. Przy α = 45° moduł jest dokładnie równy jednostce j.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUŁ 3 -->
+    <section id="modul-3" class="module-section">
+      <div class="section-head">
+        <span class="data-label">Moduł 3 · Algorytmy pod GW_CW05A, GW_CW05B, GW_CW05C</span>
+        <h2>4 żelazne algorytmy pod Ćwiczenie 5 krok po kroku</h2>
+        <p>
+          Na ćwiczeniach powtarzają się cztery podstawowe konstrukcje. Wybierz algorytm i przejdź przez kolejne kroki, aby zobaczyć na schemacie dokładnie, które linie prowadzisz cienkim ołówkiem, a co stanowi gotowy wynik.
+        </p>
+      </div>
+
+      <div class="btn-row" id="m3-algo-tabs">
+        <button type="button" class="btn-secondary is-active" onclick="selectAlgo(0)">1. Stopniowanie prostej</button>
+        <button type="button" class="btn-secondary" onclick="selectAlgo(1)">2. Wyznaczenie płaszczyzny</button>
+        <button type="button" class="btn-secondary" onclick="selectAlgo(2)">3. Krawędź α ∩ β</button>
+        <button type="button" class="btn-secondary" onclick="selectAlgo(3)">4. Przebicie l ∩ α</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="well">
+          <div class="hero-meta-row" style="justify-content: space-between;">
+            <span class="data-label" id="m3-svg-label">Algorytm 1 · Krok 1 z 4</span>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="m3-prev-btn" onclick="stepAlgo(-1)">Poprzedni krok</button>
+              <button type="button" class="btn-primary" id="m3-next-btn" onclick="stepAlgo(1)">Następny krok</button>
+            </div>
+          </div>
+          <div class="svg-stage">
+            <svg id="m3-svg" viewBox="0 0 640 360" role="img" aria-label="Schemat geometryczny aktywnego kroku algorytmu">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+          </div>
+          <div class="callout callout-warn" id="m3-trap-box">
+            <strong>Uwaga na pułapkę:</strong>
+            <span id="m3-trap-text"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="data-label" id="m3-algo-subtitle">Kroki konstrukcji na arkuszu</span>
+          <h3 id="m3-algo-title">Stopniowanie prostej i wyznaczanie stopni</h3>
+          <div class="step-list" id="m3-step-list">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUŁ 4 -->
+    <section id="modul-4" class="module-section">
+      <div class="section-head">
+        <span class="data-label">Moduł 4 · Trening mijanek i punktów przebicia</span>
+        <h2>Interaktywny test widoczności</h2>
+        <p>
+          W rzutach cechowanych obserwator patrzy idealnie z góry (z nieskończoności wzdłuż osi z) na rzutnię π. Gdy na kartce przecinają się dwa rzuty linii (mijanka), wygrywa ten element, który w punkcie skrzyżowania ma <strong>większą cechę</strong> — zasłania element leżący niżej.
+        </p>
+      </div>
+
+      <div class="btn-row" id="m4-scenario-tabs">
+        <button type="button" class="btn-secondary is-active" onclick="selectVisScenario(0)">Zadanie 1: Mijanka prostych</button>
+        <button type="button" class="btn-secondary" onclick="selectVisScenario(1)">Zadanie 2: Przebicie trójkąta</button>
+        <button type="button" class="btn-secondary" onclick="selectVisScenario(2)">Zadanie 3: Krawędź i okap</button>
+        <button type="button" class="btn-secondary" onclick="selectVisScenario(3)">Zadanie 4: Przesłanianie w rzucie</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="well">
+          <span class="data-label" id="m4-svg-label">Sytuacja przestrzenna w rzucie na π</span>
+          <div class="svg-stage">
+            <svg id="m4-svg" viewBox="0 0 640 340" role="img" aria-label="Diagram testu widoczności z mijankami i punktem przebicia">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="cyan-chip" id="m4-badge">Zadanie 1 z 4</span>
+          <h3 id="m4-question-title">Która prosta jest widoczna w punkcie M?</h3>
+          <p id="m4-question-desc"></p>
+          <div class="quiz-options" id="m4-options">
+            <!-- Rendered dynamically by JS -->
+          </div>
+          <div class="feedback-banner" id="m4-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUŁ 5 -->
+    <section id="modul-5" class="module-section">
+      <div class="section-head">
+        <span class="data-label">Moduł 5 · Wielkość naturalna figury i kontrola końcowa</span>
+        <h2>Kład płaszczyzny i checklista przed oddaniem arkusza</h2>
+        <p>
+          Aby odmierzyć prawdziwy kąt, narysować kwadrat albo przenieść dokładną długość na pochyłej płaszczyźnie α, obracamy ją wokół wybranej warstwicy (zwykle zerowej 0α), aż położy się na naszej kartce. Tę konstrukcję nazywamy <strong>kładem płaszczyzny</strong>.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="well">
+          <div class="hero-meta-row" style="justify-content: space-between;">
+            <span class="data-label" id="m5-svg-label">Kład trójkąta ABC wokół warstwicy 0α · Krok 1 z 4</span>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="m5-prev-btn" onclick="stepKlad(-1)">Poprzedni</button>
+              <button type="button" class="btn-primary" id="m5-next-btn" onclick="stepKlad(1)">Następny</button>
+            </div>
+          </div>
+          <div class="svg-stage">
+            <svg id="m5-svg" viewBox="0 0 640 350" role="img" aria-label="Konstrukcja kładu płaszczyzny krok po kroku">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="data-label">Jak wykonać kład krok po kroku</span>
+          <div class="step-list" id="m5-step-list">
+            <!-- Rendered dynamically by JS -->
+          </div>
+          <div class="callout callout-sage">
+            <strong>Podniesienie z kładu (kierunek odwrotny):</strong>
+            <span>Gdy masz wykreślić na α figurę o zadanych wymiarach (np. kwadrat lub trójkąt równoboczny), rysujesz jej prawdziwy kształt najpierw w kładzie (A₀B₀C₀), a następnie wracasz promieniami prostopadłymi do osi kładu.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="hero-meta-row" style="justify-content: space-between;">
+          <div>
+            <span class="data-label">Kontrola jakości przed oddaniem arkusza</span>
+            <h3>Checklista: Wejściówka i Ćwiczenie 5</h3>
+          </div>
+          <div class="btn-row">
+            <span class="status-chip" id="checklist-counter">0 / 8 sprawdzone</span>
+            <button type="button" class="btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Wyczyść postęp</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-label="Postęp checklisty">
+          <div class="progress-fill" id="checklist-progress-bar"></div>
+        </div>
+        <div class="checklist-grid" id="checklist-container">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>Zakres</strong><span>Geometria wykreślna — rzuty cechowane, nachylenie prostych i płaszczyzn, przekroje i kład.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const M1_ELEMENTS = {
+      B: {
+        title: `Punkt B'(3) — 3 jednostki nad rzutnią π`,
+        desc: `Wielka litera alfabetu z primem oraz liczba w nawiasie oznacza punkt. Dodatnia wartość (+3) mówi, że punkt leży dokładnie trzy jednostki j powyżej kartki π.`
+      },
+      A: {
+        title: `Punkt A'(-1) — 1 jednostka poniżej rzutni π`,
+        desc: `Cecha ujemna (-1) oznacza, że punkt leży pod poziomem zerowym rzutni π (np. w wykopie). Rzutujemy go tak samo prostopadle do góry na π.`
+      },
+      L: {
+        title: `Prosta pozioma l'(2) — równoległa do rzutni π`,
+        desc: `Cała prosta leży na stałej wysokości 2j. Na rzucie π ma wielkość naturalną, dlatego NIE rysujemy na niej stopni, NIE ma modułu ani strzałki spadku.`
+      },
+      P: {
+        title: `Prosta pionowa p' — prostopadła do rzutni π`,
+        desc: `Jej obrazem na kartce jest pojedyncza kropka. Uwaga na zapis: musi być podpisana małą literą (p'), żeby nie pomylić jej z punktem!`
+      }
+    };
+
+    const M1_QUIZ = [
+      {
+        id: `q1`,
+        question: `1. Na arkuszu widnieje punkt podpisany A'(3), ale nigdzie nie podano jednostki j. Czy punkt A jest jednoznacznie określony?`,
+        options: [
+          `Tak, bo 3 zawsze oznacza 3 centymetry na kartce.`,
+          `Nie — bez podanej jednostki j nie wiadomo, ile wynosi jedna warstwa w przestrzeni.`,
+          `Tak, jeśli punkt ma narysowaną strzałkę spadku.`
+        ],
+        correct: 1,
+        explanation: `Na Wykładzie 7 podkreślono czerwoną regułę: punkt jest określony jednoznacznie tylko wtedy, gdy podane są jego rzut, cecha ORAZ jednostka (np. j = 1 cm lub j = 1 m).`
+      },
+      {
+        id: `q2`,
+        question: `2. Na mapie rzutu cechowanego widzisz pojedynczą kropkę podpisaną małą literą a'. Co ona przedstawia?`,
+        options: [
+          `Punkt leżący na zerowej wysokości rzutni π.`,
+          `Prostą poziomą na wysokości 0.`,
+          `Prostą prostopadłą do rzutni π (pionową), której obrazem jest punkt.`
+        ],
+        correct: 2,
+        explanation: `Prosta prostopadła do rzutni poziomej rzutuje się w jeden punkt. Odróżniamy ją od punktu po oznaczeniu: zawsze małą literą (a'), nigdy wielką.`
+      },
+      {
+        id: `q3`,
+        question: `3. Co wyróżnia zapis prostej poziomej l'(2) na tle zwykłej prostej skośnej?`,
+        options: [
+          `Nie ma modułu ani strzałki spadku, bo cała leży na wysokości 2j i zachowuje wielkość naturalną.`,
+          `Ma podwójną strzałkę spadku w obu kierunkach.`,
+          `Jej rzutem jest zawsze punkt.`
+        ],
+        correct: 0,
+        explanation: `Prosta równoległa do rzutni nie opada ani nie wznosi się, więc nie przebija kolejnych warstw — nie ma stopni, modułu ani zwrotu spadku.`
+      },
+      {
+        id: `q4`,
+        question: `4. W którą stronę skierowana jest strzałka na skali spadu płaszczyzny α (warstwice 0, 1, 2, 3)?`,
+        options: [
+          `Od niższej warstwicy (0) ku wyższej (3).`,
+          `Równolegle do warstwicy zerowej.`,
+          `Od wyższej warstwicy (3) w dół ku niższej (0) — zgodnie ze spadkiem wody.`
+        ],
+        correct: 2,
+        explanation: `Linia spadu jest prostopadła do warstwic, a jej grot wskazuje kierunek opadania płaszczyzny (od cech wyższych do niższych).`
+      },
+      {
+        id: `q5`,
+        question: `5. Jakie symbole są dozwolone do oznaczania punktów na rzutni π?`,
+        options: [
+          `Małe litery alfabetu łacińskiego (a', b', k').`,
+          `Wielkie litery alfabetu oraz cyfry rzymskie lub arabskie (A', I', 1').`,
+          `Litery greckie (α, β, γ).`
+        ],
+        correct: 1,
+        explanation: `Standard oznaczeń: wielkie litery i cyfry = punkty; małe litery = proste i krawędzie; litery greckie = płaszczyzny.`
+      }
+    ];
+
+    const M3_ALGOS = [
+      {
+        title: `Stopniowanie prostej i wyznaczanie stopni`,
+        subtitle: `Algorytm 1 · Kład odcinka z cechami niecałkowitymi (GW_CW05A)`,
+        trap: `Nie odmierzaj wysokości punktów w milimetrach "na oko" — zawsze odkładaj wielokrotność jednostki j zadania i prowadź równoległe do linii łączącej kład odcinka.`,
+        steps: [
+          {
+            tag: `Krok 1 · Dane wyjściowe`,
+            title: `Odcinek A'(1,4) – B'(3,8) na rzutni π`,
+            desc: `Mamy rzut prostej p' oraz dwa punkty o cechach ułamkowych. Potrzebujemy stopni całkowitych (2 i 3), modułu μ oraz strzałki spadku.`
+          },
+          {
+            tag: `Krok 2 · Kład prostej`,
+            title: `Odkładamy wysokości prostopadle do p'`,
+            desc: `W punktach A' i B' wystawiamy prostopadłe do rzutu p'. Odkładamy na nich wysokości równe 1,4·j oraz 3,8·j w tę samą stronę, uzyskując kład A₀B₀ (wielkość naturalna).`
+          },
+          {
+            tag: `Krok 3 · Warstwy poziome`,
+            title: `Rysujemy linie warstwowe (2·j i 3·j)`,
+            desc: `Równolegle do rzutu p' prowadzimy linie na wysokościach pełnych jednostek (2·j, 3·j), aż przetną odcinek kładu A₀B₀ w punktach 2₀ i 3₀.`
+          },
+          {
+            tag: `Krok 4 · Powrót na rzut`,
+            title: `Rzutujemy stopnie 2' i 3' na prostą p'`,
+            desc: `Z punktów 2₀ i 3₀ opuszczamy prostopadłe na p'. Odcinek między 2' i 3' to szukany moduł μp. Na koniec dodajemy strzałkę spadku od B' w stronę A'.`
+          }
+        ]
+      },
+      {
+        title: `Wyznaczenie płaszczyzny (warstwice i skala spadu)`,
+        subtitle: `Algorytm 2 · Płaszczyzna zadana trójkątem A'B'C' (GW_CW05A/B)`,
+        trap: `Nigdy nie łącz warstwicy 2 jednej prostej z warstwicą 3 drugiej — warstwica łączy wyłącznie punkty o tej samej wysokości!`,
+        steps: [
+          {
+            tag: `Krok 1 · Proste na płaszczyźnie`,
+            title: `Łączymy punkty A'(1), B'(4), C'(2)`,
+            desc: `Płaszczyznę α zadają trzy punkty. Łączymy wierzchołki tworząc boki AB i AC (najlepiej wybierać krawędzie o wyraźnej różnicy cech).`
+          },
+          {
+            tag: `Krok 2 · Stopniowanie boków`,
+            title: `Wyznaczamy stopnie na AB i AC`,
+            desc: `Ponieważ C'(2) ma już cechę całkowitą 2, wystarczy wystopniować odcinek A'(1)B'(4) na 3 równe części (przez kład lub twierdzenie Talesa), aby znaleźć punkty 2' i 3' na AB.`
+          },
+          {
+            tag: `Krok 3 · Warstwice jednoimienne`,
+            title: `Łączymy punkty o tej samej cesze`,
+            desc: `Łączymy punkt 2' na boku AB z punktem C'(2) — to jest warstwica 2α! Pozostałe warstwice (1α, 3α, 4α) prowadzimy równolegle do 2α przez odpowiednie stopnie.`
+          },
+          {
+            tag: `Krok 4 · Linia spadu`,
+            title: `Rysujemy skalę spadu prostopadle do warstwic`,
+            desc: `Prostopadle do warstwic rysujemy podwójną linię spadu sα ze strzałką skierowaną od warstwicy 4 ku 1. Odległość między warstwicami to moduł μ_α.`
+          }
+        ]
+      },
+      {
+        title: `Krawędź przecięcia dwóch płaszczyzn (α ∩ β)`,
+        subtitle: `Algorytm 3 · Przecięcie warstwic jednoimiennych (Wykład 7, CW05B)`,
+        trap: `Gdy warstwice α i β są równoległe, krawędź nie ma punktów przecięcia na rzucie — jest prostą poziomą równoległą do warstwic! Wtedy wysokość krawędzi wyznaczasz przez pomocniczy przekrój prostopadły do warstwic.`,
+        steps: [
+          {
+            tag: `Krok 1 · Identyfikacja warstwic`,
+            title: `Rozpisujemy warstwice obu płaszczyzn`,
+            desc: `Dla płaszczyzny α mamy warstwice 1α, 2α, 3α, a dla płaszczyzny β warstwice 1β, 2β, 3β (przedłużamy je cienką linią, jeśli nie przecinają się od razu).`
+          },
+          {
+            tag: `Krok 2 · Przecięcia 2∩2 i 3∩3`,
+            title: `Szukamy par warstwic o tej samej cesze`,
+            desc: `Warstwica 2α przecina warstwicę 2β w punkcie 2' krawędzi. Warstwica 3α przecina 3β w punkcie 3' krawędzi (dla kontroli warto znaleźć też 1' = 1α ∩ 1β).`
+          },
+          {
+            tag: `Krok 3 · Wykreślenie krawędzi`,
+            title: `Łączymy punkty 1', 2', 3' w jedną prostą k'`,
+            desc: `Wszystkie punkty muszą leżeć na jednej prostej. Prowadzimy przez nie krawędź k' — to część wspólna obu płaszczyzn.`
+          },
+          {
+            tag: `Krok 4 · Opis jednoznaczny`,
+            title: `Wpisujemy minimum dwie cechy i strzałkę spadku`,
+            desc: `Na gotowej krawędzi k' zostawiamy opisane minimum dwie cechy całkowite (np. 2 i 3), strzałkę spadku w dół (do 1) oraz podpis k'.`
+          }
+        ]
+      },
+      {
+        title: `Punkt przebicia prostej z płaszczyzną (P = l ∩ α)`,
+        subtitle: `Algorytm 4 · Płaszczyzna pomocnicza przez prostą (GW_CW05B/C)`,
+        trap: `Pamiętaj o sprawdzeniu widoczności po wyznaczeniu P'! Przed punktem przebicia prosta jest po jednej stronie płaszczyzny, a za nim przechodzi na drugą stronę.`,
+        steps: [
+          {
+            tag: `Krok 1 · Stopnie prostej i płaszczyzny`,
+            title: `Mamy wystopniowaną prostą l' i warstwice α`,
+            desc: `Na rzutni π dana jest płaszczyzna α (warstwice 1α, 2α, 3α) oraz przecinająca ją w rzucie prosta l' ze stopniami 1l, 2l, 3l.`
+          },
+          {
+            tag: `Krok 2 · Płaszczyzna pomocnicza β`,
+            title: `Przez prostą l' prowadzimy płaszczyznę β`,
+            desc: `Przez stopnie prostej l' (1l, 2l, 3l) prowadzimy równoległe do siebie warstwice pomocniczej płaszczyzny β (tak dobrane, by wyraźnie przecinały warstwice α pod ostrym lub prostym kątem).`
+          },
+          {
+            tag: `Krok 3 · Krawędź pomocnicza k'`,
+            title: `Wyznaczamy k' = α ∩ β z warstwic jednoimiennych`,
+            desc: `Łączymy przecięcia 1α ∩ 1β, 2α ∩ 2β oraz 3α ∩ 3β. Otrzymujemy krawędź pomocniczą k' leżącą jednocześnie na α i na β.`
+          },
+          {
+            tag: `Krok 4 · Punkt przebicia P'`,
+            title: `Przecięcie P' = l' ∩ k' i odczyt cechy`,
+            desc: `Ponieważ l i k leżą w jednej płaszczyźnie pomocniczej β, przecinają się w szukanym punkcie przebicia P'. Jego cechę odczytujemy ze skali prostej l' (lub α).`
+          }
+        ]
+      }
+    ];
+
+    const M4_SCENARIOS = [
+      {
+        badge: `Zadanie 1 z 4 · Mijanka prostych skośnych`,
+        title: `Która prosta jest widoczna w punkcie pozornego skrzyżowania M'?`,
+        desc: `Na rzucie π prosta a' (stopnie 1' i 4', punkt M' leży dokładnie w połowie między nimi) krzyżuje się z prostą b' (stopnie 0' i 5', punkt M' wypada w 1/5 długości od 0'). Którą linię rysujesz jako ciągłą grubą w okolicy M'?`,
+        options: [
+          `Widoczna jest prosta a', bo ma w punkcie M' cechę 2,5, a prosta b' ma tylko 1,0.`,
+          `Widoczna jest prosta b', bo zaczyna się od wyższego stopnia 5'.`,
+          `Obie są równie widoczne, bo przecinają się w przestrzeni.`
+        ],
+        correct: 0,
+        explanation: `W punkcie mijanki M' obliczamy wysokość obu prostych: na prostej a' w połowie między 1 a 4 wysokość wynosi z_a = 2,5. Na prostej b' w 1/5 drogi od 0 do 5 wysokość wynosi z_b = 1,0. Ponieważ 2,5 > 1,0, prosta a' znajduje się wyżej i zasłania prostą b'.`
+      },
+      {
+        badge: `Zadanie 2 z 4 · Przebicie trójkąta A'B'C'`,
+        title: `Gdzie prosta l' chowa się pod trójkątem A'B'C' (linia kreskowa)?`,
+        desc: `Prosta l' opada z lewej (l'(5)) ku prawej (l'(0)) i przebija trójkąt A'B'C' w punkcie P'(2,4). Po lewej od P' ma cechy wyższe niż trójkąt, a po prawej wchodzi pod spód aż do przecięcia rzutu boku B'C' w punkcie M'. Jak wykończysz prostą l'?`,
+        options: [
+          `Cały odcinek od lewej krawędzi A'B' do prawej B'C' jest niewidoczny (kreskowy).`,
+          `Odcinek od wejścia nad trójkąt do P' jest ciągły gruby, odcinek od P' do boku B'C' jest kreskowy (pod trójkątem), a za B'C' znów ciągły.`,
+          `Przed P' linia jest kreskowa, a za P' ciągła gruba.`
+        ],
+        correct: 1,
+        explanation: `Po lewej stronie punktu przebicia P'(2,4) prosta ma cechy większe od płaszczyzny trójkąta (leży nad nim → widoczna). W punkcie P' przebija trójkąt w dół, więc między P' a granicą obrysu (bokiem B'C') chowa się pod powierzchnią (linia kreskowa). Po wyjściu poza obrys trójkąta na prawo od B'C' nic jej już nie zasłania (znów ciągła).`
+      },
+      {
+        badge: `Zadanie 3 z 4 · Dwie płaszczyzny / połać dachu`,
+        title: `Jaką linią rysujemy krawędź k' między widocznymi połaciami dachu?`,
+        desc: `Dwie połacie α i β nachylają się w dół od kalenicy (cecha 4) ku okapom (cecha 1). Ich krawędź wspólna k' (kalenica lub naroże wypukłe) leży na najwyższej linii łączącej obie płaszczyzny. Jak oznaczysz k'?`,
+        options: [
+          `Linią ciągłą grubą z dwoma cechami całkowitymi (np. 2, 3) i strzałką spadku w dół.`,
+          `Linią kreskową, bo leży na styku dwóch płaszczyzn.`,
+          `Wyłącznie cienką linią konstrukcyjną bez opisu cech.`
+        ],
+        correct: 0,
+        explanation: `Naroże wypukłe (lub górna krawędź przecięcia dwóch widocznych połaci) jest w pełni widoczne z góry — rysujemy je linią ciągłą grubą, podpisujemy k', wpisujemy minimum dwie cechy i kierunek spadku.`
+      },
+      {
+        badge: `Zadanie 4 z 4 · Mijanka na krawędzi podstawy`,
+        title: `Punkt mijanki na boku A'C': A'(1), C'(5), prosta d'(4)–(4)`,
+        desc: `Na rzutni π pozioma prosta d'(4) krzyżuje się z bokiem trójkąta A'(1)C'(5) w miejscu, które leży w 1/4 długości odcinka od A' ku C'. Kto jest wyżej w tym miejscu?`,
+        options: [
+          `Bok A'C', bo wierzchołek C' sięga aż cechy 5.`,
+          `Prosta pozioma d'(4), bo w punkcie mijanki bok A'C' ma wysokość dopiero z = 2,0.`,
+          `Mają dokładnie tę samą wysokość z = 4,0.`
+        ],
+        correct: 1,
+        explanation: `W 1/4 drogi od A'(1) do C'(5) wysokość boku wynosi 1 + 0,25·(5 - 1) = 2,0. Tymczasem prosta pozioma d'(4) wszędzie ma wysokość 4,0. Ponieważ 4,0 > 2,0, nad bokiem A'C' przechodzi prosta d'.`
+      }
+    ];
+
+    const M5_KLAD_STEPS = [
+      {
+        tag: `Krok 1 · Oś kładu`,
+        title: `Wybieramy warstwicę zerową 0α jako oś kładu`,
+        desc: `Punkty leżące na osi obrotu (tutaj A'(0) oraz B'(0)) podczas kładzenia płaszczyzny na kartkę nie zmieniają miejsca: A' ≡ A₀ oraz B' ≡ B₀.`
+      },
+      {
+        tag: `Krok 2 · Prostopadła i równoległa z C'(3)`,
+        title: `Prowadzimy promień kładu i odkładamy wysokość 3·j`,
+        desc: `Z rzutu punktu C'(3) rysujemy linię prostopadłą do osi 0α (na niej wyląduje C₀) oraz linię równoległą do 0α, na której odmierzamy wysokość punktu h = 3·j.`
+      },
+      {
+        tag: `Krok 3 · Promień obrotu R i łuk cyrkla`,
+        title: `Przenosimy przeciwprostokątną R na prostą prostopadłą`,
+        desc: `Odległość od osi kładu (punkt S) do końca odłożonej wysokości 3·j to rzeczywisty promień obrotu R. Wbijamy cyrkiel w S i zataczamy łuk na prostopadłą z C' — wyznaczamy C₀.`
+      },
+      {
+        tag: `Krok 4 · Wielkość naturalna figury`,
+        title: `Łączymy A₀, B₀, C₀ w rzeczywisty trójkąt`,
+        desc: `Trójkąt A₀B₀C₀ przedstawia wielkość naturalną figury na płaszczyźnie α. Tutaj wszystkie kąty i długości boków są niezakłócone skróceniem rzutowym.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `c1`,
+        title: `Podana jednostka zadania j (np. j = 1 cm)`,
+        note: `Sprawdź w rogu arkusza lub przy skali — bez jednostki cechy w nawiasach są niejednoznaczne.`
+      },
+      {
+        id: `c2`,
+        title: `Poprawne opisy punktów, prostych i płaszczyzn`,
+        note: `Punkty wielką literą lub cyfrą (A', 1'), proste małą literą (l', k'), płaszczyzny grecką (α, β).`
+      },
+      {
+        id: `c3`,
+        title: `Proste pionowe i poziome opisane bezbłędnie`,
+        note: `Prosta pionowa jako punkt z małą literą (p'), prosta pozioma jako l'(c) bez modułu i bez strzałki.`
+      },
+      {
+        id: `c4`,
+        title: `Minimum dwie cechy całkowite + strzałka spadku`,
+        note: `Na każdej wyznaczonej prostej i krawędzi wpisane min. dwie cechy całkowite oraz grot wskazujący spadek.`
+      },
+      {
+        id: `c5`,
+        title: `Warstwice płaszczyzny równoległe i ponumerowane`,
+        note: `Wszystkie warstwice (0, 1, 2, 3...) są równoległe, w stałym odstępie μ, a linia spadu jest do nich prostopadła.`
+      },
+      {
+        id: `c6`,
+        title: `Krawędź α ∩ β wyznaczona z warstwic jednoimiennych`,
+        note: `Przecięcia 1∩1, 2∩2, 3∩3 leżą na jednej prostej; przy warstwicach równoległych wykonany przekrój pomocniczy.`
+      },
+      {
+        id: `c7`,
+        title: `Widoczność na mijankach i przy punkcie przebicia`,
+        note: `Wyższe cechy wygrywają — elementy zasłonięte pod trójkątem lub płaszczyzną wykreślone linią kreskową.`
+      },
+      {
+        id: `c8`,
+        title: `Kład płaszczyzny opisany indeksem zero (A₀, B₀, C₀)`,
+        note: `Zaznaczone kąty proste do osi kładu oraz łuk cyrkla przenoszący promień obrotu R.`
+      }
+    ];
+
+    let appState = {
+      m1Selected: `B`,
+      m1Answers: {},
+      calc: { unit: 1.0, angle: 35, steps: 1 },
+      algoIndex: 0,
+      algoStep: 0,
+      visScenario: 0,
+      visAnswers: {},
+      kladStep: 0,
+      checklist: {}
+    };
+
+    async function saveState() {
+      updateGlobalProgress();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* ignore outside host */
+      }
+    }
+
+    function updateGlobalProgress() {
+      const m1Done = Object.keys(appState.m1Answers || {}).length;
+      const m4Done = Object.keys(appState.visAnswers || {}).length;
+      const checkDone = Object.values(appState.checklist || {}).filter(Boolean).length;
+      const total = M1_QUIZ.length + M4_SCENARIOS.length + CHECKLIST_ITEMS.length;
+      const done = m1Done + m4Done + checkDone;
+
+      const valEl = document.getElementById(`hero-progress-val`);
+      const noteEl = document.getElementById(`hero-progress-note`);
+      if (valEl) valEl.textContent = `${done} / ${total}`;
+      if (noteEl) {
+        noteEl.textContent = `wejściówka: ${m1Done}/5 · widoczność: ${m4Done}/4 · checklista: ${checkDone}/8`;
+      }
+    }
+
+    /* MODULE 1 */
+    function selectM1Element(key) {
+      appState.m1Selected = key;
+      const row = document.getElementById(`m1-btn-row`);
+      if (row) {
+        const btns = row.querySelectorAll(`button`);
+        const keys = [`B`, `A`, `L`, `P`];
+        btns.forEach((b, idx) => {
+          b.classList.toggle(`is-active`, keys[idx] === key);
+        });
+      }
+      const info = M1_ELEMENTS[key];
+      const titleEl = document.getElementById(`m1-ins-title`);
+      const descEl = document.getElementById(`m1-ins-desc`);
+      if (titleEl && info) titleEl.textContent = info.title;
+      if (descEl && info) descEl.textContent = info.desc;
+      renderM1Svg();
+      saveState();
+    }
+
+    function renderM1Svg() {
+      const svg = document.getElementById(`m1-svg`);
+      if (!svg) return;
+      const sel = appState.m1Selected || `B`;
+
+      const bActive = sel === `B`;
+      const aActive = sel === `A`;
+      const lActive = sel === `L`;
+      const pActive = sel === `P`;
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="680" height="320" class="svg-bg"></rect>
+        <text x="24" y="26" class="svg-text-muted">PRZESTRZEŃ (PLASTRY WARSTW CO j)</text>
+        <text x="384" y="26" class="svg-text-muted">KARTKA — RZUTNIA POZIOMA π</text>
+        <line x1="352" y1="18" x2="352" y2="302" class="svg-grid"></line>
+
+        <!-- 3D slice layers (left) -->
+        <line x1="28" y1="70" x2="326" y2="70" class="svg-grid"></line>
+        <text x="12" y="74" class="svg-text-muted">+3</text>
+        <line x1="28" y1="115" x2="326" y2="115" class="svg-grid"></line>
+        <text x="12" y="119" class="svg-text-muted">+2</text>
+        <line x1="28" y1="160" x2="326" y2="160" class="svg-grid"></line>
+        <text x="12" y="164" class="svg-text-muted">+1</text>
+
+        <!-- Rzutnia pi level 0 -->
+        <rect x="30" y="200" width="296" height="10" class="svg-fill-cyan"></rect>
+        <line x1="28" y1="205" x2="328" y2="205" class="svg-axis"></line>
+        <text x="14" y="209" class="svg-text-primary">0 π</text>
+
+        <!-- Layer -1 -->
+        <line x1="28" y1="250" x2="326" y2="250" class="svg-grid"></line>
+        <text x="12" y="254" class="svg-text-muted">-1</text>
+
+        <!-- Unit bracket j -->
+        <line x1="316" y1="160" x2="316" y2="205" class="svg-amber"></line>
+        <line x1="310" y1="160" x2="322" y2="160" class="svg-amber"></line>
+        <line x1="310" y1="205" x2="322" y2="205" class="svg-amber"></line>
+        <text x="324" y="186" class="svg-text-amber">j</text>
+
+        <!-- Element B(3) left -->
+        <line x1="88" y1="70" x2="88" y2="205" class="${bActive ? `svg-primary-dash` : `svg-context-dash`}"></line>
+        <circle cx="88" cy="70" r="${bActive ? 6 : 4.5}" class="${bActive ? `svg-dot-primary` : `svg-dot-white`}"></circle>
+        <circle cx="88" cy="205" r="${bActive ? 5.5 : 4}" class="${bActive ? `svg-dot-primary` : `svg-dot-white`}"></circle>
+        <text x="98" y="66" class="${bActive ? `svg-text-primary` : `svg-text-muted`}">B (z = +3j)</text>
+        <text x="68" y="224" class="${bActive ? `svg-text-primary` : `svg-text-muted`}">B'(3)</text>
+
+        <!-- Element A(-1) left -->
+        <line x1="158" y1="205" x2="158" y2="250" class="${aActive ? `svg-coral-dash` : `svg-context-dash`}"></line>
+        <circle cx="158" cy="250" r="${aActive ? 6 : 4.5}" class="${aActive ? `svg-dot-coral` : `svg-dot-white`}"></circle>
+        <circle cx="158" cy="205" r="${aActive ? 5.5 : 4}" class="${aActive ? `svg-dot-coral` : `svg-dot-white`}"></circle>
+        <text x="168" y="256" class="${aActive ? `svg-text-coral` : `svg-text-muted`}">A (z = -1j)</text>
+        <text x="138" y="194" class="${aActive ? `svg-text-coral` : `svg-text-muted`}">A'(-1)</text>
+
+        <!-- Element l(2) horizontal left -->
+        <line x1="200" y1="115" x2="288" y2="115" class="${lActive ? `svg-sage` : `svg-context`}"></line>
+        <line x1="200" y1="115" x2="200" y2="205" class="${lActive ? `svg-sage-thin` : `svg-context-dash`}"></line>
+        <line x1="288" y1="115" x2="288" y2="205" class="${lActive ? `svg-sage-thin` : `svg-context-dash`}"></line>
+        <text x="214" y="106" class="${lActive ? `svg-text-sage` : `svg-text-muted`}">l (pozioma, z=+2j)</text>
+        <line x1="200" y1="205" x2="288" y2="205" class="${lActive ? `svg-sage` : `svg-context`}"></line>
+        <text x="228" y="224" class="${lActive ? `svg-text-sage` : `svg-text-muted`}">l'(2)</text>
+
+        <!-- Element p vertical left -->
+        <line x1="262" y1="45" x2="262" y2="275" class="${pActive ? `svg-amber` : `svg-context`}"></line>
+        <circle cx="262" cy="205" r="${pActive ? 6 : 4}" class="${pActive ? `svg-dot-amber` : `svg-dot-white`}"></circle>
+        <text x="268" y="54" class="${pActive ? `svg-text-amber` : `svg-text-muted`}">p (pionowa)</text>
+
+        <!-- Right side: Top-down Map pi -->
+        <rect x="384" y="42" width="272" height="252" rx="8" class="svg-panel"></rect>
+        <text x="400" y="276" class="svg-text-amber">j = 1 cm (podana jednostka!)</text>
+
+        <!-- B'(3) map -->
+        <circle cx="436" cy="100" r="${bActive ? 7 : 5}" class="${bActive ? `svg-dot-primary` : `svg-dot-white`}"></circle>
+        <text x="448" y="104" class="${bActive ? `svg-text-primary` : `svg-text`}">B'(3)</text>
+
+        <!-- A'(-1) map -->
+        <circle cx="446" cy="212" r="${aActive ? 7 : 5}" class="${aActive ? `svg-dot-coral` : `svg-dot-white`}"></circle>
+        <text x="458" y="216" class="${aActive ? `svg-text-coral` : `svg-text`}">A'(-1)</text>
+
+        <!-- l'(2) map -->
+        <line x1="510" y1="126" x2="626" y2="96" class="${lActive ? `svg-sage` : `svg-white`}"></line>
+        <text x="536" y="96" class="${lActive ? `svg-text-sage` : `svg-text`}">l'(2)</text>
+
+        <!-- p' map -->
+        <circle cx="576" cy="206" r="${pActive ? 7 : 5}" class="${pActive ? `svg-dot-amber` : `svg-dot-white`}"></circle>
+        <text x="588" y="210" class="${pActive ? `svg-text-amber` : `svg-text`}">p' (prosta)</text>
+      `;
+    }
+
+    function renderM1Quiz() {
+      const container = document.getElementById(`m1-quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = M1_QUIZ.map((item, qIdx) => {
+        const chosen = appState.m1Answers[item.id];
+        const hasAns = typeof chosen === `number`;
+        const isCorrect = hasAns && chosen === item.correct;
+
+        const optsHtml = item.options.map((optText, oIdx) => {
+          let cls = `quiz-opt`;
+          if (hasAns) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerM1Quiz('${item.id}', ${oIdx})">${optText}</button>`;
+        }).join(``);
+
+        const fbCls = `feedback-banner ${hasAns ? `is-visible ${isCorrect ? `is-ok` : `is-bad`}` : ``}`;
+        const fbMsg = hasAns ? `${isCorrect ? `Dobrze! ` : `Uwaga — `} ${item.explanation}` : ``;
+
+        return `
+          <div class="quiz-card">
+            <strong>${item.question}</strong>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${fbCls}">${fbMsg}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function answerM1Quiz(qid, optIndex) {
+      appState.m1Answers[qid] = optIndex;
+      renderM1Quiz();
+      saveState();
+    }
+
+    /* MODULE 2: CALCULATOR */
+    function syncUnitFromSlider(val) {
+      const numEl = document.getElementById(`calc-unit-num`);
+      if (numEl) numEl.value = val;
+      appState.calc.unit = parseFloat(val) || 1.0;
+      updateCalculator();
+      saveState();
+    }
+
+    function syncUnitFromNumber(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      num = Math.min(4.0, Math.max(0.5, num));
+      const slEl = document.getElementById(`calc-unit-slider`);
+      if (slEl) slEl.value = num;
+      appState.calc.unit = num;
+      updateCalculator();
+      saveState();
+    }
+
+    function syncAngleFromSlider(val) {
+      const numEl = document.getElementById(`calc-angle-num`);
+      if (numEl) numEl.value = val;
+      appState.calc.angle = parseFloat(val) || 35;
+      updateCalculator();
+      saveState();
+    }
+
+    function syncAngleFromNumber(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      num = Math.min(80, Math.max(10, num));
+      const slEl = document.getElementById(`calc-angle-slider`);
+      if (slEl) slEl.value = num;
+      appState.calc.angle = num;
+      updateCalculator();
+      saveState();
+    }
+
+    function syncStepsFromSlider(val) {
+      const numEl = document.getElementById(`calc-steps-num`);
+      if (numEl) numEl.value = val;
+      appState.calc.steps = parseInt(val, 10) || 1;
+      updateCalculator();
+      saveState();
+    }
+
+    function syncStepsFromNumber(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      num = Math.min(5, Math.max(1, num));
+      const slEl = document.getElementById(`calc-steps-slider`);
+      if (slEl) slEl.value = num;
+      appState.calc.steps = num;
+      updateCalculator();
+      saveState();
+    }
+
+    function applyCalcPreset(u, a, s) {
+      appState.calc = { unit: u, angle: a, steps: s };
+      const uS = document.getElementById(`calc-unit-slider`);
+      const uN = document.getElementById(`calc-unit-num`);
+      const aS = document.getElementById(`calc-angle-slider`);
+      const aN = document.getElementById(`calc-angle-num`);
+      const sS = document.getElementById(`calc-steps-slider`);
+      const sN = document.getElementById(`calc-steps-num`);
+      if (uS) uS.value = u;
+      if (uN) uN.value = u;
+      if (aS) aS.value = a;
+      if (aN) aN.value = a;
+      if (sS) sS.value = s;
+      if (sN) sN.value = s;
+      updateCalculator();
+      saveState();
+    }
+
+    function updateCalculator() {
+      const j = appState.calc.unit;
+      const alphaDeg = appState.calc.angle;
+      const steps = appState.calc.steps;
+      const rad = (alphaDeg * Math.PI) / 180;
+
+      const tanA = Math.tan(rad);
+      const sinA = Math.sin(rad);
+      const cosA = Math.cos(rad);
+
+      const mu = j / tanA;
+      const muTotal = mu * steps;
+      const nat1 = j / sinA;
+      const natTotal = nat1 * steps;
+      const slopePct = tanA * 100;
+      const ratioN = 1 / tanA;
+
+      const outMu = document.getElementById(`out-mu`);
+      const outMuTot = document.getElementById(`out-mu-total`);
+      const outNat = document.getElementById(`out-nat`);
+      const outRatio = document.getElementById(`out-ratio`);
+      const outSlope = document.getElementById(`out-slope`);
+      const outFrac = document.getElementById(`out-ratio-frac`);
+
+      if (outMu) outMu.textContent = `${mu.toFixed(2)} cm`;
+      if (outMuTot) outMuTot.textContent = `rzut dla Δc=${steps}: ${muTotal.toFixed(2)} cm`;
+      if (outNat) outNat.textContent = `${natTotal.toFixed(2)} cm`;
+      if (outRatio) outRatio.textContent = `skrócenie cos α = ${cosA.toFixed(3)}`;
+      if (outSlope) outSlope.textContent = `${slopePct.toFixed(1)}%`;
+      if (outFrac) outFrac.textContent = `nachylenie 1 : ${ratioN.toFixed(2)}`;
+
+      renderCalcSvg(j, alphaDeg, steps, mu, muTotal, natTotal);
+    }
+
+    function renderCalcSvg(j, alphaDeg, steps, mu, muTotal, natTotal) {
+      const svg = document.getElementById(`m2-svg`);
+      if (!svg) return;
+
+      const rad = (alphaDeg * Math.PI) / 180;
+      const totalH = j * steps;
+      const maxDrawW = 360;
+      const maxDrawH = 190;
+      const scaleW = maxDrawW / Math.max(muTotal, 0.4);
+      const scaleH = maxDrawH / Math.max(totalH, 0.4);
+      const pxScale = Math.min(scaleW, scaleH, 68);
+
+      const dx = Math.max(48, Math.min(370, muTotal * pxScale));
+      const dy = Math.max(42, Math.min(195, totalH * pxScale));
+
+      const x0 = 96;
+      const y0 = 248;
+      const x1 = x0 + dx;
+      const y1 = y0 - dy;
+
+      let stepTicks = ``;
+      for (let i = 0; i <= steps; i++) {
+        const tx = x0 + (dx * i) / steps;
+        const ty = y0 - (dy * i) / steps;
+        stepTicks += `
+          <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${tx.toFixed(1)}" y2="296" class="svg-primary-dash"></line>
+          <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="4" class="svg-dot-sage"></circle>
+          <circle cx="${tx.toFixed(1)}" cy="296" r="4" class="svg-dot-primary"></circle>
+          <text x="${(tx - 4).toFixed(1)}" y="316" class="svg-text-primary">${i}'</text>
+        `;
+      }
+
+      const arcR = Math.min(38, dx * 0.35);
+      const ax = x0 + arcR;
+      const ay = y0;
+      const bx = x0 + arcR * Math.cos(rad);
+      const by = y0 - arcR * Math.sin(rad);
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="560" height="360" class="svg-bg"></rect>
+        <text x="20" y="24" class="svg-text-muted">ŚWIĘTY TRÓJKĄT (α = ${alphaDeg.toFixed(1)}°, j = ${j.toFixed(1)} cm, Δc = ${steps})</text>
+
+        <!-- Projection base on pi -->
+        <line x1="40" y1="296" x2="520" y2="296" class="svg-axis"></line>
+        <text x="42" y="286" class="svg-text-muted">Rzutnia π</text>
+
+        <!-- Triangle polygon -->
+        <polygon points="${x0},${y0} ${x1},${y0} ${x1},${y1}" class="svg-fill-cyan"></polygon>
+
+        <!-- Right angle symbol -->
+        <polyline points="${x1 - 12},${y0} ${x1 - 12},${y0 - 12} ${x1},${y0 - 12}" class="svg-context"></polyline>
+
+        <!-- Sides -->
+        <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" class="svg-primary"></line>
+        <line x1="${x1}" y1="${y0}" x2="${x1}" y2="${y1}" class="svg-amber"></line>
+        <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" class="svg-sage"></line>
+
+        <!-- Angle arc -->
+        <path d="M ${ax.toFixed(1)} ${ay.toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${bx.toFixed(1)} ${by.toFixed(1)}" class="svg-amber"></path>
+        <text x="${(x0 + arcR + 6).toFixed(1)}" y="${(y0 - 8).toFixed(1)}" class="svg-text-amber">α=${alphaDeg.toFixed(0)}°</text>
+
+        <!-- Ticks to pi -->
+        ${stepTicks}
+
+        <!-- Labels -->
+        <text x="${((x0 + x1) / 2 - 36).toFixed(1)}" y="${y0 + 18}" class="svg-text-primary">Δc·μ = ${muTotal.toFixed(2)} cm</text>
+        <text x="${(x1 + 10).toFixed(1)}" y="${((y0 + y1) / 2).toFixed(1)}" class="svg-text-amber">Δc·j = ${totalH.toFixed(2)} cm</text>
+        <text x="${((x0 + x1) / 2 - 58).toFixed(1)}" y="${((y0 + y1) / 2 - 14).toFixed(1)}" class="svg-text-sage">d_nat = ${natTotal.toFixed(2)} cm</text>
+      `;
+    }
+
+    /* MODULE 3: 4 ALGORITHMS */
+    function selectAlgo(idx) {
+      appState.algoIndex = idx;
+      appState.algoStep = 0;
+      const tabs = document.getElementById(`m3-algo-tabs`);
+      if (tabs) {
+        tabs.querySelectorAll(`button`).forEach((b, i) => b.classList.toggle(`is-active`, i === idx));
+      }
+      renderAlgo();
+      saveState();
+    }
+
+    function setAlgoStep(stepIdx) {
+      appState.algoStep = stepIdx;
+      renderAlgo();
+      saveState();
+    }
+
+    function stepAlgo(delta) {
+      const next = Math.max(0, Math.min(3, appState.algoStep + delta));
+      appState.algoStep = next;
+      renderAlgo();
+      saveState();
+    }
+
+    function renderAlgo() {
+      const algo = M3_ALGOS[appState.algoIndex] || M3_ALGOS[0];
+      const step = appState.algoStep || 0;
+
+      const titleEl = document.getElementById(`m3-algo-title`);
+      const subEl = document.getElementById(`m3-algo-subtitle`);
+      const trapEl = document.getElementById(`m3-trap-text`);
+      const lblEl = document.getElementById(`m3-svg-label`);
+      const prevBtn = document.getElementById(`m3-prev-btn`);
+      const nextBtn = document.getElementById(`m3-next-btn`);
+      const listEl = document.getElementById(`m3-step-list`);
+
+      if (titleEl) titleEl.textContent = algo.title;
+      if (subEl) subEl.textContent = algo.subtitle;
+      if (trapEl) trapEl.textContent = algo.trap;
+      if (lblEl) lblEl.textContent = `Algorytm ${appState.algoIndex + 1} · Krok ${step + 1} z 4`;
+      if (prevBtn) prevBtn.disabled = step === 0;
+      if (nextBtn) nextBtn.disabled = step === 3;
+
+      if (listEl) {
+        listEl.innerHTML = algo.steps.map((s, i) => `
+          <button type="button" class="step-item ${i === step ? `is-active` : ``}" onclick="setAlgoStep(${i})">
+            <span class="step-tag">${s.tag}</span>
+            <span class="step-title">${s.title}</span>
+            <span class="step-desc">${s.desc}</span>
+          </button>
+        `).join(``);
+      }
+
+      renderAlgoSvg(appState.algoIndex, step);
+    }
+
+    function renderAlgoSvg(algoIdx, step) {
+      const svg = document.getElementById(`m3-svg`);
+      if (!svg) return;
+
+      let content = `<rect x="0" y="0" width="640" height="360" class="svg-bg"></rect>`;
+
+      if (algoIdx === 0) {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ALGORYTM 1 · STOPNIOWANIE PROSTEJ p' (KROK ${step + 1}/4)</text>
+          <line x1="80" y1="260" x2="540" y2="260" class="svg-white"></line>
+          <circle cx="140" cy="260" r="5" class="svg-dot-white"></circle>
+          <circle cx="480" cy="260" r="5" class="svg-dot-white"></circle>
+          <text x="122" y="284" class="svg-text">A'(1,4)</text>
+          <text x="462" y="284" class="svg-text">B'(3,8)</text>
+          <text x="546" y="264" class="svg-text">p'</text>
+        `;
+        if (step >= 1) {
+          content += `
+            <line x1="140" y1="260" x2="140" y2="190" class="svg-primary-dash"></line>
+            <line x1="480" y1="260" x2="480" y2="70" class="svg-primary-dash"></line>
+            <line x1="140" y1="190" x2="480" y2="70" class="svg-primary"></line>
+            <circle cx="140" cy="190" r="5" class="svg-dot-primary"></circle>
+            <circle cx="480" cy="70" r="5" class="svg-dot-primary"></circle>
+            <text x="108" y="182" class="svg-text-primary">A₀ (1,4·j)</text>
+            <text x="488" y="74" class="svg-text-primary">B₀ (3,8·j)</text>
+          `;
+        }
+        if (step >= 2) {
+          content += `
+            <line x1="90" y1="160" x2="520" y2="160" class="svg-amber-dash"></line>
+            <line x1="90" y1="110" x2="520" y2="110" class="svg-amber-dash"></line>
+            <text x="58" y="164" class="svg-text-amber">2·j</text>
+            <text x="58" y="114" class="svg-text-amber">3·j</text>
+            <circle cx="225" cy="160" r="5" class="svg-dot-amber"></circle>
+            <circle cx="367" cy="110" r="5" class="svg-dot-amber"></circle>
+            <text x="215" y="148" class="svg-text-amber">2₀</text>
+            <text x="357" y="98" class="svg-text-amber">3₀</text>
+          `;
+        }
+        if (step >= 3) {
+          content += `
+            <line x1="225" y1="160" x2="225" y2="260" class="svg-sage-thin"></line>
+            <line x1="367" y1="110" x2="367" y2="260" class="svg-sage-thin"></line>
+            <circle cx="225" cy="260" r="5.5" class="svg-dot-sage"></circle>
+            <circle cx="367" cy="260" r="5.5" class="svg-dot-sage"></circle>
+            <text x="218" y="284" class="svg-text-sage">2'</text>
+            <text x="360" y="284" class="svg-text-sage">3'</text>
+            <line x1="225" y1="308" x2="367" y2="308" class="svg-sage"></line>
+            <text x="282" y="328" class="svg-text-sage">μ_p</text>
+            <polyline points="116,252 94,260 116,268" class="svg-sage"></polyline>
+          `;
+        }
+      } else if (algoIdx === 1) {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ALGORYTM 2 · PŁASZCZYZNA Z TRÓJKĄTA A'B'C' (KROK ${step + 1}/4)</text>
+          <polygon points="120,250 480,250 320,85" class="svg-fill-cyan"></polygon>
+          <circle cx="120" cy="250" r="5" class="svg-dot-white"></circle>
+          <circle cx="480" cy="250" r="5" class="svg-dot-white"></circle>
+          <circle cx="320" cy="85" r="5" class="svg-dot-white"></circle>
+          <text x="90" y="274" class="svg-text">A'(1)</text>
+          <text x="486" y="256" class="svg-text">B'(4)</text>
+          <text x="310" y="70" class="svg-text">C'(2)</text>
+        `;
+        if (step >= 1) {
+          content += `
+            <circle cx="240" cy="250" r="5" class="svg-dot-amber"></circle>
+            <circle cx="360" cy="250" r="5" class="svg-dot-amber"></circle>
+            <text x="234" y="274" class="svg-text-amber">2'</text>
+            <text x="354" y="274" class="svg-text-amber">3'</text>
+          `;
+        }
+        if (step >= 2) {
+          content += `
+            <line x1="172" y1="68" x2="368" y2="310" class="svg-primary"></line>
+            <line x1="52" y1="104" x2="222" y2="316" class="svg-primary-thin"></line>
+            <line x1="292" y1="68" x2="488" y2="310" class="svg-primary-thin"></line>
+            <line x1="412" y1="68" x2="554" y2="245" class="svg-primary-thin"></line>
+            <text x="372" y="316" class="svg-text-primary">2α</text>
+            <text x="226" y="322" class="svg-text-primary">1α</text>
+            <text x="492" y="316" class="svg-text-primary">3α</text>
+            <text x="556" y="252" class="svg-text-primary">4α</text>
+          `;
+        }
+        if (step >= 3) {
+          content += `
+            <line x1="485" y1="145" x2="175" y2="295" class="svg-sage"></line>
+            <polyline points="196,274 175,295 204,292" class="svg-sage"></polyline>
+            <text x="148" y="312" class="svg-text-sage">spad sα</text>
+          `;
+        }
+      } else if (algoIdx === 2) {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ALGORYTM 3 · KRAWĘDŹ PRZECIĘCIA α ∩ β (KROK ${step + 1}/4)</text>
+          <line x1="90" y1="100" x2="530" y2="100" class="svg-primary-thin"></line>
+          <line x1="90" y1="165" x2="530" y2="165" class="svg-primary-thin"></line>
+          <line x1="90" y1="230" x2="530" y2="230" class="svg-primary-thin"></line>
+          <text x="58" y="104" class="svg-text-primary">3α</text>
+          <text x="58" y="169" class="svg-text-primary">2α</text>
+          <text x="58" y="234" class="svg-text-primary">1α</text>
+
+          <line x1="210" y1="60" x2="110" y2="290" class="svg-amber-dash"></line>
+          <line x1="330" y1="60" x2="230" y2="290" class="svg-amber-dash"></line>
+          <line x1="450" y1="60" x2="350" y2="290" class="svg-amber-dash"></line>
+          <text x="214" y="64" class="svg-text-amber">3β</text>
+          <text x="334" y="64" class="svg-text-amber">2β</text>
+          <text x="454" y="64" class="svg-text-amber">1β</text>
+        `;
+        if (step >= 1) {
+          content += `
+            <circle cx="192" cy="100" r="6" class="svg-dot-sage"></circle>
+            <circle cx="284" cy="165" r="6" class="svg-dot-sage"></circle>
+            <circle cx="376" cy="230" r="6" class="svg-dot-sage"></circle>
+            <text x="202" y="92" class="svg-text-sage">3'=3α∩3β</text>
+            <text x="294" y="157" class="svg-text-sage">2'=2α∩2β</text>
+            <text x="386" y="222" class="svg-text-sage">1'=1α∩1β</text>
+          `;
+        }
+        if (step >= 2) {
+          content += `
+            <line x1="138" y1="62" x2="438" y2="274" class="svg-sage"></line>
+          `;
+        }
+        if (step >= 3) {
+          content += `
+            <polyline points="416,270 438,274 426,254" class="svg-sage"></polyline>
+            <text x="444" y="286" class="svg-text-sage">k' (krawędź)</text>
+          `;
+        }
+      } else {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ALGORYTM 4 · PUNKT PRZEBICIA l ∩ α (KROK ${step + 1}/4)</text>
+          <line x1="80" y1="95" x2="540" y2="95" class="svg-primary-thin"></line>
+          <line x1="80" y1="170" x2="540" y2="170" class="svg-primary-thin"></line>
+          <line x1="80" y1="245" x2="540" y2="245" class="svg-primary-thin"></line>
+          <text x="52" y="99" class="svg-text-primary">3α</text>
+          <text x="52" y="174" class="svg-text-primary">2α</text>
+          <text x="52" y="249" class="svg-text-primary">1α</text>
+
+          <line x1="130" y1="280" x2="500" y2="70" class="svg-white"></line>
+          <circle cx="195" cy="243" r="4.5" class="svg-dot-white"></circle>
+          <circle cx="315" cy="175" r="4.5" class="svg-dot-white"></circle>
+          <circle cx="435" cy="107" r="4.5" class="svg-dot-white"></circle>
+          <text x="195" y="264" class="svg-text">1_l</text>
+          <text x="315" y="196" class="svg-text">2_l</text>
+          <text x="435" y="128" class="svg-text">3_l</text>
+          <text x="506" y="72" class="svg-text">l'</text>
+        `;
+        if (step >= 1) {
+          content += `
+            <line x1="195" y1="70" x2="195" y2="285" class="svg-amber-dash"></line>
+            <line x1="315" y1="70" x2="315" y2="285" class="svg-amber-dash"></line>
+            <line x1="435" y1="70" x2="435" y2="285" class="svg-amber-dash"></line>
+            <text x="184" y="62" class="svg-text-amber">1β</text>
+            <text x="304" y="62" class="svg-text-amber">2β</text>
+            <text x="424" y="62" class="svg-text-amber">3β</text>
+          `;
+        }
+        if (step >= 2) {
+          content += `
+            <circle cx="195" cy="245" r="5" class="svg-dot-amber"></circle>
+            <circle cx="315" cy="170" r="5" class="svg-dot-amber"></circle>
+            <circle cx="435" cy="95" r="5" class="svg-dot-amber"></circle>
+            <line x1="145" y1="276" x2="485" y2="64" class="svg-amber"></line>
+            <text x="488" y="64" class="svg-text-amber">k'</text>
+          `;
+        }
+        if (step >= 3) {
+          content += `
+            <circle cx="315" cy="175" r="7" class="svg-dot-sage"></circle>
+            <text x="275" y="156" class="svg-text-sage">P' = l' ∩ k'</text>
+          `;
+        }
+      }
+
+      svg.innerHTML = content;
+    }
+
+    /* MODULE 4: VISIBILITY LAB */
+    function selectVisScenario(idx) {
+      appState.visScenario = idx;
+      const tabs = document.getElementById(`m4-scenario-tabs`);
+      if (tabs) {
+        tabs.querySelectorAll(`button`).forEach((b, i) => b.classList.toggle(`is-active`, i === idx));
+      }
+      renderVisScenario();
+      saveState();
+    }
+
+    function answerVisScenario(idx, optIdx) {
+      appState.visAnswers[`v${idx}`] = optIdx;
+      renderVisScenario();
+      saveState();
+    }
+
+    function renderVisScenario() {
+      const idx = appState.visScenario || 0;
+      const sc = M4_SCENARIOS[idx] || M4_SCENARIOS[0];
+      const chosen = appState.visAnswers[`v${idx}`];
+      const hasAns = typeof chosen === `number`;
+      const isCorrect = hasAns && chosen === sc.correct;
+
+      const badgeEl = document.getElementById(`m4-badge`);
+      const titleEl = document.getElementById(`m4-question-title`);
+      const descEl = document.getElementById(`m4-question-desc`);
+      const optsEl = document.getElementById(`m4-options`);
+      const fbEl = document.getElementById(`m4-feedback`);
+
+      if (badgeEl) badgeEl.textContent = sc.badge;
+      if (titleEl) titleEl.textContent = sc.title;
+      if (descEl) descEl.textContent = sc.desc;
+
+      if (optsEl) {
+        optsEl.innerHTML = sc.options.map((opt, oIdx) => {
+          let cls = `quiz-opt`;
+          if (hasAns) {
+            if (oIdx === sc.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerVisScenario(${idx}, ${oIdx})">${opt}</button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        fbEl.className = `feedback-banner ${hasAns ? `is-visible ${isCorrect ? `is-ok` : `is-bad`}` : ``}`;
+        fbEl.textContent = hasAns ? `${isCorrect ? `Poprawna ocena widoczności! ` : `Sprawdź cechy w punkcie mijanki: `} ${sc.explanation}` : ``;
+      }
+
+      renderVisSvg(idx, hasAns);
+    }
+
+    function renderVisSvg(idx, reveal) {
+      const svg = document.getElementById(`m4-svg`);
+      if (!svg) return;
+
+      let content = `<rect x="0" y="0" width="640" height="340" class="svg-bg"></rect>`;
+
+      if (idx === 0) {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ZADANIE 1 · MIJANKA PROSTYCH SKOŚNYCH a' I b'</text>
+          <line x1="120" y1="250" x2="520" y2="90" class="${reveal ? `svg-sage` : `svg-white`}"></line>
+          <circle cx="120" cy="250" r="5" class="svg-dot-white"></circle>
+          <circle cx="520" cy="90" r="5" class="svg-dot-white"></circle>
+          <text x="96" y="274" class="svg-text">1_a</text>
+          <text x="526" y="94" class="svg-text">4_a</text>
+
+          <line x1="260" y1="60" x2="360" y2="290" class="${reveal ? `svg-coral-dash` : `svg-white`}"></line>
+          <circle cx="260" cy="60" r="5" class="svg-dot-white"></circle>
+          <circle cx="360" cy="290" r="5" class="svg-dot-white"></circle>
+          <text x="270" y="64" class="svg-text">0_b</text>
+          <text x="368" y="294" class="svg-text">5_b</text>
+
+          <circle cx="310" cy="174" r="6" class="svg-dot-amber"></circle>
+          <text x="322" y="178" class="svg-text-amber">M' (z_a=2,5 vs z_b=1,0)</text>
+        `;
+      } else if (idx === 1) {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ZADANIE 2 · PROSTA l' PRZEBIJAJĄCA TRÓJKĄT A'B'C'</text>
+          <polygon points="160,260 470,260 340,70" class="svg-fill-cyan"></polygon>
+          <text x="134" y="278" class="svg-text">A'(1)</text>
+          <text x="478" y="270" class="svg-text">B'(4)</text>
+          <text x="330" y="56" class="svg-text">C'(2)</text>
+
+          <line x1="80" y1="180" x2="320" y2="180" class="${reveal ? `svg-sage` : `svg-white`}"></line>
+          <line x1="320" y1="180" x2="415" y2="180" class="${reveal ? `svg-coral-dash` : `svg-white`}"></line>
+          <line x1="415" y1="180" x2="550" y2="180" class="${reveal ? `svg-sage` : `svg-white`}"></line>
+
+          <circle cx="320" cy="180" r="6" class="svg-dot-sage"></circle>
+          <circle cx="415" cy="180" r="5" class="svg-dot-amber"></circle>
+          <text x="292" y="164" class="svg-text-sage">P'(2,4)</text>
+          <text x="424" y="166" class="svg-text-amber">M' (na B'C')</text>
+          <text x="72" y="168" class="svg-text">l'(5)</text>
+          <text x="536" y="168" class="svg-text">l'(0)</text>
+        `;
+      } else if (idx === 2) {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ZADANIE 3 · POŁACIE DACHU α I β (KALENICA / NAROŻE)</text>
+          <polygon points="100,260 320,260 320,90 160,140" class="svg-fill-cyan"></polygon>
+          <polygon points="320,260 540,260 480,140 320,90" class="svg-fill-sage"></polygon>
+          <line x1="320" y1="90" x2="320" y2="260" class="${reveal ? `svg-sage` : `svg-white`}"></line>
+          <circle cx="320" cy="90" r="5" class="svg-dot-sage"></circle>
+          <circle cx="320" cy="260" r="5" class="svg-dot-sage"></circle>
+          <text x="330" y="92" class="svg-text-sage">4'</text>
+          <text x="330" y="276" class="svg-text-sage">1'</text>
+          <text x="328" y="176" class="svg-text-sage">k' (naroże)</text>
+          <text x="150" y="210" class="svg-text-primary">α</text>
+          <text x="460" y="210" class="svg-text-sage">β</text>
+        `;
+      } else {
+        content += `
+          <text x="20" y="26" class="svg-text-muted">ZADANIE 4 · PROSTA POZIOMA d'(4) I BOK A'(1)C'(5)</text>
+          <line x1="140" y1="260" x2="480" y2="80" class="${reveal ? `svg-coral-dash` : `svg-white`}"></line>
+          <circle cx="140" cy="260" r="5" class="svg-dot-white"></circle>
+          <circle cx="480" cy="80" r="5" class="svg-dot-white"></circle>
+          <text x="114" y="280" class="svg-text">A'(1)</text>
+          <text x="488" y="84" class="svg-text">C'(5)</text>
+
+          <line x1="120" y1="160" x2="510" y2="235" class="${reveal ? `svg-sage` : `svg-white`}"></line>
+          <text x="518" y="238" class="svg-text">d'(4)</text>
+
+          <circle cx="268" cy="192" r="6" class="svg-dot-amber"></circle>
+          <text x="278" y="182" class="svg-text-amber">M' (z_d=4,0 vs z_AC=2,0)</text>
+        `;
+      }
+
+      svg.innerHTML = content;
+    }
+
+    /* MODULE 5: KLAD & CHECKLIST */
+    function setKladStep(s) {
+      appState.kladStep = s;
+      renderKlad();
+      saveState();
+    }
+
+    function stepKlad(delta) {
+      appState.kladStep = Math.max(0, Math.min(3, appState.kladStep + delta));
+      renderKlad();
+      saveState();
+    }
+
+    function renderKlad() {
+      const step = appState.kladStep || 0;
+      const lbl = document.getElementById(`m5-svg-label`);
+      const prev = document.getElementById(`m5-prev-btn`);
+      const next = document.getElementById(`m5-next-btn`);
+      const list = document.getElementById(`m5-step-list`);
+
+      if (lbl) lbl.textContent = `Kład trójkąta ABC wokół warstwicy 0α · Krok ${step + 1} z 4`;
+      if (prev) prev.disabled = step === 0;
+      if (next) next.disabled = step === 3;
+
+      if (list) {
+        list.innerHTML = M5_KLAD_STEPS.map((s, i) => `
+          <button type="button" class="step-item ${i === step ? `is-active` : ``}" onclick="setKladStep(${i})">
+            <span class="step-tag">${s.tag}</span>
+            <span class="step-title">${s.title}</span>
+            <span class="step-desc">${s.desc}</span>
+          </button>
+        `).join(``);
+      }
+
+      const svg = document.getElementById(`m5-svg`);
+      if (!svg) return;
+
+      let content = `
+        <rect x="0" y="0" width="640" height="350" class="svg-bg"></rect>
+        <text x="20" y="26" class="svg-text-muted">KŁAD TRÓJKĄTA ABC WOKÓŁ OSI 0α (KROK ${step + 1}/4)</text>
+
+        <!-- Oś kładu 0_alpha -->
+        <line x1="90" y1="160" x2="550" y2="160" class="svg-primary"></line>
+        <text x="54" y="164" class="svg-text-primary">0α</text>
+
+        <!-- Given projection A'B'C' -->
+        <polygon points="170,160 440,160 310,235" class="svg-fill-cyan"></polygon>
+        <circle cx="170" cy="160" r="5" class="svg-dot-primary"></circle>
+        <circle cx="440" cy="160" r="5" class="svg-dot-primary"></circle>
+        <circle cx="310" cy="235" r="5" class="svg-dot-white"></circle>
+        <text x="134" y="148" class="svg-text-primary">A'(0) ≡ A₀</text>
+        <text x="412" y="148" class="svg-text-primary">B'(0) ≡ B₀</text>
+        <text x="268" y="242" class="svg-text">C'(3)</text>
+      `;
+
+      if (step >= 1) {
+        content += `
+          <line x1="310" y1="160" x2="310" y2="315" class="svg-primary-dash"></line>
+          <line x1="310" y1="235" x2="420" y2="235" class="svg-amber"></line>
+          <circle cx="420" cy="235" r="4.5" class="svg-dot-amber"></circle>
+          <text x="350" y="227" class="svg-text-amber">h = 3·j</text>
+          <circle cx="310" cy="160" r="4" class="svg-dot-white"></circle>
+          <text x="295" y="148" class="svg-text-muted">S</text>
+        `;
+      }
+      if (step >= 2) {
+        content += `
+          <line x1="310" y1="160" x2="420" y2="235" class="svg-amber-dash"></line>
+          <text x="374" y="190" class="svg-text-amber">R</text>
+          <path d="M 420 235 A 133 133 0 0 1 310 293" class="svg-amber"></path>
+          <circle cx="310" cy="293" r="6" class="svg-dot-sage"></circle>
+          <text x="322" y="308" class="svg-text-sage">C₀ (w kładzie)</text>
+        `;
+      }
+      if (step >= 3) {
+        content += `
+          <polygon points="170,160 440,160 310,293" class="svg-fill-sage"></polygon>
+          <line x1="170" y1="160" x2="310" y2="293" class="svg-sage"></line>
+          <line x1="440" y1="160" x2="310" y2="293" class="svg-sage"></line>
+          <text x="190" y="260" class="svg-text-sage">Wielkość naturalna A₀B₀C₀</text>
+        `;
+      }
+
+      svg.innerHTML = content;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      const counter = document.getElementById(`checklist-counter`);
+      const bar = document.getElementById(`checklist-progress-bar`);
+      if (!container) return;
+
+      const checkedCount = CHECKLIST_ITEMS.filter(item => Boolean(appState.checklist[item.id])).length;
+      const pct = (checkedCount / CHECKLIST_ITEMS.length) * 100;
+
+      if (counter) counter.textContent = `${checkedCount} / ${CHECKLIST_ITEMS.length} sprawdzone`;
+      if (bar) bar.style.width = `${pct}%`;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const isChecked = Boolean(appState.checklist[item.id]);
+        return `
+          <label class="check-card ${isChecked ? `is-checked` : ``}">
+            <input type="checkbox" ${isChecked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">
+            <div class="check-body">
+              <span class="check-title">${item.title}</span>
+              <span class="check-note">${item.note}</span>
+            </div>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function toggleChecklistItem(id, val) {
+      appState.checklist[id] = Boolean(val);
+      renderChecklist();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Kliknij ponownie, aby wyzerować`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Wyczyść postęp`;
+      appState.m1Answers = {};
+      appState.visAnswers = {};
+      appState.checklist = {};
+      renderM1Quiz();
+      renderVisScenario();
+      renderChecklist();
+      saveState();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              calc: { ...appState.calc, ...(saved.calc || {}) },
+              m1Answers: saved.m1Answers || {},
+              visAnswers: saved.visAnswers || {},
+              checklist: saved.checklist || {}
+            };
+          }
+        }
+      } catch (err) {
+        /* fallback to default state */
+      }
+
+      selectM1Element(appState.m1Selected || `B`);
+      renderM1Quiz();
+      applyCalcPreset(appState.calc.unit || 1.0, appState.calc.angle || 35, appState.calc.steps || 1);
+      selectAlgo(appState.algoIndex || 0);
+      selectVisScenario(appState.visScenario || 0);
+      renderKlad();
+      renderChecklist();
+      updateGlobalProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

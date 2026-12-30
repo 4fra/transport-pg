@@ -125,9 +125,29 @@ semesters:
         title: "Matematyka"
         shortTitle: "Matematyka"
         modules:
+          - slug: funkcje-i-wielomiany
+            title: "Funkcje, wartość bezwzględna, wielomiany i logarytmy"
+            order: 1
+            tier: "S"
+            estMinutes: 30
+            summary: "Wartość bezwzględna, rozkład wielomianów, równania logarytmiczne, parzystość i funkcja odwrotna."
+            cheatSheet:
+              coreFormulas:
+                - "$|u| = a \\iff u = a \\lor u = -a \\quad (a > 0)$"
+                - "$\\log_a x + \\log_a y = \\log_a(xy), \\quad a^{\\log_a b} = b$"
+                - "$f(-x) = f(x) \\implies \\text{parzysta}; \\quad f(-x) = -f(x) \\implies \\text{nieparzysta}$"
+              algorithmSteps:
+                - "Zawsze zacznij od wyznaczenia dziedziny (mianowniki $\\neq 0$, pierwiastki parzyste $\\ge 0$, argument logarytmu $> 0$)."
+                - "Przy wielomianach sprawdź pierwiastki wśród dzielników wyrazu wolnego i podziel przez $(x - r)$."
+                - "Przy funkcji odwrotnej wyznacz $x$ z równania $y = f(x)$ i sprawdź warunek różnowartościowości."
+              pitfalls:
+                - "Odrzucaj rozwiązania równań logarytmicznych i wymiernych leżące poza dziedziną początkową."
+                - "Dziedzina musi być symetryczna względem zera, zanim w ogóle ocenisz parzystość funkcji."
+            problemSetPath: "content/s1/matematyka/problems/funkcje-i-wielomiany.json"
+            updatedAt: "2026-12-30"
           - slug: granice-i-pochodne
             title: "Granice funkcji i rachunek różniczkowy"
-            order: 1
+            order: 2
             tier: "S"
             estMinutes: 40
             summary: "Usuwanie symboli nieoznaczonych, granice z liczbą e, de l'Hospital, pochodne i ekstrema."
@@ -146,6 +166,29 @@ semesters:
                 - "Pamiętaj o pochodnej funkcji wewnętrznej w regule łańcuchowej."
             interactiveReportPath: "/reports/s1/matematyka/granice-i-pochodne.html"
             problemSetPath: "content/s1/matematyka/problems/granice-i-pochodne.json"
+            quizPath: "content/s1/matematyka/quizzes/macierze-i-uklady.json"
+            updatedAt: "2026-12-30"
+          - slug: macierze-i-uklady
+            title: "Macierze, wyznaczniki i układy równań"
+            order: 3
+            tier: "S"
+            estMinutes: 35
+            summary: "Wyznaczniki (Sarrus, Laplace), macierz odwrotna, równania AX=B, rząd i twierdzenie Kroneckera-Capellego."
+            cheatSheet:
+              coreFormulas:
+                - "$A^{-1} = \\frac{1}{\\det A} (A^D)^T, \\quad \\det A \\neq 0$"
+                - "$AX = B \\implies X = A^{-1}B, \\quad XA = B \\implies X = BA^{-1}$"
+                - "$\\operatorname{rz}(A) = \\operatorname{rz}(U) = n \\implies \\text{1 rozwiązanie}$"
+              algorithmSteps:
+                - "Przed rozwinięciem Laplace'a wyzeruj jak najwięcej elementów w jednym wierszu lub kolumnie."
+                - "W równaniu macierzowym pilnuj kolejności mnożenia (mnożenie macierzy nie jest przemienne!)."
+                - "W układzie równań z parametrem porównaj $\\operatorname{rz}(A)$ i $\\operatorname{rz}(U)$."
+              pitfalls:
+                - "Transponowanie macierzy dopełnień algebraicznych bywa pomijane przy liczeniu $A^{-1}$."
+                - "Mylenie $A^{-1}B$ z $BA^{-1}$ daje całkowicie błędną macierz $X$."
+            interactiveReportPath: "/reports/s1/matematyka/macierze-i-uklady.html"
+            problemSetPath: "content/s1/matematyka/problems/macierze-i-uklady.json"
+            quizPath: "content/s1/matematyka/quizzes/macierze-i-uklady.json"
             updatedAt: "2026-12-30"
       - slug: geometria-wykreslna
         title: "Geometria wykreślna"
@@ -170,6 +213,27 @@ semesters:
                 - "Brak prostopadłości linii odnośnych do osi $x_{12}$ natychmiast psuje cały rysunek."
                 - "Widoczność zmienia się w punkcie przebicia oraz na konturze bryły."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/przekroje-i-klad.html"
+            quizPath: "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json"
+            updatedAt: "2026-12-30"
+          - slug: rzuty-cechowane
+            title: "Rzuty cechowane i nachylenie"
+            order: 2
+            tier: "S"
+            estMinutes: 30
+            summary: "Cechowanie punktów i prostych, interwał, spadek, warstwice i płaszczyzna w rzucie cechowanym."
+            cheatSheet:
+              coreFormulas:
+                - "$i = \\frac{1}{p} = \\frac{l}{\\Delta h} \\quad (\\text{interwał})$"
+                - "$p = \\tan\\alpha = \\frac{\\Delta h}{l} \\quad (\\text{spadek})$"
+              algorithmSteps:
+                - "Wyznacz podziałkę i interwał $i$ dla każdej prostej lub płaszczyzny."
+                - "Połącz punkty o tych samych kotach wysokościowych, aby otrzymać warstwice."
+                - "Krawędź przecięcia dwóch płaszczyzn poprowadź przez przecięcia odpowiednich warstwic."
+              pitfalls:
+                - "Mylenie spadku $p$ z jego odwrotnością — interwałem $i$."
+                - "Niezachowanie prostopadłości linii spadu do warstwic."
+            interactiveReportPath: "/reports/s1/geometria-wykreslna/rzuty-cechowane.html"
+            quizPath: "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json"
             updatedAt: "2026-12-30"
       - slug: podstawy-budownictwa
         title: "Podstawy budownictwa"
@@ -196,22 +260,109 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html"
             flashcardsPath: "content/s1/podstawy-budownictwa/flashcards/fundamenty-ec7.json"
             updatedAt: "2026-12-30"
-      - slug: podstawy-systemow-transportowych
-        title: "Podstawy systemów transportowych"
-        shortTitle: "Systemy transp."
-        modules: []
-      - slug: srodki-transportu
-        title: "Środki transportu"
-        shortTitle: "Środki transp."
-        modules: []
-      - slug: nauka-o-materialach
-        title: "Nauka o materiałach"
-        shortTitle: "Materiały"
-        modules: []
       - slug: podstawy-logistyki
         title: "Podstawy logistyki"
         shortTitle: "Logistyka"
-        modules: []
+        modules:
+          - slug: podstawy-i-zapasy
+            title: "Łańcuch dostaw, ABC-XYZ, EOQ i MRP"
+            order: 1
+            tier: "S"
+            estMinutes: 35
+            summary: "Definicja logistyki, zaopatrzenie, zarządzanie zapasami, produkcja, dystrybucja i logistyka zwrotna."
+            cheatSheet:
+              coreFormulas:
+                - "$EOQ = \\sqrt{\\frac{2DK}{H}}, \\quad N = \\frac{D}{EOQ}$"
+                - "$ROP = d \\cdot L + SS$"
+                - "$\\text{ABC (wartość: A}\\approx 80\\%,\\text{ B}\\approx 15\\%,\\text{ C}\\approx 5\\%) \\times \\text{XYZ (stabilność popytu)}$"
+              algorithmSteps:
+                - "Ujednolić jednostki czasu (rok/dzień) we wzorze Wilsona $EOQ$ i punkcie $ROP$."
+                - "W analizie ABC sortuj pozycje malejąco po rocznej wartości zużycia, potem licz udział skumulowany."
+                - "W MRP rozpisuj zapotrzebowanie brutto, zapas dostępny i zapotrzebowanie netto z przesunięciem o czas realizacji."
+              pitfalls:
+                - "Łączenie dziennego popytu $D$ z rocznym kosztem utrzymania $H$."
+                - "Pomijanie zasady 7W (właściwy produkt, ilość, stan, miejsce, czas, klient, koszt)."
+            interactiveReportPath: "/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html"
+            problemSetPath: "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json"
+            quizPath: "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json"
+            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
+            updatedAt: "2026-12-30"
+      - slug: podstawy-systemow-transportowych
+        title: "Podstawy systemów transportowych"
+        shortTitle: "Systemy transp."
+        modules:
+          - slug: model-czterostadiowy-i-sieci
+            title: "System, sieci transportowe i model 4-stadiowy"
+            order: 1
+            tier: "S"
+            estMinutes: 35
+            summary: "Potrzeby i motywacje podróży, struktura sieci, model 4-stadiowy, inżynieria ruchu i ocena systemu."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{4 stadia: Generacja} \\to \\text{Rozkład przestrzenny} \\to \\text{Podział modalny} \\to \\text{Rozkład na sieć}$"
+                - "$\\sum_j T_{ij} = P_i, \\quad \\sum_i T_{ij} = A_j \\quad (\\text{bilans macierzy})$"
+              algorithmSteps:
+                - "Rozróżnij potrzeby pierwotne od wtórnych oraz podróże obligatoryjne od fakultatywnych."
+                - "W generacji policz potencjały produkcji $P_i$ i atrakcji $A_j$ dla każdego rejonu."
+                - "Bilansuj macierz podróży iteracyjnie (np. metoda Furnessa) aż sumy wierszy i kolumn będą zgodne."
+              pitfalls:
+                - "Mylenie generacji ruchu (liczba podróży) z rozkładem przestrzennym (pary źródło–cel)."
+                - "Pomijanie współczynnika korygującego przy bilansowaniu sumy produkcji i atrakcji."
+            interactiveReportPath: "/reports/s1/podstawy-systemow-transportowych/model-czterostadiowy-i-sieci.html"
+            quizPath: "content/s1/podstawy-systemow-transportowych/quizzes/model-czterostadiowy-i-sieci.json"
+            flashcardsPath: "content/s1/podstawy-systemow-transportowych/flashcards/model-czterostadiowy-i-sieci.json"
+            updatedAt: "2026-12-30"
+      - slug: srodki-transportu
+        title: "Środki transportu"
+        shortTitle: "Środki transp."
+        modules:
+          - slug: tabor-kolejowy-i-wodny
+            title: "Tabor kolejowy oraz statki morskie i śródlądowe"
+            order: 1
+            tier: "S"
+            estMinutes: 30
+            summary: "Budowa i oznakowanie wagonów, wózki, hamulce, zderzaki oraz parametry eksploatacyjne statków."
+            cheatSheet:
+              coreFormulas:
+                - "$D = DWT + LDT \\quad (\\text{wyporność = nośność + masa statku pustego})$"
+                - "$\\nabla = C_B \\cdot L \\cdot B \\cdot T \\quad (\\text{objętość podwodzia})$"
+              algorithmSteps:
+                - "W taborze kolejowym oddziel układ biegowy (zestawy kołowe, łożyska, wózki) od hamulców i urządzeń cięgłowo-zderznych."
+                - "Sprawdź logikę 12-cyfrowego numeru UIC oraz podstawowych serii wagonów."
+                - "W transporcie wodnym odróżnij nośność całkowitą $DWT$, ładowność $DWCC$ i pojemność brutto $GT$."
+              pitfalls:
+                - "Mylenie wyporności (masa wody wypartej) z nośnością $DWT$ (ładunek + zapasy)."
+                - "Brak rozróżnienia między zanurzeniem $T$ a wysokością boczną $H$."
+            interactiveReportPath: "/reports/s1/srodki-transportu/tabor-kolejowy-i-wodny.html"
+            quizPath: "content/s1/srodki-transportu/quizzes/tabor-kolejowy-i-wodny.json"
+            flashcardsPath: "content/s1/srodki-transportu/flashcards/tabor-kolejowy-i-wodny.json"
+            updatedAt: "2026-12-30"
+      - slug: nauka-o-materialach
+        title: "Nauka o materiałach"
+        shortTitle: "Materiały"
+        modules:
+          - slug: struktura-i-wlasciwosci
+            title: "Wiązania, struktura krystaliczna, defekty i układ Fe–Fe₃C"
+            order: 1
+            tier: "S"
+            estMinutes: 35
+            summary: "Sieci Bravais'go, defekty punktowe/liniowe, układ równowagi żelazo–cementyt, stale i żeliwa."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Stal: } C \\le 2{,}11\\%; \\quad \\text{Żeliwo: } C > 2{,}11\\%$"
+                - "$\\text{Eutektoid (perlit): } 0{,}77\\%\\text{ C},\\ 727^\\circ\\text{C}$"
+                - "$\\text{Eutektyka (ledeburyt): } 4{,}3\\%\\text{ C},\\ 1147^\\circ\\text{C}$"
+              algorithmSteps:
+                - "Odczytaj rodzaj fazy na wykresie $\\text{Fe–Fe}_3\\text{C}$ dla podanego stężenia węgla i temperatury."
+                - "Powiąż rodzaj wiązania atomowego i defektów sieciowych z właściwościami mechanicznymi (wytrzymałość, plastyczność)."
+                - "Stosuj regułę dźwigni do wyznaczania udziałów procentowych faz w obszarach dwufazowych."
+              pitfalls:
+                - "Mylenie punktu eutektoidalnego (przemiana w stanie stałym) z eutektycznym (ciecz → fazy stałe)."
+                - "Zaniedbywanie różnicy między siecią regularną przestrzennie centrowaną (A2 / BCC) a ściennie centrowaną (A1 / FCC)."
+            interactiveReportPath: "/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html"
+            quizPath: "content/s1/nauka-o-materialach/quizzes/struktura-i-wlasciwosci.json"
+            flashcardsPath: "content/s1/nauka-o-materialach/flashcards/struktura-i-wlasciwosci.json"
+            updatedAt: "2026-12-30"
 essentials:
   - title: "eNauczanie PG"
     url: "https://enauczanie.pg.edu.pl/"

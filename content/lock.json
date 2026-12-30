@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "c0c60f570926a8353e9837bca35e4ca963c82e359dbeee8ad262f43e53816778",
+      "sha256": "b483c8e62924368a4d4dcbe6c91cbadcc6c63a5a69015fc8390a2bd7da18c075",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 13816
+      "bytes": 24536
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -25,17 +25,95 @@
       "kind": "quiz",
       "bytes": 7793
     },
+    "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json": {
+      "sha256": "2a7b29b17d1c5d8e9b2050b3770e4a45ab3f4b5d95993ade65253e45b6a0c3f3",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 5832
+    },
+    "content/s1/matematyka/problems/funkcje-i-wielomiany.json": {
+      "sha256": "9fab0e3fffa5a46c4fee50b94c7a10ea028f98f36e380be4682bb67bac4b84dc",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 4539
+    },
     "content/s1/matematyka/problems/granice-i-pochodne.json": {
       "sha256": "e9f9f90bff56f532c001650493284a27d7e39aaf15ffeea80d7c32512d13bd2d",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
       "bytes": 4941
     },
+    "content/s1/matematyka/problems/macierze-i-uklady.json": {
+      "sha256": "b4de36e26d02702aca2acc4755908ce3070d7856011a6a376d4686292dd08425",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 4192
+    },
+    "content/s1/matematyka/quizzes/macierze-i-uklady.json": {
+      "sha256": "8cbc5cd13285c541066ba39a14114d99fc97b09afec4a58e36be64b014060cdc",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 5173
+    },
+    "content/s1/nauka-o-materialach/flashcards/struktura-i-wlasciwosci.json": {
+      "sha256": "6b7dab194a927a0e5a6b5cfe0de433e5231b451ec7b11a456fbafa56178f78ca",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 21184
+    },
+    "content/s1/nauka-o-materialach/quizzes/struktura-i-wlasciwosci.json": {
+      "sha256": "ce2161931dcfeaefed874ccbb5231441ad1f570dc1412545f7ff9857def03175",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8547
+    },
     "content/s1/podstawy-budownictwa/flashcards/fundamenty-ec7.json": {
       "sha256": "958f537451823885c57097116a3e0ff449e6680a8827d859ef8dc3ca117fc7aa",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
       "bytes": 17311
+    },
+    "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json": {
+      "sha256": "408386056efd89a71e6306eebef2077951485fc3bc3896f93a717dac8403f235",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 13857
+    },
+    "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json": {
+      "sha256": "1ccf9fafa9ce8312d04299cc3b6f3ff3e1c9178ed393b04406381f727bf2f2e5",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 4238
+    },
+    "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json": {
+      "sha256": "ae14c7a64a354df9085507ddc6c26327ed96d48c4635c8f5ba803e53508db002",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 6799
+    },
+    "content/s1/podstawy-systemow-transportowych/flashcards/model-czterostadiowy-i-sieci.json": {
+      "sha256": "578ab021ca94b026000eceab500c170a11043c91cd5d3b5a2801fac313a14452",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 14483
+    },
+    "content/s1/podstawy-systemow-transportowych/quizzes/model-czterostadiowy-i-sieci.json": {
+      "sha256": "145908cf0f8cfc557d371f65f4e886ce861fd97704c081f47010c3951fd50787",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 7115
+    },
+    "content/s1/srodki-transportu/flashcards/tabor-kolejowy-i-wodny.json": {
+      "sha256": "dc9e38f59233f1b9105e32f0a174bcbee65393cb859bb06f8dfd20f16c8665d2",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 12958
+    },
+    "content/s1/srodki-transportu/quizzes/tabor-kolejowy-i-wodny.json": {
+      "sha256": "d0274a370a02682d1285bf31b48ce1e5a4dd96db0af3b24f781d08837a412263",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8266
     },
     "public/reports/s1/fizyka/bryla-sztywna.html": {
       "sha256": "6f965521bb56ef2a8d0a3baab946ce445a77b015d9499cd0b0fbbd8a8e6ee199",
@@ -73,17 +151,53 @@
       "kind": "report-html",
       "bytes": 143784
     },
+    "public/reports/s1/geometria-wykreslna/rzuty-cechowane.html": {
+      "sha256": "a2bc83e88b247c75a671a716614b6279813b467a1a85ab0b96fc48c50279b852",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 103385
+    },
     "public/reports/s1/matematyka/granice-i-pochodne.html": {
       "sha256": "aae5ce9dd6b04722e7bdb199785465ff495fd22956f738cbb108bfbb61a42502",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
       "bytes": 136051
     },
+    "public/reports/s1/matematyka/macierze-i-uklady.html": {
+      "sha256": "f28d4111981416ff7a263ae0c2b4d2fcccb130d82cdf4eaad14f1d0b0c32257b",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 132245
+    },
+    "public/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html": {
+      "sha256": "b37553aa729d43a43e36d619cc029842b1ab5427afad3c1e6e10d1eeec3770ea",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 131908
+    },
     "public/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html": {
       "sha256": "8b606b49e7164e7cf3264bb5db1ddd7316596a9535ef1432459cef806b41d0fc",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
       "bytes": 147744
+    },
+    "public/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html": {
+      "sha256": "33fffe550782e35c0eadec7f52048b90aa6ea799ee208f282e6a813e4ec8f070",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 120800
+    },
+    "public/reports/s1/podstawy-systemow-transportowych/model-czterostadiowy-i-sieci.html": {
+      "sha256": "ccb6c69ead9e5582d3ec399037e58aee9227015fc541a06d5ff882bb7a0bafe8",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 143015
+    },
+    "public/reports/s1/srodki-transportu/tabor-kolejowy-i-wodny.html": {
+      "sha256": "6eb5901988b57b5c70057954aee464fa9abbf3c4bf94f5be1c02e88bc71df433",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 147123
     }
   }
 }

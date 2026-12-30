@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "title": "Systemy transportowe — definicje i model 4-stadiowy",
+  "topic": "model-czterostadiowy-i-sieci",
+  "cards": [
+    {
+      "front": "Co oznacza pojęcie system transportowy?",
+      "back": "Złożony układ podsystemów technicznych, organizacyjnych, finansowych i regulacyjnych wraz ze środkami transportu, infrastrukturą, ludźmi oraz regułami umożliwiającymi przemieszczanie osób i ładunków."
+    },
+    {
+      "front": "Czym różni się infrastruktura transportowa od suprastruktury?",
+      "back": "Infrastruktura obejmuje obiekty stałe (drogi, tory, drogi wodne, budowle hydrotechniczne), natomiast suprastruktura to środki transportu (pojazdy drogowe, pociągi, statki, samoloty)."
+    },
+    {
+      "front": "Jakie są trzy podstawowe gałęzie transportu?",
+      "back": "Transport lądowy (drogowy, szynowy, przesyłowy), transport wodny (morski, śródlądowy) oraz transport powietrzny (lotniczy)."
+    },
+    {
+      "front": "Czym jest potencjał przewozowy (transportowy) środka transportu?",
+      "back": "Maksymalna wielkość ładunku lub liczba pasażerów, jaką może przemieścić dany środek transportu (wyznaczana przez jego ładowność lub pojemność)."
+    },
+    {
+      "front": "Na czym polega funkcja podsystemu organizacyjnego w systemie transportowym?",
+      "back": "Obejmuje zasady współpracy i powiązania wewnątrz sektora transportu oraz relacje zachodzące między transportem a jego otoczeniem otoczeniem."
+    },
+    {
+      "front": "Jakie elementy wchodzą w skład podsystemu ekonomiczno-prawnego transportu?",
+      "back": "Taryfy, system finansowo-fiskalny oraz regulacje prawne określające funkcjonowanie podmiotów na rynku transportowym."
+    },
+    {
+      "front": "Czym różni się klasyfikacja systemów przewozowych od systemów transportowych według kryterium sieci?",
+      "back": "Systemy przewozowe tworzą środki transportu (np. przewozy drogowe, morskie), natomiast klasa systemów transportowych opiera się na sieci transportowej (np. sieć drogowa, szynowa)."
+    },
+    {
+      "front": "Na poniższym schemacie przedstawiono podstawowe elementy sieci transportowej. Co oznacza element oznaczony jako Węzeł?\n[image: null]",
+      "back": "Węzeł to konkretny punkt przestrzenny w sieci transportowej będący miejscem wejścia lub wyjścia z systemu (np. skrzyżowanie, stacja, terminal)."
+    },
+    {
+      "front": "Na poniższym schemacie sieci transportowej przedstawiono odcinki łączące węzły. Jak nazywa się ten element?\n[image: null]",
+      "back": "Połączenie (łącze lub link), stanowiące infrastrukturę liniową umożliwiającą przemieszczanie się między dwoma węzłami."
+    },
+    {
+      "front": "Co w teorii sieci transportowych definiuje pojęcie Przepływ (Ruch)?",
+      "back": "Wielkość strumienia pojazdów, osób lub ładunków przemieszczających się po określonym łączu lub przechodzących przez dany węzeł w jednostce czasu."
+    },
+    {
+      "front": "Czym jest Brama (Gateway) w strukturze sieci transportowej?",
+      "back": "Węzeł łączący dwa różne podsystemy lub gałęzie transportu (np. port morski), stanowiący obowiązkowy punkt przejściowy dla ruchu."
+    },
+    {
+      "front": "Jaką funkcję w sieci transportowej pełni Węzeł centralny (Hub)?",
+      "back": "Służy jako centralny punkt przeładunkowy lub przesiadkowy, zbierający ruch z sieci doprowadzającej i dystrybuujący go dalej."
+    },
+    {
+      "front": "Czym jest Korytarz transportowy?",
+      "back": "Główna oś transportowa łącząca ciągi komunikacyjne różnych gałęzi (np. autostradę i równoległą linię kolejową) obsługująca główne strumienie ruchu."
+    },
+    {
+      "front": "Jaki jest główny cel stosowania czterostadiowego modelu ruchu?",
+      "back": "Prognozowanie wielkości i rozkładu ruchu w sieci transportowej na podstawie danych społeczno-demograficznych oraz zagospodarowania przestrzennego."
+    },
+    {
+      "front": "Wymień w kolejności cztery etapy tradycyjnego modelu transportowego.",
+      "back": "1. Generacja ruchu, 2. Rozkład przestrzenny podróży, 3. Podział zadań przewozowych, 4. Przypisanie ruchu do sieci."
+    },
+    {
+      "front": "Co jest głównym wynikiem pierwszego etapu (generacji ruchu) w modelowaniu transportowym?",
+      "back": "Liczba podróży wygenerowanych (źródłowych) oraz zaabsorbowanych (docelowych) dla każdego rejonu transportowego."
+    },
+    {
+      "front": "Czym różni się produkcja ruchu (generacja) od atrakcji (absorpcji) rejonu transportowego?",
+      "back": "Produkcja to liczba podróży rozpoczynających się w danym rejonie, natomiast atrakcja to liczba podróży zmierzających do danego rejonu."
+    },
+    {
+      "front": "Jak nazywają się podstawowe jednostki przestrzenne, na które dzieli się analizowany obszar w modelowaniu ruchu?",
+      "back": "Rejony transportowe."
+    },
+    {
+      "front": "Według jakich kryteriów dokonuje się podziału obszaru na rejony transportowe?",
+      "back": "Na podstawie granic administracyjnych, naturalnych lub sztucznych barier przestrzennych oraz jednolitego przeznaczenia funkcjonalnego stref."
+    },
+    {
+      "front": "Co przedstawia macierz więźby podróży ($T_{ij}$)?",
+      "back": "Liczbę przemieszczeń rozpoczynających się w rejonie źródłowym $i$ i kończących w rejonie docelowym $j$."
+    },
+    {
+      "front": "Jaka zasada fizyczna stanowi podstawę grawitacyjnego modelu rozkładu przestrzennego podróży?",
+      "back": "Liczba podróży między rejonami jest wprost proporcjonalna do ich atrakcyjności (masy) i odwrotnie proporcjonalna do oporu przestrzeni (np. kwadratu odległości)."
+    },
+    {
+      "front": "W jakim celu przeprowadzana jest procedura iteracyjnego bilansowania macierzy podróży?",
+      "back": "Aby dopasować sumy wierszy i kolumn macierzy wstępnej do wartości wygenerowanej produkcji i absorpcji ruchowej rejonów."
+    },
+    {
+      "front": "Czym zajmuje się trzeci etap czterostadiowego modelu ruchu (podział zadań przewozowych)?",
+      "back": "Określeniem udziału poszczególnych środków transportu (np. samochód osobowy, transport zbiorowy, rower, pieszo) w realizacji wygenerowanych podróży."
+    },
+    {
+      "front": "Na czym polega czwarty etap czterostadiowego modelu ruchu (przypisanie ruchu do sieci)?",
+      "back": "Wyznaczeniu konkretnych tras przejazdu w sieci drogowej lub szynowej i ustaleniu obciążenia poszczególnych odcinków infrastruktury."
+    },
+    {
+      "front": "Co w analizach transportowych oznacza pojęcie Motywacja podróży?",
+      "back": "Cel, dla którego dana podróż jest realizowana (np. Dom – Praca, Dom – Nauka, Dom – Zakupy)."
+    },
+    {
+      "front": "Czym różni się podróż obligatoryjna od podróży fakultatywnej?",
+      "back": "Podróż obligatoryjna jest wymuszona stałym obowiązkiem (dojazd do pracy lub szkoły), a fakultatywna zależy od swobodnej decyzji (rekreacja, zakupy)."
+    },
+    {
+      "front": "Co definiuje podróż wewnętrzną w analizowanym obszarze transportowym?",
+      "back": "Podróż, której zarówno punkt początkowy, jak i punkt końcowy znajdują się wewnątrz granic analizowanego obszaru."
+    },
+    {
+      "front": "Jaka jest cecha charakterystyczna podróży tranzytowej?",
+      "back": "Początek i koniec podróży znajdują się poza granicami danego obszaru, lecz trasa przejazdu przebiega przez ten obszar."
+    },
+    {
+      "front": "Czym różni się podróż zewnętrzna-źródłowa od zewnętrznej-docelowej?",
+      "back": "Zewnętrzna-źródłowa rozpoczyna się wewnątrz obszaru i kończy poza nim, a zewnętrzna-docelowa rozpoczyna się poza obszarem i kończy wewnątrz."
+    },
+    {
+      "front": "Co określa pojęcie etap (przejście) w ramach jednej podróży?",
+      "back": "Jednorodną część podróży pokonywaną bez przesiadki za pomocą jednego środka transportu lub pieszo."
+    },
+    {
+      "front": "Jakie są główne czynniki wpływające na poziom generacji ruchu w rejonie mieszkaniowym?",
+      "back": "Liczba mieszkańców, struktura wiekowa, wskaźnik motoryzacji oraz poziom dochodów gospodarstw domowych."
+    },
+    {
+      "front": "Jakie zmienne najsilniej determinują atrakcyjność (absorpcję) rejonu dla motywacji Dom – Praca?",
+      "back": "Liczba miejsc pracy i stanowisk zatrudnienia zlokalizowanych w danym rejonie."
+    },
+    {
+      "front": "Co oznacza pojęcie opór przestrzeni w modelowaniu transportowym?",
+      "back": "Impedancję podróży reprezentowaną przez odległość, czas przejazdu, koszty finansowe lub ich kombinację (tzw. uogólniony koszt podróży)."
+    },
+    {
+      "front": "W jaki sposób prędkość miarodajna klas technicznych dróg wpływa na macierz czasów przejazdu?",
+      "back": "Wyższa klasa drogi i wyższa prędkość miarodajna skracają czas podróży między węzłami, zmniejszając opór przestrzeni."
+    },
+    {
+      "front": "Dlaczego zbiornikowce oceaniczne projektuje się z podwójnym poszyciem kadłuba?",
+      "back": "Podwójne poszycie zapobiega wyciekowi niebezpiecznych ładunków płynnych (np. ropy naftowej) do środowiska w przypadku uszkodzenia kadłuba zewnętrznego."
+    },
+    {
+      "front": "Jaka cecha konstrukcyjna kontenerowców ułatwia stabilne rozmieszczenie kontenerów w ładowniach?",
+      "back": "Obecność komórek z prowadnicami pionowymi, które uniemożliwiają przesuwanie się kontenerów podczas rejsu."
+    },
+    {
+      "front": "Czym charakteryzują się statki masowe (masowce) w żegludze wodnej?",
+      "back": "Posiadają jednolite, wielkie ładownie otwarte od góry, przeznaczone do zasypowego przewozu ładunków sypkich (np. węgla, rudy, ziarna)."
+    },
+    {
+      "front": "Dlaczego podczas sztormu statki morskie starają się opuścić rejon przybrzeżny i odpłynąć na otwarte morze?",
+      "back": "Wysokość i siła fal sztormowych oraz tsunami gwałtownie rosną w miarę zbliżania się do płytkiego brzegu."
+    },
+    {
+      "front": "Jak w analizie sieciowej definiuje się przepustowość odcinka sieci transportowej?",
+      "back": "Maksymalną liczbę pojazdów lub osób, która może przemieścić się przez dany przekrój drogi w określonej jednostce czasu w danych warunkach."
+    },
+    {
+      "front": "Co opisuje funkcja opóźnienia (efekt kongestii) na odcinku sieci drogowej?",
+      "back": "Zwiększenie czasu przejazdu na odcinku w wyniku wzrostu natężenia ruchu i zbliżania się do granicy przepustowości."
+    },
+    {
+      "front": "Czym jest podróż łączona (multimodalna)?",
+      "back": "Przewóz lub podróż realizowana z wykorzystaniem co najmniej dwóch różnych gałęzi transportu na jednej trasie."
+    },
+    {
+      "front": "Jaka jest rola centrum przesiadkowego (Park & Ride) w miejskim systemie transportowym?",
+      "back": "Umożliwia zmianę indywidualnego środka transportu (samochodu, roweru) na transport zbiorowy na obrzeżach strefy centralnej."
+    },
+    {
+      "front": "Czym różni się transport przesyłowy od pozostałych gałęzi transportu lądowego?",
+      "back": "Transport przesyłowy nie wykorzystuje pojazdów; przemieszczanie ładunku (płynów, gazów) odbywa się wewnątrz stacjonarnej sieci rurociągów pod ciśnieniem."
+    },
+    {
+      "front": "Co to jest uogólniony koszt podróży?",
+      "back": "Liniowa kombinacja opłat bezpośrednich (bilety, paliwo) oraz wycenionego finansowo czasu podróży, oczekiwania i dojścia do przystanku."
+    },
+    {
+      "front": "Jak w modelowaniu transportowym definiuje się wskaźnik motoryzacji?",
+      "back": "Liczbę samochodów osobowych przypadających na 1000 mieszkańców danego obszaru."
+    },
+    {
+      "front": "Dlaczego w modelowaniu rozkładu przestrzennego stosuje się funkcję potęgową oporu $d_{ij}^{-\\alpha}$?",
+      "back": "Wykładnik $\\alpha$ odzwierciedla spadek skłonności do odbywania podróży wraz ze wzrostem odległości lub czasu."
+    },
+    {
+      "front": "Co mierzy wskaźnik Dostępności Transportowej obszaru?",
+      "back": "Łatwość, z jaką z danego punktu można dotrzeć do celów podróży (miejsc pracy, usług) przy użyciu istniejącej sieci transportowej."
+    },
+    {
+      "front": "Na poniższym schemacie przedstawiono relacje w systemie transportowym. Jak zdefiniowano element Zapotrzebowanie (Demand)?\n[image: null]",
+      "back": "Popyt na przewóz pasażerów, towarów i informacji wynikający z przestrzennego rozmieszczenia aktywności społeczno-gospodarczych."
+    },
+    {
+      "front": "Jakie są trzy główne obiekty przepływu przemieszczające się w sieciach transportowych?",
+      "back": "Pasażerowie (osoby), towary/ładunki (fracht) oraz informacje."
+    },
+    {
+      "front": "Czym w teorii grafów i sieci transportowych różni się węzeł początkowy od węzła docelowego?",
+      "back": "Węzeł początkowy (źródło) generuje strumień ruchu, a węzeł docelowy (ujście) go absorbuje."
+    },
+    {
+      "front": "Na czym polega zasada pierwszej równowagi Wardropa przy przypisaniu ruchu do sieci?",
+      "back": "Czas podróży na wszystkich wykorzystywanych trasach między daną parą rejonów jest równy i mniejszy niż czas przejazdu jakąkolwiek trasa niewykorzystywaną."
+    },
+    {
+      "front": "Jak w sieci transportowej definiuje się ścieżkę (trasę) przewozu?",
+      "back": "Uporządkowany ciąg połączeń (łączy) i węzłów łączący punkt początkowy z docelowym."
+    },
+    {
+      "front": "Co jest podstawowym warunkiem sprawności węzła integracyjnego w miejskim systemie transportowym?",
+      "back": "Minimalizacja czasu przesiadki oraz dogodne, bezkolizyjne ciągi piesze między peronami i przystankami."
+    },
+    {
+      "front": "Dlaczego badania ankietowe zachowań transportowych mieszkańców są niezbędne w modelowaniu ruchu?",
+      "back": "Dostarczają empirycznych danych o współczynnikach generacji podróży, strukturze motywacji i podziale zadań przewozowych."
+    },
+    {
+      "front": "Czym różni się pojemność ładunkowa od ładowności dopuszczalnej pojazdu?",
+      "back": "Pojemność określa maksymalną objętość przestrzeni ładunkowej, a ładowność dopuszczalna określa maksymalną masę ładunku."
+    }
+  ]
+}

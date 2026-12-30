@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "title": "Struktura, defekty i właściwości materiałów",
+  "topic": "struktura-i-wlasciwosci",
+  "cards": [
+    {
+      "front": "Jak brzmi techniczna definicja materiału?",
+      "back": "Materiał to tworzywo lub substancja o określonych właściwościach, stosowana do wytwarzania wyrobów codziennego użytku, maszyn, narzędzi lub preparatów."
+    },
+    {
+      "front": "Podaj cztery główne kryteria podziału materiałów stosowane w inżynierii materiałowej.",
+      "back": "1. Skład chemiczny\n2. Struktura (budowa wewnętrzna)\n3. Zastosowanie (przeznaczenie)\n4. Proces wytwarzania (pochodzenie)"
+    },
+    {
+      "front": "Na jakie grupy dzielą się materiały ze względu na pochodzenie i proces wytwarzania?",
+      "back": "• Materiały naturalne – występują w przyrodzie i wymagają jedynie nadania kształtu (np. drewno, skały).\n• Materiały inżynierskie (sztuczne) – nie występują w naturze, wymagają złożonych procesów wytwórczych z użyciem surowców naturalnych."
+    },
+    {
+      "front": "Jakie są główne różnice w właściwościach między metalami a niemetalami według podziału na podstawie składu chemicznego?",
+      "back": "• Metale: zwykle ciała stałe, połyskliwe, plastyczne, dobre przewodniki ciepła i elektryczności, nieprzezroczyste, tworzą stopy.\n• Niemetale: występują we wszystkich stanach skupienia, matowe, kruche, izolatory, przezroczyste lub nieprzezroczyste, tworzą związki chemiczne."
+    },
+    {
+      "front": "Na jakie dwa typy dzielą się materiały ze względu na poziom uporządkowania ich struktury wewnętrznej?",
+      "back": "• Ciała krystaliczne – o regularnym, okresowo powtarzalnym ułożeniu atomów w przestrzeni.\n• Ciała amorficzne (bezpostaciowe) – o nieuporządkowanym, chaotycznym ułożeniu atomów (np. szkło)."
+    },
+    {
+      "front": "Jakie wyróżnia się trzy kategorie materiałów ze względu na ich zastosowanie techniczne?",
+      "back": "1. Materiały konstrukcyjne – do budowy maszyn, pojazdów i konstrukcji.\n2. Materiały narzędziowe – do wytwarzania narzędzi i elementów skrawających.\n3. Materiały funkcjonalne – przeznaczone do wyrobów o specjalnych właściwościach (np. biomedycznych, magnetycznych, elektrycznych)."
+    },
+    {
+      "front": "Wymień 4 podstawowe grupy materiałów inżynierskich wyodrębnione ze względu na budowę i właściwości.",
+      "back": "1. Metale i ich stopy\n2. Ceramika i szkło\n3. Polimery (tworzywa sztuczne)\n4. Materiały kompozytowe (kompozyty)"
+    },
+    {
+      "front": "[image: null]\nWskazany diagram przedstawia cztery główne grupy materiałów inżynierskich. Która z tych grup powstaje z połączenia pozostałych trzech?",
+      "back": "Materiały kompozytowe (kompozyty) – powstają poprzez połączenie co najmniej dwóch różnych materiałów nienależących do tej samej fazy (np. polimeru z ceramiką lub metalu z włóknami)."
+    },
+    {
+      "front": "Jaka jest definicja stopu metalu?",
+      "back": "Stop to tworzywo składające się z metalu stanowiącego osnowę, do którego wprowadzono co najmniej jeden pierwiastek (metal lub niemetal) w celu korzystnej zmiany jego właściwości."
+    },
+    {
+      "front": "Co decyduje o bardzo dobrym przewodnictwie elektrycznym i cieplnym metali?",
+      "back": "Wiązanie metaliczne, w którym nieliczne elektrony walencyjne swobodnie przemieszczają się w całej objętości materiału, tworząc tzw. gaz elektronowy."
+    },
+    {
+      "front": "Który spośród metali jako jedyny wykazuje pełną stabilność chemiczną i nie ulega korozji w warunkach otoczenia?",
+      "back": "Złoto (Au)"
+    },
+    {
+      "front": "Czym różni się stal od staliwa pod względem technologii wykonania?",
+      "back": "• Stal to stop żelaza z węglem przeznaczony do przeróbki plastycznej (np. walcowanie, kucie).\n• Staliwo to stop żelaza z węglem przeznaczony bezpośrednio do wykonywania odlewów (stop odlewniczy)."
+    },
+    {
+      "front": "Jak wzrost zawartości węgla wpływa na właściwości mechaniczne stali i staliwa?",
+      "back": "Wzrost zawartości węgla zwiększa właściwości wytrzymałościowe (wytrzymałość na rozciąganie $R_m$, granicę plastyczności $R_e$ oraz twardość), ale jednocześnie zmniejsza właściwości plastyczne (wydłużenie $A$, przewężenie $Z$) oraz udarność ($KCU$)."
+    },
+    {
+      "front": "Z jakich związków chemicznych i wiązań zbudowane są materiały ceramiczne?",
+      "back": "Materiały ceramiczne stanowią połączenia metali z niemetalami (np. tlenki $\\text{Al}_2\\text{O}_3$, węgliki, azotki) powiązane silnymi i sztywnymi wiązaniami jonowymi oraz kowalencyjnymi."
+    },
+    {
+      "front": "Wymień najważniejsze zalety oraz główną wadę materiałów ceramicznych.",
+      "back": "• Zalety: wysoka temperatura topnienia (żaroodporność), wysoka twardość, wysoka wytrzymałość na ściskanie, odporność chemiczna/korozyjna, świetna izolacyjność.\n• Główna wada: duża kruchość i niska wytrzymałość na rozciąganie."
+    },
+    {
+      "front": "Podaj trzy przykłady zaawansowanych zastosowań ceramiki inżynierskiej.",
+      "back": "1. Płytki osłon termicznych promów kosmicznych i elementy turbin.\n2. Wykładziny ogniotrwałe pieców przemysłowych i kadzi.\n3. Narzędzia i płytki skrawające, endoprotezy medyczne oraz izolatory elektrotechniczne."
+    },
+    {
+      "front": "Jaka jest różnica pojęciowa między czystym polimerem a tworzywem sztucznym?",
+      "back": "Polimer to czysty związek wielkocząsteczkowy. Tworzywo sztuczne to produkt gotowy – polimer zmieszany z dodatkami takimi jak napełniacze, plastyfikatory, utwardzacze, stabilizatory lub środki barwiące."
+    },
+    {
+      "front": "Jak zbudowane są cząsteczki polimerów i jakie wiązania występują w ich strukturze?",
+      "back": "Polimery składają się z długich łańcuchów węglowych. Wewnątrz łańcucha występują silne wiązania kowalencyjne, a między sąsiednimi łańcuchami występują słabe wiązania wtórne (van der Waalsa)."
+    },
+    {
+      "front": "Ze względu na właściwości przetwórcze i strukturę, plastomery dzielimy na termoplasty i duroplasty. Czym się różnią?",
+      "back": "• Termoplasty: polimery o strukturze liniowej/rozgałęzionej; podgrzane miękną i topią się, co pozwala na ich wielokrotne formowanie.\n• Duroplasty (termoutwardzalne): polimery gęsto usieciowane przestrzennie; po utwardzeniu są twarde, nietopliwe i nie da się ich ponowne stopić."
+    },
+    {
+      "front": "Czym charakteryzuje się grupa polimerów zwana elastomerami?",
+      "back": "Elastomery (np. gumy) to polimery zdolne do wywoływania bardzo dużych odkształceń sprężystych pod wpływem niewielkich sił oraz szybkiego powrotu do pierwotnego kształtu po odciążeniu."
+    },
+    {
+      "front": "Wymień najważniejsze zalety i ograniczenia polimerów jako materiałów inżynierskich.",
+      "back": "• Zalety: niska gęstość (lekkość), odporność chemiczna, dobra izolacyjność elektryczna i cieplna, łatwość i niski koszt formowania.\n• Ograniczenia: niska wytrzymałość mechaniczna i sztywność, niska temperatura użytkowania i topnienia, trudny recykling."
+    },
+    {
+      "front": "Z jakich dwóch podstawowych składników składa się materiał kompozytowy?",
+      "back": "1. Osnowa (faza ciągła) – łączy całość, chroni zbrojenie i przekazuje na nie obciążenia zewnętrzne.\n2. Zbrojenie (faza rozproszona) – przenosi główne obciążenia mechaniczne, zapewniając wzmocnienie (np. włókna, cząstki)."
+    },
+    {
+      "front": "Na czym polega efekt synergizmu w materiałach kompozytowych?",
+      "back": "Efekt synergizmu polega na tym, że połączone składniki kompozytu wykazują wypadkowy zespół właściwości znacznie korzystniejszy niż każdy ze składników osobno oraz lepszy niż wynikający z ich prostego sumowania."
+    },
+    {
+      "front": "Ile głównych grup kompozytów można utworzyć, łącząc trzy podstawowe materiały inżynierskie (metal, ceramikę, polimer) w roli osnowy i zbrojenia?",
+      "back": "9 grup kompozytów (wynikających z kombinacji 3 rodzajów osnów $\\times$ 3 rodzajów zbrojenia)."
+    },
+    {
+      "front": "Podaj przykłady zastosowań materiałów kompozytowych w technice.",
+      "back": "• Lotnictwo i kosmonautyka (elementy kadłubów, skrzydeł – włókna węglowe).\n• Budownictwo (beton, żelbet, kompozytowe deski wykończeniowe).\n• Stomatologia (wypełnienia światłoutwardzalne).\n• Sprzęt sportowy (ramy rowerowe, narty, rakiety)."
+    },
+    {
+      "front": "Co to jest sieć przestrzenna w krystalografii?",
+      "back": "Sieć przestrzenna to geometryczny model regularnego, okresowo powtarzalnego ułożenia atomów, jonów lub cząsteczek w trójwymiarowej przestrzeni kryształu."
+    },
+    {
+      "front": "Zdefiniuj pojęcia: węzły sieciowe, proste sieciowe oraz płaszczyzny sieciowe.",
+      "back": "• Węzły sieciowe – punkty w przestrzeni odpowiadające położeniom atomów/jonów.\n• Proste (kierunki) sieciowe – linie przechodzące przez węzły sieciowe.\n• Płaszczyzny sieciowe – płaszczyzny wyznaczone przez węzły sieciowe."
+    },
+    {
+      "front": "[image: null]\nNa podstawie zamieszczonego rysunku podaj definicję komórki elementarnej oraz opisz jej parametry sieciowe.",
+      "back": "Komórka elementarna to najmniejszy powtarzalny fragment sieci, który odtwarza całą strukturę krystaliczną przez przesunięcie translacyjne. Opisują ją 3 długości krawędzi ($a, b, c$) wzdłuż osi $x, y, z$ oraz 3 kąty między nimi: $\\alpha$ (między $b$ i $c$), $\\beta$ (między $a$ i $c$) i $\\gamma$ (między $a$ i $b$)."
+    },
+    {
+      "front": "Ile wyróżnia się układów krystalograficznych oraz ile typów sieci przestrzennych Bravais'ego one tworzą?",
+      "back": "Wyróżnia się 7 układów krystalograficznych, które tworzą łącznie 14 typów sieci przestrzennych Bravais'ego."
+    },
+    {
+      "front": "[image: null]\nOmawiane na rysunku 14 typów sieci Bravais'ego różni się sposobem centrowania komórki. Jakie są 4 symbole i nazwy typów centrowania komórek?",
+      "back": "1. $P$ – prymitywna (atomy tylko w narożach)\n2. $C$ – centrowana na podstawach (atomy w narożach i na dwóch przeciwległych podstawach)\n3. $I$ – przestrzennie centrowana (atomy w narożach i jeden w środku komórki)\n4. $F$ – ściennie centrowana (atomy w narożach i w środkach wszystkich ścian)"
+    },
+    {
+      "front": "Podaj zależności parametrów komórki elementarnej ($a, b, c$ oraz $\\alpha, \\beta, \n\\gamma$) dla układu regularnego.",
+      "back": "$a = b = c$ oraz $\\alpha = \\beta = \\gamma = 90^\\circ$"
+    },
+    {
+      "front": "Podaj zależności parametrów komórki elementarnej dla układu tetragonalnego.",
+      "back": "$a = b \\neq c$ oraz $\\alpha = \\beta = \\gamma = 90^\\circ$"
+    },
+    {
+      "front": "Podaj zależności parametrów komórki elementarnej dla układu rombowego.",
+      "back": "$a \\neq b \\neq c$ oraz $\\alpha = \\beta = \\gamma = 90^\\circ$"
+    },
+    {
+      "front": "Podaj zależności parametrów komórki elementarnej dla układu heksagonalnego.",
+      "back": "$a = b \\neq c$ oraz $\\alpha = \\beta = 90^\\circ, \\gamma = 120^\\circ$"
+    },
+    {
+      "front": "Wymień trzy główne, gęsto upakowane struktury krystaliczne, w których krystalizuje większość metali.",
+      "back": "1. A1 / RSC / FCC – regularna ściennie centrowana\n2. A2 / RPC / BCC – regularna przestrzennie centrowana\n3. A3 / HZ / HCP – heksagonalna zwarta"
+    },
+    {
+      "front": "Charakterystyka struktury krystalicznej A1 (RSC / FCC): gdzie leżą atomy i podaj przykłady metali.",
+      "back": "• Ułożenie atomów: w narożach sześcianu oraz w środkach wszystkich jego ścian.\n• Przykłady: $\\text{Cu, Al, Au, Ag, Fe}_\\gamma$ (austenit)."
+    },
+    {
+      "front": "Charakterystyka struktury krystalicznej A2 (RPC / BCC): gdzie leżą atomy i podaj przykłady metali.",
+      "back": "• Ułożenie atomów: w narożach sześcianu oraz jeden atom dokładnie w środku komórki elementarnej.\n• Przykłady: $\\text{Fe}_\\alpha$ (ferryt), $\\text{Cr, W, Mo, V}$."
+    },
+    {
+      "front": "Charakterystyka struktury krystalicznej A3 (HZ / HCP): opis geometrii i przykłady metali.",
+      "back": "• Ułożenie atomów: w narożach i środkach podstaw graniastosłupa o podstawie sześciokątnej oraz 3 atomy w płaszczyźnie środkowej.\n• Przykłady: $\\text{Mg, Zn, Ti, Cd}$."
+    },
+    {
+      "front": "Do czego służą wskaźniki Millera w krystalografii oraz w jakich nawiasach zapisuje się kierunki i płaszczyzny?",
+      "back": "Wskaźniki Millera służą do jednoznacznego określania położeń elementów w komórce elementarnej za pomocą liczb całkowitych.\n• Kierunki sieciowe: w nawiasach kwadratowych $[uvw]$\n• Płaszczyzny sieciowe: w nawiasach okrągłych $(hkl)$"
+    },
+    {
+      "front": "Jak wyznacza się wskaźniki Millera $(hkl)$ dla płaszczyzny sieciowej?",
+      "back": "Wyznacza się je obliczając odwrotności odcinków odcinanych przez płaszczyznę na osiach układu współrzędnych ($x, y, z$), a następnie sprowadzając je do najmniejszych wspólnych liczb całkowitych."
+    },
+    {
+      "front": "Czym są defekty struktury krystalicznej?",
+      "back": "Defekty to wszelkie odstępstwa i zaburzenia w idealnym, regularnym ułożeniu atomów lub jonów w sieci krystalicznej."
+    },
+    {
+      "front": "Czy obecność defektów w krysztale oznacza, że materiał jest wadliwy i bezużyteczny?",
+      "back": "Nie. Idealne kryształy zdarzają się rzadko, a defekty są niezbędne – warunkują kluczowe właściwości materiałów, takie jak plastyczność metali czy przewodnictwo półprzewodników, i często wprowadza się je celowo."
+    },
+    {
+      "front": "Wymień 4 grupy defektów struktury krystalicznej wyróżnione ze względu na ich wymiar geometryczny.",
+      "back": "1. Punktowe (0-wymiarowe)\n2. Liniowe (1-wymiarowe)\n3. Powierzchniowe (2-wymiarowe)\n4. Objętościowe (3-wymiarowe)"
+    },
+    {
+      "front": "Wymień podstawowe rodzaje defektów punktowych (0D).",
+      "back": "• Wakanse (wolne, nieobsadzone węzły sieciowe)\n• Atomy międzywęzłowe (atom rodzimy w luce sieciowej)\n• Obce atomy domieszek/zanieczyszczeń (w węzłach lub pozycjach międzywęzłowych)"
+    },
+    {
+      "front": "Czym jest wakans (wakancja) i jaki czynnik wpływa na jego stężenie?",
+      "back": "Wakans to puste, nieobsadzone położenie atomowe w sieci. Powstaje głównie na skutek drgań cieplnych atomów, a jego równowagowe stężenie rośnie wykładniczo ze wzrostem temperatury."
+    },
+    {
+      "front": "[image: null]\nCo dzieje się z siecią krystaliczną wokół pojedynczego wakansu przedstawionego na rysunku?",
+      "back": "Obecność wakansu powoduje lokalne odkształcenie sieci przestrzennej w postaci kontrakcji (zapadania/ściągania sąsiednich atomów do wewnątrz pustego miejsca)."
+    },
+    {
+      "front": "Na czym polega mechanizm powstawania defektu Schottky'ego?",
+      "back": "Defekt Schottky'ego powstaje, gdy atom w wyniku drgań cieplnych opuszcza swój węzeł we wnętrzu kryształu i przemieszcza się na jego powierzchnię, pozostawiając we wnętrzu wakans."
+    },
+    {
+      "front": "Na czym polega mechanizm powstawania defektu Frenkla?",
+      "back": "Defekt Frenkla polega na przeskoku atomu z właściwego węzła sieci w pobliską lukę międzywęzłową, co tworzy sprzężoną parę: wakans + atom międzywęzłowy."
+    },
+    {
+      "front": "Wymień główne typy defektów liniowych (1D).",
+      "back": "• Dyslokacje krawędziowe\n• Dyslokacje śrubowe\n• Dyslokacje mieszane\n• Dysklinacje"
+    },
+    {
+      "front": "Jaka jest budowa dyslokacji krawędziowej?",
+      "back": "Dyslokacja krawędziowa tworzy się na krawędzi dodatkowo wciśniętej, niekompletnej półpłaszczyzny atomowej w sieci krystalicznej."
+    },
+    {
+      "front": "Jaka jest budowa dyslokacji śrubowej?",
+      "back": "Dyslokacja śrubowa polega na skręceniu płaszczyzn krystalicznych wokół linii dyslokacji, tworząc helikalną strukturę przypominającą gwint śruby."
+    },
+    {
+      "front": "Dlaczego dyslokacje są najważniejszymi defektami z punktu widzenia właściwości mechanicznych metali?",
+      "back": "Ponieważ poślizgowy ruch dyslokacji umożliwia odkształcenie plastyczne metali. Bez dyslokacji metale byłyby niezwykle twarde, ale kruche jak szkło."
+    },
+    {
+      "front": "Wymień przykłady defektów powierzchniowych (2D).",
+      "back": "• Granice ziaren (obszary styku krystalitów o różnej orientacji)\n• Granice bliźniacze\n• Błędy ułożenia płaszczyzn krystalicznych\n• Powierzchnia zewnętrzna kryształu"
+    },
+    {
+      "front": "Czym są defekty objętościowe (3D) i podaj ich przykłady?",
+      "back": "Defekty objętościowe to trójwymiarowe zaburzenia ciągłości materiału wywoływane błędami technologicznymi lub obróbką. Przykłady: pory, szczeliny, pęknięcia, duże skupiska wtrąceń obcych faz."
+    },
+    {
+      "front": "Jak mikropory i szczeliny (defekty objętościowe) wpływają na zachowanie ceramiki?",
+      "back": "Działają jako karby i koncentratory naprężeń, drastycznie obniżając wytrzymałość na rozciąganie oraz wywołując nagłe pękanie kruche."
+    },
+    {
+      "front": "Jaka jest istota powstawania wiązania chemicznego?",
+      "back": "Wiązanie chemiczne powstaje w wyniku równoważenia sił przyciągania (między elektronami walencyjnymi a rdzeniami) oraz odpychania (jąder), przy dążeniu atomów do uzyskania trwałej (np. 8-elektronowej) konfiguracji zewnętrznej powłoki."
+    },
+    {
+      "front": "Wymień wiązania pierwotne (silne) oraz podaj ich charakterystyczny zakres temperatur rozrywania.",
+      "back": "Wiązania pierwotne: jonowe, kowalencyjne (atomowe) i metaliczne. Rozrywają się w wysokich temperaturach: od $1000\\text{ K}$ do $5000\\text{ K}$."
+    },
+    {
+      "front": "Wymień wiązania wtórne (słabe) oraz podaj ich charakterystyczny zakres temperatur rozrywania.",
+      "back": "Wiązania wtórne: van der Waalsa oraz wodorowe. Rozrywają się w niskich temperaturach: od $100\\text{ K}$ do $500\\text{ K}$."
+    },
+    {
+      "front": "Opisz mechanizm wiązania jonowego.",
+      "back": "Występuje między atomami o dużej różnicy elektroujemności. Jeden atom oddaje elektrony walencyjne (tworząc kation), a drugi je przejmuje (tworząc anion). Jony przyciągają się siłami elektrostatycznymi (np. $\\text{NaCl}$)."
+    },
+    {
+      "front": "[image: null]\nJaki rodzaj wiązania pierwotnego przedstawiono na rysunku i czym się on charakteryzuje?",
+      "back": "Wiązanie kowalencyjne (atomowe). Polega na uwspólnianiu par elektronowych między atomami o zbliżonej elektroujemności. Jest wiązaniem bardzo silnym, sztywnym i ukierunkowanym w przestrzeni."
+    },
+    {
+      "front": "Opisz mechanizm wiązania metalicznego.",
+      "back": "Występuje w metalach, które łatwo oddają elektrony walencyjne. Dodatnie rdzenie atomowe tworzą sieć krystaliczną zanurzoną w swobodnie poruszającym się, ujemnym „gazie elektronowym”."
+    },
+    {
+      "front": "Czym różnią się siły van der Waalsa od wiązań wodorowych?",
+      "back": "• Van der Waalsa: wynikają ze słabego przyciągania elektrostatycznego trwałych lub chwilowych dipoli w cząsteczkach.\n• Wodorowe: najsilniejsze wiązanie wtórne, powstaje gdy wodór związany z wysoce elektroujemnym atomem ($\\text{F, O, N}$) przyciąga ujemny koniec sąsiedniej cząsteczki."
+    },
+    {
+      "front": "Jak obecność wiązań wtórnych wpływa na właściwości polimerów?",
+      "back": "Wiązania wtórne łączące sąsiednie łańcuchy ulegają łatwemu zerwaniu pod wpływem ciepła, co odpowiada za niską temperaturę topnienia, mniejszą wytrzymałość oraz niską sztywność polimerów."
+    },
+    {
+      "front": "Wymień 5 głównych czynników kształtujących właściwości materiałów inżynierskich.",
+      "back": "1. Skład chemiczny\n2. Struktura (budowa wewnętrzna)\n3. Rodzaj wiązań chemicznych\n4. Defekty struktury krystalicznej\n5. Proces technologiczny i warunki pracy (np. temperatura)"
+    },
+    {
+      "front": "Na przykładzie allotropowych odmian węgla (diament i grafit) wyjaśnij, jak sama struktura wewnętrzna wpływa na właściwości materiału o identycznym składzie chemicznym.",
+      "back": "Zarówno diament, jak i grafit składają się w 100% z węgla. Diament posiada trójwymiarową, przestrzenną sieć wiązań kowalencyjnych, co czyni go najtwardszym minerałem. Grafit ma strukturę płaskich warstw ze słabymi wiązaniami wtórnymi między nimi, przez co jest miękki i śliski."
+    }
+  ]
+}

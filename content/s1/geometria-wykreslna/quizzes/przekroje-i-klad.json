@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "title": "Geometria wykreślna — quiz kontrolny",
+  "topic": "przekroje-i-klad",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "In Monge's two-view orthographic projection system with ground line $x_{12}$, consider a solid with vertices $P$ and $Q$. Their horizontal projections on $\\pi_1$ are $P'$ and $Q'$, where $P'$ is located further away from the ground line $x_{12}$ toward the bottom of the drawing sheet than $Q'$. When analyzing edge visibility in the vertical projection view ($\\pi_2$), how are $P$ and $Q$ positioned relative to the observer?",
+      "options": [
+        "$P$ is closer to the observer than $Q$, making features originating from $P$ visible in $\\pi_2$.",
+        "$Q$ is closer to the observer than $P$, making features originating from $Q$ visible in $\\pi_2$.",
+        "$P$ is higher in elevation than $Q$, ensuring it is visible in $\\pi_2$ regardless of distance from $x_{12}$.",
+        "Both $P$ and $Q$ are equally visible in $\\pi_2$ because horizontal position on $\\pi_1$ determines vertical visibility."
+      ],
+      "correctIndex": 0,
+      "explanation": "In Monge's projections, looking at the vertical plane $\\pi_2$ corresponds to an observer standing at the bottom of the horizontal projection sheet $\\pi_1$ looking toward $x_{12}$; points located further down from $x_{12}$ are closer to the observer."
+    },
+    {
+      "id": "q3",
+      "prompt": "Which of the following characteristics correctly describe a horizontally projecting plane $\\alpha$ in Monge's two-view orthographic projections?",
+      "options": [
+        "Its horizontal projection $\\alpha'$ collapses into a single straight line on $\\pi_1$.",
+        "Its vertical projection covers the entire projection plane $\\pi_2$, so no single trace line $\\alpha''$ is drawn.",
+        "Any point or line lying within plane $\\alpha$ has its first (horizontal) projection located directly on $\\alpha'$.",
+        "Its vertical projection $\\alpha''$ is always parallel to the ground line $x_{12}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Because the plane is perpendicular to the horizontal projection plane $\\pi_1$, viewing it from directly above projects its entire surface onto a single straight line."
+    },
+    {
+      "id": "q5",
+      "prompt": "In graded projections (rzuty cechowane), what is the geometric relationship between the contour lines (warstwice) of an inclined plane and its line of steepest slope ($l_\\alpha'$)?",
+      "options": [
+        "They intersect at right angles ($90^\\circ$) to each other on the projection plane.",
+        "They are parallel to each other across the entire projection plane.",
+        "They intersect at an angle equal to the plane's angle of inclination.",
+        "They coincide with each other along the principal trace of the plane."
+      ],
+      "correctIndex": 0,
+      "explanation": "By definition, the line of steepest slope indicates the maximum ascent direction on a plane, which is always perpendicular to horizontal contour lines."
+    },
+    {
+      "id": "q7",
+      "prompt": "According to standardized graphic guidelines in Monge's orthographic projections, which of the following drawing conventions are correct?",
+      "options": [
+        "The outer boundary contour (obrys zewnętrzny) of a solid in any projection view is always drawn as a thick continuous line.",
+        "Hidden edges of a solid are drawn using dashed (kreskowa) lines.",
+        "Projection ordinates (odnoszące) connecting corresponding projections of a point across $x_{12}$ are drawn as thin continuous lines.",
+        "All internal edges of a pyramid section are rendered as dashed lines regardless of observer orientation."
+      ],
+      "correctIndex": 0,
+      "explanation": "The outer boundary of a projected solid separates the object from its background and is fully visible from any projection perspective."
+    },
+    {
+      "id": "q9",
+      "prompt": "When introducing a third projection plane $\\pi_3$ with ground line $x_{13}$ to transform an inclined cutting plane $\\alpha$ into a projecting position, how must $x_{13}$ be oriented relative to plane $\\alpha$?",
+      "options": [
+        "$x_{13}$ must be drawn perpendicular to a horizontal line (poziomica) belonging to plane $\\alpha$.",
+        "$x_{13}$ must be drawn parallel to the line of steepest slope of plane $\\alpha$.",
+        "$x_{13}$ must be drawn at a $45^\\circ$ angle to the original ground line $x_{12}$.",
+        "$x_{13}$ must pass through the apex of the polyhedron being cut."
+      ],
+      "correctIndex": 0,
+      "explanation": "Drawing $x_{13}$ perpendicular to a horizontal line of plane $\\alpha$ makes that horizontal line project as a point in $\\pi_3$, causing the entire plane $\\alpha$ to project as a single straight line."
+    },
+    {
+      "id": "q11",
+      "prompt": "Which steps are involved in finding the piercing point of a straight line $m$ with a topographic terrain surface in graded projections?",
+      "options": [
+        "Pass an auxiliary plane $\\alpha$ through line $m$ by drawing its contour lines through points on $m$ having matching elevations.",
+        "Determine the intersection line (krawędź) between the auxiliary plane $\\alpha$ and the terrain surface by connecting points where same-elevation contour lines intersect.",
+        "Find the point where line $m$ intersects the constructed terrain-plane section curve.",
+        "Project line $m$ onto a vertical auxiliary plane $x_{12}$ to read the height directly off the elevation axis."
+      ],
+      "correctIndex": 0,
+      "explanation": "Constructing an auxiliary plane that contains line $m$ requires matching the contour elevations of $\\alpha$ to the exact elevation points along $m$."
+    }
+  ]
+}

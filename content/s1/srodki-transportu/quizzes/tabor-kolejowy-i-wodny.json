@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "title": "Środki transportu — quiz kontrolny",
+  "topic": "tabor-kolejowy-i-wodny",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Under international and national railway marking regulations, passenger car technical characteristics use specific letter-and-index conventions. If a passenger car is categorized as a specialized bar or conference coach, how is its technical characteristic lettering formatted regarding compartment count indicators?",
+      "options": [
+        "The superscript compartment count indicator is omitted entirely following the series designation.",
+        "A superscript compartment count indicator is mandatory immediately following the lowercase structural index.",
+        "A superscript compartment count indicator must be placed before the main capital series letter.",
+        "A standard non-superscript integer is appended at the end of the lowercase index string."
+      ],
+      "correctIndex": 0,
+      "explanation": "Regulations explicitly state that the compartment count superscript index immediately following the series letter is placed on standard passenger cars, but is specifically omitted for special-purpose cars such as bar, salon, conference, restaurant, or mail coaches."
+    },
+    {
+      "id": "q2",
+      "prompt": "Consider a standard railway wheelset running on a straight, level track in its centered position. According to standard wheel-rail interface geometry, what is the nominal lateral clearance between the wheel flange and the rail head, and where is this clearance measured?",
+      "options": [
+        "$5\\text{ mm}$, measured $10\\text{ mm}$ below the running circle level.",
+        "$10\\text{ mm}$, measured $5\\text{ mm}$ below the running circle level.",
+        "$5\\text{ mm}$, measured directly at the top contact point $A$ of the rail crown.",
+        "$10\\text{ mm}$, measured at the bottom base of the rail web."
+      ],
+      "correctIndex": 0,
+      "explanation": "On straight horizontal track with non-worn wheel and rail profiles, single-point tread contact occurs at point $A$, while lateral flange clearance is defined as $5\\text{ mm}$ measured $10\\text{ mm}$ below the running circle."
+    },
+    {
+      "id": "q3",
+      "prompt": "A railway operator is evaluating replacing traditional cast iron brake shoes with composite brake shoes across its freight fleet. Which of the following technical trade-offs accurately reflect the operational characteristics of composite brake shoes?",
+      "options": [
+        "Composite shoes dissipate significantly less thermal energy (~5%) than cast iron (~30–40%), transferring greater thermal loads to the wheel body.",
+        "Composite shoes eliminate high-frequency squealing during the final stage of braking and eliminate sparking.",
+        "Composite shoes provide superior wheel-cleaning action compared to cast iron, thereby improving wheel-rail adhesion in wet weather.",
+        "Composite shoes offer lower overall wear rates and higher abrasion resistance compared to cast iron."
+      ],
+      "correctIndex": 0,
+      "explanation": "Cast iron shoes conduct roughly 30–40% of generated heat away from the wheel, whereas composite materials conduct only about 5%, subjecting the steel wheel to increased thermal stress."
+    },
+    {
+      "id": "q6",
+      "prompt": "Under the European Agreement on Main Inland Waterways of International Importance (AGN), how are inland waterways primarily categorized and designated?",
+      "options": [
+        "Waterways of international importance are assigned the letter 'E' (Class IV and above), distinguishing them from regional or local routes.",
+        "Waterways are strictly divided into private industrial canals and public municipal rivers without international designations.",
+        "All navigable waterways are uniformly classified as Class I regardless of vessel tonnage or lock dimensions.",
+        "Waterways are categorized exclusively by maximum seasonal current velocity rather than vessel capacity or network significance."
+      ],
+      "correctIndex": 0,
+      "explanation": "The AGN framework establishes a standardized European network by designating main international arterial routes with the letter 'E' (Class IV or higher), separate from local or regional networks."
+    },
+    {
+      "id": "q7",
+      "prompt": "During electrodynamic (ED) braking in electric traction vehicles, traction motors operate in generator mode. What happens to the electrical energy in modern rolling stock equipped with energy recuperation when another train is accelerating nearby on the same catenary section?",
+      "options": [
+        "The generated electrical energy is fed back into the catenary network to power the adjacent vehicle, reducing net network energy consumption by up to ~30%.",
+        "The energy is automatically redirected to mechanical friction pads to increase stopping force.",
+        "The energy is permanently lost as radiant heat through roof-mounted braking resistors regardless of catenary receptivity.",
+        "The energy is stored exclusively in trackside grounding mats to prevent rail overvoltage."
+      ],
+      "correctIndex": 0,
+      "explanation": "Recuperative ED braking returns generated power to the overhead line; if a nearby consumer is drawing current, it absorbs this power, yielding overall energy savings up to ~30%."
+    },
+    {
+      "id": "q8",
+      "prompt": "When designing a commercial cargo vessel, naval architects must balance operational-project assumptions against technical-operational parameters. Which of the following factors fall under the category of operational-project assumptions (założenia eksploatacyjno-projektowe)?",
+      "options": [
+        "Vessel specialization and intended cargo batch size.",
+        "Area of operation (rejon pływania) and navigation restrictions.",
+        "Hull geometric dimensions ($L, B, T$) and deadweight capacity.",
+        "Operating costs and terminal/port infrastructure compatibility."
+      ],
+      "correctIndex": 0,
+      "explanation": "Specialization and cargo batch requirements are fundamental operational inputs defined during initial project planning."
+    },
+    {
+      "id": "q10",
+      "prompt": "What is the primary operational purpose of maintaining a minimum under-keel clearance (zapas wody pod stępką)—typically specified as at least $0.5\\text{ mm}$ (or $0.5\\text{ m}$) in regional navigation guidelines—when operating vessels in shallow or inland waterways?",
+      "options": [
+        "To prevent the vessel's hull from grounding or striking the riverbed due to dynamic squat effect, water level changes, or bed irregularities.",
+        "To ensure sufficient water flow to cool the main diesel engine radiators through side hull intakes.",
+        "To allow ballast water to be discharged directly underneath the keel during high-speed maneuvering.",
+        "To maintain maximum wave height generated behind the vessel for bank erosion control."
+      ],
+      "correctIndex": 0,
+      "explanation": "Under-keel clearance ensures a physical safety margin beneath the ship's bottom, preventing grounding caused by vessel hydrodynamic squat, wave motions, and bathymetric variations."
+    },
+    {
+      "id": "q12",
+      "prompt": "How does a standard pontoon (ponton) differ from a motor barge (barka motorowa) in inland water transport classification?",
+      "options": [
+        "A pontoon is a flat-bottomed vessel without its own propulsion system, whereas a motor barge possesses an internal power plant for self-propulsion.",
+        "A pontoon is equipped with an integrated hopper bottom for dumping mud, while a motor barge cannot carry bulk goods.",
+        "A pontoon is exclusively designed for passenger excursion routes, whereas a motor barge carries containerized liquid fuels.",
+        "A pontoon requires a deep V-shaped maritime hull profile, whereas a motor barge is strictly amphibious."
+      ],
+      "correctIndex": 0,
+      "explanation": "By definition, a motor barge has its own engine and propeller for independent movement, whereas a pontoon is a flat-bottomed non-self-propelled vessel moved by tugs or pushers."
+    }
+  ]
+}

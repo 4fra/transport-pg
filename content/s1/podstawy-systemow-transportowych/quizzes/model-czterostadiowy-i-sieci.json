@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "title": "Systemy transportowe — quiz kontrolny",
+  "topic": "model-czterostadiowy-i-sieci",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A regional traffic authority observes that during peak morning hours, travel times on a major arterial corridor increase exponentially even though the physical roadway capacity remains unchanged. According to transport supply and demand dynamics, which condition explains this sharp increase in travel time?",
+      "options": [
+        "Transport demand ($D$) exceeds transport supply ($S$), creating bottleneck congestion and delayed throughput.",
+        "Transport supply ($S$) exceeds transport demand ($D$), inducing latent traffic across feeder links.",
+        "The physical transport supply ($S$) dynamically decreases in direct proportion to peak traffic volume.",
+        "Potential demand completely transforms into facultative demand, increasing spatial travel impedance."
+      ],
+      "correctIndex": 0,
+      "explanation": "When travel demand exceeds available infrastructure capacity ($D > S$), vehicle queues form rapidly, leading to exponential delays and increased travel times."
+    },
+    {
+      "id": "q2",
+      "prompt": "A logistical analysis is conducted for an international freight network that connects sea routes with inland rail and highway systems. Which of the following statements correctly characterize the structural elements of this transport network?",
+      "options": [
+        "A seaport connecting maritime shipping lanes with land-based railway systems acts as a gateway.",
+        "Feeder lines collect freight volume from local origin nodes and direct it toward a central hub.",
+        "A network link represents a spatial point where production and consumption activities occur without physical infrastructure.",
+        "Network nodes function exclusively as local access points and cannot represent global logistics terminals."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gateways are specialized network nodes that bridge distinct transport modes or subsystems, serving as mandatory transition points."
+    },
+    {
+      "id": "q5",
+      "prompt": "Transport systems can be classified based on physical objects into carrier systems or network systems. How does this structural classification distinguish between transport system classes?",
+      "options": [
+        "Classifying by transport vehicles forms carrier system classes, whereas classifying by infrastructure networks forms transport network classes.",
+        "Classifying by vehicles forms suprastructure nodes, whereas classifying by infrastructure creates organizational subsystems.",
+        "Means of transport define the economic-legal subsystem, while physical networks define organizational rules.",
+        "Transport networks govern passenger systems, while means of transport govern freight systems exclusively."
+      ],
+      "correctIndex": 0,
+      "explanation": "Vehicular suprastructure defines modal carrier systems (road, rail, air, sea vehicles), while fixed physical infrastructure defines transport network classes."
+    },
+    {
+      "id": "q6",
+      "prompt": "A municipal planning agency is using the standard four-step travel demand model to evaluate the impact of a new residential development. Which of the following stages are core components of this forecasting model?",
+      "options": [
+        "Trip generation and absorption calculation for each zone based on land-use data.",
+        "Trip distribution to determine spatial destination choices between origin and destination pairs.",
+        "Traffic assignment to allocate calculated trips onto specific routes of the transport network.",
+        "Tariff standardization to convert environmental impacts into municipal tax credits."
+      ],
+      "correctIndex": 0,
+      "explanation": "Step 1 calculates the total number of trips produced by or attracted to each spatial zone using demographic and employment data."
+    },
+    {
+      "id": "q7",
+      "prompt": "A transportation operator coordinates internal employee schedules, manages inter-terminal operational rules with port authorities, and enforces state tariff regulations and taxation policies. Which option correctly maps these activities to transport subsystems?",
+      "options": [
+        "Tariffs, taxes, and legal frameworks form the economic-legal subsystem, while operational ties and cooperation rules form the organizational subsystem.",
+        "Financial rules and tariffs constitute the suprastructure subsystem, while workflow coordination forms the infrastructure subsystem.",
+        "Fiscal policies form the organizational subsystem, while operational cooperation rules form the economic-legal subsystem.",
+        "Tariff regulations form the physical network subsystem, while operational schedules form the fiscal subsystem."
+      ],
+      "correctIndex": 0,
+      "explanation": "The economic-legal subsystem encompasses financial rules, fiscal policies, and laws, whereas the organizational subsystem governs administrative ties and rules of operational cooperation."
+    },
+    {
+      "id": "q10",
+      "prompt": "Transport planners note that transport needs exhibit a high degree of spatial concentration during peak hours in major metropolitan centers. What fundamental characteristic of transport needs explains this phenomenon?",
+      "options": [
+        "Transport needs are derived needs stemming from the spatial separation of living, working, and social activities, causing trips to concentrate where land-use density is highest.",
+        "Transport supply is completely rigid, forcing human mobility needs to distribute uniformly across peripheral zones.",
+        "Transport needs represent primary biological drives that function independently of land-use patterns or economic activities.",
+        "Discretionary facultative trips displace obligatory commuting trips during peak hours in central business districts."
+      ],
+      "correctIndex": 0,
+      "explanation": "Because transport demand is secondary (derived from the desire to reach geographically separated socio-economic activities), high land-use density creates concentrated travel patterns."
+    },
+    {
+      "id": "q11",
+      "prompt": "Which of the following factors directly influence the modal split stage (Step 3) within a four-step travel demand forecasting model?",
+      "options": [
+        "The relative generalized travel time and monetary cost between private automobiles and public transit.",
+        "Traveler socio-economic characteristics, such as household income and private vehicle ownership rates.",
+        "The operational quality, service frequency, and comfort provided by competing transport options.",
+        "The spatial distribution of attraction potential calculated during trip generation."
+      ],
+      "correctIndex": 0,
+      "explanation": "Travelers select modes by comparing relative Generalized Travel Costs, including travel duration, waiting times, and fares or vehicle running costs."
+    }
+  ]
+}

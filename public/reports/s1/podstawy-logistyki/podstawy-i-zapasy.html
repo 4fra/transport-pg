@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Podstawy logistyki — Interaktywne kompendium akademickie</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-catchlight: inset 0 1px 0 rgba(223, 170, 91, 0.25);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Shared foundation tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: var(--primary);
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.55rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h1 em {
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 400;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p + p { margin-top: var(--space-md); }
+    strong { color: var(--on-surface); font-weight: 600; }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .muted-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Nocturne Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-lede {
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.58;
+    }
+
+    /* Chapter Jump Navigation */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .toc-link span.toc-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    /* Hero Key Figures Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-num {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.85rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Chapters */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      scroll-margin-top: var(--space-lg);
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 78ch;
+    }
+    .chapter-body-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chapter-body-wide {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Formula callout */
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-math {
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+    .formula-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-toggle.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Sliders and fields */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-val {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+    }
+    select { padding-right: var(--space-xl); }
+
+    /* Interactive Flow Diagram (Chapter 1) */
+    .chain-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .chain-node {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      min-height: 92px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chain-node:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .chain-node.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--brass-catchlight);
+    }
+    .chain-node-step {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+    }
+    .chain-node.active .chain-node-step { color: var(--primary); }
+    .chain-node-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+    .chain-arrow-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Comparison Cards (Chapter 2) */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      gap: var(--space-md);
+    }
+    .metric-row:last-child { border-bottom: none; }
+
+    /* ABC-XYZ Matrix (Chapter 3) */
+    .abc-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .matrix-axis-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      padding: var(--space-xs);
+      text-align: center;
+    }
+    .matrix-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 122px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-cell:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .matrix-cell.active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .matrix-cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+    }
+    .matrix-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .matrix-pct {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .sku-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .sku-chip {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .sku-chip.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover td { background: var(--surface-container); }
+    tr.row-selected td { background: var(--primary-container); }
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Chart containers */
+    .chart-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+      min-height: 320px;
+      height: 340px;
+    }
+    .chart-well-sm {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      position: relative;
+      min-height: 190px;
+      height: 200px;
+    }
+
+    /* MRP BOM Tree & Gantt (Chapter 5) */
+    .bom-levels {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bom-row {
+      display: grid;
+      grid-template-columns: 110px repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .bom-level-tag {
+      display: flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .bom-node {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bom-node-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .gantt-grid {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 145px repeat(10, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .gantt-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface);
+      padding-right: var(--space-xs);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gantt-cell {
+      height: 30px;
+      border-radius: 2px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .gantt-cell.active-order {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .gantt-cell.active-lead {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .gantt-cell.active-due {
+      background: var(--mint-tint);
+      border-color: var(--data-3);
+      color: var(--data-3);
+      font-weight: 600;
+    }
+
+    /* Reverse Logistics Bars (Chapter 7) */
+    .flow-bar-track {
+      height: 22px;
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+    .flow-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Collapsible Details */
+    details.academic-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.academic-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-xs) 0;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.academic-details[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container queries & Responsive */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .matrix-cell { min-height: 96px; padding: var(--space-xs); }
+    }
+
+    @media (max-width: 960px) {
+      .chapter-body-split,
+      .abc-workspace {
+        grid-template-columns: 1fr;
+      }
+      .chain-nodes {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .bom-row {
+        grid-template-columns: 1fr;
+      }
+      .gantt-row {
+        grid-template-columns: 95px repeat(10, minmax(0, 1fr));
+      }
+      .chart-well {
+        min-height: 270px;
+        height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-logistyki" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy logistyki</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Podstawy logistyki i zapasy</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">Podręcznik akademicki · Zarządzanie przepływami, zapasami i siecią dostaw</div>
+      <div>
+        <h1>Podstawy <em>logistyki</em> w ujęciu analitycznym</h1>
+        <p class="deck-brass" style="margin-top: var(--space-sm);">Od definicji łańcucha dostaw przez analizę ABC–XYZ, modele EOQ, ROP i MRP po logistykę zwrotną</p>
+      </div>
+      <p class="hero-lede">
+        Logistyka nie sprowadza się wyłącznie do transportu i składowania. Jest zintegrowanym systemem planowania, realizacji i kontroli przepływów materiałowych oraz informacyjnych, w którym każda decyzja — od wyboru dostawcy po politykę zwrotów — bezpośrednio kształtuje zamrożony kapitał, ciągłość produkcji i poziom obsługi klienta.
+      </p>
+
+      <div class="kpi-strip" aria-label="Kluczowe wskaźniki i punkty odniesienia">
+        <div class="kpi-card">
+          <span class="muted-label">Koncentracja wartości (ABC)</span>
+          <span class="kpi-num">78,1%</span>
+          <span class="kpi-note">obrotu generowane przez 6 z 20 indeksów grupy A w studium przypadków</span>
+        </div>
+        <div class="kpi-card">
+          <span class="muted-label">Optymalizacja partii (EOQ)</span>
+          <span class="kpi-num">−68,2%</span>
+          <span class="kpi-note">redukcji kosztów zapasów i zamawiania po przejściu na wielkość Wilsona</span>
+        </div>
+        <div class="kpi-card">
+          <span class="muted-label">Ryzyko popytu (AY + AZ)</span>
+          <span class="kpi-num">55,1%</span>
+          <span class="kpi-note">wartości sprzedaży skupione w pozycjach cennych, lecz niestabilnych</span>
+        </div>
+        <div class="kpi-card">
+          <span class="muted-label">Kanał zwrotny (e-commerce)</span>
+          <span class="kpi-num">~30%</span>
+          <span class="kpi-note">sprzedaży odzieżowej wraca i wymaga planowania na równi z dostawą</span>
+        </div>
+      </div>
+
+      <nav aria-label="Spis rozdziałów podręcznika">
+        <div class="muted-label" style="margin-bottom: var(--space-xs);">Struktura przewodnika — siedem powiązanych obszarów</div>
+        <div class="toc-grid">
+          <a class="toc-link" href="#rozdzial-1">
+            <span class="coord-label">Rozdział 01</span>
+            <span class="toc-title">Definicja logistyki i łańcuch dostaw</span>
+          </a>
+          <a class="toc-link" href="#rozdzial-2">
+            <span class="coord-label">Rozdział 02</span>
+            <span class="toc-title">Procesy zaopatrzenia i kapitał w drodze</span>
+          </a>
+          <a class="toc-link" href="#rozdzial-3">
+            <span class="coord-label">Rozdział 03</span>
+            <span class="toc-title">Zarządzanie zapasami: Analiza ABC–XYZ</span>
+          </a>
+          <a class="toc-link" href="#rozdzial-4">
+            <span class="coord-label">Rozdział 04</span>
+            <span class="toc-title">Model EOQ Wilsona, punkt ROP i zapas SS</span>
+          </a>
+          <a class="toc-link" href="#rozdzial-5">
+            <span class="coord-label">Rozdział 05</span>
+            <span class="toc-title">Metoda MRP i planowanie wsteczne</span>
+          </a>
+          <a class="toc-link" href="#rozdzial-6">
+            <span class="coord-label">Rozdział 06</span>
+            <span class="toc-title">Logistyka produkcji i koszty systemów</span>
+          </a>
+          <a class="toc-link" href="#rozdzial-7">
+            <span class="coord-label">Rozdział 07</span>
+            <span class="toc-title">Dystrybucja i logistyka zwrotna</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ROZDZIAŁ 1 -->
+    <section id="rozdzial-1" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział 01 · Istota i zakres logistyki</span>
+        <h2>Logistyka koordynuje przepływ dóbr i informacji od źródła surowca po konsumpcję</h2>
+      </div>
+
+      <div class="chapter-body-split">
+        <div class="prose-col">
+          <p>
+            W ujęciu procesowym <strong>logistyka</strong> jest częścią procesu łańcucha dostaw, która zajmuje się planowaniem, uruchamianiem (realizacją) oraz kontrolowaniem sprawnego i ekonomicznie efektywnego przepływu surowców, produkcji w toku, wyrobów gotowych, usług i powiązanych z nimi informacji — od miejsca pochodzenia do miejsca konsumpcji, w celu zaspokojenia wymagań klientów.
+          </p>
+          <p>
+            Wewnątrz przedsiębiorstwa logistyka integruje funkcje <strong>zaopatrzenia</strong>, <strong>produkcji i magazynowania</strong> oraz <strong>dystrybucji</strong>. Oznacza to ścisłą koordynację planów: plany sprzedaży muszą być bezpośrednio sprzężone z planami zakupu materiałów i harmonogramami dystrybucji.
+          </p>
+          <p>
+            Większość przedsiębiorstw nie działa jednak w izolacji, lecz stanowi ogniwo dłuższego <strong>łańcucha dostaw</strong>. Z perspektywy analitycznej logistykę można wręcz zdefiniować jako zarządzanie dwoma współistniejącymi kategoriami zasobów: <em>zapasami w magazynie</em> oraz <em>zapasami w drodze</em>, z naciskiem na ograniczanie zbędnych buforów na styku kolejnych ogniw.
+          </p>
+        </div>
+
+        <div class="panel" aria-label="Interaktywny schemat łańcucha dostaw">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="deck-brass">Interaktywny schemat · Kliknij ogniwo łańcucha</span>
+            <span class="badge">Przepływ materiałowy i informacyjny</span>
+          </div>
+
+          <div class="chain-arrow-bar" style="margin-bottom: var(--space-sm);">
+            <span>Strumień informacji: prognoza popytu, zamówienia, harmonogramy</span>
+            <span>&#8592; sprzężenie zwrotne</span>
+          </div>
+
+          <div class="chain-nodes" role="group" aria-label="Ogniwa łańcucha dostaw">
+            <button type="button" class="chain-node active" onclick="selectChainNode(0)" id="chain-btn-0">
+              <span class="chain-node-step">01 · ŹRÓDŁO</span>
+              <span class="chain-node-title">Dostawcy surowców</span>
+              <span class="muted-label" style="font-size: 0.7rem;">Punkt pochodzenia</span>
+            </button>
+            <button type="button" class="chain-node" onclick="selectChainNode(1)" id="chain-btn-1">
+              <span class="chain-node-step">02 · WEJŚCIE</span>
+              <span class="chain-node-title">Zaopatrzenie</span>
+              <span class="muted-label" style="font-size: 0.7rem;">Zakup i odbiór</span>
+            </button>
+            <button type="button" class="chain-node" onclick="selectChainNode(2)" id="chain-btn-2">
+              <span class="chain-node-step">03 · RDZEŃ</span>
+              <span class="chain-node-title">Produkcja i magazyn</span>
+              <span class="muted-label" style="font-size: 0.7rem;">Przetwarzanie</span>
+            </button>
+            <button type="button" class="chain-node" onclick="selectChainNode(3)" id="chain-btn-3">
+              <span class="chain-node-step">04 · WYJŚCIE</span>
+              <span class="chain-node-title">Dystrybucja</span>
+              <span class="muted-label" style="font-size: 0.7rem;">Sieć i DRP</span>
+            </button>
+            <button type="button" class="chain-node" onclick="selectChainNode(4)" id="chain-btn-4">
+              <span class="chain-node-step">05 · CEL</span>
+              <span class="chain-node-title">Klient i zwroty</span>
+              <span class="muted-label" style="font-size: 0.7rem;">Konsumpcja / odzysk</span>
+            </button>
+          </div>
+
+          <div class="chain-arrow-bar" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+            <span>Strumień fizyczny: surowce &#8594; produkcja w toku &#8594; wyroby gotowe</span>
+            <span>&#8594; kierunek dostaw</span>
+          </div>
+
+          <div class="observation-well" id="chain-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2 -->
+    <section id="rozdzial-2" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział 02 · Logistyka zaopatrzenia</span>
+        <h2>Procesy zaopatrzenia łączą opis zamówienia z kosztem transportu i kapitałem w drodze</h2>
+      </div>
+
+      <div class="chapter-body-split">
+        <div class="prose-col">
+          <p>
+            Logistyka zaopatrzenia odpowiada za wszystko, co wchodzi do przedsiębiorstwa. Obejmuje trzy zasadnicze typy przepływów fizycznych: <strong>dopływ materiałów i towarów do firmy</strong>, <strong>odbiór i składowanie w magazynach zaopatrzeniowych</strong> wraz z czynnościami manipulacyjnymi oraz <strong>przepływ z magazynów do miejsc przetwarzania</strong> (w produkcji) albo miejsc zbytu i świadczenia usług.
+          </p>
+          <p>
+            Kluczowym obowiązkiem działu zaopatrzenia jest przekazanie potencjalnym dostawcom precyzyjnej informacji o zapotrzebowaniu, organizacja transportu zaopatrzeniowego, negocjacja ceny i warunków zakupu, kompletowanie zamówień, kontrola jakości wejściowej oraz obsługa ewentualnych reklamacji. W nowoczesnych branżach (np. motoryzacja czy AGD) nakładają się na to decyzje modułowe (<em>make or buy</em>): wybór między podzespołami uniwersalnymi kupowanymi na rynku a elementami projektowanymi i wytwarzanymi we własnym zakresie.
+          </p>
+
+          <div class="panel-low" style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="deck-brass">Tryby specyfikacji zamówienia</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-toggle active" id="spec-btn-norm" onclick="selectSpecMode('norm')">Norma branżowa / gatunek</button>
+                <button type="button" class="btn btn-toggle" id="spec-btn-brand" onclick="selectSpecMode('brand')">Marka zastrzeżona</button>
+              </div>
+            </div>
+            <div class="observation-well" id="spec-detail" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" aria-label="Kalkulator wyboru gałęzi transportu">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="deck-brass">Analiza porównawcza · Zapasy w drodze</span>
+              <h3 style="margin-top: 2px;">Transport samochodowy czy lotniczy?</h3>
+            </div>
+            <span class="badge badge-brass">Dystans: 1500 km · 100 palet/mies.</span>
+          </div>
+
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Zakład montażowy pobiera miesięcznie <strong>100 palet</strong> podzespołów o wartości <strong>54 000 zł/paleta</strong> (roczny koszt utrzymania zapasu <span class="mono-val">K = 20%</span>). Szybszy transport podnosi koszt frachtu, lecz skraca czas zamrożenia kapitału w drodze.
+          </p>
+
+          <div class="controls-grid" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <div class="field-header">
+                <label for="tr-road-days">Czas przewozu — auto (dni)</label>
+                <span class="field-val" id="val-road-days">4 dni</span>
+              </div>
+              <input type="range" id="tr-road-days" min="2" max="10" step="1" value="4" oninput="updateTransportCalc()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="tr-road-cost">Fracht — auto (zł / paleta)</label>
+                <span class="field-val" id="val-road-cost">900 zł</span>
+              </div>
+              <input type="range" id="tr-road-cost" min="400" max="2500" step="50" value="900" oninput="updateTransportCalc()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="tr-air-days">Czas przewozu — lotniczy (dni)</label>
+                <span class="field-val" id="val-air-days">1 dzień</span>
+              </div>
+              <input type="range" id="tr-air-days" min="1" max="4" step="1" value="1" oninput="updateTransportCalc()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="tr-air-cost">Fracht — lotniczy (zł / paleta)</label>
+                <span class="field-val" id="val-air-cost">2400 zł</span>
+              </div>
+              <input type="range" id="tr-air-cost" min="1000" max="6000" step="100" value="2400" oninput="updateTransportCalc()">
+            </div>
+          </div>
+
+          <div class="observation-well" id="transport-results" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3 -->
+    <section id="rozdzial-3" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział 03 · Zarządzanie zapasami i klasyfikacja</span>
+        <h2>Analiza ABC–XYZ odsłania 52% obrotu zamrożone w niestabilnej grupie AY</h2>
+      </div>
+
+      <div class="prose-col" style="max-width: 78ch;">
+        <p>
+          Nie wszystkie pozycje asortymentowe mają dla przedsiębiorstwa jednakowe znaczenie. Statyczna <strong>metoda ABC</strong> porządkuje asortyment malejąco według rocznej wartości sprzedaży i dzieli go na podstawie sumy narastającej na grupę <strong>A</strong> (do 80% obrotu — towary strategiczne), <strong>B</strong> (80–95%) oraz <strong>C</strong> (powyżej 95% — drobnica o niskim udziale w przychodzie).
+        </p>
+        <p>
+          Uzupełnieniem jest dynamiczna <strong>metoda XYZ</strong>, badająca regularność popytu w 12-miesięcznym horyzoncie na podstawie współczynnika rozproszenia:
+          $X_z = \frac{\sigma_{\text{pop}}}{\bar{x}}$, gdzie $\sigma_{\text{pop}}$ oznacza odchylenie standardowe populacji, a $\bar{x}$ średnią sprzedaż miesięczną. Klasa <strong>X</strong> cechuje się równym, przewidywalnym zużyciem ($X_z \le 0{,}50$), klasa <strong>Y</strong> wykazuje wahania sezonowe ($0{,}50 < X_z \le 1{,}50$), a klasa <strong>Z</strong> ma charakter sporadyczny i nieregularny ($X_z > 1{,}50$).
+        </p>
+      </div>
+
+      <!-- Interactive ABC-XYZ Explorer -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="deck-brass">Laboratorium klasyfikacji · Pełny portfel 20 indeksów (T1–T20)</span>
+            <h3 style="margin-top: 2px;">Interaktywna macierz ABC–XYZ i profil popytu</h3>
+          </div>
+          <button type="button" class="btn" onclick="resetAbcThresholds()">Przywróć progi wzorcowe (80/95% · 0,5/1,5)</button>
+        </div>
+
+        <!-- Threshold controls -->
+        <div class="observation-well" style="margin-bottom: var(--space-lg);">
+          <div class="controls-grid">
+            <div class="field">
+              <div class="field-header">
+                <label for="th-ab">Próg ABC (A / B)</label>
+                <span class="field-val" id="val-th-ab">80%</span>
+              </div>
+              <input type="range" id="th-ab" min="65" max="88" step="1" value="80" oninput="updateAbcModel()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="th-bc">Próg ABC (B / C)</label>
+                <span class="field-val" id="val-th-bc">95%</span>
+              </div>
+              <input type="range" id="th-bc" min="89" max="98" step="1" value="95" oninput="updateAbcModel()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="th-xy">Próg XYZ (X / Y)</label>
+                <span class="field-val" id="val-th-xy">0.50</span>
+              </div>
+              <input type="range" id="th-xy" min="0.20" max="0.80" step="0.05" value="0.50" oninput="updateAbcModel()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="th-yz">Próg XYZ (Y / Z)</label>
+                <span class="field-val" id="val-th-yz">1.50</span>
+              </div>
+              <input type="range" id="th-yz" min="1.00" max="2.20" step="0.05" value="1.50" oninput="updateAbcModel()">
+            </div>
+          </div>
+        </div>
+
+        <div class="abc-workspace">
+          <div class="card-wrapper">
+            <div class="muted-label" style="margin-bottom: var(--space-sm);">Macierz 3×3 (kliknij komórkę lub indeks, aby zbadać sezonowość)</div>
+            <div class="matrix-grid" id="abc-matrix" role="grid" aria-label="Macierz ABC-XYZ">
+              <!-- Populated by JS -->
+            </div>
+            <div class="observation-well" style="margin-top: var(--space-md);" id="abc-diag-summary">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="observation-well" id="sku-inspector" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-sm);">
+              <div>
+                <span class="coord-label" id="sku-class-badge">Klasa AX · Indeks T5</span>
+                <h3 id="sku-title" style="margin-top: 2px;">Profil sprzedaży 12-miesięcznej</h3>
+              </div>
+              <span class="badge badge-brass" id="sku-share-badge">23,00% obrotu</span>
+            </div>
+
+            <div class="chart-well-sm" style="margin-bottom: var(--space-md);">
+              <canvas id="skuChart"></canvas>
+            </div>
+
+            <div id="sku-stats" style="display: grid; gap: 2px; margin-bottom: var(--space-md);">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="formula-box" style="padding: var(--space-sm) var(--space-md);">
+              <span class="deck-brass">Zalecana strategia magazynowo-logistyczna</span>
+              <p id="sku-policy" style="font-size: 0.92rem; margin-top: 4px;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pareto chart -->
+        <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="deck-brass">Krzywa Pareta · Roczna wartość sprzedaży i suma narastająca (%)</span>
+            <span class="muted-label">Łączny obrót portfela: <span id="total-turnover-label" style="color: var(--on-surface);">3 591 254 zł</span></span>
+          </div>
+          <div class="chart-well">
+            <canvas id="paretoChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Full Data Table in collapsible drawer -->
+        <details class="academic-details" style="margin-top: var(--space-md);">
+          <summary>Pełne zestawienie obliczeń dla 20 indeksów asortymentowych (T1–T20)</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Indeks</th>
+                  <th class="num">Ilość (szt.)</th>
+                  <th class="num">Cena (zł)</th>
+                  <th class="num">Wartość (zł)</th>
+                  <th class="num">Udział %</th>
+                  <th class="num">Narast. %</th>
+                  <th class="num">Średnia x̄</th>
+                  <th class="num">σ pop.</th>
+                  <th class="num">Wsp. Xz</th>
+                  <th>Klasa</th>
+                </tr>
+              </thead>
+              <tbody id="abc-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 4 -->
+    <section id="rozdzial-4" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział 04 · Modele sterowania zapasami</span>
+        <h2>Model Wilsona wyznacza optymalną wielkość partii, a punkt ROP moment zamówienia</h2>
+      </div>
+
+      <div class="chapter-body-split">
+        <div class="prose-col">
+          <p>
+            W systemie ciągłego przeglądu stanu zapasów (<em>Q-system</em>) poziom rezerw monitorowany jest bez przerwy. Gdy zapas spadnie do ustalonego <strong>punktu ponownego zamawiania ($ROP$)</strong>, składane jest zamówienie o stałej wielkości równej <strong>ekonomicznej wielkości zamówienia ($EWZ$ / $EOQ$)</strong>.
+          </p>
+          <div class="formula-box">
+            <span class="deck-brass">Równanie kosztów i wzór Wilsona</span>
+            <div class="formula-math">$$TC(Q) = \frac{Q}{2}H + \frac{D}{Q}S \qquad \Longrightarrow \qquad EWZ = Q^* = \sqrt{\frac{2DS}{H}}$$</div>
+            <div class="formula-desc">
+              gdzie $D$ — roczny popyt, $S$ — koszt złożenia jednego zamówienia (obsługa, transport, rozładunek), $H$ — roczny koszt utrzymania jednej sztuki zapasu (powierzchnia magazynowa i zamrożony kapitał). Minimum kosztu całkowitego zachodzi wtedy, gdy koszt utrzymania zrówna się z kosztem zamawiania.
+            </div>
+          </div>
+          <p>
+            <strong>Kiedy zamawiać?</strong> W warunkach stałego popytu dziennego $d$ i stałego czasu realizacji $L$ punkt zamawiania wynosi $ROP = d \cdot L$. Ponieważ w praktyce zarówno popyt, jak i czas dostawy podlegają wahaniom, wyznacza się <strong>zapas bezpieczeństwa ($SS$)</strong>: $ROP = d \cdot L + SS$. Na zdarzenia trudne do przewidzenia o niskim prawdopodobieństwie (np. zakłócenia podaży) utrzymuje się dodatkowo <em>zapas asekuracyjny</em>.
+          </p>
+          <p>
+            Alternatywą dla kontroli ciągłej jest <strong>system stałego okresu zamawiania</strong> (stałe interwały czasowe) — sprawdza się przy zapasach cyklicznych o łatwym do prognozowania popycie oraz produktach o niższej wartości (klasy <strong>BX</strong> i <strong>CX</strong>), gdzie ciągły nadzór byłby zbyt kosztowny.
+          </p>
+        </div>
+
+        <!-- EOQ Calculator -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="deck-brass">Optymalizator EOQ (Wilsona)</span>
+              <h3 style="margin-top: 2px;">Analiza kosztów i test rabatu ilościowego</h3>
+            </div>
+            <button type="button" class="btn" onclick="resetEoqDefaults()">Przykład bazowy (AGD)</button>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <div class="field-header">
+                <label for="eoq-d">Roczny popyt D (szt.)</label>
+                <span class="field-val" id="val-eoq-d">4000</span>
+              </div>
+              <input type="range" id="eoq-d" min="500" max="12000" step="100" value="4000" oninput="updateEoqCalc()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="eoq-s">Koszt zamówienia S (zł)</label>
+                <span class="field-val" id="val-eoq-s">50 zł</span>
+              </div>
+              <input type="range" id="eoq-s" min="10" max="400" step="5" value="50" oninput="updateEoqCalc()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="eoq-h">Koszt utrzymania H (zł/szt.)</label>
+                <span class="field-val" id="val-eoq-h">15 zł</span>
+              </div>
+              <input type="range" id="eoq-h" min="2" max="60" step="1" value="15" oninput="updateEoqCalc()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="eoq-qcur">Obecna partia porównawcza</label>
+                <span class="field-val" id="val-eoq-qcur">1000 szt.</span>
+              </div>
+              <input type="range" id="eoq-qcur" min="50" max="2000" step="50" value="1000" oninput="updateEoqCalc()">
+            </div>
+          </div>
+
+          <div class="observation-well" id="eoq-metrics" style="margin-bottom: var(--space-md);" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="chart-well">
+            <canvas id="eoqChart"></canvas>
+          </div>
+
+          <!-- Discount check -->
+          <details class="academic-details" style="margin-top: var(--space-md);">
+            <summary>Sprawdź opłacalność rabatu ilościowego przy większej partii</summary>
+            <div class="controls-grid" style="margin-bottom: var(--space-md);">
+              <div class="field">
+                <div class="field-header">
+                  <label for="disc-price">Cena katalogowa (zł/szt.)</label>
+                  <span class="field-val" id="val-disc-price">120 zł</span>
+                </div>
+                <input type="range" id="disc-price" min="20" max="400" step="10" value="120" oninput="updateEoqCalc()">
+              </div>
+              <div class="field">
+                <div class="field-header">
+                  <label for="disc-pct">Rabat dostawcy (%)</label>
+                  <span class="field-val" id="val-disc-pct">3%</span>
+                </div>
+                <input type="range" id="disc-pct" min="1" max="15" step="0.5" value="3" oninput="updateEoqCalc()">
+              </div>
+              <div class="field">
+                <div class="field-header">
+                  <label for="disc-qmin">Minimalna partia rabatowa</label>
+                  <span class="field-val" id="val-disc-qmin">1000 szt.</span>
+                </div>
+                <input type="range" id="disc-qmin" min="200" max="3000" step="50" value="1000" oninput="updateEoqCalc()">
+              </div>
+            </div>
+            <div class="observation-well" id="discount-result">
+              <!-- Populated by JS -->
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Sawtooth ROP Simulator -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="deck-brass">Symulacja dynamiki zapasu („wykres piłokształtny”)</span>
+            <h3 style="margin-top: 2px;">Punkt ponownego zamawiania ROP i rola zapasu bezpieczeństwa SS</h3>
+          </div>
+          <div class="badge" id="rop-status-badge">Bez braków magazynowych</div>
+        </div>
+
+        <div class="controls-grid" style="margin-bottom: var(--space-md);">
+          <div class="field">
+            <div class="field-header">
+              <label for="rop-d">Popyt dzienny d (szt./dzień)</label>
+              <span class="field-val" id="val-rop-d">15 szt.</span>
+            </div>
+            <input type="range" id="rop-d" min="5" max="40" step="1" value="15" oninput="updateRopSim()">
+          </div>
+          <div class="field">
+            <div class="field-header">
+              <label for="rop-l">Czas realizacji L (dni)</label>
+              <span class="field-val" id="val-rop-l">5 dni</span>
+            </div>
+            <input type="range" id="rop-l" min="2" max="12" step="1" value="5" oninput="updateRopSim()">
+          </div>
+          <div class="field">
+            <div class="field-header">
+              <label for="rop-ss">Zapas bezpieczeństwa SS (szt.)</label>
+              <span class="field-val" id="val-rop-ss">30 szt.</span>
+            </div>
+            <input type="range" id="rop-ss" min="0" max="100" step="5" value="30" oninput="updateRopSim()">
+          </div>
+          <div class="field">
+            <div class="field-header">
+              <label for="rop-var">Zmienność popytu i dostaw</label>
+              <span class="field-val" id="val-rop-var">Umiarkowana (±25%)</span>
+            </div>
+            <input type="range" id="rop-var" min="0" max="2" step="1" value="1" oninput="updateRopSim()">
+          </div>
+        </div>
+
+        <div class="observation-well" id="rop-summary" style="margin-bottom: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="chart-well">
+          <canvas id="ropChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 5 -->
+    <section id="rozdzial-5" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział 05 · Planowanie potrzeb materiałowych (MRP)</span>
+        <h2>Metoda MRP cofa harmonogram od daty gotowości wyrobu według drzewa BOM</h2>
+      </div>
+
+      <div class="chapter-body-split">
+        <div class="prose-col">
+          <p>
+            W hierarchii planowania produkcji proces zaczyna się od strategicznego planowania sprzedaży i operacji (<em>S&amp;OP</em>), które wyznacza ogólny wolumen produkcji, zatrudnienia i zapasów, a następnie przekłada się na główny harmonogram produkcji (<em>MPS</em>). Dopiero na jego podstawie działa <strong>MRP</strong> (<em>Material Requirements Planning</em>), zamieniające plan produkcji wyrobów gotowych na konkretne zlecenia zakupu komponentów i podzespołów.
+          </p>
+          <p>
+            Procedura MRP opiera się na dwóch filarach: <strong>liście materiałowej (BOM / LM)</strong> z drzewem struktury produktu (podział na poziomy składników) oraz <strong>planowaniu wstecznym</strong> — cofaniu się w czasie od planowanej daty ukończenia wyrobu końcowego o czasy realizacji dostaw i montażu każdego komponentu.
+          </p>
+          <p>
+            W środowiskach o ustabilizowanym rytmie produkcji MRP bywa wspierane przez koncepcję dostaw dokładnie na czas (<em>Just-in-Time</em>) oraz system kart <em>Kanban</em>, sterujący przepływem zleceń między stanowiskami bez nadmiernego przeciążania systemu.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="deck-brass">Symulator MRP · Struktura BOM i planowanie wsteczne</span>
+              <h3 style="margin-top: 2px;">Rozbiór listy materiałowej i oś zleceń</h3>
+            </div>
+            <span class="badge badge-mint" id="mrp-start-badge">Start najwcześniejszy: Tydzień 3</span>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <div class="field-header">
+                <label for="mrp-qty">Wymagana liczba wyrobów W0</label>
+                <span class="field-val" id="val-mrp-qty">100 szt.</span>
+              </div>
+              <input type="range" id="mrp-qty" min="20" max="200" step="10" value="100" oninput="updateMrpSim()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="mrp-due">Tydzień ukończenia W0</label>
+                <span class="field-val" id="val-mrp-due">Tydzień 8</span>
+              </div>
+              <input type="range" id="mrp-due" min="6" max="10" step="1" value="8" oninput="updateMrpSim()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="mrp-inv-p1">Zapas początkowy P1 (szt.)</label>
+                <span class="field-val" id="val-mrp-inv-p1">20 szt.</span>
+              </div>
+              <input type="range" id="mrp-inv-p1" min="0" max="100" step="10" value="20" oninput="updateMrpSim()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="mrp-lt-e1">Czas dostawy elementu E1</label>
+                <span class="field-val" id="val-mrp-lt-e1">2 tyg.</span>
+              </div>
+              <input type="range" id="mrp-lt-e1" min="1" max="3" step="1" value="2" oninput="updateMrpSim()">
+            </div>
+          </div>
+
+          <div class="bom-levels" id="mrp-bom-tree" style="margin-bottom: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="observation-well">
+            <div class="muted-label" style="margin-bottom: var(--space-sm);">Harmonogram wsteczny (Tydzień 1 – Tydzień 10)</div>
+            <div class="gantt-grid" id="mrp-gantt">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 6 -->
+    <section id="rozdzial-6" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział 06 · Logistyka produkcji i dobór systemu</span>
+        <h2>Ciągłość linii zależy od infrastruktury i progu opłacalności systemu logistycznego</h2>
+      </div>
+
+      <div class="chapter-body-split">
+        <div class="prose-col">
+          <p>
+            Nadrzędnym celem <strong>logistyki produkcji</strong> jest utrzymanie ciągłości i rytmiczności procesów wytwórczych — każde zatrzymanie linii generuje wysokie koszty przestojów i opóźnienia w realizacji kontraktów. W przedsiębiorstwie produkcyjnym zbiegają się cztery kluczowe obszary: zaopatrzenie, zaopatrzenie produkcji (utrzymanie linii w ruchu), dystrybucja oraz transport.
+          </p>
+          <p>
+            Sprawność operacyjna zależy od właściwie zaprojektowanej infrastruktury: rozmieszczenia magazynów i stanowisk na hali, wyznaczenia bezkolizyjnych dróg transportu wewnętrznego (aby strumienie pomiędzy sekcjami nie przecinały się) oraz równoważenia tempa kompletacji i pakowania z kontrolą jakości, ograniczającą błędy.
+          </p>
+          <p>
+            Istotną rolę odgrywa też <strong>punkt indywidualizacji</strong> produktu w łańcuchu wartości: im dalej przesuwa się od wytwarzania na magazyn (<em>Make-to-Stock</em>) ku projektowaniu na zamówienie (<em>Engineer-to-Order</em>), tym wyższa marża producenta, lecz jednocześnie większa złożoność logistyczna i dłuższy czas oczekiwania klienta.
+          </p>
+        </div>
+
+        <!-- System Choice Break-Even Tool -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="deck-brass">Analiza progowa · Wybór systemu logistycznego</span>
+              <h3 style="margin-top: 2px;">Punkt obojętności kosztów trzech wariantów</h3>
+            </div>
+            <span class="badge badge-brass" id="sys-winner-badge">Optymalny: System 2</span>
+          </div>
+
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <div class="field-header">
+              <label for="sys-vol">Planowany wolumen produkcji Q (szt.)</label>
+              <span class="field-val" id="val-sys-vol">22 000 szt.</span>
+            </div>
+            <input type="range" id="sys-vol" min="2000" max="60000" step="1000" value="22000" oninput="updateSystemChoice()">
+          </div>
+
+          <div class="observation-well" id="sys-summary" style="margin-bottom: var(--space-md);" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="chart-well">
+            <canvas id="sysChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 7 -->
+    <section id="rozdzial-7" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział 07 · Dystrybucja i logistyka zwrotna</span>
+        <h2>Zwrot trzeba zaplanować jak dostawę: kanał, węzeł, koszt i czas</h2>
+      </div>
+
+      <div class="chapter-body-split">
+        <div class="prose-col">
+          <p>
+            <strong>Logistyka dystrybucji</strong> odpowiada za planowanie potrzeb w sieci dystrybucji (<strong>DRP</strong> — <em>Distribution Requirements Planning</em>) oraz rozmieszczenie zapasów między centralą a magazynami regionalnymi blisko klienta końcowego. Przesunięcie zapasów w stronę końcówki sieci skraca czas dostawy, ale podnosi łączny koszt utrzymania zapasów.
+          </p>
+          <p>
+            W nowoczesnym handlu równoprawnym elementem sieci stała się <strong>logistyka zwrotna</strong>. W branży odzieżowej e-commerce wraca nawet co trzecia wysłana sztuka (~30% sprzedaży). Dlatego sieci detaliczne coraz częściej różnicują politykę opłat — wprowadzając odpłatny zwrot kurierski przy zachowaniu darmowego zwrotu w sklepie stacjonarnym, co pozwala konsolidować przesyłki w punktach sieci.
+          </p>
+          <p>
+            Po przyjęciu w punkcie nadania lub centrum zwrotów każdy produkt przechodzi ocenę stanu i trafia na jedną z czterech ścieżek: <strong>ponowną sprzedaż</strong> w głównym kanale, <strong>outlet / odsprzedaż</strong>, <strong>naprawę / odnowienie</strong> albo <strong>utylizację i recykling</strong>.
+          </p>
+        </div>
+
+        <!-- Reverse Logistics Simulator -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="deck-brass">Symulator kanału zwrotnego (e-commerce)</span>
+              <h3 style="margin-top: 2px;">Strumień zwrotów, konsolidacja i odzysk wartości</h3>
+            </div>
+            <span class="badge badge-coral" id="rev-count-badge">3 000 zwrotów / mies.</span>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <div class="field-header">
+                <label for="rev-orders">Wysyłki miesięczne (szt.)</label>
+                <span class="field-val" id="val-rev-orders">10 000 szt.</span>
+              </div>
+              <input type="range" id="rev-orders" min="2000" max="30000" step="1000" value="10000" oninput="updateReverseSim()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="rev-rate">Stopa zwrotów (%)</label>
+                <span class="field-val" id="val-rev-rate">30%</span>
+              </div>
+              <input type="range" id="rev-rate" min="5" max="45" step="1" value="30" oninput="updateReverseSim()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="rev-store">Zwroty w sklepie stacjonarnym (%)</label>
+                <span class="field-val" id="val-rev-store">45%</span>
+              </div>
+              <input type="range" id="rev-store" min="0" max="100" step="5" value="45" oninput="updateReverseSim()">
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label for="rev-resale">Udział ponownej sprzedaży (%)</label>
+                <span class="field-val" id="val-rev-resale">65%</span>
+              </div>
+              <input type="range" id="rev-resale" min="30" max="85" step="5" value="65" oninput="updateReverseSim()">
+            </div>
+          </div>
+
+          <div class="observation-well" style="display: grid; gap: var(--space-md);" id="rev-results" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-md);">
+      <span>Podstawy logistyki — autorskie kompendium dydaktyczne i modele analityczne przepływów.</span>
+      <span class="muted-label">ABC–XYZ · EOQ Wilsona · ROP · MRP · DRP · Logistyka zwrotna</span>
+    </div>
+  </footer>
+
+  <script>
+    // Helper: read CSS custom property from :root
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return hex;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function fmtNum(n, dec = 0) {
+      return Number(n).toLocaleString('pl-PL', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    // =========================================================================
+    // CHAPTER 1: Supply Chain Interactive Nodes
+    // =========================================================================
+    const CHAIN_NODES = [
+      {
+        badge: `01 · Punkt pochodzenia`,
+        title: `Dostawcy surowców i komponentów`,
+        body: `Ogniwo inicjujące przepływ materiałowy. Decyzje dotyczą wyboru źródeł zakupu (komponenty uniwersalne z rynku czy wyspecjalizowani poddostawcy), czasu realizacji dostaw (L) oraz stabilności podaży.`,
+        kpis: [`Czas reakcji dostawcy (Lead Time)`, `Zgodność z normą branżową lub marką`, `Ryzyko zakłóceń (zapas asekuracyjny)`]
+      },
+      {
+        badge: `02 · Logistyka zaopatrzenia`,
+        title: `Zakup, transport wejściowy i odbiór`,
+        body: `Organizuje dopływ materiałów do przedsiębiorstwa, odbiór w magazynie zaopatrzeniowym, czynności manipulacyjne, kontrolę jakości wejściowej oraz ewentualne reklamacje. Łączy plany sprzedaży z planami zakupów.`,
+        kpis: [`Koszt transportu zaopatrzeniowego`, `Kapitał zamrożony w zapasach w drodze`, `Punkt ponownego zamawiania (ROP) i EOQ`]
+      },
+      {
+        badge: `03 · Logistyka produkcji i magazynowania`,
+        title: `Przetwarzanie, buforowanie i linie produkcyjne`,
+        body: `Zapewnia ciągłość i rytmiczność produkcji w oparciu o MRP (lista materiałowa BOM i planowanie wsteczne), bezkolizyjne drogi transportu wewnętrznego oraz zróżnicowane zarządzanie zapasami według macierzy ABC–XYZ.`,
+        kpis: [`Ciągłość pracy linii (brak przestojów)`, `Rotacja zapasów i błędy kompletacji`, `Punkt indywidualizacji (MTS vs ETO)`]
+      },
+      {
+        badge: `04 · Logistyka dystrybucji`,
+        title: `Sieć dystrybucji i planowanie DRP`,
+        body: `Zarządza przepływem wyrobów gotowych do odbiorców końcowych. Rozstrzyga dylemat lokalizacji zapasów: centralizacja w magazynie głównym czy rozproszenie bliżej rynku (wyższy koszt utrzymania vs krótszy czas dostawy).`,
+        kpis: [`Koszt utrzymania zapasów w sieci`, `Terminowość i kompletność dostaw (OTIF)`, `Planowanie potrzeb dystrybucyjnych (DRP)`]
+      },
+      {
+        badge: `05 · Konsumpcja i kanał zwrotny`,
+        title: `Klient końcowy oraz logistyka zwrotna`,
+        body: `Zamyka pętlę wartości: zaspokaja wymagania klienta, a w przypadku zwrotu (np. ok. 30% w e-commerce odzieżowym) kieruje towar przez punkt nadania lub sklep do oceny oraz ponownej sprzedaży, outletu, naprawy lub recyklingu.`,
+        kpis: [`Poziom obsługi klienta`, `Stopa zwrotów i udział konsolidacji w sklepie`, `Wskaźnik odzysku wartości towaru`]
+      }
+    ];
+
+    function selectChainNode(idx) {
+      for (let i = 0; i < CHAIN_NODES.length; i++) {
+        const btn = document.getElementById(`chain-btn-${i}`);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+      const box = document.getElementById('chain-detail');
+      const item = CHAIN_NODES[idx];
+      if (!box || !item) return;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-xs);">
+          <span class="coord-label">${item.badge}</span>
+          <span class="badge badge-brass">Ogniwo ${idx + 1} / 5</span>
+        </div>
+        <h3 style="margin-bottom: var(--space-xs);">${item.title}</h3>
+        <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">${item.body}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+          ${item.kpis.map(k => `<span class="badge">${k}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // CHAPTER 2: Procurement Spec & Transport Cost vs Capital in Transit
+    // =========================================================================
+    const SPEC_MODES = {
+      norm: {
+        title: `Opis według normy branżowej lub gatunku produktu`,
+        text: `Stosowany dla produktów standardowych o powszechnie znanych parametrach technicznych (np. stal gatunkowa, znormalizowane opakowania, surowce masowe). Pozwala na szeroki konkurs ofert między wieloma dostawcami, co obniża cenę zakupu i zmniejsza ryzyko uzależnienia od jednego źródła.`
+      },
+      brand: {
+        title: `Opis według marki lub zastrzeżonego dostawcy`,
+        text: `Wskazany wówczas, gdy produkt lub usługa są chronione patentem, zastrzeżone technologicznie albo wymagają ścisłej kompatybilności z posiadaną linią technologiczną. Zapewnia powtarzalną jakość, ale ogranicza pole negocjacji cenowych i wymaga silniejszego zabezpieczenia ciągłości dostaw.`
+      }
+    };
+
+    function selectSpecMode(mode) {
+      const btnNorm = document.getElementById('spec-btn-norm');
+      const btnBrand = document.getElementById('spec-btn-brand');
+      if (btnNorm) btnNorm.classList.toggle('active', mode === 'norm');
+      if (btnBrand) btnBrand.classList.toggle('active', mode === 'brand');
+      const box = document.getElementById('spec-detail');
+      const item = SPEC_MODES[mode];
+      if (!box || !item) return;
+      box.innerHTML = `
+        <strong style="display:block; margin-bottom:4px; color:var(--primary);">${item.title}</strong>
+        <span style="font-size:0.92rem; color:var(--on-surface-variant);">${item.text}</span>
+      `;
+    }
+
+    function updateTransportCalc() {
+      const roadDaysEl = document.getElementById('tr-road-days');
+      const roadCostEl = document.getElementById('tr-road-cost');
+      const airDaysEl  = document.getElementById('tr-air-days');
+      const airCostEl  = document.getElementById('tr-air-cost');
+      if (!roadDaysEl || !roadCostEl || !airDaysEl || !airCostEl) return;
+
+      const rDays = Number(roadDaysEl.value);
+      const rCost = Number(roadCostEl.value);
+      const aDays = Number(airDaysEl.value);
+      const aCost = Number(airCostEl.value);
+
+      const vRD = document.getElementById('val-road-days');
+      const vRC = document.getElementById('val-road-cost');
+      const vAD = document.getElementById('val-air-days');
+      const vAC = document.getElementById('val-air-cost');
+      if (vRD) vRD.textContent = `${rDays} dni`;
+      if (vRC) vRC.textContent = `${fmtNum(rCost)} zł`;
+      if (vAD) vAD.textContent = `${aDays} ${aDays === 1 ? 'dzień' : 'dni'}`;
+      if (vAC) vAC.textContent = `${fmtNum(aCost)} zł`;
+
+      const palletsYear = 1200; // 100/mies * 12
+      const palletValue = 54000;
+      const holdingRate = 0.20;
+      const annualDemandValue = palletsYear * palletValue; // 64 800 000 zł
+
+      const roadFreightYear = palletsYear * rCost;
+      const roadCapitalYear = annualDemandValue * (rDays / 365) * holdingRate;
+      const roadTotal = roadFreightYear + roadCapitalYear;
+
+      const airFreightYear = palletsYear * aCost;
+      const airCapitalYear = annualDemandValue * (aDays / 365) * holdingRate;
+      const airTotal = airFreightYear + airCapitalYear;
+
+      const winner = roadTotal <= airTotal ? `Transport samochodowy` : `Transport lotniczy`;
+      const diff = Math.abs(roadTotal - airTotal);
+
+      const resEl = document.getElementById('transport-results');
+      if (!resEl) return;
+      resEl.innerHTML = `
+        <div class="metric-row">
+          <span class="muted-label">Auto — fracht roczny + koszt zapasu w drodze</span>
+          <span class="mono-val">${fmtNum(roadFreightYear)} + ${fmtNum(roadCapitalYear)} = <strong>${fmtNum(roadTotal)} zł</strong></span>
+        </div>
+        <div class="metric-row">
+          <span class="muted-label">Lotniczy — fracht roczny + koszt zapasu w drodze</span>
+          <span class="mono-val">${fmtNum(airFreightYear)} + ${fmtNum(airCapitalYear)} = <strong>${fmtNum(airTotal)} zł</strong></span>
+        </div>
+        <div class="metric-row">
+          <span class="coord-label">Rekomendacja kosztowa</span>
+          <span class="badge badge-mint">${winner} (taniej o ${fmtNum(diff)} zł/rok)</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // CHAPTER 3: ABC-XYZ Full 20-SKU Dataset & Interactive Matrix
+    // =========================================================================
+    const ABC_RAW = [
+      { id: `T1`,  m: [0,0,0,0,0,0,0,0,0,0,0,112], price: 49 },
+      { id: `T2`,  m: [0,0,0,0,0,0,0,0,1232,1387,1399,1201], price: 2.4 },
+      { id: `T3`,  m: [0,0,0,0,0,1543,1745,1328,1489,1567,1601,1458], price: 20 },
+      { id: `T4`,  m: [2468,2535,2131,2789,3489,1948,2356,2148,2555,2968,3001,2785], price: 3.1 },
+      { id: `T5`,  m: [4789,4683,3987,4521,4867,5784,3124,2987,5784,4598,4271,4384], price: 15.36 },
+      { id: `T6`,  m: [421,624,922,946,754,896,976,952,843,943,951,912], price: 0.78 },
+      { id: `T7`,  m: [149,245,187,165,123,178,154,146,138,147,141,187], price: 6.51 },
+      { id: `T8`,  m: [98,78,96,79,97,84,141,348,468,198,141,108], price: 14.36 },
+      { id: `T9`,  m: [239,1936,755,1219,239,791,737,1276,33,198,8,1921], price: 7.89 },
+      { id: `T10`, m: [56,3533,1189,3111,671,898,845,1645,567,227,553,484], price: 7.01 },
+      { id: `T11`, m: [141,1921,738,1243,295,149,919,1552,79,167,11,1867], price: 25.51 },
+      { id: `T12`, m: [0,0,139,721,2464,1896,6535,8457,692,72,189,4116], price: 32.14 },
+      { id: `T13`, m: [0,0,158,775,2444,1821,744,9681,113,924,2693,2788], price: 27 },
+      { id: `T14`, m: [0,0,0,0,0,7897,3749,1424,842,961,32,189], price: 8 },
+      { id: `T15`, m: [1231,4726,189,4283,1511,916,131,36,72,152,171,9], price: 5 },
+      { id: `T16`, m: [0,0,0,0,0,8765,2913,1789,454,175,132,17], price: 6 },
+      { id: `T17`, m: [73,111,617,1636,27,611,959,8816,467,539,28,316], price: 4.31 },
+      { id: `T18`, m: [131,528,192,89,113,21,16,5744,851,156,44,183], price: 3.08 },
+      { id: `T19`, m: [54,239,619,3228,13452,1,49,2,37,1,419,3], price: 5.99 },
+      { id: `T20`, m: [3,11,192,1263,14387,11,9,28,12,72,0,9], price: 6.89 }
+    ];
+
+    const POLICY_MAP = {
+      AX: `Wysoka wartość i bardzo stabilny popyt. Utrzymuj niski zapas bezpieczeństwa oraz częste, regularne dostawy (nawet w modelu Just-in-Time), ponieważ zużycie jest przewidywalne z miesiąca na miesiąc.`,
+      AY: `Strategiczny udział w obrocie przy wyraźnej sezonowości. Wymaga ciągłej kontroli stanów, zaawansowanego prognozowania szczytów sprzedaży (np. piki letnie) oraz podwyższonego zapasu bezpieczeństwa przed sezonem.`,
+      AZ: `Najtrudniejsza kombinacja: wysoki udział w przychodzie i skrajnie nieregularny popyt (częste zera, nagłe skoki). Konieczna kontrola ciągła, ścisła współpraca z odbiorcami przy kontraktacji oraz precyzyjny bufor na nagłe piki.`,
+      BX: `Średnia wartość przy bardzo równym popycie. Nie wymaga codziennego nadzoru — najbardziej efektywne jest zautomatyzowane zamawianie w stałych interwałach czasowych (np. co miesiąc).`,
+      BY: `Średnia wartość i wahania sezonowe. Sprawdzi się przegląd okresowy wsparty prognozą sezonową oraz elastycznym punktem ponownego zamawiania ROP przed okresem wzrostu popytu.`,
+      BZ: `Średnia wartość i popyt sporadyczny lub impulsowy. Należy ograniczać stałe utrzymywanie zapasu w magazynie, preferując krótsze partie uzupełniające przy potwierdzonym zapotrzebowaniu.`,
+      CX: `Niski udział w wartości przy stabilnym zużyciu. Zarządzanie powinno być maksymalnie uproszczone i zautomatyzowane — większe partie zamawiane w stałych, dłuższych odstępach (np. co kwartał).`,
+      CY: `Niska wartość i zmienny popyt. Proste zamawianie okresowe przy niskim priorytecie nadzoru, bez rozbudowanych buforów bezpieczeństwa.`,
+      CZ: `Niska wartość i skrajnie nieprzewidywalny popyt. Nie warto zamrażać kapitału ani miejsca w magazynie — towar najlepiej sprowadzać wyłącznie pod konkretne zamówienie klienta lub rozważyć wycofanie z oferty.`
+    };
+
+    const MONTHS = [`I`, `II`, `III`, `IV`, `V`, `VI`, `VII`, `VIII`, `IX`, `X`, `XI`, `XII`];
+    let selectedSkuId = `T5`;
+    let selectedCellCode = `AX`;
+    let computedPortfolio = [];
+    let skuChartInstance = null;
+    let paretoChartInstance = null;
+
+    function computeAbcPortfolio(thAB, thBC, thXY, thYZ) {
+      const items = ABC_RAW.map(item => {
+        const qty = item.m.reduce((a, b) => a + b, 0);
+        const val = qty * item.price;
+        const mean = qty / 12;
+        const variance = item.m.reduce((acc, q) => acc + Math.pow(q - mean, 2), 0) / 12;
+        const stdPop = Math.sqrt(variance);
+        const xz = mean > 0 ? stdPop / mean : 0;
+        return { id: item.id, m: item.m, price: item.price, qty, val, mean, stdPop, xz };
+      });
+
+      items.sort((a, b) => b.val - a.val);
+      const totalVal = items.reduce((a, b) => a + b.val, 0);
+
+      let cum = 0;
+      items.forEach(item => {
+        item.share = (item.val / totalVal) * 100;
+        cum += item.share;
+        item.cumShare = cum;
+        item.abc = item.cumShare <= thAB ? `A` : (item.cumShare <= thBC ? `B` : `C`);
+        item.xyz = item.xz <= thXY ? `X` : (item.xz <= thYZ ? `Y` : `Z`);
+        item.cls = `${item.abc}${item.xyz}`;
+      });
+      return { items, totalVal };
+    }
+
+    function resetAbcThresholds() {
+      const ids = { 'th-ab': 80, 'th-bc': 95, 'th-xy': 0.50, 'th-yz': 1.50 };
+      Object.entries(ids).forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      });
+      updateAbcModel();
+    }
+
+    function updateAbcModel() {
+      const abEl = document.getElementById('th-ab');
+      const bcEl = document.getElementById('th-bc');
+      const xyEl = document.getElementById('th-xy');
+      const yzEl = document.getElementById('th-yz');
+      if (!abEl || !bcEl || !xyEl || !yzEl) return;
+
+      const thAB = Number(abEl.value);
+      const thBC = Math.max(thAB + 2, Number(bcEl.value));
+      const thXY = Number(xyEl.value);
+      const thYZ = Math.max(thXY + 0.1, Number(yzEl.value));
+
+      const vAB = document.getElementById('val-th-ab');
+      const vBC = document.getElementById('val-th-bc');
+      const vXY = document.getElementById('val-th-xy');
+      const vYZ = document.getElementById('val-th-yz');
+      if (vAB) vAB.textContent = `${thAB}%`;
+      if (vBC) vBC.textContent = `${thBC}%`;
+      if (vXY) vXY.textContent = thXY.toFixed(2);
+      if (vYZ) vYZ.textContent = thYZ.toFixed(2);
+
+      const { items, totalVal } = computeAbcPortfolio(thAB, thBC, thXY, thYZ);
+      computedPortfolio = items;
+
+      const totalEl = document.getElementById('total-turnover-label');
+      if (totalEl) totalEl.textContent = `${fmtNum(totalVal)} zł`;
+
+      const currentSku = items.find(x => x.id === selectedSkuId) || items[0];
+      selectedSkuId = currentSku.id;
+      selectedCellCode = currentSku.cls;
+
+      renderAbcMatrix(items);
+      renderSkuInspector(currentSku);
+      renderParetoChart(items);
+      renderAbcTable(items);
+    }
+
+    function renderAbcMatrix(items) {
+      const grid = document.getElementById('abc-matrix');
+      if (!grid) return;
+
+      const abcRows = [`A`, `B`, `C`];
+      const xyzCols = [`X`, `Y`, `Z`];
+
+      let html = `<div></div>`;
+      xyzCols.forEach(c => {
+        const desc = c === `X` ? `X · Równy` : (c === `Y` ? `Y · Sezonowy` : `Z · Nieregularny`);
+        html += `<div class="matrix-axis-head">${desc}</div>`;
+      });
+
+      abcRows.forEach(r => {
+        html += `<div class="matrix-axis-head">${r}</div>`;
+        xyzCols.forEach(c => {
+          const code = `${r}${c}`;
+          const cellItems = items.filter(it => it.cls === code);
+          const cellShare = cellItems.reduce((a, b) => a + b.share, 0);
+          const isActive = selectedCellCode === code;
+
+          const chips = cellItems.length
+            ? cellItems.map(it => `<span class="sku-chip ${it.id === selectedSkuId ? 'selected' : ''}" onclick="event.stopPropagation(); selectSku('${it.id}')">${it.id}</span>`).join('')
+            : `<span class="muted-label" style="font-size:0.7rem;">brak</span>`;
+
+          html += `
+            <div class="matrix-cell ${isActive ? 'active' : ''}" role="gridcell" tabindex="0" onclick="selectMatrixCell('${code}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCell('${code}');}">
+              <div class="matrix-cell-top">
+                <span class="matrix-code">${code}</span>
+                <span class="matrix-pct">${fmtNum(cellShare, 1)}%</span>
+              </div>
+              <div class="sku-chips">${chips}</div>
+            </div>
+          `;
+        });
+      });
+
+      grid.innerHTML = html;
+
+      // Update diagnostic summary
+      const groupA = items.filter(i => i.abc === `A`);
+      const shareA = groupA.reduce((a, b) => a + b.share, 0);
+      const cellAY = items.filter(i => i.cls === `AY`);
+      const shareAY = cellAY.reduce((a, b) => a + b.share, 0);
+      const cellAZ = items.filter(i => i.cls === `AZ`);
+      const shareAZ = cellAZ.reduce((a, b) => a + b.share, 0);
+
+      const diag = document.getElementById('abc-diag-summary');
+      if (diag) {
+        diag.innerHTML = `
+          <span class="deck-brass" style="display:block; margin-bottom:4px;">Diagnoza struktury portfela</span>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant);">
+            Grupa <strong>A</strong> liczy <strong>${groupA.length}</strong> z 20 pozycji i generuje <strong>${fmtNum(shareA, 1)}%</strong> obrotu.
+            Aż <strong>${fmtNum(shareAY + shareAZ, 1)}%</strong> wartości sprzedaży skupia się w komórkach wysokiego ryzyka <strong>AY</strong> (${fmtNum(shareAY, 1)}%) oraz <strong>AZ</strong> (${fmtNum(shareAZ, 1)}%).
+          </p>
+        `;
+      }
+    }
+
+    function selectMatrixCell(code) {
+      selectedCellCode = code;
+      const first = computedPortfolio.find(i => i.cls === code);
+      if (first) selectedSkuId = first.id;
+      renderAbcMatrix(computedPortfolio);
+      if (first) {
+        renderSkuInspector(first);
+      } else {
+        const badge = document.getElementById('sku-class-badge');
+        const title = document.getElementById('sku-title');
+        const shareBadge = document.getElementById('sku-share-badge');
+        const stats = document.getElementById('sku-stats');
+        const policy = document.getElementById('sku-policy');
+        if (badge) badge.textContent = `Klasa ${code} · Brak pozycji`;
+        if (title) title.textContent = `Pusta komórka przy obecnych progach`;
+        if (shareBadge) shareBadge.textContent = `0,00% obrotu`;
+        if (stats) stats.innerHTML = `<span class="muted-label">Wybierz inną komórkę z przypisanymi towarami.</span>`;
+        if (policy) policy.textContent = POLICY_MAP[code] || ``;
+      }
+      renderAbcTable(computedPortfolio);
+    }
+
+    function selectSku(id) {
+      const sku = computedPortfolio.find(i => i.id === id);
+      if (!sku) return;
+      selectedSkuId = sku.id;
+      selectedCellCode = sku.cls;
+      renderAbcMatrix(computedPortfolio);
+      renderSkuInspector(sku);
+      renderAbcTable(computedPortfolio);
+    }
+
+    function renderSkuInspector(sku) {
+      const badge = document.getElementById('sku-class-badge');
+      const title = document.getElementById('sku-title');
+      const shareBadge = document.getElementById('sku-share-badge');
+      const stats = document.getElementById('sku-stats');
+      const policy = document.getElementById('sku-policy');
+
+      if (badge) badge.textContent = `Klasa ${sku.cls} · Indeks ${sku.id}`;
+      if (title) title.textContent = `Miesięczna dynamika sprzedaży — ${sku.id}`;
+      if (shareBadge) shareBadge.textContent = `${fmtNum(sku.share, 2)}% obrotu`;
+      if (policy) policy.textContent = POLICY_MAP[sku.cls] || ``;
+
+      if (stats) {
+        stats.innerHTML = `
+          <div class="metric-row"><span class="muted-label">Roczna sprzedaż / wartość</span><span class="mono-val">${fmtNum(sku.qty)} szt. · ${fmtNum(sku.val, 2)} zł</span></div>
+          <div class="metric-row"><span class="muted-label">Średnia x̄ / odch. stand. σ</span><span class="mono-val">${fmtNum(sku.mean, 1)} szt. / ${fmtNum(sku.stdPop, 1)} szt.</span></div>
+          <div class="metric-row"><span class="muted-label">Współczynnik rozproszenia Xz</span><span class="mono-val" style="color:var(--primary); font-weight:600;">${fmtNum(sku.xz, 3)} (${fmtNum(sku.xz * 100, 1)}%)</span></div>
+        `;
+      }
+
+      const canvas = document.getElementById('skuChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const colData = sku.xyz === `X` ? cssToken('--data-3') : (sku.xyz === `Y` ? cssToken('--data-1') : cssToken('--data-4'));
+      const colGrid = cssToken('--outline-variant');
+      const colText = cssToken('--on-surface-variant');
+
+      if (skuChartInstance) skuChartInstance.destroy();
+      skuChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: MONTHS,
+          datasets: [{
+            label: `Sprzedaż (${sku.id})`,
+            data: sku.m,
+            backgroundColor: hexToRgba(colData, 0.78),
+            borderColor: colData,
+            borderWidth: 1,
+            borderRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: colText, font: { family: cssToken('--font-label'), size: 11 } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: colGrid },
+              ticks: { color: colText, font: { family: cssToken('--font-label'), size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderParetoChart(items) {
+      const canvas = document.getElementById('paretoChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+
+      const colA = cssToken('--data-1');
+      const colB = cssToken('--data-2');
+      const colC = cssToken('--data-context');
+      const colLine = cssToken('--data-3');
+      const colGrid = cssToken('--outline-variant');
+      const colText = cssToken('--on-surface-variant');
+
+      const barColors = items.map(i => i.abc === `A` ? hexToRgba(colA, 0.85) : (i.abc === `B` ? hexToRgba(colB, 0.75) : hexToRgba(colC, 0.75)));
+
+      if (paretoChartInstance) paretoChartInstance.destroy();
+      paretoChartInstance = new Chart(ctx, {
+        data: {
+          labels: items.map(i => i.id),
+          datasets: [
+            {
+              type: 'bar',
+              label: `Wartość roczna (zł)`,
+              data: items.map(i => Math.round(i.val)),
+              backgroundColor: barColors,
+              borderRadius: 3,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: `Suma narastająca (%)`,
+              data: items.map(i => Number(i.cumShare.toFixed(1))),
+              borderColor: colLine,
+              backgroundColor: hexToRgba(colLine, 0.12),
+              borderWidth: 2,
+              pointRadius: 3,
+              tension: 0.2,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: colText, font: { family: cssToken('--font-label'), size: 11 } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: colText, font: { family: cssToken('--font-label'), size: 11 } } },
+            y: {
+              position: 'left',
+              grid: { color: colGrid },
+              ticks: { color: colText, font: { family: cssToken('--font-label'), size: 11 } }
+            },
+            y1: {
+              position: 'right',
+              min: 0,
+              max: 100,
+              grid: { display: false },
+              ticks: { color: colLine, callback: v => `${v}%`, font: { family: cssToken('--font-label'), size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAbcTable(items) {
+      const tbody = document.getElementById('abc-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = items.map(it => `
+        <tr class="clickable-row ${it.id === selectedSkuId ? 'row-selected' : ''}" onclick="selectSku('${it.id}')">
+          <td><strong>${it.id}</strong></td>
+          <td class="num">${fmtNum(it.qty)}</td>
+          <td class="num">${fmtNum(it.price, 2)}</td>
+          <td class="num">${fmtNum(it.val, 2)}</td>
+          <td class="num">${fmtNum(it.share, 2)}%</td>
+          <td class="num">${fmtNum(it.cumShare, 2)}%</td>
+          <td class="num">${fmtNum(it.mean, 1)}</td>
+          <td class="num">${fmtNum(it.stdPop, 1)}</td>
+          <td class="num">${fmtNum(it.xz, 3)}</td>
+          <td><span class="badge ${it.abc === 'A' ? 'badge-brass' : (it.abc === 'B' ? '' : 'badge-coral')}">${it.cls}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CHAPTER 4: EOQ Wilson Calculator & Sawtooth ROP Simulator
+    // =========================================================================
+    let eoqChartInstance = null;
+    let ropChartInstance = null;
+
+    function resetEoqDefaults() {
+      const vals = { 'eoq-d': 4000, 'eoq-s': 50, 'eoq-h': 15, 'eoq-qcur': 1000 };
+      Object.entries(vals).forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      });
+      updateEoqCalc();
+    }
+
+    function updateEoqCalc() {
+      const dEl = document.getElementById('eoq-d');
+      const sEl = document.getElementById('eoq-s');
+      const hEl = document.getElementById('eoq-h');
+      const qEl = document.getElementById('eoq-qcur');
+      if (!dEl || !sEl || !hEl || !qEl) return;
+
+      const D = Number(dEl.value);
+      const S = Number(sEl.value);
+      const H = Number(hEl.value);
+      const Qcur = Number(qEl.value);
+
+      const vD = document.getElementById('val-eoq-d');
+      const vS = document.getElementById('val-eoq-s');
+      const vH = document.getElementById('val-eoq-h');
+      const vQ = document.getElementById('val-eoq-qcur');
+      if (vD) vD.textContent = fmtNum(D);
+      if (vS) vS.textContent = `${S} zł`;
+      if (vH) vH.textContent = `${H} zł`;
+      if (vQ) vQ.textContent = `${Qcur} szt.`;
+
+      const eoq = Math.sqrt((2 * D * S) / H);
+      const tcOpt = (eoq / 2) * H + (D / eoq) * S;
+      const tcCur = (Qcur / 2) * H + (D / Qcur) * S;
+      const saving = tcCur - tcOpt;
+      const ordersYear = D / eoq;
+
+      const mEl = document.getElementById('eoq-metrics');
+      if (mEl) {
+        mEl.innerHTML = `
+          <div class="metric-row">
+            <span class="muted-label">Optymalna partia EWZ (Q*)</span>
+            <span class="mono-val" style="color:var(--primary); font-weight:600;">${fmtNum(eoq, 1)} szt. (${fmtNum(ordersYear, 1)} zam./rok)</span>
+          </div>
+          <div class="metric-row">
+            <span class="muted-label">Minimalny koszt zapasów i zamawiania TC(Q*)</span>
+            <span class="mono-val" style="color:var(--data-3); font-weight:600;">${fmtNum(tcOpt, 2)} zł/rok</span>
+          </div>
+          <div class="metric-row">
+            <span class="muted-label">Koszt dla partii porównawczej (${fmtNum(Qcur)} szt.)</span>
+            <span class="mono-val">${fmtNum(tcCur, 2)} zł/rok (oszczędność: <strong>${fmtNum(saving, 2)} zł</strong>)</span>
+          </div>
+        `;
+      }
+
+      // Discount calculation
+      const dpEl = document.getElementById('disc-price');
+      const dPctEl = document.getElementById('disc-pct');
+      const dQEl = document.getElementById('disc-qmin');
+      const discRes = document.getElementById('discount-result');
+      if (dpEl && dPctEl && dQEl && discRes) {
+        const P = Number(dpEl.value);
+        const pct = Number(dPctEl.value);
+        const Qmin = Number(dQEl.value);
+        const vDP = document.getElementById('val-disc-price');
+        const vDPct = document.getElementById('val-disc-pct');
+        const vDQ = document.getElementById('val-disc-qmin');
+        if (vDP) vDP.textContent = `${P} zł`;
+        if (vDPct) vDPct.textContent = `${pct}%`;
+        if (vDQ) vDQ.textContent = `${Qmin} szt.`;
+
+        const totalNoDisc = D * P + tcOpt;
+        const discPrice = P * (1 - pct / 100);
+        const qDisc = Math.max(eoq, Qmin);
+        const tcDiscLog = (qDisc / 2) * H + (D / qDisc) * S;
+        const totalWithDisc = D * discPrice + tcDiscLog;
+        const netGain = totalNoDisc - totalWithDisc;
+
+        discRes.innerHTML = `
+          <div class="metric-row"><span class="muted-label">Koszt całkowity (zakup + logistyka) przy EWZ bez rabatu</span><span class="mono-val">${fmtNum(totalNoDisc, 0)} zł</span></div>
+          <div class="metric-row"><span class="muted-label">Koszt całkowity z rabatem ${pct}% (partia ${fmtNum(qDisc, 0)} szt.)</span><span class="mono-val">${fmtNum(totalWithDisc, 0)} zł</span></div>
+          <div class="metric-row"><span class="coord-label">Werdykt analityczny</span>
+            <span class="badge ${netGain >= 0 ? 'badge-mint' : 'badge-coral'}">
+              ${netGain >= 0 ? `Rabat opłacalny (+${fmtNum(netGain, 0)} zł/rok)` : `Rabat nieopłacalny (${fmtNum(netGain, 0)} zł/rok)`}
+            </span>
+          </div>
+        `;
+      }
+
+      // Draw EOQ curves
+      const canvas = document.getElementById('eoqChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const maxQ = Math.max(1200, Math.ceil((eoq * 4) / 100) * 100, Qcur * 1.2);
+      const steps = 16;
+      const qLabels = [];
+      const holdArr = [];
+      const ordArr = [];
+      const totArr = [];
+
+      for (let i = 1; i <= steps; i++) {
+        const q = Math.round((maxQ / steps) * i);
+        qLabels.push(q);
+        const hCost = (q / 2) * H;
+        const oCost = (D / q) * S;
+        holdArr.push(Math.round(hCost));
+        ordArr.push(Math.round(oCost));
+        totArr.push(Math.round(hCost + oCost));
+      }
+
+      const c1 = cssToken('--data-1');
+      const c2 = cssToken('--data-2');
+      const c3 = cssToken('--data-3');
+      const colGrid = cssToken('--outline-variant');
+      const colText = cssToken('--on-surface-variant');
+
+      if (eoqChartInstance) eoqChartInstance.destroy();
+      eoqChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: qLabels,
+          datasets: [
+            { label: `Koszt całkowity TC(Q)`, data: totArr, borderColor: c1, backgroundColor: hexToRgba(c1, 0.1), borderWidth: 2.5, fill: true, tension: 0.25, pointRadius: 2 },
+            { label: `Koszt utrzymania (Q/2)H`, data: holdArr, borderColor: c2, borderWidth: 1.8, borderDash: [4, 4], tension: 0, pointRadius: 0 },
+            { label: `Koszt zamawiania (D/Q)S`, data: ordArr, borderColor: c3, borderWidth: 1.8, borderDash: [4, 4], tension: 0.25, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: colText, font: { family: cssToken('--font-label'), size: 11 } } } },
+          scales: {
+            x: { title: { display: true, text: `Wielkość zamówienia Q (szt.)`, color: colText, font: { family: cssToken('--font-label'), size: 11 } }, grid: { color: colGrid }, ticks: { color: colText, font: { family: cssToken('--font-label'), size: 10 } } },
+            y: { beginAtZero: true, grid: { color: colGrid }, ticks: { color: colText, font: { family: cssToken('--font-label'), size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function updateRopSim() {
+      const dEl = document.getElementById('rop-d');
+      const lEl = document.getElementById('rop-l');
+      const ssEl = document.getElementById('rop-ss');
+      const varEl = document.getElementById('rop-var');
+      if (!dEl || !lEl || !ssEl || !varEl) return;
+
+      const d = Number(dEl.value);
+      const L = Number(lEl.value);
+      const SS = Number(ssEl.value);
+      const varMode = Number(varEl.value);
+
+      const vD = document.getElementById('val-rop-d');
+      const vL = document.getElementById('val-rop-l');
+      const vSS = document.getElementById('val-rop-ss');
+      const vVar = document.getElementById('val-rop-var');
+      if (vD) vD.textContent = `${d} szt.`;
+      if (vL) vL.textContent = `${L} dni`;
+      if (vSS) vSS.textContent = `${SS} szt.`;
+      const varNames = [`Stały popyt (0%)`, `Umiarkowana (±25%)`, `Wysoka (±50%)`];
+      if (vVar) vVar.textContent = varNames[varMode] || varNames[1];
+
+      const ROP = d * L + SS;
+      const Q = Math.max(120, d * 12);
+
+      // Deterministic 45-day sawtooth simulation with predictable wave perturbations
+      const days = 45;
+      const labels = [];
+      const invArr = [];
+      const ropArr = [];
+      const ssArr = [];
+      let stock = Q + SS;
+      let orderInTransit = false;
+      let daysUntilArrival = 0;
+      let stockoutDays = 0;
+      let ordersCount = 0;
+
+      const amp = varMode === 0 ? 0 : (varMode === 1 ? 0.25 : 0.50);
+      for (let day = 1; day <= days; day++) {
+        labels.push(`D${day}`);
+        if (orderInTransit) {
+          daysUntilArrival--;
+          if (daysUntilArrival <= 0) {
+            stock += Q;
+            orderInTransit = false;
+          }
+        }
+        const wave = Math.sin(day * 0.65) * amp;
+        const dailyDemand = Math.max(1, Math.round(d * (1 + wave)));
+        stock -= dailyDemand;
+        if (stock < 0) {
+          stockoutDays++;
+          stock = 0;
+        }
+        if (stock <= ROP && !orderInTransit) {
+          orderInTransit = true;
+          daysUntilArrival = L + (varMode === 2 && day % 13 === 0 ? 1 : 0);
+          ordersCount++;
+        }
+        invArr.push(stock);
+        ropArr.push(ROP);
+        ssArr.push(SS);
+      }
+
+      const badge = document.getElementById('rop-status-badge');
+      if (badge) {
+        badge.className = `badge ${stockoutDays === 0 ? 'badge-mint' : 'badge-coral'}`;
+        badge.textContent = stockoutDays === 0 ? `Ciągłość 100% (0 dni braku)` : `Uwaga: ${stockoutDays} dni braku zapasu!`;
+      }
+
+      const sumEl = document.getElementById('rop-summary');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <div class="metric-row">
+            <span class="muted-label">Punkt ponownego zamawiania ROP = d · L + SS</span>
+            <span class="mono-val" style="color:var(--primary); font-weight:600;">${d} · ${L} + ${SS} = ${ROP} szt.</span>
+          </div>
+          <div class="metric-row">
+            <span class="muted-label">Wielkość partii uzupełniającej Q / liczba dostaw w 45 dni</span>
+            <span class="mono-val">${Q} szt. / ${ordersCount} uzupełnienia</span>
+          </div>
+        `;
+      }
+
+      const canvas = document.getElementById('ropChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const c1 = cssToken('--data-2');
+      const c2 = cssToken('--data-1');
+      const c3 = cssToken('--data-4');
+      const colGrid = cssToken('--outline-variant');
+      const colText = cssToken('--on-surface-variant');
+
+      if (ropChartInstance) ropChartInstance.destroy();
+      ropChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: `Stan zapasu w magazynie`, data: invArr, borderColor: c1, backgroundColor: hexToRgba(c1, 0.12), borderWidth: 2.2, fill: true, tension: 0.05, pointRadius: 1.5 },
+            { label: `Punkt zamawiania (ROP = ${ROP})`, data: ropArr, borderColor: c2, borderWidth: 1.6, borderDash: [6, 4], pointRadius: 0 },
+            { label: `Zapas bezpieczeństwa (SS = ${SS})`, data: ssArr, borderColor: c3, borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: colText, font: { family: cssToken('--font-label'), size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: colText, maxTicksLimit: 12, font: { family: cssToken('--font-label'), size: 10 } } },
+            y: { beginAtZero: true, grid: { color: colGrid }, ticks: { color: colText, font: { family: cssToken('--font-label'), size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // CHAPTER 5: MRP BOM & Backward Scheduling Simulator
+    // =========================================================================
+    function updateMrpSim() {
+      const qtyEl = document.getElementById('mrp-qty');
+      const dueEl = document.getElementById('mrp-due');
+      const invP1El = document.getElementById('mrp-inv-p1');
+      const ltE1El = document.getElementById('mrp-lt-e1');
+      if (!qtyEl || !dueEl || !invP1El || !ltE1El) return;
+
+      const qtyW0 = Number(qtyEl.value);
+      const dueW0 = Number(dueEl.value);
+      const invP1 = Number(invP1El.value);
+      const ltE1 = Number(ltE1El.value);
+
+      const vQty = document.getElementById('val-mrp-qty');
+      const vDue = document.getElementById('val-mrp-due');
+      const vInv = document.getElementById('val-mrp-inv-p1');
+      const vLt  = document.getElementById('val-mrp-lt-e1');
+      if (vQty) vQty.textContent = `${qtyW0} szt.`;
+      if (vDue) vDue.textContent = `Tydzień ${dueW0}`;
+      if (vInv) vInv.textContent = `${invP1} szt.`;
+      if (vLt)  vLt.textContent  = `${ltE1} ${ltE1 === 1 ? 'tydz.' : 'tyg.'}`;
+
+      // Lead times & BOM multipliers
+      const ltW0 = 1;
+      const ltP1 = 2;
+      const ltP2 = 1;
+      const ltE2 = 1;
+
+      const startW0 = dueW0 - ltW0;
+      const netP1 = Math.max(0, qtyW0 * 1 - invP1);
+      const dueP1 = startW0;
+      const startP1 = dueP1 - ltP1;
+
+      const netP2 = qtyW0 * 2;
+      const dueP2 = startW0;
+      const startP2 = dueP2 - ltP2;
+
+      const netE1 = netP1 * 3;
+      const dueE1 = startP1;
+      const startE1 = dueE1 - ltE1;
+
+      const netE2 = netP1 * 2;
+      const dueE2 = startP1;
+      const startE2 = dueE2 - ltE2;
+
+      const earliest = Math.min(startW0, startP1, startP2, startE1, startE2);
+      const badge = document.getElementById('mrp-start-badge');
+      if (badge) {
+        badge.className = `badge ${earliest >= 1 ? 'badge-mint' : 'badge-coral'}`;
+        badge.textContent = earliest >= 1
+          ? `Najwcześniejsze zlecenie: Tydzień ${earliest}`
+          : `Konflikt terminowy! Zabrakło ${1 - earliest} tyg.`;
+      }
+
+      const bomTree = document.getElementById('mrp-bom-tree');
+      if (bomTree) {
+        bomTree.innerHTML = `
+          <div class="bom-row">
+            <div class="bom-level-tag">Poziom 0</div>
+            <div class="bom-node" style="border-color:var(--primary);">
+              <div class="bom-node-head"><strong>W0 · Wyrób gotowy</strong><span class="mono-val" style="color:var(--primary);">${qtyW0} szt.</span></div>
+              <span class="muted-label">LT = ${ltW0} tydz. · Start T${startW0} &#8594; Gotowe T${dueW0}</span>
+            </div>
+          </div>
+          <div class="bom-row">
+            <div class="bom-level-tag">Poziom 1</div>
+            <div class="bom-node">
+              <div class="bom-node-head"><strong>P1 · Podzespół (×1)</strong><span class="mono-val">${netP1} szt. netto</span></div>
+              <span class="muted-label">Zapas: ${invP1} · LT = ${ltP1} tyg. · Start T${startP1}</span>
+            </div>
+            <div class="bom-node">
+              <div class="bom-node-head"><strong>P2 · Podzespół (×2)</strong><span class="mono-val">${netP2} szt. netto</span></div>
+              <span class="muted-label">Zapas: 0 · LT = ${ltP2} tydz. · Start T${startP2}</span>
+            </div>
+          </div>
+          <div class="bom-row">
+            <div class="bom-level-tag">Poziom 2</div>
+            <div class="bom-node">
+              <div class="bom-node-head"><strong>E1 · Element (×3 dla P1)</strong><span class="mono-val">${netE1} szt.</span></div>
+              <span class="muted-label">LT = ${ltE1} tyg. · Zamówienie w T${startE1}</span>
+            </div>
+            <div class="bom-node">
+              <div class="bom-node-head"><strong>E2 · Element (×2 dla P1)</strong><span class="mono-val">${netE2} szt.</span></div>
+              <span class="muted-label">LT = ${ltE2} tydz. · Zamówienie w T${startE2}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const rows = [
+        { name: `W0 (Wyrób)`, start: startW0, due: dueW0, qty: qtyW0 },
+        { name: `P1 (Podzespół)`, start: startP1, due: dueP1, qty: netP1 },
+        { name: `P2 (Podzespół)`, start: startP2, due: dueP2, qty: netP2 },
+        { name: `E1 (Element)`, start: startE1, due: dueE1, qty: netE1 },
+        { name: `E2 (Element)`, start: startE2, due: dueE2, qty: netE2 }
+      ];
+
+      const gantt = document.getElementById('mrp-gantt');
+      if (gantt) {
+        let gHtml = `<div class="gantt-row"><div class="muted-label">Pozycja BOM</div>`;
+        for (let t = 1; t <= 10; t++) gHtml += `<div class="muted-label" style="text-align:center;">T${t}</div>`;
+        gHtml += `</div>`;
+
+        rows.forEach(r => {
+          gHtml += `<div class="gantt-row"><div class="gantt-label">${r.name}</div>`;
+          for (let t = 1; t <= 10; t++) {
+            let cls = `gantt-cell`;
+            let txt = ``;
+            if (r.qty > 0) {
+              if (t === r.start) { cls += ` active-order`; txt = `${r.qty}`; }
+              else if (t === r.due) { cls += ` active-due`; txt = `OK`; }
+              else if (t > r.start && t < r.due) { cls += ` active-lead`; txt = `&#8594;`; }
+            }
+            gHtml += `<div class="${cls}" title="${r.name} · T${t}">${txt}</div>`;
+          }
+          gHtml += `</div>`;
+        });
+        gantt.innerHTML = gHtml;
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 6: System Choice Break-Even Analysis
+    // =========================================================================
+    const LOG_SYSTEMS = [
+      { name: `System 1`, fixed: 13000, varCost: 0.80 },
+      { name: `System 2`, fixed: 16000, varCost: 0.57 },
+      { name: `System 3`, fixed: 25000, varCost: 0.32 }
+    ];
+    let sysChartInstance = null;
+
+    function updateSystemChoice() {
+      const volEl = document.getElementById('sys-vol');
+      if (!volEl) return;
+      const Q = Number(volEl.value);
+      const vVol = document.getElementById('val-sys-vol');
+      if (vVol) vVol.textContent = `${fmtNum(Q)} szt.`;
+
+      const costs = LOG_SYSTEMS.map(s => ({
+        ...s,
+        total: s.fixed + s.varCost * Q,
+        eqPoint: Math.ceil(s.fixed / s.varCost) // Ks = kz * Q
+      }));
+
+      const best = costs.reduce((a, b) => a.total < b.total ? a : b);
+      const badge = document.getElementById('sys-winner-badge');
+      if (badge) {
+        badge.className = `badge badge-mint`;
+        badge.textContent = `Najtańszy: ${best.name} (${fmtNum(best.total, 0)} zł)`;
+      }
+
+      const x12 = Math.ceil((16000 - 13000) / (0.80 - 0.57)); // 13 044
+      const x23 = Math.ceil((25000 - 16000) / (0.57 - 0.32)); // 36 000
+
+      const sumEl = document.getElementById('sys-summary');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <div class="metric-row">
+            <span class="muted-label">Koszty dla Q = ${fmtNum(Q)} szt.</span>
+            <span class="mono-val">S1: ${fmtNum(costs[0].total, 0)} zł · S2: ${fmtNum(costs[1].total, 0)} zł · S3: ${fmtNum(costs[2].total, 0)} zł</span>
+          </div>
+          <div class="metric-row">
+            <span class="muted-label">Progi zmiany optymalnego systemu</span>
+            <span class="mono-val" style="color:var(--primary);">S1&#8594;S2: ${fmtNum(x12)} szt. · S2&#8594;S3: ${fmtNum(x23)} szt.</span>
+          </div>
+          <div class="metric-row">
+            <span class="muted-label">Punkty obojętności (Ks = kz·Q, w górę)</span>
+            <span class="mono-val">S1: ${fmtNum(costs[0].eqPoint)} · S2: ${fmtNum(costs[1].eqPoint)} · S3: ${fmtNum(costs[2].eqPoint)} szt.</span>
+          </div>
+        `;
+      }
+
+      const canvas = document.getElementById('sysChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const vols = [0, 5000, 10000, 15000, 20000, 25000, 30000, 36000, 45000, 55000, 60000];
+      const c1 = cssToken('--data-4');
+      const c2 = cssToken('--data-1');
+      const c3 = cssToken('--data-3');
+      const colGrid = cssToken('--outline-variant');
+      const colText = cssToken('--on-surface-variant');
+
+      if (sysChartInstance) sysChartInstance.destroy();
+      sysChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: vols.map(v => `${v / 1000} tys.`),
+          datasets: [
+            { label: `System 1 (13 000 + 0,80·Q)`, data: vols.map(v => 13000 + 0.80 * v), borderColor: c1, borderWidth: 2, tension: 0, pointRadius: 2 },
+            { label: `System 2 (16 000 + 0,57·Q)`, data: vols.map(v => 16000 + 0.57 * v), borderColor: c2, borderWidth: 2.2, tension: 0, pointRadius: 2 },
+            { label: `System 3 (25 000 + 0,32·Q)`, data: vols.map(v => 25000 + 0.32 * v), borderColor: c3, borderWidth: 2, tension: 0, pointRadius: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: colText, font: { family: cssToken('--font-label'), size: 11 } } } },
+          scales: {
+            x: { grid: { color: colGrid }, ticks: { color: colText, font: { family: cssToken('--font-label'), size: 10 } } },
+            y: { beginAtZero: true, grid: { color: colGrid }, ticks: { color: colText, font: { family: cssToken('--font-label'), size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // CHAPTER 7: Reverse Logistics Flow Simulator
+    // =========================================================================
+    function updateReverseSim() {
+      const ordEl = document.getElementById('rev-orders');
+      const rateEl = document.getElementById('rev-rate');
+      const storeEl = document.getElementById('rev-store');
+      const resaleEl = document.getElementById('rev-resale');
+      if (!ordEl || !rateEl || !storeEl || !resaleEl) return;
+
+      const orders = Number(ordEl.value);
+      const retRate = Number(rateEl.value);
+      const storeShare = Number(storeEl.value);
+      const resaleShare = Number(resaleEl.value);
+
+      const vOrd = document.getElementById('val-rev-orders');
+      const vRate = document.getElementById('val-rev-rate');
+      const vStore = document.getElementById('val-rev-store');
+      const vRes = document.getElementById('val-rev-resale');
+      if (vOrd) vOrd.textContent = `${fmtNum(orders)} szt.`;
+      if (vRate) vRate.textContent = `${retRate}%`;
+      if (vStore) vStore.textContent = `${storeShare}%`;
+      if (vRes) vRes.textContent = `${resaleShare}%`;
+
+      const returnsTotal = Math.round(orders * (retRate / 100));
+      const storeReturns = Math.round(returnsTotal * (storeShare / 100));
+      const courierReturns = returnsTotal - storeReturns;
+
+      // Remaining share distributed across outlet, repair, recycling
+      const rem = 100 - resaleShare;
+      const outletShare = Math.round(rem * 0.55);
+      const repairShare = Math.round(rem * 0.25);
+      const recycleShare = Math.max(0, 100 - resaleShare - outletShare - repairShare);
+
+      const qtyResale = Math.round(returnsTotal * (resaleShare / 100));
+      const qtyOutlet = Math.round(returnsTotal * (outletShare / 100));
+      const qtyRepair = Math.round(returnsTotal * (repairShare / 100));
+      const qtyRecycle = Math.max(0, returnsTotal - qtyResale - qtyOutlet - qtyRepair);
+
+      // Unit assumptions: avg item value 180 zł; courier return net cost 16 zł vs consolidated store return 5 zł
+      const handlingCost = courierReturns * 16 + storeReturns * 5;
+      const recoveredVal = qtyResale * 180 + qtyOutlet * 105 + qtyRepair * 130 + qtyRecycle * 8;
+
+      const badge = document.getElementById('rev-count-badge');
+      if (badge) badge.textContent = `${fmtNum(returnsTotal)} zwrotów / mies.`;
+
+      const resEl = document.getElementById('rev-results');
+      if (resEl) {
+        resEl.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span class="muted-label">Alokacja po ocenie towaru w centrum zwrotów</span>
+              <span class="mono-val">${fmtNum(returnsTotal)} szt. (100%)</span>
+            </div>
+            <div class="flow-bar-track" role="img" aria-label="Podział strumienia zwrotów na cztery ścieżki">
+              <div class="flow-seg" style="width:${resaleShare}%; background:var(--data-3);" title="Ponowna sprzedaż"></div>
+              <div class="flow-seg" style="width:${outletShare}%; background:var(--data-2);" title="Outlet / odsprzedaż"></div>
+              <div class="flow-seg" style="width:${repairShare}%; background:var(--data-1);" title="Naprawa"></div>
+              <div class="flow-seg" style="width:${recycleShare}%; background:var(--data-4);" title="Recykling / utylizacja"></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);">
+              <span class="badge badge-mint">Ponowna sprzedaż: ${qtyResale} szt. (${resaleShare}%)</span>
+              <span class="badge">Outlet: ${qtyOutlet} szt. (${outletShare}%)</span>
+              <span class="badge badge-brass">Naprawa: ${qtyRepair} szt. (${repairShare}%)</span>
+              <span class="badge badge-coral">Recykling: ${qtyRecycle} szt. (${recycleShare}%)</span>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:2px;">
+            <div class="metric-row">
+              <span class="muted-label">Kanał spływu: sklep (skonsolidowany) vs kurier</span>
+              <span class="mono-val">${fmtNum(storeReturns)} szt. / ${fmtNum(courierReturns)} szt.</span>
+            </div>
+            <div class="metric-row">
+              <span class="muted-label">Szacowany koszt transportu zwrotnego (modelowo: 16 zł kurier / 5 zł sklep)</span>
+              <span class="mono-val" style="color:var(--data-4);">${fmtNum(handlingCost)} zł/mies.</span>
+            </div>
+            <div class="metric-row">
+              <span class="muted-label">Szacowana wartość odzyskana (modelowo przy średniej cenie 180 zł)</span>
+              <span class="mono-val" style="color:var(--data-3); font-weight:600;">${fmtNum(recoveredVal)} zł/mies.</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // INIT ON LOAD
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      // KaTeX auto-render
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // Initialize interactive modules
+      selectChainNode(0);
+      selectSpecMode('norm');
+      updateTransportCalc();
+      updateAbcModel();
+      updateEoqCalc();
+      updateRopSim();
+      updateMrpSim();
+      updateSystemChoice();
+      updateReverseSim();
+
+      // IntersectionObserver for gentle reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('visible'));
+      }
+
+      // Lucide icons if any
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

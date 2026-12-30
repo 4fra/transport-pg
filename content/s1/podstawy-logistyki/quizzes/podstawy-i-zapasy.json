@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "title": "Podstawy logistyki — quiz kontrolny",
+  "topic": "podstawy-i-zapasy",
+  "questions": [
+    {
+      "id": "q2",
+      "prompt": "Przedsiębiorstwo analizuje wybrane 4 towary pod kątem rocznej wartości sprzedaży. Towar T1 charakteryzuje cena $50\\text{ zł}$ i sprzedaż $100\\text{ szt.}$, T2: cena $10\\text{ zł}$ i sprzedaż $5000\\text{ szt.}$, T3: cena $200\\text{ zł}$ i sprzedaż $200\\text{ szt.}$, natomiast T4: cena $5\\text{ zł}$ i sprzedaż $2000\\text{ szt.}$ Jaki jest skumulowany udział procentowy wartości sprzedaży dla dwóch najważniejszych towarów po posortowaniu malejąco?",
+      "options": [
+        "$85{,}71\\%$",
+        "$47{,}62\\%$",
+        "$76{,}19\\%$",
+        "$95{,}24\\%$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wartości sprzedaży wynoszą odpowiednio: T2 ($50\\,000\\text{ zł}$), T3 ($40\\,000\\text{ zł}$), T4 ($10\\,000\\text{ zł}$) i T1 ($5\\,000\\text{ zł}$), co daje sumę $105\\,000\\text{ zł}$. Dwie pierwsze pozycje generują łącznie $90\\,000\\text{ zł}$, co stanowi $\\frac{90\\,000}{105\\,000} \\approx 85{,}71\\%$ obrotu."
+    },
+    {
+      "id": "q3",
+      "prompt": "W ramach dynamicznej analizy stanu zapasów metodą XYZ, które z poniższych zachowań popytu kwalifikuje dany artykuł do grupy Z?",
+      "options": [
+        "Popyt nieregularny, sporadyczny lub wykazujący silne, trudne do przewidzenia wahania.",
+        "Popyt o wysoki stopniu stałości i bardzo niskiej zmienności w czasie.",
+        "Popyt wykazujący przewidywalną, regularną cykliczność lub trend sezonowy.",
+        "Popyt zależny wyliczany wprost z harmonogramu produkcji wyrobu gotowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Grupa Z obejmuje materiały o wysokim współczynniku rozproszenia/zmienności, charakteryzujące się brakiem regularności i niską dokładnością prognoz."
+    },
+    {
+      "id": "q4",
+      "prompt": "Przedsiębiorstwo stosuje macierz klasyfikacyjną ABC-XYZ do ustalenia polityki magazynowej. Produkty z których grup wymagają ścisłego, indywidualnego nadzoru oraz ciągłego monitorowania stanów ze względu na wartość obrotu lub trudność w prognozowaniu? (Zaznacz wszystkie prawidłowe odpowiedzi).",
+      "options": [
+        "Grupa AX",
+        "Grupa AZ",
+        "Grupa CZ",
+        "Grupa CX"
+      ],
+      "correctIndex": 0,
+      "explanation": "Towary z grupy AX odpowiadają za największą część przychodów przy stałym popycie, co wymusza ścisłą kontrolę w celu uniknięcia kosztownych braków."
+    },
+    {
+      "id": "q6",
+      "prompt": "W klasycznym modelu Ekonomicznej Wielkości Zamówienia ($EWZ$), w punkcie optymalnej wielkości partii ($Q^*$), następuje zrównanie dwóch kluczowych kategorii kosztowych. Jakie to koszty?",
+      "options": [
+        "Roczne koszty utrzymania zapasów oraz roczne koszty zamawiania.",
+        "Koszty zakupu surowców oraz koszty transportu zewnętrznego.",
+        "Koszty braku zapasów oraz koszty ubezpieczenia majątkowego.",
+        "Koszty stałe przedsiębiorstwa oraz koszty zmienne wytworzenia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Punkt minimalnego kosztu całkowitego ($EWZ$) wyznacza się z przyrównania funkcji rocznych kosztów utrzymania zapasów $(Q/2)H$ oraz kosztów zamawiania $(D/Q)S$."
+    },
+    {
+      "id": "q8",
+      "prompt": "Rozważając decyzję typu 'Make or Buy' (insourcing vs outsourcing w logistyce zaopatrzenia), które z poniższych czynników przedsiębiorstwo powinno uwzględnić w analizie? (Zaznacz wszystkie prawidłowe odpowiedzi).",
+      "options": [
+        "Ochronę kluczowych kompetencji technologicznych i unikalnego know-how firmy.",
+        "Analizę kosztów stałych i zmiennych własnej produkcji w porównaniu z ceną dostawcy zewnętrznego.",
+        "Niezawodność oraz ryzyko terminowości dostaw ze strony podmiotów zewnętrznych.",
+        "Liczbę zwrotów konsumenckich w kanale dystrybucji detalicznej wyrobów gotowych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zachowanie produkcji wewnątrz firmy (insourcing) zapobiega wyciekowi kluczowych technologii do konkurencji."
+    },
+    {
+      "id": "q9",
+      "prompt": "Przedsiębiorstwo zakupiło surowce od kontrahenta zagranicznego. Zgodnie z wybraną formułą handlową prawo własności oraz ryzyko uszkodzenia towaru przeszło na kupującego w momencie załadunku w portach nadania. Towar znajduje się obecnie w trakcie wielotygodniowego rejsu statkiem. Jaką kategorię zapasu stanowi ten ładunek w bilansie przedsiębiorstwa?",
+      "options": [
+        "Zapas w drodze.",
+        "Zapas antycypacyjny.",
+        "Zapas bezpieczeństwa.",
+        "Zapas asekuracyjny."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zapas w drodze obejmuje towary, za które przedsiębiorstwo ponosi odpowiedzialność finansową/prawną, lecz które znajdują się w trakcie przemieszczania transportowego."
+    },
+    {
+      "id": "q10",
+      "prompt": "Firma rozważa zmianę wariantu systemu logistycznego. System 1 charakteryzuje koszt stały $13\\,000\\text{ zł}$ oraz koszt zmienny $0{,}80\\text{ zł/szt.}$ System 2 wymaga kosztu stałego $16\\,000\\text{ zł}$, ale jednostkowy koszt zmienny wynosi $0{,}57\\text{ zł/szt.}$ Dla jakiej wielkości produkcji (w zaokrągleniu w górę do liczby całkowitej) koszty całkowite obu systemów będą jednakowe (punkt obojętności)?",
+      "options": [
+        "$13\\,044\\text{ szt.}$",
+        "$10\\,000\\text{ szt.}$",
+        "$14\\,500\\text{ szt.}$",
+        "$12\\,609\\text{ szt.}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Przyrównując koszty całkowite: $13\\,000 + 0{,}80 x = 16\\,000 + 0{,}57 x \\implies 0{,}23 x = 3\\,000 \\implies x \\approx 13\\,043{,}48\\text{ szt.}$, co po zaokrągleniu w górę daje $13\\,044\\text{ szt.}$"
+    },
+    {
+      "id": "q12",
+      "prompt": "Jaka jest podstawowa funkcja systemu DRP (Distribution Requirements Planning) w zarządzaniu siecią dystrybucji?",
+      "options": [
+        "Przekładanie popytu ze szczebla detalicznego na zsynchronizowane plany zapotrzebowania i dostaw w węzłach sieci (magazynach centralnych i regionalnych).",
+        "Automatyczne wyliczanie optymalnych stawek frachtowych dla przewoźników drogowych.",
+        "Całkowite wyeliminowanie zapasów bezpieczeństwa we wszystkich punktach sieci handlowej.",
+        "Ustalanie szczegółowego harmonogramu przezbrojeń maszyn na liniach produkcyjnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "DRP przenosi logikę MRP na sieć dystrybucyjną, umożliwiając wsteczne planowanie uzupełniania zapasów w magazynach na podstawie zapotrzebowania rynku."
+    }
+  ]
+}

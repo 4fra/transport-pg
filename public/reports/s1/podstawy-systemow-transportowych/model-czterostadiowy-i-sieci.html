@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Podstawy systemów transportowych — Kompendium akademickie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e09f4f;
+      --focus: #dfaa5b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Base layout */
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-lede {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    /* Sidebar TOC */
+    .chapter-rail {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight);
+    }
+    .rail-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      align-items: center;
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .toc-link.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Main narrative column */
+    .narrative-main {
+      display: grid;
+      gap: var(--space-3xl);
+    }
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+    }
+    .chapter:last-child {
+      border-bottom: none;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .chapter-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .prose strong, .prose-muted strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Nocturne panels and observation wells */
+    .panel {
+      container-type: inline-size;
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    @container (max-width: 580px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .metric-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Two-column / Adaptive grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    input[type="number"], select {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Callouts & Formula cards */
+    .callout {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-sky {
+      border-left-color: var(--tertiary);
+    }
+    .callout-error {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+    .callout-mint {
+      border-left-color: var(--positive);
+      background: var(--mint-tint);
+    }
+    .formula-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-math {
+      font-family: var(--font-label);
+      color: var(--on-surface);
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+
+    /* Collapsible details */
+    details.academic-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.academic-details summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      cursor: pointer;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.academic-details[open] summary {
+      margin-bottom: var(--space-md);
+      color: var(--primary);
+    }
+
+    /* SVG Schematics & Flow Animations */
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .flow-dash {
+      stroke-dasharray: 8 6;
+      animation: flowStream 1.6s linear infinite;
+    }
+    .flow-dash-slow {
+      stroke-dasharray: 10 8;
+      animation: flowStream 2.8s linear infinite;
+    }
+    @keyframes flowStream {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: subtlePulse 2.2s var(--ease-in-out) infinite;
+    }
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.12); }
+    }
+    .svg-node-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* Quiz options */
+    .quiz-block {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.45;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-opt.is-correct {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .book-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+      }
+      .chapter-rail {
+        position: static;
+      }
+      .toc-list {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-shell {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-systemow-transportowych" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy systemów transportowych</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Systemy transportowe i model 4-stadiowy</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">Inżynieria Transportu · Podręcznik Interaktywny</div>
+      <h1 class="hero-title">Podstawy <em>systemów</em> transportowych</h1>
+      <p class="deck-brass">Od analizy popytu i topologii sieci po 4-stadiowe modelowanie ruchu i ocenę jakości usług</p>
+      <p class="hero-lede">
+        System transportowy nie jest mechanicznym zbiorem dróg, torów i pojazdów. Jest otwartym układem współzależnych podsystemów technicznych, organizacyjnych oraz ekonomicznych, który kształtuje dostępność przestrzenną i podlega ścisłym prawom przepływu. Niniejszy przewodnik prowadzi przez kolejne ogniwa analizy i projektowania tego układu.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="coord-label">Architektura systemu</div>
+          <div class="metric-value">3 filary</div>
+          <div class="metric-note">Infrastruktura · Suprastruktura · Zarządzanie</div>
+        </div>
+        <div class="metric-card">
+          <div class="coord-label">Prognozowanie popytu</div>
+          <div class="metric-value">4 stadia</div>
+          <div class="metric-note">Generacja · Rozkład · Podział · Sieć</div>
+        </div>
+        <div class="metric-card">
+          <div class="coord-label">Ewaluacja jakości</div>
+          <div class="metric-value">11 kryteriów</div>
+          <div class="metric-note">Postulaty zasadnicze i drugorzędne</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="chapter-rail" aria-label="Spis rozdziałów">
+      <h2 class="rail-title">Spis treści</h2>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#rozdzial-1"><span class="toc-num">I</span>System transportowy</a></li>
+        <li><a class="toc-link" href="#rozdzial-2"><span class="toc-num">II</span>Potrzeby i motywacje</a></li>
+        <li><a class="toc-link" href="#rozdzial-3"><span class="toc-num">III</span>Sieć i topologia</a></li>
+        <li><a class="toc-link" href="#rozdzial-4"><span class="toc-num">IV</span>Model czterostadiowy</a></li>
+        <li><a class="toc-link" href="#rozdzial-5"><span class="toc-num">V</span>Inżynieria ruchu</a></li>
+        <li><a class="toc-link" href="#rozdzial-6"><span class="toc-num">VI</span>Ocena funkcjonowania</a></li>
+        <li><a class="toc-link" href="#rozdzial-7"><span class="toc-num">VII</span>Transport wodny</a></li>
+        <li><a class="toc-link" href="#rozdzial-8"><span class="toc-num">VIII</span>Sprawdzian pojęć</a></li>
+      </ul>
+    </aside>
+
+    <main class="narrative-main">
+
+      <!-- ROZDZIAŁ I -->
+      <section id="rozdzial-1" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział I · Definicje i anatomia układu</div>
+          <h2 class="chapter-title">System transportowy i jego <em>otoczenie</em></h2>
+        </div>
+
+        <p class="prose">
+          W ujęciu naukowym należy precyzyjnie rozróżniać pojęcia <strong>transportu</strong> i <strong>komunikacji</strong>. Transport w znaczeniu ścisłym oznacza celowe przemieszczanie osób, ładunków oraz wiadomości w przestrzeni przy użyciu odpowiednich środków technicznych. Komunikacja jest pojęciem szerszym — obejmuje również przekazywanie informacji (np. telekomunikację) bez fizycznego przemieszczania masy. Część wspólna obu dziedzin dotyczy ruchu pasażerskiego i obsługi informacyjnej przemieszczeń.
+        </p>
+        <p class="prose">
+          Całość zjawisk przewozowych rozpatruje się w kategoriach <strong>systemu transportowego</strong> — czyli uporządkowanego zbioru współdziałających procesów, środków i jednostek transportowych na określonym obszarze (miasta, regionu lub państwa). Aby układ zachował funkcjonalność, jego trzy zasadnicze podsystemy nie mogą działać w izolacji, lecz muszą nieustannie oddziaływać ze sobą oraz z otoczeniem: ekonomicznym, środowiskowym, urbanistycznym, architektonicznym, historycznym i społecznym.
+        </p>
+
+        <div class="panel">
+          <div class="split-grid">
+            <div>
+              <div class="coord-label" style="margin-bottom: var(--space-sm);">Interaktywny schemat · Kliknij element systemu</div>
+              <div class="observation-well">
+                <svg id="svg-system-anatomy" class="svg-stage" viewBox="0 0 560 360" role="img" aria-label="Schemat relacji w systemie transportowym">
+                  <!-- Otoczenie (zewnętrzny pierścień) -->
+                  <rect x="14" y="14" width="532" height="332" rx="8" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 4" class="svg-node-btn" onclick="selectSystemLayer('otoczenie')"></rect>
+                  <text x="28" y="36" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" letter-spacing="1.2">OTOCZENIE: EKONOMIA · ŚRODOWISKO · URBANISTYKA · SPOŁECZEŃSTWO</text>
+
+                  <!-- Linie przepływów między podsystemami -->
+                  <line x1="175" y1="130" x2="385" y2="130" stroke="var(--primary)" stroke-width="2" class="flow-dash"></line>
+                  <line x1="150" y1="165" x2="255" y2="250" stroke="var(--tertiary)" stroke-width="2" class="flow-dash"></line>
+                  <line x1="410" y1="165" x2="305" y2="250" stroke="var(--positive)" stroke-width="2" class="flow-dash"></line>
+
+                  <!-- Podsystem 1: Infrastruktura -->
+                  <g class="svg-node-btn" onclick="selectSystemLayer('infrastruktura')">
+                    <rect id="sys-box-infra" x="42" y="76" width="168" height="92" rx="6" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"></rect>
+                    <text x="58" y="100" fill="var(--primary)" font-family="var(--font-label)" font-size="10">PODSYSTEM I</text>
+                    <text x="58" y="122" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="20">Infrastruktura</text>
+                    <text x="58" y="144" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Drogi, tory, porty, węzły</text>
+                  </g>
+
+                  <!-- Podsystem 2: Suprastruktura -->
+                  <g class="svg-node-btn" onclick="selectSystemLayer('suprastruktura')">
+                    <rect id="sys-box-supra" x="350" y="76" width="168" height="92" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                    <text x="366" y="100" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PODSYSTEM II</text>
+                    <text x="366" y="122" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="20">Suprastruktura</text>
+                    <text x="366" y="144" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Tabor i środki przewozu</text>
+                  </g>
+
+                  <!-- Podsystem 3: Zarządzanie -->
+                  <g class="svg-node-btn" onclick="selectSystemLayer('zarzadzanie')">
+                    <rect id="sys-box-mgmt" x="184" y="236" width="192" height="90" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                    <text x="200" y="260" fill="var(--positive)" font-family="var(--font-label)" font-size="10">PODSYSTEM III</text>
+                    <text x="200" y="282" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="20">Zarządzanie i ruch</text>
+                    <text x="200" y="304" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Organizacja, prawo, sterowanie</text>
+                  </g>
+
+                  <!-- Węzeł centralny: Usługa przewozowa -->
+                  <circle cx="280" cy="176" r="24" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" class="pulse-ring"></circle>
+                  <text x="280" y="180" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">USŁUGA</text>
+                </svg>
+              </div>
+              <div class="btn-row" style="margin-top: var(--space-md);">
+                <button type="button" class="btn btn-secondary active" id="sys-btn-infrastruktura" onclick="selectSystemLayer('infrastruktura')">Infrastruktura</button>
+                <button type="button" class="btn btn-secondary" id="sys-btn-suprastruktura" onclick="selectSystemLayer('suprastruktura')">Suprastruktura</button>
+                <button type="button" class="btn btn-secondary" id="sys-btn-zarzadzanie" onclick="selectSystemLayer('zarzadzanie')">Zarządzanie</button>
+                <button type="button" class="btn btn-secondary" id="sys-btn-otoczenie" onclick="selectSystemLayer('otoczenie')">Otoczenie</button>
+              </div>
+            </div>
+
+            <div id="system-layer-detail" class="callout">
+              <div class="badge badge-brass" id="sys-detail-badge">Podsystem I · Szkielet przestrzenny</div>
+              <h3 class="section-subhead" id="sys-detail-title" style="margin-top: var(--space-xs);">Infrastruktura liniowa i punktowa</h3>
+              <p class="prose-muted" id="sys-detail-desc">
+                Stanowi podstawowy szkielet systemu decydujący o dostępności transportowej obszaru. Dzieli się na obiekty liniowe (drogi kołowe, linie kolejowe, śródlądowe i morskie szlaki żeglugowe, rurociągi) oraz punktowe (przystanki, dworce, terminale przeładunkowe, porty, lotniska, budowle hydrotechniczne).
+              </p>
+              <div class="observation-well" style="margin-top: var(--space-sm);">
+                <div class="coord-label">Skutek zaburzenia</div>
+                <p class="prose-muted" id="sys-detail-impact" style="margin-top: var(--space-xs); font-size: 0.92rem;">
+                  Wąskie gardło lub uszkodzenie elementu infrastruktury natychmiast ogranicza przepustowość sieci i wymusza zmianę tras albo redukcję podaży usług.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Podział gałęziowy i podstawowe mierniki pracy systemu</h3>
+        <p class="prose">
+          Ze względu na środowisko przemieszczania wyróżnia się trzy główne gałęzie transportu: <strong>lądowy</strong> (drogowy, kolejowy, przesyłowy), <strong>wodny</strong> (morski, śródlądowy) oraz <strong>powietrzny</strong>. W analizie ilościowej efektów działania taboru kluczowe jest rozróżnienie pomiędzy pracą przewozową a pracą eksploatacyjną pojazdów.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Miernik pracy systemu</th>
+                <th>Jednostka</th>
+                <th>Interpretacja inżynierska</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Praca przewozowa</strong></td>
+                <td class="num">$\text{pas}\cdot\text{km}$ lub $\text{t}\cdot\text{km}$</td>
+                <td>Odnosi się bezpośrednio do przewiezionego popytu (pasażerów lub ładunku) pomnożonego przez pokonany dystans.</td>
+              </tr>
+              <tr>
+                <td><strong>Praca eksploatacyjna (taboru)</strong></td>
+                <td class="num">$\text{poj}\cdot\text{km}$ (wozokm)</td>
+                <td>Sumaryczny dystans pokonany przez wszystkie pojazdy w sieci — miara obciążenia infrastruktury i kosztów przewoźnika.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-sky">
+          <div class="coord-label">Cykl życia infrastruktury transportowej (adaptacja cyklu Deminga)</div>
+          <p class="prose-muted">
+            Zarządzanie rozwojem sieci opiera się na ciągłej pętli planowania, realizacji, kontroli i korekty, obejmującej pięć faz życia obiektu: <strong>1. Opracowanie koncepcji</strong> (planowanie sieci) → <strong>2. Wykonanie projektu</strong> → <strong>3. Budowa</strong> → <strong>4. Eksploatacja i utrzymanie</strong> → <strong>5. Likwidacja lub modernizacja</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ II -->
+      <section id="rozdzial-2" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział II · Geneza popytu komunikacyjnego</div>
+          <h2 class="chapter-title">Potrzeby transportowe, popyt i <em>motywacje</em> podróży</h2>
+        </div>
+
+        <p class="prose">
+          <strong>Potrzeba transportowa</strong> oznacza chęć lub konieczność realizacji przemieszczenia z jednego miejsca w drugie. Nie ma ona charakteru samoistnego — jest <em>popytem pochodnym</em> wynikającym z potrzeb pierwotnych: pracy zarobkowej, edukacji, zaspokajania potrzeb bytowych, handlu oraz życia społecznego. W skali miasta lub regionu potrzeby te mają charakter rozproszony i niejednorodny.
+        </p>
+
+        <div class="card-grid">
+          <div class="panel">
+            <div class="badge">Popyt potencjalny vs rzeczywisty</div>
+            <p class="prose-muted" style="margin-top: var(--space-sm);">
+              Popyt potencjalny wynika z samego rozmieszczenia ludności i miejsc aktywności (np. osiedle na 20&nbsp;000 mieszkańców). Popyt rzeczywisty to wyłącznie te podróże, które zostają zrealizowane po konfrontacji z czasem przejazdu, kosztem i dostępnością sieci.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="badge badge-brass">Obligatoryjne vs fakultatywne</div>
+            <p class="prose-muted" style="margin-top: var(--space-sm);">
+              Podróże obligatoryjne (codzienne dojazdy do pracy i szkół) są sztywne czasowo i przestrzennie, tworząc szczyty komunikacyjne. Podróże fakultatywne (zakupy, rekreacja, kultura) wykazują znacznie wyższą elastyczność względem ceny i czasu.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="badge badge-mint">Postulaty przewozowe</div>
+            <p class="prose-muted" style="margin-top: var(--space-sm);">
+              Wymagania jakościowe zgłaszane przez użytkowników (szybkość, bezpośredniość, bezpieczeństwo, punktualność, koszt). Dzielą się na <strong>zasadnicze</strong> (warunek zakupu usługi) i <strong>drugorzędne</strong> (podnoszące komfort).
+            </p>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Podróż a przejście oraz siedem klasycznych motywacji</h3>
+        <p class="prose">
+          W badaniach i modelowaniu ruchu należy bezwzględnie odróżnić <strong>podróż</strong> od <strong>przejścia (etapu)</strong>. Podróż to kompletne przemieszczenie w jednym kierunku od źródła do celu w celu zaspokojenia jednej czynności (np. dotarcie z domu na uczelnię). Pojedyncza podróż może jednak składać się z kilku przejść lub przejazdów różnymi środkami transportu.
+        </p>
+
+        <div class="panel">
+          <div class="coord-label" style="margin-bottom: var(--space-sm);">Symulator łańcucha podróży · Zobacz różnicę między podróżą a etapem</div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary active" id="trip-btn-walk" onclick="setTripMode('walk')">Bezpośrednio pieszo</button>
+            <button type="button" class="btn btn-secondary" id="trip-btn-car" onclick="setTripMode('car')">Samochód osobowy</button>
+            <button type="button" class="btn btn-secondary" id="trip-btn-transit" onclick="setTripMode('transit')">Łańcuch multimodalny (Pieszo + Tramwaj + Pieszo)</button>
+          </div>
+
+          <div class="observation-well">
+            <svg id="svg-trip-chain" class="svg-stage" viewBox="0 0 640 160" role="img" aria-label="Schemat łańcucha podróży i przejść">
+              <!-- Tło osi -->
+              <line x1="60" y1="82" x2="580" y2="82" stroke="var(--outline-variant)" stroke-width="2"></line>
+              <!-- Źródło -->
+              <circle cx="60" cy="82" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></circle>
+              <text x="60" y="118" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">DOM (ŹRÓDŁO)</text>
+              <!-- Cel -->
+              <circle cx="580" cy="82" r="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="2"></circle>
+              <text x="580" y="118" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">UCZELNIA / PRACA (CEL)</text>
+
+              <!-- Dynamiczne etapy -->
+              <g id="trip-chain-dynamic"></g>
+            </svg>
+          </div>
+
+          <div class="hero-metrics" style="margin-top: var(--space-md);">
+            <div class="observation-well">
+              <div class="coord-label">Liczba podróży</div>
+              <div class="metric-value" id="trip-count-val">1 podróż</div>
+              <div class="metric-note">Zawsze jedna czynność docelowa</div>
+            </div>
+            <div class="observation-well">
+              <div class="coord-label">Liczba przejść / przejazdów</div>
+              <div class="metric-value" id="leg-count-val">1 przejście</div>
+              <div class="metric-note" id="leg-desc-val">Jednorodne przemieszczenie piesze</div>
+            </div>
+            <div class="observation-well">
+              <div class="coord-label">Typowa klasyfikacja</div>
+              <div class="metric-value" style="font-size: 1.45rem;" id="trip-motiv-val">Dom – Nauka (DN)</div>
+              <div class="metric-note">Podróż obligatoryjna wyjazdowa</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="prose">
+          W makroskopowych modelach ruchu zachowania mieszkańców grupuje się standardowo w siedem podstawowych <strong>motywacji podróży</strong>, określanych przez źródło i cel:
+          <strong>Dom–Praca (DP)</strong>, <strong>Praca–Dom (PD)</strong>, <strong>Dom–Nauka (DN)</strong>, <strong>Nauka–Dom (ND)</strong>, <strong>Dom–Inne (DI)</strong>, <strong>Inne–Dom (ID)</strong> oraz podróże <strong>niezwiązane z domem (NZD)</strong>, realizowane np. między miejscem pracy a punktem usługowym.
+        </p>
+      </section>
+
+      <!-- ROZDZIAŁ III -->
+      <section id="rozdzial-3" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział III · Anatomia przestrzeni komunikacyjnej</div>
+          <h2 class="chapter-title">Klasyfikacja i <em>topologia</em> sieci transportowej</h2>
+        </div>
+
+        <p class="prose">
+          <strong>Sieć transportowa</strong> stanowi przestrzenną realizację systemu transportowego — jest zbiorem punktów transportowych (<strong>węzłów</strong>) oraz łączących je tras przewozu (<strong>połączeń</strong>) na analizowanym obszarze. System można opisać jako układ pięciu współzależnych relacji: <em>zapotrzebowania</em>, <em>lokalizacji</em> (generatorów ruchu źródłowego, docelowego i tranzytowego), <em>węzłów</em>, <em>sieci połączeń</em> oraz <em>ruchu</em> będącego funkcją popytu i przepustowości.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Skala geograficzna</th>
+                <th>Przykładowe węzły sieci (nodes)</th>
+                <th>Przykładowe połączenia (links)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kontynentalna</strong></td>
+                <td>Metropolie, globalne huby przesiadkowe, porty morskie, wielkie lotniska</td>
+                <td>Morskie szlaki żeglugowe, korytarze lotnicze, magistrale kolejowe, autostrady</td>
+              </tr>
+              <tr>
+                <td><strong>Krajowa i regionalna</strong></td>
+                <td>Miasta, porty, lotniska regionalne, przejścia graniczne, centra logistyczne</td>
+                <td>Trasy lotnicze, linie kolejowe, drogi kołowe (A, S, GP, G), drogi wodne śródlądowe, rurociągi</td>
+              </tr>
+              <tr>
+                <td><strong>Miejska (lokalna)</strong></td>
+                <td>Węzły integracyjne, przystanki transportu zbiorowego, skrzyżowania drogowe</td>
+                <td>Odcinki ulic i linii kolejowych, trasy tramwajowe, drogi rowerowe, ciągi piesze</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-subhead">Siedem układów geometrycznych sieci i ich odporność na awarie</h3>
+        <p class="prose">
+          Rozwijająca się pod wpływem narastających potrzeb sieć przyjmuje w przestrzeni układ zbliżony do jednej z siedmiu kanonicznych figur geometrycznych. Wybór lub ewolucja geometrii decyduje o długości dróg objazdowych, spójności terytorialnej i podatności na przerwanie połączenia. Kliknij wybrany typ układu poniżej, a następnie kliknij dowolną krawędź grafu, aby zasymulować zamknięcie odcinka.
+        </p>
+
+        <div class="panel">
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary active" id="topo-btn-liniowy" onclick="selectTopology('liniowy')">1. Liniowy</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-promienisty" onclick="selectTopology('promienisty')">2. Promienisty</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-drzewiasty" onclick="selectTopology('drzewiasty')">3. Drzewiasty</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-rusztowy" onclick="selectTopology('rusztowy')">4. Rusztowy</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-trojkatny" onclick="selectTopology('trojkatny')">5. Trójkątny</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-szesciokatny" onclick="selectTopology('szesciokatny')">6. Sześciokątny</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-heksatrojkat" onclick="selectTopology('heksatrojkat')">7. Heksagonalny z trójkątami</button>
+          </div>
+
+          <div class="split-grid">
+            <div class="observation-well">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Kliknij dowolne połączenie, aby przetestować przerwanie łącza</div>
+              <svg id="svg-topology" class="svg-stage" viewBox="0 0 460 300" role="img" aria-label="Interaktywny graf topologii sieci transportowej"></svg>
+            </div>
+
+            <div style="display: grid; gap: var(--space-md);">
+              <div class="callout" id="topo-info-box">
+                <div class="badge badge-brass" id="topo-badge">Układ pasmowy</div>
+                <h4 class="section-subhead" id="topo-title" style="margin: var(--space-xs) 0;">Układ liniowy</h4>
+                <p class="prose-muted" id="topo-desc" style="font-size: 0.94rem;">
+                  Węzły ułożone wzdłuż głównej osi komunikacyjnej (np. korytarza nadmorskiego lub doliny rzecznej). Bardzo wysoka efektywność obsługi transportem szynowym, lecz zerowa redundancja przy blokadzie centralnego odcinka.
+                </p>
+              </div>
+              <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="observation-well">
+                  <div class="coord-label">Wskaźnik spójności $\beta = E / V$</div>
+                  <div class="metric-value" id="topo-beta">0.83</div>
+                  <div class="metric-note" id="topo-ve">Węzły: 6 · Połączenia: 5</div>
+                </div>
+                <div class="observation-well">
+                  <div class="coord-label">Stan po awarii łącza</div>
+                  <div class="metric-value" id="topo-status" style="font-size: 1.25rem; color: var(--positive);">Pełna spójność</div>
+                  <div class="metric-note" id="topo-status-note">Kliknij linię w grafie, aby odciąć odcinek</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="academic-details">
+          <summary>Strefowanie miejskie (A, B, C) oraz klasy techniczne dróg w modelowaniu sieci</summary>
+          <div class="split-grid">
+            <div class="prose-muted" style="font-size: 0.95rem;">
+              <p>Kształtowanie sieci w obszarach zurbanizowanych zależy od strefy funkcjonalnej: w <strong>strefie A (centralnej)</strong> bezwzględny priorytet otrzymuje ruch pieszy i transport zbiorowy przy jednoczesnym ograniczaniu ruchu samochodów osobowych ze względu na deficyt przestrzeni; <strong>strefa B (otaczająca)</strong> pełni funkcję buforową i przesiadkową; <strong>strefa C (peryferyjna)</strong> opiera się na powiązaniach dowozowych i korytarzach drogowych wyższych klas.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Klasa drogi</th>
+                    <th>Prędkość modelowa</th>
+                    <th>Rola w sieci</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>A</strong> (Autostrada)</td><td class="num">110–140 km/h</td><td>Korytarz dalekobieżny bezkolizyjny</td></tr>
+                  <tr><td><strong>S</strong> (Ekspresowa)</td><td class="num">100–120 km/h</td><td>Powiązania międzyregionalne</td></tr>
+                  <tr><td><strong>GP</strong> (Główna ruchu przysp.)</td><td class="num">65 km/h</td><td>Główna arteria miejsko-regionalna</td></tr>
+                  <tr><td><strong>G</strong> (Główna)</td><td class="num">55 km/h</td><td>Podstawowy szkielet ogólnomiejski</td></tr>
+                  <tr><td><strong>Z / L / D</strong></td><td class="num">30–45 km/h</td><td>Zbiorcza, lokalna i dojazdowa</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ROZDZIAŁ IV -->
+      <section id="rozdzial-4" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział IV · Ilościowe prognozowanie ruchu</div>
+          <h2 class="chapter-title">Czterostadiowy <em>model ruchu</em> i bilansowanie macierzy</h2>
+        </div>
+
+        <p class="prose">
+          Aby zaplanować nową linię komunikacyjną lub ocenić obciążenie projektowanej arterii, inżynierowie transportu wykorzystują klasyczny <strong>model czterostadiowy</strong>. Punktem wyjścia jest <strong>rejonizacja transportowa</strong> — podział obszaru na jednorodne funkcjonalnie rejony rozdzielone barierami przestrzennymi (rzekami, liniami kolejowymi, granicami zagospodarowania). Następnie model sekwencyjnie odpowiada na cztery pytania: <em>ile</em> podróży powstaje (generacja), <em>dokąd</em> zmierzają (rozkład przestrzenny), <em>czym</em> są realizowane (podział modalny) oraz <em>którędy</em> biegną w sieci (rozkład na sieć).
+        </p>
+
+        <h3 class="section-subhead">Stadium 1: Generacja i absorpcja podróży</h3>
+        <p class="prose">
+          W pierwszym stadium oblicza się potencjał ruchotwórczy każdego rejonu: <strong>produkcję $P_i$</strong> (podróże wyjazdowe w poszczególnych motywacjach) oraz <strong>atrakcję $A_j$</strong> (podróże wjazdowe do celu). Wykorzystuje się empiryczne równania regresji nieliniowej powiązane z liczbą mieszkańców ($LM$), liczbą miejsc pracy ogółem ($LPO$) i w usługach ($LPU$), wskaźnikiem zatrudnienia ($LZC$), liczbą miejsc w szkołach ($LS$), liczebnością młodzieży ($LME$), miejscami handlowo-biurowymi ($LB$) oraz powierzchnią handlową ($POWH$).
+        </p>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="coord-label">Produkcja · Dom – Praca</div>
+            <div class="formula-math">$$P_{DP} = 0{,}41 \cdot LM^{0{,}66} \cdot e^{0{,}12 \cdot LZC \cdot 10^{-2}}$$</div>
+          </div>
+          <div class="formula-card">
+            <div class="coord-label">Produkcja · Praca – Dom</div>
+            <div class="formula-math">$$P_{PD} = 0{,}52 \cdot LPO^{0{,}87} + 0{,}08 \cdot LB$$</div>
+          </div>
+          <div class="formula-card">
+            <div class="coord-label">Produkcja · Dom – Nauka</div>
+            <div class="formula-math">$$P_{DN} = 0{,}08 \cdot LM^{0{,}98} + 0{,}46 \cdot LS$$</div>
+          </div>
+          <div class="formula-card">
+            <div class="coord-label">Produkcja · Nauka – Dom</div>
+            <div class="formula-math">$$P_{ND} = 0{,}40 \cdot LME^{0{,}88} + 150$$</div>
+          </div>
+          <div class="formula-card">
+            <div class="coord-label">Produkcja · Dom – Inne</div>
+            <div class="formula-math">$$P_{DI} = 0{,}36 \cdot LM^{0{,}91}$$</div>
+          </div>
+          <div class="formula-card">
+            <div class="coord-label">Produkcja · Inne – Dom</div>
+            <div class="formula-math">$$P_{ID} = 0{,}85 \cdot LPU^{0{,}58} \cdot e^{0{,}03 \cdot POWH + 0{,}05 \cdot LB}$$</div>
+          </div>
+          <div class="formula-card">
+            <div class="coord-label">Produkcja · Niezwiązane z domem</div>
+            <div class="formula-math">$$P_{NZD} = 0{,}47 \cdot LPU^{0{,}89} \cdot e^{0{,}02 \cdot POWH + 0{,}01 \cdot LB}$$</div>
+          </div>
+          <div class="formula-card" style="border-color: var(--primary);">
+            <div class="coord-label" style="color: var(--primary);">Atrakcja · Przykład Dom – Praca</div>
+            <div class="formula-math">$$A_{DP} = 0{,}76 \cdot LPO^{0{,}94} + 0{,}09 \cdot LB$$</div>
+          </div>
+        </div>
+
+        <p class="prose">
+          Ponieważ niezależne równania regresji dla wyjazdów i przyjazdów niemal zawsze dają różne sumy globalne ($\sum P_i \neq \sum A_j$), niezbędna jest <strong>korekta atrakcji</strong>. Przyjmując produkcję za bazę bardziej wiarygodną demograficznie, wyznacza się współczynnik korekty $K = \frac{\sum P_i}{\sum A_j}$, a następnie przelicza atrakcję skorygowaną $A'_j = A_j \cdot K$, gwarantując bilans całkowity $\sum P_i = \sum A'_j$.
+        </p>
+
+        <h3 class="section-subhead">Stadium 2–4: Model grawitacyjny, bilansowanie iteracyjne i więźba podróży</h3>
+        <p class="prose">
+          W drugim stadium potok podróży $T_{ij}$ pomiędzy rejonem $i$ a $j$ wyznacza się przez analogię do prawa powszechnego ciążenia: przyciąganie rośnie wraz z potencjałem celu $A'_j$, a maleje z kwadratem oporu przestrzeni (odległości $d_{ij}^2$ lub czasu przejazdu $t_{ij}^2$). Wstępna macierz grawitacyjna domyka sumy wierszy ($\sum_j T_{ij}^{(0)} = P_i$), ale narusza sumy kolumn ($\sum_i T_{ij}^{(0)} \neq A'_j$). Stosuje się więc <strong>dwuczynnikową metodę iteracyjnego bilansowania macierzy</strong> (naprzemienne skalowanie kolumn do $A'_j$ i wierszy do $P_i$), aż różnice zanikną. Wynikowa macierz tworzy <strong>więźbę podróży</strong>, którą następnie dzieli się między środki transportu (Stadium 3) i przypisuje do odcinków sieci (Stadium 4).
+        </p>
+
+        <!-- INTERAKTYWNE LABORATORIUM 4-STADIOWE -->
+        <div class="panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <div class="coord-label">Laboratorium interaktywne · Układ 3 rejonów transportowych</div>
+              <h4 class="section-subhead" style="margin: var(--space-xs) 0 0 0;">Symulator modelu grawitacyjnego, bilansowania i więźby podróży</h4>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="loadModelPreset('classic')">Wariant wzorcowy (6 111 podróży)</button>
+              <button type="button" class="btn btn-secondary" onclick="loadModelPreset('cbd')">Silne centrum usługowe</button>
+              <button type="button" class="btn btn-secondary" onclick="loadModelPreset('poly')">Układ policentryczny</button>
+            </div>
+          </div>
+
+          <!-- Suwaki potencjałów i oporu przestrzeni -->
+          <div class="card-grid" style="margin-bottom: var(--space-lg);">
+            <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+              <div class="coord-label">Produkcja wyjazdowa $P_i$ [podróże]</div>
+              <div class="control-group">
+                <label class="control-label" for="sl-p1">Rejon I (Mieszkaniowy) <span class="control-val" id="val-p1">2450</span></label>
+                <input type="range" id="sl-p1" min="500" max="5000" step="10" value="2450" oninput="updateModelSim()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sl-p2">Rejon II (Centrum) <span class="control-val" id="val-p2">1780</span></label>
+                <input type="range" id="sl-p2" min="500" max="5000" step="10" value="1780" oninput="updateModelSim()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sl-p3">Rejon III (Przemysł / Nauka) <span class="control-val" id="val-p3">1881</span></label>
+                <input type="range" id="sl-p3" min="500" max="5000" step="10" value="1881" oninput="updateModelSim()">
+              </div>
+            </div>
+
+            <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+              <div class="coord-label">Atrakcja surowa $A_j$ [podróże]</div>
+              <div class="control-group">
+                <label class="control-label" for="sl-a1">Rejon I (surowa) <span class="control-val" id="val-a1">3041</span></label>
+                <input type="range" id="sl-a1" min="500" max="5000" step="10" value="3041" oninput="updateModelSim()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sl-a2">Rejon II (surowa) <span class="control-val" id="val-a2">2267</span></label>
+                <input type="range" id="sl-a2" min="500" max="5000" step="10" value="2267" oninput="updateModelSim()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sl-a3">Rejon III (surowa) <span class="control-val" id="val-a3">2014</span></label>
+                <input type="range" id="sl-a3" min="500" max="5000" step="10" value="2014" oninput="updateModelSim()">
+              </div>
+            </div>
+
+            <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+              <div class="coord-label">Odległości międzyrejonowe $d_{ij}$ [km]</div>
+              <div class="control-group">
+                <label class="control-label" for="sl-d12">Trasa I ↔ II <span class="control-val" id="val-d12">6.0 km</span></label>
+                <input type="range" id="sl-d12" min="2" max="20" step="0.5" value="6" oninput="updateModelSim()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sl-d13">Trasa I ↔ III <span class="control-val" id="val-d13">9.5 km</span></label>
+                <input type="range" id="sl-d13" min="2" max="20" step="0.5" value="9.5" oninput="updateModelSim()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sl-d23">Trasa II ↔ III <span class="control-val" id="val-d23">5.0 km</span></label>
+                <input type="range" id="sl-d23" min="2" max="20" step="0.5" value="5" oninput="updateModelSim()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Pasek bilansu korekty atrakcji -->
+          <div class="hero-metrics" style="margin-bottom: var(--space-lg);">
+            <div class="observation-well">
+              <div class="coord-label">Suma produkcji $\sum P_i$</div>
+              <div class="metric-value" id="sim-sum-p">6 111</div>
+              <div class="metric-note">Baza zbilansowanego układu</div>
+            </div>
+            <div class="observation-well">
+              <div class="coord-label">Suma atrakcji surowej $\sum A_j$</div>
+              <div class="metric-value" id="sim-sum-a">7 322</div>
+              <div class="metric-note" id="sim-k-note">Współczynnik korekty K = 0,83461</div>
+            </div>
+            <div class="observation-well">
+              <div class="coord-label">Atrakcja skorygowana $A'_1, A'_2, A'_3$</div>
+              <div class="metric-value" style="font-size: 1.35rem;" id="sim-adj-a">2 538 / 1 892 / 1 681</div>
+              <div class="metric-note">Po korekcie $\sum A'_j = \sum P_i$</div>
+            </div>
+          </div>
+
+          <!-- Przełącznik kroków iteracyjnych -->
+          <div class="coord-label" style="margin-bottom: var(--space-xs);">Krok obliczeń macierzy grawitacyjnej (Iteracyjne bilansowanie)</div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="step-btn-0" onclick="setMatrixStep(0)">Krok 0 (Grawitacja wstępna)</button>
+            <button type="button" class="btn btn-secondary" id="step-btn-1" onclick="setMatrixStep(1)">Iteracja 1 · Krok 1 (Kolumny)</button>
+            <button type="button" class="btn btn-secondary" id="step-btn-2" onclick="setMatrixStep(2)">Iteracja 1 · Krok 2 (Wiersze)</button>
+            <button type="button" class="btn btn-secondary" id="step-btn-3" onclick="setMatrixStep(3)">Iteracja 2 · Krok 2</button>
+            <button type="button" class="btn btn-secondary active" id="step-btn-4" onclick="setMatrixStep(4)">Macierz zbilansowana ($n$ iter.)</button>
+          </div>
+
+          <div class="split-grid">
+            <!-- Tabela macierzy -->
+            <div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Źródło \ Cel</th>
+                      <th class="num">Rejon I</th>
+                      <th class="num">Rejon II</th>
+                      <th class="num">Rejon III</th>
+                      <th class="num">Suma $P_{obl}$ (Cel $P_i$)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="matrix-tbody"></tbody>
+                </table>
+              </div>
+              <div id="matrix-step-note" class="callout callout-mint" style="margin-top: var(--space-md);">
+                <div class="coord-label">Stan domknięcia bilansu</div>
+                <p class="prose-muted" id="matrix-error-text" style="font-size: 0.92rem;">Po wielokrotnym bilansowaniu sumy wierszy i kolumn pokrywają się z produkcją $P_i$ oraz atrakcją skorygowaną $A'_j$.</p>
+              </div>
+            </div>
+
+            <!-- Więźba podróży SVG -->
+            <div class="observation-well">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Więźba podróży (linie pożądania $T_{ij}$)</div>
+              <svg id="svg-desire-lines" class="svg-stage" viewBox="0 0 420 310" role="img" aria-label="Dynamiczna więźba podróży między trzema rejonami"></svg>
+            </div>
+          </div>
+
+          <!-- Stadium 3 i 4: Podział modalny i rozkład na sieć -->
+          <div style="margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--hairline);">
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Stadium 3 i 4 · Podział zadań przewozowych oraz obciążenie korytarzy</div>
+            <div class="split-grid">
+              <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+                <div class="control-group">
+                  <label class="control-label" for="sl-pt-attr">Atrakcyjność transportu zbiorowego (częstotliwość i priorytet) <span class="control-val" id="val-pt-attr">55%</span></label>
+                  <input type="range" id="sl-pt-attr" min="15" max="85" step="1" value="55" oninput="updateModelSim()">
+                </div>
+                <p class="prose-muted" style="font-size: 0.9rem;">
+                  Poprawa czasu przejazdu i punktualności komunikacji zbiorowej przejmuje część potoku z samochodów osobowych, odciążając przepustowość układu drogowego w korytarzach międzyrejonowych.
+                </p>
+              </div>
+
+              <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+                <div class="coord-label">Rozkład modalny i potoki na korytarzach (obie strony)</div>
+                <div id="modal-bars-container" style="display: grid; gap: var(--space-sm);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="academic-details">
+          <summary>Kalkulator empiryczny: wpływ zmiennych zagospodarowania ($LM, LPO, LS, LME$) na generację ruchu</summary>
+          <div class="split-grid">
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="control-group">
+                <label class="control-label" for="emp-lm">Liczba mieszkańców $LM$ <span class="control-val" id="emp-lm-v">15 000</span></label>
+                <input type="range" id="emp-lm" min="1000" max="40000" step="500" value="15000" oninput="updateEmpiricalGen()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="emp-lpo">Liczba miejsc pracy $LPO$ <span class="control-val" id="emp-lpo-v">6 500</span></label>
+                <input type="range" id="emp-lpo" min="500" max="25000" step="500" value="6500" oninput="updateEmpiricalGen()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="emp-ls">Liczba miejsc w szkołach $LS$ <span class="control-val" id="emp-ls-v">2 400</span></label>
+                <input type="range" id="emp-ls" min="200" max="10000" step="200" value="2400" oninput="updateEmpiricalGen()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="emp-lme">Liczba młodzieży uczącej się $LME$ <span class="control-val" id="emp-lme-v">2 800</span></label>
+                <input type="range" id="emp-lme" min="200" max="10000" step="200" value="2800" oninput="updateEmpiricalGen()">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Motywacja</th>
+                    <th class="num">Wyliczony potok</th>
+                  </tr>
+                </thead>
+                <tbody id="emp-gen-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ROZDZIAŁ V -->
+      <section id="rozdzial-5" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział V · Projektowanie i sterowanie ruchem</div>
+          <h2 class="chapter-title">Inżynieria ruchu i <em>bezkolizyjność</em> węzłów</h2>
+        </div>
+
+        <p class="prose">
+          <strong>Inżynieria ruchu</strong> zajmuje się badaniem procesów ruchu oraz praktycznym zastosowaniem tej wiedzy w planowaniu, projektowaniu i eksploatacji systemów transportowych — w szczególności w organizacji oraz sterowaniu ruchem drogowym i szynowym. Jej nadrzędnym celem jest zapewnienie <strong>bezpiecznego</strong>, <strong>sprawnego</strong> i <strong>ekonomicznego</strong> przemieszczania osób oraz towarów przy jednoczesnym <strong>ograniczeniu ujemnego wpływu transportu na środowisko</strong>.
+        </p>
+        <p class="prose">
+          Jednym z kluczowych zadań projektowych jest dobór właściwego typu skrzyżowania. Punkty przecięcia torów jazdy pojazdów generują największe ryzyko wypadków i straty czasu. Najniższą przepustowością na wlocie charakteryzują się manewry <strong>skrętu w lewo</strong>, dlatego na ruchliwych arteriach wydziela się dla nich dodatkowe pasy akumulacji lub zastępuje kolizyjne przecięcia ruchem okrężnym (rondem) bądź wielopoziomowym węzłem bezkolizyjnym typu <em>koniczynka</em>.
+        </p>
+
+        <div class="panel">
+          <div class="coord-label" style="margin-bottom: var(--space-sm);">Analizator kolizyjności węzłów · Wybierz rozwiązanie geometryczne</div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary active" id="int-btn-cross" onclick="selectIntersection('cross')">Skrzyżowanie zwykłe (32 pkt.)</button>
+            <button type="button" class="btn btn-secondary" id="int-btn-channel" onclick="selectIntersection('channel')">Z lewoskrętem wydzielonym</button>
+            <button type="button" class="btn btn-secondary" id="int-btn-roundabout" onclick="selectIntersection('roundabout')">Rondo jednopasowe (8 pkt.)</button>
+            <button type="button" class="btn btn-secondary" id="int-btn-clover" onclick="selectIntersection('clover')">Węzeł „koniczynka” (0 przecięć)</button>
+          </div>
+
+          <div class="split-grid">
+            <div class="observation-well">
+              <svg id="svg-intersection" class="svg-stage" viewBox="0 0 420 300" role="img" aria-label="Schemat punktów kolizji na skrzyżowaniu"></svg>
+            </div>
+            <div style="display: grid; gap: var(--space-md);">
+              <div class="callout" id="int-callout">
+                <div class="badge badge-error" id="int-badge">Wysoka kolizyjność · 32 punkty</div>
+                <h4 class="section-subhead" id="int-title" style="margin: var(--space-xs) 0;">Klasyczne skrzyżowanie 4-wlotowe</h4>
+                <p class="prose-muted" id="int-desc" style="font-size: 0.94rem;">
+                  Wszystkie relacje przecinają się w jednym poziomie bez segregacji fazowej lub pasów kierunkowych. Występuje aż 16 punktów przecięcia torów jazdy (najgroźniejsze zderzenia boczne), 8 punktów włączania i 8 punktów wyłączania.
+                </p>
+              </div>
+              <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="observation-well">
+                  <div class="coord-label">Punkty przecięcia</div>
+                  <div class="metric-value" id="int-cross-pts" style="color: var(--error);">16</div>
+                  <div class="metric-note">Najwyższe ryzyko ciężkich zdarzeń</div>
+                </div>
+                <div class="observation-well">
+                  <div class="coord-label">Włączania / Wyłączania</div>
+                  <div class="metric-value" id="int-merge-pts" style="color: var(--primary);">16</div>
+                  <div class="metric-note">Łącznie 8 włączeń + 8 wyłączeń</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ VI -->
+      <section id="rozdzial-6" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział VI · Ewaluacja jakości i podejmowanie decyzji</div>
+          <h2 class="chapter-title">Kryteria oceny <em>funkcjonowania</em> systemu</h2>
+        </div>
+
+        <p class="prose">
+          Ocena funkcjonowania systemu transportowego stanowi fundament decyzji inwestycyjnych i eksploatacyjnych. Prowadzi się ją za pomocą kryteriów ilościowych oraz jakościowych (poprzez standardy akceptacji ryzyka, orzeczenia inżynierskie i analizy wielokryterialne). W odniesieniu do użytkownika ocena skupia się na trzech wymiarach postulatów transportowych: <strong>odległości przestrzennej</strong>, <strong>czasie przewozu</strong> oraz <strong>przedmiocie przewozu</strong>.
+        </p>
+        <p class="prose">
+          Szczególną rolę w analizach transportu zbiorowego odgrywa jedenaście kanonicznych kryteriów ($K_1$–$K_{11}$). Każde z nich może pełnić dla konkretnego podróżnego rolę <strong>postulatu zasadniczego</strong> (którego niespełnienie wyklucza skorzystanie z usługi) albo <strong>postulatu drugorzędnego</strong> (wpływającego na satysfakcję).
+        </p>
+
+        <div class="panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <div class="coord-label">Wielokryterialny profilator jakości ($K_1$–$K_{11}$)</div>
+              <h4 class="section-subhead" style="margin: var(--space-xs) 0 0 0;">Wykres radarowy oceny usługi transportu zbiorowego</h4>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary active" id="eval-btn-rail" onclick="loadEvalProfile('rail')">Szybka kolej miejska</button>
+              <button type="button" class="btn btn-secondary" id="eval-btn-bus" onclick="loadEvalProfile('bus')">Autobus peryferyjny</button>
+              <button type="button" class="btn btn-secondary" id="eval-btn-poor" onclick="loadEvalProfile('poor')">Układ z niską punktualnością</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="observation-well">
+              <svg id="svg-radar" class="svg-stage" viewBox="0 0 440 380" role="img" aria-label="Wykres radarowy 11 kryteriów jakości transportu zbiorowego"></svg>
+            </div>
+
+            <div style="display: grid; gap: var(--space-sm);">
+              <div id="eval-verdict" class="callout callout-mint">
+                <div class="coord-label">Werdykt spełnienia postulatów</div>
+                <p class="prose-muted" id="eval-verdict-text" style="font-size: 0.92rem;">Wszystkie postulaty zasadnicze (K1 Bezpieczeństwo, K2 Czas, K8 Niezawodność, K9 Punktualność) przekraczają próg akceptacji (≥ 5/10).</p>
+              </div>
+              <div id="eval-sliders" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: var(--space-sm);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ VII -->
+      <section id="rozdzial-7" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział VII · Żegluga morska i śródlądowa</div>
+          <h2 class="chapter-title">Podstawy systemu <em>transportu wodnego</em></h2>
+        </div>
+
+        <p class="prose">
+          W transporcie wodnym podstawowymi elementami infrastruktury są <strong>drogi wodne</strong> oraz <strong>budowle hydrotechniczne</strong> (śluzy, jazy, kanały), zaś w części punktowej — <strong>porty morskie i śródlądowe</strong>, pełniące rolę wyspecjalizowanych węzłów intermodalnych łączących żeglugę z koleją i transportem drogowym. Konstrukcja suprastruktury (kadłuba statku) jest ściśle podporządkowana charakterystyce przewożonego ładunku oraz głębokości akwenu.
+        </p>
+
+        <div class="panel">
+          <div class="coord-label" style="margin-bottom: var(--space-sm);">Przekroje konstrukcyjne kadłubów a rodzaj ładunku</div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary active" id="hull-btn-container" onclick="selectHull('container')">Kontenerowiec</button>
+            <button type="button" class="btn btn-secondary" id="hull-btn-bulk" onclick="selectHull('bulk')">Masowiec</button>
+            <button type="button" class="btn btn-secondary" id="hull-btn-tanker" onclick="selectHull('tanker')">Zbiornikowiec (podwójny kadłub)</button>
+            <button type="button" class="btn btn-secondary" id="hull-btn-inland" onclick="selectHull('inland')">Jednostka śródlądowa</button>
+          </div>
+
+          <div class="split-grid">
+            <div class="observation-well">
+              <svg id="svg-hull" class="svg-stage" viewBox="0 0 420 260" role="img" aria-label="Przekrój poprzeczny kadłuba jednostki pływającej"></svg>
+            </div>
+            <div class="callout" id="hull-info">
+              <div class="badge badge-brass" id="hull-badge">Ładunki jednostkowe</div>
+              <h4 class="section-subhead" id="hull-title" style="margin: var(--space-xs) 0;">Kontenerowiec o budowie komórkowej</h4>
+              <p class="prose-muted" id="hull-desc" style="font-size: 0.94rem;">
+                Ładownia podzielona jest na pionowe komórki z prowadnicami (prowadnikami), w które wsuwa się znormalizowane kontenery. Konstrukcja zapobiega przesuwaniu się ładunku podczas kołysania statku na fali.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Dynamika fali i bezpieczeństwo podejścia do portu</h3>
+        <p class="prose">
+          Zjawisko wypiętrzania fali w strefie brzegowej wyjaśnia podstawową regułę bezpieczeństwa nawigacyjnego: podczas silnego sztormu lub ostrzeżenia przed falą tsunami statki nie wchodzą do portu i nie wychodzą z niego, lecz oddalają się na głębokie wody. Na głębokim oceanie energia fali rozkłada się na ogromny słup wody (fala tsunami może mieć tam wysokość zaledwie kilku centymetrów), natomiast przy zmniejszającej się głębokości dna ulega spiętrzeniu do kilkudziesięciu metrów, stając się skrajnie niszczycielska w strefie portowej.
+        </p>
+
+        <div class="panel">
+          <div class="coord-label" style="margin-bottom: var(--space-xs);">Symulator transformacji fali przy przejściu na płyciznę przybrzeżną</div>
+          <div class="control-group" style="max-width: 480px; margin-bottom: var(--space-md);">
+            <label class="control-label" for="sl-depth">Głębokość akwenu pod stępką <span class="control-val" id="val-depth">1 800 m (Otwarty ocean)</span></label>
+            <input type="range" id="sl-depth" min="8" max="4000" step="10" value="1800" oninput="updateWaveSim()">
+          </div>
+          <div class="observation-well">
+            <svg id="svg-wave" class="svg-stage" viewBox="0 0 640 190" role="img" aria-label="Symulacja wypiętrzania fali przy zmniejszającej się głębokości"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ VIII -->
+      <section id="rozdzial-8" class="chapter reveal">
+        <div class="chapter-head">
+          <div class="coord-label">Rozdział VIII · Synteza i weryfikacja wiedzy</div>
+          <h2 class="chapter-title">Sprawdzian <em>zrozumienia</em> materiału</h2>
+        </div>
+
+        <p class="prose">
+          Spójne projektowanie systemu transportowego wymaga połączenia wszystkich omówionych perspektyw: rozpoznania motywacji podróży, ukształtowania odpornej sieci, matematycznego zbilansowania więźby, bezkolizyjnej organizacji ruchu i wielokryterialnej kontroli jakości. Poniższe cztery zagadnienia pozwalają sprawdzić intuicję inżynierską.
+        </p>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-lg);"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="book-footer">
+    <div>Podstawy systemów transportowych · Autorskie kompendium akademickie</div>
+    <div>Opracowanie dydaktyczne z zakresu inżynierii ruchu, modelowania sieciowego i oceny jakości transportu</div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DANE I STAN APLIKACJI (wszystkie ciągi w backtickach)
+    // =========================================================================
+    const SYSTEM_LAYERS = {
+      infrastruktura: {
+        badge: `Podsystem I · Szkielet przestrzenny`,
+        title: `Infrastruktura liniowa i punktowa`,
+        desc: `Stanowi podstawowy szkielet systemu decydujący o dostępności transportowej obszaru. Dzieli się na obiekty liniowe (drogi kołowe, linie kolejowe, śródlądowe i morskie szlaki żeglugowe, rurociągi) oraz punktowe (przystanki, dworce, terminale przeładunkowe, porty, lotniska, budowle hydrotechniczne).`,
+        impact: `Wąskie gardło lub uszkodzenie elementu infrastruktury natychmiast ogranicza przepustowość sieci i wymusza zmianę tras albo redukcję podaży usług.`
+      },
+      suprastruktura: {
+        badge: `Podsystem II · Jednostki ruchome`,
+        title: `Suprastruktura (tabor i środki transportu)`,
+        desc: `Obejmuje ruchome środki przewozu dostosowane do gałęzi i parametrów drogi: samochody osobowe i ciężarowe, autobusy, tramwaje, wagony i lokomotywy kolejowe, statki morskie i śródlądowe oraz statki powietrzne.`,
+        impact: `Niedobór lub niska niezawodność taboru obniża częstotliwość kursowania i punktualność, mimo dobrej jakości samej infrastruktury.`
+      },
+      zarzadzanie: {
+        badge: `Podsystem III · Procesy i sterowanie`,
+        title: `System zarządzania, regulacji i organizacji`,
+        desc: `Łączy infrastrukturę i tabor w funkcjonalną całość poprzez podsystemy organizacyjne, regulacyjne, taryfowo-finansowe, rozkłady jazdy, przepisy ruchu oraz programy sterowania ruchem drogowym i kolejowym.`,
+        impact: `Błędy organizacyjne (np. brak koordynacji przesiadek lub wadliwa sygnalizacja) generują wtórne zatory nawet przy dużej rezerwie przepustowości.`
+      },
+      otoczenie: {
+        badge: `Układ otwarty · Interakcja dwukierunkowa`,
+        title: `Otoczenie systemu transportowego`,
+        desc: `System transportowy nie istnieje w próżni — nieustannie oddziałuje z uwarunkowaniami ekonomicznymi, środowiskowymi, urbanistycznymi, architektonicznymi, historycznymi i społecznymi.`,
+        impact: `Zmiana zagospodarowania przestrzennego tworzy nowy popyt, a system transportowy może równoważyć poziom gospodarczy regionu lub generować presję ekologiczną.`
+      }
+    };
+
+    const TOPOLOGIES = {
+      liniowy: {
+        badge: `Układ pasmowy`,
+        title: `Układ liniowy`,
+        desc: `Węzły rozmieszczone wzdłuż jednej osi komunikacyjnej (np. korytarz nadmorski lub dolina rzeczna). Zapewnia bardzo wysoką efektywność szynowego transportu zbiorowego, lecz przerwanie jednego odcinka dzieli sieć na dwie izolowane części.`,
+        nodes: [
+          { x: 55, y: 150, l: `A` }, { x: 125, y: 150, l: `B` }, { x: 195, y: 150, l: `C` },
+          { x: 265, y: 150, l: `D` }, { x: 335, y: 150, l: `E` }, { x: 405, y: 150, l: `F` }
+        ],
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,5]]
+      },
+      promienisty: {
+        badge: `Układ gwiaździsty`,
+        title: `Układ promienisty`,
+        desc: `Połączenia zbiegają się koncentrycznie w jednym dominującym węźle centralnym. Skraca relacje do centrum, ale obciąża rdzeń sieci i zmusza relacje obwodowe do jazdy przez środek; brak jakiejkolwiek alternatywy przy awarii ramienia.`,
+        nodes: [
+          { x: 230, y: 150, l: `C` }, { x: 230, y: 45, l: `1` }, { x: 345, y: 95, l: `2` },
+          { x: 320, y: 240, l: `3` }, { x: 140, y: 240, l: `4` }, { x: 115, y: 95, l: `5` }
+        ],
+        edges: [[0,1],[0,2],[0,3],[0,4],[0,5]]
+      },
+      drzewiasty: {
+        badge: `Układ gałęziowy`,
+        title: `Układ drzewiasty (gałęziowy)`,
+        desc: `Hierarchiczna struktura bez cykli zamkniętych: od głównego pnia odchodzą odnogi drugiego i trzeciego rzędu. Minimalizuje koszt budowy infrastruktury, ale zerwanie dowolnego odcinka odcina całą podległą gałąź.`,
+        nodes: [
+          { x: 230, y: 45, l: `R` }, { x: 150, y: 130, l: `A` }, { x: 310, y: 130, l: `B` },
+          { x: 95, y: 230, l: `A1` }, { x: 195, y: 230, l: `A2` }, { x: 270, y: 230, l: `B1` }, { x: 365, y: 230, l: `B2` }
+        ],
+        edges: [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]]
+      },
+      rusztowy: {
+        badge: `Układ prostokątny`,
+        title: `Układ rusztowy (siatka ortogonalna)`,
+        desc: `Prostopadłe krzyżowanie ciągów tworzy zamknięte pętle prostokątne. Zapewnia dobrą czytelność orientacji i natychmiastowe objazdy równoległymi ulicami przy awarii jednego z odcinków.`,
+        nodes: [
+          { x: 110, y: 65, l: `1` }, { x: 230, y: 65, l: `2` }, { x: 350, y: 65, l: `3` },
+          { x: 110, y: 150, l: `4` }, { x: 230, y: 150, l: `5` }, { x: 350, y: 150, l: `6` },
+          { x: 110, y: 235, l: `7` }, { x: 230, y: 235, l: `8` }, { x: 350, y: 235, l: `9` }
+        ],
+        edges: [[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],[0,3],[3,6],[1,4],[4,7],[2,5],[5,8]]
+      },
+      trojkatny: {
+        badge: `Triangulacja sieci`,
+        title: `Układ trójkątny`,
+        desc: `Połączenia tworzą sieć trójkątów zapewniającą bardzo wysoką bezpośredniość przemieszczeń ukośnych oraz dużą odporność na przerwanie pojedynczej krawędzi.`,
+        nodes: [
+          { x: 230, y: 45, l: `1` }, { x: 145, y: 145, l: `2` }, { x: 315, y: 145, l: `3` },
+          { x: 65, y: 245, l: `4` }, { x: 230, y: 245, l: `5` }, { x: 395, y: 245, l: `6` }
+        ],
+        edges: [[0,1],[0,2],[1,2],[1,3],[1,4],[2,4],[2,5],[3,4],[4,5]]
+      },
+      szesciokatny: {
+        badge: `Układ heksagonalny`,
+        title: `Układ sześciokątny`,
+        desc: `Węzły tworzą obwodowy pierścień sześciokątny — na każdym skrzyżowaniu spotykają się trzy kierunki pod kątem 120°, co upraszcza organizację ruchu w porównaniu do skrzyżowań czterowlotowych.`,
+        nodes: [
+          { x: 170, y: 60, l: `1` }, { x: 290, y: 60, l: `2` }, { x: 360, y: 150, l: `3` },
+          { x: 290, y: 240, l: `4` }, { x: 170, y: 240, l: `5` }, { x: 100, y: 150, l: `6` }
+        ],
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]
+      },
+      heksatrojkat: {
+        badge: `Najwyższa spójność`,
+        title: `Układ sześciokątny z połączeniami trójkątnymi`,
+        desc: `Łączy obwodowy układ heksagonalny z promienistymi połączeniami przez węzeł centralny. Gwarantuje maksymalną niezawodność spójności i krótkie trasy zarówno obwodowe, jak i dośrodkowe.`,
+        nodes: [
+          { x: 170, y: 60, l: `1` }, { x: 290, y: 60, l: `2` }, { x: 360, y: 150, l: `3` },
+          { x: 290, y: 240, l: `4` }, { x: 170, y: 240, l: `5` }, { x: 100, y: 150, l: `6` },
+          { x: 230, y: 150, l: `C` }
+        ],
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,0],[6,1],[6,2],[6,3],[6,4],[6,5]]
+      }
+    };
+
+    const INTERSECTIONS = {
+      cross: {
+        badge: `Wysoka kolizyjność · 32 punkty`,
+        badgeClass: `badge-error`,
+        title: `Klasyczne skrzyżowanie 4-wlotowe`,
+        desc: `Wszystkie relacje przecinają się w jednym poziomie bez segregacji fazowej lub pasów kierunkowych. Występuje aż 16 punktów przecięcia torów jazdy (najgroźniejsze zderzenia boczne), 8 punktów włączania i 8 punktów wyłączania.`,
+        crossPts: 16,
+        mergePts: 16
+      },
+      channel: {
+        badge: `Usprawniona organizacja · wydzielony lewoskręt`,
+        badgeClass: `badge-brass`,
+        title: `Skrzyżowanie skanalizowane z pasem lewoskrętu`,
+        desc: `Manewr skrętu w lewo charakteryzuje się najniższą przepustowością. Dodanie wydzielonego pasa akumulacji odseparowuje pojazdy oczekujące na skręt od potoku jadącego na wprost, redukując najechania tylne i poprawiając płynność.`,
+        crossPts: 16,
+        mergePts: 12
+      },
+      roundabout: {
+        badge: `Umiarkowana kolizyjność · 8 punktów`,
+        badgeClass: `badge`,
+        title: `Rondo jednopasowe`,
+        desc: `Eliminuje całkowicie punkty przecięcia pod kątem prostym — pozostają jedynie 4 punkty włączania i 4 punkty wyłączania o małym kącie i niższej prędkości względnej, co radykalnie zmniejsza ciężkość wypadków.`,
+        crossPts: 0,
+        mergePts: 8
+      },
+      clover: {
+        badge: `Węzeł bezkolizyjny · 0 przecięć`,
+        badgeClass: `badge-mint`,
+        title: `Węzeł dwupoziomowy typu „koniczynka”`,
+        desc: `Krzyżujące się ciągi poprowadzono na dwóch poziomach, a skręty w lewo realizuje się za pomocą czterech łącznic pętlowych. Liczba punktów przecięcia spada do zera; występują jedynie łagodne punkty wyłączania i włączania na pasach zbiorczo-rozprowadzających.`,
+        crossPts: 0,
+        mergePts: 8
+      }
+    };
+
+    const CRITERIA_LIST = [
+      { id: `K1`, name: `Bezpieczeństwo`, fundamental: true },
+      { id: `K2`, name: `Czas realizacji usługi`, fundamental: true },
+      { id: `K3`, name: `Dostępność`, fundamental: false },
+      { id: `K4`, name: `Komfort`, fundamental: false },
+      { id: `K5`, name: `Czytelność`, fundamental: false },
+      { id: `K6`, name: `Dostęp do informacji`, fundamental: false },
+      { id: `K7`, name: `Bezpośredniość`, fundamental: false },
+      { id: `K8`, name: `Niezawodność`, fundamental: true },
+      { id: `K9`, name: `Punktualność`, fundamental: true },
+      { id: `K10`, name: `Koszt`, fundamental: false },
+      { id: `K11`, name: `Czystość`, fundamental: false }
+    ];
+
+    const EVAL_PROFILES = {
+      rail: [9, 9, 7, 8, 8, 9, 7, 9, 9, 7, 8],
+      bus: [8, 5, 8, 6, 7, 6, 8, 7, 6, 8, 7],
+      poor: [7, 4, 6, 5, 6, 5, 4, 3, 3, 7, 5]
+    };
+
+    const HULL_DATA = {
+      container: {
+        badge: `Ładunki jednostkowe`,
+        title: `Kontenerowiec o budowie komórkowej`,
+        desc: `Ładownia podzielona jest na pionowe komórki wyposażone w stalowe prowadnice, w które wsuwa się znormalizowane kontenery. Taka konstrukcja zapobiega przesuwaniu się ładunku podczas kołysania statku na fali.`
+      },
+      bulk: {
+        badge: `Ładunki sypkie`,
+        title: `Masowiec`,
+        desc: `Wyposażony w obszerne, wzmocnione ładownie o skośnych ścianach (zbiorniki szczytowe i obłowe), ułatwiające grawitacyjny załadunek oraz wyładunek rud, węgla czy zbóż i stabilizujące środek ciężkości ładunku.`
+      },
+      tanker: {
+        badge: `Ładunki płynne · Ochrona środowiska`,
+        title: `Zbiornikowiec z podwójnym poszyciem kadłuba`,
+        desc: `Wprowadzony po katastrofach morskich system podwójnego poszycia tworzy strefę buforową wokół szczelnych zbiorników ładunkowych. Przerwanie poszycia zewnętrznego na mieliźnie lub przy kolizji nie powoduje natychmiastowego wycieku ładunku do morza.`
+      },
+      inland: {
+        badge: `Żegluga rzeczna i kanałowa`,
+        title: `Jednostka śródlądowa płaskodenna`,
+        desc: `Charakterystyczny płaskodenny kadłub zapewnia dużą wyporność przy minimalnym zanurzeniu, umożliwiając żeglugę po rzekach i kanałach o ograniczonych parametrach głębokościowych drogi wodnej.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Pasażer wyszedł z domu pieszo na przystanek, przejechał tramwajem do centrum, a następnie przesiadł się w autobus do pracy. Ile wykonał podróży oraz ile przejść (etapów)?`,
+        opts: [
+          `3 podróże i 1 przejście`,
+          `1 podróż (Dom–Praca) złożoną z 3 przejść/przejazdów`,
+          `2 podróże zmotoryzowane i 1 pieszą`,
+          `1 podróż niezwiązaną z domem (NZD)`
+        ],
+        correct: 1,
+        explain: `Podróż jest zdefiniowana przez pojedynczy cel zaspokojenia potrzeby (dotarcie z domu do pracy). Poszczególne odcinki realizowane pieszo, tramwajem i autobusem to etapy (przejścia/przejazdy) składające się na tę jedną podróż.`
+      },
+      {
+        q: `Dlaczego po wyliczeniu potencjałów generacji P i atrakcji A w pierwszym stadium modelu 4-stadiowego konieczne jest obliczenie współczynnika korekty K = ΣP / ΣA?`,
+        opts: [
+          `Ponieważ model grawitacyjny wymaga równej globalnej sumy wyjazdów i przyjazdów w zbilansowanym obszarze`,
+          `Aby uwzględnić różnice prędkości między drogą klasy GP a drogą klasy G`,
+          `Ponieważ współczynnik K wyznacza udział transportu zbiorowego w podziale modalnym`,
+          `W celu zamiany pasażerokilometrów na pojazdokilometry`
+        ],
+        correct: 0,
+        explain: `Niezależne wzory regresyjne dla produkcji P i atrakcji A dają w praktyce różne sumy globalne. Korekta atrakcji (A' = A · K) domyka bilans całkowity przed uruchomieniem modelu grawitacyjnego i iteracyjnego bilansowania.`
+      },
+      {
+        q: `Które rozwiązanie skrzyżowania całkowicie eliminuje punkty przecięcia torów jazdy pod kątem prostym przy zachowaniu jednego poziomu jezdni?`,
+        opts: [
+          `Skrzyżowanie czterowlotowe z sygnalizacją bez wydzielonych pasów`,
+          `Układ drzewiasty sieci lokalnej`,
+          `Rondo jednopasowe`,
+          `Skrzyżowanie skanalizowane z lewoskrętem`
+        ],
+        correct: 2,
+        explain: `Rondo jednopasowe redukuje 32 punkty kolizji klasycznego skrzyżowania do zaledwie 8 punktów włączania i wyłączania (zero punktów przecięcia), co znacząco podnosi bezpieczeństwo ruchu.`
+      },
+      {
+        q: `Dlaczego podczas ostrzeżenia przed sztormem lub falą tsunami jednostki pływające opuszczają płytkie baseny portowe i oddalają się na otwarte wody głębinowe?`,
+        opts: [
+          `Ponieważ na głębokiej wodzie podwójne poszycie kadłuba zwiększa swoją wyporność`,
+          `Ponieważ na głębokim akwenie wysokość fali jest bardzo mała (kilka centymetrów przy tsunami), natomiast przy płytkim brzegu fala gwałtownie się wypiętrza`,
+          `Aby zredukować opór przestrzeni w układzie sześciokątnym szlaków żeglugowych`,
+          `Ponieważ jednostki płaskodenne mogą pływać wyłącznie po oceanach`
+        ],
+        correct: 1,
+        explain: `Wypiętrzenie fali następuje wraz ze spadkiem głębokości akwenu przy brzegu. Na głębokim oceanie energia fali jest rozproszona w dużym słupie wody i bezpieczna dla statku, podczas gdy w porcie spiętrzona fala zagraża zniszczeniem jednostki.`
+      }
+    ];
+
+    // Stan globalny
+    let appState = {
+      systemLayer: `infrastruktura`,
+      tripMode: `walk`,
+      topology: `liniowy`,
+      brokenEdge: -1,
+      p: [2450, 1780, 1881],
+      a: [3041, 2267, 2014],
+      d: [6.0, 9.5, 5.0],
+      matrixStep: 4,
+      ptAttr: 55,
+      intersection: `cross`,
+      evalScores: [9, 9, 7, 8, 8, 9, 7, 9, 9, 7, 8],
+      evalProfileName: `rail`,
+      hull: `container`,
+      waveDepth: 1800,
+      quizAnswers: {}
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ I: ANATOMIA SYSTEMU
+    // =========================================================================
+    function selectSystemLayer(key) {
+      const data = SYSTEM_LAYERS[key];
+      if (!data) return;
+      appState.systemLayer = key;
+
+      const keys = [`infrastruktura`, `suprastruktura`, `zarzadzanie`, `otoczenie`];
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`sys-btn-` + k);
+        if (btn) btn.classList.toggle(`active`, k === key);
+      });
+
+      const boxInfra = document.getElementById(`sys-box-infra`);
+      const boxSupra = document.getElementById(`sys-box-supra`);
+      const boxMgmt = document.getElementById(`sys-box-mgmt`);
+      if (boxInfra) {
+        boxInfra.setAttribute(`stroke`, key === `infrastruktura` ? `var(--primary)` : `var(--outline)`);
+        boxInfra.setAttribute(`fill`, key === `infrastruktura` ? `var(--surface-container-high)` : `var(--surface-container)`);
+      }
+      if (boxSupra) {
+        boxSupra.setAttribute(`stroke`, key === `suprastruktura` ? `var(--tertiary)` : `var(--outline)`);
+        boxSupra.setAttribute(`fill`, key === `suprastruktura` ? `var(--surface-container-high)` : `var(--surface-container)`);
+      }
+      if (boxMgmt) {
+        boxMgmt.setAttribute(`stroke`, key === `zarzadzanie` ? `var(--positive)` : `var(--outline)`);
+        boxMgmt.setAttribute(`fill`, key === `zarzadzanie` ? `var(--surface-container-high)` : `var(--surface-container)`);
+      }
+
+      const bEl = document.getElementById(`sys-detail-badge`);
+      const tEl = document.getElementById(`sys-detail-title`);
+      const dEl = document.getElementById(`sys-detail-desc`);
+      const iEl = document.getElementById(`sys-detail-impact`);
+      if (bEl) bEl.textContent = data.badge;
+      if (tEl) tEl.textContent = data.title;
+      if (dEl) dEl.textContent = data.desc;
+      if (iEl) iEl.textContent = data.impact;
+      saveState();
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ II: ŁAŃCUCH PODRÓŻY
+    // =========================================================================
+    function setTripMode(mode) {
+      appState.tripMode = mode;
+      [`walk`, `car`, `transit`].forEach(function(m) {
+        const b = document.getElementById(`trip-btn-` + m);
+        if (b) b.classList.toggle(`active`, m === mode);
+      });
+
+      const dyn = document.getElementById(`trip-chain-dynamic`);
+      const legCount = document.getElementById(`leg-count-val`);
+      const legDesc = document.getElementById(`leg-desc-val`);
+      if (!dyn) return;
+
+      if (mode === `walk`) {
+        dyn.innerHTML = `
+          <line x1="76" y1="82" x2="564" y2="82" stroke="var(--positive)" stroke-width="3" class="flow-dash"></line>
+          <rect x="255" y="42" width="130" height="26" rx="4" fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1"></rect>
+          <text x="320" y="59" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">1. PRZEJŚCIE PIESZE</text>
+        `;
+        if (legCount) legCount.textContent = `1 przejście`;
+        if (legDesc) legDesc.textContent = `Jednorodne przemieszczenie piesze od drzwi do drzwi`;
+      } else if (mode === `car`) {
+        dyn.innerHTML = `
+          <line x1="76" y1="82" x2="564" y2="82" stroke="var(--data-4)" stroke-width="3.5" class="flow-dash"></line>
+          <rect x="240" y="42" width="160" height="26" rx="4" fill="var(--coral-tint)" stroke="var(--data-4)" stroke-width="1"></rect>
+          <text x="320" y="59" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">1. PRZEJAZD SAMOCHODEM</text>
+        `;
+        if (legCount) legCount.textContent = `1 przejazd`;
+        if (legDesc) legDesc.textContent = `Bezpośredni przejazd jednym środkiem transportu`;
+      } else {
+        dyn.innerHTML = `
+          <line x1="76" y1="82" x2="188" y2="82" stroke="var(--positive)" stroke-width="2.5" class="flow-dash"></line>
+          <line x1="202" y1="82" x2="438" y2="82" stroke="var(--primary)" stroke-width="4" class="flow-dash"></line>
+          <line x1="452" y1="82" x2="564" y2="82" stroke="var(--positive)" stroke-width="2.5" class="flow-dash"></line>
+          <circle cx="195" cy="82" r="8" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2"></circle>
+          <circle cx="445" cy="82" r="8" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2"></circle>
+          <text x="195" y="114" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PRZYSTANEK A</text>
+          <text x="445" y="114" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PRZYSTANEK B</text>
+          <rect x="85" y="42" width="96" height="24" rx="4" fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1"></rect>
+          <text x="133" y="58" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="10">1. PIESZO</text>
+          <rect x="255" y="42" width="130" height="24" rx="4" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1"></rect>
+          <text x="320" y="58" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">2. TRAMWAJ</text>
+          <rect x="460" y="42" width="96" height="24" rx="4" fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1"></rect>
+          <text x="508" y="58" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="10">3. PIESZO</text>
+        `;
+        if (legCount) legCount.textContent = `3 przejścia`;
+        if (legDesc) legDesc.textContent = `Dojście na przystanek + przejazd + dojście do celu`;
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ III: TOPOLOGIA SIECI
+    // =========================================================================
+    function selectTopology(key) {
+      if (!TOPOLOGIES[key]) return;
+      appState.topology = key;
+      appState.brokenEdge = -1;
+      Object.keys(TOPOLOGIES).forEach(function(k) {
+        const b = document.getElementById(`topo-btn-` + k);
+        if (b) b.classList.toggle(`active`, k === key);
+      });
+      renderTopology();
+      saveState();
+    }
+
+    function toggleEdgeBreak(edgeIdx) {
+      appState.brokenEdge = appState.brokenEdge === edgeIdx ? -1 : edgeIdx;
+      renderTopology();
+      saveState();
+    }
+
+    function checkConnected(numNodes, edges, brokenIdx) {
+      const adj = Array.from({ length: numNodes }, function() { return []; });
+      edges.forEach(function(e, idx) {
+        if (idx !== brokenIdx) {
+          adj[e[0]].push(e[1]);
+          adj[e[1]].push(e[0]);
+        }
+      });
+      const visited = new Set([0]);
+      const queue = [0];
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        adj[curr].forEach(function(nxt) {
+          if (!visited.has(nxt)) {
+            visited.add(nxt);
+            queue.push(nxt);
+          }
+        });
+      }
+      return visited;
+    }
+
+    function renderTopology() {
+      const t = TOPOLOGIES[appState.topology];
+      const svg = document.getElementById(`svg-topology`);
+      if (!t || !svg) return;
+
+      const visited = checkConnected(t.nodes.length, t.edges, appState.brokenEdge);
+      const isConnected = visited.size === t.nodes.length;
+
+      let html = ``;
+      t.edges.forEach(function(e, idx) {
+        const n1 = t.nodes[e[0]];
+        const n2 = t.nodes[e[1]];
+        const isBroken = idx === appState.brokenEdge;
+        if (isBroken) {
+          html += `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 4" opacity="0.7" class="svg-node-btn" onclick="toggleEdgeBreak(${idx})"></line>`;
+          const mx = (n1.x + n2.x) / 2;
+          const my = (n1.y + n2.y) / 2;
+          html += `<circle cx="${mx}" cy="${my}" r="9" fill="var(--background)" stroke="var(--error)" stroke-width="1.5" class="svg-node-btn" onclick="toggleEdgeBreak(${idx})"></circle>`;
+          html += `<text x="${mx}" y="${my + 3.5}" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11" class="svg-node-btn" onclick="toggleEdgeBreak(${idx})">×</text>`;
+        } else {
+          html += `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="var(--outline)" stroke-width="7" opacity="0.22" class="svg-node-btn" onclick="toggleEdgeBreak(${idx})"></line>`;
+          html += `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="var(--tertiary)" stroke-width="2" class="flow-dash-slow svg-node-btn" onclick="toggleEdgeBreak(${idx})"></line>`;
+        }
+      });
+
+      t.nodes.forEach(function(n, idx) {
+        const reachable = visited.has(idx);
+        const strokeCol = reachable ? `var(--primary)` : `var(--error)`;
+        const fillCol = reachable ? `var(--surface-container-high)` : `var(--error-tint)`;
+        html += `<circle cx="${n.x}" cy="${n.y}" r="14" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2"></circle>`;
+        html += `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">${n.l}</text>`;
+      });
+
+      svg.innerHTML = html;
+
+      const badgeEl = document.getElementById(`topo-badge`);
+      const titleEl = document.getElementById(`topo-title`);
+      const descEl = document.getElementById(`topo-desc`);
+      const betaEl = document.getElementById(`topo-beta`);
+      const veEl = document.getElementById(`topo-ve`);
+      const statusEl = document.getElementById(`topo-status`);
+      const statusNoteEl = document.getElementById(`topo-status-note`);
+
+      const V = t.nodes.length;
+      const E = appState.brokenEdge >= 0 ? t.edges.length - 1 : t.edges.length;
+      const beta = (E / V).toFixed(2);
+
+      if (badgeEl) badgeEl.textContent = t.badge;
+      if (titleEl) titleEl.textContent = t.title;
+      if (descEl) descEl.textContent = t.desc;
+      if (betaEl) betaEl.textContent = beta;
+      if (veEl) veEl.textContent = `Węzły: ${V} · Połączenia: ${E}`;
+
+      if (statusEl && statusNoteEl) {
+        if (appState.brokenEdge === -1) {
+          statusEl.textContent = `Sieć nienaruszona`;
+          statusEl.style.color = `var(--positive)`;
+          statusNoteEl.textContent = `Kliknij linię w grafie, aby odciąć odcinek`;
+        } else if (isConnected) {
+          statusEl.textContent = `Objazd dostępny`;
+          statusEl.style.color = `var(--primary)`;
+          statusNoteEl.textContent = `Wszystkie ${V} węzłów pozostało osiągalnych (sieć z cyklami)`;
+        } else {
+          statusEl.textContent = `Sieć rozspójniona`;
+          statusEl.style.color = `var(--error)`;
+          statusNoteEl.textContent = `Odcięto ${V - visited.size} z ${V} węzłów — brak trasy alternatywnej`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ IV: 4-STADIOWY MODEL RUCHU
+    // =========================================================================
+    function loadModelPreset(name) {
+      if (name === `classic`) {
+        appState.p = [2450, 1780, 1881];
+        appState.a = [3041, 2267, 2014];
+        appState.d = [6.0, 9.5, 5.0];
+        appState.ptAttr = 55;
+      } else if (name === `cbd`) {
+        appState.p = [3400, 1100, 1900];
+        appState.a = [1200, 4400, 1500];
+        appState.d = [5.5, 10.0, 6.0];
+        appState.ptAttr = 68;
+      } else if (name === `poly`) {
+        appState.p = [2200, 2100, 2150];
+        appState.a = [2300, 2400, 2250];
+        appState.d = [7.0, 7.5, 7.0];
+        appState.ptAttr = 50;
+      }
+      syncSlidersFromState();
+      updateModelSim();
+    }
+
+    function syncSlidersFromState() {
+      const ids = [
+        [`sl-p1`, appState.p[0]], [`sl-p2`, appState.p[1]], [`sl-p3`, appState.p[2]],
+        [`sl-a1`, appState.a[0]], [`sl-a2`, appState.a[1]], [`sl-a3`, appState.a[2]],
+        [`sl-d12`, appState.d[0]], [`sl-d13`, appState.d[1]], [`sl-d23`, appState.d[2]],
+        [`sl-pt-attr`, appState.ptAttr]
+      ];
+      ids.forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.value = pair[1];
+      });
+    }
+
+    function setMatrixStep(stepIdx) {
+      appState.matrixStep = stepIdx;
+      for (let i = 0; i <= 4; i++) {
+        const btn = document.getElementById(`step-btn-` + i);
+        if (btn) btn.classList.toggle(`active`, i === stepIdx);
+      }
+      updateModelSim();
+    }
+
+    function cloneMatrix(m) {
+      return m.map(function(r) { return r.slice(); });
+    }
+
+    function updateModelSim() {
+      const p1 = Number(document.getElementById(`sl-p1`)?.value ?? appState.p[0]);
+      const p2 = Number(document.getElementById(`sl-p2`)?.value ?? appState.p[1]);
+      const p3 = Number(document.getElementById(`sl-p3`)?.value ?? appState.p[2]);
+      const a1 = Number(document.getElementById(`sl-a1`)?.value ?? appState.a[0]);
+      const a2 = Number(document.getElementById(`sl-a2`)?.value ?? appState.a[1]);
+      const a3 = Number(document.getElementById(`sl-a3`)?.value ?? appState.a[2]);
+      const d12 = Number(document.getElementById(`sl-d12`)?.value ?? appState.d[0]);
+      const d13 = Number(document.getElementById(`sl-d13`)?.value ?? appState.d[1]);
+      const d23 = Number(document.getElementById(`sl-d23`)?.value ?? appState.d[2]);
+      const ptAttr = Number(document.getElementById(`sl-pt-attr`)?.value ?? appState.ptAttr);
+
+      appState.p = [p1, p2, p3];
+      appState.a = [a1, a2, a3];
+      appState.d = [d12, d13, d23];
+      appState.ptAttr = ptAttr;
+
+      const labels = [
+        [`val-p1`, p1], [`val-p2`, p2], [`val-p3`, p3],
+        [`val-a1`, a1], [`val-a2`, a2], [`val-a3`, a3],
+        [`val-d12`, d12.toFixed(1) + ` km`],
+        [`val-d13`, d13.toFixed(1) + ` km`],
+        [`val-d23`, d23.toFixed(1) + ` km`],
+        [`val-pt-attr`, ptAttr + `%`]
+      ];
+      labels.forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.textContent = pair[1];
+      });
+
+      const sumP = p1 + p2 + p3;
+      const sumA = a1 + a2 + a3;
+      const K = sumP / sumA;
+      const adjA = [a1 * K, a2 * K, a3 * K];
+
+      const simSumP = document.getElementById(`sim-sum-p`);
+      const simSumA = document.getElementById(`sim-sum-a`);
+      const simKNote = document.getElementById(`sim-k-note`);
+      const simAdjA = document.getElementById(`sim-adj-a`);
+      if (simSumP) simSumP.textContent = sumP.toLocaleString(`pl-PL`);
+      if (simSumA) simSumA.textContent = sumA.toLocaleString(`pl-PL`);
+      if (simKNote) simKNote.textContent = `Współczynnik korekty K = ${K.toFixed(5)}`;
+      if (simAdjA) simAdjA.textContent = adjA.map(function(v) { return Math.round(v).toLocaleString(`pl-PL`); }).join(` / `);
+
+      // Macierz odległości (wewnętrzna d_ii = 2.2 km)
+      const D = [
+        [2.2, d12, d13],
+        [d12, 2.2, d23],
+        [d13, d23, 2.2]
+      ];
+      const P = [p1, p2, p3];
+
+      // Krok 0: Model grawitacyjny wstępny T_ij = P_i * (A'_j / d_ij^2) / sum_k(A'_k / d_ik^2)
+      let M0 = [[0,0,0],[0,0,0],[0,0,0]];
+      for (let i = 0; i < 3; i++) {
+        let denom = 0;
+        for (let k = 0; k < 3; k++) {
+          denom += adjA[k] / (D[i][k] * D[i][k]);
+        }
+        for (let j = 0; j < 3; j++) {
+          M0[i][j] = P[i] * ((adjA[j] / (D[i][j] * D[i][j])) / denom);
+        }
+      }
+
+      function scaleCols(mat) {
+        const res = cloneMatrix(mat);
+        for (let j = 0; j < 3; j++) {
+          const colSum = res[0][j] + res[1][j] + res[2][j];
+          const factor = colSum > 0 ? adjA[j] / colSum : 1;
+          for (let i = 0; i < 3; i++) res[i][j] *= factor;
+        }
+        return res;
+      }
+
+      function scaleRows(mat) {
+        const res = cloneMatrix(mat);
+        for (let i = 0; i < 3; i++) {
+          const rowSum = res[i][0] + res[i][1] + res[i][2];
+          const factor = rowSum > 0 ? P[i] / rowSum : 1;
+          for (let j = 0; j < 3; j++) res[i][j] *= factor;
+        }
+        return res;
+      }
+
+      const M1a = scaleCols(M0);
+      const M1b = scaleRows(M1a);
+      const M2a = scaleCols(M1b);
+      const M2b = scaleRows(M2a);
+
+      let MFinal = cloneMatrix(M2b);
+      for (let it = 0; it < 12; it++) {
+        MFinal = scaleRows(scaleCols(MFinal));
+      }
+
+      const steps = [M0, M1a, M1b, M2b, MFinal];
+      const activeM = steps[appState.matrixStep] || MFinal;
+
+      renderMatrixTable(activeM, P, adjA);
+      renderDesireLines(activeM);
+      renderModalAndCorridors(MFinal, ptAttr);
+      saveState();
+    }
+
+    function renderMatrixTable(M, P, adjA) {
+      const tbody = document.getElementById(`matrix-tbody`);
+      const errBox = document.getElementById(`matrix-step-note`);
+      const errTxt = document.getElementById(`matrix-error-text`);
+      if (!tbody) return;
+
+      const names = [`Rejon I`, `Rejon II`, `Rejon III`];
+      let html = ``;
+      let maxErr = 0;
+
+      for (let i = 0; i < 3; i++) {
+        const rowSum = M[i][0] + M[i][1] + M[i][2];
+        const rowDiff = Math.abs(rowSum - P[i]);
+        if (rowDiff > maxErr) maxErr = rowDiff;
+        html += `<tr>
+          <td><strong>${names[i]}</strong></td>
+          <td class="num">${Math.round(M[i][0]).toLocaleString(`pl-PL`)}</td>
+          <td class="num">${Math.round(M[i][1]).toLocaleString(`pl-PL`)}</td>
+          <td class="num">${Math.round(M[i][2]).toLocaleString(`pl-PL`)}</td>
+          <td class="num" style="color: ${rowDiff < 2 ? `var(--positive)` : `var(--primary)`};">${Math.round(rowSum).toLocaleString(`pl-PL`)} <span style="color: var(--on-surface-variant);">(${Math.round(P[i])})</span></td>
+        </tr>`;
+      }
+
+      const colSums = [0, 1, 2].map(function(j) { return M[0][j] + M[1][j] + M[2][j]; });
+      colSums.forEach(function(cs, j) {
+        const diff = Math.abs(cs - adjA[j]);
+        if (diff > maxErr) maxErr = diff;
+      });
+
+      html += `<tr style="background: var(--surface-container-low);">
+        <td><strong>Suma <em>A</em><sub>obl</sub> (<em>A'<sub>j</sub></em>)</strong></td>
+        <td class="num" style="color: ${Math.abs(colSums[0] - adjA[0]) < 2 ? `var(--positive)` : `var(--warning)`};">${Math.round(colSums[0])} <span style="color: var(--on-surface-variant);">(${Math.round(adjA[0])})</span></td>
+        <td class="num" style="color: ${Math.abs(colSums[1] - adjA[1]) < 2 ? `var(--positive)` : `var(--warning)`};">${Math.round(colSums[1])} <span style="color: var(--on-surface-variant);">(${Math.round(adjA[1])})</span></td>
+        <td class="num" style="color: ${Math.abs(colSums[2] - adjA[2]) < 2 ? `var(--positive)` : `var(--warning)`};">${Math.round(colSums[2])} <span style="color: var(--on-surface-variant);">(${Math.round(adjA[2])})</span></td>
+        <td class="num" style="color: var(--tertiary);">${Math.round(P[0]+P[1]+P[2]).toLocaleString(`pl-PL`)}</td>
+      </tr>`;
+
+      tbody.innerHTML = html;
+
+      if (errBox && errTxt) {
+        if (maxErr < 2) {
+          errBox.className = `callout callout-mint`;
+          errTxt.textContent = `Zbieżność osiągnięta: maksymalne odchylenie od zadanych potencjałów wynosi poniżej 2 podróży (${maxErr.toFixed(2)}).`;
+        } else {
+          errBox.className = `callout`;
+          errTxt.textContent = `Niezbilansowana faza pośrednia: maksymalne odchylenie wiersza lub kolumny wynosi ${Math.round(maxErr).toLocaleString(`pl-PL`)} podróży. Przejdź do kolejnych iteracji, aby domknąć macierz.`;
+        }
+      }
+    }
+
+    function renderDesireLines(M) {
+      const svg = document.getElementById(`svg-desire-lines`);
+      if (!svg) return;
+
+      const pts = [
+        { x: 95, y: 75, name: `REJON I`, sub: `Mieszkaniowy` },
+        { x: 325, y: 90, name: `REJON II`, sub: `Centrum` },
+        { x: 205, y: 245, name: `REJON III`, sub: `Przemysł / Nauka` }
+      ];
+
+      const pairs = [
+        { i: 0, j: 1, val: M[0][1] + M[1][0], color: `var(--primary)` },
+        { i: 0, j: 2, val: M[0][2] + M[2][0], color: `var(--tertiary)` },
+        { i: 1, j: 2, val: M[1][2] + M[2][1], color: `var(--positive)` }
+      ];
+
+      const maxFlow = Math.max(pairs[0].val, pairs[1].val, pairs[2].val, 500);
+      let html = ``;
+
+      pairs.forEach(function(p) {
+        const a = pts[p.i];
+        const b = pts[p.j];
+        const w = 2 + (p.val / maxFlow) * 14;
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${p.color}" stroke-width="${w.toFixed(1)}" opacity="0.28"></line>`;
+        html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${p.color}" stroke-width="2" class="flow-dash"></line>`;
+        html += `<rect x="${mx - 34}" y="${my - 12}" width="68" height="22" rx="4" fill="var(--background)" stroke="${p.color}" stroke-width="1"></rect>`;
+        html += `<text x="${mx}" y="${my + 3}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">${Math.round(p.val).toLocaleString(`pl-PL`)}</text>`;
+      });
+
+      pts.forEach(function(pt, idx) {
+        const internal = Math.round(M[idx][idx]);
+        html += `<circle cx="${pt.x}" cy="${pt.y}" r="26" fill="var(--surface-container-high)" stroke="var(--on-surface-variant)" stroke-width="1.5"></circle>`;
+        html += `<text x="${pt.x}" y="${pt.y - 3}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">${pt.name}</text>`;
+        html += `<text x="${pt.x}" y="${pt.y + 11}" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="9">wewn: ${internal}</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function renderModalAndCorridors(MFinal, ptAttr) {
+      const box = document.getElementById(`modal-bars-container`);
+      if (!box) return;
+
+      const total = appState.p[0] + appState.p[1] + appState.p[2];
+      const ptShare = ptAttr / 100;
+      const activeShare = 0.14;
+      const carShare = Math.max(0.05, 1 - ptShare - activeShare);
+
+      const ptTrips = Math.round(total * ptShare);
+      const carTrips = Math.round(total * carShare);
+      const activeTrips = Math.max(0, total - ptTrips - carTrips);
+
+      const corr12 = Math.round(MFinal[0][1] + MFinal[1][0]);
+      const corr13 = Math.round(MFinal[0][2] + MFinal[2][0]);
+      const corr23 = Math.round(MFinal[1][2] + MFinal[2][1]);
+      const maxC = Math.max(corr12, corr13, corr23, 1);
+
+      box.innerHTML = `
+        <div style="display: grid; gap: var(--space-xs);">
+          <div class="control-label"><span>Transport zbiorowy (${Math.round(ptShare*100)}%)</span><span class="control-val" style="color: var(--tertiary);">${ptTrips.toLocaleString(`pl-PL`)}</span></div>
+          <div style="height: var(--space-sm); background: var(--surface-container-high); border-radius: var(--rounded); overflow: hidden;">
+            <div style="height: 100%; width: ${(ptShare*100).toFixed(1)}%; background: var(--tertiary);"></div>
+          </div>
+        </div>
+        <div style="display: grid; gap: var(--space-xs);">
+          <div class="control-label"><span>Samochód osobowy (${Math.round(carShare*100)}%)</span><span class="control-val" style="color: var(--data-4);">${carTrips.toLocaleString(`pl-PL`)}</span></div>
+          <div style="height: var(--space-sm); background: var(--surface-container-high); border-radius: var(--rounded); overflow: hidden;">
+            <div style="height: 100%; width: ${(carShare*100).toFixed(1)}%; background: var(--data-4);"></div>
+          </div>
+        </div>
+        <div style="display: grid; gap: var(--space-xs);">
+          <div class="control-label"><span>Ruch pieszy i rowerowy (${Math.round(activeShare*100)}%)</span><span class="control-val" style="color: var(--positive);">${activeTrips.toLocaleString(`pl-PL`)}</span></div>
+          <div style="height: var(--space-sm); background: var(--surface-container-high); border-radius: var(--rounded); overflow: hidden;">
+            <div style="height: 100%; width: ${(activeShare*100).toFixed(1)}%; background: var(--positive);"></div>
+          </div>
+        </div>
+        <div class="coord-label" style="margin-top: var(--space-xs);">Obciążenie korytarzy międzyrejonowych</div>
+        <div style="font-family: var(--font-label); font-size: 0.85rem; display: grid; gap: var(--space-xs);">
+          <div style="display:flex; justify-content:space-between;"><span>Korytarz I ↔ II</span><span style="color: var(--primary);">${corr12.toLocaleString(`pl-PL`)} (${Math.round(corr12/maxC*100)}%)</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>Korytarz I ↔ III</span><span style="color: var(--tertiary);">${corr13.toLocaleString(`pl-PL`)} (${Math.round(corr13/maxC*100)}%)</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>Korytarz II ↔ III</span><span style="color: var(--positive);">${corr23.toLocaleString(`pl-PL`)} (${Math.round(corr23/maxC*100)}%)</span></div>
+        </div>
+      `;
+    }
+
+    function updateEmpiricalGen() {
+      const lm = Number(document.getElementById(`emp-lm`)?.value || 15000);
+      const lpo = Number(document.getElementById(`emp-lpo`)?.value || 6500);
+      const ls = Number(document.getElementById(`emp-ls`)?.value || 2400);
+      const lme = Number(document.getElementById(`emp-lme`)?.value || 2800);
+
+      const mapV = [
+        [`emp-lm-v`, lm.toLocaleString(`pl-PL`)],
+        [`emp-lpo-v`, lpo.toLocaleString(`pl-PL`)],
+        [`emp-ls-v`, ls.toLocaleString(`pl-PL`)],
+        [`emp-lme-v`, lme.toLocaleString(`pl-PL`)]
+      ];
+      mapV.forEach(function(p) {
+        const el = document.getElementById(p[0]);
+        if (el) el.textContent = p[1];
+      });
+
+      const pdp = Math.round(0.41 * Math.pow(lm, 0.66) * Math.exp(0.12 * 30 * 0.01));
+      const ppd = Math.round(0.52 * Math.pow(lpo, 0.87) + 0.08 * 500);
+      const pdn = Math.round(0.08 * Math.pow(lm, 0.98) + 0.46 * ls);
+      const pnd = Math.round(0.40 * Math.pow(lme, 0.88) + 150);
+      const pdi = Math.round(0.36 * Math.pow(lm, 0.91));
+      const adp = Math.round(0.76 * Math.pow(lpo, 0.94) + 0.09 * 500);
+
+      const tbody = document.getElementById(`emp-gen-tbody`);
+      if (tbody) {
+        tbody.innerHTML = `
+          <tr><td>$P_{DP}$ (Dom – Praca)</td><td class="num">${pdp.toLocaleString(`pl-PL`)}</td></tr>
+          <tr><td>$P_{PD}$ (Praca – Dom)</td><td class="num">${ppd.toLocaleString(`pl-PL`)}</td></tr>
+          <tr><td>$P_{DN}$ (Dom – Nauka)</td><td class="num">${pdn.toLocaleString(`pl-PL`)}</td></tr>
+          <tr><td>$P_{ND}$ (Nauka – Dom)</td><td class="num">${pnd.toLocaleString(`pl-PL`)}</td></tr>
+          <tr><td>$P_{DI}$ (Dom – Inne)</td><td class="num">${pdi.toLocaleString(`pl-PL`)}</td></tr>
+          <tr><td style="color: var(--primary);"><strong>$A_{DP}$ (Atrakcja Dom – Praca)</strong></td><td class="num" style="color: var(--primary);"><strong>${adp.toLocaleString(`pl-PL`)}</strong></td></tr>
+        `;
+        if (window.renderMathInElement) {
+          window.renderMathInElement(tbody, {
+            delimiters: [{ left: `$$`, right: `$$`, display: true }, { left: `$`, right: `$`, display: false }]
+          });
+        }
+      }
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ V: INŻYNIERIA RUCHU
+    // =========================================================================
+    function selectIntersection(type) {
+      if (!INTERSECTIONS[type]) return;
+      appState.intersection = type;
+      [`cross`, `channel`, `roundabout`, `clover`].forEach(function(t) {
+        const b = document.getElementById(`int-btn-` + t);
+        if (b) b.classList.toggle(`active`, t === type);
+      });
+
+      const d = INTERSECTIONS[type];
+      const badge = document.getElementById(`int-badge`);
+      const title = document.getElementById(`int-title`);
+      const desc = document.getElementById(`int-desc`);
+      const cPts = document.getElementById(`int-cross-pts`);
+      const mPts = document.getElementById(`int-merge-pts`);
+      if (badge) {
+        badge.className = `badge ` + d.badgeClass;
+        badge.textContent = d.badge;
+      }
+      if (title) title.textContent = d.title;
+      if (desc) desc.textContent = d.desc;
+      if (cPts) {
+        cPts.textContent = d.crossPts;
+        cPts.style.color = d.crossPts === 0 ? `var(--positive)` : `var(--error)`;
+      }
+      if (mPts) mPts.textContent = d.mergePts;
+
+      renderIntersectionSvg(type);
+      saveState();
+    }
+
+    function renderIntersectionSvg(type) {
+      const svg = document.getElementById(`svg-intersection`);
+      if (!svg) return;
+      let html = ``;
+
+      if (type === `cross` || type === `channel`) {
+        const w = type === `channel` ? 86 : 68;
+        html += `<rect x="${210 - w/2}" y="20" width="${w}" height="260" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></rect>`;
+        html += `<rect x="40" y="${150 - w/2}" width="340" height="${w}" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></rect>`;
+        html += `<rect x="${210 - w/2 + 2}" y="${150 - w/2 + 2}" width="${w - 4}" height="${w - 4}" fill="var(--surface-container-high)"></rect>`;
+
+        // Strugi ruchu
+        html += `<line x1="60" y1="165" x2="360" y2="165" stroke="var(--tertiary)" stroke-width="2" class="flow-dash"></line>`;
+        html += `<line x1="360" y1="135" x2="60" y2="135" stroke="var(--tertiary)" stroke-width="2" class="flow-dash"></line>`;
+        html += `<line x1="195" y1="30" x2="195" y2="270" stroke="var(--primary)" stroke-width="2" class="flow-dash"></line>`;
+        html += `<line x1="225" y1="270" x2="225" y2="30" stroke="var(--primary)" stroke-width="2" class="flow-dash"></line>`;
+
+        if (type === `channel`) {
+          // Wydzielone pasy lewoskrętu
+          html += `<path d="M 210 265 L 210 170 Q 210 150 175 150 L 65 150" fill="none" stroke="var(--positive)" stroke-width="2.5" class="flow-dash"></path>`;
+          html += `<path d="M 210 35 L 210 130 Q 210 150 245 150 L 355 150" fill="none" stroke="var(--positive)" stroke-width="2.5" class="flow-dash"></path>`;
+          html += `<rect x="199" y="195" width="22" height="58" fill="none" stroke="var(--positive)" stroke-dasharray="3 2"></rect>`;
+        } else {
+          html += `<path d="M 225 270 Q 225 145 60 135" fill="none" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 4"></path>`;
+          html += `<path d="M 195 30 Q 195 155 360 165" fill="none" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 4"></path>`;
+        }
+
+        // Punkty kolizji przecięcia
+        const crossPts = [
+          [195,135],[225,135],[195,165],[225,165],
+          [185,150],[210,125],[235,150],[210,175]
+        ];
+        crossPts.forEach(function(pt) {
+          html += `<circle cx="${pt[0]}" cy="${pt[1]}" r="4.5" fill="var(--error)" class="pulse-ring"></circle>`;
+        });
+      } else if (type === `roundabout`) {
+        html += `<rect x="180" y="20" width="60" height="260" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></rect>`;
+        html += `<rect x="40" y="120" width="340" height="60" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></rect>`;
+        html += `<circle cx="210" cy="150" r="68" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></circle>`;
+        html += `<circle cx="210" cy="150" r="32" fill="var(--background)" stroke="var(--primary)" stroke-width="2"></circle>`;
+        html += `<circle cx="210" cy="150" r="50" fill="none" stroke="var(--tertiary)" stroke-width="2.5" class="flow-dash"></circle>`;
+        // 8 punktów włączania i wyłączania
+        const rPts = [
+          [175,115],[245,115],[245,185],[175,185],
+          [160,150],[210,100],[260,150],[210,200]
+        ];
+        rPts.forEach(function(pt) {
+          html += `<circle cx="${pt[0]}" cy="${pt[1]}" r="4.5" fill="var(--primary)" class="pulse-ring"></circle>`;
+        });
+        html += `<text x="210" y="154" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">WYSPA</text>`;
+      } else {
+        // Koniczynka
+        html += `<rect x="186" y="20" width="48" height="260" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></rect>`;
+        html += `<rect x="40" y="126" width="340" height="48" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2"></rect>`;
+        // Pętle koniczynki
+        const loops = [
+          `M 186 126 C 125 126, 125 65, 186 65`,
+          `M 234 126 C 295 126, 295 65, 234 65`,
+          `M 186 174 C 125 174, 125 235, 186 235`,
+          `M 234 174 C 295 174, 295 235, 234 235`
+        ];
+        loops.forEach(function(d) {
+          html += `<path d="${d}" fill="none" stroke="var(--positive)" stroke-width="2.5" class="flow-dash"></path>`;
+        });
+        html += `<line x1="50" y1="140" x2="370" y2="140" stroke="var(--tertiary)" stroke-width="2" class="flow-dash"></line>`;
+        html += `<line x1="370" y1="160" x2="50" y2="160" stroke="var(--tertiary)" stroke-width="2" class="flow-dash"></line>`;
+        html += `<line x1="200" y1="30" x2="200" y2="270" stroke="var(--primary)" stroke-width="2" class="flow-dash"></line>`;
+        html += `<line x1="220" y1="270" x2="220" y2="30" stroke="var(--primary)" stroke-width="2" class="flow-dash"></line>`;
+        html += `<text x="210" y="288" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="10">WIADUKT BEZKOLIZYJNY (2 POZIOMY)</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ VI: OCENA FUNKCJONOWANIA (RADAR K1-K11)
+    // =========================================================================
+    function loadEvalProfile(name) {
+      if (!EVAL_PROFILES[name]) return;
+      appState.evalProfileName = name;
+      appState.evalScores = EVAL_PROFILES[name].slice();
+      [`rail`, `bus`, `poor`].forEach(function(p) {
+        const b = document.getElementById(`eval-btn-` + p);
+        if (b) b.classList.toggle(`active`, p === name);
+      });
+      buildEvalSliders();
+      renderRadar();
+      saveState();
+    }
+
+    function buildEvalSliders() {
+      const wrap = document.getElementById(`eval-sliders`);
+      if (!wrap) return;
+      let html = ``;
+      CRITERIA_LIST.forEach(function(c, idx) {
+        const val = appState.evalScores[idx];
+        const tag = c.fundamental ? `*` : ``;
+        html += `<div class="control-group" style="background: var(--background); padding: var(--space-xs) var(--space-sm); border: var(--hairline); border-radius: var(--rounded);">
+          <label class="control-label" for="eval-sl-${idx}" style="font-size: 0.72rem;">
+            <span>${c.id}${tag} ${c.name}</span>
+            <span class="control-val" id="eval-v-${idx}">${val}/10</span>
+          </label>
+          <input type="range" id="eval-sl-${idx}" min="1" max="10" step="1" value="${val}" oninput="updateEvalScore(${idx}, this.value)">
+        </div>`;
+      });
+      wrap.innerHTML = html;
+    }
+
+    function updateEvalScore(idx, val) {
+      appState.evalScores[idx] = Number(val);
+      const vEl = document.getElementById(`eval-v-` + idx);
+      if (vEl) vEl.textContent = val + `/10`;
+      [`rail`, `bus`, `poor`].forEach(function(p) {
+        const b = document.getElementById(`eval-btn-` + p);
+        if (b) b.classList.remove(`active`);
+      });
+      renderRadar();
+      saveState();
+    }
+
+    function renderRadar() {
+      const svg = document.getElementById(`svg-radar`);
+      if (!svg) return;
+      const cx = 220;
+      const cy = 190;
+      const R = 128;
+      const N = CRITERIA_LIST.length;
+
+      let html = ``;
+      // Siatka koncentryczna (2, 4, 6, 8, 10)
+      [2, 4, 6, 8, 10].forEach(function(ring) {
+        const r = (ring / 10) * R;
+        const pts = [];
+        for (let i = 0; i < N; i++) {
+          const ang = -Math.PI / 2 + (2 * Math.PI * i) / N;
+          pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+        }
+        const stroke = ring === 5 ? `var(--error)` : `var(--outline-variant)`;
+        html += `<polygon points="${pts.join(` `)}" fill="none" stroke="${stroke}" stroke-width="1"></polygon>`;
+      });
+
+      // Próg akceptacji (5/10) przerywaną linią
+      const rThresh = 0.5 * R;
+      const threshPts = [];
+      for (let i = 0; i < N; i++) {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i) / N;
+        threshPts.push(`${(cx + rThresh * Math.cos(ang)).toFixed(1)},${(cy + rThresh * Math.sin(ang)).toFixed(1)}`);
+      }
+      html += `<polygon points="${threshPts.join(` `)}" fill="none" stroke="var(--warning)" stroke-width="1" stroke-dasharray="4 3"></polygon>`;
+
+      // Osie i etykiety
+      const dataPts = [];
+      const failedFundamental = [];
+      for (let i = 0; i < N; i++) {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i) / N;
+        const x2 = cx + R * Math.cos(ang);
+        const y2 = cy + R * Math.sin(ang);
+        html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"></line>`;
+
+        const lx = cx + (R + 24) * Math.cos(ang);
+        const ly = cy + (R + 20) * Math.sin(ang);
+        const c = CRITERIA_LIST[i];
+        const score = appState.evalScores[i];
+        if (c.fundamental && score < 5) failedFundamental.push(`${c.id} ${c.name} (${score}/10)`);
+        const lblColor = c.fundamental ? `var(--primary)` : `var(--on-surface-variant)`;
+        html += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" fill="${lblColor}" font-family="var(--font-label)" font-size="10">${c.id}</text>`;
+
+        const vr = (score / 10) * R;
+        dataPts.push(`${(cx + vr * Math.cos(ang)).toFixed(1)},${(cy + vr * Math.sin(ang)).toFixed(1)}`);
+      }
+
+      const polyColor = failedFundamental.length > 0 ? `var(--error)` : `var(--tertiary)`;
+      const fillTint = failedFundamental.length > 0 ? `var(--error-tint)` : `var(--sky-tint)`;
+      html += `<polygon points="${dataPts.join(` `)}" fill="${fillTint}" stroke="${polyColor}" stroke-width="2.5"></polygon>`;
+
+      dataPts.forEach(function(ptStr) {
+        const xy = ptStr.split(`,`);
+        html += `<circle cx="${xy[0]}" cy="${xy[1]}" r="3.5" fill="var(--primary)"></circle>`;
+      });
+
+      html += `<text x="220" y="366" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">* Złote oznaczenia (K1, K2, K8, K9) to postulaty zasadnicze (próg zakupu = 5/10)</text>`;
+      svg.innerHTML = html;
+
+      const vBox = document.getElementById(`eval-verdict`);
+      const vTxt = document.getElementById(`eval-verdict-text`);
+      if (vBox && vTxt) {
+        const avg = (appState.evalScores.reduce(function(a, b) { return a + b; }, 0) / N).toFixed(1);
+        if (failedFundamental.length > 0) {
+          vBox.className = `callout callout-error`;
+          vTxt.textContent = `Odrzucenie usługi (średnia ${avg}/10): nie spełniono progu postulatu zasadniczego dla: ${failedFundamental.join(`, `)}.`;
+        } else {
+          vBox.className = `callout callout-mint`;
+          vTxt.textContent = `Usługa akceptowalna (średnia ${avg}/10): wszystkie postulaty zasadnicze przekraczają minimalny próg 5/10.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ VII: TRANSPORT WODNY (KADŁUBY I FALA)
+    // =========================================================================
+    function selectHull(type) {
+      if (!HULL_DATA[type]) return;
+      appState.hull = type;
+      [`container`, `bulk`, `tanker`, `inland`].forEach(function(h) {
+        const b = document.getElementById(`hull-btn-` + h);
+        if (b) b.classList.toggle(`active`, h === type);
+      });
+
+      const d = HULL_DATA[type];
+      const badge = document.getElementById(`hull-badge`);
+      const title = document.getElementById(`hull-title`);
+      const desc = document.getElementById(`hull-desc`);
+      if (badge) badge.textContent = d.badge;
+      if (title) title.textContent = d.title;
+      if (desc) desc.textContent = d.desc;
+
+      const svg = document.getElementById(`svg-hull`);
+      if (!svg) return;
+      let html = `<line x1="20" y1="150" x2="400" y2="150" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 4"></line>`;
+      html += `<text x="36" y="142" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">LINIA WODY</text>`;
+
+      if (type === `container`) {
+        html += `<path d="M 110 75 L 310 75 L 300 185 Q 290 215 210 215 Q 130 215 120 185 Z" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"></path>`;
+        // Prowadnice komórkowe i kontenery
+        [135, 175, 215, 255].forEach(function(x) {
+          html += `<rect x="${x}" y="52" width="32" height="22" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1"></rect>`;
+          html += `<rect x="${x}" y="82" width="32" height="22" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1"></rect>`;
+          html += `<rect x="${x}" y="108" width="32" height="22" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1"></rect>`;
+          html += `<rect x="${x}" y="134" width="32" height="22" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1"></rect>`;
+          html += `<line x1="${x - 3}" y1="75" x2="${x - 3}" y2="185" stroke="var(--outline)" stroke-width="1.5"></line>`;
+        });
+        html += `<text x="210" y="238" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">KOMÓRKI Z PROWADNICAMI PIONOWYMI</text>`;
+      } else if (type === `bulk`) {
+        html += `<path d="M 105 80 L 315 80 L 300 190 Q 285 218 210 218 Q 135 218 120 190 Z" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"></path>`;
+        // Skośne ściany ładowni + ładunek sypki
+        html += `<polygon points="135,105 285,105 268,188 152,188" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.5"></polygon>`;
+        html += `<path d="M 140 135 Q 210 112 280 135 L 268 188 L 152 188 Z" fill="var(--primary)" opacity="0.38"></path>`;
+        html += `<text x="210" y="238" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">ŁADOWNIA MASOWA ZE SKOSAMI</text>`;
+      } else if (type === `tanker`) {
+        // Zewnętrzny kadłub
+        html += `<path d="M 100 78 L 320 78 L 305 192 Q 290 220 210 220 Q 130 220 115 192 Z" fill="var(--surface-container-high)" stroke="var(--error)" stroke-width="2"></path>`;
+        // Wewnętrzne poszycie (podwójny kadłub)
+        html += `<path d="M 122 90 L 298 90 L 286 180 Q 274 200 210 200 Q 146 200 134 180 Z" fill="var(--sky-tint)" stroke="var(--positive)" stroke-width="2"></path>`;
+        html += `<line x1="210" y1="90" x2="210" y2="200" stroke="var(--positive)" stroke-width="1.5"></line>`;
+        html += `<text x="210" y="150" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="10">ZBIORNIK SZCZELNY</text>`;
+        html += `<text x="210" y="238" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">PODWÓJNE POSZYCIE (PRZESTRZEŃ OCHRONNA)</text>`;
+      } else {
+        // Jednostka śródlądowa płaskodenna
+        html += `<path d="M 90 110 L 330 110 L 330 176 L 90 176 Z" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2.5"></path>`;
+        html += `<rect x="115" y="122" width="190" height="44" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1"></rect>`;
+        html += `<line x1="70" y1="205" x2="350" y2="205" stroke="var(--outline)" stroke-width="2"></line>`;
+        html += `<text x="210" y="196" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">DNO PŁASKIE — MAŁE ZANURZENIE</text>`;
+        html += `<text x="210" y="238" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">PRZEKROJOWA FORMA BARKI ŚRÓDLĄDOWEJ</text>`;
+      }
+
+      svg.innerHTML = html;
+      saveState();
+    }
+
+    function updateWaveSim() {
+      const depth = Number(document.getElementById(`sl-depth`)?.value || appState.waveDepth);
+      appState.waveDepth = depth;
+      const valEl = document.getElementById(`val-depth`);
+      if (valEl) {
+        const zone = depth > 1000 ? `Otwarty ocean` : depth > 120 ? `Strefa szelfu` : `Płycizna przyportowa`;
+        valEl.textContent = `${depth.toLocaleString(`pl-PL`)} m (${zone})`;
+      }
+
+      const svg = document.getElementById(`svg-wave`);
+      if (!svg) return;
+
+      // Prawo Greena: amplituda rośnie odwrotnie proporcjonalnie do h^(1/4) przy wypłycaniu
+      const shoaling = Math.min(52, 6 * Math.pow(2000 / Math.max(depth, 8), 0.38));
+      const freq = 0.025 + (1 - Math.min(depth, 1000) / 1000) * 0.045;
+      const baseY = 90;
+
+      let dPath = `M 20 ${baseY}`;
+      for (let x = 20; x <= 620; x += 6) {
+        const y = baseY - shoaling * Math.sin(x * freq);
+        dPath += ` L ${x} ${y.toFixed(1)}`;
+      }
+      const seaFloorY = 175 - (1 - Math.min(depth, 2000) / 2000) * 55;
+      const col = shoaling > 26 ? `var(--error)` : shoaling > 14 ? `var(--primary)` : `var(--tertiary)`;
+
+      svg.innerHTML = `
+        <path d="${dPath} L 620 ${seaFloorY.toFixed(1)} L 20 ${seaFloorY.toFixed(1)} Z" fill="var(--sky-tint)"></path>
+        <path d="${dPath}" fill="none" stroke="${col}" stroke-width="3" class="flow-dash-slow"></path>
+        <line x1="20" y1="${seaFloorY.toFixed(1)}" x2="620" y2="${seaFloorY.toFixed(1)}" stroke="var(--outline)" stroke-width="2"></line>
+        <text x="32" y="28" fill="${col}" font-family="var(--font-label)" font-size="11">WYPIĘTRZENIE WZGLĘDNE FALI: ${(shoaling / 6).toFixed(1)}x</text>
+        <text x="32" y="${(seaFloorY - 8).toFixed(1)}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">DNO AKWENU (GŁĘBOKOŚĆ: ${depth.toLocaleString(`pl-PL`)} m)</text>
+      `;
+      saveState();
+    }
+
+    // =========================================================================
+    // ROZDZIAŁ VIII: SPRAWDZIAN POJĘĆ
+    // =========================================================================
+    function buildQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      QUIZ_QUESTIONS.forEach(function(item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        html += `<div class="quiz-block">
+          <div class="coord-label">Zagadnienie ${qIdx + 1} z ${QUIZ_QUESTIONS.length}</div>
+          <p class="prose" style="font-weight: 500;">${item.q}</p>
+          <div class="quiz-options">`;
+        item.opts.forEach(function(opt, oIdx) {
+          let cls = `btn btn-secondary quiz-opt`;
+          if (chosen !== undefined) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        });
+        html += `</div>`;
+        if (chosen !== undefined) {
+          const isOk = chosen === item.correct;
+          html += `<div class="callout ${isOk ? `callout-mint` : `callout-error`}">
+            <div class="coord-label">${isOk ? `Poprawne uzasadnienie` : `Wymaga korekty`}</div>
+            <p class="prose-muted" style="font-size: 0.92rem;">${item.explain}</p>
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      buildQuiz();
+      saveState();
+    }
+
+    // =========================================================================
+    // OBSERWATOR PRZEWIJANIA I INICJALIZACJA
+    // =========================================================================
+    function initScrollObservers() {
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function(el) { obs.observe(el); });
+
+        const chapters = document.querySelectorAll(`.chapter`);
+        const tocLinks = document.querySelectorAll(`.toc-link`);
+        const spy = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute(`id`);
+              tocLinks.forEach(function(a) {
+                a.classList.toggle(`active`, a.getAttribute(`href`) === `#` + id);
+              });
+            }
+          });
+        }, { rootMargin: `-20% 0px -65% 0px` });
+        chapters.forEach(function(c) { spy.observe(c); });
+      } else {
+        reveals.forEach(function(el) { el.classList.add(`is-visible`); });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {}
+
+      selectSystemLayer(appState.systemLayer);
+      setTripMode(appState.tripMode);
+      selectTopology(appState.topology);
+      syncSlidersFromState();
+      setMatrixStep(appState.matrixStep);
+      updateEmpiricalGen();
+      selectIntersection(appState.intersection);
+      buildEvalSliders();
+      renderRadar();
+      selectHull(appState.hull);
+      const slDepth = document.getElementById(`sl-depth`);
+      if (slDepth) slDepth.value = appState.waveDepth;
+      updateWaveSim();
+      buildQuiz();
+      initScrollObservers();
+
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ]
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

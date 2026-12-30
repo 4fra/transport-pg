@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Środki transportu szynowego i wodnego — Kompendium akademickie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne palette & surfaces */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* 3. Shared tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.45rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: none;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Page layout */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sidebar TOC */
+    aside.toc-rail {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .toc-group-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .toc-link.active {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border-left-color: var(--primary);
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 18ch;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .hero-lede {
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .section-block {
+      padding-bottom: var(--space-2xl);
+      margin-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+    }
+    .section-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .part-banner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    h2.chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-md) 0;
+    }
+    h2.chapter-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    ul.academic-list {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    ul.academic-list li strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-compact {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    /* Badges & Callouts */
+    .badge {
+      display: inline-block;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    .callout-note {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .callout-note.brass {
+      border-left-color: var(--primary);
+    }
+
+    .stat-figure {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--primary);
+      display: inline-block;
+      margin: var(--space-xs) 0 var(--space-md) 0;
+    }
+
+    /* Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    button.btn-tab,
+    button.btn-primary,
+    button.btn-secondary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    button.btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    button.btn-secondary,
+    button.btn-tab {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    button.btn-secondary:hover,
+    button.btn-tab:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+    }
+    button.btn-tab.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="number"],
+    select {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table tr.clickable-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.data-table tr.clickable-row:hover {
+      background: var(--surface-container-high);
+    }
+    table.data-table tr.clickable-row.selected-row {
+      background: var(--brass-tint);
+    }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SVG Schematics */
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-hotspot:hover circle.pin-ring,
+    .svg-hotspot.active-pin circle.pin-ring {
+      stroke: var(--primary);
+      fill: var(--primary-container);
+    }
+    .svg-hotspot:hover text.pin-num,
+    .svg-hotspot.active-pin text.pin-num {
+      fill: var(--primary);
+    }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-label-bright {
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      fill: var(--on-surface);
+      font-weight: 500;
+    }
+    .svg-label-brass {
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      fill: var(--primary);
+      font-weight: 600;
+    }
+    .svg-label-sky {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--tertiary);
+    }
+
+    /* Mobile quick nav */
+    .mobile-toc {
+      display: none;
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .mobile-toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .mobile-toc-links a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+    }
+
+    /* EVN Breakdown */
+    .evn-digits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      margin: var(--space-sm) 0;
+    }
+    .evn-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      min-width: 34px;
+    }
+    .evn-cell.highlight-5 {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+    }
+    .evn-cell.highlight-78 {
+      border-color: var(--tertiary);
+      background: var(--sky-tint);
+    }
+    .evn-digit {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .evn-pos {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress / proportion bar */
+    .mass-bar-track {
+      display: flex;
+      width: 100%;
+      height: 28px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline-strong);
+      background: var(--background);
+      margin: var(--space-sm) 0;
+    }
+    .mass-seg-lwt { background: var(--data-context); transition: width var(--dur-short) var(--ease-out); }
+    .mass-seg-stores { background: var(--tertiary); transition: width var(--dur-short) var(--ease-out); }
+    .mass-seg-cargo { background: var(--primary); transition: width var(--dur-short) var(--ease-out); }
+
+    /* Vessel cards filter */
+    .vessel-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .vessel-card.hidden-card {
+      display: none;
+    }
+
+    /* Collapsible secondary notes */
+    details.academic-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    details.academic-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive rules */
+    @media (max-width: 960px) {
+      .split-grid,
+      .equal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      aside.toc-rail {
+        display: none;
+      }
+      .mobile-toc {
+        display: block;
+      }
+      body {
+        padding: 0;
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/srodki-transportu" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Środki transportu</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Tabor kolejowy i wodny</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">Kompendium akademickie · Inżynieria środków transportu</p>
+      <h1 class="title">Środki transportu <em>szynowego</em> i wodnego</h1>
+      <p class="hero-lede">
+        Przewodnik konstrukcyjno-eksploatacyjny po podwoziach i układach biegowych taboru kolejowego, systemach hamulcowych i zderznych, normatywnych oznaczeniach wagonów oraz klasyfikacji, geometrii i mechanice pływalności statków morskich i śródlądowych.
+      </p>
+
+      <div class="hero-metrics">
+        <div class="panel-compact">
+          <p class="coord-label">Część I · Kolejnictwo</p>
+          <div class="stat-figure">6 działów</div>
+          <p class="coord-label" style="color: var(--on-surface-variant);">Wózki, hamulce, zderzaki, EVN</p>
+        </div>
+        <div class="panel-compact">
+          <p class="coord-label">Część II · Żegluga</p>
+          <div class="stat-figure">4 działy</div>
+          <p class="coord-label" style="color: var(--on-surface-variant);">Statki morskie, śródlądowe, DWT</p>
+        </div>
+        <div class="panel-compact">
+          <p class="coord-label">Laboratoria interaktywne</p>
+          <div class="stat-figure">6 schematów</div>
+          <p class="coord-label" style="color: var(--on-surface-variant);">Symulacje na żywo i dekodery</p>
+        </div>
+      </div>
+
+      <nav class="mobile-toc" aria-label="Skrócony spis rozdziałów">
+        <p class="coord-label">Nawigacja po rozdziałach</p>
+        <div class="mobile-toc-links">
+          <a href="#system-kolejowy">1. System kolejowy</a>
+          <a href="#uklad-biegowy">2. Układ biegowy i wózki</a>
+          <a href="#lozyska">3. Łożyska toczne</a>
+          <a href="#hamulce">4. Hamulce cierne</a>
+          <a href="#zderzaki">5. Zderzaki kolejowe</a>
+          <a href="#oznaczenia">6. Oznaczenia i EVN</a>
+          <a href="#transport-wodny">7. Transport wodny</a>
+          <a href="#klasyfikacja-statkow">8. Typy statków</a>
+          <a href="#geometria-statku">9. Wymiary i UKC</a>
+          <a href="#wypornosc-dwt">10. Wyporność i DWT</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Spis treści podręcznika">
+      <p class="toc-title">Spis treści</p>
+      <p class="toc-group-label">I. Tabor kolejowy</p>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#system-kolejowy">1. System i klasyfikacja</a></li>
+        <li><a class="toc-link" href="#uklad-biegowy">2. Styk koło–szyna i wózki</a></li>
+        <li><a class="toc-link" href="#lozyska">3. Łożyska toczne maźnic</a></li>
+        <li><a class="toc-link" href="#hamulce">4. Hamulce pojazdów szynowych</a></li>
+        <li><a class="toc-link" href="#zderzaki">5. Zderzaki tulejowe</a></li>
+        <li><a class="toc-link" href="#oznaczenia">6. Oznaczenia serii i EVN</a></li>
+      </ul>
+
+      <p class="toc-group-label">II. Transport wodny</p>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#transport-wodny">7. Rodzaje żeglugi i kryteria</a></li>
+        <li><a class="toc-link" href="#klasyfikacja-statkow">8. Flota morska i śródlądowa</a></li>
+        <li><a class="toc-link" href="#geometria-statku">9. Wymiary, T vs D i UKC</a></li>
+        <li><a href="#wypornosc-dwt" class="toc-link">10. Wyporność, DWT i kubatura</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <!-- =========================================================
+           CZĘŚĆ I: TABOR KOLEJOWY
+      ========================================================== -->
+      <div class="part-banner" id="czesc-kolej">
+        <p class="deck-brass">Część I · Środki transportu szynowego</p>
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          Konstrukcja mechaniczna pojazdów szynowych: od jednopunktowego styku obręczy z główką szyny i kinematyki wózka, przez układy hamowania i pochłaniania energii zderzeń, aż po ujednoliconą identyfikację taboru.
+        </p>
+      </div>
+
+      <!-- ROZDZIAŁ 1 -->
+      <section class="section-block reveal-section" id="system-kolejowy">
+        <p class="coord-label">Rozdział 01 · Podstawy systemowe</p>
+        <h2 class="chapter-title">Środek transportu nie działa w próżni — <em>system transportowy</em> i podział taboru</h2>
+
+        <p>
+          <strong>Środek transportu</strong> to maszyna lub urządzenie techniczne umożliwiające przemieszczanie ludzi lub ładunków (pojazd drogowy, kolejowy, statek, samolot). Żaden pojazd nie funkcjonuje jednak samodzielnie — stanowi zaledwie podsystem szerszego <strong>systemu transportowego</strong>, czyli zbioru powiązanych elementów infrastruktury liniowej i punktowej, zaplecza energetycznego oraz organizacji ruchu, które muszą ze sobą współdziałać, aby przewóz na danym obszarze był wykonalny.
+        </p>
+
+        <p>
+          W transporcie szynowym parametry eksploatacyjne wynikają bezpośrednio ze współpracy pojazdu z infrastrukturą torową. Częste zatrzymania wymuszają straty czasu i energii na fazy hamowania oraz ponownego rozruchu, natomiast geometria głowic stacyjnych — na przykład rozjazdy o promieniu 300 m ograniczające prędkość przejazdu do 120 km/h na liniach o dopuszczalnej prędkości 160–200 km/h — bezpośrednio determinuje profil jazdy pociągu.
+        </p>
+
+        <div class="card-grid">
+          <div class="panel">
+            <p class="coord-label">Podział normatywny</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Klasyfikacja taboru</h3>
+            <ul class="academic-list">
+              <li><strong>Tabor kolejowy zwykły:</strong> pojazdy trakcyjne oraz wagony przeznaczone do standardowych przewozów osób i rzeczy.</li>
+              <li><strong>Tabor kolejowy specjalny:</strong> maszyny do robót torowych, utrzymania sieci trakcyjnej i diagnostyki.</li>
+              <li><strong>Pojazdy pomocnicze i szynowo-drogowe:</strong> lekkie jednostki robocze oraz pojazdy zdolne do poruszania się po szynach i drogach kołowych.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label">Napęd i zasilanie</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Pojazdy trakcyjne i doczepne</h3>
+            <ul class="academic-list">
+              <li><strong>Pojazdy trakcyjne:</strong> wyposażone we własny układ napędowy; dzielą się na pojazdy o zasilaniu <em>autonomicznym</em> (lokalne źródło energii, np. silnik spalinowy), <em>nieautonomicznym</em> (pobór z sieci) oraz <em>wielosystemowe</em>.</li>
+              <li><strong>Pojazdy doczepne:</strong> wagony pasażerskie i towarowe pozbawione napędu.</li>
+              <li><strong>Zespoły trakcyjne (EZT / SZT):</strong> pojazdy o stałej konfiguracji z kabinami maszynisty na obu końcach składu.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label">Trzy progi prędkości</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Eksploatacja, konstrukcja, rekord</h3>
+            <ul class="academic-list">
+              <li><strong>Prędkość eksploatacyjna:</strong> maksymalna prędkość stosowana w codziennym ruchu rozkładowym (np. 200 km/h dla pociągów dużych prędkości na wybranych magistralach).</li>
+              <li><strong>Prędkość konstrukcyjna:</strong> graniczna prędkość bezpiecznej jazdy określona przez producenta (np. 250 km/h).</li>
+              <li><strong>Rekord prędkości:</strong> wartość szczytowa osiągnięta podczas specjalnych prób na torze doświadczalnym (np. 293 km/h).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ 2 -->
+      <section class="section-block reveal-section" id="uklad-biegowy">
+        <p class="coord-label">Rozdział 02 · Mechanika jazdy i podwozia</p>
+        <h2 class="chapter-title">Układ biegowy: od <em>styku jednopunktowego</em> do podwozia wózkowego</h2>
+
+        <p>
+          Wagon kolejowy dzieli się konstrukcyjnie na dwa główne zespoły: <strong>nadwozie</strong> (pudło mieszczące przestrzeń pasażerską lub ładunkową) oraz <strong>podwozie</strong>. Bezpieczeństwo prowadzenia pojazdu w torze zależy w pierwszej kolejności od geometrii współpracy zestawu kołowego z główką szyny oraz od podatności zawieszenia wózkowego na nierówności toru i łuki.
+        </p>
+
+        <div class="split-grid">
+          <div class="panel">
+            <p class="coord-label">Schemat interaktywny 1A · Współpraca koła i szyny</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Styk jednopunktowy i poszerzenie prześwitu w łuku</h3>
+
+            <div class="control-row" style="margin-bottom: var(--space-md);">
+              <div class="control-group" style="flex: 1 1 200px;">
+                <label for="slider-curve-r">Promień łuku torowego R [m]</label>
+                <input type="range" id="slider-curve-r" min="120" max="600" step="10" value="400" oninput="updateWheelRailViz(this.value)">
+              </div>
+              <div class="control-group" style="min-width: 140px;">
+                <label>Stan toru</label>
+                <span id="rail-mode-badge" class="badge badge-mint">Tor prosty / łagodny</span>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 560 280" role="img" aria-label="Przekrój styku koła zestawu kołowego z główką szyny w punkcie A">
+                <!-- Background grid -->
+                <line x1="20" y1="230" x2="540" y2="230" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="280" y1="20" x2="280" y2="260" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+
+                <!-- Rail profile (head, web, foot) -->
+                <path d="M 235 230 L 325 230 L 325 215 L 292 205 L 292 162 L 315 152 L 315 130 Q 315 120 280 120 Q 245 120 245 130 L 245 152 L 268 162 L 268 205 L 235 215 Z"
+                      fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.8" />
+
+                <!-- Inner curve widening ghost rail when R < 300 -->
+                <g id="svg-widened-rail" opacity="0">
+                  <path d="M 218 152 L 218 130 Q 218 120 253 120 Q 288 120 288 130 L 288 152"
+                        fill="none" stroke="var(--data-4)" stroke-dasharray="4 3" stroke-width="1.5" />
+                  <line x1="245" y1="138" x2="218" y2="138" stroke="var(--data-4)" stroke-width="2" />
+                  <text x="148" y="142" class="svg-label-brass" style="fill: var(--data-4);">poszerzenie e</text>
+                </g>
+
+                <!-- Wheel tread & flange -->
+                <path id="svg-wheel-profile"
+                      d="M 145 25 L 410 25 L 410 105 Q 410 116 392 117 L 260 121 Q 245 122 241 138 Q 237 156 226 156 Q 214 156 211 132 L 207 75 L 145 75 Z"
+                      fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+
+                <!-- Rolling circle reference line -->
+                <line x1="160" y1="120" x2="430" y2="120" stroke="var(--secondary)" stroke-dasharray="5 3" stroke-width="1" />
+                <text x="434" y="124" class="svg-label">okrąg toczny</text>
+
+                <!-- 10 mm below rolling circle line -->
+                <line x1="175" y1="134" x2="365" y2="134" stroke="var(--tertiary)" stroke-dasharray="3 3" stroke-width="1" />
+                <text x="370" y="138" class="svg-label-sky">10 mm poniżej okręgu</text>
+
+                <!-- Clearance highlight (5 mm) -->
+                <line x1="241" y1="134" x2="245" y2="134" stroke="var(--positive)" stroke-width="3" />
+                <line x1="241" y1="134" x2="180" y2="176" stroke="var(--positive)" stroke-width="1" />
+                <text x="68" y="182" class="svg-label-bright" style="fill: var(--positive);">luz obrzeża = 5 mm</text>
+
+                <!-- Point A contact -->
+                <circle cx="277" cy="120" r="5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5" />
+                <text x="287" y="111" class="svg-label-brass">Punkt A</text>
+
+                <!-- Vertical load Q arrow -->
+                <line x1="277" y1="48" x2="277" y2="108" stroke="var(--primary)" stroke-width="2.5" />
+                <polygon points="277,114 271,102 283,102" fill="var(--primary)" />
+                <text x="288" y="68" class="svg-label-brass">Obciążenie pionowe Q</text>
+
+                <!-- Flange label -->
+                <text x="150" y="106" class="svg-label">obrzeże koła</text>
+                <text x="330" y="88" class="svg-label">powierzchnia toczna</text>
+                <text x="334" y="186" class="svg-label-sky">główka szyny</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label">Parametry styku geometrycznego</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Warunki bezpieczeństwa jazdy</h3>
+            <p id="wheel-rail-readout" style="color: var(--on-surface-variant);">
+              Na torze prostym i poziomym, przy osi zestawu prostopadłej do osi podłużnej toru, każde koło styka się z główką szyny w <strong>jednym punkcie A</strong> na powierzchni tocznej, przenosząc obciążenie pionowe <em>Q</em>.
+            </p>
+            <div class="observation-well" style="margin-bottom: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                <span class="coord-label">Promień łuku R</span>
+                <span id="readout-r" class="mono-val" style="color: var(--primary);">400 m</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                <span class="coord-label">Luz nominalny (10 mm poniżej)</span>
+                <span class="mono-val" style="color: var(--positive);">5 mm</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span class="coord-label">Poszerzenie prześwitu e</span>
+                <span id="readout-widening" class="mono-val" style="color: var(--tertiary);">0 mm (brak)</span>
+              </div>
+            </div>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">
+              W łukach o małych promieniach (<strong>R &lt; 300 m</strong>) stosuje się poszerzenie prześwitu toru o wartość <em>e</em> poprzez odsunięcie toku wewnętrznego w kierunku środka łuku, co zapobiega zakleszczeniu obrzeży sztywnego zestawu kołowego.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Anatomia wózka kolejowego i oparcia nadwozia</h3>
+        <p>
+          Wózek skupia w zwartym zespole ramę (ostoję), zestawy kołowe z maźnicami łożyskowymi, stopnie usprężynowania oraz urządzenia hamulcowe. W wagonach towarowych powszechny jest standard <strong>wózka typu Y25</strong> z widłowym prowadzeniem maźnic i podwójnym zestawem sprężyn śrubowych (zewnętrzną i wewnętrzną): wagon próżny spoczywa wyłącznie na sprężynie zewnętrznej, natomiast ładunek dociska sprężynę wewnętrzną, zwiększając sztywność zawieszenia; ruchy tłumią dodatkowo tłumiki cierne.
+        </p>
+        <p>
+          Nowoczesne wózki pasażerskie oraz tramwajowe wykorzystują otwarte ramy z zagłębionymi belkami ostojnicowymi i rurowymi poprzecznicami, łącząc I stopień usprężynowania z <strong>półtoroidalnymi sprężynami powietrznymi</strong> (membranowymi) II stopnia pod belką skrętową oraz układem tłumików hydraulicznych (podłużnych, poprzecznych i pionowych). W niskopodłogowych wózkach tramwajowych stosuje się pierścienie kulowe i układ dźwigni sterujący radialnym ustawianiem się zestawów w łukach (zapewniając przejście o szerokości ok. 730 mm na wysokości 350 mm nad główką szyny).
+        </p>
+
+        <div class="split-grid">
+          <div class="panel">
+            <p class="coord-label">Schemat interaktywny 1B · Kliknij numer elementu</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Budowa i węzły konstrukcyjne wózka</h3>
+
+            <div class="btn-row" role="group" aria-label="Wybór wariantu wózka">
+              <button type="button" class="btn-tab active" id="btn-bogie-y25" onclick="setBogieVariant('y25')">Wózek towarowy (Y25)</button>
+              <button type="button" class="btn-tab" id="btn-bogie-modern" onclick="setBogieVariant('modern')">Wózek pasażerski (pneumatyczny)</button>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 600 290" role="img" aria-label="Schemat boczny wózka kolejowego z punktami interaktywnymi">
+                <!-- Rail line -->
+                <line x1="20" y1="242" x2="580" y2="242" stroke="var(--tertiary)" stroke-width="3" />
+                <line x1="20" y1="248" x2="580" y2="248" stroke="var(--outline)" stroke-width="1.5" />
+
+                <!-- Wheelsets -->
+                <g id="bogie-wheels">
+                  <circle cx="145" cy="190" r="50" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5" />
+                  <circle cx="145" cy="190" r="34" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+                  <circle cx="145" cy="190" r="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+
+                  <circle cx="455" cy="190" r="50" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5" />
+                  <circle cx="455" cy="190" r="34" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+                  <circle cx="455" cy="190" r="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                </g>
+
+                <!-- Bogie frame (ostoja) -->
+                <path d="M 78 135 L 522 135 L 522 162 L 478 162 L 478 195 L 432 195 L 432 162 L 355 162 L 345 182 L 255 182 L 245 162 L 168 162 L 168 195 L 122 195 L 122 162 L 78 162 Z"
+                      fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2" />
+
+                <!-- Primary springs (I stopień) -->
+                <g stroke="var(--primary)" stroke-width="2" fill="none">
+                  <path d="M 105 162 L 118 168 L 105 174 L 118 180 L 105 186" />
+                  <path d="M 173 162 L 186 168 L 173 174 L 186 180 L 173 186" />
+                  <path d="M 415 162 L 428 168 L 415 174 L 428 180 L 415 186" />
+                  <path d="M 483 162 L 496 168 L 483 174 L 496 180 L 483 186" />
+                </g>
+
+                <!-- Bolster / Secondary suspension (II stopień + czop skrętu) -->
+                <g id="bogie-sec-y25">
+                  <rect x="255" y="106" width="90" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2" />
+                  <rect x="285" y="88" width="30" height="22" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="215" y1="126" x2="245" y2="126" stroke="var(--tertiary)" stroke-width="4" />
+                  <line x1="355" y1="126" x2="385" y2="126" stroke="var(--tertiary)" stroke-width="4" />
+                </g>
+                <g id="bogie-sec-modern" opacity="0">
+                  <!-- Air springs -->
+                  <ellipse cx="268" cy="120" rx="22" ry="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="2" />
+                  <ellipse cx="332" cy="120" rx="22" ry="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="2" />
+                  <!-- Bolster beam & hydraulic dampers -->
+                  <rect x="242" y="92" width="116" height="16" rx="3" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.8" />
+                  <line x1="220" y1="138" x2="246" y2="106" stroke="var(--positive)" stroke-width="3" />
+                  <line x1="380" y1="138" x2="354" y2="106" stroke="var(--positive)" stroke-width="3" />
+                </g>
+
+                <!-- Brake shoes / discs -->
+                <rect x="195" y="170" width="10" height="36" rx="2" fill="var(--data-4)" />
+                <rect x="395" y="170" width="10" height="36" rx="2" fill="var(--data-4)" />
+
+                <!-- Body floor outline -->
+                <line x1="60" y1="84" x2="540" y2="84" stroke="var(--outline)" stroke-dasharray="6 4" stroke-width="1.5" />
+                <text x="64" y="74" class="svg-label">nadwozie (pudło wagonu)</text>
+
+                <!-- Interactive Hotspots -->
+                <g class="svg-hotspot active-pin" id="pin-1" onclick="selectBogiePart(1)" onkeydown="handleBogieKey(event, 1)" tabindex="0" role="button" aria-label="1 Rama wózka">
+                  <circle class="pin-ring" cx="300" cy="154" r="13" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                  <text class="pin-num" x="300" y="158" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">1</text>
+                </g>
+                <g class="svg-hotspot" id="pin-2" onclick="selectBogiePart(2)" onkeydown="handleBogieKey(event, 2)" tabindex="0" role="button" aria-label="2 Zestaw kołowy">
+                  <circle class="pin-ring" cx="145" cy="218" r="13" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                  <text class="pin-num" x="145" y="222" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">2</text>
+                </g>
+                <g class="svg-hotspot" id="pin-3" onclick="selectBogiePart(3)" onkeydown="handleBogieKey(event, 3)" tabindex="0" role="button" aria-label="3 Maźnica z łożyskiem">
+                  <circle class="pin-ring" cx="455" cy="190" r="13" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                  <text class="pin-num" x="455" y="194" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">3</text>
+                </g>
+                <g class="svg-hotspot" id="pin-4" onclick="selectBogiePart(4)" onkeydown="handleBogieKey(event, 4)" tabindex="0" role="button" aria-label="4 Usprężynowanie I stopnia">
+                  <circle class="pin-ring" cx="112" cy="172" r="13" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                  <text class="pin-num" x="112" y="176" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">4</text>
+                </g>
+                <g class="svg-hotspot" id="pin-5" onclick="selectBogiePart(5)" onkeydown="handleBogieKey(event, 5)" tabindex="0" role="button" aria-label="5 Czop skrętu i belka skrętowa">
+                  <circle class="pin-ring" cx="300" cy="98" r="13" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                  <text class="pin-num" x="300" y="102" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">5</text>
+                </g>
+                <g class="svg-hotspot" id="pin-6" onclick="selectBogiePart(6)" onkeydown="handleBogieKey(event, 6)" tabindex="0" role="button" aria-label="6 Urządzenia hamulcowe">
+                  <circle class="pin-ring" cx="200" cy="188" r="13" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                  <text class="pin-num" x="200" y="192" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">6</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label" id="bogie-part-code">Element 01 / 06</p>
+            <h3 class="subhead" id="bogie-part-title" style="margin-top: var(--space-xs);">Rama (ostoja) wózka</h3>
+            <p id="bogie-part-desc" style="color: var(--on-surface-variant);">
+              Podstawowa konstrukcja nośna złożona z belek ostojnicowych oraz poprzecznic. Łączy zestawy kołowe i przenosi obciążenia od nadwozia oraz sił napędowych i hamowania.
+            </p>
+            <div class="callout-note brass" style="margin-bottom: var(--space-md);">
+              <p class="coord-label" style="margin-bottom: var(--space-xs);">Wymagania oparcia nadwozia</p>
+              <p style="font-size: 0.9rem; margin: 0; color: var(--on-surface);">
+                Zawieszenie nadwozia na wózkach musi umożliwiać jednocześnie <strong>skręt</strong> (oraz przesuw poprzeczny) w płaszczyźnie poziomej podczas jazdy w łukach oraz <strong>obrót</strong> w płaszczyźnie pionowej podłużnej przy przejeździe przez górki rozrządowe.
+              </p>
+            </div>
+            <p id="bogie-variant-note" style="font-size: 0.9rem; color: var(--tertiary); margin: 0;">
+              Wariant towarowy (Y25): płaski lub kulisty czop skrętowy osadzony w gnieździe poprzecznicy przenosi siły pionowe, a boczne odbijaki lub ślizgi ograniczają przechyły pudła (oparcie niesprężyste).
+            </p>
+          </div>
+        </div>
+
+        <details class="academic-details">
+          <summary>Napęd zestawów kołowych w pojazdach trakcyjnych (przekładnie i sprzęgła)</summary>
+          <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+            W wózkach napędnych silnik trakcyjny opiera się przez ramię wsporcze na czołownicy ramy i jest podwieszony pod środkową poprzecznicą. Moment obrotowy z zębnika na wale silnika przekazywany jest na duże koło zębate ułożyskowane na zewnętrznej tulei stojana (zamknięte w szczelnej osłonie blaszanej), a dalej przez rurowy wał przegubowy i <strong>równobieżne sprzęgła 6-cięgłowe</strong> lub cięgnowe mechanizmy podatne na koła zestawu. W rozwiązaniach uniwersalnych stosuje się również skrzynie przekładniowe umożliwiające na postoju zmianę przełożenia — wyższe dla ciężkich pociągów towarowych, niższe dla pasażerskich.
+          </p>
+        </details>
+      </section>
+
+      <!-- ROZDZIAŁ 3 -->
+      <section class="section-block reveal-section" id="lozyska">
+        <p class="coord-label">Rozdział 03 · Węzły łożyskowe</p>
+        <h2 class="chapter-title">Walcowe łożyska toczne w gniazdach osi i układach napędowych</h2>
+
+        <p>
+          Przeniesienie ciężaru wagonu z ramy wózka na wirujące osie zestawów kołowych realizowane jest w maźnicach za pomocą specjalistycznych <strong>jednorzędowych walcowych łożysk tocznych</strong> (w układach napędowych spotykanych m.in. w wykonaniach <strong>NU</strong>, <strong>NJ</strong> oraz <strong>NUP</strong>).
+        </p>
+
+        <div class="equal-grid">
+          <div class="panel">
+            <p class="coord-label">Konstrukcja koszyków</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Koszyk mosiężny vs poliamidowy</h3>
+            <ul class="academic-list">
+              <li><strong>Koszyk z poliamidu wzmocnionego włóknem szklanym:</strong> stosowany w gniazdach osiowych pojazdów szynowych; wyraźnie poprawia niezawodność i bezpieczeństwo pracy przy wysokich obciążeniach udarowych.</li>
+              <li><strong>Koszyk mosiężny (wersja E):</strong> standard dla jednorzędowych łożysk walcowych NU, NJ i NUP pracujących w kolejowych przekładniach i układach napędowych o podwyższonej temperaturze pracy.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label">Reżim montażowy</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">7 warunków niezawodnej eksploatacji</h3>
+            <ol style="margin: 0; padding-left: var(--space-lg); color: var(--on-surface-variant); font-size: 0.94rem;">
+              <li>Zachowanie ścisłych <strong>tolerancji dopasowania</strong> czopa osi i oprawy.</li>
+              <li>Kontrola <strong>odchyleń kształtu</strong> powierzchni współpracujących.</li>
+              <li>Kontrolowane <strong>nagrzewanie pierścieni wewnętrznych</strong> przed osadzeniem.</li>
+              <li>Czyste, <strong>kwalifikowane miejsce montażu</strong> i demontażu.</li>
+              <li>Obsługa wyłącznie przez <strong>przeszkolonych i wykwalifikowanych pracowników</strong>.</li>
+              <li>Wykorzystanie <strong>dedykowanych przyrządów</strong> montażowych.</li>
+              <li>Rygorystyczne <strong>przestrzeganie procedur</strong> technologicznych.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ 4 -->
+      <section class="section-block reveal-section" id="hamulce">
+        <p class="coord-label">Rozdział 04 · Układy hamulcowe</p>
+        <h2 class="chapter-title">Hamulce w pojazdach szynowych: <em>rozdział ciepła</em> i przyczepność koła</h2>
+
+        <p>
+          We wszystkich pojazdach kolejowych obowiązkowe jest wyposażenie w <strong>samoczynne powietrzne hamulce cierne</strong> (klockowe lub tarczowe) — w wagonach towarowych stanowią one jedyny system hamowania. Współczesne lokomotywy i zespoły trakcyjne uzupełniają je <strong>hamowaniem elektrodynamicznym</strong> (praca prądnicowa silników trakcyjnych), które w tramwajach i metrze pełni funkcję hamulca podstawowego. Dla prędkości jazdy przekraczających <strong>160 km/h</strong> w wagonach osobowych wymagany jest dodatkowy <strong>elektromagnetyczny hamulec szynowy</strong> lub hamulec na <strong>prądy wirowe</strong> (w komunikacji miejskiej hamulce szynowe działają jako hamulce bezpieczeństwa).
+        </p>
+
+        <div class="split-grid">
+          <div class="panel">
+            <p class="coord-label">Schemat interaktywny 2 · Przepływ ciepła i mechanika tarcia</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Porównanie rozwiązań hamulca ciernego</h3>
+
+            <div class="btn-row" role="group" aria-label="Wybór rodzaju hamulca ciernego">
+              <button type="button" class="btn-tab active" id="btn-brk-cast" onclick="selectBrakeType('cast')">Klockowy · Żeliwo</button>
+              <button type="button" class="btn-tab" id="btn-brk-comp" onclick="selectBrakeType('comp')">Klockowy · Kompozyt</button>
+              <button type="button" class="btn-tab" id="btn-brk-disc" onclick="selectBrakeType('disc')">Tarczowy</button>
+              <button type="button" class="btn-tab" id="btn-brk-rail" onclick="selectBrakeType('rail')">Szynowy (EM)</button>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 560 245" role="img" aria-label="Wizualizacja rozdziału ciepła i współpracy ciernej hamulca">
+                <!-- Rail -->
+                <rect x="20" y="205" width="520" height="14" rx="2" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="455" y="232" class="svg-label-sky">główka szyny</text>
+
+                <!-- Wheel -->
+                <circle cx="230" cy="122" r="82" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.5" />
+                <circle cx="230" cy="122" r="56" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+                <circle cx="230" cy="122" r="16" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+
+                <!-- Brake variant layers -->
+                <g id="viz-brk-shoe">
+                  <path d="M 134 90 A 90 90 0 0 0 134 154 L 116 154 L 116 90 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                  <path d="M 326 90 A 90 90 0 0 1 326 154 L 344 154 L 344 90 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                  <!-- Heat arrows -->
+                  <line id="heat-to-shoe" x1="146" y1="122" x2="88" y2="122" stroke="var(--primary)" stroke-width="3" />
+                  <polygon id="heat-to-shoe-arr" points="82,122 94,116 94,128" fill="var(--primary)" />
+                  <text id="lbl-heat-shoe" x="30" y="106" class="svg-label-brass">30–40% ciepła</text>
+                  <text x="30" y="142" class="svg-label">wstawka</text>
+
+                  <line id="heat-to-wheel" x1="154" y1="106" x2="198" y2="106" stroke="var(--data-4)" stroke-width="4" />
+                  <polygon id="heat-to-wheel-arr" points="204,106 192,100 192,112" fill="var(--data-4)" />
+                  <text id="lbl-heat-wheel" x="255" y="76" class="svg-label-bright" style="fill: var(--data-4);">60–70% do koła</text>
+                </g>
+
+                <g id="viz-brk-disc" opacity="0">
+                  <circle cx="230" cy="122" r="46" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 3" />
+                  <rect x="206" y="70" width="48" height="22" rx="3" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5" />
+                  <text x="290" y="84" class="svg-label-brass">zacisk z okładziną</text>
+                  <text x="290" y="124" class="svg-label-sky">pierścienie cierne na tarczy / osi</text>
+                </g>
+
+                <g id="viz-brk-rail" opacity="0">
+                  <rect x="330" y="183" width="140" height="20" rx="3" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="2" />
+                  <line x1="365" y1="155" x2="365" y2="183" stroke="var(--tertiary)" stroke-width="2" />
+                  <line x1="435" y1="155" x2="435" y2="183" stroke="var(--tertiary)" stroke-width="2" />
+                  <text x="335" y="148" class="svg-label-sky">elektromagnes płozy szynowej</text>
+                  <text x="335" y="172" class="svg-label-brass">niezależny od przyczepności koło–szyna</text>
+                </g>
+
+                <!-- Telemetry summary inside SVG -->
+                <text id="svg-brk-status" x="348" y="34" class="svg-label-brass">Wstawka żeliwna: wysoka przyczepność</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label">Charakterystyka eksploatacyjna</p>
+            <h3 class="subhead" id="brk-detail-title" style="margin-top: var(--space-xs);">Hamulec klockowy ze wstawką żeliwną</h3>
+            <p id="brk-detail-body" style="color: var(--on-surface-variant);">
+              Wstawka żeliwna odprowadza około <strong>30–40% ciepła</strong> powstającego przy tarciu, chroniąc wieniec koła przed nadmiernym przegrzaniem. Dobrze oczyszcza powierzchnię toczną koła, utrzymując wysoki współczynnik przyczepności koło–szyna, lecz powoduje większe chropowacenie powierzchni tocznej (wyższy hałas przejazdu, pisk w końcowej fazie hamowania oraz iskrzenie).
+            </p>
+            <div class="chart-box" style="min-height: 220px;">
+              <canvas id="brakeThermalChart" aria-label="Wykres rozdziału ciepła pomiędzy wstawkę a koło"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ 5 -->
+      <section class="section-block reveal-section" id="zderzaki">
+        <p class="coord-label">Rozdział 05 · Urządzenia zderzne</p>
+        <h2 class="chapter-title">Zderzaki tulejowe i pochłanianie energii według <em>EN 15551</em></h2>
+
+        <p>
+          Historyczne <strong>zderzaki trzonowe</strong> (wyposażone w sprężynę taśmową stożkową) zostały wycofane po II wojnie światowej, gdyż nie zapewniały wystarczającej wytrzymałości przy rosnących prędkościach i masach składów. Zastąpiła je konstrukcja <strong>zderzaka tulejowego</strong> o wysokiej odporności na zginanie i wyboczenie, zbudowana z czterech zasadniczych elementów zewnętrznych oraz wewnętrznego układu amortyzującego.
+        </p>
+
+        <div class="split-grid">
+          <div class="panel">
+            <p class="coord-label">Schemat interaktywny 3 · Przekrój i test skoku roboczego</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Konstrukcja zderzaka tulejowego</h3>
+
+            <div class="control-row" style="margin-bottom: var(--space-md);">
+              <div class="control-group" style="flex: 1 1 210px;">
+                <label for="slider-buffer-stroke">Ugięcie / skok zderzaka [mm] (norma EN 15551: 105 mm)</label>
+                <input type="range" id="slider-buffer-stroke" min="0" max="105" step="1" value="18" oninput="updateBufferSvg(this.value)">
+              </div>
+              <div class="control-group" style="flex: 1 1 200px;">
+                <label for="select-buffer-absorber">Element amortyzujący</label>
+                <select id="select-buffer-absorber" onchange="updateBufferAbsorber(this.value)">
+                  <option value="rubber">Pierścienie gumowe (elastomer)</option>
+                  <option value="hydropneu">Hydrauliczno-pneumatyczny (olej + gaz)</option>
+                  <option value="hydromech">Hydrauliczno-mechaniczny (olej + sprężyna)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 580 230" role="img" aria-label="Przekrój zderzaka tulejowego z czterema elementami głównymi i amortyzatorem">
+                <!-- Headstock (czołownica) -->
+                <rect x="28" y="30" width="18" height="170" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="16" y="22" class="svg-label">czołownica</text>
+
+                <!-- 1. Płyta zderzakowa -->
+                <rect x="46" y="42" width="16" height="146" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                <circle cx="54" cy="56" r="3" fill="var(--on-surface)" />
+                <circle cx="54" cy="174" r="3" fill="var(--on-surface)" />
+
+                <!-- 2. Pochwa zderzakowa (outer cylinder) -->
+                <path d="M 62 65 L 280 65 L 280 82 L 76 82 L 76 148 L 280 148 L 280 165 L 62 165 Z"
+                      fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2" />
+
+                <!-- Moving assembly group (3. Tuleja + 4. Tarcza + Absorber) -->
+                <g id="svg-buffer-piston" transform="translate(0, 0)">
+                  <!-- 3. Tuleja (inner sliding cylinder) -->
+                  <rect x="195" y="84" width="235" height="62" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+
+                  <!-- Absorber inside -->
+                  <g id="svg-absorber-rubber">
+                    <rect x="86" y="92" width="18" height="46" rx="4" fill="var(--data-4)" />
+                    <rect x="108" y="92" width="18" height="46" rx="4" fill="var(--data-4)" />
+                    <rect x="130" y="92" width="18" height="46" rx="4" fill="var(--data-4)" />
+                    <rect x="152" y="92" width="18" height="46" rx="4" fill="var(--data-4)" />
+                    <rect x="174" y="92" width="18" height="46" rx="4" fill="var(--data-4)" />
+                  </g>
+                  <g id="svg-absorber-hydropneu" opacity="0">
+                    <rect x="84" y="90" width="108" height="50" rx="4" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+                    <rect x="88" y="94" width="44" height="42" fill="var(--primary-container)" />
+                    <text x="93" y="119" class="svg-label-brass">GAZ</text>
+                    <text x="142" y="119" class="svg-label-sky">OLEJ</text>
+                  </g>
+                  <g id="svg-absorber-hydromech" opacity="0">
+                    <rect x="84" y="90" width="108" height="50" rx="4" fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1.5" />
+                    <path d="M 90 100 L 102 128 L 114 100 L 126 128 L 138 100 L 150 128" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <text x="156" y="119" class="svg-label-sky">OLEJ</text>
+                  </g>
+
+                  <!-- 4. Tarcza zderzakowa (spherical cap) -->
+                  <path d="M 430 48 L 444 48 Q 470 115 444 182 L 430 182 Z"
+                        fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.2" />
+                </g>
+
+                <!-- Dimension annotations -->
+                <text x="50" y="206" class="svg-label-brass">1 Płyta</text>
+                <text x="145" y="54" class="svg-label-sky">2 Pochwa (walec wydrążony)</text>
+                <text x="295" y="119" class="svg-label-bright">3 Tuleja</text>
+                <text x="478" y="110" class="svg-label-brass">4 Tarcza</text>
+                <text x="478" y="126" class="svg-label">(wycinek kuli)</text>
+                <text id="svg-stroke-readout" x="305" y="206" class="svg-label-bright">Ugięcie robocze: 18 / 105 mm</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label">Elementy składowe i amortyzacja</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Budowa i zasada tłumienia</h3>
+            <ul class="academic-list">
+              <li><strong>1. Płyta zderzakowa:</strong> łączy się z pochwą lub tuleją i za pomocą znormalizowanych otworów przykręcana jest do czołownicy pojazdu.</li>
+              <li><strong>2–3. Pochwa i tuleja zderzakowa:</strong> współosiowe wydrążone walce przenoszące siły ściskające bez wyboczenia.</li>
+              <li><strong>4. Tarcza zderzakowa:</strong> ma kształt wycinka powierzchni kuli o znormalizowanym promieniu; tarcze sąsiednich wagonów pozostają w stałym kontakcie, ślizgając się wzajemnie w łukach.</li>
+            </ul>
+            <div class="observation-well" id="buffer-absorber-desc">
+              <p class="coord-label" style="margin-bottom: var(--space-xs);">Wybrany amortyzator</p>
+              <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+                <strong>Pierścienie gumowe:</strong> pakiet odkształcalnych pierścieni elastomerowych wewnątrz tulei pochłania energię ściskania oraz tłumi drgania wzdłużne w układzie cięgłowo-zderznym.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ 6 -->
+      <section class="section-block reveal-section" id="oznaczenia">
+        <p class="coord-label">Rozdział 06 · Identyfikacja taboru i statystyka</p>
+        <h2 class="chapter-title">Oznaczenia literowe, numer <em>EVN</em> i klasyfikacja wagonów</h2>
+
+        <p>
+          Zgodnie z przepisami dotyczącymi oznakowania pojazdów kolejowych (nieobejmującymi taboru metra poza tablicami kierunkowymi), każdy wagon otrzymuje dwunastocyfrowy europejski numer pojazdu (<strong>EVN</strong>) oraz uzupełniające <strong>oznaczenie literowe</strong> charakterystyki technicznej:
+        </p>
+
+        <ul class="academic-list">
+          <li><strong>Wagony pasażerskie:</strong> wielkie i małe litery <strong>serii</strong> określające rodzaj i przeznaczenie (np. <em>A</em> — 1. klasa z siedzeniami, <em>B</em> — 2. klasa, <em>AB</em> — łączony, <em>WL</em> — sypialny), <strong>liczba przedziałów w indeksie górnym</strong> (nie dotyczy m.in. wagonów restauracyjnych, pocztowych, bagażowych, służbowych/specjalnych oraz do przewozu samochodów) oraz małe litery <strong>indeksu</strong> określające cechy konstrukcyjno-eksploatacyjne. W numerze EVN <strong>grupa 4 (cyfry 7 i 8)</strong> koduje dopuszczalną prędkość eksploatacyjną oraz wielkość i rodzaj wysokiego napięcia zasilania.</li>
+          <li><strong>Wagony towarowe:</strong> wielka litera <strong>serii</strong> (odpowiadająca <strong>5. cyfrze numeru EVN</strong>) oraz małe litery <strong>indeksu</strong> precyzujące konstrukcję i przeznaczenie. Dodatkowo na ścianach bocznych nanosi się klasę linii kolejowej (dopuszczalny nacisk na oś i metr bieżący przy 100 lub 120 km/h), tabelę ograniczeń ładowności, masę własną, ładowność, pojemność lub powierzchnię ładunkową, długość ze zderzakami, rozstaw czopów skrętu i ewentualny zakaz przetaczania przez górki rozrządowe.</li>
+        </ul>
+
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <p class="coord-label">Schemat interaktywny 4 · Dekoder oznaczeń UIC / EVN</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Wybierz kategorię z tabeli poniżej lub gotowy przykład taboru</h3>
+
+          <div class="btn-row" role="group" aria-label="Przykładowe identyfikatory wagonów">
+            <button type="button" class="btn-tab active" onclick="loadWagonPreset('E')">E · Węglarka (5)</button>
+            <button type="button" class="btn-tab" onclick="loadWagonPreset('G')">G · Kryty (1)</button>
+            <button type="button" class="btn-tab" onclick="loadWagonPreset('I')">I · Chłodnia (8)</button>
+            <button type="button" class="btn-tab" onclick="loadWagonPreset('S')">S · Platforma specjalna (4)</button>
+            <button type="button" class="btn-tab" onclick="loadWagonPreset('Z')">Z · Cysterna (7)</button>
+            <button type="button" class="btn-tab" onclick="loadWagonPreset('PAX')">A⁹ · Pasażerski 1. kl.</button>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 0;">
+            <div>
+              <div class="observation-well">
+                <p class="coord-label" style="margin-bottom: var(--space-xs);">Struktura 12-cyfrowego numeru EVN</p>
+                <div class="evn-digits" id="evn-digits-box" aria-live="polite"></div>
+                <p id="evn-series-badge" style="margin: var(--space-sm) 0 0 0; font-family: var(--font-label); color: var(--primary);"></p>
+              </div>
+              <div class="svg-frame" style="margin-top: var(--space-md);">
+                <svg viewBox="0 0 560 155" role="img" aria-label="Sylwetka wybranego wagonu kolejowego z naniesionym kodem">
+                  <line x1="20" y1="132" x2="540" y2="132" stroke="var(--tertiary)" stroke-width="2" />
+                  <!-- Bogies -->
+                  <circle cx="115" cy="120" r="11" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+                  <circle cx="155" cy="120" r="11" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+                  <circle cx="405" cy="120" r="11" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+                  <circle cx="445" cy="120" r="11" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+                  <!-- Buffers -->
+                  <rect x="44" y="100" width="16" height="8" fill="var(--primary)" />
+                  <rect x="500" y="100" width="16" height="8" fill="var(--primary)" />
+                  <!-- Dynamic body -->
+                  <g id="svg-wagon-silhouette"></g>
+                  <text id="svg-wagon-stencil" x="280" y="76" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--primary)"></text>
+                  <text id="svg-wagon-sub" x="280" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)"></text>
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <p class="coord-label">Rozszyfrowanie techniczne</p>
+              <h4 id="evn-title" style="font-family: var(--font-headline); font-size: 1.35rem; margin: var(--space-xs) 0;">Wagon węglarka normalnej budowy (seria E)</h4>
+              <p id="evn-desc" style="color: var(--on-surface-variant); font-size: 0.94rem;">
+                Nadwozie w kształcie otwartej skrzyni z drzwiami w ścianach bocznych (i niekiedy odchylnymi ścianami czołowymi). Przeznaczony do materiałów sypkich (węgiel, ruda, żwir), ziemiopłodów i maszyn.
+              </p>
+              <div class="callout-note">
+                <p class="coord-label" style="margin-bottom: var(--space-xs);">Znaczenie grup cyfrowych EVN</p>
+                <p id="evn-groups-note" style="font-size: 0.88rem; margin: 0; color: var(--on-surface);">
+                  Cyfra <strong>5</strong> na piątej pozycji numeru EVN jednoznacznie identyfikuje kategorię <strong>E</strong>. Grupa 5 (cyfry 9–11) to numer seryjny 001–999, a cyfra 12 stanowi sumę kontrolną.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Tabela kategorii wagonów towarowych (kliknij wiersz, aby wczytać w dekoderze)</h3>
+        <div class="table-wrap">
+          <table class="data-table" id="wagon-cat-table">
+            <thead>
+              <tr>
+                <th>Seria</th>
+                <th>5. cyfra EVN</th>
+                <th>Kategoria normatywna</th>
+                <th>Konstrukcja przegubowa / wieloczłonowa</th>
+                <th>Typowe przeznaczenie ładunkowe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="clickable-row selected-row" data-cat="E" onclick="loadWagonPreset('E')">
+                <td class="mono-val" style="color: var(--primary);">E</td>
+                <td class="num-cell">5</td>
+                <td>Wagon węglarka normalnej budowy</td>
+                <td><span class="badge">Standardowy</span></td>
+                <td>Węgiel, ruda, żwir, ziemiopłody, maszyny</td>
+              </tr>
+              <tr class="clickable-row" data-cat="F" onclick="loadWagonPreset('F')">
+                <td class="mono-val" style="color: var(--primary);">F</td>
+                <td class="num-cell">6</td>
+                <td>Wagon węglarka specjalnej budowy</td>
+                <td><span class="badge badge-brass">Również F (6)</span></td>
+                <td>Otwarta skrzynia z wyładunkiem grawitacyjnym</td>
+              </tr>
+              <tr class="clickable-row" data-cat="G" onclick="loadWagonPreset('G')">
+                <td class="mono-val" style="color: var(--primary);">G</td>
+                <td class="num-cell">1</td>
+                <td>Wagon kryty normalnej budowy</td>
+                <td><span class="badge">Standardowy</span></td>
+                <td>Ładunki wrażliwe na pogodę, drobnica, palety</td>
+              </tr>
+              <tr class="clickable-row" data-cat="H" onclick="loadWagonPreset('H')">
+                <td class="mono-val" style="color: var(--primary);">H</td>
+                <td class="num-cell">2</td>
+                <td>Wagon kryty specjalnej budowy</td>
+                <td><span class="badge badge-brass">Również H (2)</span></td>
+                <td>Zamknięte pudło z przegrodami wewnętrznymi</td>
+              </tr>
+              <tr class="clickable-row" data-cat="I" onclick="loadWagonPreset('I')">
+                <td class="mono-val" style="color: var(--primary);">I</td>
+                <td class="num-cell">8</td>
+                <td>Wagon chłodnia</td>
+                <td><span class="badge badge-brass">Również I (8)</span></td>
+                <td>Produkty łatwo psujące się (izolacja + chłodzenie)</td>
+              </tr>
+              <tr class="clickable-row" data-cat="K" onclick="loadWagonPreset('K')">
+                <td class="mono-val" style="color: var(--primary);">K</td>
+                <td class="num-cell">3</td>
+                <td>Wagon platforma 2-osiowa normalnej budowy</td>
+                <td><span class="badge">Standardowy</span></td>
+                <td>Dłużyca, rury, profile hutnicze, drewno, palety</td>
+              </tr>
+              <tr class="clickable-row" data-cat="L" onclick="loadWagonPreset('L')">
+                <td class="mono-val" style="color: var(--primary);">L</td>
+                <td class="num-cell">4</td>
+                <td>Wagon platforma 2-osiowa specjalnej budowy</td>
+                <td><span class="badge badge-brass">L – oddzielne osie (4)</span></td>
+                <td>Kontenery, pojazdy, szyny kolejowe</td>
+              </tr>
+              <tr class="clickable-row" data-cat="O" onclick="loadWagonPreset('O')">
+                <td class="mono-val" style="color: var(--primary);">O</td>
+                <td class="num-cell">3</td>
+                <td>Wagon węglarko-platforma normalnej budowy</td>
+                <td><span class="badge">Standardowy</span></td>
+                <td>Ładunki łączone wymagające burt lub kłonic</td>
+              </tr>
+              <tr class="clickable-row" data-cat="R" onclick="loadWagonPreset('R')">
+                <td class="mono-val" style="color: var(--primary);">R</td>
+                <td class="num-cell">3</td>
+                <td>Wagon platforma na wózkach normalnej budowy</td>
+                <td><span class="badge">Standardowy</span></td>
+                <td>Ciężkie dłużyce, wyroby stalowe, maszyny</td>
+              </tr>
+              <tr class="clickable-row" data-cat="S" onclick="loadWagonPreset('S')">
+                <td class="mono-val" style="color: var(--primary);">S</td>
+                <td class="num-cell">4</td>
+                <td>Wagon platforma na wózkach specjalnej budowy</td>
+                <td><span class="badge badge-brass">Również S (4)</span></td>
+                <td>Kontenery intermodalne, szyny, pojazdy</td>
+              </tr>
+              <tr class="clickable-row" data-cat="T" onclick="loadWagonPreset('T')">
+                <td class="mono-val" style="color: var(--primary);">T</td>
+                <td class="num-cell">0</td>
+                <td>Wagon z otwieranym dachem</td>
+                <td><span class="badge badge-brass">Również T (0)</span></td>
+                <td>Ładunki sypkie i kręgi blach chronione przed opadami</td>
+              </tr>
+              <tr class="clickable-row" data-cat="U" onclick="loadWagonPreset('U')">
+                <td class="mono-val" style="color: var(--primary);">U</td>
+                <td class="num-cell">9</td>
+                <td>Wagon specjalny (inny niż F, H, L, S lub Z)</td>
+                <td><span class="badge badge-brass">Również U (9)</span></td>
+                <td>Zbiorniki sypkich, ładunki o przekroczonej skrajni</td>
+              </tr>
+              <tr class="clickable-row" data-cat="Z" onclick="loadWagonPreset('Z')">
+                <td class="mono-val" style="color: var(--primary);">Z</td>
+                <td class="num-cell">7</td>
+                <td>Wagon cysterna</td>
+                <td><span class="badge badge-brass">Również Z (7)</span></td>
+                <td>Paliwa, chemikalia, płynna siarka, skroplone gazy</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <p class="coord-label">Struktura zespołów trakcyjnych · Dane eksploatacyjne 2018–2019</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Wykorzystanie i średni wiek elektrycznych (EZT) oraz spalinowych (SZT) zespołów trakcyjnych</h3>
+          <p style="color: var(--on-surface-variant);">
+            W przewozach pasażerskich wyraźnie dominują zespoły trakcyjne: w latach 2010–2019 wyprodukowano dla krajowych przewoźników <strong>418 EZT</strong> oraz <strong>88 SZT</strong> (ponad 36% całego parku zespołów trakcyjnych). Starsze składy spalinowe zastąpiono młodszymi seriami (średni wiek SZT to ok. 12 lat wobec ok. 25 lat dla EZT).
+          </p>
+          <div class="equal-grid" style="margin-bottom: 0;">
+            <div class="observation-well">
+              <p class="coord-label" style="margin-bottom: var(--space-xs);">Wykorzystanie taboru [%]</p>
+              <div class="chart-box">
+                <canvas id="fleetUtilChart" aria-label="Wykres wykorzystania EZT i SZT w latach 2018–2019"></canvas>
+              </div>
+            </div>
+            <div class="observation-well">
+              <p class="coord-label" style="margin-bottom: var(--space-xs);">Średni wiek pojazdów [lata]</p>
+              <div class="chart-box">
+                <canvas id="fleetAgeChart" aria-label="Wykres średniego wieku EZT i SZT w latach 2018–2019"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CZĘŚĆ II: ŚRODKI TRANSPORTU WODNEGO
+      ========================================================== -->
+      <div class="part-banner" id="czesc-woda">
+        <p class="deck-brass">Część II · Środki transportu wodnego (morskiego i śródlądowego)</p>
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          Taksonomia jednostek pływających, specyfika dróg wodnych i nawigacji przy małych głębokościach, geometria kadłuba oraz precyzyjne rozróżnienie parametrów masowych, kubaturowych i nawigacyjnych.
+        </p>
+      </div>
+
+      <!-- ROZDZIAŁ 7 -->
+      <section class="section-block reveal-section" id="transport-wodny">
+        <p class="coord-label">Rozdział 07 · Struktura żeglugi</p>
+        <h2 class="chapter-title">Siedem gałęzi transportu wodnego i kryteria klasyfikacji jednostek</h2>
+
+        <p>
+          <strong>Transport morski</strong> obejmuje zarobkowy przewóz osób i towarów przez morza i oceany za pomocą statków handlowych — stanowi główny filar światowej wymiany towarowej (ropa naftowa, gaz ziemny, ładunki masowe i kontenery). W pełnym ujęciu transport wodny dzieli się na siedem wyspecjalizowanych rodzajów:
+        </p>
+
+        <div class="card-grid">
+          <div class="panel-compact">
+            <span class="badge badge-brass">1. Morski</span>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">Przewóz osób i towarów statkami przez morza i oceany w relacjach międzynarodowych i międzykontynentalnych.</p>
+          </div>
+          <div class="panel-compact">
+            <span class="badge">2. Śródlądowy</span>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">Żegluga po drogach wodnych wewnątrz lądu: rzekach, jeziorach, kanałach i zbiornikach wodnych.</p>
+          </div>
+          <div class="panel-compact">
+            <span class="badge">3. Przybrzeżny</span>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">Przewozy wzdłuż wybrzeży morskich pomiędzy sąsiednimi portami i miejscowościami nadmorskimi.</p>
+          </div>
+          <div class="panel-compact">
+            <span class="badge badge-mint">4. Promowy</span>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">Regularna obsługa przepraw z pasażerami, pojazdami i ładunkami (na morzu oraz na rzekach: promy na linie i z napędem własnym).</p>
+          </div>
+          <div class="panel-compact">
+            <span class="badge badge-brass">5. Kontenerowy</span>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">Przewóz znormalizowanych kontenerów (nie tylko 20- i 40-stopowych) na statkach z prowadnicami komórkowymi.</p>
+          </div>
+          <div class="panel-compact">
+            <span class="badge">6. Wycieczkowy</span>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">Przewóz pasażerów w celach turystycznych i rekreacyjnych na statkach wycieczkowych i łodziach.</p>
+          </div>
+          <div class="panel-compact">
+            <span class="badge badge-coral">7. Samochodowo-wodny</span>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">Specjalistyczny transport pojazdów kołowych drogą morską lub śródlądową (samochodowce PCC/PCTC).</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Trzy grupy kryteriów podziału statków</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kryterium środowiskowe</th>
+                <th>Kryterium konstrukcyjne</th>
+                <th>Kryterium funkcjonalne (przeznaczenie)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <ul class="academic-list" style="margin: 0; padding-left: var(--space-md);">
+                    <li>Statki morskie</li>
+                    <li>Statki morsko-śródlądowe</li>
+                    <li>Statki śródlądowe</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul class="academic-list" style="margin: 0; padding-left: var(--space-md);">
+                    <li>Liczba kadłubów</li>
+                    <li>Rodzaj wyporności</li>
+                    <li>Rodzaj napędu (od wioseł, tyczek, tratw spławianych z prądem i żagli po napęd mechaniczny)</li>
+                    <li>Typ pędnika i materiał konstrukcyjny</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul class="academic-list" style="margin: 0; padding-left: var(--space-md);">
+                    <li>Statki pasażerskie i towarowe</li>
+                    <li>Statki rybackie (trawler, kuter, koszarka)</li>
+                    <li>Statki specjalne i pomocnicze</li>
+                    <li>Okręty wojenne</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ 8 -->
+      <section class="section-block reveal-section" id="klasyfikacja-statkow">
+        <p class="coord-label">Rozdział 08 · Taksonomia floty</p>
+        <h2 class="chapter-title">Flota morska vs <em>tabor śródlądowy</em> — klasyfikacja funkcjonalna</h2>
+
+        <p>
+          W żegludze morskiej statki towarowe podlegają głębokiej specjalizacji konstrukcyjnej (drobnicowce, rorowce, masowce, zbiornikowce i jednostki hybrydowe takie jak <strong>Con-Ro</strong>). W żegludze śródlądowej brak tak wąskiej segmentacji handlowej — tabor dzieli się przejrzyście na trzy grupy: <strong>flotę towarową</strong> (m.in. barki motorowe, pontony bez własnego napędu, szalandy), <strong>flotę pomocniczą</strong> (pchacze, holowniki, promy, lodołamacze) oraz <strong>jednostki techniczne</strong> (pogłębiarki, refuelry, dźwigi pływające).
+        </p>
+
+        <div class="panel">
+          <p class="coord-label">Przeglądarka taksonomii floty · Filtruj według akwenu i przeznaczenia</p>
+          <div class="btn-row" role="group" aria-label="Filtr typów statków">
+            <button type="button" class="btn-tab active" onclick="filterVessels('all', this)">Wszystkie jednostki</button>
+            <button type="button" class="btn-tab" onclick="filterVessels('morskie-towar', this)">Morskie towarowe</button>
+            <button type="button" class="btn-tab" onclick="filterVessels('srodl-towar', this)">Śródlądowe towarowe</button>
+            <button type="button" class="btn-tab" onclick="filterVessels('pomoc-tech', this)">Pomocnicze i techniczne</button>
+            <button type="button" class="btn-tab" onclick="filterVessels('rybackie', this)">Rybackie (rozróżnienie)</button>
+          </div>
+
+          <div class="card-grid" id="vessel-cards-grid" style="margin-bottom: 0;">
+            <article class="vessel-card" data-group="morskie-towar">
+              <span class="badge badge-brass">Morskie · Drobnicowce</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Kontenerowiec (Cellular)</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Przeznaczony wyłącznie do przewozu kontenerów w ładowniach z prowadnicami komórkowymi oraz na pokładzie.</p>
+            </article>
+            <article class="vessel-card" data-group="morskie-towar">
+              <span class="badge badge-brass">Morskie · Hybryda</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Con-Ro (Container Ro-Ro)</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Jednostka łącząca cechy kontenerowca i statku ro-ro: jednocześnie przewozi kontenery oraz ładunki toczne wtaczane po rampie.</p>
+            </article>
+            <article class="vessel-card" data-group="morskie-towar">
+              <span class="badge badge-brass">Morskie · Rorowce</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Samochodowiec (PCC / PCTC) &amp; Promowiec</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Samochodowiec służy wyłącznie do przewozu pojazdów kołowych; promowiec obsługuje ładunki toczne, kolejowe lub pasażerów.</p>
+            </article>
+            <article class="vessel-card" data-group="morskie-towar">
+              <span class="badge badge-brass">Morskie · Drobnicowce</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Chłodniowiec &amp; Semikontenerowiec</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Przystosowane odpowiednio do ładunków wymagających kontrolowanej temperatury oraz jednoczesnego przewozu drobnicy i kontenerów.</p>
+            </article>
+            <article class="vessel-card" data-group="morskie-towar">
+              <span class="badge badge-brass">Morskie · Masowce i zbiornikowce</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Rudowęglowiec, Tankowiec, Chemikaliowiec, Gazowiec</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Przewóz ładunków masowych suchych (rudy, węgiel) oraz płynnych i gazowych (ropa, chemikalia, skroplony gaz).</p>
+            </article>
+            <article class="vessel-card" data-group="srodl-towar">
+              <span class="badge">Śródlądowe · Towarowe</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Barka motorowa, pchana i holowana</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Podstawowe jednostki przewozowe rzek i kanałów (uniwersalne, masowe, kontenerowe, zbiornikowe, pchane czołowe).</p>
+            </article>
+            <article class="vessel-card" data-group="srodl-towar">
+              <span class="badge">Śródlądowe · Towarowe</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Ponton</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Płaskodenna jednostka bez własnego napędu do przewozu ładunków (często ponadgabarytowych lub masowych na pokładzie).</p>
+            </article>
+            <article class="vessel-card" data-group="srodl-towar">
+              <span class="badge">Śródlądowe · Towarowe / Portowe</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Szalanda</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Jednostka towarowa (często z otwieranym dnem lub burtami) służąca do transportu urobku z pogłębiarek, piasku lub kamieni.</p>
+            </article>
+            <article class="vessel-card" data-group="pomoc-tech">
+              <span class="badge badge-mint">Pomocnicze i techniczne</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Pchacz, Holownik, Lodołamacz</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Pchacze i holowniki (trasowe/portowe) tworzą zestawy transportowe; lodołamacze (czołowe i liniowe) kruszą pokrywę lodową.</p>
+            </article>
+            <article class="vessel-card" data-group="pomoc-tech">
+              <span class="badge badge-mint">Techniczne</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Dźwig pływający &amp; Tabor pogłębiarski</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Jednostki przeładunkowe oraz pogłębiarki (refulery ssące, chwytakowe, frezujące), kotwiarki, statki hydrograficzne i warsztaty.</p>
+            </article>
+            <article class="vessel-card" data-group="rybackie">
+              <span class="badge badge-coral">Rybackie (nie towarowe)</span>
+              <h4 style="margin: var(--space-xs) 0 0 0;">Trawler, Kuter, Koszarka</h4>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Jednostki połowowe: trawler łowi włokiem ciągniętym po dnie lub w toni, koszarka za pomocą koszy (np. węgorze, kraby).</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ 9 -->
+      <section class="section-block reveal-section" id="geometria-statku">
+        <p class="coord-label">Rozdział 09 · Geometria kadłuba i warunki żeglugowe</p>
+        <h2 class="chapter-title">Wymiary główne, <em>zanurzenie T</em> vs głębokość konstrukcyjna D oraz UKC</h2>
+
+        <p>
+          Dla projektowania infrastruktury portowej oraz bezpiecznej eksploatacji dróg wodnych kluczowa jest podwodna bryła kadłuba. Podstawowe wymiary główne statku to: <strong>długość</strong> (całkowita i między pionami), <strong>szerokość (<em>B</em>)</strong> mierzona w najszerszym miejscu (zazwyczaj na środokręciu) oraz parametry pionowe — <strong>zanurzenie (<em>T</em> lub <em>d</em>, ang. <em>draft</em>)</strong> i <strong>głębokość konstrukcyjna / wysokość boczna (<em>D</em> lub <em>H</em>, ang. <em>depth</em>)</strong>.
+        </p>
+
+        <div class="callout-note brass">
+          <p class="coord-label" style="margin-bottom: var(--space-xs);">Pułapka terminologiczna w dokumentacji</p>
+          <p style="margin: 0; font-size: 0.94rem;">
+            Symbol <strong>D</strong> w kartach katalogowych bywa stosowany niejednoznacznie: może oznaczać głębokość konstrukcyjną (<em>depth</em> — od stępki do pokładu głównego), wyporność (<em>displacement</em>), a niekiedy nawet zanurzenie (<em>draft</em>). Zanurzenie bezpieczne pod ładunkiem (<em>draft</em> do letniej linii ładunkowej) musi być mniejsze od głębokości konstrukcyjnej <em>D</em> — statek zanurzony aż po pokład główny traci zapas pływalności (wolną burtę) i zdolność przetrwania na fali oraz wietrze.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <p class="coord-label">Schemat interaktywny 5 · Symulator zanurzenia i UKC</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Kontrola bezpiecznej głębokości akwenu</h3>
+
+            <div class="control-row" style="margin-bottom: var(--space-md);">
+              <div class="control-group" style="flex: 1 1 170px;">
+                <label for="select-ship-type">Typ pokładu głównego</label>
+                <select id="select-ship-type" onchange="updateHullGeometry()">
+                  <option value="tanker">Zbiornikowiec / Masowiec (D = 16,5 m)</option>
+                  <option value="roro">Statek Ro-Ro (niski pokład główny, D = 9,2 m)</option>
+                  <option value="barge">Barka śródlądowa kl. II (D = 2,6 m)</option>
+                </select>
+              </div>
+              <div class="control-group" style="flex: 1 1 160px;">
+                <label for="slider-ship-t">Zanurzenie T [m]: <span id="lbl-ship-t" class="mono-val" style="color: var(--primary);">11.5</span></label>
+                <input type="range" id="slider-ship-t" min="1.0" max="15.0" step="0.1" value="11.5" oninput="updateHullGeometry()">
+              </div>
+              <div class="control-group" style="flex: 1 1 160px;">
+                <label for="slider-water-depth">Głębokość akwenu [m]: <span id="lbl-water-depth" class="mono-val" style="color: var(--tertiary);">13.0</span></label>
+                <input type="range" id="slider-water-depth" min="1.5" max="18.0" step="0.1" value="13.0" oninput="updateHullGeometry()">
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 580 290" role="img" aria-label="Przekrój kadłuba pokazujący zanurzenie T, głębokość konstrukcyjną D oraz zapas wody pod stępką UKC">
+                <!-- Air & Water background -->
+                <rect id="hull-water-rect" x="20" y="135" width="540" height="115" fill="var(--sky-tint)" />
+                <line id="hull-waterline" x1="20" y1="135" x2="560" y2="135" stroke="var(--tertiary)" stroke-width="2" />
+                <text id="hull-wl-text" x="30" y="128" class="svg-label-sky">wodnica pływania</text>
+
+                <!-- Seabed / riverbed -->
+                <rect id="hull-seabed-rect" x="20" y="250" width="540" height="24" fill="var(--surface-container-high)" />
+                <line id="hull-seabed-line" x1="20" y1="250" x2="560" y2="250" stroke="var(--data-4)" stroke-width="2.5" />
+                <text id="hull-seabed-text" x="30" y="266" class="svg-label">dno akwenu</text>
+
+                <!-- Midship hull cross-section -->
+                <g id="hull-cross-section">
+                  <!-- Superstructure -->
+                  <rect x="245" y="42" width="90" height="36" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                  <line x1="290" y1="18" x2="290" y2="42" stroke="var(--outline)" stroke-width="2" />
+                  <!-- Main hull -->
+                  <path id="hull-body-path" d="M 195 78 L 385 78 L 385 186 Q 385 205 365 205 L 215 205 Q 195 205 195 186 Z"
+                        fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.2" />
+                  <!-- Main deck line -->
+                  <line id="hull-maindeck-line" x1="182" y1="78" x2="398" y2="78" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 3" />
+                  <text id="hull-maindeck-lbl" x="404" y="82" class="svg-label-brass">pokład główny (D)</text>
+                </g>
+
+                <!-- Dimension lines: B (breadth) -->
+                <line x1="195" y1="26" x2="385" y2="26" stroke="var(--on-surface-variant)" stroke-width="1.2" />
+                <line x1="195" y1="20" x2="195" y2="72" stroke="var(--outline-variant)" stroke-dasharray="2 2" />
+                <line x1="385" y1="20" x2="385" y2="72" stroke="var(--outline-variant)" stroke-dasharray="2 2" />
+                <text x="290" y="21" text-anchor="middle" class="svg-label-bright">Szerokość B</text>
+
+                <!-- Dimension lines: D (depth) -->
+                <line x1="168" y1="78" x2="168" y2="205" stroke="var(--primary)" stroke-width="1.5" />
+                <text id="hull-dim-d" x="116" y="146" class="svg-label-brass">D = 16,5 m</text>
+
+                <!-- Dimension lines: T (draft) -->
+                <line id="hull-dim-t-line" x1="418" y1="135" x2="418" y2="205" stroke="var(--tertiary)" stroke-width="2" />
+                <text id="hull-dim-t-lbl" x="426" y="174" class="svg-label-sky">Zanurzenie T</text>
+
+                <!-- Dimension lines: UKC -->
+                <line id="hull-dim-ukc-line" x1="290" y1="205" x2="290" y2="250" stroke="var(--positive)" stroke-width="3" />
+                <text id="hull-dim-ukc-lbl" x="302" y="232" class="svg-label-bright" style="fill: var(--positive);">UKC = 1,50 m</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="coord-label">Ocena bezpieczeństwa nawigacyjnego</p>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Zapas wody pod stępką (UKC) i klasy dróg wodnych</h3>
+            <div class="observation-well" style="margin-bottom: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                <span class="coord-label">Zapas pod stępką (UKC)</span>
+                <span id="ukc-val-readout" class="mono-val" style="color: var(--positive);">1,50 m</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                <span class="coord-label">Wolna burta (D − T)</span>
+                <span id="freeboard-val-readout" class="mono-val" style="color: var(--primary);">5,00 m</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span class="coord-label">Status nawigacyjny</span>
+                <span id="ukc-status-badge" class="badge badge-mint">Bezpieczny (≥ 0,5 m)</span>
+              </div>
+            </div>
+
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Na polskich śródlądowych drogach wodnych przyjmuje się minimalny zapas wody pod stępką równy <strong>0,5 m</strong> niezależnie od typu jednostki (np. dla zanurzenia 2,5 m wymagana głębokość to minimum 3,0 m; w klasie II przy zanurzeniu 1,6 m minimum 2,1 m). W standardzie europejskim EKG ONZ wystarcza sama klasa drogi wodnej gwarantująca dopuszczenie statku o określonym zanurzeniu.
+            </p>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">
+              W eksploatacji należy ponadto uwzględniać sezonowe niżówki (szczególnie w sierpniu), ograniczenia falowe dla jednostek śródlądowych na wodach zatokowych (maks. ok. 3–3,5°B; fala 0,5–1,0 m uniemożliwia żeglugę) oraz pierwszeństwo statków pracujących na mostach zwodzonych przed ruchem drogowym i kolejowym.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROZDZIAŁ 10 -->
+      <section class="section-block reveal-section" id="wypornosc-dwt">
+        <p class="coord-label">Rozdział 10 · Parametry masowe i kubaturowe</p>
+        <h2 class="chapter-title">Wyporność, nośność <em>DWT</em> i pojemność rejestrowa statku</h2>
+
+        <p>
+          W analizie techniczno-eksploatacyjnej statku towarowego należy ściśle oddzielić <strong>parametry masowe (ciężarowe)</strong> wyrażane w tonach metrycznych od <strong>parametrów pojemnościowych (kubaturowych)</strong> opisujących objętość kadłuba oraz od parametrów nawigacyjnych (takich jak UKC).
+        </p>
+
+        <div class="formula-box">
+          Δ<sub>pełna</sub> = ρ · ∇ = Δ<sub>lekka</sub> + DWT &nbsp;|&nbsp; Nośność netto ≈ 90–95% DWT
+        </div>
+
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <p class="coord-label">Schemat interaktywny 6 · Kalkulator bilansu masowego statku</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Rozkład wyporności ciężkiej (Δ), lekkiej (LWT), nośności brutto (DWT) i netto</h3>
+
+          <div class="btn-row" role="group" aria-label="Przykłady jednostek do kalkulatora">
+            <button type="button" class="btn-tab active" data-preset="tanker" onclick="setDwtPreset(63959, 14472, 7, this)">Zbiornikowiec (referencyjny)</button>
+            <button type="button" class="btn-tab" data-preset="ocean" onclick="setDwtPreset(115000, 22000, 6, this)">Statek oceaniczny (115 000 t)</button>
+            <button type="button" class="btn-tab" data-preset="barge" onclick="setDwtPreset(2450, 650, 5, this)">Barka śródlądowa (2 450 t)</button>
+          </div>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <div class="control-group" style="flex: 1 1 200px;">
+              <label for="input-disp">Wyporność pełna Δ [t]</label>
+              <input type="number" id="input-disp" min="500" max="400000" step="100" value="63959" oninput="syncDispFromNumber(this.value)">
+              <input type="range" id="slider-disp" min="500" max="150000" step="100" value="63959" oninput="syncDispFromSlider(this.value)">
+            </div>
+            <div class="control-group" style="flex: 1 1 200px;">
+              <label for="input-lwt">Wyporność lekka LWT [t]</label>
+              <input type="number" id="input-lwt" min="100" max="150000" step="50" value="14472" oninput="syncLwtFromNumber(this.value)">
+              <input type="range" id="slider-lwt" min="100" max="50000" step="50" value="14472" oninput="syncLwtFromSlider(this.value)">
+            </div>
+            <div class="control-group" style="flex: 1 1 200px;">
+              <label for="slider-stores">Bunkier, woda, zapasy, balast [% DWT]: <span id="lbl-stores-pct" class="mono-val" style="color: var(--tertiary);">7%</span></label>
+              <input type="range" id="slider-stores" min="5" max="10" step="0.5" value="7" oninput="recalcDwt()">
+            </div>
+          </div>
+
+          <p id="dwt-validation-msg" style="color: var(--error); font-family: var(--font-label); font-size: var(--label-size); min-height: 1.2em; margin-bottom: var(--space-sm);"></p>
+
+          <!-- Stacked visual bar -->
+          <div class="mass-bar-track" aria-label="Wizualizacja procentowa składników wyporności">
+            <div class="mass-seg-lwt" id="bar-lwt" style="width: 22.6%;"></div>
+            <div class="mass-seg-stores" id="bar-stores" style="width: 5.4%;"></div>
+            <div class="mass-seg-cargo" id="bar-cargo" style="width: 72.0%;"></div>
+          </div>
+
+          <div class="card-grid" style="margin-bottom: 0;">
+            <div class="observation-well">
+              <p class="coord-label" style="color: var(--on-surface-variant);">Wyporność lekka (LWT)</p>
+              <div class="stat-figure" id="out-lwt">14 472 t</div>
+              <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin: 0;">Masa pustego kadłuba, maszynowni i stałego wyposażenia.</p>
+            </div>
+            <div class="observation-well">
+              <p class="coord-label" style="color: var(--tertiary);">Nośność brutto (DWT)</p>
+              <div class="stat-figure" id="out-dwt" style="color: var(--tertiary);">49 487 t</div>
+              <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin: 0;">Δ − LWT: maksymalna masa ładunku, paliwa, zapasów i balastu.</p>
+            </div>
+            <div class="observation-well">
+              <p class="coord-label" style="color: var(--primary);">Nośność netto (ładunek)</p>
+              <div class="stat-figure" id="out-net" style="color: var(--primary);">46 023 t</div>
+              <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin: 0;">Realna masa towaru handlowego po odjęciu <span id="out-stores-t">3 464 t</span> zapasów.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Zestawienie porównawcze: parametry masowe vs pojemnościowe vs nawigacyjne</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kategoria</th>
+                <th>Parametr</th>
+                <th>Definicja i jednostka</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-brass">Masowy</span></td>
+                <td><strong>Wyporność ciężka (Δ)</strong></td>
+                <td>Całkowita masa załadowanego statku do letniej wodnicy ładunkowej, równa masie wypartej wody [t].</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-brass">Masowy</span></td>
+                <td><strong>Nośność brutto (DWT)</strong></td>
+                <td>Różnica wyporności ciężkiej i lekkiej; łączny ciężar ładunku, bunkru, wody, załogi i balastu [t].</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-brass">Masowy</span></td>
+                <td><strong>Nośność netto</strong></td>
+                <td>Maksymalna masa samego ładunku handlowego przewożonego w rejsie (zwykle 90–95% DWT) [t].</td>
+              </tr>
+              <tr>
+                <td><span class="badge">Pojemnościowy</span></td>
+                <td><strong>Pojemność brutto (GT / dawniej BRT)</strong></td>
+                <td>Kubatura wszystkich zamkniętych pomieszczeń statku (bezwymiarowy indeks objętościowy).</td>
+              </tr>
+              <tr>
+                <td><span class="badge">Pojemnościowy</span></td>
+                <td><strong>Pojemność netto (NT / dawniej NRT)</strong></td>
+                <td>Kubatura przestrzeni statku przeznaczonych na ładunek lub cel zarobkowy (baza opłat portowych).</td>
+              </tr>
+              <tr>
+                <td><span class="badge">Pojemnościowy</span></td>
+                <td><strong>Pojemność ładunkowa</strong></td>
+                <td>Objętość ładowni (np. ziarnowa, belowa w m³) lub długość linii ładunkowych w metrach (promy Ro-Ro).</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-mint">Nawigacyjny</span></td>
+                <td><strong>Zapas wody pod stępką (UKC)</strong></td>
+                <td>Minimalna bezpieczna odległość między stępką statku a dnem akwenu (w Polsce śródlądowo ≥ 0,5 m).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer style="padding-top: var(--space-lg); border-top: var(--hairline); color: var(--on-surface-variant); font-size: 0.88rem;">
+        <p style="margin: 0;">
+          Opracowanie syntetyczne na podstawie norm i przepisów klasyfikacji pojazdów szynowych (rozporządzenie w sprawie oznakowania pojazdów kolejowych, norma EN 15551:2009), literatury z zakresu podwozi wózkowych, układów hamulcowych, zderzaków i łożysk tocznych oraz standardów klasyfikacji żeglugi morskiej i śródlądowej.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       HELPER: CSS TOKEN READER
+    ========================================================================== */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* =========================================================================
+       1A. WHEEL-RAIL CONTACT & CURVE WIDENING
+    ========================================================================== */
+    function updateWheelRailViz(rVal) {
+      const r = Number(rVal);
+      const rOut = document.getElementById('readout-r');
+      const wOut = document.getElementById('readout-widening');
+      const badge = document.getElementById('rail-mode-badge');
+      const ghost = document.getElementById('svg-widened-rail');
+      const desc = document.getElementById('wheel-rail-readout');
+
+      if (rOut) rOut.textContent = `${r} m`;
+
+      let widening = 0;
+      if (r < 300) {
+        if (r >= 250) widening = 5;
+        else if (r >= 200) widening = 10;
+        else if (r >= 150) widening = 15;
+        else widening = 20;
+      }
+
+      if (wOut) {
+        wOut.textContent = widening > 0 ? `${widening} mm (odsunięcie toku wew.)` : `0 mm (brak)`;
+      }
+      if (badge) {
+        if (widening > 0) {
+          badge.textContent = `Mały promień R < 300 m`;
+          badge.className = `badge badge-coral`;
+        } else {
+          badge.textContent = `Tor prosty / łagodny`;
+          badge.className = `badge badge-mint`;
+        }
+      }
+      if (ghost) {
+        ghost.setAttribute('opacity', widening > 0 ? '1' : '0');
+      }
+      if (desc) {
+        if (widening > 0) {
+          desc.innerHTML = `Dla małego promienia łuku <strong>R = ${r} m (&lt; 300 m)</strong> stosuje się poszerzenie prześwitu toru o wartość <em>e = ${widening} mm</em> poprzez odsunięcie toku wewnętrznego w kierunku środka łuku, ułatwiając przejazd sztywnego zestawu kołowego.`;
+        } else {
+          desc.innerHTML = `Na torze prostym i poziomym, przy osi zestawu prostopadłej do osi podłużnej toru, każde koło styka się z główką szyny w <strong>jednym punkcie A</strong> na powierzchni tocznej, przenosząc obciążenie pionowe <em>Q</em>.`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       1B. BOGIE SCHEMATIC HOTSPOTS & VARIANTS
+    ========================================================================== */
+    const bogieParts = {
+      1: {
+        code: `Element 01 / 06`,
+        title: `Rama (ostoja) wózka`,
+        desc: `Podstawowa konstrukcja nośna złożona z podłużnych belek ostojnicowych oraz poprzecznic. Łączy zestawy kołowe i przenosi obciążenia od nadwozia oraz sił napędowych i hamowania.`
+      },
+      2: {
+        code: `Element 02 / 06`,
+        title: `Zestawy kołowe`,
+        desc: `Dwa koła osadzone sztywno na wspólnej osi. Prowadzą pojazd w torze i przenoszą jego ciężar na główki szyn przez jednopunktowy styk toczny.`
+      },
+      3: {
+        code: `Element 03 / 06`,
+        title: `Maźnice i łożyska toczne`,
+        desc: `Obudowy gniazd osiowych zawierające jednorzędowe walcowe łożyska toczne (często z koszykiem z poliamidu wzmocnionego włóknem szklanym). Przekazują nacisk z ramy wózka na czopy osi.`
+      },
+      4: {
+        code: `Element 04 / 06`,
+        title: `Usprężynowanie I stopnia`,
+        desc: `Sprężyny śrubowe i tłumiki łączące maźnice z ramą wózka. W wózku Y25 współosiowa sprężyna zewnętrzna pracuje dla wagonu próżnego, a załadunek włącza sprężynę wewnętrzną.`
+      },
+      5: {
+        code: `Element 05 / 06`,
+        title: `Czop skrętu i belka skrętowa`,
+        desc: `Węzeł oparcia nadwozia na wózku umożliwiający jego skręt w łukach oraz przechył podłużny na górkach rozrządowych. W układach sprężystych wsparty na sprężynach powietrznych lub śrubowych II stopnia.`
+      },
+      6: {
+        code: `Element 06 / 06`,
+        title: `Urządzenia hamulcowe`,
+        desc: `Układ wykonawczy zabudowany bezpośrednio w wózku: klocki ze wstawkami ciernymi dociskane do powierzchni tocznych kół albo zaciski hamulców tarczowych i płozy hamulca szynowego.`
+      }
+    };
+
+    function handleBogieKey(event, id) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectBogiePart(id);
+      }
+    }
+
+    function selectBogiePart(id) {
+      const data = bogieParts[id];
+      if (!data) return;
+      for (let i = 1; i <= 6; i++) {
+        const pin = document.getElementById(`pin-${i}`);
+        if (pin) pin.classList.toggle('active-pin', i === id);
+      }
+      const codeEl = document.getElementById('bogie-part-code');
+      const titleEl = document.getElementById('bogie-part-title');
+      const descEl = document.getElementById('bogie-part-desc');
+      if (codeEl) codeEl.textContent = data.code;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function setBogieVariant(variant) {
+      const btnY25 = document.getElementById('btn-bogie-y25');
+      const btnMod = document.getElementById('btn-bogie-modern');
+      const gY25 = document.getElementById('bogie-sec-y25');
+      const gMod = document.getElementById('bogie-sec-modern');
+      const note = document.getElementById('bogie-variant-note');
+
+      if (btnY25) btnY25.classList.toggle('active', variant === 'y25');
+      if (btnMod) btnMod.classList.toggle('active', variant === 'modern');
+      if (gY25) gY25.setAttribute('opacity', variant === 'y25' ? '1' : '0');
+      if (gMod) gMod.setAttribute('opacity', variant === 'modern' ? '1' : '0');
+      if (note) {
+        note.textContent = variant === 'y25'
+          ? `Wariant towarowy (Y25): płaski lub kulisty czop skrętowy osadzony w gnieździe poprzecznicy przenosi siły pionowe, a boczne odbijaki lub ślizgi ograniczają przechyły pudła (oparcie niesprężyste).`
+          : `Wariant pasażerski: otwarta rama, półtoroidalne sprężyny powietrzne II stopnia pod belką skrętowową oraz zestaw tłumików hydraulicznych (podłużne, poprzeczne, pionowe).`;
+      }
+    }
+
+    /* =========================================================================
+       2. BRAKES INTERACTIVE SWITCHER + CHART.JS
+    ========================================================================== */
+    const brakeData = {
+      cast: {
+        title: `Hamulec klockowy ze wstawką żeliwną`,
+        body: `Wstawka żeliwna odprowadza około <strong>30–40% ciepła</strong> powstającego przy tarciu, chroniąc wieniec koła przed nadmiernym przegrzaniem. Dobrze oczyszcza powierzchnię toczną koła, utrzymując wysoki współczynnik przyczepności koło–szyna, lecz powoduje większe chropowacenie powierzchni tocznej (wyższy hałas przejazdu, pisk w końcowej fazie hamowania oraz iskrzenie).`,
+        status: `Wstawka żeliwna: wysoka przyczepność, 35% ciepła do wstawki`,
+        shoeHeat: 35,
+        wheelHeat: 65
+      },
+      comp: {
+        title: `Hamulec klockowy ze wstawką kompozytową`,
+        body: `Wstawka kompozytowa jest tańsza, odporniejsza na zużycie, nie iskrzy i nie piszczy w końcowej fazie zatrzymania (gładsze koło ogranicza hałas toczenia). Odprowadza jednak zaledwie ok. <strong>5% ciepła</strong> — aż ok. <strong>95% obciążenia termicznego</strong> przejmuje stalowe koło. Wykazuje wyższą wrażliwość na wilgoć i słabiej oczyszcza powierzchnię toczną, obniżając przyczepność koło–szyna.`,
+        status: `Wstawka kompozytowa: cicha jazda, tylko 5% ciepła do wstawki`,
+        shoeHeat: 5,
+        wheelHeat: 95
+      },
+      disc: {
+        title: `Hamulec tarczowy (osiowy lub kołowy)`,
+        body: `Rozwiązanie powszechne w nowo budowanym taborze kolejowym i tramwajowym. Tarcze hamulcowe montowane są na osiach zestawów kołowych lub jako para pierścieni ciernych przykręcanych bezpośrednio do tarcz kół jezdnych. Eliminuje obciążenie termiczne powierzchni tocznej koła.`,
+        status: `Hamulec tarczowy: brak zużycia cieplnego obręczy koła`,
+        shoeHeat: 50,
+        wheelHeat: 0
+      },
+      rail: {
+        title: `Elektromagnetyczny hamulec szynowy / na prądy wirowe`,
+        body: `Stosowany obowiązkowo jako uzupełnienie w wagonach osobowych do dużych prędkości (<strong>powyżej 160 km/h</strong>) oraz jako hamulec bezpieczeństwa w tramwajach. Płozy przyciągane są elektromagnetycznie do główek szyn, generując siłę hamowania niezależną od przyczepności koło–szyna.`,
+        status: `Hamulec szynowy: wsparcie powyżej 160 km/h i w sytuacjach awaryjnych`,
+        shoeHeat: 0,
+        wheelHeat: 0
+      }
+    };
+
+    let brakeChartInstance = null;
+
+    function selectBrakeType(type) {
+      const info = brakeData[type];
+      if (!info) return;
+
+      ['cast', 'comp', 'disc', 'rail'].forEach(k => {
+        const btn = document.getElementById(`btn-brk-${k}`);
+        if (btn) btn.classList.toggle('active', k === type);
+      });
+
+      const titleEl = document.getElementById('brk-detail-title');
+      const bodyEl = document.getElementById('brk-detail-body');
+      const statusEl = document.getElementById('svg-brk-status');
+      const gShoe = document.getElementById('viz-brk-shoe');
+      const gDisc = document.getElementById('viz-brk-disc');
+      const gRail = document.getElementById('viz-brk-rail');
+      const lblShoe = document.getElementById('lbl-heat-shoe');
+      const lblWheel = document.getElementById('lbl-heat-wheel');
+
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.innerHTML = info.body;
+      if (statusEl) statusEl.textContent = info.status;
+
+      if (gShoe) gShoe.setAttribute('opacity', (type === 'cast' || type === 'comp') ? '1' : '0');
+      if (gDisc) gDisc.setAttribute('opacity', type === 'disc' ? '1' : '0');
+      if (gRail) gRail.setAttribute('opacity', type === 'rail' ? '1' : '0');
+
+      if (lblShoe && lblWheel) {
+        if (type === 'cast') {
+          lblShoe.textContent = `30–40% ciepła`;
+          lblWheel.textContent = `60–70% do koła`;
+        } else if (type === 'comp') {
+          lblShoe.textContent = `~5% ciepła`;
+          lblWheel.textContent = `~95% do koła`;
+        }
+      }
+
+      if (brakeChartInstance) {
+        if (type === 'cast' || type === 'comp') {
+          brakeChartInstance.data.labels = [`Rozdział ciepła (${type === 'cast' ? 'Żeliwo' : 'Kompozyt'})`];
+          brakeChartInstance.data.datasets[0].label = `Odprowadza wstawka [%]`;
+          brakeChartInstance.data.datasets[0].data = [info.shoeHeat];
+          brakeChartInstance.data.datasets[1].label = `Przejmuje koło [%]`;
+          brakeChartInstance.data.datasets[1].data = [info.wheelHeat];
+        } else if (type === 'disc') {
+          brakeChartInstance.data.labels = [`Rozdział ciepła (Hamulec tarczowy)`];
+          brakeChartInstance.data.datasets[0].label = `Tarcza i okładziny [%]`;
+          brakeChartInstance.data.datasets[0].data = [100];
+          brakeChartInstance.data.datasets[1].label = `Powierzchnia toczna koła [%]`;
+          brakeChartInstance.data.datasets[1].data = [0];
+        } else {
+          brakeChartInstance.data.labels = [`Rozdział ciepła (Hamulec szynowy)`];
+          brakeChartInstance.data.datasets[0].label = `Płoza / szyna [%]`;
+          brakeChartInstance.data.datasets[0].data = [100];
+          brakeChartInstance.data.datasets[1].label = `Obciążenie koła [%]`;
+          brakeChartInstance.data.datasets[1].data = [0];
+        }
+        brakeChartInstance.update();
+      }
+    }
+
+    /* =========================================================================
+       3. BUFFERS CUTAWAY & STROKE
+    ========================================================================== */
+    function updateBufferSvg(val) {
+      const mm = Number(val);
+      const piston = document.getElementById('svg-buffer-piston');
+      const readout = document.getElementById('svg-stroke-readout');
+      // Map 0..105 mm -> 0..-78 svg px
+      const dx = -Math.round((mm / 105) * 78);
+      if (piston) piston.setAttribute('transform', `translate(${dx}, 0)`);
+      if (readout) readout.textContent = `Ugięcie robocze: ${mm} / 105 mm`;
+    }
+
+    function updateBufferAbsorber(type) {
+      const gRub = document.getElementById('svg-absorber-rubber');
+      const gPneu = document.getElementById('svg-absorber-hydropneu');
+      const gMech = document.getElementById('svg-absorber-hydromech');
+      const desc = document.getElementById('buffer-absorber-desc');
+
+      if (gRub) gRub.setAttribute('opacity', type === 'rubber' ? '1' : '0');
+      if (gPneu) gPneu.setAttribute('opacity', type === 'hydropneu' ? '1' : '0');
+      if (gMech) gMech.setAttribute('opacity', type === 'hydromech' ? '1' : '0');
+
+      const texts = {
+        rubber: `<strong>Pierścienie gumowe:</strong> pakiet odkształcalnych pierścieni elastomerowych wewnątrz tulei pochłania energię ściskania oraz tłumi drgania wzdłużne w układzie cięgłowo-zderznym.`,
+        hydropneu: `<strong>Amortyzator hydrauliczno-pneumatyczny:</strong> za tłumienie odpowiada olej o dużej lepkości, natomiast elementem sprężystym jest obojętny gaz o odpowiedniej ściśliwości i ciśnieniu początkowym.`,
+        hydromech: `<strong>Amortyzator hydrauliczno-mechaniczny:</strong> tłumienie dynamiczne realizuje olej w komorze hydraulicznej, a siłę powrotną zapewnia klasyczna sprężyna (śrubowa, pierścieniowa lub element gumowy).`
+      };
+      if (desc && texts[type]) {
+        desc.innerHTML = `<p class="coord-label" style="margin-bottom: var(--space-xs);">Wybrany amortyzator</p><p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">${texts[type]}</p>`;
+      }
+    }
+
+    /* =========================================================================
+       4. EVN & WAGON CATEGORY DECODER
+    ========================================================================== */
+    const wagonCatalog = {
+      E: {
+        evn: `31 51 5376 124-8`,
+        series: `Eanos · 5. cyfra EVN = 5`,
+        title: `Wagon węglarka normalnej budowy (seria E)`,
+        desc: `Nadwozie w kształcie otwartej skrzyni z drzwiami w ścianach bocznych (i niekiedy odchylnymi ścianami czołowymi). Przeznaczony do materiałów sypkich (węgiel, ruda, żwir), ziemiopłodów i maszyn.`,
+        groups: `Cyfra <strong>5</strong> na 5. pozycji numeru EVN identyfikuje kategorię <strong>E</strong>. Cyfry 9–11 to numer seryjny (001–999), a cyfra 12 to cyfra kontrolna.`,
+        shape: 'open'
+      },
+      F: {
+        evn: `31 51 6640 082-1`,
+        series: `Falns · 5. cyfra EVN = 6`,
+        title: `Wagon węglarka specjalnej budowy (seria F)`,
+        desc: `Otwarta skrzynia samowyładowcza wyposażona w urządzenia do wyładunku grawitacyjnego (zsypy boczne lub denne). Oznaczenie F (cyfra 6) obowiązuje także dla wagonów przegubowych i wieloczłonowych.`,
+        groups: `Cyfra <strong>6</strong> na 5. pozycji numeru EVN oznacza kategorię <strong>F</strong>. Stosowana do przewozu węgla, kruszyw i rudy w układach rozładunku ciągłego.`,
+        shape: 'hopper'
+      },
+      G: {
+        evn: `21 51 1512 045-3`,
+        series: `Gbs · 5. cyfra EVN = 1`,
+        title: `Wagon kryty normalnej budowy (seria G)`,
+        desc: `Zamknięte pudło z drzwiami ładunkowymi oraz otworami do ładowania i wentylacji. Chroni ładunki wrażliwe na wpływy atmosferyczne: drobnicę, meble oraz towary paletyzowane.`,
+        groups: `Cyfra <strong>1</strong> na 5. pozycji numeru EVN identyfikuje kategorię <strong>G</strong>.`,
+        shape: 'box'
+      },
+      H: {
+        evn: `31 51 2740 318-6`,
+        series: `Habbins · 5. cyfra EVN = 2`,
+        title: `Wagon kryty specjalnej budowy (seria H)`,
+        desc: `Zamknięte pudło (często z przesuwnymi ścianami i wewnętrznymi przegrodami) przystosowane do sprawnego załadunku palet oraz pojemników. Kategoria wspólna z wagonami przegubowymi i wieloczłonowymi.`,
+        groups: `Cyfra <strong>2</strong> na 5. pozycji numeru EVN wskazuje kategorię <strong>H</strong>.`,
+        shape: 'box'
+      },
+      I: {
+        evn: `21 51 8091 014-9`,
+        series: `Ibbhs · 5. cyfra EVN = 8`,
+        title: `Wagon chłodnia (seria I)`,
+        desc: `Szczelne pudło izolowane cieplnie, z reguły wyposażone w urządzenia chłodzące. Przeznaczone do łatwo psujących się produktów spożywczych i ładunków wymagających obniżonej temperatury.`,
+        groups: `Cyfra <strong>8</strong> na 5. pozycji numeru EVN oznacza wagon chłodnię (<strong>I</strong>).`,
+        shape: 'box'
+      },
+      K: {
+        evn: `21 51 3301 210-4`,
+        series: `Kgs · 5. cyfra EVN = 3`,
+        title: `Wagon platforma 2-osiowa normalnej budowy (seria K)`,
+        desc: `Duża powierzchnia ładunkowa bez stałych ścian, z niskimi burtami i kłonicami. Służy do przewozu dłużycy (rury, profile hutnicze, drewno) oraz maszyn.`,
+        groups: `Cyfra <strong>3</strong> na 5. pozycji numeru EVN przypisana jest standardowym platformom normalnej budowy (<strong>K, O, R</strong>).`,
+        shape: 'flat'
+      },
+      L: {
+        evn: `23 51 4421 090-2`,
+        series: `Laaers · 5. cyfra EVN = 4`,
+        title: `Wagon platforma 2-osiowa specjalnej budowy (seria L)`,
+        desc: `Platforma o specjalnej konstrukcji (dla wagonów przegubowych/wieloczłonowych oznaczana jako platforma z oddzielnymi osiami). Przeznaczona do przewozu kontenerów, pojazdów i szyn.`,
+        groups: `Cyfra <strong>4</strong> na 5. pozycji numeru EVN oznacza platformy specjalnej budowy (<strong>L, S</strong>).`,
+        shape: 'flat'
+      },
+      O: {
+        evn: `21 51 3020 015-7`,
+        series: `O · 5. cyfra EVN = 3`,
+        title: `Wagon węglarko-platforma normalnej budowy (seria O)`,
+        desc: `Konstrukcja łącząca cechy węglarki i platformy ze składanymi burtami, dzieląca cyfrowy kod kategorii 3.`,
+        groups: `Cyfra <strong>3</strong> na 5. pozycji numeru EVN przypisana jest również serii <strong>O</strong>.`,
+        shape: 'open'
+      },
+      R: {
+        evn: `31 51 3992 104-1`,
+        series: `Res · 5. cyfra EVN = 3`,
+        title: `Wagon platforma na wózkach normalnej budowy (seria R)`,
+        desc: `Wieloosiowa (wózkowa) platforma o dużej nośności z niskimi burtami i kłonicami do dłużycy stalowej, drewna oraz ciężkich urządzeń.`,
+        groups: `Cyfra <strong>3</strong> na 5. pozycji numeru EVN dla platform na wózkach normalnej budowy (<strong>R</strong>).`,
+        shape: 'flat'
+      },
+      S: {
+        evn: `31 51 4552 380-5`,
+        series: `Sgnss · 5. cyfra EVN = 4`,
+        title: `Wagon platforma na wózkach specjalnej budowy (seria S)`,
+        desc: `Wózkowa platforma specjalna z ryglami obrotowymi (twist-lock) pod kontenery intermodalne, do przewozu szyn, pojazdów lub długich ładunków. Wspólna kategoria dla konstrukcji wieloczłonowych.`,
+        groups: `Cyfra <strong>4</strong> na 5. pozycji numeru EVN identyfikuje serię <strong>S</strong>.`,
+        shape: 'flat'
+      },
+      T: {
+        evn: `31 51 0664 112-0`,
+        series: `Talns · 5. cyfra EVN = 0`,
+        title: `Wagon z otwieranym dachem (seria T)`,
+        desc: `Wagon specjalny z dachem odsuwanym lub uchylnym, umożliwiający załadunek z góry przy ochronie ładunku przed opadami atmosferycznymi w czasie jazdy.`,
+        groups: `Cyfra <strong>0</strong> na 5. pozycji numeru EVN oznacza wagony z otwieranym dachem (<strong>T</strong>).`,
+        shape: 'box'
+      },
+      U: {
+        evn: `31 51 9910 042-3`,
+        series: `Uacs · 5. cyfra EVN = 9`,
+        title: `Wagon specjalny (seria U)`,
+        desc: `Wagon specjalny niezakwalifikowany do kategorii F, H, L, S ani Z: m.in. zbiorniki ciśnieniowe do materiałów sypkich (cement, popioły) lub wagony zagłębione do ładunków o przekroczonej skrajni.`,
+        groups: `Cyfra <strong>9</strong> na 5. pozycji numeru EVN oznacza kategorię <strong>U</strong>.`,
+        shape: 'tank'
+      },
+      Z: {
+        evn: `33 51 7848 215-6`,
+        series: `Zacns · 5. cyfra EVN = 7`,
+        title: `Wagon cysterna (seria Z)`,
+        desc: `Nadwozie zbiornikowe przystosowane do przewozu płynów i gazów: produktów naftowych, chemikaliów, płynnej siarki oraz gazów skroplonych.`,
+        groups: `Cyfra <strong>7</strong> na 5. pozycji numeru EVN identyfikuje wagony cysterny (<strong>Z</strong>).`,
+        shape: 'tank'
+      },
+      PAX: {
+        evn: `61 51 19-70 014-2`,
+        series: `A⁹mnouz · Wagon pasażerski 1. klasy`,
+        title: `Wagon pasażerski 1. klasy z 9 przedziałami`,
+        desc: `Wielkie litery <strong>A</strong> (1. klasa z siedzeniami), <strong>B</strong> (2. klasa), <strong>AB</strong> (łączony) lub <strong>WL</strong> (sypialny). Indeks górny (np. ⁹) podaje liczbę przedziałów, a małe litery indeksu szczegółowe cechy eksploatacyjne.`,
+        groups: `W wagonach pasażerskich <strong>grupa 4 (cyfry 7 i 8)</strong> określa dopuszczalną prędkość eksploatacyjną (cyfra 7) oraz wielkość i rodzaj wysokiego napięcia zasilania (cyfra 8).`,
+        shape: 'pax',
+        isPax: true
+      }
+    };
+
+    function loadWagonPreset(key) {
+      const item = wagonCatalog[key];
+      if (!item) return;
+
+      // Update table selection highlight
+      document.querySelectorAll('#wagon-cat-table tr.clickable-row').forEach(tr => {
+        tr.classList.toggle('selected-row', tr.dataset.cat === key);
+      });
+
+      const evnBox = document.getElementById('evn-digits-box');
+      const seriesBadge = document.getElementById('evn-series-badge');
+      const titleEl = document.getElementById('evn-title');
+      const descEl = document.getElementById('evn-desc');
+      const groupsEl = document.getElementById('evn-groups-note');
+      const sil = document.getElementById('svg-wagon-silhouette');
+      const stencil = document.getElementById('svg-wagon-stencil');
+      const sub = document.getElementById('svg-wagon-sub');
+
+      const rawDigits = item.evn.replace(/[^0-9]/g, '');
+      if (evnBox) {
+        let html = '';
+        for (let i = 0; i < rawDigits.length; i++) {
+          const pos = i + 1;
+          let cls = 'evn-cell';
+          if (!item.isPax && pos === 5) cls += ' highlight-5';
+          if (item.isPax && (pos === 7 || pos === 8)) cls += ' highlight-78';
+          html += `<div class="${cls}"><span class="evn-digit">${rawDigits[i]}</span><span class="evn-pos">${pos}</span></div>`;
+        }
+        evnBox.innerHTML = html;
+      }
+
+      if (seriesBadge) seriesBadge.textContent = `Oznaczenie literowe i kod: ${item.series}`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (groupsEl) groupsEl.innerHTML = item.groups;
+      if (stencil) stencil.textContent = `${item.series.split('·')[0].trim()}  |  ${item.evn}`;
+      if (sub) sub.textContent = item.isPax ? `grupa 4 (7–8): prędkość i napięcie zasilania` : `5. cyfra EVN → kategoria wagonu towarowego`;
+
+      if (sil) {
+        const shapes = {
+          open: `<rect x="60" y="52" width="440" height="58" rx="2" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />`,
+          hopper: `<polygon points="60,46 500,46 475,110 85,110" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />`,
+          box: `<rect x="60" y="34" width="440" height="76" rx="4" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />`,
+          flat: `<rect x="60" y="96" width="440" height="14" rx="2" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+                 <line x1="120" y1="62" x2="120" y2="96" stroke="var(--outline)" stroke-width="3" />
+                 <line x1="280" y1="62" x2="280" y2="96" stroke="var(--outline)" stroke-width="3" />
+                 <line x1="440" y1="62" x2="440" y2="96" stroke="var(--outline)" stroke-width="3" />`,
+          tank: `<rect x="70" y="38" width="420" height="68" rx="30" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2" />`,
+          pax: `<rect x="55" y="32" width="450" height="78" rx="6" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" />`
+        };
+        sil.innerHTML = shapes[item.shape] || shapes.box;
+      }
+    }
+
+    /* =========================================================================
+       8. WATERBORNE VESSEL FILTER
+    ========================================================================== */
+    function filterVessels(group, btn) {
+      document.querySelectorAll('.vessel-card').forEach(card => {
+        const show = group === 'all' || card.dataset.group === group;
+        card.classList.toggle('hidden-card', !show);
+      });
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    /* =========================================================================
+       9. HULL GEOMETRY, DRAFT T vs DEPTH D & UKC
+    ========================================================================== */
+    const hullSpecs = {
+      tanker: { D: 16.5, tMin: 5.0, tMax: 16.2, tDef: 11.5, dMin: 7.0, dMax: 20.0, dDef: 13.0, deckY: 78 },
+      roro:   { D: 9.2,  tMin: 3.5, tMax: 9.0,  tDef: 6.4,  dMin: 5.0, dMax: 14.0, dDef: 8.0,  deckY: 115 },
+      barge:  { D: 2.6,  tMin: 0.8, tMax: 2.5,  tDef: 1.6,  dMin: 1.2, dMax: 4.5,  dDef: 2.1,  deckY: 152 }
+    };
+
+    function updateHullGeometry(resetPreset) {
+      const sel = document.getElementById('select-ship-type');
+      const sT = document.getElementById('slider-ship-t');
+      const sD = document.getElementById('slider-water-depth');
+      if (!sel || !sT || !sD) return;
+
+      const spec = hullSpecs[sel.value] || hullSpecs.tanker;
+      if (resetPreset) {
+        sT.min = spec.tMin; sT.max = spec.tMax; sT.value = spec.tDef;
+        sD.min = spec.dMin; sD.max = spec.dMax; sD.value = spec.dDef;
+      }
+
+      const T = Number(sT.value);
+      const waterDepth = Number(sD.value);
+      const ukc = waterDepth - T;
+      const freeboard = spec.D - T;
+
+      const lblT = document.getElementById('lbl-ship-t');
+      const lblD = document.getElementById('lbl-water-depth');
+      const ukcOut = document.getElementById('ukc-val-readout');
+      const fbOut = document.getElementById('freeboard-val-readout');
+      const badge = document.getElementById('ukc-status-badge');
+
+      if (lblT) lblT.textContent = T.toFixed(1);
+      if (lblD) lblD.textContent = waterDepth.toFixed(1);
+      if (ukcOut) {
+        ukcOut.textContent = `${ukc.toFixed(2)} m`;
+        ukcOut.style.color = ukc >= 0.5 ? getToken('--positive') : getToken('--error');
+      }
+      if (fbOut) {
+        fbOut.textContent = `${freeboard.toFixed(2)} m`;
+        fbOut.style.color = freeboard > 0.3 ? getToken('--primary') : getToken('--error');
+      }
+      if (badge) {
+        if (ukc < 0) {
+          badge.textContent = `Osiadanie na dnie! (UKC < 0)`;
+          badge.className = `badge badge-coral`;
+        } else if (ukc < 0.5) {
+          badge.textContent = `Niebezpiecznie (< 0,5 m)`;
+          badge.className = `badge badge-coral`;
+        } else if (freeboard <= 0.3) {
+          badge.textContent = `Zanurzenie po pokład główny!`;
+          badge.className = `badge badge-brass`;
+        } else {
+          badge.textContent = `Bezpieczny (UKC ≥ 0,5 m)`;
+          badge.className = `badge badge-mint`;
+        }
+      }
+
+      // Update SVG heights: keel stays at y = 205, main deck moves by spec.deckY
+      const keelY = 205;
+      const pxPerMeter = (keelY - spec.deckY) / spec.D;
+      const wlY = Math.max(40, Math.min(200, keelY - T * pxPerMeter));
+      const bedY = Math.max(wlY + 5, Math.min(270, keelY + ukc * pxPerMeter));
+
+      const bodyPath = document.getElementById('hull-body-path');
+      const deckLine = document.getElementById('hull-maindeck-line');
+      const deckLbl = document.getElementById('hull-maindeck-lbl');
+      const dimD = document.getElementById('hull-dim-d');
+      const waterRect = document.getElementById('hull-water-rect');
+      const waterLine = document.getElementById('hull-waterline');
+      const wlText = document.getElementById('hull-wl-text');
+      const bedRect = document.getElementById('hull-seabed-rect');
+      const bedLine = document.getElementById('hull-seabed-line');
+      const bedText = document.getElementById('hull-seabed-text');
+      const dimTLine = document.getElementById('hull-dim-t-line');
+      const dimTLbl = document.getElementById('hull-dim-t-lbl');
+      const dimUkcLine = document.getElementById('hull-dim-ukc-line');
+      const dimUkcLbl = document.getElementById('hull-dim-ukc-lbl');
+
+      if (bodyPath) {
+        bodyPath.setAttribute('d', `M 195 ${spec.deckY} L 385 ${spec.deckY} L 385 186 Q 385 205 365 205 L 215 205 Q 195 205 195 186 Z`);
+      }
+      if (deckLine) { deckLine.setAttribute('y1', spec.deckY); deckLine.setAttribute('y2', spec.deckY); }
+      if (deckLbl) deckLbl.setAttribute('y', spec.deckY + 4);
+      if (dimD) dimD.textContent = `D = ${spec.D.toFixed(1)} m`;
+
+      if (waterRect) { waterRect.setAttribute('y', wlY); waterRect.setAttribute('height', Math.max(0, bedY - wlY)); }
+      if (waterLine) { waterLine.setAttribute('y1', wlY); waterLine.setAttribute('y2', wlY); }
+      if (wlText) wlText.setAttribute('y', wlY - 7);
+
+      if (bedRect) bedRect.setAttribute('y', bedY);
+      if (bedLine) { bedLine.setAttribute('y1', bedY); bedLine.setAttribute('y2', bedY); }
+      if (bedText) bedText.setAttribute('y', bedY + 16);
+
+      if (dimTLine) { dimTLine.setAttribute('y1', wlY); dimTLine.setAttribute('y2', keelY); }
+      if (dimTLbl) {
+        dimTLbl.setAttribute('y', (wlY + keelY) / 2 + 4);
+        dimTLbl.textContent = `T = ${T.toFixed(1)} m`;
+      }
+      if (dimUkcLine) {
+        dimUkcLine.setAttribute('y1', keelY);
+        dimUkcLine.setAttribute('y2', Math.max(keelY, bedY));
+        dimUkcLine.setAttribute('stroke', ukc >= 0.5 ? getToken('--positive') : getToken('--error'));
+      }
+      if (dimUkcLbl) {
+        dimUkcLbl.setAttribute('y', (keelY + Math.max(keelY + 18, bedY)) / 2 + 4);
+        dimUkcLbl.textContent = `UKC = ${ukc.toFixed(2)} m`;
+        dimUkcLbl.style.fill = ukc >= 0.5 ? getToken('--positive') : getToken('--error');
+      }
+    }
+
+    const shipSelect = document.getElementById('select-ship-type');
+    if (shipSelect) {
+      shipSelect.onchange = function() { updateHullGeometry(true); };
+    }
+
+    /* =========================================================================
+       10. DISPLACEMENT & DWT CALCULATOR (DUAL-SYNCED)
+    ========================================================================== */
+    function formatNum(n) {
+      return Math.round(n).toLocaleString('pl-PL');
+    }
+
+    function setDwtPreset(disp, lwt, storesPct, btn) {
+      const iD = document.getElementById('input-disp');
+      const sD = document.getElementById('slider-disp');
+      const iL = document.getElementById('input-lwt');
+      const sL = document.getElementById('slider-lwt');
+      const sS = document.getElementById('slider-stores');
+
+      if (iD) iD.value = disp;
+      if (sD) sD.value = Math.min(Number(sD.max), disp);
+      if (iL) iL.value = lwt;
+      if (sL) sL.value = Math.min(Number(sL.max), lwt);
+      if (sS) sS.value = storesPct;
+
+      // Update active preset tab
+      const btns = document.querySelectorAll('#wypornosc-dwt .btn-tab');
+      btns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+      recalcDwt();
+    }
+
+    function syncDispFromSlider(val) {
+      const iD = document.getElementById('input-disp');
+      if (iD) iD.value = val;
+      recalcDwt();
+    }
+    function syncDispFromNumber(val) {
+      const sD = document.getElementById('slider-disp');
+      if (sD) sD.value = Math.min(Number(sD.max), Math.max(Number(sD.min), Number(val) || 500));
+      recalcDwt();
+    }
+    function syncLwtFromSlider(val) {
+      const iL = document.getElementById('input-lwt');
+      if (iL) iL.value = val;
+      recalcDwt();
+    }
+    function syncLwtFromNumber(val) {
+      const sL = document.getElementById('slider-lwt');
+      if (sL) sL.value = Math.min(Number(sL.max), Math.max(Number(sL.min), Number(val) || 100));
+      recalcDwt();
+    }
+
+    function recalcDwt() {
+      const iD = document.getElementById('input-disp');
+      const iL = document.getElementById('input-lwt');
+      const sS = document.getElementById('slider-stores');
+      const msg = document.getElementById('dwt-validation-msg');
+
+      const disp = Number(iD ? iD.value : 63959);
+      const lwt = Number(iL ? iL.value : 14472);
+      const storesPct = Number(sS ? sS.value : 7);
+
+      const lblStores = document.getElementById('lbl-stores-pct');
+      if (lblStores) lblStores.textContent = `${storesPct}%`;
+
+      if (lwt >= disp) {
+        if (msg) msg.textContent = `Wyporność lekka (LWT) musi być mniejsza od wyporności pełnej Δ.`;
+        return;
+      } else {
+        if (msg) msg.textContent = ``;
+      }
+
+      const dwt = disp - lwt;
+      const storesT = dwt * (storesPct / 100);
+      const netCargo = dwt - storesT;
+
+      const outLwt = document.getElementById('out-lwt');
+      const outDwt = document.getElementById('out-dwt');
+      const outNet = document.getElementById('out-net');
+      const outStores = document.getElementById('out-stores-t');
+
+      if (outLwt) outLwt.textContent = `${formatNum(lwt)} t`;
+      if (outDwt) outDwt.textContent = `${formatNum(dwt)} t`;
+      if (outNet) outNet.textContent = `${formatNum(netCargo)} t`;
+      if (outStores) outStores.textContent = `${formatNum(storesT)} t`;
+
+      const barLwt = document.getElementById('bar-lwt');
+      const barStores = document.getElementById('bar-stores');
+      const barCargo = document.getElementById('bar-cargo');
+
+      const pLwt = (lwt / disp) * 100;
+      const pStores = (storesT / disp) * 100;
+      const pCargo = (netCargo / disp) * 100;
+
+      if (barLwt) barLwt.style.width = `${pLwt.toFixed(1)}%`;
+      if (barStores) barStores.style.width = `${pStores.toFixed(1)}%`;
+      if (barCargo) barCargo.style.width = `${pCargo.toFixed(1)}%`;
+    }
+
+    /* =========================================================================
+       CHARTS & SCROLLSPY INIT
+    ========================================================================== */
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      const textMuted = getToken('--on-surface-variant');
+      const gridColor = getToken('--outline-variant');
+      const cBrass = getToken('--data-1');
+      const cSky = getToken('--data-2');
+      const cCoral = getToken('--data-4');
+      const fontMono = getToken('--font-label');
+
+      Chart.defaults.color = textMuted;
+      Chart.defaults.font.family = fontMono;
+
+      const brkCtx = document.getElementById('brakeThermalChart');
+      if (brkCtx) {
+        brakeChartInstance = new Chart(brkCtx, {
+          type: 'bar',
+          data: {
+            labels: [`Rozdział ciepła (Żeliwo)`],
+            datasets: [
+              { label: `Odprowadza wstawka [%]`, data: [35], backgroundColor: cBrass, borderRadius: 3 },
+              { label: `Przejmuje koło [%]`, data: [65], backgroundColor: cCoral, borderRadius: 3 }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, max: 100, grid: { color: gridColor } },
+              y: { stacked: true, grid: { display: false } }
+            },
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+
+      const utilCtx = document.getElementById('fleetUtilChart');
+      if (utilCtx) {
+        new Chart(utilCtx, {
+          type: 'bar',
+          data: {
+            labels: [`2018`, `2019`],
+            datasets: [
+              { label: `EZT [%]`, data: [68.53, 67.08], backgroundColor: cBrass, borderRadius: 3 },
+              { label: `SZT [%]`, data: [61.90, 63.16], backgroundColor: cSky, borderRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 85, grid: { color: gridColor } },
+              x: { grid: { display: false } }
+            },
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+
+      const ageCtx = document.getElementById('fleetAgeChart');
+      if (ageCtx) {
+        new Chart(ageCtx, {
+          type: 'bar',
+          data: {
+            labels: [`2018`, `2019`],
+            datasets: [
+              { label: `EZT [lata]`, data: [26.51, 24.85], backgroundColor: cBrass, borderRadius: 3 },
+              { label: `SZT [lata]`, data: [11.65, 12.53], backgroundColor: cSky, borderRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 32, grid: { color: gridColor } },
+              x: { grid: { display: false } }
+            },
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+    }
+
+    function initTocObserver() {
+      const links = document.querySelectorAll('.toc-link');
+      const sections = document.querySelectorAll('section.section-block');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            links.forEach(l => {
+              l.classList.toggle('active', l.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      sections.forEach(sec => obs.observe(sec));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadWagonPreset('E');
+      updateWheelRailViz(400);
+      updateHullGeometry(true);
+      recalcDwt();
+      initCharts();
+      initTocObserver();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Algebra liniowa i równania macierzowe — Interaktywny podręcznik akademicki</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight surfaces */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic & focus */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--warning) 15%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --mint-border: color-mix(in srgb, var(--positive) 40%, transparent);
+      --coral-border: color-mix(in srgb, var(--warning) 40%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.6rem, 1.6rem + 3.8vw, 4.5rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-sm) 0 0;
+    }
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-lg) 0 0;
+    }
+
+    /* Chapter index strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link span.num {
+      color: var(--tertiary);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--primary);
+    }
+
+    /* Section structure */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+    }
+    .chapter-section:last-of-type {
+      border-bottom: none;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-summary {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Prose and theory layout */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose-col {
+      max-width: 65ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-col p {
+      margin: 0;
+    }
+    .prose-col ul, .prose-col ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Panels & Midnight Treatments */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-brass {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .panel-sky {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--warning);
+      border-color: var(--coral-border);
+    }
+
+    /* Observation well */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-md);
+      overflow-x: auto;
+    }
+
+    /* Lab wrapper with container queries */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (min-width: 780px) {
+      .lab-split.two-col {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+      .lab-split.equal-col {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Controls and buttons */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    select, input[type="text"], input[type="number"] {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    select:hover, input[type="text"]:hover, input[type="number"]:hover {
+      border-color: var(--tertiary);
+    }
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .btn-chip {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .btn-chip:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-chip.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+
+    .step-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Interactive Matrix Rendering */
+    .matrix-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+    }
+    .matrix-block {
+      display: inline-grid;
+      gap: var(--space-xs);
+      justify-items: center;
+    }
+    .matrix-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .matrix-bracket {
+      position: relative;
+      display: inline-grid;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      border-right: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .matrix-bracket::before,
+    .matrix-bracket::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      height: 6px;
+      border-left: 2px solid var(--outline);
+      border-right: 2px solid var(--outline);
+      pointer-events: none;
+    }
+    .matrix-bracket::before {
+      top: 0;
+      border-top: 2px solid var(--outline);
+    }
+    .matrix-bracket::after {
+      bottom: 0;
+      border-bottom: 2px solid var(--outline);
+    }
+    .det-bracket {
+      position: relative;
+      display: inline-grid;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--tertiary);
+      border-right: 2px solid var(--tertiary);
+    }
+    .matrix-grid {
+      display: grid;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .aug-grid {
+      display: grid;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .aug-sep {
+      width: 2px;
+      height: 100%;
+      min-height: 36px;
+      background: var(--primary);
+      justify-self: center;
+      border-radius: var(--rounded-full);
+    }
+
+    .m-cell {
+      min-width: 52px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .m-cell.input-cell {
+      width: 62px;
+      min-width: 54px;
+      text-align: center;
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+    }
+    .m-cell.hl-brass {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .m-cell.hl-sky {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .m-cell.hl-mint {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .m-cell.hl-coral {
+      background: var(--coral-tint);
+      border-color: var(--warning);
+      color: var(--warning);
+      font-weight: 600;
+    }
+    .m-cell.hl-dim {
+      opacity: 0.32;
+    }
+    .m-cell.hl-pivot {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+      font-weight: 600;
+    }
+    .m-cell.ghost-col {
+      background: var(--surface-container);
+      border-style: dashed;
+      color: var(--on-surface-variant);
+    }
+
+    .op-symbol {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      color: var(--primary);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Sarrus SVG container */
+    .sarrus-board {
+      position: relative;
+      display: inline-block;
+      padding: var(--space-sm);
+    }
+    .sarrus-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Step log / explanation strip */
+    .step-note {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .step-note.status-positive {
+      border-left-color: var(--positive);
+    }
+    .step-note.status-warning {
+      border-left-color: var(--warning);
+    }
+    .step-note.status-error {
+      border-left-color: var(--error);
+    }
+    .mono-readout {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .form-error {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--error);
+      min-height: 1.2em;
+    }
+
+    /* Interactive tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .data-table td.num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Collapsible proofs / secondary material */
+    details.proof-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.proof-box summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.proof-box[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Quiz cards */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-card {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .quiz-card.selected-ok {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+    }
+    .quiz-card.selected-bad {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+
+    /* Step timeline list */
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      opacity: 0.55;
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .step-item.active {
+      opacity: 1;
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .step-item.done {
+      opacity: 0.9;
+      border-color: var(--outline);
+    }
+
+    /* Kronecker diagnostic cards */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 2.1rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .book-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .hero-header { padding: var(--space-xl) var(--space-md); }
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .panel, .panel-brass, .panel-sky, .observation-well { padding: var(--space-md); }
+      .m-cell { min-width: 42px; font-size: 0.85rem; }
+      .m-cell.input-cell { width: 52px; min-width: 46px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/matematyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Matematyka</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Macierze i układy równań</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <h1 class="title">Algebra liniowa i równania <em>macierzowe</em></h1>
+      <p class="deck-brass">Podręcznik akademicki · Interaktywne wizualizacje krok po kroku</p>
+      <p class="hero-lede">
+        Od prostokątnych tablic liczb i nieprzemiennego mnożenia, przez geometrię wyznaczników i odwracanie macierzy, aż po diagnozę układów równań za pomocą rzędu, twierdzenia Kroneckera-Capellego, wzorów Cramera oraz eliminacji Gaussa-Jordana. Każdy algorytm możesz uruchomić krok po kroku na dokładnych ułamkach zwykłych i własnych danych.
+      </p>
+
+      <nav class="chapter-nav" aria-label="Spis rozdziałów">
+        <a class="chapter-link" href="#rozdzial-1"><span class="num">I</span> Działania na macierzach</a>
+        <a class="chapter-link" href="#rozdzial-2"><span class="num">II</span> Wyznaczniki: Sarrus i Laplace</a>
+        <a class="chapter-link" href="#rozdzial-3"><span class="num">III</span> Macierz odwrotna</a>
+        <a class="chapter-link" href="#rozdzial-4"><span class="num">IV</span> Równania macierzowe</a>
+        <a class="chapter-link" href="#rozdzial-5"><span class="num">V</span> Rząd macierzy</a>
+        <a class="chapter-link" href="#rozdzial-6"><span class="num">VI</span> Tw. Kroneckera-Capellego</a>
+        <a class="chapter-link" href="#rozdzial-7"><span class="num">VII</span> Wzory Cramera</a>
+        <a class="chapter-link" href="#rozdzial-8"><span class="num">VIII</span> Eliminacja Gaussa-Jordana</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ==================== ROZDZIAŁ I ==================== -->
+    <section id="rozdzial-1" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział I · Rachunek macierzowy</p>
+        <h2 class="section-title">Mnożenie macierzy <em>nie jest przemienne</em> i wymaga zgodnych wymiarów</h2>
+        <p class="section-summary">
+          Macierz wymiaru $m \times n$ to prostokątna tablica liczb $A = [a_{ij}]$, w której pierwszy indeks $i$ wskazuje wiersz, a drugi $j$ — kolumnę. Podczas gdy dodawanie wymaga identycznych kształtów tablic, mnożenie wiąże wiersze pierwszej macierzy z kolumnami drugiej.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            Niech $A_{m \times n} = [a_{ij}]$ oraz $B_{n \times r} = [b_{jk}]$. Iloczynem $C = AB$ nazywamy macierz o wymiarach $m \times r$, której każdy wyraz $c_{ik}$ powstaje jako suma iloczynów odpowiadających sobie elementów $i$-tego wiersza macierzy $A$ oraz $k$-tej kolumny macierzy $B$:
+          </p>
+          <p>$$c_{ik} = a_{i1}b_{1k} + a_{i2}b_{2k} + \dots + a_{in}b_{nk} = \sum_{j=1}^{n} a_{ij}b_{jk}.$$</p>
+          <p>
+            Jeśli $m = n$, macierz $A$ nazywamy <strong>macierzą kwadratową stopnia $n$</strong>. Szczególną rolę pełni macierz jednostkowa $I_n$, która ma jedynki na głównej przekątnej i zera poza nią — w mnożeniu macierzy zachowuje się tak jak liczba $1$ w arytmetyce ($AI_n = I_nA = A$).
+          </p>
+        </div>
+
+        <div class="panel-brass">
+          <span class="badge badge-brass">Własności kluczowe</span>
+          <h3 class="panel-title">Zasady wykonalności i algebra mnożenia</h3>
+          <p><strong>Warunek wymiarów:</strong> iloczyn $A_{m \times n} \cdot B_{p \times r}$ istnieje wtedy i tylko wtedy, gdy liczba kolumn pierwszej macierzy jest równa liczbie wierszy drugiej ($n = p$).</p>
+          <ul>
+            <li><strong>Łączność:</strong> $A(BC) = (AB)C$ oraz $\alpha(AB) = (\alpha A)B$.</li>
+            <li><strong>Rozdzielność:</strong> $(A+B)C = AC+BC$ oraz $A(B+C) = AB+AC$.</li>
+            <li><strong>Brak przemienności:</strong> w ogólności $AB \neq BA$ — nawet gdy oba iloczyny mają ten sam wymiar!</li>
+            <li><strong>Potęgowanie:</strong> dla macierzy kwadratowej $A^n = A \cdot A^{n-1}$.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #1: MNOŻENIE MACIERZY -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="mult-preset">Zestaw macierzy</label>
+              <select id="mult-preset" onchange="loadMultPreset(this.value)">
+                <option value="rect">Prostokątne (2×4) · (4×1)</option>
+                <option value="noncomm">Kwadratowe 2×2 — porównanie AB i BA</option>
+                <option value="identity">Mnożenie przez macierz jednostkową I₃</option>
+              </select>
+            </div>
+            <button type="button" class="btn-chip active" id="btn-order-ab" onclick="setMultOrder('AB')">Kolejność A · B</button>
+            <button type="button" class="btn-chip" id="btn-order-ba" onclick="setMultOrder('BA')">Kolejność B · A</button>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="mult-step-label">Krok 1 / 2</span>
+            <button type="button" class="btn-secondary" id="mult-prev" onclick="stepMult(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="mult-next" onclick="stepMult(1)">Następny krok</button>
+            <button type="button" class="btn-secondary" id="mult-auto" onclick="toggleMultAuto()">Odtwórz</button>
+            <button type="button" class="btn-secondary" onclick="finishMult()">Całość</button>
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <div id="mult-stage" class="matrix-stage"></div>
+          <div id="mult-note" class="step-note"></div>
+        </div>
+        <p class="coord-label" style="margin:0;">Wskazówka: możesz bezpośrednio edytować dowolną komórkę macierzy A lub B (obsługiwane są liczby całkowite, dziesiętne i ułamki typu 1/2).</p>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ II ==================== -->
+    <section id="rozdzial-2" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział II · Wyznaczniki macierzy kwadratowych</p>
+        <h2 class="section-title">Reguła Sarrusa działa tylko dla stopnia trzeciego; <em>rozwinięcie Laplace’a</em> jest ogólne</h2>
+        <p class="section-summary">
+          Każdej macierzy kwadratowej $A$ przyporządkowujemy pojedynczą liczbę zwaną jej wyznacznikiem ($\det A$ lub $|A|$). Gdy $\det A = 0$, macierz nazywamy osobliwą.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            Dla macierzy stopnia $1$ wyznacznik jest równy jej jedynemu wyrazowi ($\det[a_{11}] = a_{11}$), a dla macierzy $2 \times 2$ obliczamy różnicę iloczynów na przekątnych:
+          </p>
+          <p>$$\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}.$$</p>
+          <p>
+            Dla stopnia $3$ wygodna jest <strong>reguła Sarrusa</strong>: dopisujemy z prawej strony dwie pierwsze kolumny (lub dwie pierwsze wiersze u dołu) i sumujemy iloczyny trzech przekątnych biegnących w dół, odejmując sumę iloczynów trzech przekątnych biegnących w górę. <strong>Uwaga:</strong> reguła Sarrusa nie uogólnia się na stopnie $n \ge 4$!
+          </p>
+          <p>
+            Uniwersalną metodą dla każdego $n \ge 2$ jest <strong>rozwinięcie Laplace’a</strong> względem dowolnego $i$-tego wiersza (lub kolumny):
+          </p>
+          <p>$$\det A = \sum_{j=1}^{n} a_{ij} D_{ij}, \qquad D_{ij} = (-1)^{i+j} \det A_{ij},$$</p>
+          <p>
+            gdzie $A_{ij}$ powstaje przez skreślenie $i$-tego wiersza i $j$-tej kolumny. W praktyce zawsze wybieramy linię zawierającą najwięcej zer, ponieważ składniki z $a_{ij} = 0$ znikają bez konieczności liczenia podwyznaczników.
+          </p>
+        </div>
+
+        <div class="panel-sky">
+          <span class="badge">Własności i złożoność</span>
+          <h3 class="panel-title">Kiedy wyznacznik liczy się błyskawicznie?</h3>
+          <ul>
+            <li><strong>Macierz trójkątna:</strong> jej wyznacznik jest po prostu iloczynem elementów stojących na głównej przekątnej.</li>
+            <li><strong>Operacje na liniach:</strong> zamiana dwóch wierszy (lub kolumn) zmienia znak $\det A$; dwa wiersze równe lub proporcjonalne dają $\det A = 0$; dodanie do wiersza wielokrotności innego nie zmienia wyznacznika.</li>
+            <li><strong>Mnożenie i transpozycja:</strong> $\det(AB) = \det A \cdot \det B$ oraz $\det(A^T) = \det A$.</li>
+            <li><strong>Koszt Laplace’a:</strong> obliczenie wyznacznika $n \times n$ z samej definicji wymaga rzędu $n!$ mnożeń. Dla macierzy $25 \times 25$ jest to około $1{,}5 \cdot 10^{25}$ operacji — dlatego dla dużych macierzy stosuje się eliminację Gaussa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #2A: SARRUS -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="sarrus-preset">Przykład Sarrusa (3×3)</label>
+              <select id="sarrus-preset" onchange="loadSarrusPreset(this.value)">
+                <option value="std">Macierz nieosobliwa (det = 1)</option>
+                <option value="neg">Przykład z ujemnym wyznacznikiem (det = -9)</option>
+                <option value="zero">Macierz osobliwa (det = 0)</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="sarrus-step-label">Krok 1 / 6</span>
+            <button type="button" class="btn-secondary" id="sarrus-prev" onclick="stepSarrus(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="sarrus-next" onclick="stepSarrus(1)">Następna przekątna</button>
+            <button type="button" class="btn-secondary" onclick="finishSarrus()">Wszystkie 6</button>
+          </div>
+        </div>
+
+        <div class="lab-split two-col">
+          <div class="observation-well" style="justify-items:center;">
+            <div id="sarrus-board" class="sarrus-board"></div>
+          </div>
+          <div class="observation-well">
+            <span class="badge badge-brass">Bilans przekątnych</span>
+            <div id="sarrus-note" class="step-note"></div>
+            <div id="sarrus-sum" class="mono-readout"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #2B: ROZWINIĘCIE LAPLACE'A -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="laplace-preset">Macierz do rozwinięcia</label>
+              <select id="laplace-preset" onchange="loadLaplacePreset(this.value)">
+                <option value="ex4">Macierz 4×4 (det = 604)</option>
+                <option value="tri3">Macierz trójkątna 3×3 (det = 6)</option>
+                <option value="ex3">Macierz 3×3 z zerami</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="laplace-line">Rozwiń względem</label>
+              <select id="laplace-line" onchange="setLaplaceLine(this.value)"></select>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="laplace-step-label">Krok 1 / 4</span>
+            <button type="button" class="btn-secondary" id="laplace-prev" onclick="stepLaplace(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="laplace-next" onclick="stepLaplace(1)">Następny minor</button>
+            <button type="button" class="btn-secondary" onclick="finishLaplace()">Suma końcowa</button>
+          </div>
+        </div>
+
+        <div class="lab-split two-col">
+          <div class="observation-well">
+            <div id="laplace-stage" class="matrix-stage"></div>
+          </div>
+          <div class="observation-well">
+            <div id="laplace-note" class="step-note"></div>
+            <ul id="laplace-terms" class="step-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ III ==================== -->
+    <section id="rozdzial-3" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział III · Odwracanie macierzy</p>
+        <h2 class="section-title">Macierz odwrotna istnieje wtedy i tylko wtedy, gdy <em>$\det A \neq 0$</em></h2>
+        <p class="section-summary">
+          W świecie liczb rzeczywistych odwrotnością siódemki jest $\frac{1}{7}$, bo $7 \cdot \frac{1}{7} = 1$. W algebrze macierzy rolę jedynki pełni macierz jednostkowa $I_n$, dlatego macierz $A^{-1}$ definiujemy warunkiem $AA^{-1} = A^{-1}A = I_n$.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            Nie każda macierz kwadratowa ma macierz odwrotną. Warunkiem koniecznym i wystarczającym odwracalności jest niezerowy wyznacznik ($\det A \neq 0$). Gdy $A^{-1}$ istnieje, jest ona wyznaczona jednoznacznie.
+          </p>
+          <p>
+            Dla macierzy $2 \times 2$ obowiązuje błyskawiczny wzór:
+          </p>
+          <p>$$A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \implies A^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}.$$</p>
+          <p>
+            Dla wyższych stopni stosujemy albo wzór z macierzą dopełnień algebraicznych $A^{-1} = \frac{1}{\det A}(D_A)^T$, albo wydajniejszą obliczeniowo <strong>metodę Gaussa-Jordana</strong>: do macierzy $A$ dopisujemy po prawej macierz jednostkową $I_n$ i wykonujemy operacje elementarne na wierszach dotąd, aż lewy blok zamieni się w $I_n$. Wówczas prawy blok staje się szukaną macierzą $A^{-1}$:
+          </p>
+          <p>$$[A \mid I_n] \xrightarrow{\text{operacje elementarne}} [I_n \mid A^{-1}].$$</p>
+
+          <details class="proof-box">
+            <summary>Dowód jedyności macierzy odwrotnej</summary>
+            <p>
+              Załóżmy, że macierz $A$ ma dwie macierze odwrotne $B$ oraz $C$, czyli $AB = BA = I$ oraz $AC = CA = I$. Wykorzystując łączność mnożenia macierzy, przekształcamy:
+            </p>
+            <p>$$B = IB = (CA)B = C(AB) = CI = C.$$</p>
+            <p>Zatem $B = C$ — macierz odwrotna jest zawsze jedyna.</p>
+          </details>
+        </div>
+
+        <div class="panel">
+          <span class="badge badge-mint">Sprawdź się</span>
+          <h3 class="panel-title">Która macierz jest odwrotna do $A = \begin{bmatrix} 3 & 8 \\ 2 & 5 \end{bmatrix}$?</h3>
+          <p>Wskazówka: najpierw oblicz $\det A = 3\cdot 5 - 8\cdot 2$, a potem zastosuj wzór dla macierzy $2\times 2$ i sprawdź iloczyn $AA^{-1} = I_2$.</p>
+          <div class="quiz-options" id="inv-quiz-options">
+            <button type="button" class="quiz-card" onclick="checkInvQuiz(0, this)">
+              <span class="mono-readout">[ 5  -8 ]<br>[ -2  3 ]</span>
+            </button>
+            <button type="button" class="quiz-card" onclick="checkInvQuiz(1, this)">
+              <span class="mono-readout">[ -5  8 ]<br>[ 2  -3 ]</span>
+            </button>
+            <button type="button" class="quiz-card" onclick="checkInvQuiz(2, this)">
+              <span class="mono-readout">[ -5  2 ]<br>[ 8  -3 ]</span>
+            </button>
+          </div>
+          <div id="inv-quiz-feedback" class="step-note" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #3: KONSTRUKTOR MACIERZY ODWROTNEJ -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="inv-preset">Wybierz macierz A</label>
+              <select id="inv-preset" onchange="loadInvPreset(this.value)">
+                <option value="ex2">Macierz 2×2: [2, 4 / 0, 1]</option>
+                <option value="ex3">Macierz 3×3: [1, 2, 1 / 1, 3, 2 / 0, 2, 1]</option>
+                <option value="singular">Macierz osobliwa 3×3 (det = 0)</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="inv-step-label">Krok 0 / 5</span>
+            <button type="button" class="btn-secondary" id="inv-prev" onclick="stepInv(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="inv-next" onclick="stepInv(1)">Następna operacja</button>
+            <button type="button" class="btn-secondary" id="inv-finish" onclick="finishInv()">Wynik końcowy</button>
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <div id="inv-stage" class="matrix-stage"></div>
+          <div id="inv-note" class="step-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ IV ==================== -->
+    <section id="rozdzial-4" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział IV · Równania macierzowe</p>
+        <h2 class="section-title">Lewostronnie czy prawostronnie? W równaniach <em>$AX=B$</em> i <em>$XA=B$</em> kolejność decyduje o wyniku</h2>
+        <p class="section-summary">
+          W algebrze macierzy nie ma dzielenia — zamiast niego mnożymy obie strony równania przez macierz odwrotną. Ponieważ mnożenie nie jest przemienne, strona, z której mnożymy, całkowicie zmienia rozwiązanie.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            Aby wyznaczyć niewiadomą macierz $X$ z równania $AX = B$ (przy założeniu $\det A \neq 0$), musimy „zlikwidować” $A$ stojącą po lewej stronie $X$, mnożąc obie strony równania <strong>z lewej strony</strong> przez $A^{-1}$:
+          </p>
+          <p>$$A^{-1}(AX) = A^{-1}B \implies I_n X = A^{-1}B \implies X = A^{-1}B.$$</p>
+          <p>
+            Natomiast w równaniu $XA = B$ macierz $A$ stoi po prawej stronie niewiadomej $X$, więc mnożymy obie strony <strong>z prawej strony</strong>:
+          </p>
+          <p>$$(XA)A^{-1} = BA^{-1} \implies X I_n = BA^{-1} \implies X = BA^{-1}.$$</p>
+          <p>
+            Gdy wyciągamy macierz $X$ przed nawias z wyrażeń zawierających skalary (np. $AX - 4X = B$), pamiętajmy o wstawieniu macierzy jednostkowej: $AX - 4IX = (A - 4I)X = B$. Zapis $A - 4$ bez macierzy $I$ nie jest zdefiniowany.
+          </p>
+        </div>
+
+        <div class="panel">
+          <span class="badge badge-brass">Własności odwracania i transpozycji</span>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tożsamość</th>
+                <th>Komentarz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$(AB)^{-1} = B^{-1}A^{-1}$</td>
+                <td>Kolejność czynników odwraca się (analogicznie $(AB)^T = B^T A^T$).</td>
+              </tr>
+              <tr>
+                <td>$(A^T)^{-1} = (A^{-1})^T$</td>
+                <td>Transpozycja i odwracanie są przemienne.</td>
+              </tr>
+              <tr>
+                <td>$(cA)^{-1} = \frac{1}{c}A^{-1}$</td>
+                <td>Dla dowolnego skalara $c \neq 0$.</td>
+              </tr>
+              <tr>
+                <td>$\det(A^{-1}) = (\det A)^{-1}$</td>
+                <td>Wyznacznik macierzy odwrotnej to odwrotność wyznacznika.</td>
+              </tr>
+              <tr>
+                <td>$(A^{-1})^{-1} = A$, $(A^n)^{-1} = (A^{-1})^n$</td>
+                <td>Podwójne odwrócenie wraca do $A$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #4A: PORÓWNYWARKA AX=B vs XA=B -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="eq-num-preset">Zestaw macierzy A i B</label>
+              <select id="eq-num-preset" onchange="loadEqNumPreset(this.value)">
+                <option value="classic">Klasyczny: A=[3,-2 / -5,4], B=[-1,2 / -5,6]</option>
+                <option value="diag">Przekątna + rotacja</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="eq-num-step-label">Krok 1 / 3</span>
+            <button type="button" class="btn-secondary" id="eq-num-prev" onclick="stepEqNum(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="eq-num-next" onclick="stepEqNum(1)">Następny krok</button>
+          </div>
+        </div>
+
+        <div class="lab-split equal-col">
+          <div class="observation-well">
+            <span class="badge badge-brass">Przypadek A: AX = B (mnożenie z lewej)</span>
+            <div id="eq-left-stage" class="matrix-stage"></div>
+            <div id="eq-left-note" class="step-note"></div>
+          </div>
+          <div class="observation-well">
+            <span class="badge">Przypadek B: XA = B (mnożenie z prawej)</span>
+            <div id="eq-right-stage" class="matrix-stage"></div>
+            <div id="eq-right-note" class="step-note"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #4B: SYMBOLICZNY TRENER RÓWNAŃ -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="sym-eq-select">Wyprowadź wzór na X krok po kroku</label>
+              <select id="sym-eq-select" onchange="loadSymEq(this.value)">
+                <option value="0">1) AX = 4X + B</option>
+                <option value="1">2) 3X + A = BX</option>
+                <option value="2">3) XA − 2X = B</option>
+                <option value="3">4) (A + 5X)⁻¹ = B</option>
+                <option value="4">5) AXB + 2AX = C⁻¹</option>
+                <option value="5">6) (A + I)ᵀ − B = (2X)ᵀ − Aᵀ</option>
+                <option value="6">7) (4A · Xᵀ)ᵀ + B = 3X</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="sym-step-label">Krok 1 / 4</span>
+            <button type="button" class="btn-secondary" id="sym-prev" onclick="stepSym(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="sym-next" onclick="stepSym(1)">Następne przekształcenie</button>
+            <button type="button" class="btn-secondary" id="sym-all" onclick="finishSym()">Cały dowód</button>
+          </div>
+        </div>
+        <div class="observation-well">
+          <ul id="sym-steps-list" class="step-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ V ==================== -->
+    <section id="rozdzial-5" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział V · Rząd macierzy</p>
+        <h2 class="section-title">Rząd macierzy mierzy liczbę niezależnych wierszy — <em>schodkowanie</em> zastępuje dziesiątki minorów</h2>
+        <p class="section-summary">
+          Rzędem macierzy $\operatorname{rz}(A)$ nazywamy największy stopień jej niezerowego minora. Z definicji wymagałoby to badania ogromnej liczby podwyznaczników — operacje elementarne sprowadzają ten problem do policzenia niezerowych wierszy w postaci schodkowej.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            <strong>Minorem</strong> stopnia $k$ macierzy $A_{m \times n}$ nazywamy wyznacznik macierzy kwadratowej powstałej przez skreślenie wybranych wierszy i kolumn. Ponieważ istnieje aż $\binom{m}{k}\binom{n}{k}$ minorów stopnia $k$, sprawdzanie wszystkich z definicji staje się przy większych wymiarach bardzo pracochłonne.
+          </p>
+          <p>
+            Z pomocą przychodzi własność niezmienniczości: <strong>operacje elementarne na wierszach (lub kolumnach) nie zmieniają rzędu macierzy</strong>. Gdy sprowadzimy macierz do postaci schodkowej (każdy kolejny wiersz zaczyna się większą liczbą zer niż poprzedni), rząd jest równy po prostu liczbie jej niezerowych wierszy. Ponadto $\operatorname{rz}(A^T) = \operatorname{rz}(A)$, a jedyną macierzą rzędu $0$ jest macierz zerowa.
+          </p>
+        </div>
+
+        <div class="panel-brass">
+          <span class="badge badge-brass">Porównanie podejść</span>
+          <h3 class="panel-title">Przykład $3 \times 4$: minory vs eliminacja</h3>
+          <p>Dla macierzy $A = \begin{bmatrix} 5 & 1 & 2 & 3 \\ 1 & 4 & -1 & 2 \\ 9 & -2 & 5 & 4 \end{bmatrix}$ można wskazać niezerowy minor stopnia $2$, np. $\begin{vmatrix} 1 & 2 \\ 4 & -1 \end{vmatrix} = -9 \neq 0$, co daje $\operatorname{rz}(A) \ge 2$.</p>
+          <p>Wszystkie cztery minory stopnia $3$ zerują się, ponieważ trzeci wiersz jest kombinacją dwóch pierwszych ($w_3 = 2w_1 - w_2$). W postaci schodkowej trzeci wiersz wyzeruje się całkowicie, potwierdzając natychmiast $\operatorname{rz}(A) = 2$.</p>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #5: RZĄD MACIERZY -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="rank-preset">Macierz do wyznaczenia rzędu</label>
+              <select id="rank-preset" onchange="loadRankPreset(this.value)">
+                <option value="ex34">Macierz 3×4 (rz = 2)</option>
+                <option value="full3">Macierz 3×3 pełnego rzędu (rz = 3)</option>
+                <option value="ex44">Macierz 4×4 zdegenerowana (rz = 2)</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="rank-step-label">Krok 0 / 3</span>
+            <button type="button" class="btn-secondary" id="rank-prev" onclick="stepRank(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="rank-next" onclick="stepRank(1)">Następny krok</button>
+            <button type="button" class="btn-secondary" id="rank-finish" onclick="finishRank()">Postać schodkowa</button>
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <div id="rank-stage" class="matrix-stage"></div>
+          <div id="rank-note" class="step-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ VI ==================== -->
+    <section id="rozdzial-6" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział VI · Twierdzenie Kroneckera-Capellego</p>
+        <h2 class="section-title">Ile rozwiązań ma układ? Wystarczy porównać <em>$\operatorname{rz}(A)$</em> i <em>$\operatorname{rz}([A \mid B])$</em></h2>
+        <p class="section-summary">
+          Każdy układ równań liniowych możemy zapisać macierzowo jako $AX = B$, gdzie $A$ to macierz współczynników, $X$ — kolumna niewiadomych, a $B$ — kolumna wyrazów wolnych (np. w bilansowaniu przepływu ruchu przez skrzyżowania ulic).
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            <strong>Twierdzenie Kroneckera-Capellego:</strong> Układ równań liniowych $AX = B$ o $n$ niewiadomych ma rozwiązanie wtedy i tylko wtedy, gdy rząd macierzy głównej $A$ jest równy rzędowi macierzy rozszerzonej $[A \mid B]$:
+          </p>
+          <p>$$\operatorname{rz}(A) = \operatorname{rz}([A \mid B]).$$</p>
+          <p>
+            Zanim wykonamy pełne rozwiązanie, porównanie tych dwóch liczb z liczbą niewiadomych $n$ pozwala natychmiast sklasyfikować układ w jednym z trzech stanów.
+          </p>
+        </div>
+
+        <div class="panel-sky">
+          <span class="badge">Trzy stany układu</span>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Warunek na rzędy</th>
+                <th>Liczba rozwiązań</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\operatorname{rz}(A) &lt; \operatorname{rz}([A \mid B])$</td>
+                <td><strong>Układ sprzeczny</strong> — brak rozwiązań ($0$).</td>
+              </tr>
+              <tr>
+                <td>$\operatorname{rz}(A) = \operatorname{rz}([A \mid B]) = n$</td>
+                <td><strong>Układ oznaczony</strong> — dokładnie $1$ rozwiązanie.</td>
+              </tr>
+              <tr>
+                <td>$\operatorname{rz}(A) = \operatorname{rz}([A \mid B]) = r &lt; n$</td>
+                <td><strong>Układ nieoznaczony</strong> — nieskończenie wiele rozwiązań zależnych od $n - r$ parametrów.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #6: DIAGNOSTA KRONECKERA-CAPELLEGO -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="kc-preset">Typ układu do diagnozy</label>
+              <select id="kc-preset" onchange="loadKcPreset(this.value)">
+                <option value="unique">Układ oznaczony (1 rozwiązanie)</option>
+                <option value="inf">Układ nieoznaczony (1 parametr)</option>
+                <option value="inconsistent">Układ sprzeczny (0 rozwiązań)</option>
+              </select>
+            </div>
+          </div>
+          <p class="coord-label" style="margin:0;">Edytuj dowolne pole w [A | B], aby przetestować warunek na żywo</p>
+        </div>
+
+        <div class="lab-split two-col">
+          <div class="observation-well">
+            <div id="kc-input-stage" class="matrix-stage"></div>
+            <div id="kc-echelon-stage" class="matrix-stage"></div>
+          </div>
+          <div class="observation-well">
+            <div class="metric-row" id="kc-metrics"></div>
+            <div id="kc-diagnosis" class="step-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ VII ==================== -->
+    <section id="rozdzial-7" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział VII · Układy Cramera</p>
+        <h2 class="section-title">Wzory Cramera rozwiązują układy kwadratowe przez <em>podmianę kolumn</em></h2>
+        <p class="section-summary">
+          Gdy liczba równań równa się liczbie niewiadomych ($n \times n$), a wyznacznik macierzy głównej jest różny od zera ($\det A \neq 0$), układ ma dokładnie jedno rozwiązanie dane jawnymi ilorazami wyznaczników.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            Niech $AX = B$ będzie układem Cramera ($\det A \neq 0$). Wówczas kolejne składowe wektora niewiadomych obliczamy ze wzorów:
+          </p>
+          <p>$$x_i = \frac{\det A_i}{\det A} \qquad \text{dla } i = 1, 2, \dots, n,$$</p>
+          <p>
+            gdzie macierz $A_i$ powstaje z macierzy współczynników $A$ poprzez zastąpienie jej $i$-tej kolumny kolumną wyrazów wolnych $B$.
+          </p>
+        </div>
+
+        <div class="panel-brass">
+          <span class="badge badge-coral">Granica stosowalności</span>
+          <h3 class="panel-title">Co zrobić, gdy $\det A = 0$?</h3>
+          <p>
+            Gdy wyznacznik główny wynosi zero, wzory Cramera nie dają odpowiedzi (nie wolno dzielić przez zero) — układ może być wtedy zarówno sprzeczny, jak i nieoznaczony. Rozstrzyga to metoda eliminacji Gaussa-Jordana.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #7: WZORY CRAMERA -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="cramer-preset">Układ Cramera (3×3)</label>
+              <select id="cramer-preset" onchange="loadCramerPreset(this.value)">
+                <option value="std">Układ oznaczony (x₁=1, x₂=-3, x₃=2)</option>
+                <option value="frac">Układ o rozwiązaniach ułamkowych</option>
+                <option value="zero">Układ osobliwy (det A = 0)</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="cramer-step-label">Krok 1 / 4</span>
+            <button type="button" class="btn-secondary" id="cramer-prev" onclick="stepCramer(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="cramer-next" onclick="stepCramer(1)">Następny wyznacznik</button>
+            <button type="button" class="btn-secondary" id="cramer-finish" onclick="finishCramer()">Wszystkie xᵢ</button>
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <div id="cramer-stage" class="matrix-stage"></div>
+          <div id="cramer-note" class="step-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ VIII ==================== -->
+    <section id="rozdzial-8" class="chapter-section">
+      <div class="chapter-head">
+        <p class="coord-label">Rozdział VIII · Algorytm uniwersalny</p>
+        <h2 class="section-title">Eliminacja Gaussa-Jordana redukuje każdy układ do <em>czytelnego wyniku</em></h2>
+        <p class="section-summary">
+          Metoda eliminacji Gaussa-Jordana działa dla dowolnej liczby równań i niewiadomych. Przekształcenia elementarne na wierszach macierzy rozszerzonej $[A \mid B]$ zachowują zbiór rozwiązań układu, prowadząc do postaci schodkowej zredukowanej.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose-col">
+          <p>
+            Dozwolone są trzy <strong>operacje elementarne na wierszach</strong>:
+          </p>
+          <ol>
+            <li>Zamiana miejscami dwóch wierszy ($w_i \leftrightarrow w_j$).</li>
+            <li>Pomnożenie dowolnego wiersza przez liczbę różną od zera ($w_i \leftarrow c \cdot w_i$, $c \neq 0$).</li>
+            <li>Dodanie do dowolnego wiersza innego wiersza pomnożonego przez stałą ($w_i \leftarrow w_i + c \cdot w_j$).</li>
+          </ol>
+          <p>
+            W zwykłej eliminacji Gaussa dążymy do postaci schodkowej (zerując elementy pod elementami wiodącymi), po czym odczytujemy zmienne od dołu. W metodzie <strong>Gaussa-Jordana</strong> każdy element wiodący dzielimy do $1$ i zerujemy wartości również <em>nad</em> nim — w efekcie dla układu oznaczonego prawa kolumna bezpośrednio podaje gotowe wartości niewiadomych.
+          </p>
+        </div>
+
+        <div class="panel-sky">
+          <span class="badge">Czytanie wyniku końcowego</span>
+          <h3 class="panel-title">Jak interpretować zredukowaną macierz?</h3>
+          <ul>
+            <li><strong>Wiersz sprzeczności $[0 \;\; 0 \;\; \dots \;\; 0 \mid d]$ przy $d \neq 0$:</strong> oznacza równanie $0 = d$, więc układ nie ma rozwiązań.</li>
+            <li><strong>Wiersze zerowe $[0 \;\; \dots \;\; 0 \mid 0]$:</strong> oznaczają równania tożsamościowe $0 = 0$ i można je wykreślić.</li>
+            <li><strong>Kolumny bez jedynki wiodącej:</strong> odpowiadają zmiennym wolnym (parametrom $t_1, t_2, \dots$), od których zależą pozostałe niewiadome.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM #8: SOLVER GAUSSA-JORDANA -->
+      <div class="panel lab-wrapper">
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="field">
+              <label for="gj-preset">Wybierz układ równań</label>
+              <select id="gj-preset" onchange="loadGjPreset(this.value)">
+                <option value="ex3">Układ 3×3 (jednoznaczne x=1, y=1, z=2)</option>
+                <option value="ex4">Układ 4×4 oznaczony</option>
+                <option value="param">Układ 3×3 nieoznaczony (parametr t)</option>
+                <option value="bad">Układ 3×3 sprzeczny</option>
+              </select>
+            </div>
+            <button type="button" class="btn-secondary" onclick="runGjFromInputs()">Przelicz z tabeli</button>
+          </div>
+          <div class="control-group">
+            <span class="step-counter" id="gj-step-label">Krok 0 / 5</span>
+            <button type="button" class="btn-secondary" id="gj-prev" onclick="stepGj(-1)">Poprzedni</button>
+            <button type="button" class="btn-primary" id="gj-next" onclick="stepGj(1)">Następna operacja</button>
+            <button type="button" class="btn-secondary" id="gj-auto" onclick="toggleGjAuto()">Odtwórz</button>
+            <button type="button" class="btn-secondary" id="gj-finish" onclick="finishGj()">Wynik końcowy</button>
+          </div>
+        </div>
+
+        <div class="lab-split two-col">
+          <div class="observation-well">
+            <span class="badge">Edytowalna macierz rozszerzona [A | B]</span>
+            <div id="gj-input-grid" class="matrix-stage" style="padding: var(--space-xs) 0;"></div>
+            <div id="gj-error" class="form-error"></div>
+            <div id="gj-stage" class="matrix-stage"></div>
+          </div>
+          <div class="observation-well">
+            <span class="badge badge-brass">Dziennik operacji elementarnych</span>
+            <div id="gj-note" class="step-note"></div>
+            <ul id="gj-history" class="step-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="book-footer">
+    <p style="margin:0;">
+      <strong>Kompendium Algebry Liniowej</strong> — interaktywny przewodnik akademicki z dokładną arytmetyką wymierną i wizualizacjami algorytmów krok po kroku.
+    </p>
+    <p style="margin:0;">
+      Opracowanie dydaktyczne obejmujące rachunek macierzowy, wyznaczniki (reguła Sarrusa i rozwinięcie Laplace’a), odwracanie macierzy, równania macierzowe, rząd macierzy, twierdzenie Kroneckera-Capellego, wzory Cramera oraz metodę eliminacji Gaussa-Jordana.
+    </p>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       SILNIK DOKŁADNYCH UŁAMKÓW ZWYKŁYCH (BEZ BŁĘDÓW ZMIENNOPRZECINKOWYCH)
+       ========================================================================= */
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b !== 0) {
+        const t = a % b;
+        a = b;
+        b = t;
+      }
+      return a || 1;
+    }
+
+    function makeFrac(n, d) {
+      if (d === undefined) d = 1;
+      if (d === 0) return { n: 0, d: 1, invalid: true };
+      if (n === 0) return { n: 0, d: 1 };
+      if (d < 0) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+
+    function parseFrac(raw) {
+      const s = String(raw).trim().replace(',', '.');
+      if (s === '') return null;
+      if (s.includes('/')) {
+        const parts = s.split('/');
+        if (parts.length !== 2) return null;
+        const num = Number(parts[0].trim());
+        const den = Number(parts[1].trim());
+        if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return null;
+        if (!Number.isInteger(num) || !Number.isInteger(den)) {
+          return parseFrac(String(num / den));
+        }
+        return makeFrac(num, den);
+      }
+      const val = Number(s);
+      if (!Number.isFinite(val)) return null;
+      if (Number.isInteger(val)) return makeFrac(val, 1);
+      const str = val.toString();
+      if (str.includes('e') || str.includes('E')) return makeFrac(Math.round(val * 10000), 10000);
+      const dec = str.split('.')[1] ? str.split('.')[1].length : 0;
+      const factor = Math.pow(10, Math.min(dec, 6));
+      return makeFrac(Math.round(val * factor), factor);
+    }
+
+    function fAdd(a, b) { return makeFrac(a.n * b.d + b.n * a.d, a.d * b.d); }
+    function fSub(a, b) { return makeFrac(a.n * b.d - b.n * a.d, a.d * b.d); }
+    function fMul(a, b) { return makeFrac(a.n * b.n, a.d * b.d); }
+    function fDiv(a, b) {
+      if (b.n === 0) return { n: 0, d: 1, invalid: true };
+      return makeFrac(a.n * b.d, a.d * b.n);
+    }
+    function fNeg(a) { return makeFrac(-a.n, a.d); }
+    function fIsZero(a) { return a.n === 0; }
+    function fIsOne(a) { return a.n === 1 && a.d === 1; }
+    function fEq(a, b) { return a.n === b.n && a.d === b.d; }
+    function fStr(a) {
+      if (a.d === 1) return String(a.n);
+      return `${a.n}/${a.d}`;
+    }
+    function fParen(a) {
+      if (a.n < 0 || a.d !== 1) return `(${fStr(a)})`;
+      return fStr(a);
+    }
+    function cloneMat(M) {
+      return M.map(row => row.map(c => ({ n: c.n, d: c.d })));
+    }
+    function toFracMat(arr) {
+      return arr.map(row => row.map(v => typeof v === 'number' ? makeFrac(v, 1) : parseFrac(v) || makeFrac(0, 1)));
+    }
+
+    function detExact(M) {
+      const n = M.length;
+      if (n === 1) return M[0][0];
+      if (n === 2) return fSub(fMul(M[0][0], M[1][1]), fMul(M[0][1], M[1][0]));
+      let sum = makeFrac(0, 1);
+      for (let j = 0; j < n; j++) {
+        if (fIsZero(M[0][j])) continue;
+        const sub = [];
+        for (let r = 1; r < n; r++) {
+          const row = [];
+          for (let c = 0; c < n; c++) {
+            if (c !== j) row.push(M[r][c]);
+          }
+          sub.push(row);
+        }
+        const term = fMul(M[0][j], detExact(sub));
+        sum = (j % 2 === 0) ? fAdd(sum, term) : fSub(sum, term);
+      }
+      return sum;
+    }
+
+    function minorMat(M, skipR, skipC) {
+      const res = [];
+      for (let r = 0; r < M.length; r++) {
+        if (r === skipR) continue;
+        const row = [];
+        for (let c = 0; c < M[r].length; c++) {
+          if (c !== skipC) row.push(M[r][c]);
+        }
+        res.push(row);
+      }
+      return res;
+    }
+
+    function matMul(A, B) {
+      const m = A.length, n = A[0].length, r = B[0].length;
+      const C = [];
+      for (let i = 0; i < m; i++) {
+        const row = [];
+        for (let k = 0; k < r; k++) {
+          let sum = makeFrac(0, 1);
+          for (let j = 0; j < n; j++) {
+            sum = fAdd(sum, fMul(A[i][j], B[j][k]));
+          }
+          row.push(sum);
+        }
+        C.push(row);
+      }
+      return C;
+    }
+
+    function renderStaticMatrixHtml(M, opts) {
+      const options = opts || {};
+      const cols = M[0].length;
+      const wrapperClass = options.det ? 'det-bracket' : 'matrix-bracket';
+      let html = `<div class="matrix-block">`;
+      if (options.caption) {
+        html += `<div class="matrix-caption">${options.caption}</div>`;
+      }
+      html += `<div class="${wrapperClass}"><div class="matrix-grid" style="grid-template-columns: repeat(${cols}, auto);">`;
+      for (let r = 0; r < M.length; r++) {
+        for (let c = 0; c < cols; c++) {
+          let cls = 'm-cell';
+          if (options.cellClass) {
+            const extra = options.cellClass(r, c, M[r][c]);
+            if (extra) cls += ' ' + extra;
+          }
+          const val = (options.blankCell && options.blankCell(r, c)) ? '·' : fStr(M[r][c]);
+          html += `<span class="${cls}">${val}</span>`;
+        }
+      }
+      html += `</div></div></div>`;
+      return html;
+    }
+
+    function renderEditableMatrixHtml(M, prefix, caption, onChangeFn) {
+      const cols = M[0].length;
+      let html = `<div class="matrix-block">`;
+      if (caption) html += `<div class="matrix-caption">${caption}</div>`;
+      html += `<div class="matrix-bracket"><div class="matrix-grid" style="grid-template-columns: repeat(${cols}, auto);">`;
+      for (let r = 0; r < M.length; r++) {
+        for (let c = 0; c < cols; c++) {
+          html += `<input type="text" class="m-cell input-cell" id="${prefix}-${r}-${c}" value="${fStr(M[r][c])}" aria-label="${caption || 'Macierz'} wiersz ${r + 1} kolumna ${c + 1}" onchange="${onChangeFn}(${r}, ${c}, this.value)">`;
+        }
+      }
+      html += `</div></div></div>`;
+      return html;
+    }
+
+    /* =========================================================================
+       LAB 1: MNOŻENIE MACIERZY KROK PO KROKU
+       ========================================================================= */
+    const MULT_PRESETS = {
+      rect: {
+        A: toFracMat([[1, -1, 1, -1], [-1, 1, -1, 1]]),
+        B: toFracMat([[0], [-1], [2], [-3]])
+      },
+      noncomm: {
+        A: toFracMat([[1, 2], [0, 1]]),
+        B: toFracMat([[2, 1], [-1, 3]])
+      },
+      identity: {
+        A: toFracMat([[2, -1, 4], [0, 3, 1], [-2, 5, 1]]),
+        B: toFracMat([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+      }
+    };
+
+    const multState = {
+      preset: 'rect',
+      order: 'AB',
+      A: cloneMat(MULT_PRESETS.rect.A),
+      B: cloneMat(MULT_PRESETS.rect.B),
+      step: 0,
+      timer: null
+    };
+
+    function loadMultPreset(key) {
+      stopMultAuto();
+      const p = MULT_PRESETS[key];
+      if (!p) return;
+      multState.preset = key;
+      multState.A = cloneMat(p.A);
+      multState.B = cloneMat(p.B);
+      multState.step = 0;
+      renderMult();
+    }
+
+    function setMultOrder(order) {
+      stopMultAuto();
+      multState.order = order;
+      multState.step = 0;
+      const bAB = document.getElementById('btn-order-ab');
+      const bBA = document.getElementById('btn-order-ba');
+      if (bAB) bAB.classList.toggle('active', order === 'AB');
+      if (bBA) bBA.classList.toggle('active', order === 'BA');
+      renderMult();
+    }
+
+    function updateMultCell(which, r, c, val) {
+      stopMultAuto();
+      const parsed = parseFrac(val);
+      if (!parsed) {
+        renderMult();
+        return;
+      }
+      if (which === 'A') multState.A[r][c] = parsed;
+      else multState.B[r][c] = parsed;
+      renderMult();
+    }
+
+    function getMultOperands() {
+      if (multState.order === 'AB') {
+        return { L: multState.A, R: multState.B, nameL: 'A', nameR: 'B', resName: 'A·B', editableL: 'A', editableR: 'B' };
+      }
+      return { L: multState.B, R: multState.A, nameL: 'B', nameR: 'A', resName: 'B·A', editableL: 'B', editableR: 'A' };
+    }
+
+    function stepMult(delta) {
+      stopMultAuto();
+      const ops = getMultOperands();
+      const compatible = ops.L[0].length === ops.R.length;
+      if (!compatible) return;
+      const total = ops.L.length * ops.R[0].length;
+      multState.step = Math.max(0, Math.min(total - 1, multState.step + delta));
+      renderMult();
+    }
+
+    function finishMult() {
+      stopMultAuto();
+      const ops = getMultOperands();
+      if (ops.L[0].length !== ops.R.length) return;
+      multState.step = ops.L.length * ops.R[0].length;
+      renderMult();
+    }
+
+    function stopMultAuto() {
+      if (multState.timer) {
+        clearInterval(multState.timer);
+        multState.timer = null;
+      }
+      const btn = document.getElementById('mult-auto');
+      if (btn) btn.textContent = 'Odtwórz';
+    }
+
+    function toggleMultAuto() {
+      if (multState.timer) {
+        stopMultAuto();
+        return;
+      }
+      const ops = getMultOperands();
+      if (ops.L[0].length !== ops.R.length) return;
+      const total = ops.L.length * ops.R[0].length;
+      if (multState.step >= total - 1) multState.step = 0;
+      const btn = document.getElementById('mult-auto');
+      if (btn) btn.textContent = 'Pauza';
+      renderMult();
+      multState.timer = setInterval(function () {
+        if (multState.step >= total - 1) {
+          stopMultAuto();
+          return;
+        }
+        multState.step++;
+        renderMult();
+      }, 1300);
+    }
+
+    function renderMult() {
+      const stage = document.getElementById('mult-stage');
+      const note = document.getElementById('mult-note');
+      const label = document.getElementById('mult-step-label');
+      const prevBtn = document.getElementById('mult-prev');
+      const nextBtn = document.getElementById('mult-next');
+      if (!stage || !note || !label) return;
+
+      const ops = getMultOperands();
+      const m = ops.L.length;
+      const nL = ops.L[0].length;
+      const nR = ops.R.length;
+      const rCols = ops.R[0].length;
+      const compatible = nL === nR;
+
+      if (!compatible) {
+        label.textContent = 'Niezgodne wymiary';
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+
+        stage.innerHTML =
+          renderStaticMatrixHtml(ops.L, { caption: `${ops.nameL} (${m}×${nL})` }) +
+          `<span class="op-symbol">·</span>` +
+          renderStaticMatrixHtml(ops.R, { caption: `${ops.nameR} (${nR}×${rCols})` });
+
+        note.className = 'step-note status-error';
+        note.innerHTML =
+          `<strong>Mnożenie ${ops.resName} jest niewykonalne.</strong>` +
+          `<div class="mono-readout">Liczba kolumn macierzy ${ops.nameL} (${nL}) ≠ liczbie wierszy macierzy ${ops.nameR} (${nR}). Aby odwrócić kolejność i wykonać B·A, macierze muszą mieć zgodne wymiary wewnętrzne.</div>`;
+        return;
+      }
+
+      const C = matMul(ops.L, ops.R);
+      const total = m * rCols;
+      const showAll = multState.step >= total;
+      const activeIdx = showAll ? total - 1 : multState.step;
+      const curRow = Math.floor(activeIdx / rCols);
+      const curCol = activeIdx % rCols;
+
+      label.textContent = showAll ? `Gotowe (${total} / ${total})` : `Krok ${activeIdx + 1} / ${total}`;
+      if (prevBtn) prevBtn.disabled = activeIdx <= 0 && !showAll;
+      if (nextBtn) nextBtn.disabled = showAll || activeIdx >= total - 1;
+
+      function buildInputTable(M, which, hlRow, hlCol) {
+        const cols = M[0].length;
+        let h = `<div class="matrix-block"><div class="matrix-caption">${which} (${M.length}×${cols})</div><div class="matrix-bracket"><div class="matrix-grid" style="grid-template-columns: repeat(${cols}, auto);">`;
+        for (let i = 0; i < M.length; i++) {
+          for (let j = 0; j < cols; j++) {
+            let cls = 'm-cell input-cell';
+            if (!showAll) {
+              if (hlRow !== null && i === hlRow) cls += ' hl-brass';
+              if (hlCol !== null && j === hlCol) cls += ' hl-sky';
+            }
+            h += `<input type="text" class="${cls}" value="${fStr(M[i][j])}" aria-label="Macierz ${which} wiersz ${i + 1} kolumna ${j + 1}" onchange="updateMultCell('${which}', ${i}, ${j}, this.value)">`;
+          }
+        }
+        h += `</div></div></div>`;
+        return h;
+      }
+
+      const leftHtml = buildInputTable(ops.L, ops.nameL, curRow, null);
+      const rightHtml = buildInputTable(ops.R, ops.nameR, null, curCol);
+      const resHtml = renderStaticMatrixHtml(C, {
+        caption: `${ops.resName} (${m}×${rCols})`,
+        cellClass: function (i, j) {
+          const idx = i * rCols + j;
+          if (!showAll && i === curRow && j === curCol) return 'hl-mint';
+          if (showAll || idx < activeIdx) return '';
+          return 'hl-dim';
+        },
+        blankCell: function (i, j) {
+          const idx = i * rCols + j;
+          return !showAll && idx > activeIdx;
+        }
+      });
+
+      stage.innerHTML = leftHtml + `<span class="op-symbol">·</span>` + rightHtml + `<span class="op-symbol">=</span>` + resHtml;
+
+      if (showAll) {
+        note.className = 'step-note status-positive';
+        let extra = '';
+        if (m === rCols && m === nL && multState.preset === 'noncomm') {
+          const alt = multState.order === 'AB' ? matMul(multState.B, multState.A) : matMul(multState.A, multState.B);
+          const same = C.every((row, i) => row.every((val, j) => fEq(val, alt[i][j])));
+          extra = same
+            ? ` Te dwie macierze akurat komutują (${ops.nameL}${ops.nameR} = ${ops.nameR}${ops.nameL}).`
+            : ` Zauważ, że w odwrotnej kolejności wynik jest inny — przełącz przyciskiem „Kolejność B · A”, aby porównać.`;
+        }
+        note.innerHTML = `<strong>Obliczono całą macierz iloczynu ${ops.resName}.</strong><div class="mono-readout">Wszystkie ${total} wyrazów wyznaczono jako iloczyny skalarne odpowiednich wierszy i kolumn.${extra}</div>`;
+      } else {
+        const terms = [];
+        const products = [];
+        for (let j = 0; j < nL; j++) {
+          const a = ops.L[curRow][j];
+          const b = ops.R[j][curCol];
+          terms.push(`${fParen(a)}·${fParen(b)}`);
+          products.push(fStr(fMul(a, b)));
+        }
+        note.className = 'step-note';
+        note.innerHTML =
+          `<strong>Wyraz c<sub>${curRow + 1}${curCol + 1}</sub> = wiersz ${curRow + 1} z ${ops.nameL} × kolumna ${curCol + 1} z ${ops.nameR}</strong>` +
+          `<div class="mono-readout">c<sub>${curRow + 1}${curCol + 1}</sub> = ${terms.join(' + ')} = ${products.join(' + ')} = <strong>${fStr(C[curRow][curCol])}</strong></div>`;
+      }
+    }
+
+    /* =========================================================================
+       LAB 2A: REGUŁA SARRUSA (3x3)
+       ========================================================================= */
+    const SARRUS_PRESETS = {
+      std: toFracMat([[1, 2, 3], [0, 4, 1], [2, -1, 5]]),
+      neg: toFracMat([[1, 0, 2], [1, 2, 1], [3, 1, 1]]),
+      zero: toFracMat([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+    };
+
+    const sarrusState = {
+      M: cloneMat(SARRUS_PRESETS.std),
+      step: 0
+    };
+
+    function loadSarrusPreset(key) {
+      const p = SARRUS_PRESETS[key];
+      if (!p) return;
+      sarrusState.M = cloneMat(p);
+      sarrusState.step = 0;
+      renderSarrus();
+    }
+
+    function updateSarrusCell(r, c, val) {
+      const parsed = parseFrac(val);
+      if (!parsed) { renderSarrus(); return; }
+      sarrusState.M[r][c] = parsed;
+      renderSarrus();
+    }
+
+    function stepSarrus(delta) {
+      sarrusState.step = Math.max(0, Math.min(6, sarrusState.step + delta));
+      renderSarrus();
+    }
+
+    function finishSarrus() {
+      sarrusState.step = 6;
+      renderSarrus();
+    }
+
+    function renderSarrus() {
+      const board = document.getElementById('sarrus-board');
+      const note = document.getElementById('sarrus-note');
+      const sumEl = document.getElementById('sarrus-sum');
+      const label = document.getElementById('sarrus-step-label');
+      const prevBtn = document.getElementById('sarrus-prev');
+      const nextBtn = document.getElementById('sarrus-next');
+      if (!board || !note || !sumEl || !label) return;
+
+      const M = sarrusState.M;
+      const diags = [
+        { sign: 1, cells: [[0,0],[1,1],[2,2]], label: 'Przekątna główna 1 (+)' },
+        { sign: 1, cells: [[0,1],[1,2],[2,3]], label: 'Przekątna równoległa 2 (+)' },
+        { sign: 1, cells: [[0,2],[1,3],[2,4]], label: 'Przekątna równoległa 3 (+)' },
+        { sign: -1, cells: [[2,0],[1,1],[0,2]], label: 'Przeciwprzekątna 1 (−)' },
+        { sign: -1, cells: [[2,1],[1,2],[0,3]], label: 'Przeciwprzekątna 2 (−)' },
+        { sign: -1, cells: [[2,2],[1,3],[0,4]], label: 'Przeciwprzekątna 3 (−)' }
+      ];
+
+      const s = sarrusState.step;
+      const showAll = s === 6;
+      const activeIdx = showAll ? 5 : s;
+      label.textContent = showAll ? 'Gotowe (6 / 6)' : `Przekątna ${activeIdx + 1} / 6`;
+      if (prevBtn) prevBtn.disabled = s <= 0;
+      if (nextBtn) nextBtn.disabled = s >= 6;
+
+      // 3x5 extended grid
+      let gridHtml = `<div style="display:flex; align-items:center; gap:var(--space-sm); position:relative; z-index:2;">`;
+      gridHtml += `<div class="det-bracket"><div class="matrix-grid" style="grid-template-columns: repeat(3, auto);">`;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          let cls = 'm-cell input-cell';
+          if (!showAll) {
+            const d = diags[activeIdx];
+            if (d.cells.some(p => p[0] === r && p[1] === c)) {
+              cls += d.sign > 0 ? ' hl-mint' : ' hl-coral';
+            }
+          }
+          gridHtml += `<input type="text" class="${cls}" data-sr="${r}" data-sc="${c}" value="${fStr(M[r][c])}" aria-label="Sarrus wiersz ${r + 1} kolumna ${c + 1}" onchange="updateSarrusCell(${r}, ${c}, this.value)">`;
+        }
+      }
+      gridHtml += `</div></div>`;
+
+      // Two ghost columns
+      gridHtml += `<div class="matrix-grid" style="grid-template-columns: repeat(2, auto);">`;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 2; c++) {
+          const extCol = 3 + c;
+          let cls = 'm-cell ghost-col';
+          if (!showAll) {
+            const d = diags[activeIdx];
+            if (d.cells.some(p => p[0] === r && p[1] === extCol)) {
+              cls += d.sign > 0 ? ' hl-mint' : ' hl-coral';
+            }
+          }
+          gridHtml += `<span class="${cls}" data-sr="${r}" data-sc="${extCol}">${fStr(M[r][c])}</span>`;
+        }
+      }
+      gridHtml += `</div></div>`;
+
+      board.innerHTML = gridHtml + `<svg class="sarrus-svg" aria-hidden="true"></svg>`;
+
+      requestAnimationFrame(function () {
+        const svg = board.querySelector('.sarrus-svg');
+        if (!svg) return;
+        const bRect = board.getBoundingClientRect();
+        if (bRect.width === 0 || bRect.height === 0) return;
+        svg.setAttribute('viewBox', `0 0 ${bRect.width} ${bRect.height}`);
+        let svgLines = '';
+        const indicesToDraw = showAll ? [0, 1, 2, 3, 4, 5] : [activeIdx];
+        indicesToDraw.forEach(function (idx) {
+          const d = diags[idx];
+          const el1 = board.querySelector(`[data-sr="${d.cells[0][0]}"][data-sc="${d.cells[0][1]}"]`);
+          const el2 = board.querySelector(`[data-sr="${d.cells[2][0]}"][data-sc="${d.cells[2][1]}"]`);
+          if (!el1 || !el2) return;
+          const r1 = el1.getBoundingClientRect();
+          const r2 = el2.getBoundingClientRect();
+          const x1 = r1.left - bRect.left + r1.width / 2;
+          const y1 = r1.top - bRect.top + r1.height / 2;
+          const x2 = r2.left - bRect.left + r2.width / 2;
+          const y2 = r2.top - bRect.top + r2.height / 2;
+          const color = d.sign > 0 ? 'var(--positive)' : 'var(--warning)';
+          const opacity = showAll ? '0.45' : '0.92';
+          const dash = d.sign > 0 ? '' : 'stroke-dasharray="5 4"';
+          svgLines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="3" stroke-opacity="${opacity}" ${dash} stroke-linecap="round" />`;
+        });
+        svg.innerHTML = svgLines;
+      });
+
+      // Compute partial & total
+      let plusTerms = [];
+      let minusTerms = [];
+      let running = makeFrac(0, 1);
+      const count = showAll ? 6 : activeIdx + 1;
+
+      for (let i = 0; i < count; i++) {
+        const d = diags[i];
+        const vals = d.cells.map(p => M[p[0]][p[1] % 3]);
+        const prod = fMul(fMul(vals[0], vals[1]), vals[2]);
+        const expr = `${fParen(vals[0])}·${fParen(vals[1])}·${fParen(vals[2])} = ${fStr(prod)}`;
+        if (d.sign > 0) {
+          plusTerms.push(expr);
+          running = fAdd(running, prod);
+        } else {
+          minusTerms.push(expr);
+          running = fSub(running, prod);
+        }
+      }
+
+      const cur = diags[activeIdx];
+      const cVals = cur.cells.map(p => M[p[0]][p[1] % 3]);
+      const cProd = fMul(fMul(cVals[0], cVals[1]), cVals[2]);
+
+      if (showAll) {
+        note.className = 'step-note status-positive';
+        note.innerHTML = `<strong>Wyznacznik obliczony metodą Sarrusa: det A = ${fStr(running)}</strong><div class="mono-readout">${fIsZero(running) ? 'det A = 0 — macierz jest osobliwa (brak macierzy odwrotnej).' : 'det A ≠ 0 — macierz jest nieosobliwa i odwracalna.'}</div>`;
+      } else {
+        note.className = cur.sign > 0 ? 'step-note status-positive' : 'step-note status-warning';
+        note.innerHTML = `<strong>${cur.label}</strong><div class="mono-readout">${cur.sign > 0 ? '+' : '−'} (${fParen(cVals[0])} · ${fParen(cVals[1])} · ${fParen(cVals[2])}) = ${cur.sign > 0 ? fStr(cProd) : fStr(fNeg(cProd))}</div>`;
+      }
+
+      sumEl.innerHTML =
+        `Dodatnie (+): ${plusTerms.length ? plusTerms.join(' ; ') : '—'}<br>` +
+        `Ujemne (−): ${minusTerms.length ? minusTerms.join(' ; ') : '—'}<br>` +
+        `<strong>Suma częściowa: ${fStr(running)}</strong>`;
+    }
+
+    /* =========================================================================
+       LAB 2B: ROZWINIĘCIE LAPLACE'A
+       ========================================================================= */
+    const LAPLACE_PRESETS = {
+      ex4: toFracMat([[-1, 2, -3, 4], [0, 5, 3, -7], [1, 3, -5, 9], [2, -2, 4, 6]]),
+      tri3: toFracMat([[1, 0, 0], [-1, 2, 0], [1, -2, 3]]),
+      ex3: toFracMat([[2, 0, 1], [3, 4, 0], [-1, 0, 5]])
+    };
+
+    const laplaceState = {
+      M: cloneMat(LAPLACE_PRESETS.ex4),
+      line: 'r1', // r0..r3 or c0..c3 (0-indexed; r1 = 2nd row)
+      step: 0
+    };
+
+    function populateLaplaceSelect() {
+      const sel = document.getElementById('laplace-line');
+      if (!sel) return;
+      const n = laplaceState.M.length;
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const zeros = laplaceState.M[i].filter(fIsZero).length;
+        html += `<option value="r${i}">Wiersz ${i + 1} (zer: ${zeros})</option>`;
+      }
+      for (let j = 0; j < n; j++) {
+        let zeros = 0;
+        for (let i = 0; i < n; i++) if (fIsZero(laplaceState.M[i][j])) zeros++;
+        html += `<option value="c${j}">Kolumna ${j + 1} (zer: ${zeros})</option>`;
+      }
+      sel.innerHTML = html;
+      sel.value = laplaceState.line;
+    }
+
+    function loadLaplacePreset(key) {
+      const p = LAPLACE_PRESETS[key];
+      if (!p) return;
+      laplaceState.M = cloneMat(p);
+      laplaceState.line = key === 'ex4' ? 'r1' : (key === 'tri3' ? 'r0' : 'c1');
+      laplaceState.step = 0;
+      populateLaplaceSelect();
+      renderLaplace();
+    }
+
+    function setLaplaceLine(val) {
+      laplaceState.line = val;
+      laplaceState.step = 0;
+      renderLaplace();
+    }
+
+    function stepLaplace(delta) {
+      const n = laplaceState.M.length;
+      laplaceState.step = Math.max(0, Math.min(n, laplaceState.step + delta));
+      renderLaplace();
+    }
+
+    function finishLaplace() {
+      laplaceState.step = laplaceState.M.length;
+      renderLaplace();
+    }
+
+    function renderLaplace() {
+      const stage = document.getElementById('laplace-stage');
+      const note = document.getElementById('laplace-note');
+      const list = document.getElementById('laplace-terms');
+      const label = document.getElementById('laplace-step-label');
+      const prevBtn = document.getElementById('laplace-prev');
+      const nextBtn = document.getElementById('laplace-next');
+      if (!stage || !note || !list || !label) return;
+
+      const M = laplaceState.M;
+      const n = M.length;
+      const isRow = laplaceState.line[0] === 'r';
+      const fixedIdx = parseInt(laplaceState.line.slice(1), 10);
+      const showAll = laplaceState.step >= n;
+      const activeIdx = showAll ? n - 1 : laplaceState.step;
+
+      label.textContent = showAll ? `Suma (${n} / ${n})` : `Składnik ${activeIdx + 1} / ${n}`;
+      if (prevBtn) prevBtn.disabled = laplaceState.step <= 0;
+      if (nextBtn) nextBtn.disabled = showAll;
+
+      const curR = isRow ? fixedIdx : activeIdx;
+      const curC = isRow ? activeIdx : fixedIdx;
+      const elem = M[curR][curC];
+      const sign = ((curR + curC) % 2 === 0) ? 1 : -1;
+      const sub = minorMat(M, curR, curC);
+      const subDet = detExact(sub);
+
+      const mainHtml = renderStaticMatrixHtml(M, {
+        det: true,
+        caption: `Macierz A (${n}×${n})`,
+        cellClass: function (r, c) {
+          if (showAll) {
+            return (isRow ? r === fixedIdx : c === fixedIdx) ? 'hl-sky' : '';
+          }
+          if (r === curR && c === curC) return 'hl-brass';
+          if (r === curR || c === curC) return 'hl-dim';
+          return 'hl-sky';
+        }
+      });
+
+      const subHtml = showAll ? '' : renderStaticMatrixHtml(sub, {
+        det: true,
+        caption: `Minor A${curR + 1}${curC + 1} (${n - 1}×${n - 1})`,
+        cellClass: function () { return 'hl-sky'; }
+      });
+
+      stage.innerHTML = mainHtml + (showAll ? '' : `<span class="op-symbol">→</span>` + subHtml);
+
+      let total = makeFrac(0, 1);
+      let termsHtml = '';
+      for (let k = 0; k < n; k++) {
+        const r = isRow ? fixedIdx : k;
+        const c = isRow ? k : fixedIdx;
+        const val = M[r][c];
+        const sgn = ((r + c) % 2 === 0) ? 1 : -1;
+        const mDet = fIsZero(val) ? makeFrac(0, 1) : detExact(minorMat(M, r, c));
+        const contrib = fMul(makeFrac(sgn, 1), fMul(val, mDet));
+        if (showAll || k <= activeIdx) {
+          total = fAdd(total, contrib);
+        }
+        const cls = (!showAll && k === activeIdx) ? 'step-item active' : ((showAll || k < activeIdx) ? 'step-item done' : 'step-item');
+        const detail = fIsZero(val)
+          ? `a<sub>${r + 1}${c + 1}</sub> = 0 → składnik pominięty (0)`
+          : `(${sgn > 0 ? '+1' : '−1'}) · ${fParen(val)} · det(A<sub>${r + 1}${c + 1}</sub> = ${fStr(mDet)}) = <strong>${fStr(contrib)}</strong>`;
+        termsHtml += `<li class="${cls}"><span class="coord-label">Składnik ${k + 1} (wiersz ${r + 1}, kol. ${c + 1})</span><span class="mono-readout">${detail}</span></li>`;
+      }
+      list.innerHTML = termsHtml;
+
+      if (showAll) {
+        note.className = 'step-note status-positive';
+        note.innerHTML = `<strong>Zakończono rozwinięcie Laplace’a względem ${isRow ? 'wiersza' : 'kolumny'} ${fixedIdx + 1}</strong><div class="mono-readout">det A = <strong>${fStr(total)}</strong></div>`;
+      } else {
+        note.className = fIsZero(elem) ? 'step-note status-positive' : 'step-note';
+        note.innerHTML = fIsZero(elem)
+          ? `<strong>Wyraz a<sub>${curR + 1}${curC + 1}</sub> = 0 — zysk obliczeniowy!</strong><div class="mono-readout">Ponieważ wyraz jest zerem, nie musimy w ogóle obliczać wyznacznika minora A<sub>${curR + 1}${curC + 1}</sub>.</div>`
+          : `<strong>Znak (−1)<sup>${curR + 1}+${curC + 1}</sup> = ${sign > 0 ? '+1' : '−1'}, wyraz a<sub>${curR + 1}${curC + 1}</sub> = ${fStr(elem)}</strong><div class="mono-readout">det(A<sub>${curR + 1}${curC + 1}</sub>) = ${fStr(subDet)} · Suma częściowa = ${fStr(total)}</div>`;
+      }
+    }
+
+    /* =========================================================================
+       SILNIK KROKOWEJ ELIMINACJI GAUSSA-JORDANA (DLA ODWRACANIA, RZĘDU I UKŁADÓW)
+       ========================================================================= */
+    function buildGaussJordanTrace(AInput, BInput) {
+      const m = AInput.length;
+      const n = AInput[0].length;
+      const bCols = BInput ? BInput[0].length : 0;
+      const M = AInput.map((row, r) => row.map(c => ({ n: c.n, d: c.d })).concat(BInput ? BInput[r].map(c => ({ n: c.n, d: c.d })) : []));
+
+      const steps = [{
+        M: cloneMat(M),
+        desc: 'Stan początkowy macierzy przed redukcją.',
+        pivot: null,
+        targetRow: null
+      }];
+
+      let pivotRow = 0;
+      const pivotCols = [];
+
+      for (let col = 0; col < n && pivotRow < m; col++) {
+        let sel = -1;
+        for (let r = pivotRow; r < m; r++) {
+          if (!fIsZero(M[r][col])) { sel = r; break; }
+        }
+        if (sel === -1) continue;
+
+        if (sel !== pivotRow) {
+          const tmp = M[sel];
+          M[sel] = M[pivotRow];
+          M[pivotRow] = tmp;
+          steps.push({
+            M: cloneMat(M),
+            desc: `Zamiana wierszy: w${pivotRow + 1} ↔ w${sel + 1}, aby wstawić niezerowy element na pozycję wiodącą.`,
+            pivot: [pivotRow, col],
+            targetRow: sel
+          });
+        }
+
+        const piv = M[pivotRow][col];
+        if (!fIsOne(piv)) {
+          const invPiv = fDiv(makeFrac(1, 1), piv);
+          for (let c = col; c < n + bCols; c++) {
+            M[pivotRow][c] = fMul(M[pivotRow][c], invPiv);
+          }
+          steps.push({
+            M: cloneMat(M),
+            desc: `Normalizacja wiersza w${pivotRow + 1}: w${pivotRow + 1} ← (${fStr(invPiv)}) · w${pivotRow + 1}, aby uzyskać jedynkę wiodącą.`,
+            pivot: [pivotRow, col],
+            targetRow: pivotRow
+          });
+        }
+
+        for (let r = 0; r < m; r++) {
+          if (r === pivotRow || fIsZero(M[r][col])) continue;
+          const factor = M[r][col];
+          for (let c = col; c < n + bCols; c++) {
+            M[r][c] = fSub(M[r][c], fMul(factor, M[pivotRow][c]));
+          }
+          const signTxt = factor.n >= 0 ? `− ${fParen(factor)}` : `+ ${fParen(fNeg(factor))}`;
+          steps.push({
+            M: cloneMat(M),
+            desc: `Zerowanie w kolumnie ${col + 1}: w${r + 1} ← w${r + 1} ${signTxt} · w${pivotRow + 1}.`,
+            pivot: [pivotRow, col],
+            targetRow: r
+          });
+        }
+
+        pivotCols.push(col);
+        pivotRow++;
+      }
+
+      return { steps, pivotCols, finalM: M };
+    }
+
+    function buildEchelonOnlyTrace(AInput, BInput) {
+      const m = AInput.length;
+      const n = AInput[0].length;
+      const bCols = BInput ? BInput[0].length : 0;
+      const M = AInput.map((row, r) => row.map(c => ({ n: c.n, d: c.d })).concat(BInput ? BInput[r].map(c => ({ n: c.n, d: c.d })) : []));
+
+      const steps = [{
+        M: cloneMat(M),
+        desc: 'Macierz wyjściowa przed przekształceniami elementarnymi.',
+        pivot: null,
+        targetRow: null
+      }];
+
+      let pivotRow = 0;
+      for (let col = 0; col < n && pivotRow < m; col++) {
+        let sel = -1;
+        for (let r = pivotRow; r < m; r++) {
+          if (!fIsZero(M[r][col])) { sel = r; break; }
+        }
+        if (sel === -1) continue;
+        if (sel !== pivotRow) {
+          const tmp = M[sel];
+          M[sel] = M[pivotRow];
+          M[pivotRow] = tmp;
+          steps.push({
+            M: cloneMat(M),
+            desc: `Zamiana wierszy: w${pivotRow + 1} ↔ w${sel + 1}.`,
+            pivot: [pivotRow, col],
+            targetRow: sel
+          });
+        }
+        const piv = M[pivotRow][col];
+        for (let r = pivotRow + 1; r < m; r++) {
+          if (fIsZero(M[r][col])) continue;
+          const factor = fDiv(M[r][col], piv);
+          for (let c = col; c < n + bCols; c++) {
+            M[r][c] = fSub(M[r][c], fMul(factor, M[pivotRow][c]));
+          }
+          steps.push({
+            M: cloneMat(M),
+            desc: `Eliminacja pod elementem (${pivotRow + 1},${col + 1}): w${r + 1} ← w${r + 1} − (${fStr(factor)}) · w${pivotRow + 1}.`,
+            pivot: [pivotRow, col],
+            targetRow: r
+          });
+        }
+        pivotRow++;
+      }
+
+      return { steps, finalM: M };
+    }
+
+    function renderAugmentedMatrixHtml(M, splitCol, caption, stepInfo) {
+      const rows = M.length;
+      const totalCols = M[0].length;
+      const gridCols = splitCol < totalCols
+        ? `repeat(${splitCol}, auto) 6px repeat(${totalCols - splitCol}, auto)`
+        : `repeat(${totalCols}, auto)`;
+
+      let html = `<div class="matrix-block">`;
+      if (caption) html += `<div class="matrix-caption">${caption}</div>`;
+      html += `<div class="matrix-bracket"><div class="aug-grid" style="grid-template-columns: ${gridCols};">`;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < totalCols; c++) {
+          if (c === splitCol && splitCol < totalCols) {
+            html += `<div class="aug-sep" aria-hidden="true"></div>`;
+          }
+          let cls = 'm-cell';
+          if (stepInfo && stepInfo.pivot && stepInfo.pivot[0] === r && stepInfo.pivot[1] === c) {
+            cls += ' hl-pivot';
+          } else if (stepInfo && stepInfo.pivot && stepInfo.pivot[0] === r) {
+            cls += ' hl-brass';
+          } else if (stepInfo && stepInfo.targetRow === r) {
+            cls += ' hl-sky';
+          }
+          html += `<span class="${cls}">${fStr(M[r][c])}</span>`;
+        }
+      }
+      html += `</div></div></div>`;
+      return html;
+    }
+
+    /* =========================================================================
+       LAB 3: MACIERZ ODWROTNA & TEST
+       ========================================================================= */
+    const INV_PRESETS = {
+      ex2: toFracMat([[2, 4], [0, 1]]),
+      ex3: toFracMat([[1, 2, 1], [1, 3, 2], [0, 2, 1]]),
+      singular: toFracMat([[1, 2, 3], [2, 4, 6], [0, 1, 2]])
+    };
+
+    const invState = {
+      key: 'ex2',
+      trace: null,
+      step: 0
+    };
+
+    function checkInvQuiz(idx, btn) {
+      const box = document.getElementById('inv-quiz-options');
+      const fb = document.getElementById('inv-quiz-feedback');
+      if (!box || !fb) return;
+      const cards = box.querySelectorAll('.quiz-card');
+      cards.forEach(c => c.classList.remove('selected-ok', 'selected-bad'));
+      fb.style.display = 'grid';
+
+      if (idx === 1) {
+        btn.classList.add('selected-ok');
+        fb.className = 'step-note status-positive';
+        fb.innerHTML = `<strong>Poprawnie!</strong><div class="mono-readout">det A = 3·5 − 8·2 = −1. Ze wzoru 2×2: (1/−1) · [5, −8 / −2, 3] = [−5, 8 / 2, −3]. Sprawdzenie: [3, 8 / 2, 5]·[−5, 8 / 2, −3] = [1, 0 / 0, 1].</div>`;
+      } else {
+        btn.classList.add('selected-bad');
+        fb.className = 'step-note status-error';
+        fb.innerHTML = `<strong>Nie tym razem.</strong><div class="mono-readout">Zwróć uwagę na znak wyznacznika: det A = 15 − 16 = −1, więc po przemnożeniu przez 1/(−1) = −1 wszystkie znaki we wzorze zmieniają się na przeciwne.</div>`;
+      }
+    }
+
+    function makeIdentity(n) {
+      const I = [];
+      for (let r = 0; r < n; r++) {
+        const row = [];
+        for (let c = 0; c < n; c++) row.push(makeFrac(r === c ? 1 : 0, 1));
+        I.push(row);
+      }
+      return I;
+    }
+
+    function loadInvPreset(key) {
+      const M = INV_PRESETS[key];
+      if (!M) return;
+      invState.key = key;
+      const n = M.length;
+      invState.trace = buildGaussJordanTrace(M, makeIdentity(n));
+      invState.step = 0;
+      renderInv();
+    }
+
+    function stepInv(delta) {
+      if (!invState.trace) return;
+      const maxS = invState.trace.steps.length - 1;
+      invState.step = Math.max(0, Math.min(maxS, invState.step + delta));
+      renderInv();
+    }
+
+    function finishInv() {
+      if (!invState.trace) return;
+      invState.step = invState.trace.steps.length - 1;
+      renderInv();
+    }
+
+    function renderInv() {
+      const stage = document.getElementById('inv-stage');
+      const note = document.getElementById('inv-note');
+      const label = document.getElementById('inv-step-label');
+      const prevBtn = document.getElementById('inv-prev');
+      const nextBtn = document.getElementById('inv-next');
+      if (!stage || !note || !label || !invState.trace) return;
+
+      const steps = invState.trace.steps;
+      const maxS = steps.length - 1;
+      const cur = steps[invState.step];
+      const n = cur.M.length;
+      const det = detExact(INV_PRESETS[invState.key]);
+
+      label.textContent = `Krok ${invState.step} / ${maxS}`;
+      if (prevBtn) prevBtn.disabled = invState.step <= 0;
+      if (nextBtn) nextBtn.disabled = invState.step >= maxS;
+
+      stage.innerHTML = renderAugmentedMatrixHtml(cur.M, n, `[A | I${n}] — krok ${invState.step}`, cur);
+
+      if (invState.step === maxS) {
+        if (fIsZero(det)) {
+          note.className = 'step-note status-error';
+          note.innerHTML = `<strong>Brak macierzy odwrotnej (det A = 0)</strong><div class="mono-readout">Po lewej stronie pojawił się wiersz zerowy — lewy blok nie da się sprowadzić do macierzy jednostkowej I<sub>${n}</sub>. Macierz jest osobliwa.</div>`;
+        } else {
+          note.className = 'step-note status-positive';
+          note.innerHTML = `<strong>Sukces! Prawy blok to macierz odwrotna A<sup>−1</sup></strong><div class="mono-readout">det A = ${fStr(det)} ≠ 0. Lewa strona osiągnęła postać I<sub>${n}</sub>, więc prawa strona zawiera dokładnie A<sup>−1</sup>.</div>`;
+        }
+      } else {
+        note.className = 'step-note';
+        note.innerHTML = `<strong>${cur.desc}</strong><div class="mono-readout">Wyznacznik wyjściowej macierzy: det A = ${fStr(det)}.</div>`;
+      }
+    }
+
+    /* =========================================================================
+       LAB 4A & 4B: RÓWNANIA MACIERZOWE
+       ========================================================================= */
+    const EQ_NUM_PRESETS = {
+      classic: {
+        A: toFracMat([[3, -2], [-5, 4]]),
+        B: toFracMat([[-1, 2], [-5, 6]])
+      },
+      diag: {
+        A: toFracMat([[2, 1], [1, 1]]),
+        B: toFracMat([[4, 0], [2, 3]])
+      }
+    };
+
+    const eqNumState = {
+      key: 'classic',
+      step: 0
+    };
+
+    function invert2x2(A) {
+      const det = detExact(A);
+      if (fIsZero(det)) return null;
+      return [
+        [fDiv(A[1][1], det), fDiv(fNeg(A[0][1]), det)],
+        [fDiv(fNeg(A[1][0]), det), fDiv(A[0][0], det)]
+      ];
+    }
+
+    function loadEqNumPreset(key) {
+      if (!EQ_NUM_PRESETS[key]) return;
+      eqNumState.key = key;
+      eqNumState.step = 0;
+      renderEqNum();
+    }
+
+    function stepEqNum(delta) {
+      eqNumState.step = Math.max(0, Math.min(2, eqNumState.step + delta));
+      renderEqNum();
+    }
+
+    function renderEqNum() {
+      const leftStage = document.getElementById('eq-left-stage');
+      const rightStage = document.getElementById('eq-right-stage');
+      const leftNote = document.getElementById('eq-left-note');
+      const rightNote = document.getElementById('eq-right-note');
+      const label = document.getElementById('eq-num-step-label');
+      const prevBtn = document.getElementById('eq-num-prev');
+      const nextBtn = document.getElementById('eq-num-next');
+      if (!leftStage || !rightStage || !leftNote || !rightNote || !label) return;
+
+      const p = EQ_NUM_PRESETS[eqNumState.key];
+      const Ainv = invert2x2(p.A);
+      const Xleft = matMul(Ainv, p.B);
+      const Xright = matMul(p.B, Ainv);
+      const s = eqNumState.step;
+
+      label.textContent = `Krok ${s + 1} / 3`;
+      if (prevBtn) prevBtn.disabled = s <= 0;
+      if (nextBtn) nextBtn.disabled = s >= 2;
+
+      if (s === 0) {
+        leftStage.innerHTML = renderStaticMatrixHtml(p.A, { caption: 'A' }) + `<span class="op-symbol">· X =</span>` + renderStaticMatrixHtml(p.B, { caption: 'B' });
+        rightStage.innerHTML = `<span class="op-symbol">X ·</span>` + renderStaticMatrixHtml(p.A, { caption: 'A' }) + `<span class="op-symbol">=</span>` + renderStaticMatrixHtml(p.B, { caption: 'B' });
+        leftNote.className = 'step-note';
+        rightNote.className = 'step-note';
+        leftNote.innerHTML = `<strong>Krok 1: Wyznaczamy A⁻¹</strong><div class="mono-readout">det A = ${fStr(detExact(p.A))} ≠ 0. Ponieważ A stoi z lewej strony X, pomnożymy obie strony równania z lewej przez A⁻¹.</div>`;
+        rightNote.innerHTML = `<strong>Krok 1: Wyznaczamy A⁻¹</strong><div class="mono-readout">Ta sama macierz odwrotna A⁻¹, ale A stoi z prawej strony X — dlatego użyjemy mnożenia prawostronnego.</div>`;
+      } else if (s === 1) {
+        leftStage.innerHTML = renderStaticMatrixHtml(Ainv, { caption: 'A⁻¹', cellClass: () => 'hl-brass' }) + `<span class="op-symbol">·</span>` + renderStaticMatrixHtml(p.B, { caption: 'B', cellClass: () => 'hl-sky' });
+        rightStage.innerHTML = renderStaticMatrixHtml(p.B, { caption: 'B', cellClass: () => 'hl-sky' }) + `<span class="op-symbol">·</span>` + renderStaticMatrixHtml(Ainv, { caption: 'A⁻¹', cellClass: () => 'hl-brass' });
+        leftNote.className = 'step-note';
+        rightNote.className = 'step-note';
+        leftNote.innerHTML = `<strong>Krok 2: X = A⁻¹ · B</strong><div class="mono-readout">A⁻¹ stoi przed B. W pierwszym wierszu i pierwszej kolumnie mnożymy wiersz A⁻¹ przez kolumnę B.</div>`;
+        rightNote.innerHTML = `<strong>Krok 2: X = B · A⁻¹</strong><div class="mono-readout">B stoi przed A⁻¹. W pierwszym wierszu i pierwszej kolumnie mnożymy wiersz B przez kolumnę A⁻¹.</div>`;
+      } else {
+        leftStage.innerHTML = `<span class="op-symbol">X =</span>` + renderStaticMatrixHtml(Xleft, { caption: 'A⁻¹B', cellClass: () => 'hl-mint' });
+        rightStage.innerHTML = `<span class="op-symbol">X =</span>` + renderStaticMatrixHtml(Xright, { caption: 'BA⁻¹', cellClass: () => 'hl-coral' });
+        leftNote.className = 'step-note status-positive';
+        rightNote.className = 'step-note status-warning';
+        leftNote.innerHTML = `<strong>Wynik lewostronny</strong><div class="mono-readout">Dla AX = B otrzymaliśmy X = A⁻¹B. Kolejność czynników jest zupełnie inna niż po prawej stronie!</div>`;
+        rightNote.innerHTML = `<strong>Wynik prawostronny</strong><div class="mono-readout">Dla XA = B otrzymaliśmy X = BA⁻¹ — inne wartości w każdej komórce.</div>`;
+      }
+    }
+
+    const SYM_EQUATIONS = [
+      [
+        { eq: `AX = 4X + B`, note: `Równanie wyjściowe: niewiadoma X występuje po obu stronach.` },
+        { eq: `AX − 4IX = B`, note: `Przenosimy 4X na lewą stronę i wstawiamy macierz jednostkową I, bo 4X = 4IX.` },
+        { eq: `(A − 4I)X = B`, note: `Wyciągamy X prawostronnie przed nawias (bez I zapis A−4 nie miałby sensu).` },
+        { eq: `X = (A − 4I)⁻¹ · B`, note: `Mnożymy z lewej strony przez (A − 4I)⁻¹ (zakładając jej istnienie).` }
+      ],
+      [
+        { eq: `3X + A = BX`, note: `Równanie wyjściowe.` },
+        { eq: `3IX − BX = −A`, note: `Grupujemy wyrazy z X po lewej stronie i wstawiamy I przy skalarze 3.` },
+        { eq: `(3I − B)X = −A`, note: `Wyciągamy X z prawej strony nawiasu.` },
+        { eq: `X = −(3I − B)⁻¹ · A`, note: `Mnożymy lewostronnie przez (3I − B)⁻¹.` }
+      ],
+      [
+        { eq: `XA − 2X = B`, note: `Równanie wyjściowe: tu macierz A stoi po prawej stronie X.` },
+        { eq: `X(A − 2I) = B`, note: `Wyciągamy X lewostronnie przed nawias, pamiętając o macierzy jednostkowej 2I.` },
+        { eq: `X = B · (A − 2I)⁻¹`, note: `Mnożymy obie strony z prawej strony przez (A − 2I)⁻¹.` }
+      ],
+      [
+        { eq: `(A + 5X)⁻¹ = B`, note: `Równanie wyjściowe z niewiadomą pod operacją odwracania.` },
+        { eq: `A + 5X = B⁻¹`, note: `Odwracamy obie strony równania, korzystając z własności (M⁻¹)⁻¹ = M.` },
+        { eq: `5X = B⁻¹ − A`, note: `Przenosimy znaną macierz A na prawą stronę.` },
+        { eq: `X = ⅕(B⁻¹ − A)`, note: `Dzielimy skalarowo przez 5 (czyli mnożymy przez 1/5).` }
+      ],
+      [
+        { eq: `AXB + 2AX = C⁻¹`, note: `Równanie wyjściowe.` },
+        { eq: `AX(B + 2I) = C⁻¹`, note: `Wyciągamy blok AX z lewej strony.` },
+        { eq: `X(B + 2I) = A⁻¹C⁻¹`, note: `Mnożymy z lewej strony przez A⁻¹.` },
+        { eq: `X(B + 2I) = (CA)⁻¹`, note: `Stosujemy własność (CA)⁻¹ = A⁻¹C⁻¹.` },
+        { eq: `X = (CA)⁻¹(B + 2I)⁻¹ = ((B + 2I)CA)⁻¹`, note: `Mnożymy z prawej przez (B + 2I)⁻¹ i ponownie zwijamy iloczyn odwrotności.` }
+      ],
+      [
+        { eq: `(A + I)ᵀ − B = (2X)ᵀ − Aᵀ`, note: `Równanie z transpozycjami.` },
+        { eq: `[(A + I)ᵀ − B]ᵀ = [(2X)ᵀ − Aᵀ]ᵀ`, note: `Transponujemy obie strony równania, korzystając z (Mᵀ)ᵀ = M.` },
+        { eq: `A + I − Bᵀ = 2X − A`, note: `Rozpisujemy transpozycje sumy i różnicy.` },
+        { eq: `2X = 2A + I − Bᵀ  ⇒  X = A + ½(I − Bᵀ)`, note: `Grupujemy wyrazy i dzielimy przez 2.` }
+      ],
+      [
+        { eq: `(4A · Xᵀ)ᵀ + B = 3X`, note: `Równanie wyjściowe z iloczynem pod transpozycją.` },
+        { eq: `4 · X · Aᵀ + B = 3X`, note: `Stosujemy (UV)ᵀ = VᵀUᵀ, skąd (A·Xᵀ)ᵀ = (Xᵀ)ᵀ Aᵀ = X·Aᵀ.` },
+        { eq: `4XAᵀ − 3X = −B  ⇒  X(4Aᵀ − 3I) = −B`, note: `Przenosimy 3X i wyciągamy X z lewej strony.` },
+        { eq: `X = −B · (4Aᵀ − 3I)⁻¹`, note: `Mnożymy z prawej strony przez (4Aᵀ − 3I)⁻¹.` }
+      ]
+    ];
+
+    const symState = { eqIdx: 0, step: 0 };
+
+    function loadSymEq(val) {
+      symState.eqIdx = parseInt(val, 10) || 0;
+      symState.step = 0;
+      renderSymEq();
+    }
+
+    function stepSym(delta) {
+      const steps = SYM_EQUATIONS[symState.eqIdx];
+      symState.step = Math.max(0, Math.min(steps.length - 1, symState.step + delta));
+      renderSymEq();
+    }
+
+    function finishSym() {
+      const steps = SYM_EQUATIONS[symState.eqIdx];
+      symState.step = steps.length - 1;
+      renderSymEq();
+    }
+
+    function renderSymEq() {
+      const list = document.getElementById('sym-steps-list');
+      const label = document.getElementById('sym-step-label');
+      const prevBtn = document.getElementById('sym-prev');
+      const nextBtn = document.getElementById('sym-next');
+      if (!list || !label) return;
+
+      const steps = SYM_EQUATIONS[symState.eqIdx];
+      label.textContent = `Krok ${symState.step + 1} / ${steps.length}`;
+      if (prevBtn) prevBtn.disabled = symState.step <= 0;
+      if (nextBtn) nextBtn.disabled = symState.step >= steps.length - 1;
+
+      let html = '';
+      for (let i = 0; i < steps.length; i++) {
+        if (i > symState.step) continue;
+        const cls = i === symState.step ? 'step-item active' : 'step-item done';
+        html += `<li class="${cls}"><span class="coord-label">Etap ${i + 1}</span><span class="mono-readout" style="font-size:1.05rem; color:var(--primary);">${steps[i].eq}</span><span style="color:var(--on-surface-variant); font-size:0.92rem;">${steps[i].note}</span></li>`;
+      }
+      list.innerHTML = html;
+    }
+
+    /* =========================================================================
+       LAB 5: RZĄD MACIERZY
+       ========================================================================= */
+    const RANK_PRESETS = {
+      ex34: toFracMat([[5, 1, 2, 3], [1, 4, -1, 2], [9, -2, 5, 4]]),
+      full3: toFracMat([[2, -1, 1], [1, 3, -2], [0, 2, 5]]),
+      ex44: toFracMat([[1, 2, -1, 3], [2, 4, -2, 6], [0, 1, 2, -1], [1, 3, 1, 2]])
+    };
+
+    const rankState = {
+      trace: null,
+      step: 0
+    };
+
+    function loadRankPreset(key) {
+      const M = RANK_PRESETS[key];
+      if (!M) return;
+      rankState.trace = buildEchelonOnlyTrace(M, null);
+      rankState.step = 0;
+      renderRank();
+    }
+
+    function stepRank(delta) {
+      if (!rankState.trace) return;
+      const maxS = rankState.trace.steps.length - 1;
+      rankState.step = Math.max(0, Math.min(maxS, rankState.step + delta));
+      renderRank();
+    }
+
+    function finishRank() {
+      if (!rankState.trace) return;
+      rankState.step = rankState.trace.steps.length - 1;
+      renderRank();
+    }
+
+    function countNonZeroRows(M) {
+      let cnt = 0;
+      for (let r = 0; r < M.length; r++) {
+        if (M[r].some(c => !fIsZero(c))) cnt++;
+      }
+      return cnt;
+    }
+
+    function renderRank() {
+      const stage = document.getElementById('rank-stage');
+      const note = document.getElementById('rank-note');
+      const label = document.getElementById('rank-step-label');
+      const prevBtn = document.getElementById('rank-prev');
+      const nextBtn = document.getElementById('rank-next');
+      if (!stage || !note || !label || !rankState.trace) return;
+
+      const steps = rankState.trace.steps;
+      const maxS = steps.length - 1;
+      const cur = steps[rankState.step];
+      label.textContent = `Krok ${rankState.step} / ${maxS}`;
+      if (prevBtn) prevBtn.disabled = rankState.step <= 0;
+      if (nextBtn) nextBtn.disabled = rankState.step >= maxS;
+
+      stage.innerHTML = renderStaticMatrixHtml(cur.M, {
+        caption: `Postać na kroku ${rankState.step}`,
+        cellClass: function (r, c) {
+          if (cur.pivot && cur.pivot[0] === r && cur.pivot[1] === c) return 'hl-pivot';
+          if (cur.pivot && cur.pivot[0] === r) return 'hl-brass';
+          if (cur.targetRow === r) return 'hl-sky';
+          if (rankState.step === maxS) {
+            const rowZero = cur.M[r].every(fIsZero);
+            if (rowZero) return 'hl-dim';
+            const firstNz = cur.M[r].findIndex(x => !fIsZero(x));
+            if (c === firstNz) return 'hl-mint';
+          }
+          return '';
+        }
+      });
+
+      if (rankState.step === maxS) {
+        const rz = countNonZeroRows(cur.M);
+        note.className = 'step-note status-positive';
+        note.innerHTML = `<strong>Osiągnięto postać schodkową! rz(A) = ${rz}</strong><div class="mono-readout">W macierzy pozostało dokładnie ${rz} niezerowych wierszy (wyróżnione elementy schodków na zielono). Wiersze wyzerowane nie wnoszą informacji o rzędzie.</div>`;
+      } else {
+        note.className = 'step-note';
+        note.innerHTML = `<strong>${cur.desc}</strong><div class="mono-readout">Operacje elementarne na wierszach nie zmieniają rzędu macierzy.</div>`;
+      }
+    }
+
+    /* =========================================================================
+       LAB 6: TWIERDZENIE KRONECKERA-CAPELLEGO
+       ========================================================================= */
+    const KC_PRESETS = {
+      unique: {
+        A: toFracMat([[1, 1, 1], [2, -1, 1], [1, 2, -1]]),
+        B: toFracMat([[6], [3], [2]])
+      },
+      inf: {
+        A: toFracMat([[1, 2, -1], [2, 4, -2], [1, -1, 2]]),
+        B: toFracMat([[3], [6], [0]])
+      },
+      inconsistent: {
+        A: toFracMat([[1, 2, -1], [2, 4, -2], [1, -1, 2]]),
+        B: toFracMat([[3], [5], [0]])
+      }
+    };
+
+    const kcState = {
+      A: cloneMat(KC_PRESETS.unique.A),
+      B: cloneMat(KC_PRESETS.unique.B)
+    };
+
+    function loadKcPreset(key) {
+      const p = KC_PRESETS[key];
+      if (!p) return;
+      kcState.A = cloneMat(p.A);
+      kcState.B = cloneMat(p.B);
+      renderKcInputs();
+      renderKcAnalysis();
+    }
+
+    function updateKcCell(r, c, val) {
+      const parsed = parseFrac(val);
+      if (!parsed) return;
+      const n = kcState.A[0].length;
+      if (c < n) kcState.A[r][c] = parsed;
+      else kcState.B[r][0] = parsed;
+      renderKcAnalysis();
+    }
+
+    function renderKcInputs() {
+      const container = document.getElementById('kc-input-stage');
+      if (!container) return;
+      const m = kcState.A.length;
+      const n = kcState.A[0].length;
+      let html = `<div class="matrix-block"><div class="matrix-caption">Edytowalna macierz [A | B]</div><div class="matrix-bracket"><div class="aug-grid" style="grid-template-columns: repeat(${n}, auto) 6px auto;">`;
+      for (let r = 0; r < m; r++) {
+        for (let c = 0; c < n; c++) {
+          html += `<input type="text" class="m-cell input-cell" value="${fStr(kcState.A[r][c])}" aria-label="Macierz A wiersz ${r + 1} kolumna ${c + 1}" onchange="updateKcCell(${r}, ${c}, this.value)">`;
+        }
+        html += `<div class="aug-sep" aria-hidden="true"></div>`;
+        html += `<input type="text" class="m-cell input-cell hl-sky" value="${fStr(kcState.B[r][0])}" aria-label="Wyraz wolny b${r + 1}" onchange="updateKcCell(${r}, ${n}, this.value)">`;
+      }
+      html += `</div></div></div>`;
+      container.innerHTML = html;
+    }
+
+    function renderKcAnalysis() {
+      const echelonEl = document.getElementById('kc-echelon-stage');
+      const metricsEl = document.getElementById('kc-metrics');
+      const diagEl = document.getElementById('kc-diagnosis');
+      if (!echelonEl || !metricsEl || !diagEl) return;
+
+      const traceA = buildEchelonOnlyTrace(kcState.A, null);
+      const traceAB = buildEchelonOnlyTrace(kcState.A, kcState.B);
+      const rzA = countNonZeroRows(traceA.finalM);
+      const rzAB = countNonZeroRows(traceAB.finalM);
+      const n = kcState.A[0].length;
+
+      echelonEl.innerHTML = renderAugmentedMatrixHtml(traceAB.finalM, n, 'Postać schodkowa [A | B]', null);
+
+      metricsEl.innerHTML =
+        `<div class="metric-tile"><span class="coord-label">rz(A)</span><span class="metric-value">${rzA}</span></div>` +
+        `<div class="metric-tile"><span class="coord-label">rz([A | B])</span><span class="metric-value">${rzAB}</span></div>` +
+        `<div class="metric-tile"><span class="coord-label">Niewiadome n</span><span class="metric-value">${n}</span></div>`;
+
+      if (rzA < rzAB) {
+        diagEl.className = 'step-note status-error';
+        diagEl.innerHTML = `<strong>Układ sprzeczny (0 rozwiązań)</strong><div class="mono-readout">rz(A) = ${rzA} &lt; rz([A | B]) = ${rzAB}. W postaci schodkowej pojawił się wiersz typu [0 0 0 | c ≠ 0], co odpowiada fałszywej równości 0 = c.</div>`;
+      } else if (rzA === n) {
+        diagEl.className = 'step-note status-positive';
+        diagEl.innerHTML = `<strong>Układ oznaczony (dokładnie 1 rozwiązanie)</strong><div class="mono-readout">rz(A) = rz([A | B]) = n = ${n}. Każda niewiadoma ma swój schodek wiodący.</div>`;
+      } else {
+        const params = n - rzA;
+        diagEl.className = 'step-note status-warning';
+        diagEl.innerHTML = `<strong>Układ nieoznaczony (∞ rozwiązań)</strong><div class="mono-readout">rz(A) = rz([A | B]) = ${rzA} &lt; n = ${n}. Rozwiązanie zależy od n − rz(A) = ${params} parametru(-ów).</div>`;
+      }
+    }
+
+    /* =========================================================================
+       LAB 7: WZORY CRAMERA
+       ========================================================================= */
+    const CRAMER_PRESETS = {
+      std: {
+        A: toFracMat([[1, -1, 2], [1, 0, 1], [2, 1, 3]]),
+        B: toFracMat([[8], [3], [5]])
+      },
+      frac: {
+        A: toFracMat([[2, 1, -1], [1, -1, 2], [3, 2, 1]]),
+        B: toFracMat([[1], [4], [2]])
+      },
+      zero: {
+        A: toFracMat([[1, 2, 3], [2, 4, 6], [0, 1, -1]]),
+        B: toFracMat([[2], [4], [1]])
+      }
+    };
+
+    const cramerState = {
+      key: 'std',
+      step: 0
+    };
+
+    function loadCramerPreset(key) {
+      if (!CRAMER_PRESETS[key]) return;
+      cramerState.key = key;
+      cramerState.step = 0;
+      renderCramer();
+    }
+
+    function stepCramer(delta) {
+      cramerState.step = Math.max(0, Math.min(3, cramerState.step + delta));
+      renderCramer();
+    }
+
+    function finishCramer() {
+      cramerState.step = 3;
+      renderCramer();
+    }
+
+    function replaceCol(A, B, colIdx) {
+      return A.map((row, r) => row.map((val, c) => c === colIdx ? B[r][0] : val));
+    }
+
+    function renderCramer() {
+      const stage = document.getElementById('cramer-stage');
+      const note = document.getElementById('cramer-note');
+      const label = document.getElementById('cramer-step-label');
+      const prevBtn = document.getElementById('cramer-prev');
+      const nextBtn = document.getElementById('cramer-next');
+      if (!stage || !note || !label) return;
+
+      const p = CRAMER_PRESETS[cramerState.key];
+      const detA = detExact(p.A);
+      const s = cramerState.step;
+
+      label.textContent = `Krok ${s + 1} / 4`;
+      if (prevBtn) prevBtn.disabled = s <= 0;
+      if (nextBtn) nextBtn.disabled = s >= 3;
+
+      if (s === 0) {
+        stage.innerHTML =
+          renderStaticMatrixHtml(p.A, { det: true, caption: 'Macierz główna A' }) +
+          `<span class="op-symbol">· X =</span>` +
+          renderStaticMatrixHtml(p.B, { caption: 'Kolumna B', cellClass: () => 'hl-sky' });
+
+        if (fIsZero(detA)) {
+          note.className = 'step-note status-error';
+          note.innerHTML = `<strong>det A = 0 — to nie jest układ Cramera!</strong><div class="mono-readout">Ponieważ wyznacznik główny wynosi zero, nie możemy dzielić przez det A. Aby zbadać ten układ, użyj eliminacji Gaussa-Jordana w kolejnym rozdziale.</div>`;
+        } else {
+          note.className = 'step-note status-positive';
+          note.innerHTML = `<strong>Krok 1: det A = ${fStr(detA)} ≠ 0 — układ jest układem Cramera</strong><div class="mono-readout">Układ ma dokładnie jedno rozwiązanie. W kolejnych krokach będziemy podmieniać po kolei kolumny macierzy A na kolumnę B.</div>`;
+        }
+        return;
+      }
+
+      const colIdx = s - 1;
+      const Ai = replaceCol(p.A, p.B, colIdx);
+      const detAi = detExact(Ai);
+
+      stage.innerHTML =
+        renderStaticMatrixHtml(p.A, {
+          det: true,
+          caption: `det A = ${fStr(detA)}`,
+          cellClass: function (r, c) { return c === colIdx ? 'hl-dim' : ''; }
+        }) +
+        `<span class="op-symbol">→</span>` +
+        renderStaticMatrixHtml(Ai, {
+          det: true,
+          caption: `A${s} (podmiana kol. ${s})`,
+          cellClass: function (r, c) { return c === colIdx ? 'hl-brass' : ''; }
+        });
+
+      if (fIsZero(detA)) {
+        note.className = 'step-note status-error';
+        note.innerHTML = `<strong>det A${s} = ${fStr(detAi)}, lecz det A = 0</strong><div class="mono-readout">Wzory Cramera nie działają dla układów osobliwych (dzielenie przez det A = 0 jest niedozwolone).</div>`;
+      } else {
+        const xi = fDiv(detAi, detA);
+        let summaryAll = '';
+        if (s === 3) {
+          const xs = [0, 1, 2].map(idx => {
+            const d = detExact(replaceCol(p.A, p.B, idx));
+            return `x${idx + 1} = ${fStr(fDiv(d, detA))}`;
+          });
+          summaryAll = `<br>Kompletne rozwiązanie: <strong>(${xs.join(', ')})</strong>`;
+        }
+        note.className = 'step-note status-positive';
+        note.innerHTML =
+          `<strong>Wyznaczamy x<sub>${s}</sub> przez podmianę ${s}. kolumny na B</strong>` +
+          `<div class="mono-readout">det A<sub>${s}</sub> = ${fStr(detAi)} ⇒ x<sub>${s}</sub> = det A<sub>${s}</sub> / det A = ${fStr(detAi)} / ${fStr(detA)} = <strong>${fStr(xi)}</strong>${summaryAll}</div>`;
+      }
+    }
+
+    /* =========================================================================
+       LAB 8: SOLVER ELIMINACJI GAUSSA-JORDANA
+       ========================================================================= */
+    const GJ_PRESETS = {
+      ex3: {
+        A: toFracMat([[2, -1, -1], [0, -1, 3], [0, 0, 2]]),
+        B: toFracMat([[-1], [5], [4]])
+      },
+      ex4: {
+        A: toFracMat([[1, 1, -1, 1], [2, -1, 1, 0], [1, 2, 1, -1], [0, 1, 2, 1]]),
+        B: toFracMat([[4], [1], [3], [6]])
+      },
+      param: {
+        A: toFracMat([[1, 2, -1], [2, 1, 1], [3, 3, 0]]),
+        B: toFracMat([[3], [3], [6]])
+      },
+      bad: {
+        A: toFracMat([[1, 1, 1], [2, 2, 2], [1, -1, 0]]),
+        B: toFracMat([[2], [5], [1]])
+      }
+    };
+
+    const gjState = {
+      A: cloneMat(GJ_PRESETS.ex3.A),
+      B: cloneMat(GJ_PRESETS.ex3.B),
+      trace: null,
+      step: 0,
+      timer: null
+    };
+
+    function loadGjPreset(key) {
+      stopGjAuto();
+      const p = GJ_PRESETS[key];
+      if (!p) return;
+      gjState.A = cloneMat(p.A);
+      gjState.B = cloneMat(p.B);
+      renderGjInputs();
+      recomputeGj();
+    }
+
+    function renderGjInputs() {
+      const box = document.getElementById('gj-input-grid');
+      if (!box) return;
+      const m = gjState.A.length;
+      const n = gjState.A[0].length;
+      let html = `<div class="matrix-bracket"><div class="aug-grid" style="grid-template-columns: repeat(${n}, auto) 6px auto;">`;
+      for (let r = 0; r < m; r++) {
+        for (let c = 0; c < n; c++) {
+          html += `<input type="text" class="m-cell input-cell" id="gj-in-${r}-${c}" value="${fStr(gjState.A[r][c])}" aria-label="A wiersz ${r + 1} kolumna ${c + 1}">`;
+        }
+        html += `<div class="aug-sep" aria-hidden="true"></div>`;
+        html += `<input type="text" class="m-cell input-cell hl-sky" id="gj-in-${r}-b" value="${fStr(gjState.B[r][0])}" aria-label="Wyraz wolny wiersz ${r + 1}">`;
+      }
+      html += `</div></div>`;
+      box.innerHTML = html;
+    }
+
+    function runGjFromInputs() {
+      stopGjAuto();
+      const errEl = document.getElementById('gj-error');
+      const m = gjState.A.length;
+      const n = gjState.A[0].length;
+      const nextA = [];
+      const nextB = [];
+
+      for (let r = 0; r < m; r++) {
+        const rowA = [];
+        for (let c = 0; c < n; c++) {
+          const inp = document.getElementById(`gj-in-${r}-${c}`);
+          const parsed = inp ? parseFrac(inp.value) : null;
+          if (!parsed) {
+            if (errEl) errEl.textContent = `Błędny zapis w wierszu ${r + 1}, kolumnie ${c + 1}. Wpisz liczbę lub ułamek, np. -3/2.`;
+            return;
+          }
+          rowA.push(parsed);
+        }
+        const inpB = document.getElementById(`gj-in-${r}-b`);
+        const parsedB = inpB ? parseFrac(inpB.value) : null;
+        if (!parsedB) {
+          if (errEl) errEl.textContent = `Błędny zapis w kolumnie wyrazów wolnych (wiersz ${r + 1}).`;
+          return;
+        }
+        nextA.push(rowA);
+        nextB.push([parsedB]);
+      }
+      if (errEl) errEl.textContent = '';
+      gjState.A = nextA;
+      gjState.B = nextB;
+      recomputeGj();
+    }
+
+    function recomputeGj() {
+      gjState.trace = buildGaussJordanTrace(gjState.A, gjState.B);
+      gjState.step = 0;
+      renderGj();
+    }
+
+    function stepGj(delta) {
+      stopGjAuto();
+      if (!gjState.trace) return;
+      const maxS = gjState.trace.steps.length - 1;
+      gjState.step = Math.max(0, Math.min(maxS, gjState.step + delta));
+      renderGj();
+    }
+
+    function finishGj() {
+      stopGjAuto();
+      if (!gjState.trace) return;
+      gjState.step = gjState.trace.steps.length - 1;
+      renderGj();
+    }
+
+    function stopGjAuto() {
+      if (gjState.timer) {
+        clearInterval(gjState.timer);
+        gjState.timer = null;
+      }
+      const btn = document.getElementById('gj-auto');
+      if (btn) btn.textContent = 'Odtwórz';
+    }
+
+    function toggleGjAuto() {
+      if (gjState.timer) {
+        stopGjAuto();
+        return;
+      }
+      if (!gjState.trace) return;
+      const maxS = gjState.trace.steps.length - 1;
+      if (gjState.step >= maxS) gjState.step = 0;
+      const btn = document.getElementById('gj-auto');
+      if (btn) btn.textContent = 'Pauza';
+      renderGj();
+      gjState.timer = setInterval(function () {
+        if (gjState.step >= maxS) {
+          stopGjAuto();
+          return;
+        }
+        gjState.step++;
+        renderGj();
+      }, 1250);
+    }
+
+    function interpretGjFinal(finalM, n) {
+      const m = finalM.length;
+      for (let r = 0; r < m; r++) {
+        const allZero = finalM[r].slice(0, n).every(fIsZero);
+        if (allZero && !fIsZero(finalM[r][n])) {
+          return { type: 'inconsistent', text: `Układ sprzeczny: wiersz ${r + 1} daje równanie 0 = ${fStr(finalM[r][n])}. Brak rozwiązań.` };
+        }
+      }
+      const pivotRowForCol = new Array(n).fill(-1);
+      for (let r = 0; r < m; r++) {
+        const first = finalM[r].slice(0, n).findIndex(x => !fIsZero(x));
+        if (first !== -1) pivotRowForCol[first] = r;
+      }
+      const freeCols = [];
+      for (let c = 0; c < n; c++) if (pivotRowForCol[c] === -1) freeCols.push(c);
+
+      const varNames = n <= 3 ? ['x', 'y', 'z'] : ['x₁', 'x₂', 'x₃', 'x₄'];
+      const paramNames = ['t', 's', 'u', 'v'];
+
+      if (freeCols.length === 0) {
+        const vals = [];
+        for (let c = 0; c < n; c++) {
+          const r = pivotRowForCol[c];
+          vals.push(`${varNames[c]} = ${fStr(finalM[r][n])}`);
+        }
+        return { type: 'unique', text: `Jednoznaczne rozwiązanie: ${vals.join(', ')}.` };
+      }
+
+      const exprs = [];
+      for (let c = 0; c < n; c++) {
+        const freeIdx = freeCols.indexOf(c);
+        if (freeIdx !== -1) {
+          exprs.push(`${varNames[c]} = ${paramNames[freeIdx]} ∈ ℝ`);
+        } else {
+          const r = pivotRowForCol[c];
+          let parts = [];
+          const rhs = finalM[r][n];
+          if (!fIsZero(rhs)) parts.push(fStr(rhs));
+          freeCols.forEach((fc, idx) => {
+            const coeff = fNeg(finalM[r][fc]);
+            if (fIsZero(coeff)) return;
+            const pName = paramNames[idx];
+            if (parts.length === 0) {
+              parts.push(fIsOne(coeff) ? pName : (fEq(coeff, makeFrac(-1, 1)) ? `−${pName}` : `${fStr(coeff)}·${pName}`));
+            } else {
+              if (coeff.n > 0) parts.push(`+ ${fIsOne(coeff) ? pName : `${fStr(coeff)}·${pName}`}`);
+              else parts.push(`− ${fEq(coeff, makeFrac(-1, 1)) ? pName : `${fStr(fNeg(coeff))}·${pName}`}`);
+            }
+          });
+          if (parts.length === 0) parts.push('0');
+          exprs.push(`${varNames[c]} = ${parts.join(' ')}`);
+        }
+      }
+      return { type: 'infinite', text: `Rozwiązanie parametryczne: ${exprs.join(' ; ')}.` };
+    }
+
+    function renderGj() {
+      const stage = document.getElementById('gj-stage');
+      const note = document.getElementById('gj-note');
+      const hist = document.getElementById('gj-history');
+      const label = document.getElementById('gj-step-label');
+      const prevBtn = document.getElementById('gj-prev');
+      const nextBtn = document.getElementById('gj-next');
+      if (!stage || !note || !hist || !label || !gjState.trace) return;
+
+      const steps = gjState.trace.steps;
+      const maxS = steps.length - 1;
+      const cur = steps[gjState.step];
+      const n = gjState.A[0].length;
+
+      label.textContent = `Krok ${gjState.step} / ${maxS}`;
+      if (prevBtn) prevBtn.disabled = gjState.step <= 0;
+      if (nextBtn) nextBtn.disabled = gjState.step >= maxS;
+
+      stage.innerHTML = renderAugmentedMatrixHtml(cur.M, n, `Postać zredukowana — krok ${gjState.step}`, cur);
+
+      if (gjState.step === maxS) {
+        const res = interpretGjFinal(cur.M, n);
+        note.className = res.type === 'inconsistent'
+          ? 'step-note status-error'
+          : (res.type === 'unique' ? 'step-note status-positive' : 'step-note status-warning');
+        note.innerHTML = `<strong>Zakończono eliminację Gaussa-Jordana</strong><div class="mono-readout">${res.text}</div>`;
+      } else {
+        note.className = 'step-note';
+        note.innerHTML = `<strong>Krok ${gjState.step}</strong><div class="mono-readout">${cur.desc}</div>`;
+      }
+
+      let hHtml = '';
+      for (let i = 0; i < steps.length; i++) {
+        const cls = i === gjState.step ? 'step-item active' : (i < gjState.step ? 'step-item done' : 'step-item');
+        hHtml += `<li class="${cls}"><span class="coord-label">Krok ${i}</span><span class="mono-readout" style="font-size:0.86rem;">${steps[i].desc}</span></li>`;
+      }
+      hist.innerHTML = hHtml;
+    }
+
+    /* =========================================================================
+       INICJALIZACJA STRONY I RENDEROWANIE KATEX
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      renderMult();
+      renderSarrus();
+      populateLaplaceSelect();
+      renderLaplace();
+      loadInvPreset('ex2');
+      renderEqNum();
+      renderSymEq();
+      loadRankPreset('ex34');
+      loadKcPreset('unique');
+      renderCramer();
+      loadGjPreset('ex3');
+    });
+  </script>
+</body>
+</html>

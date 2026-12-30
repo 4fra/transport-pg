@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "title": "Podstawy logistyki — pojęcia i wzory",
+  "topic": "podstawy-i-zapasy",
+  "cards": [
+    {
+      "front": "Czym jest logistyka w kontekście zarządzania przedsiębiorstwem?",
+      "back": "Logistyka to proces planowania, realizacji i kontrolowania sprawnego oraz efektywnego przepływu surowców, produkcji w toku, wyrobów gotowych oraz powiązanych informacji od punktu pochodzenia do punktu konsumpcji w celu zaspokojenia wymagań klientów."
+    },
+    {
+      "front": "Na czym polega zasada 7W (lub 7R) stanowiąca fundament logistyki?",
+      "back": "Zasada 7W wymaga dostarczenia: właściwego produktu, we właściwej ilości, we właściwym stanie, we właściwe miejsce, we właściwym czasie, właściwemu klientowi oraz po właściwym (odpowiednim) koszcie."
+    },
+    {
+      "front": "Jakie trzy podstawowe strumienie przepływają pomiędzy uczestnikami łańcucha dostaw?",
+      "back": "1. Przepływ dóbr fizycznych (materiałów i produktów)\n2. Przepływ informacji\n3. Przepływ środków finansowych (pieniędzy)"
+    },
+    {
+      "front": "Czym jest łańcuch dostaw (Supply Chain)?",
+      "back": "Sieć producentów i usługodawców współpracujących ze sobą w celu przetwarzania i przemieszczania dóbr od fazy pozyskania surowca aż do dostarczenia produktu końcowego do ostatecznego nabywcy."
+    },
+    {
+      "front": "Czym różni się górna część łańcucha dostaw od dolnej części?",
+      "back": "Górna część obejmuje relacje z dostawcami (dostawcy I i II rzędu), natomiast dolna część obejmuje relacje nakierowane na rynek i klienta (dystrybutorzy, detaliści oraz ostateczny nabywca)."
+    },
+    {
+      "front": "Jaka jest relacja pomiędzy łańcuchem dostaw a łańcuchem logistycznym?",
+      "back": "Łańcuch logistyczny stanowi fizyczną i techniczną podstawę łańcucha dostaw – jest układem magazynowo-transportowym łączącym punkty magazynowe i przeładunkowe drogami przewozu."
+    },
+    {
+      "front": "[image: null]\nCo przedstawiają wyróżnione węzły w ukazanym schemacie struktury łańcucha logistycznego?",
+      "back": "Wykres przedstawia punkty węzłowe (np. zakłady produkcyjne, centra dystrybucyjne, magazyny), pomiędzy którymi zachodzą fizyczne przepływy transportowe i logistyczne."
+    },
+    {
+      "front": "Czym jest zarządzanie łańcuchem dostaw (SCM)?",
+      "back": "Aktywne zarządzanie czynnościami oraz relacjami pomiędzy poszczególnymi ogniwami łańcucha w celu maksymalizacji wartości dla klienta oraz uzyskania trwałej przewagi konkurencyjnej."
+    },
+    {
+      "front": "Jaki jest główny cel stosowania metody klasyfikacji ABC w zarządzaniu zapasami?",
+      "back": "Wyodrębnienie grup zapasów o różnym priorytecie ekonomicznym, co pozwala skoncentrować wysiłki menedżerskie na pozycjach generujących największą wartość sprzedaży."
+    },
+    {
+      "front": "Na jakiej zasadzie statystycznej opiera się konstrukcja analizy ABC?",
+      "back": "Zasada Pareto (reguła 80/20), według której niewielki procent pozycji asortymentowych odpowiada za przeważającą część wartości sprzedaży lub obrotu."
+    },
+    {
+      "front": "Jakie są podręcznikowe udziały wartościowe i ilościowe dla grupy A w analizie ABC?",
+      "back": "Grupa A stanowi około 20% całości liczby zapasów, ale generuje aż około 80% całkowitej wartości sprzedaży."
+    },
+    {
+      "front": "Jakie progi udziału w wartości sprzedaży charakteryzują grupy B i C w klasycznej analizie ABC?",
+      "back": "Grupa B generuje około 15% wartości sprzedaży (przy ok. 50% liczby zapasów), natomiast Grupa C generuje jedynie około 5% wartości sprzedaży (przy ok. 30% liczby zapasów)."
+    },
+    {
+      "front": "W analizie ABC struktura wartościowo-ilościowa grupy B wynosi odpowiednio:",
+      "back": "Około 15% udziału w wartości sprzedaży oraz około 50% udziału w całości liczby pozycji zapasów."
+    },
+    {
+      "front": "W analizie ABC struktura wartościowo-ilościowa grupy C wynosi odpowiednio:",
+      "back": "Około 5% udziału w wartości sprzedaży oraz około 30% udziału w całości liczby pozycji zapasów."
+    },
+    {
+      "front": "Oto wykres kumulacyjny analizy ABC zapasów:\n[image: null]\nJaki jest narastający udział wartości sprzedaży w punkcie granicznym odcinającym Grupę A od Grupy B?",
+      "back": "Wartość skumulowana wynosi 80% wartości sprzedaży."
+    },
+    {
+      "front": "Czym różni się kryterium podziału w metodzie XYZ od kryterium stosowanego w metodzie ABC?",
+      "back": "Metoda ABC dzieli pozycje statycznie według wartości sprzedaży/obrotu, zaś metoda XYZ dzieli materiały według dynamiki zużycia, wielkości popytu oraz regularności zapotrzebowania."
+    },
+    {
+      "front": "Czym odznaczają się pozycje asortymentowe zaklasyfikowane do Grupy X w analizie XYZ?",
+      "back": "Charakteryzują się stałym, regularnym zużyciem, niska zmiennością zapotrzebowania oraz wysokie dokładnością prognozowania popytu."
+    },
+    {
+      "front": "Czym odznaczają się pozycje asortymentowe zaklasyfikowane do Grupy Y w analizie XYZ?",
+      "back": "Wykazują wahania zapotrzebowania (np. sezonowość lub trendy), o umiarkowanej dokładności prognoz."
+    },
+    {
+      "front": "Czym odznaczają się pozycje asortymentowe zaklasyfikowane do Grupy Z w analizie XYZ?",
+      "back": "Wyradzają się nieregularnym, sporadycznym zużyciem oraz bardzo niską dokładnością lub brakiem możliwości wiarygodnego prognozowania."
+    },
+    {
+      "front": "Jaki wskaźnik statystyczny służy do przyporządkowania produktów do grup X, Y i Z?",
+      "back": "Współczynnik zmienności (rozproszenia) $X_z$, stanowiący stosunek odchylenia standardowego do średniej wartości zapotrzebowania."
+    },
+    {
+      "front": "Ile kombinacji klas powstaje w wyniku połączenia klasyfikacji ABC oraz XYZ?",
+      "back": "Powstaje macierz 3×3 zawierająca 9 połączonych klas (AX, AY, AZ, BX, BY, BZ, CX, CY, CZ)."
+    },
+    {
+      "front": "Dlaczego grupa AX jest uważana za najłatwiejszą i najbardziej optymalną do zarządzania w macierzy ABC-XYZ?",
+      "back": "Ponieważ generuje wysoki obrót (Grupa A) przy jednoczesnym stałym i łatwym do przewidzenia popycie (Grupa X), co pozwala na automatyzację dostaw (np. Just-In-Time)."
+    },
+    {
+      "front": "Jakie podejście decyzyjne zaleca się dla towarów z grupy CZ w macierzy ABC-XYZ?",
+      "back": "Pozycje z grupy CZ generują znikomy obrót i mają nieregularny popyt; często dąży się do ich wyeliminowania z magazynu lub sprowadzania wyłącznie na indywidualne zamówienie."
+    },
+    {
+      "front": "Co oznacza skrót EWZ (ang. EOQ) w zarządzaniu zapasami?",
+      "back": "Ekonomiczna Wielkość Zamówienia (Economic Order Quantity) – optymalna wielkość pojedynczej dostawy, przy której całkowity roczny koszt utrzymania i zamawiania zapasów jest najniższy."
+    },
+    {
+      "front": "Jakie dwie przeciwstawne kategorie kosztów bilansuje model Ekonomicznej Wielkości Zamówienia (EWZ)?",
+      "back": "1. Koszty utrzymania zapasów (rosnące wraz ze wzrostem wielkości zamówienia $Q$)\n2. Koszty zamawiania (malejące wraz ze wzrostem wielkości zamówienia $Q$)"
+    },
+    {
+      "front": "Jak brzmi wzór na całkowity roczny koszt utrzymania zapasów i zamawiania?",
+      "back": "$K_c = \\left(\\frac{Q}{2}\\right)H + \\left(\\frac{D}{Q}\\right)S$\ngdzie $Q$ to wielkość zamówienia, $H$ to roczny koszt utrzymania jednostki zapasu, $D$ to roczny popyt, a $S$ to koszt stały zamawiania."
+    },
+    {
+      "front": "Jakie warunki kosztowe zachodzą dokłanie w punkcie wyznaczającym Ekonomiczną Wielkość Zamówienia (EWZ)?",
+      "back": "Roczny koszt utrzymania zapasów zrównuje się z rocznym kosztem zamawiania:\n$\\left(\\frac{Q}{2}\\right)H = \\left(\\frac{D}{Q}\\right)S$"
+    },
+    {
+      "front": "W podanym wzorze modelu EWZ symbol $D$ oznacza _____.",
+      "back": "Roczny popyt na dany asortyment (zapotrzebowanie roczne)."
+    },
+    {
+      "front": "W podanym wzorze modelu EWZ symbol $H$ oznacza _____.",
+      "back": "Roczny koszt utrzymania jednostki zapasu w magazynie."
+    },
+    {
+      "front": "W podanym wzorze modelu EWZ symbol $S$ oznacza _____.",
+      "back": "Koszt ponoszony przy złożeniu pojedynczego zamówienia (koszt zamawiania)."
+    },
+    {
+      "front": "Jak brzmi wzór matematyczny na Ekonomiczną Wielkość Zamówienia ($Q_{EWZ}$)?",
+      "back": "$Q_{EWZ} = \\sqrt{\\frac{2DS}{H}}$"
+    },
+    {
+      "front": "Na jakie kluczowe pytanie z zakresu zarządzania zapasami odpowiada model EWZ (EOQ)?",
+      "back": "Odpowiada na pytanie: **ILE** towaru należy jednorazowo zamówić."
+    },
+    {
+      "front": "Na jakie kluczowe pytanie odpowiada wskaźnik Punktu Ponownego Zamawiania (ROP)?",
+      "back": "Odpowiada na pytanie: **KIEDY** (przy jakim poziomie zapasu) należy złożyć nowe zamówienie uzupełniające."
+    },
+    {
+      "front": "Czym jest Zapas Bezpieczeństwa (Safety Stock)?",
+      "back": "Dodatkowa ilość zapasu utrzymywana w celu ochrony przedsiębiorstwa przed ryzykiem nieprzewidzianych wahań popytu lub opóźnień w dostawach."
+    },
+    {
+      "front": "Czym jest zapas asekuracyjny w porównaniu do standardowego zapasu bezpieczeństwa?",
+      "back": "Jest to wzmocniona kategoria zapasu chroniąca przed zdarzeniami o bardzo niskim prawdopodobieństwie wystąpienia, ale o potencjalnie katastrofalnych skutkach."
+    },
+    {
+      "front": "Co oznacza skrót MRP w logistyce produkcji?",
+      "back": "Material Requirements Planning – Planowanie Potrzeb Materiałowych."
+    },
+    {
+      "front": "Na czym polega zasada planowania wstecznego (backward scheduling) w systemie MRP?",
+      "back": "Polega na cofaniu się w czasie od planowanej daty ukończenia wyrobu gotowego o czasy realizacji zamówień (lead time) poszczególnych komponentów, co wyznacza najpóźniejsze terminy ich zamówienia."
+    },
+    {
+      "front": "Czym jest lista materiałowa (BOM – Bill of Materials)?",
+      "back": "Specyfikacja zawierająca kompletny spis wszystkich surowców, podzespołów i części niezbędnych do wytworzenia jednostki wyrobu gotowego wraz z ich ilościami."
+    },
+    {
+      "front": "Co przedstawia struktura drzewa produktu w systemie MRP?",
+      "back": "Hierarchiczny układ powiązań między komponentami a wyrobem końcowym z podziałem na poziomy montażu."
+    },
+    {
+      "front": "Co jest warunkiem koniecznym do uruchomienia procedury planowania potrzeb materiałowych MRP?",
+      "back": "Posiadanie zatwierdzonego głównego harmonogramu produkcji (MPS) oraz dokładnych danych o stanie zapasów i strukturze wyrobu (BOM)."
+    },
+    {
+      "front": "Jaki jest podstawowy cel logistyki dystrybucji?",
+      "back": "Udostępnienie gotowych produktów w miejscu i czasie odpowiadającym potrzebom nabywców przy minimalizacji kosztów dystrybucji fizycznej."
+    },
+    {
+      "front": "Co to jest DRP (Distribution Requirements Planning)?",
+      "back": "System planowania zapotrzebowania w sieci dystrybucji, przenoszący logikę działania systemu MRP na szczebel magazynów dystrybucyjnych."
+    },
+    {
+      "front": "Czym jest logistyka zwrotna (Reverse Logistics)?",
+      "back": "Proces planowania, wdrażania i kontrolowania przepływu surowców i wyrobów od miejsca konsumpcji do miejsca origin w celu odzyskania wartości lub właściwego zagospodarowania/recyklingu."
+    },
+    {
+      "front": "Dlaczego obsługa zwrotów w handlu elektronicznym (e-commerce) wymaga dedykowanego planowania logistycznego?",
+      "back": "Ze względu na wysoką skalę zwrotów (sięgającą nawet 30% sprzedaży w branży odzieżowej), co wymaga określenia węzłów sieci, oceny jakościowej towaru i dróg ponownego wprowadzenia do sprzedaży."
+    },
+    {
+      "front": "Jaki jest nadrzędny cel logistyki produkcji?",
+      "back": "Zapewnienie ciągłości i rytmiczności procesów wytwórczych poprzez terminowe zasilanie stanowisk pracy w odpowiednie materiały i półfabrykaty."
+    },
+    {
+      "front": "Czym jest punkt rozdzielający (Decoupling Point) w łańcuchu wartości?",
+      "back": "Punkt w procesie produkcyjno-logistycznym, w którym następuje przejście od produkcji opartej na prognozach (na zapas) do produkcji opartej na bezpośrednim zamówieniu klienta (indywidualizacja)."
+    },
+    {
+      "front": "Czym różni się strategia wytwarzania na zapas (MTS) od strategii wytwarzania na zamówienie (MTO)?",
+      "back": "W strategii MTS produkcja realizowana jest przed pojawieniem się zamówienia (na podstawie prognoz), natomiast w MTO proces wytwarzania rozpoczyna się dopiero po złożeniu zamówienia przez klienta."
+    },
+    {
+      "front": "Jakie funkcje Excela pozwalają na wyznaczenie wartości w tabeli podsumowującej macierz ABC-XYZ bez używania tabel przestawnych?",
+      "back": "Funkcje `LICZ.WARUNKI` (do zliczania liczby produktów w danej klasie) oraz `SUMA.WARUNKÓW` (do zliczania łącznej wartości lub udziału procentowego)."
+    },
+    {
+      "front": "Jakie funkcje w programie Excel wykorzystuje się do obliczenia współczynnika zmienności $X_z$ w metodzie XYZ?",
+      "back": "Funkcję `ODCH.STAND.POPUL` (lub `ODCH.STAND.A`) dzieloną przez funkcję `ŚREDNIA` z szeregu czasowego wielkości sprzedaży."
+    },
+    {
+      "front": "Jaki jest główny cel optymalizacji dróg transportowych na hali magazynowej?",
+      "back": "Bezpieczne i sprawne rozplanowanie sekcji, tak aby ścieżki przejazdu środków transportu wewnętrznego nie przecinały się i nie powodowały kolizji ani wąskich gardeł."
+    }
+  ]
+}
