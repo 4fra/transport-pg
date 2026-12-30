@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="nocturne">
-  <title>Geometria wykreślna — Przekroje, punkty przebicia i kład płaszczyzny</title>
+  <title>Geometria wykreślna - Przekroje, punkty przebicia i kład płaszczyzny</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
     :root {
       color-scheme: dark;
 
-      /* Nocturne — ciemne tło #0a101d oraz tekst #e5e7eb zgodnie z wymogiem */
+      /* Nocturne - ciemne tło #0a101d oraz tekst #e5e7eb zgodnie z wymogiem */
       --background: #0a101d;
       --surface-container-low: #0e1626;
       --surface-container: #111b2e;
@@ -588,18 +588,18 @@
 
   <header class="hero-header">
     <div class="hero-inner">
-      <p class="coord-label">Podręcznik interaktywny · Rzuty prostokątne i cechowane</p>
+      <p class="coord-label">Podręcznik interaktywny, Rzuty prostokątne i cechowane</p>
       <h1 class="title">Geometria wykreślna: przekroje, punkty przebicia i <em>kład</em> płaszczyzny</h1>
       <p class="deck-brass">Od płaszczyzn rzutujących i kolineacji do wielkości rzeczywistej figury</p>
       <p class="lede">
         Rzut prostokątny zachowuje równoległość i przynależność, lecz zniekształca długości oraz kąty elementów nachylonych względem rzutni. Zrozumienie relacji między rzutnią poziomą π<sub>1</sub>, pionową π<sub>2</sub>, dodatkową π<sub>3</sub> oraz obrotem do kładu pozwala jednoznacznie odczytać przekrój bryły, punkt przebicia i prawdziwy kształt figury.
       </p>
       <nav class="toc-row" aria-label="Spis rozdziałów">
-        <a class="toc-link" href="#konwencje">01 · Oznaczenia</a>
-        <a class="toc-link" href="#przekroje">02 · Przekroje i kolineacja</a>
-        <a class="toc-link" href="#przebicia">03 · Punkty przebicia</a>
-        <a class="toc-link" href="#klad">04 · Animacja kładu (3D + 2D)</a>
-        <a class="toc-link" href="#kalkulator">05 · Święty trójkąt i kalkulator</a>
+        <a class="toc-link" href="#konwencje">01, Oznaczenia</a>
+        <a class="toc-link" href="#przekroje">02, Przekroje i kolineacja</a>
+        <a class="toc-link" href="#przebicia">03, Punkty przebicia</a>
+        <a class="toc-link" href="#klad">04, Animacja kładu (3D + 2D)</a>
+        <a class="toc-link" href="#kalkulator">05, Święty trójkąt i kalkulator</a>
       </nav>
     </div>
   </header>
@@ -608,12 +608,12 @@
     <!-- ROZDZIAŁ 1: KONWENCJE -->
     <section class="chapter" id="konwencje">
       <div class="chapter-head">
-        <p class="coord-label">Rozdział 01 · System zapisu graficznego</p>
+        <p class="coord-label">Rozdział 01, System zapisu graficznego</p>
         <h2 class="section-title">Język rzutów: oznaczenia, odnoszące i dwie reguły widoczności</h2>
       </div>
       <div class="notation-grid">
         <div class="notation-card">
-          <div class="notation-sym">A, B, C · I, II, III</div>
+          <div class="notation-sym">A, B, C, I, II, III</div>
           <p class="notation-desc"><strong>Punkty</strong> zapisujemy wielkimi literami alfabetu lub cyframi (arabskimi dla punktów konstrukcyjnych, rzymskimi dla wierzchołków przekroju).</p>
         </div>
         <div class="notation-card">
@@ -621,11 +621,11 @@
           <p class="notation-desc"><strong>Proste</strong> oznaczamy małymi literami. Prosta pozioma <em>h</em> spełnia warunek <em>h″ ∥ x<sub>12</sub></em>, dlatego jej rzut <em>h′</em> ma kierunek naturalny.</p>
         </div>
         <div class="notation-card">
-          <div class="notation-sym">α, β, ε · π<sub>1</sub>, π<sub>2</sub>, π<sub>3</sub></div>
+          <div class="notation-sym">α, β, ε, π<sub>1</sub>, π<sub>2</sub>, π<sub>3</sub></div>
           <p class="notation-desc"><strong>Płaszczyzny</strong> i rzutnie opisujemy alfabetem greckim. Rzuty punktów i prostych oznaczamy indeksami: <em>′</em> (π<sub>1</sub>), <em>″</em> (π<sub>2</sub>), <em>‴</em> (π<sub>3</sub>) oraz <em>⁰</em> / <em>ˣ</em> (kład).</p>
         </div>
         <div class="notation-card">
-          <div class="notation-sym">x<sub>12</sub>, x<sub>13</sub> · z(π<sub>2</sub>) = z(π<sub>3</sub>)</div>
+          <div class="notation-sym">x<sub>12</sub>, x<sub>13</sub>, z(π<sub>2</sub>) = z(π<sub>3</sub>)</div>
           <p class="notation-desc"><strong>Odnoszące</strong> prowadzimy ciągłą cienką linią prostopadle do osi układu. Wysokość punktu <em>z</em> nad π<sub>1</sub> w rzucie π<sub>3</sub> jest równa jego wysokości na π<sub>2</sub>.</p>
         </div>
       </div>
@@ -634,7 +634,7 @@
     <!-- ROZDZIAŁ 2: PRZEKROJE PŁASZCZYZNAMI RZUTUJĄCYMI -->
     <section class="chapter" id="przekroje">
       <div class="chapter-head">
-        <p class="coord-label">Rozdział 02 · Przekroje wielościanów</p>
+        <p class="coord-label">Rozdział 02, Przekroje wielościanów</p>
         <h2 class="section-title">Przekrój płaszczyzną rzutującą, transformacja na π<sub>3</sub> i kontrola kolineacją</h2>
       </div>
 
@@ -712,14 +712,14 @@
           </div>
 
           <div class="callout">
-            <strong>Zasady widoczności:</strong> Kontur zewnętrzny bryły w każdym rzucie rysujemy linią ciągłą grubą. Dla krawędzi wchodzących do wnętrza obrysu sprawdzamy rzut sąsiedni — elementy leżące po stronie obserwatora są ciągłe, a po przeciwnej stronie bryły są przerywane (kreskowe).
+            <strong>Zasady widoczności:</strong> Kontur zewnętrzny bryły w każdym rzucie rysujemy linią ciągłą grubą. Dla krawędzi wchodzących do wnętrza obrysu sprawdzamy rzut sąsiedni - elementy leżące po stronie obserwatora są ciągłe, a po przeciwnej stronie bryły są przerywane (kreskowe).
           </div>
         </div>
 
         <div class="panel-low">
           <div class="observation-well">
             <div class="well-header">
-              <span class="well-title">Wizualizator rzutów Monge’a · π<sub>1</sub>, π<sub>2</sub> oraz π<sub>3</sub></span>
+              <span class="well-title">Wizualizator rzutów Monge’a, π<sub>1</sub>, π<sub>2</sub> oraz π<sub>3</sub></span>
               <span class="ctrl-value" id="sec-status-tag">Przekrój pięciokątny</span>
             </div>
             <canvas id="canvas-section" class="viz-canvas viz-canvas-tall"></canvas>
@@ -758,7 +758,7 @@
     <!-- ROZDZIAŁ 3: PUNKTY PRZEBICIA -->
     <section class="chapter" id="przebicia">
       <div class="chapter-head">
-        <p class="coord-label">Rozdział 03 · Elementy wspólne</p>
+        <p class="coord-label">Rozdział 03, Elementy wspólne</p>
         <h2 class="section-title">Punkt przebicia prostej z płaszczyzną dowolną i w rzucie cechowanym</h2>
       </div>
 
@@ -778,19 +778,19 @@
 
           <ol class="step-list" id="pierce-steps-list">
             <li class="step-item active" data-step="0">
-              <div class="step-tag">Krok 0 · Dane wyjściowe</div>
+              <div class="step-tag">Krok 0, Dane wyjściowe</div>
               <div>Mamy prostą <em>p</em> i płaszczyznę <em>ABC</em> (lub <em>α</em>). Na samych rzutach nie widać jeszcze, gdzie dokładnie prosta wchodzi w tarczę.</div>
             </li>
             <li class="step-item" data-step="1">
-              <div class="step-tag">Krok 1 · Płaszczyzna pomocnicza ε</div>
+              <div class="step-tag">Krok 1, Płaszczyzna pomocnicza ε</div>
               <div>Przez prostą prowadzimy pomocniczą płaszczyznę <em>ε</em>. W rzutach Monge’a wybieramy rzutującą (<em>ε″ ≡ p″</em>); w rzucie cechowanym warstwice <em>ε</em> łączymy z odpowiednimi cechami prostej.</div>
             </li>
             <li class="step-item" data-step="2">
-              <div class="step-tag">Krok 2 · Krawędź wspólna k = 1–2</div>
+              <div class="step-tag">Krok 2, Krawędź wspólna k = 1–2</div>
               <div>Wyznaczamy krawędź <em>k</em> przecięcia płaszczyzny <em>ε</em> z daną płaszczyzną (przenosząc punkty <em>1, 2</em> z boków trójkąta <em>ABC</em> lub przecinając warstwice jednoimienne).</div>
             </li>
             <li class="step-item" data-step="3">
-              <div class="step-tag">Krok 3 · Punkt przebicia P i widoczność</div>
+              <div class="step-tag">Krok 3, Punkt przebicia P i widoczność</div>
               <div>Przecięcie krawędzi <em>k</em> z prostą wyznacza szukany punkt przebicia <em>P</em>. W tym punkcie prosta zmienia swoją widoczność względem tarczy.</div>
             </li>
           </ol>
@@ -822,7 +822,7 @@
         <div class="panel-low">
           <div class="observation-well">
             <div class="well-header">
-              <span class="well-title" id="pierce-well-title">Konstrukcja punktu przebicia P · Algorytm 3 kroków</span>
+              <span class="well-title" id="pierce-well-title">Konstrukcja punktu przebicia P, Algorytm 3 kroków</span>
               <span class="ctrl-value" id="pierce-result-tag">P wewnątrz tarczy ABC</span>
             </div>
             <canvas id="canvas-pierce" class="viz-canvas viz-canvas-tall"></canvas>
@@ -856,7 +856,7 @@
     <!-- ROZDZIAŁ 4: ANIMACJA KŁADU PŁASZCZYZNY (3D + 2D) -->
     <section class="chapter" id="klad">
       <div class="chapter-head">
-        <p class="coord-label">Rozdział 04 · Wielkość rzeczywista figury</p>
+        <p class="coord-label">Rozdział 04, Wielkość rzeczywista figury</p>
         <h2 class="section-title">Interaktywny wizualizator kładu płaszczyzny (przestrzeń 3D i arkusz 2D)</h2>
       </div>
 
@@ -920,14 +920,14 @@
             <div class="dual-canvas-grid">
               <div class="observation-well">
                 <div class="well-header">
-                  <span class="well-title">1. Przestrzeń 3D · Obrót wokół osi h<sub>α</sub></span>
+                  <span class="well-title">1. Przestrzeń 3D, Obrót wokół osi h<sub>α</sub></span>
                   <span class="ctrl-value" id="klad-3d-angle">α → π₁</span>
                 </div>
                 <canvas id="canvas-klad-3d" class="viz-canvas"></canvas>
               </div>
               <div class="observation-well">
                 <div class="well-header">
-                  <span class="well-title">2. Arkusz 2D · Kład boczny i wielkość rzeczywista</span>
+                  <span class="well-title">2. Arkusz 2D, Kład boczny i wielkość rzeczywista</span>
                   <span class="ctrl-value" id="klad-2d-tag">d₀ = √(j² + m²)</span>
                 </div>
                 <canvas id="canvas-klad-2d" class="viz-canvas"></canvas>
@@ -964,7 +964,7 @@
     <!-- ROZDZIAŁ 5: KALKULATOR ŚWIĘTEGO TRÓJKĄTA -->
     <section class="chapter" id="kalkulator">
       <div class="chapter-head">
-        <p class="coord-label">Rozdział 05 · Rzut cechowany w praktyce</p>
+        <p class="coord-label">Rozdział 05, Rzut cechowany w praktyce</p>
         <h2 class="section-title">Kalkulator trójkąta modułowego: jednostka j, moduł m i długość naturalna</h2>
       </div>
 
@@ -974,7 +974,7 @@
             W rzutach cechowanych trzecia współrzędna (wysokość) jest zapisana liczbowo jako cecha pomnożona przez jednostkę <em>j</em>. Zależność między jednostką <em>j</em>, modułem płaszczyzny <em>m</em> (rzutem spadku między sąsiednimi warstwicami) oraz odległością naturalną <em>d₀</em> opisuje trójkąt prostokątny:
           </p>
           <div>
-            <span class="formula-box">d₀ = √( (Δz · j)² + m² ) &nbsp;·&nbsp; tan(φ) = (Δz · j) / m</span>
+            <span class="formula-box">d₀ = √( (Δz, j)² + m² ) &nbsp;*&nbsp; tan(φ) = (Δz, j) / m</span>
           </div>
 
           <div class="dual-canvas-grid">
@@ -997,7 +997,7 @@
 
           <div class="metrics-strip">
             <div class="metric-tile">
-              <div class="metric-k">Przewyższenie Δz·j</div>
+              <div class="metric-k">Przewyższenie Δz*j</div>
               <div class="metric-v sky" id="calc-h-out">3.00 cm</div>
             </div>
             <div class="metric-tile">
@@ -1553,7 +1553,7 @@
       const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
       if (state.pierceMode === 'monge') {
-        setEl('pierce-well-title', `Konstrukcja punktu przebicia P · Algorytm 3 kroków (Monge)`);
+        setEl('pierce-well-title', `Konstrukcja punktu przebicia P, Algorytm 3 kroków (Monge)`);
         const x12Y = h * 0.48;
         const scale = Math.min(w, h) / 11.5;
         const ox = w * 0.5;
@@ -1700,11 +1700,11 @@
         const pZ = P2 ? ((x12Y - P2.y) / scale) : 0;
         setEl('pierce-result-tag', inside ? 'P wewnątrz trójkąta ABC' : 'P poza obrysem ABC');
         setEl('pierce-inside-val', inside ? 'Wewnątrz ABC' : 'Na przedłużeniu');
-        setEl('pierce-z-val', P2 ? `z = ${pZ.toFixed(2)} cm` : '—');
+        setEl('pierce-z-val', P2 ? `z = ${pZ.toFixed(2)} cm` : '-');
         setEl('pierce-vis-val', inside ? 'Zmienia się w P' : 'Brak zasłonięcia');
       } else {
         // RZUT CECHOWANY: płaszczyzna alfa (warstwice 6, 7, 8) + prosta b (cechy 7, 8)
-        setEl('pierce-well-title', `Punkt przebicia w rzucie cechowanym · Płaszczyzna α i prosta b`);
+        setEl('pierce-well-title', `Punkt przebicia w rzucie cechowanym, Płaszczyzna α i prosta b`);
         const scale = Math.min(w, h) / 10;
         const cx = w * 0.5, cy = h * 0.52;
         const toC = (x, y) => ({ x: cx + x * scale, y: cy + y * scale });
@@ -1783,8 +1783,8 @@
           drawLine(ctx, Bstart.x, Bstart.y, Bend.x, Bend.y, C.text, 2.1);
           setEl('pierce-result-tag', 'Postępuj krokami 1–3');
           setEl('pierce-inside-val', 'Oczekuje na krok 3');
-          setEl('pierce-z-val', '—');
-          setEl('pierce-vis-val', '—');
+          setEl('pierce-z-val', '-');
+          setEl('pierce-vis-val', '-');
         }
 
         drawDot(ctx, B7.x, B7.y, 4, C.text, C.bg);
@@ -1987,7 +1987,7 @@
         }
         drawDot(ctx, pp.x, pp.y, 2.8, C.sky);
         drawDot(ctx, pa.x, pa.y, 3.8, C.brass, C.bg);
-        const suf = G.prog > 0.98 ? '⁰' : (G.prog < 0.02 ? '' : '·');
+        const suf = G.prog > 0.98 ? '⁰' : (G.prog < 0.02 ? '' : '*');
         drawLabel(ctx, `${G.pts3D[i].name}${suf}`, pa.x + 7, pa.y - 8, C.brass);
       }
 
@@ -2188,7 +2188,7 @@
         <text x="${x1 + 8}" y="${y1 + 20}" fill="${C.text}" font-family="JetBrains Mono, monospace" font-size="12">L′ (+${dz} j)</text>
         <text x="${x2 + 10}" y="${y2 + 4}" fill="${C.brass}" font-family="JetBrains Mono, monospace" font-size="12">L⁰ (kład)</text>
         <text x="${(x0 + x1) / 2}" y="${y0 + 20}" text-anchor="middle" fill="${C.sky}" font-family="JetBrains Mono, monospace" font-size="12">m = ${m.toFixed(2)} cm</text>
-        <text x="${x1 + 12}" y="${(y1 + y2) / 2}" fill="${C.coral}" font-family="JetBrains Mono, monospace" font-size="12">Δz·j = ${dz}·${j.toFixed(1)} = ${hReal.toFixed(2)} cm</text>
+        <text x="${x1 + 12}" y="${(y1 + y2) / 2}" fill="${C.coral}" font-family="JetBrains Mono, monospace" font-size="12">Δz*j = ${dz}*${j.toFixed(1)} = ${hReal.toFixed(2)} cm</text>
         <text x="${(x0 + x2) / 2 - 12}" y="${(y0 + y2) / 2 - 10}" text-anchor="end" fill="${C.brass}" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">L⁰ = ${d0.toFixed(2)} cm</text>
         <text x="${x0 + 34}" y="${y0 - 10}" fill="${C.mint}" font-family="JetBrains Mono, monospace" font-size="11">φ = ${phiDeg.toFixed(1)}°</text>
       `;

@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "43dfbd4f29129c91de72afb331f00192c726fe9a4190ba8ec93d651c1214fdf3",
+      "sha256": "65f1ac9c01708801971885e0449e044cdc847d6f303265494291711aa602e94d",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 61645
+      "bytes": 61701
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -98,10 +98,10 @@
       "bytes": 4927
     },
     "content/s1/geometria-wykreslna/meta/wzory.csv": {
-      "sha256": "2f633139209c123b2b775c6192eecb487eaf018d9d472b7d161448315576867e",
+      "sha256": "94328ddc8a420eae94f730ca87412ac96bfdf224fbbd9da5500e95bfc10efea8",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 2283
+      "bytes": 2485
     },
     "content/s1/geometria-wykreslna/problems/rzuty-cechowane.json": {
       "sha256": "6386d94d8c6e4b519d917afa324f2b3f807c862fc2806238dbe70365f9c444cb",
@@ -578,28 +578,28 @@
       "bytes": 131285
     },
     "public/reports/s1/geometria-wykreslna/bryly-i-przenikanie.html": {
-      "sha256": "3d79fd2af70ef35c3af9bfbabed346773f719307f7509c7b591506f58a6817e7",
+      "sha256": "492cedf3bd71b11156062845696b55179d47af31aacfd8ea782eac0cf6a9d427",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 100411
+      "bytes": 100381
     },
     "public/reports/s1/geometria-wykreslna/monge-punkty-proste.html": {
-      "sha256": "e4828c02fd380a96a0088740e175e12477f8bab85cde1be7a63164714f894293",
+      "sha256": "cca8fe0949a4ae88d83bccbb2eba14a6d0dc5dfc45d7536a5800d088260c898e",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 123046
+      "bytes": 122964
     },
     "public/reports/s1/geometria-wykreslna/przekroje-i-klad.html": {
-      "sha256": "aec5c20c27bfc4f7b3adbc518694bc6d1db39e883d94eaacb4b955a76da4c0e8",
+      "sha256": "457e52f6c9af8aaaaf117429eaebfeccab0b24d7d972740eb74a5dcef984ff0e",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 104168
+      "bytes": 104099
     },
     "public/reports/s1/geometria-wykreslna/rzuty-cechowane.html": {
-      "sha256": "e56a1a1ca65d038173698ab69a6483a73fb9f9da127207491a8a79279d6caea9",
+      "sha256": "5bd6dead6211fe6ea65e455b9b435fb2c2a5285eedc3afc37d68de4e85d84dac",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 105436
+      "bytes": 105007
     },
     "public/reports/s1/matematyka/funkcje-elementarne.html": {
       "sha256": "bef02dd205fcd3ad72212f95ad2c852c95467aff492d653857cab5c768f72b71",

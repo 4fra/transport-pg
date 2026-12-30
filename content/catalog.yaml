@@ -274,85 +274,84 @@ semesters:
         dataTablePath: "content/s1/geometria-wykreslna/meta/wzory.csv"
         modules:
           - slug: monge-punkty-proste
-            title: "Rzuty Monge'a: punkty, proste i płaszczyzny"
+            title: "Rzuty Monge'a: punkty, ćwiartki i transformacje"
             order: 1
             tier: "S"
             estMinutes: 30
-            summary: "Rzutnia pozioma i pionowa, ślady prostej i płaszczyzny, proste szczególne i przynależność."
+            summary: "Rzutnie π1, π2, π3, π4, współrzędne h i g, transformacja płaszczyzny do położenia rzutującego i naturalnego."
             cheatSheet:
               coreFormulas:
-                - "$\\text{Linia odnośna} \\perp x_{12}$"
-                - "$P \\in a \\iff P' \\in a' \\land P'' \\in a''$"
-                - "$a \\in \\alpha \\iff H_a \\in h_\\alpha \\land V_a \\in v_\\alpha$"
+                - "$\\text{Linia odnośna} \\perp x_{12},\\; x_{13},\\; x_{34}$"
+                - "$x_{13} \\perp h' \\implies \\alpha''' \\text{ (rzutująca)}$"
+                - "$x_{34} \\parallel \\alpha''' \\implies \\alpha^{IV} \\text{ (wielkość naturalna)}$"
               algorithmSteps:
-                - "Odwzoruj rzuty punktu $A', A''$ na wspólnej linii odnośnej prostopadłej do osi $x_{12}$."
-                - "Wyznacz ślady prostej $H_a$ (gdzie $a''$ przecina $x_{12}$) i $V_a$ (gdzie $a'$ przecina $x_{12}$)."
-                - "Dla poziomicy prowadź $p'' \\parallel x_{12}$, a dla czołówki $c' \\parallel x_{12}$."
+                - "Odwzoruj rzuty $A', A''$ na wspólnej odnoszącej ciągłej cienkiej prostopadłej do $x_{12}$."
+                - "W transformacji $x_{13}$ przenoś wysokość $h$ z $\\pi_2$; w $x_{34}$ odległość z $\\pi_1$ lub $\\pi_3$."
+                - "Aby zwinąć płaszczyznę $\\alpha = pq$, wyznacz poziomicę $h$ ($h'' \\parallel x_{12}$) i ustaw $x_{13} \\perp h'$."
               pitfalls:
-                - "Ślady płaszczyzny $h_\\alpha$ i $v_\\alpha$ muszą przecinać się dokładnie w jednym punkcie na osi $x_{12}$."
-                - "Brak prostopadłości linii odnośnych do $x_{12}$ unieważnia całą konstrukcję."
+                - "Odnoszące rysujesz wyłącznie linią ciągłą cienką, nigdy kreskową."
+                - "Kąty i długości rzeczywiste mierzysz wyłącznie na rzutni równoległej do płaszczyzny ($\\pi_4$)."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/monge-punkty-proste.html"
             quizPath: "content/s1/geometria-wykreslna/quizzes/monge-punkty-proste.json"
             flashcardsPath: "content/s1/geometria-wykreslna/flashcards/geometria-s1.json"
             updatedAt: "2026-12-30"
           - slug: przekroje-i-klad
-            title: "Przekroje, przebicia i kład płaszczyzny"
+            title: "Przekroje, przebicia i kontrola kolineacją"
             order: 2
             tier: "S"
             estMinutes: 35
-            summary: "Wyznaczanie punktów przebicia, przekrojów płaszczyznami rzutującymi, widoczność i kład."
+            summary: "Przekroje płaszczyzną rzutującą i ogólną, oś kolineacji t, widoczność krawędzi i przebicia."
             cheatSheet:
               coreFormulas:
-                - "$\\text{Linia odnośna} \\perp x_{12}$"
-                - "$\\text{Kąt nachylenia i wielkość rzeczywista} \\implies \\text{kład lub transformacja}$"
+                - "$\\text{Oś kolineacji } t: \\; A'B' \\cap 1'2' \\in t'$"
+                - "$\\text{Kontur zewnętrzny} = \\text{zawsze linia ciągła gruba}$"
               algorithmSteps:
-                - "Ustal punkty przecięcia śladów płaszczyzny rzutującej z krawędziami bryły."
-                - "Przenieś punkty prostopadle odnoszącymi na drugi rzut dokładnie na odpowiednie krawędzie."
-                - "Sprawdź widoczność każdej krawędzi (obserwator patrzy z góry na rzut poziomy i z przodu na pionowy)."
-                - "Zastosuj kład płaszczyzny wokół warstwicy, aby uzyskać wielkość rzeczywistą figury."
+                - "Dla płaszczyzny rzutującej odczytaj punkty wprost na $\\alpha'$ lub $\\gamma''$ i przenieś odnoszącymi."
+                - "Dla płaszczyzny ogólnej sprowadź ją do rzutującej $\\alpha'''$ na $\\pi_3$ i cofnij punkty na $\\pi_1, \\pi_2$."
+                - "Zweryfikuj wielokąt przekroju ostrosłupa osią kolineacji $t$ oraz ustal widoczność ścian."
               pitfalls:
-                - "Brak prostopadłości linii odnośnych do osi $x_{12}$ natychmiast psuje cały rysunek."
-                - "Widoczność zmienia się w punkcie przebicia oraz na konturze bryły."
+                - "Tylny bok przekroju rysujesz linią kreskową, a nie ciągłą grubą."
+                - "Widoczność zmienia się wyłącznie w punkcie przebicia oraz na konturze."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/przekroje-i-klad.html"
             quizPath: "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json"
             updatedAt: "2026-12-30"
           - slug: bryly-i-przenikanie
-            title: "Wielościany, powierzchnie obrotowe i przenikanie brył"
+            title: "Przenikanie wielościanów i Siatka Znaków"
             order: 3
-            tier: "A"
+            tier: "S"
             estMinutes: 35
-            summary: "Stożek, walec, kula, przekroje stożkowe i wyznaczanie linii przenikania brył."
+            summary: "Punkty przebicia wielościanu prostą, przenikanie brył i tabela widoczności Siatka Znaków (+/-)."
             cheatSheet:
               coreFormulas:
-                - "$\\text{Metoda płaszczyzn pomocniczych} \\implies \\text{tworzące lub okręgi}$"
-                - "$\\text{Kąty stożka: } \\alpha < \\beta \\text{ (elipsa)},\\; \\alpha = \\beta \\text{ (parabola)},\\; \\alpha > \\beta \\text{ (hiperbola)}$"
+                - "$\\text{Siatka Znaków: } (+, +) \\implies \\text{linia ciągła gruba}$"
+                - "$(+, -) \\text{ lub } (-, -) \\implies \\text{linia kreskowa}$"
               algorithmSteps:
-                - "Wybierz rodzinę płaszczyzn pomocniczych dających najprostsze przekroje obu brył (trójkąty, prostokąty lub okręgi)."
-                - "Wyznacz punkty przecięcia otrzymanych przekrojów - leżą one na linii przenikania."
-                - "Połącz punkty w kolejności występowania na powierzchni i oceń widoczność każdego odcinka."
+                - "Ustal na sąsiednim rzucie, które ściany obu brył są widoczne (+), a które zasłonięte (-)."
+                - "Wpisz punkty przenikania z krawędzi bryły I na pionowych i bryły II na poziomych liniach siatki."
+                - "Łącz punkty wyłącznie po przekątnych wewnątrz wspólnej kratki i przenieś styl linii na rzut."
               pitfalls:
-                - "Nie łącz punktów przenikania należących do niewspólnych płaszczyzn lub ścian."
-                - "Przy powierzchniach obrotowych zawsze wyznaczaj punkty ekstremalne (na konturach)."
+                - "Nie łącz punktów po kolejności numerów, lecz wyłącznie wewnątrz jednej kratki siatki."
+                - "Odcinek prostej wewnątrz bryły między punktami przebicia jest niewidoczny."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/bryly-i-przenikanie.html"
             quizPath: "content/s1/geometria-wykreslna/quizzes/bryly-i-przenikanie.json"
             updatedAt: "2026-12-30"
           - slug: rzuty-cechowane
-            title: "Rzuty cechowane i nachylenie"
+            title: "Rzuty cechowane, kład (^x/^o) i roboty ziemne"
             order: 4
             tier: "S"
             estMinutes: 30
-            summary: "Cechowanie punktów i prostych, interwał, spadek, warstwice i płaszczyzna w rzucie cechowanym."
+            summary: "Jednostka j, moduł prostej m_a i płaszczyzny μ_α, podwójna linia spadu l'_α, stożek spadku, kład i skarpy."
             cheatSheet:
               coreFormulas:
-                - "$i = \\frac{1}{p} = \\frac{l}{\\Delta h} \\quad (\\text{interwał})$"
-                - "$p = \\tan\\alpha = \\frac{\\Delta h}{l} \\quad (\\text{spadek})$"
+                - "$\\tan\\varphi = \\frac{j}{m_a}, \\quad \\mu_\\alpha = \\frac{j}{\\tan\\varphi}$"
+                - "$a \\in \\alpha \\implies m_a \\ge \\mu_\\alpha$"
               algorithmSteps:
-                - "Wyznacz podziałkę i interwał $i$ dla każdej prostej lub płaszczyzny."
-                - "Połącz punkty o tych samych kotach wysokościowych, aby otrzymać warstwice."
-                - "Krawędź przecięcia dwóch płaszczyzn poprowadź przez przecięcia odpowiednich warstwic."
+                - "Podziel odcinek z tw. Talesa na różnicę cech i wyznacz warstwice równoległe."
+                - "Narysuj podwójną linię spadu $l'_\\alpha$ prostopadłą do warstwic ze strzałką w stronę malejących cech."
+                - "Dla kąta nachylenia użyj stożka spadku (okrąg $\\mu_\\alpha$ + styczna); dla kładu wyznacz $d_0$ przez $^x$."
               pitfalls:
-                - "Mylenie spadku $p$ z jego odwrotnością - interwałem $i$."
-                - "Niezachowanie prostopadłości linii spadu do warstwic."
+                - "Grot strzałki linii spadu wskazuje malejące cechy (w dół), nigdy wyższe."
+                - "Wykop ($\\mu_w$) i nasyp ($\\mu_n$) mają zwykle różne moduły."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/rzuty-cechowane.html"
             problemSetPath: "content/s1/geometria-wykreslna/problems/rzuty-cechowane.json"
             quizPath: "content/s1/geometria-wykreslna/quizzes/rzuty-cechowane.json"

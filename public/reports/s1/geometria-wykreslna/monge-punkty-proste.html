@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="nocturne">
-  <title>Rzuty Monge’a — Podręcznik i interaktywny wizualizator rzutni π₁/π₂</title>
+  <title>Rzuty Monge’a - Podręcznik i interaktywny wizualizator rzutni π₁/π₂</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -783,10 +783,10 @@
 
   <header class="hero-header">
     <div class="hero-inner">
-      <p class="deck-brass">Geometria wykreślna · Odwzorowanie dwurzutniowe</p>
+      <p class="deck-brass">Geometria wykreślna, Odwzorowanie dwurzutniowe</p>
       <h1 class="title">Rzuty <em>Monge’a</em> na rzutniach π₁ i π₂</h1>
       <p class="lede">
-        Metoda Gasparda Monge’a odwzorowuje trójwymiarową przestrzeń euklidesową na dwie wzajemnie prostopadłe rzutnie — poziomą π₁ oraz pionową π₂ — po czym rozkłada je wzdłuż osi x₁₂ na płaszczyznę rysunku. Poniższy podręcznik łączy klasyczny wykład konstrukcyjny z interaktywnym epurem roboczym.
+        Metoda Gasparda Monge’a odwzorowuje trójwymiarową przestrzeń euklidesową na dwie wzajemnie prostopadłe rzutnie - poziomą π₁ oraz pionową π₂ - po czym rozkłada je wzdłuż osi x₁₂ na płaszczyznę rysunku. Poniższy podręcznik łączy klasyczny wykład konstrukcyjny z interaktywnym epurem roboczym.
       </p>
 
       <div class="notation-strip" aria-label="Konwencja oznaczeń geometrycznych">
@@ -804,7 +804,7 @@
         </div>
         <div class="notation-item">
           <span class="notation-key">Rzutnie i indeksy</span>
-          <span class="notation-val">Rzut poziomy na <span class="mono">π₁</span>: prim (<span class="mono">′</span>) · Rzut pionowy na <span class="mono">π₂</span>: bis (<span class="mono">″</span>)</span>
+          <span class="notation-val">Rzut poziomy na <span class="mono">π₁</span>: prim (<span class="mono">′</span>), Rzut pionowy na <span class="mono">π₂</span>: bis (<span class="mono">″</span>)</span>
         </div>
       </div>
     </div>
@@ -833,7 +833,7 @@
           <div class="epure-column">
             <div class="observation-well">
               <div class="well-header">
-                <span class="coord-label">Epur Monge’a · rzutnia π₂ / oś x₁₂ / rzutnia π₁</span>
+                <span class="coord-label">Epur Monge’a, rzutnia π₂ / oś x₁₂ / rzutnia π₁</span>
                 <span class="scale-note">Skala siatki: 1 kratka = 1,0 j</span>
               </div>
               <svg id="epure-svg" class="svg-stage" viewBox="0 0 640 480" role="img" aria-label="Interaktywny rysunek rzutów Monge’a na rzutniach π₁ i π₂"></svg>
@@ -853,7 +853,7 @@
           <div class="controls-column">
             <div class="observation-well">
               <div class="well-header">
-                <span class="coord-label">Przestrzeń 3D · rozkładanie rzutni π₁</span>
+                <span class="coord-label">Przestrzeń 3D, rozkładanie rzutni π₁</span>
                 <span class="slider-val" id="val-unfold">0°</span>
               </div>
               <svg id="space3d-svg" class="svg-stage-3d" viewBox="0 0 380 265" role="img" aria-label="Trójwymiarowy podgląd rzutni π₁ i π₂ oraz promieni rzutujących"></svg>
@@ -875,20 +875,20 @@
     <!-- ROZDZIAŁ I: PODSTAWY I ĆWIARTKI -->
     <section id="rozdzial-1" class="section-block reveal">
       <div class="section-head">
-        <p class="section-subtitle">Rozdział I · Podstawy odwzorowania</p>
+        <p class="section-subtitle">Rozdział I, Podstawy odwzorowania</p>
         <h2 class="section-title">Rzutnie π₁ i π₂, linia odnosząca oraz cztery ćwiartki przestrzeni</h2>
       </div>
 
       <div class="editorial-split">
         <div class="prose-col">
           <p>
-            W układzie Monge’a przyjmujemy dwie prostopadłe płaszczyzny rzutowania: rzutnię poziomą <strong>π₁</strong> oraz rzutnię pionową <strong>π₂</strong>. Ich prostą wspólną — krawędź między rzutniami — nazywamy osią rzutów i oznaczamy symbolem <strong>x₁₂</strong>. Rzutowanie na każdą rzutnię odbywa się równoległymi promieniami pod kątem prostym.
+            W układzie Monge’a przyjmujemy dwie prostopadłe płaszczyzny rzutowania: rzutnię poziomą <strong>π₁</strong> oraz rzutnię pionową <strong>π₂</strong>. Ich prostą wspólną - krawędź między rzutniami - nazywamy osią rzutów i oznaczamy symbolem <strong>x₁₂</strong>. Rzutowanie na każdą rzutnię odbywa się równoległymi promieniami pod kątem prostym.
           </p>
           <p>
             Dowolny punkt <strong>A</strong> w przestrzeni jednoznacznie określają dwa jego rzuty: rzut poziomy <strong>A′</strong> na rzutnię π₁ oraz rzut pionowy <strong>A″</strong> na rzutnię π₂. Po obróceniu rzutni π₁ o 90° wokół osi x₁₂ oba obrazy trafiają na wspólną kartkę, zachowując fundamentalny warunek: <strong>A′ i A″ zawsze leżą na jednej linii odnoszącej prostopadłej do osi x₁₂</strong>.
           </p>
           <p>
-            Odległość rzutu <strong>A″</strong> od osi x₁₂ odzwierciedla wysokość <strong>z</strong> punktu nad rzutnią π₁ (lub pod nią), natomiast odległość rzutu <strong>A′</strong> od osi x₁₂ wyznacza głębokość <strong>y</strong> — czyli położenie punktu przed rzutnią π₂ (y &gt; 0) albo za nią (y &lt; 0).
+            Odległość rzutu <strong>A″</strong> od osi x₁₂ odzwierciedla wysokość <strong>z</strong> punktu nad rzutnią π₁ (lub pod nią), natomiast odległość rzutu <strong>A′</strong> od osi x₁₂ wyznacza głębokość <strong>y</strong> - czyli położenie punktu przed rzutnią π₂ (y &gt; 0) albo za nią (y &lt; 0).
           </p>
         </div>
 
@@ -948,13 +948,13 @@
     <!-- ROZDZIAŁ II: PROSTA I JEJ ŚLADY -->
     <section id="rozdzial-2" class="section-block reveal">
       <div class="section-head">
-        <p class="section-subtitle">Rozdział II · Odwzorowanie prostej</p>
+        <p class="section-subtitle">Rozdział II, Odwzorowanie prostej</p>
         <h2 class="section-title">Ślady prostej H i V oraz sześć położeń szczególnych</h2>
       </div>
 
       <div class="prose-col">
         <p>
-          Dwa rzuty prostej — <strong>l′</strong> na π₁ oraz <strong>l″</strong> na π₂ — wyznaczają dwie rzutujące płaszczyzny prostopadłe do odpowiednich rzutni; ich krawędź przecięcia jednoznacznie odtwarza prostą <strong>l</strong> w przestrzeni (z wyjątkiem prostej leżącej w płaszczyźnie profilu, prostopadłej do osi x₁₂, dla której trzeba wskazać dwa punkty).
+          Dwa rzuty prostej - <strong>l′</strong> na π₁ oraz <strong>l″</strong> na π₂ - wyznaczają dwie rzutujące płaszczyzny prostopadłe do odpowiednich rzutni; ich krawędź przecięcia jednoznacznie odtwarza prostą <strong>l</strong> w przestrzeni (z wyjątkiem prostej leżącej w płaszczyźnie profilu, prostopadłej do osi x₁₂, dla której trzeba wskazać dwa punkty).
         </p>
         <p>
           Punkty przebicia prostej z rzutniami nazywamy <strong>śladami prostej</strong>: ślad poziomy <strong>H_l</strong> (przebicie z π₁, gdzie z = 0) ma swój drugi rzut <strong>H_l″</strong> na przecięciu <strong>l″</strong> z osią x₁₂, skąd linią odnoszącą wyznaczamy <strong>H_l′</strong> na <strong>l′</strong>. Analogicznie ślad pionowy <strong>V_l</strong> (przebicie z π₂, gdzie y = 0) ma pierwszy rzut <strong>V_l′</strong> w punkcie przecięcia <strong>l′</strong> z osią x₁₂, a <strong>V_l″</strong> leży na <strong>l″</strong>.
@@ -1051,7 +1051,7 @@
               <text x="139" y="36" fill="var(--primary)" font-family="var(--font-label)" font-size="11">c″ = V_c″</text>
               <text x="138" y="120" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">c′ ⊥ x₁₂</text>
             </svg>
-            <p>Prostopadła do rzutni π₂ i równoległa do π₁. Na rzutni π₂ jej obrazem jest pojedynczy punkt c″, a na π₁ — prosta prostopadła do osi x₁₂.</p>
+            <p>Prostopadła do rzutni π₂ i równoległa do π₁. Na rzutni π₂ jej obrazem jest pojedynczy punkt c″, a na π₁ - prosta prostopadła do osi x₁₂.</p>
             <button type="button" class="btn-sm" onclick="loadLinePreset('celowa')">Zobacz na epurze</button>
           </article>
         </div>
@@ -1071,7 +1071,7 @@
               <text x="139" y="98" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">A′</text>
               <text x="139" y="125" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">B′</text>
             </svg>
-            <p>Leży w płaszczyźnie prostopadłej do osi x₁₂. Oba jej rzuty pokrywają się ze sobą na jednej odnoszącej — wymaga wskazania pary punktów A i B.</p>
+            <p>Leży w płaszczyźnie prostopadłej do osi x₁₂. Oba jej rzuty pokrywają się ze sobą na jednej odnoszącej - wymaga wskazania pary punktów A i B.</p>
             <button type="button" class="btn-sm" onclick="loadLinePreset('profile')">Zobacz na epurze</button>
           </article>
         </div>
@@ -1081,23 +1081,23 @@
     <!-- ROZDZIAŁ III: PŁASZCZYZNA I ŚLADY -->
     <section id="rozdzial-3" class="section-block reveal">
       <div class="section-head">
-        <p class="section-subtitle">Rozdział III · Odwzorowanie płaszczyzny</p>
+        <p class="section-subtitle">Rozdział III, Odwzorowanie płaszczyzny</p>
         <h2 class="section-title">Ślady płaszczyzny oraz płaszczyzny rzutujące</h2>
       </div>
 
       <div class="editorial-split">
         <div class="prose-col">
           <p>
-            Płaszczyznę <strong>α</strong> można zadać trzema punktami niewspółliniowymi, prostą i punktem spoza niej, dwiema prostymi przecinającymi się lub równoległymi, a najczęściej w zadaniach konstrukcyjnych — <strong>śladami płaszczyzny</strong>. Ślad poziomy <strong>h_α</strong> jest krawędzią przecięcia płaszczyzny α z rzutnią π₁, a ślad pionowy <strong>v_α</strong> — z rzutnią π₂. Oba ślady zbiegają się zawsze w jednym punkcie na osi x₁₂ (chyba że płaszczyzna jest równoległa do x₁₂).
+            Płaszczyznę <strong>α</strong> można zadać trzema punktami niewspółliniowymi, prostą i punktem spoza niej, dwiema prostymi przecinającymi się lub równoległymi, a najczęściej w zadaniach konstrukcyjnych - <strong>śladami płaszczyzny</strong>. Ślad poziomy <strong>h_α</strong> jest krawędzią przecięcia płaszczyzny α z rzutnią π₁, a ślad pionowy <strong>v_α</strong> - z rzutnią π₂. Oba ślady zbiegają się zawsze w jednym punkcie na osi x₁₂ (chyba że płaszczyzna jest równoległa do x₁₂).
           </p>
           <p>
-            Szczególną rolę w konstrukcjach przekrojów i punktów przebicia pełnią <strong>płaszczyzny rzutujące</strong> — ustawione pod kątem prostym do jednej z rzutni:
+            Szczególną rolę w konstrukcjach przekrojów i punktów przebicia pełnią <strong>płaszczyzny rzutujące</strong> - ustawione pod kątem prostym do jednej z rzutni:
           </p>
           <p>
             <strong>Płaszczyzna poziomo rzutująca (α ⊥ π₁)</strong> stoi pionowo na rzutni π₁. Gdy patrzymy z góry, jej cała powierzchnia spłaszcza się do jednej linii prostej <strong>α′</strong> (pokrywającej się z h_α). Na rzutni π₂ jej obrazem jest cała płaszczyzna rzutni, dlatego nie rysuje się jej rzutu α″ (ślad v_α jest prostopadły do x₁₂). Każda figura na α rzutuje się na π₁ wprost na prostą α′.
           </p>
           <p>
-            <strong>Płaszczyzna pionowo rzutująca (β ⊥ π₂)</strong> jest prostopadła do rzutni π₂ — w rzucie pionowym widoczna jest wyłącznie jako prosta <strong>β″</strong> (bez zapisu β′, a h_β ⊥ x₁₂).
+            <strong>Płaszczyzna pionowo rzutująca (β ⊥ π₂)</strong> jest prostopadła do rzutni π₂ - w rzucie pionowym widoczna jest wyłącznie jako prosta <strong>β″</strong> (bez zapisu β′, a h_β ⊥ x₁₂).
           </p>
         </div>
 
@@ -1148,7 +1148,7 @@
     <!-- ROZDZIAŁ IV: PRZYNALEŻNOŚĆ, RÓWNOLEGŁOŚĆ I PRZEBICIE -->
     <section id="rozdzial-4" class="section-block reveal">
       <div class="section-head">
-        <p class="section-subtitle">Rozdział IV · Relacje i elementy wspólne</p>
+        <p class="section-subtitle">Rozdział IV, Relacje i elementy wspólne</p>
         <h2 class="section-title">Przynależność, równoległość oraz konstrukcja punktu przebicia</h2>
       </div>
 
@@ -1184,7 +1184,7 @@
     <!-- ROZDZIAŁ V: ZADANIA KONTROLNE -->
     <section id="rozdzial-5" class="section-block reveal">
       <div class="section-head">
-        <p class="section-subtitle">Rozdział V · Weryfikacja intuicji</p>
+        <p class="section-subtitle">Rozdział V, Weryfikacja intuicji</p>
         <h2 class="section-title">Krótkie zadania sprawdzające</h2>
       </div>
 
@@ -1195,7 +1195,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Opracowanie dydaktyczne z geometrii wykreślnej · Układ dwurzutniowy Gasparda Monge’a (π₁ / π₂)</span>
+      <span>Opracowanie dydaktyczne z geometrii wykreślnej, Układ dwurzutniowy Gasparda Monge’a (π₁ / π₂)</span>
       <span class="mono">Oznaczenia zgodne z kanonem akademickim: punkty (A), proste (l), płaszczyzny (α)</span>
     </div>
   </footer>
@@ -1249,7 +1249,7 @@
           `Oba ślady istnieją i leżą na osi x₁₂`
         ],
         correct: 0,
-        explanation: `Prosta pozioma jest równoległa do rzutni π₁ (rzut h″ ∥ x₁₂), więc nigdy nie przebija rzutni π₁ — nie posiada śladu poziomego H_h.`
+        explanation: `Prosta pozioma jest równoległa do rzutni π₁ (rzut h″ ∥ x₁₂), więc nigdy nie przebija rzutni π₁ - nie posiada śladu poziomego H_h.`
       },
       {
         id: 'q3',
@@ -1450,14 +1450,14 @@
         'font-family': 'var(--font-label)',
         'font-size': 12,
         'font-weight': 600
-      }, 'π₂ · rzutnia pionowa (+z nad osią)'));
+      }, 'π₂, rzutnia pionowa (+z nad osią)'));
       svg.appendChild(svgEl('text', {
         x: 24, y: 462,
         fill: 'var(--tertiary)',
         'font-family': 'var(--font-label)',
         'font-size': 12,
         'font-weight': 600
-      }, 'π₁ · rzutnia pozioma (+y pod osią)'));
+      }, 'π₁, rzutnia pozioma (+y pod osią)'));
     }
 
     function drawEpurePoint(svg, x, y, z, name, colorP1, colorP2) {
@@ -1842,27 +1842,27 @@
           <h3 class="control-group-title">Punkty wyznaczające prostą l(A, B)</h3>
           <div class="sliders-grid">
             <div class="slider-field">
-              <div class="slider-label-row"><label for="sl-ax">Punkt A · odcięta x_A</label><span class="slider-val" id="out-ax">${fmt(l.ax)}</span></div>
+              <div class="slider-label-row"><label for="sl-ax">Punkt A, odcięta x_A</label><span class="slider-val" id="out-ax">${fmt(l.ax)}</span></div>
               <input type="range" id="sl-ax" min="-5" max="5" step="0.2" value="${l.ax}" oninput="updateLineCoord('ax', this.value)">
             </div>
             <div class="slider-field">
-              <div class="slider-label-row"><label for="sl-ay">Punkt A · głębokość y_A</label><span class="slider-val" id="out-ay">${fmt(l.ay)}</span></div>
+              <div class="slider-label-row"><label for="sl-ay">Punkt A, głębokość y_A</label><span class="slider-val" id="out-ay">${fmt(l.ay)}</span></div>
               <input type="range" id="sl-ay" min="-3.5" max="4" step="0.2" value="${l.ay}" oninput="updateLineCoord('ay', this.value)">
             </div>
             <div class="slider-field">
-              <div class="slider-label-row"><label for="sl-az">Punkt A · wysokość z_A</label><span class="slider-val" id="out-az">${fmt(l.az)}</span></div>
+              <div class="slider-label-row"><label for="sl-az">Punkt A, wysokość z_A</label><span class="slider-val" id="out-az">${fmt(l.az)}</span></div>
               <input type="range" id="sl-az" min="-3.5" max="4" step="0.2" value="${l.az}" oninput="updateLineCoord('az', this.value)">
             </div>
             <div class="slider-field">
-              <div class="slider-label-row"><label for="sl-bx">Punkt B · odcięta x_B</label><span class="slider-val" id="out-bx">${fmt(l.bx)}</span></div>
+              <div class="slider-label-row"><label for="sl-bx">Punkt B, odcięta x_B</label><span class="slider-val" id="out-bx">${fmt(l.bx)}</span></div>
               <input type="range" id="sl-bx" min="-5" max="5" step="0.2" value="${l.bx}" oninput="updateLineCoord('bx', this.value)">
             </div>
             <div class="slider-field">
-              <div class="slider-label-row"><label for="sl-by">Punkt B · głębokość y_B</label><span class="slider-val" id="out-by">${fmt(l.by)}</span></div>
+              <div class="slider-label-row"><label for="sl-by">Punkt B, głębokość y_B</label><span class="slider-val" id="out-by">${fmt(l.by)}</span></div>
               <input type="range" id="sl-by" min="-3.5" max="4" step="0.2" value="${l.by}" oninput="updateLineCoord('by', this.value)">
             </div>
             <div class="slider-field">
-              <div class="slider-label-row"><label for="sl-bz">Punkt B · wysokość z_B</label><span class="slider-val" id="out-bz">${fmt(l.bz)}</span></div>
+              <div class="slider-label-row"><label for="sl-bz">Punkt B, wysokość z_B</label><span class="slider-val" id="out-bz">${fmt(l.bz)}</span></div>
               <input type="range" id="sl-bz" min="-3.5" max="4" step="0.2" value="${l.bz}" oninput="updateLineCoord('bz', this.value)">
             </div>
           </div>
@@ -2056,7 +2056,7 @@
           drawEpurePoint(epSvg, A.x, A.y, A.z, 'A=B');
           draw3DPoint(s3dSvg, A.x, A.y, A.z, 'A', appState.unfoldDeg);
           tiles = [{ lbl: `Stan prostej`, val: `<span class="badge badge-warn">Punkty A i B się pokrywają</span>` }];
-          diagHtml = `<strong>Uwaga konstrukcyjna:</strong> Punkty A i B mają identyczne współrzędne — dwa różne punkty są niezbędne do wyznaczenia prostej.`;
+          diagHtml = `<strong>Uwaga konstrukcyjna:</strong> Punkty A i B mają identyczne współrzędne - dwa różne punkty są niezbędne do wyznaczenia prostej.`;
         } else {
           drawEpureLineByPoints(epSvg, A, B, 'l', 'var(--tertiary)', 'var(--primary)', true);
           drawEpurePoint(epSvg, A.x, A.y, A.z, 'A');
@@ -2102,7 +2102,7 @@
             { lbl: `Ślad pionowy V`, val: vText },
             { lbl: `Kąt z π₁ / z π₂`, val: `${fmt(ang1, 1)}° / ${fmt(ang2, 1)}°` }
           ];
-          diagHtml = `<strong>Analiza prostej l:</strong> Klasyfikacja: <strong>${kind}</strong>. Ślad poziomy H powstaje na przecięciu rzutu l″ z osią x₁₂ i przeniesieniu na l′, natomiast ślad pionowy V — na przecięciu l′ z x₁₂ i przeniesieniu na l″.`;
+          diagHtml = `<strong>Analiza prostej l:</strong> Klasyfikacja: <strong>${kind}</strong>. Ślad poziomy H powstaje na przecięciu rzutu l″ z osią x₁₂ i przeniesieniu na l′, natomiast ślad pionowy V - na przecięciu l′ z x₁₂ i przeniesieniu na l″.`;
         }
       } else if (m === 'plane') {
         const pl = appState.plane;
@@ -2139,7 +2139,7 @@
           { lbl: `Ślady h_α / v_α`, val: `${pl.angH}° / ${pl.angV}°` },
           { lbl: `Równanie normalne`, val: `${fmt(coef.A, 2)}x ${coef.B >= 0 ? '+' : ''}${fmt(coef.B, 2)}y ${coef.C >= 0 ? '+' : ''}${fmt(coef.C, 2)}z = ${fmt(coef.D, 2)}` }
         ];
-        diagHtml = `<strong>Konstrukcja na płaszczyźnie α:</strong> Wykreślona zielona prosta pozioma <strong>h</strong> (h″ ∥ x₁₂, h′ ∥ h_α) przechodzi przez ślad V_h na śladzie v_α — dlatego każdy punkt <strong>P</strong> leżący na jej rzutach należy do płaszczyzny α.`;
+        diagHtml = `<strong>Konstrukcja na płaszczyźnie α:</strong> Wykreślona zielona prosta pozioma <strong>h</strong> (h″ ∥ x₁₂, h′ ∥ h_α) przechodzi przez ślad V_h na śladzie v_α - dlatego każdy punkt <strong>P</strong> leżący na jej rzutach należy do płaszczyzny α.`;
       } else if (m === 'belong') {
         const b = appState.belong;
         if (b.submode === 'line') {
@@ -2303,7 +2303,7 @@
               { lbl: `Punkt H_k = h_α ∩ h_β`, val: hkTxt },
               { lbl: `Punkt V_k = v_α ∩ v_β`, val: vkTxt }
             ];
-            diagHtml = `<strong>Krawędź dwóch płaszczyzn (k = α ∩ β):</strong> Przecięcie śladów poziomych wyznacza ślad <strong>H_k</strong>, a śladów pionowych — <strong>V_k</strong>. Połączenie jednoimiennych rzutów daje rzuty krawędzi <strong>k′</strong> i <strong>k″</strong> (kolor miętowy).`;
+            diagHtml = `<strong>Krawędź dwóch płaszczyzn (k = α ∩ β):</strong> Przecięcie śladów poziomych wyznacza ślad <strong>H_k</strong>, a śladów pionowych - <strong>V_k</strong>. Połączenie jednoimiennych rzutów daje rzuty krawędzi <strong>k′</strong> i <strong>k″</strong> (kolor miętowy).`;
           }
         }
       }
@@ -2582,10 +2582,10 @@
       }
 
       const descriptions = [
-        `<strong>Krok 1 — Dane początkowe:</strong> Na epurze zadano prostą dowolną p(p′, p″) oraz płaszczyznę α przez jej ślady h_α i v_α. Na podstawie samych rzutów nie da się jeszcze odczytać punktu przebicia.`,
-        `<strong>Krok 2 — Płaszczyzna pomocnicza ε:</strong> Przez prostą p wprowadzamy płaszczyznę poziomo rzutującą ε (ε ⊥ π₁), co zapisujemy na dole jako ε′ = p′ (bez opisu ε″ na górze).`,
-        `<strong>Krok 3 — Krawędź k = α ∩ ε:</strong> Krawędź leży na ε, więc k′ = ε′ = p′. Punkty wspólne ze śladami H_k′ = h_α ∩ ε′ oraz V_k′ = ε′ ∩ x₁₂ przenosimy na oś x₁₂ i ślad v_α, uzyskując na rzutni π₂ rzut krawędzi k″.`,
-        `<strong>Krok 4 — Punkt przebicia P:</strong> Przecięcie rzutów k″ ∩ p″ wyznacza rzut pionowy P″. Linią odnoszącą prostopadłą do x₁₂ przenosimy go na rzut p′, otrzymując szukany rzut poziomy P′.`
+        `<strong>Krok 1 - Dane początkowe:</strong> Na epurze zadano prostą dowolną p(p′, p″) oraz płaszczyznę α przez jej ślady h_α i v_α. Na podstawie samych rzutów nie da się jeszcze odczytać punktu przebicia.`,
+        `<strong>Krok 2 - Płaszczyzna pomocnicza ε:</strong> Przez prostą p wprowadzamy płaszczyznę poziomo rzutującą ε (ε ⊥ π₁), co zapisujemy na dole jako ε′ = p′ (bez opisu ε″ na górze).`,
+        `<strong>Krok 3 - Krawędź k = α ∩ ε:</strong> Krawędź leży na ε, więc k′ = ε′ = p′. Punkty wspólne ze śladami H_k′ = h_α ∩ ε′ oraz V_k′ = ε′ ∩ x₁₂ przenosimy na oś x₁₂ i ślad v_α, uzyskując na rzutni π₂ rzut krawędzi k″.`,
+        `<strong>Krok 4 - Punkt przebicia P:</strong> Przecięcie rzutów k″ ∩ p″ wyznacza rzut pionowy P″. Linią odnoszącą prostopadłą do x₁₂ przenosimy go na rzut p′, otrzymując szukany rzut poziomy P′.`
       ];
       desc.innerHTML = descriptions[s - 1];
     }
