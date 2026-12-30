@@ -53,7 +53,7 @@ function stripNoise(text: string): string {
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/\/[a-z0-9._/-]+/gi, " ")
     .replace(/\b(in\s+situ|in\s+vivo|ad\s+hoc|per\s+se|de\s+facto)\b/gi, " ")
-    .replace(/\b(Just[- ]in[- ]Time|lead\s+time|safety\s+stock|Make[- ]to[- ]Stock|Make[- ]to[- ]Order|Assemble[- ]to[- ]Order|Engineer[- ]to[- ]Order|Reverse\s+Logistics|Distribution\s+(?:Requirements|Resource)\s+Planning|Demand[- ]Responsive\s+Transport|Mobility\s+on\s+Demand|Reorder\s+Point)\b/gi, " ")
+    .replace(/\b(Just[- ]in[- ]Time|lead\s+time|safety\s+stock|Make[- ]to[- ]Stock|Make[- ]to[- ]Order|Assemble[- ]to[- ]Order|Engineer[- ]to[- ]Order|Reverse\s+Logistics|Bill\s+of\s+Materials|Material(?:s)?\s+Requirements\s+Planning|Master\s+Production\s+Schedule|Distribution\s+(?:Requirements|Resource)\s+Planning|Demand[- ]Responsive\s+Transport|Mobility\s+on\s+Demand|Reorder\s+Point)\b/gi, " ")
     .replace(/\(\s*Demand\s*\)/gi, " ")
     .replace(/\\text\{[^}]*\}/g, " ")
     .replace(/\\[a-zA-Z]+/g, " ");
