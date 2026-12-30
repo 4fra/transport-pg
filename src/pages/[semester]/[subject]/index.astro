@@ -122,12 +122,12 @@ const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(m
 const cardTotal = subjectDecks.reduce((acc, d) => acc + d.deck.cards.length, 0);
 const subjParts = [
   `${sorted.length} działów`,
-  problemCount > 0 ? `${problemCount} zadań SymPy` : "",
+  problemCount > 0 ? `${problemCount} zadań` : "",
   drillQuestions.length > 0 ? `${drillQuestions.length} pytań` : "",
   cardTotal > 0 ? `${cardTotal} fiszek` : "",
   audioItems.length > 0 ? `${audioItems.length} podcastów` : "",
 ].filter(Boolean);
-const subjDescription = `${subject.title} (Transport PG): ${subjParts.join(", ")}. Ściągi 90s, wizualizacje i materiały do zaliczenia.`;
+const subjDescription = `${subject.title} (Transport PG): ${subjParts.join(", ")}. Ściągi, wizualizacje i materiały do zaliczenia.`;
 const subjJsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",

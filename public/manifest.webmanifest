@@ -1,7 +1,7 @@
 {
   "name": "Transport PG",
   "short_name": "Transport PG",
-  "description": "Minimalistyczny kurs, ściągi, zadania SymPy i Terminarz kierunku Transport PG.",
+  "description": "Wszystkie materiały na 1. semestr Transportu PG: krótkie ściągi, zadania krok po kroku, quizy, fiszki i terminy zaliczeń.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#121212",
