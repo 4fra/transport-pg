@@ -1,44 +1,132 @@
 ---
-const pairs = [
-  ["Łańcuch dostaw vs łańcuch logistyczny", "Cała sieć współpracujących firm (organizacja, finanse, relacje).", "Fizyczny i informacyjny przepływ towarów między ogniwami."],
-  ["Popyt niezależny vs zależny", "Popyt na gotowy rower z rynku (trzeba go prognozować).", "Popyt na opony i śruby wynikający z liczby rowerów (wylicza się go z BOM)."],
-  ["Grupa A vs grupa X", "ABC patrzy na wartość zużycia w roku (A to największy udział w złotówkach).", "XYZ patrzy na stabilność popytu (X to stałe, przewidywalne zużycie)."],
-  ["Insourcing vs outsourcing", "Robisz proces lub część samemu wewnątrz firmy (Make).", "Kupujesz usługę lub element od firmy zewnętrznej (Buy)."],
-  ["Push (MRP) vs Pull (Kanban, JIT)", "Planujesz i pchasz produkcję na podstawie prognozy sprzedaży.", "Uzupełniasz i produkujesz dopiero, gdy kolejny etap zgłosi zużycie."],
-  ["Cross-docking vs klasyczny magazyn", "Towar od razu trafia z dostawy na rampę wyjazdową bez składowania.", "Towar trafia na regał i czeka w buforze na przyszłe zamówienia."],
-  ["Dystrybucja intensywna vs wyłączna", "Produkt dostępny w każdym możliwym sklepie (jak napój w Żabce).", "Jeden wybrany sprzedawca na danym terenie (jak auta luksusowe)."],
-  ["Dystrybucja selektywna vs intensywna", "Wybrana grupa sklepów spełniająca standardy jakości i obsługi.", "Maksymalnie szeroka sieć bez ostrzejszej selekcji punktów sprzedaży."],
-  ["Recykling vs upcycling", "Odzysk surowca o podobnej lub niższej wartości (np. przetopienie szkła).", "Przetworzenie odpadu w produkt o wyższej wartości lub nowej funkcji."],
-  ["Recykling vs downcycling", "Utrzymanie zbliżonego poziomu jakości odzyskanego materiału.", "Stopniowa utrata jakości materiału (np. papier biurowy na karton)."],
-  ["Logistyka zwrotna vs gospodarka odpadami", "Obejmuje też zwroty handlowe, reklamacje, opakowania wielokrotne i naprawę.", "Skupia się wyłącznie na odpadach, których nikt już nie użyje jako towaru."],
-  ["Zapas cykliczny vs bezpieczeństwa", "Obsługuje normalną sprzedaż między kolejnymi dostawami.", "Chroni przed brakiem towaru przy nagłym skoku popytu lub opóźnieniu."],
-  ["Zapotrzebowanie brutto vs netto", "Wszystko, co potrzebne na dany okres bez patrzenia na magazyn.", "Brakująca reszta po odjęciu tego, co już leży w magazynie i jest w drodze."],
-  ["Planowanie vs realizacja vs kontrola", "Ustalenie celu, prognoz i harmonogramu zanim ruszy ciężarówka.", "Faktyczne wykonanie przepływu oraz porównanie wyniku z planem."],
+const duels = [
+  { scenario: "Producent rowerów podpisuje umowy z dostawcami ram, fabryką lakieru i bankiem.", x: "Łańcuch dostaw", ax: "FIRMY I RELACJE", y: "Łańcuch logistyczny", ay: "FIZYCZNY PRZEPŁYW", ans: 0 },
+  { scenario: "Paleta kół jedzie z magazynu dostawcy prosto na linię montażową w Gdańsku.", x: "Łańcuch dostaw", ax: "FIRMY I RELACJE", y: "Łańcuch logistyczny", ay: "FIZYCZNY PRZEPŁYW", ans: 1 },
+  { scenario: "Sklep musi prognozować, ile gotowych rowerów kupią klienci w maju.", x: "Popyt niezależny", ax: "Z RYNKU (PROGNOZA)", y: "Popyt zależny", ay: "Z BOM (WYLICZENIE)", ans: 0 },
+  { scenario: "Na każdy rower z planu przypadają dokładnie 2 opony i 1 łańcuch.", x: "Popyt niezależny", ax: "Z RYNKU (PROGNOZA)", y: "Popyt zależny", ay: "Z BOM (WYLICZENIE)", ans: 1 },
+  { scenario: "Pozycja stanowi małą liczbę sztuk, ale odpowiada za 80% wartości rocznego zużycia.", x: "Grupa A (ABC)", ax: "ZŁOTÓWKI", y: "Grupa X (XYZ)", ay: "REGULARNOŚĆ", ans: 0 },
+  { scenario: "Ten sam napój w Żabce schodzi równo i przewidywalnie każdego tygodnia.", x: "Grupa A (ABC)", ax: "ZŁOTÓWKI", y: "Grupa X (XYZ)", ay: "REGULARNOŚĆ", ans: 1 },
+  { scenario: "Fabryka decyduje się spawać ramy we własnej hali zamiast zamawiać je z zewnątrz.", x: "Insourcing (Make)", ax: "SAMEMU", y: "Outsourcing (Buy)", ay: "NA ZEWNĄTRZ", ans: 0 },
+  { scenario: "Pizzeria piecze pizzę dopiero w momencie, gdy klient złoży zamówienie.", x: "System Push (MRP)", ax: "POD PROGNOZĘ", y: "System Pull (Kanban/JIT)", ay: "NA SYGNAŁ", ans: 1 },
+  { scenario: "Paczka InPostu trafia z tira prosto na busa kurierskiego i nie leżakuje na regale.", x: "Cross-docking", ax: "RAMPA -> RAMPA", y: "Klasyczny magazyn", ay: "LEŻAKOWANIE", ans: 0 },
+  { scenario: "Zwykły baton ma być dostępny w każdej Żabce i kiosku w Polsce.", x: "Dystrybucja intensywna", ax: "WSZĘDZIE", y: "Dystrybucja wyłączna", ay: "JEDEN PARTNER", ans: 0 },
+  { scenario: "Ze starej drewnianej palety powstaje designerski stolik sprzedawany drożej niż paleta.", x: "Recykling", ax: "TEN SAM SUROWIEC", y: "Upcycling", ay: "WYŻSZA WARTOŚĆ", ans: 1 },
+  { scenario: "Biały papier biurowy zostaje przerobiony na szary, słabszy jakościowo karton.", x: "Recykling", ax: "ZBLIŻONA JAKOŚĆ", y: "Downcycling", ay: "NIŻSZA JAKOŚĆ", ans: 1 },
+  { scenario: "Klient odsyła za dużą bluzę z Allegro z powrotem do sklepu w stanie nowym.", x: "Logistyka zwrotna", ax: "ODZYSK WARTOŚCI", y: "Gospodarka odpadami", ay: "TYLKO ŚMIECI", ans: 0 },
+  { scenario: "Rezerwa mleka na zapleczu Żabki chroni półkę, gdy dostawca utknie w korku.", x: "Zapas cykliczny", ax: "NORMALNA SPRZEDAŻ", y: "Zapas bezpieczeństwa", ay: "BUFOR NA OPÓŹNIENIE", ans: 1 },
 ];
+const uid = "pulapki-duel";
 ---
-<details class="fold" id="nie-myl-na-kole" open>
-  <summary>Nie myl na zaliczeniu: {pairs.length} par (X vs Y)</summary>
-  <p class="muted" style="margin:8px 0;">
-    Na pytaniach słownych najłatwiej stracić punkt na zamianie dwóch podobnych terminów. Ta lista zamyka większość pułapek.
-  </p>
-  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;">
-    <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
-      <thead>
-        <tr>
-          <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);">Para pojęć</th>
-          <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);">Pierwsze (X)</th>
-          <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);">Drugie (Y)</th>
-        </tr>
-      </thead>
-      <tbody>
-        {pairs.map(([pair, x, y]) => (
-          <tr>
-            <td style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;font-weight:650;min-width:170px;">{pair}</td>
-            <td style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;min-width:190px;">{x}</td>
-            <td style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;min-width:190px;">{y}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+<section class="card" id="pojedynek-pojec" data-duels={JSON.stringify(duels)}>
+  <div class="section-head">
+    <div>
+      <h2>Pojedynek pojęć (X vs Y)</h2>
+      <div class="row-meta mono" id={`${uid}-meta`}>Sytuacja 1 / {duels.length}</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <span class="badge mono" id={`${uid}-score`}>0 / 0</span>
+      <a class="btn small" href="/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html">Logistyka po ludzku ↗</a>
+    </div>
   </div>
-</details>
+  <div id={`${uid}-body`}></div>
+
+  <details class="fold" style="margin-top:12px;">
+    <summary>Pokaż całą ściągę kotwic ({duels.length} sytuacji)</summary>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:5px 8px;border:1px solid var(--line-strong);background:var(--soft);">Pojęcie X</th>
+            <th style="text-align:left;padding:5px 8px;border:1px solid var(--line-strong);background:var(--soft);">Pojęcie Y</th>
+          </tr>
+        </thead>
+        <tbody>
+          {duels.map((d) => (
+            <tr>
+              <td style="padding:5px 8px;border:1px solid var(--line);"><strong>{d.x}</strong> <span class="mono muted">({d.ax})</span></td>
+              <td style="padding:5px 8px;border:1px solid var(--line);"><strong>{d.y}</strong> <span class="mono muted">({d.ay})</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script is:inline define:vars={{ uid }}>
+  (() => {
+    const root = document.getElementById("pojedynek-pojec");
+    const body = document.getElementById(`${uid}-body`);
+    const meta = document.getElementById(`${uid}-meta`);
+    const scoreEl = document.getElementById(`${uid}-score`);
+    if (!root || !body || !meta || !scoreEl) return;
+    const all = JSON.parse(root.dataset.duels || "[]");
+    const shuffle = (arr) => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    let pool = shuffle(all);
+    let idx = 0, hits = 0, done = 0, missed = [];
+
+    const render = () => {
+      scoreEl.textContent = `${hits} / ${done}`;
+      if (idx >= pool.length) {
+        meta.textContent = "Runda ukończona";
+        const retry = missed.length
+          ? `<button class="btn primary" id="${uid}-retry" type="button">Powtórz błędne (${missed.length})</button>`
+          : "";
+        body.innerHTML = `<p style="margin:6px 0 10px;"><strong>Wynik: ${hits} / ${pool.length}</strong></p><div style="display:flex;gap:8px;flex-wrap:wrap;">${retry}<button class="btn" id="${uid}-restart" type="button">Nowa runda</button></div>`;
+        document.getElementById(`${uid}-retry`)?.addEventListener("click", () => { pool = shuffle(missed); idx = 0; hits = 0; done = 0; missed = []; render(); });
+        document.getElementById(`${uid}-restart`)?.addEventListener("click", () => { pool = shuffle(all); idx = 0; hits = 0; done = 0; missed = []; render(); });
+        return;
+      }
+      const d = pool[idx];
+      const flip = Math.random() < 0.5;
+      const btns = flip
+        ? [{ label: d.y, anchor: d.ay, orig: 1 }, { label: d.x, anchor: d.ax, orig: 0 }]
+        : [{ label: d.x, anchor: d.ax, orig: 0 }, { label: d.y, anchor: d.ay, orig: 1 }];
+      meta.textContent = `Sytuacja ${idx + 1} / ${pool.length}`;
+      body.innerHTML = `
+        <p style="font-size:1rem;font-weight:650;margin:6px 0 12px;">${d.scenario}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;">
+          ${btns.map((b, i) => `<button class="btn" data-dopt="${i}" type="button" style="min-height:48px;justify-content:center;text-align:center;">${b.label}</button>`).join("")}
+        </div>
+        <div id="${uid}-fb" style="margin-top:10px;"></div>`;
+      let locked = false;
+      body.querySelectorAll("[data-dopt]").forEach((el) => {
+        el.addEventListener("click", () => {
+          if (locked) return;
+          locked = true;
+          const pick = btns[Number(el.dataset.dopt)];
+          const ok = pick.orig === d.ans;
+          done += 1;
+          if (ok) hits += 1; else missed.push(d);
+          scoreEl.textContent = `${hits} / ${done}`;
+          body.querySelectorAll("[data-dopt]").forEach((b, bi) => {
+            b.disabled = true;
+            if (btns[bi].orig === d.ans) b.style.borderColor = "var(--ok)";
+            else if (bi === Number(el.dataset.dopt)) b.style.borderColor = "var(--danger)";
+          });
+          const fb = document.getElementById(`${uid}-fb`);
+          if (fb) {
+            fb.innerHTML = `
+              <div style="padding:10px;border:1px solid ${ok ? "var(--ok)" : "var(--danger)"};margin-bottom:8px;">
+                <strong>${ok ? "Trafione ✓" : "Pułapka ✗"}</strong>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;" class="mono">
+                  <span><strong>${d.x}</strong> = ${d.ax}</span>
+                  <span><strong>${d.y}</strong> = ${d.ay}</span>
+                </div>
+              </div>
+              <button class="btn primary" id="${uid}-next" type="button" style="width:100%;min-height:44px;justify-content:center;">${idx + 1 < pool.length ? "Następny pojedynek →" : "Zobacz wynik →"}</button>`;
+            document.getElementById(`${uid}-next`)?.addEventListener("click", () => { idx += 1; render(); });
+          }
+        });
+      });
+    };
+    render();
+  })();
+</script>

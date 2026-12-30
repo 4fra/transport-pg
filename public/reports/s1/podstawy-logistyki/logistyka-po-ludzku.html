@@ -673,6 +673,13 @@
   </style>
 </head>
 <body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-logistyki" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy logistyki</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Logistyka po ludzku (5 min)</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
   <main class="page-grid">
 
     <!-- HERO & STORY MAP -->
@@ -680,7 +687,7 @@
       <div class="reading-progress-wrap" aria-hidden="true">
         <div class="reading-progress-bar" id="progress-bar"></div>
       </div>
-      <span class="data-label">Przewodnik techniką Feynmana • 5 minut czytania</span>
+      <span class="data-label">Przewodnik techniką Feynmana / 5 minut czytania</span>
       <h1>Podstawy logistyki po ludzku</h1>
       <p class="hero-lede">
         Zamiast wkuwać suche definicje na pamięć, prześledź jedną spójną historię: rower złożony w polskiej fabryce, sprzedany na Allegro, nadany przez paczkomat InPost, zestawiony z półką w Żabce i na koniec odesłany w paczce zwrotnej.
@@ -698,7 +705,7 @@
     <!-- AKT 1 -->
     <section class="act-section" id="akt-1">
       <div class="act-header">
-        <span class="data-label">Akt 1 • Start naszej historii</span>
+        <span class="data-label">Akt 1 / Start naszej historii</span>
         <h2>Zanim rower ruszy z fabryki: skala problemu i zasada 7W</h2>
         <p class="act-summary">
           Większość ludzi myśli, że logistyka to tylko ciężarówka jadąca autostradą. W rzeczywistości transport to zaledwie jeden klocek większej układanki.
@@ -774,7 +781,7 @@
     <!-- AKT 2 -->
     <section class="act-section" id="akt-2">
       <div class="act-header">
-        <span class="data-label">Akt 2 • Wewnątrz fabryki rowerów</span>
+        <span class="data-label">Akt 2 / Wewnątrz fabryki rowerów</span>
         <h2>Co robimy sami, kiedy zamawiamy części i jak płynie montaż</h2>
         <p class="act-summary">
           Nikt nie produkuje roweru od zera, nawet od wydobycia rudy żelaza. Zanim cokolwiek skręcimy, musimy zdecydować, co kupujemy gotowe, a potem ułożyć zegarek dostaw.
@@ -843,7 +850,7 @@
     <!-- AKT 3 -->
     <section class="act-section" id="akt-3">
       <div class="act-header">
-        <span class="data-label">Akt 3 • Sklep i magazyn pod sprzedaż na Allegro</span>
+        <span class="data-label">Akt 3 / Sklep i magazyn pod sprzedaż na Allegro</span>
         <h2>Które części pilnować jak oka w głowie i po co nam poduszka zapasów</h2>
         <p class="act-summary">
           W magazynie leży czasem tysiąc różnych pozycji: od drogich ram po groszowe śrubki. Nie ma sensu traktować ich wszystkich tak samo.
@@ -935,7 +942,7 @@
     <!-- AKT 4 -->
     <section class="act-section" id="akt-4">
       <div class="act-header">
-        <span class="data-label">Akt 4 • Sortownia InPost i półka w Żabce</span>
+        <span class="data-label">Akt 4 / Sortownia InPost i półka w Żabce</span>
         <h2>Cross-docking oraz dlaczego nie wszystko sprzedaje się w każdym sklepie</h2>
         <p class="act-summary">
           Gdy klient klika „Kup teraz” na Allegro, paczka nie może krążyć tygodniami po półkach. Zobacz, jak działa przeładunek bez leżakowania i dlaczego dętki mają inną drogę niż rower premium.
@@ -980,7 +987,7 @@
     <!-- AKT 5 -->
     <section class="act-section" id="akt-5">
       <div class="act-header">
-        <span class="data-label">Akt 5 • Finał podróży: zwrot paczki</span>
+        <span class="data-label">Akt 5 / Finał podróży: zwrot paczki</span>
         <h2>Logistyka zwrotna: co wraca do paczkomatu i jak dostaje drugie życie</h2>
         <p class="act-summary">
           W handlu internetowym wraca nawet co trzecia przesyłka. Zwrot to nie wypadek przy pracy, tylko zaplanowany kanał w drugą stronę: klient nadaje paczkę w InPoście, centrum zwrotów ją ocenia i kieruje na jedną z czterech dróg.
@@ -1156,7 +1163,7 @@
       container.innerHTML = `
         <div class="mrp-level">
           <div class="mrp-row">
-            <span class="data-label">Poziom 0 • Wyrób gotowy</span>
+            <span class="data-label">Poziom 0 / Wyrób gotowy</span>
             <span class="mrp-day-badge">Wysyłka do InPost: Dzień ${finishDay}</span>
           </div>
           <p><strong>1× ${currentMrpMode === 'ebike' ? 'Rower elektryczny City-E' : 'Rower miejski Classic'}</strong> spakowany w karton dnia ${packDay}, gotowy na kuriera dnia ${finishDay}.</p>
@@ -1164,7 +1171,7 @@
 
         <div class="mrp-level">
           <div class="mrp-row">
-            <span class="data-label">Poziom 1 • Główne podzespoły</span>
+            <span class="data-label">Poziom 1 / Główne podzespoły</span>
             <span class="mrp-day-badge">Start montażu roweru: Dzień ${assemblyStart}</span>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
@@ -1182,7 +1189,7 @@
 
         <div class="mrp-level">
           <div class="mrp-row">
-            <span class="data-label">Poziom 2 • Drobne elementy od dostawców</span>
+            <span class="data-label">Poziom 2 / Drobne elementy od dostawców</span>
             <span class="mrp-day-badge">Pierwsze zamówienie: Dzień ${Math.min(frameOrder, partsOrder, currentMrpMode === 'ebike' ? batteryOrder : partsOrder)}</span>
           </div>
           <p><strong>2× obręcz, 2× opona, 64× szprycha</strong> potrzebne przed dniem ${wheelStart}. Przy 3 dniach dostawy z hurtowni zamawiamy je już w <strong>Dzień ${partsOrder}</strong>. Gdybyśmy zamówili wszystko w Dzień 1, hala utonęłaby w kartonach.</p>
@@ -1426,7 +1433,7 @@
           <rect x="265" y="40" width="220" height="100" rx="10" fill="var(--cyan-tint)" stroke="var(--primary)" />
           <text x="292" y="75" fill="var(--primary)" font-size="13" font-family="var(--font-headline)">Strefa Cross-docking</text>
           <text x="292" y="98" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">Szybkie sortowanie na taśmie</text>
-          <text x="292" y="118" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">ZERO REGAŁÓW • KILKA GODZIN</text>
+          <text x="292" y="118" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">ZERO REGAŁÓW / KILKA GODZIN</text>
 
           <line x1="485" y1="85" x2="585" y2="52" stroke="var(--primary)" stroke-width="2.5" />
           <line x1="485" y1="95" x2="585" y2="129" stroke="var(--tertiary)" stroke-width="2.5" />

@@ -674,10 +674,10 @@
       "bytes": 112475
     },
     "public/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html": {
-      "sha256": "af15199dfe350085f08916c82eefa65331ca0d8c78d200f98956af173d7afc99",
+      "sha256": "e35ca61a110210cf217a1bc2acc4e321fb704a111f208a9e08925bcac1c6083a",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 80086
+      "bytes": 80683
     },
     "public/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html": {
       "sha256": "33fffe550782e35c0eadec7f52048b90aa6ea799ee208f282e6a813e4ec8f070",

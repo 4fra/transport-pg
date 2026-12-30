@@ -134,8 +134,6 @@ const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(m
     </section>
   ) : (
     <>
-      {subject.slug === "podstawy-logistyki" && <LogistykaStory />}
-
       <SubjectDrill
         subjectKey={`${semester.slug}/${subject.slug}`}
         subjectTitle={subject.title}
@@ -146,43 +144,69 @@ const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(m
         modules={modRows}
       />
 
+      {subject.slug === "podstawy-logistyki" && <LogistykaStory />}
+      {subject.slug === "podstawy-logistyki" && <LogistykaContrast />}
+
       {hasLibrary && (
         <section class="card">
-          <div class="section-head">
-            <h2>Biblioteka przedmiotu</h2>
-          </div>
-
-          {audioItems.map((aud) => (
-            <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} />
-          ))}
-
-          {subject.infographicPath && (
+          {subject.slug === "podstawy-logistyki" ? (
             <details class="fold">
-              <summary>Plansza ratunkowa (1 ekran przed zaliczeniem)</summary>
+              <summary>Biblioteka przedmiotu (podcasty, plansza, fiszki, mapa, słownik)</summary>
               <div style="margin-top:10px;">
-                <a href={subject.infographicPath} target="_blank" rel="noopener">
-                  <img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" />
-                </a>
+                {audioItems.map((aud) => (
+                  <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} />
+                ))}
+                {subject.infographicPath && (
+                  <details class="fold">
+                    <summary>Plansza ratunkowa (1 ekran przed zaliczeniem)</summary>
+                    <div style="margin-top:10px;">
+                      <a href={subject.infographicPath} target="_blank" rel="noopener">
+                        <img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" />
+                      </a>
+                    </div>
+                  </details>
+                )}
+                {subjectDecks.map((item) => (
+                  <details class="fold">
+                    <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
+                    <div style="margin-top:8px;">
+                      <FlashcardDeck deck={item.deck} storageKey={item.path} />
+                    </div>
+                  </details>
+                ))}
+                {mindMap && <MindMapTree root={mindMap} />}
+                {tableRows && <DataTableView rows={tableRows} title="Słownik pojęć i różnic" />}
               </div>
             </details>
-          )}
-
-          {subjectDecks.map((item) => (
-            <details class="fold">
-              <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
-              <div style="margin-top:8px;">
-                <FlashcardDeck deck={item.deck} storageKey={item.path} />
+          ) : (
+            <>
+              <div class="section-head">
+                <h2>Biblioteka przedmiotu</h2>
               </div>
-            </details>
-          ))}
-
-          {subject.slug === "podstawy-logistyki" && <LogistykaContrast />}
-          {mindMap && <MindMapTree root={mindMap} />}
-          {tableRows && (
-            <DataTableView
-              rows={tableRows}
-              title={subject.slug === "podstawy-logistyki" ? "Słownik pojęć i różnic" : "Ściąga wzorów"}
-            />
+              {audioItems.map((aud) => (
+                <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} />
+              ))}
+              {subject.infographicPath && (
+                <details class="fold">
+                  <summary>Plansza ratunkowa (1 ekran przed zaliczeniem)</summary>
+                  <div style="margin-top:10px;">
+                    <a href={subject.infographicPath} target="_blank" rel="noopener">
+                      <img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" />
+                    </a>
+                  </div>
+                </details>
+              )}
+              {subjectDecks.map((item) => (
+                <details class="fold">
+                  <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
+                  <div style="margin-top:8px;">
+                    <FlashcardDeck deck={item.deck} storageKey={item.path} />
+                  </div>
+                </details>
+              ))}
+              {mindMap && <MindMapTree root={mindMap} />}
+              {tableRows && <DataTableView rows={tableRows} title="Ściąga wzorów" />}
+            </>
           )}
         </section>
       )}
