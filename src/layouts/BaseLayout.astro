@@ -17,7 +17,7 @@ const {
 
 const siteOrigin = (Astro.site ?? "https://transport.404fra.pl").toString().replace(/\/$/, "");
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://transport.404fra.pl").href;
-const ogImageUrl = `${siteOrigin}/og-default.png`;
+const ogImageUrl = `${siteOrigin}/og-default.png?v=2`;
 const umamiUrl = (import.meta.env.PUBLIC_UMAMI_URL ?? "").trim().replace(/\/$/, "");
 const umamiWebsiteId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? "").trim();
 const umamiEnabled = Boolean(umamiUrl && umamiWebsiteId);
