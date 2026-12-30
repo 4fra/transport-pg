@@ -1,0 +1,37 @@
+{
+  "name": "transport-pg",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && pagefind --site dist",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sync:discover": "tsx tools/sync/cli.ts discover",
+    "sync:pull": "tsx tools/sync/cli.ts pull",
+    "sync:check": "tsx tools/sync/cli.ts check",
+    "sync:approve": "tsx tools/sync/cli.ts approve",
+    "verify:lock": "tsx tools/sync/cli.ts verify:lock",
+    "verify:sanitize": "tsx tools/sync/cli.ts verify:sanitize",
+    "verify:repo-clean": "tsx tools/sync/cli.ts verify:repo-clean",
+    "verify:all": "tsx tools/sync/cli.ts verify:all"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "katex": "^0.16.22",
+    "pagefind": "^1.3.0",
+    "yaml": "^2.7.1",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
