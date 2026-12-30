@@ -139,6 +139,8 @@ main.container { padding-top: 22px; padding-bottom: 48px; }
   color: var(--fg);
   text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn:hover { background: var(--soft); }
@@ -175,6 +177,7 @@ main.container { padding-top: 22px; padding-bottom: 48px; }
   border-top: 1px solid var(--line);
 }
 .row-list li:first-child { border-top: 0; padding-top: 4px; }
+.row-list li > div { min-width: 0; flex: 1; }
 .row-meta {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.78rem;
