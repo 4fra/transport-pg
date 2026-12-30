@@ -50,4 +50,15 @@ describe("arenaEngine (zero-shame cumulative mastery + daily set)", () => {
     const afterHint = recordArenaAttempt(s, "m1-1", "hint", "2026-12-30");
     expect(afterHint.records["m1-1"]?.status).toBe("mastered");
   });
+
+  it("supports mutedModules exclusion and per-module daily 3-problem sets", () => {
+    const muted = { ...emptyArenaState(), mutedModules: ["m1"] };
+    const globalPick = pickDailySet(SAMPLE, muted, "2026-12-30");
+    expect(globalPick.length).toBe(3);
+    expect(globalPick.some((p) => p.moduleSlug === "m1")).toBe(false);
+
+    const modPick = pickDailySet(SAMPLE, muted, "2026-12-30", "m1");
+    expect(modPick.map((p) => p.difficulty)).toEqual([1, 2, 3]);
+    expect(modPick.every((p) => p.moduleSlug === "m1")).toBe(true);
+  });
 });

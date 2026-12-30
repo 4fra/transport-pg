@@ -37,6 +37,9 @@ export function mountProblemArena(root: HTMLElement): void {
   const posEl = byId("as-pos");
   const dailyListEl = byId("arena-daily-list");
   const retryBtn = byId("arena-retry-failed") as HTMLButtonElement | null;
+  const scopeSum = byId("arena-scope-summary");
+  const scopeChips = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-scope-mod]"));
+  const allModSlugs = scopeChips.map((c) => c.dataset.scopeMod || "").filter(Boolean);
 
   const dateEl = byId("arena-daily-date");
   if (dateEl) dateEl.textContent = today;
@@ -71,7 +74,17 @@ export function mountProblemArena(root: HTMLElement): void {
       if (bar && stat && stat.total > 0) bar.style.width = `${Math.round((stat.mastered / stat.total) * 100)}%`;
     }
     if (!dailyListEl) return;
+    const muted = new Set(state.mutedModules ?? []);
+    const activeCount = allModSlugs.filter((s) => !muted.has(s)).length;
+    if (scopeSum) scopeSum.textContent = `Wybierz działy (${activeCount}/${allModSlugs.length})`;
+    for (const chip of scopeChips) {
+      chip.classList.toggle("active", !muted.has(chip.dataset.scopeMod || ""));
+    }
     const daily = pickDailySet(problems, state, today);
+    if (!daily.length) {
+      dailyListEl.innerHTML = `<div class="muted" style="padding:8px;">Wybierz przynajmniej jeden dział powyżej.</div>`;
+      return;
+    }
     dailyListEl.innerHTML = daily
       .map((p, i) => {
         const rec = state.records[p.pid];
@@ -204,14 +217,38 @@ export function mountProblemArena(root: HTMLElement): void {
   byId("as-quit")?.addEventListener("click", closeSession);
   byId("arena-start-daily")?.addEventListener("click", () => startQueue(pickDailySet(problems, readArenaState(storageKey), today), 0));
   byId("arena-random-warmup")?.addEventListener("click", () => {
-    const warm = problems.filter((p) => p.difficulty === 1);
-    const pick = warm[Math.floor(Math.random() * warm.length)];
+    const muted = new Set(readArenaState(storageKey).mutedModules ?? []);
+    const warm = problems.filter((p) => p.difficulty === 1 && !muted.has(p.moduleSlug));
+    const pool = warm.length ? warm : problems.filter((p) => p.difficulty === 1);
+    const pick = pool[Math.floor(Math.random() * pool.length)];
     if (pick) startQueue([pick], 0);
+  });
+  for (const chip of scopeChips) {
+    chip.addEventListener("click", () => {
+      const slug = chip.dataset.scopeMod || "";
+      const state = readArenaState(storageKey);
+      const next = new Set(state.mutedModules ?? []);
+      if (next.has(slug)) next.delete(slug);
+      else if (allModSlugs.length - next.size > 1) next.add(slug);
+      saveArenaState(storageKey, { ...state, mutedModules: [...next] });
+      renderDashboard();
+    });
+  }
+  byId("arena-scope-all")?.addEventListener("click", () => {
+    const state = readArenaState(storageKey);
+    saveArenaState(storageKey, { ...state, mutedModules: [] });
+    renderDashboard();
   });
   retryBtn?.addEventListener("click", () => {
     const state = readArenaState(storageKey);
     const failed = problems.filter((p) => state.records[p.pid]?.status === "failed");
     if (failed.length) startQueue(failed, 0);
+  });
+  root.querySelectorAll<HTMLButtonElement>("[data-arena-daily-mod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const slug = btn.dataset.arenaDailyMod || "";
+      startQueue(pickDailySet(problems, readArenaState(storageKey), today, slug), 0);
+    });
   });
   root.querySelectorAll<HTMLButtonElement>("[data-arena-mod]").forEach((btn) => {
     btn.addEventListener("click", () => {

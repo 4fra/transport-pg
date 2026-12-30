@@ -17,10 +17,11 @@ export interface ArenaState {
   records: Record<string, ArenaRecord>;
   activeDates: string[];
   dailyDone: Record<string, string[]>;
+  mutedModules?: string[];
 }
 
 export function emptyArenaState(): ArenaState {
-  return { records: {}, activeDates: [], dailyDone: {} };
+  return { records: {}, activeDates: [], dailyDone: {}, mutedModules: [] };
 }
 
 export function addDaysIso(dateStr: string, days: number): string {
@@ -124,9 +125,14 @@ export function pickDailySet<T extends ArenaProblemRef>(
   problems: readonly T[],
   state: ArenaState,
   dateStr: string,
+  moduleSlug?: string,
 ): T[] {
-  if (problems.length === 0) return [];
-  const seed = hashSeed(dateStr);
+  const muted = new Set(state.mutedModules ?? []);
+  const scoped = moduleSlug
+    ? problems.filter((p) => p.moduleSlug === moduleSlug)
+    : problems.filter((p) => !muted.has(p.moduleSlug));
+  if (scoped.length === 0) return [];
+  const seed = hashSeed(moduleSlug ? `${dateStr}:${moduleSlug}` : dateStr);
   const rank = (p: T, salt: number): number => {
     const rec = state.records[p.pid];
     const prio =
@@ -139,9 +145,9 @@ export function pickDailySet<T extends ArenaProblemRef>(
   const usedMods = new Set<string>();
 
   for (const targetDiff of [1, 2, 3] as const) {
-    const candidates = problems.filter((p) => p.difficulty === targetDiff && !usedIds.has(p.pid));
+    const candidates = scoped.filter((p) => p.difficulty === targetDiff && !usedIds.has(p.pid));
     if (candidates.length === 0) continue;
-    const diffMod = candidates.filter((p) => !usedMods.has(p.moduleSlug));
+    const diffMod = moduleSlug ? candidates : candidates.filter((p) => !usedMods.has(p.moduleSlug));
     const pool = diffMod.length > 0 ? diffMod : candidates;
     pool.sort((a, b) => rank(a, targetDiff) - rank(b, targetDiff));
     const pick = pool[0]!;

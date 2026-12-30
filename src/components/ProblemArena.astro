@@ -97,6 +97,15 @@ const rendered = problems.map((p) => ({
         <h2>Dzisiejszy zestaw (3 zadania)</h2>
         <span class="row-meta mono" id="arena-daily-date"></span>
       </div>
+      <details class="fold" id="arena-scope-fold" style="padding:4px 0 8px;border-top:0;">
+        <summary class="mono" id="arena-scope-summary" style="font-size:0.8rem;font-weight:600;opacity:0.85;">Wybierz działy ({modules.length}/{modules.length})</summary>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;" id="arena-scope-chips">
+          {modules.map((mod) => (
+            <button class="btn small active" type="button" data-scope-mod={mod.slug}>{mod.order}. {mod.title.split(",")[0]}</button>
+          ))}
+          <button class="btn small" type="button" id="arena-scope-all">Wszystkie</button>
+        </div>
+      </details>
       <div id="arena-daily-list" style="display:flex;flex-direction:column;gap:8px;"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
         <button class="btn primary" type="button" id="arena-start-daily">Start zestawu dnia →</button>
@@ -136,7 +145,8 @@ const rendered = problems.map((p) => ({
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn small primary" type="button" data-arena-mod={mod.slug}>Rozwiązuj</button>
+            <button class="btn small primary" type="button" data-arena-daily-mod={mod.slug}>Dzisiejsze 3</button>
+            <button class="btn small" type="button" data-arena-mod={mod.slug}>Wszystkie ({mod.pCount})</button>
             <a class="btn small" href={mod.href}>Ściąga</a>
             {mod.reportHref && <a class="btn small" href={mod.reportHref}>Wizualizacja ↗</a>}
           </div>
