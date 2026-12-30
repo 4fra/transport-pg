@@ -18,6 +18,8 @@
     "sync:approve": "tsx tools/sync/cli.ts approve",
     "verify:lock": "tsx tools/sync/cli.ts verify:lock",
     "verify:sanitize": "tsx tools/sync/cli.ts verify:sanitize",
+    "verify:dark-theme": "tsx tools/sync/cli.ts verify:dark-theme",
+    "verify:coverage": "tsx tools/sync/cli.ts verify:coverage --strict",
     "verify:repo-clean": "tsx tools/sync/cli.ts verify:repo-clean",
     "verify:all": "tsx tools/sync/cli.ts verify:all"
   },

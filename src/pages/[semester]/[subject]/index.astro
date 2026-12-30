@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { loadCatalog } from "../../../lib/catalog.js";
+import AudioPlayer from "../../../components/AudioPlayer.astro";
+import MindMapTree from "../../../components/MindMapTree.astro";
+import DataTableView from "../../../components/DataTableView.astro";
+import { loadCatalog, loadDataTableCsv, loadMindMap } from "../../../lib/catalog.js";
 import type { Catalog } from "../../../schemas/content.js";
 
 export function getStaticPaths() {
@@ -24,6 +27,8 @@ interface Props {
 
 const { semester, subject } = Astro.props;
 const sorted = [...subject.modules].sort((a, b) => a.order - b.order);
+const mindMap = loadMindMap(subject.mindMapPath);
+const tableRows = loadDataTableCsv(subject.dataTablePath);
 ---
 <BaseLayout
   title={`${subject.title} — Roadmapa | Transport PG`}
@@ -80,6 +85,20 @@ const sorted = [...subject.modules].sort((a, b) => a.order - b.order);
             </li>
           ))}
         </ul>
+
+        {(subject.audioPath || mindMap || tableRows) && (
+          <div style="margin-top:14px;">
+            {subject.audioPath && (
+              <AudioPlayer
+                src={subject.audioPath}
+                title={subject.audioTitle ?? `Powtórka — ${subject.title}`}
+                durationMin={subject.audioDurationMin}
+              />
+            )}
+            {mindMap && <MindMapTree root={mindMap} />}
+            {tableRows && <DataTableView rows={tableRows} title="Tabela porównawcza / wzory" />}
+          </div>
+        )}
       </>
     )}
   </section>

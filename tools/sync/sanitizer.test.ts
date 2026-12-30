@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkKatexDelimiters, scanText } from "./sanitizer.js";
+import { checkDarkTheme, checkKatexDelimiters, scanText } from "./sanitizer.js";
 
 describe("sanitizer", () => {
   it("passes clean physics and math text", () => {
@@ -38,5 +38,12 @@ describe("sanitizer", () => {
     expect(checkKatexDelimiters("Wzór $a + b = c")).toMatch(/inline/i);
     expect(checkKatexDelimiters("Wzór $$a + b = c")).toMatch(/block/i);
     expect(checkKatexDelimiters("Cena wynosi \\$5 oraz $x^2$")).toBeNull();
+  });
+
+  it("enforces dark theme on HTML reports", () => {
+    const dark = `<!doctype html><html><head><style>:root { color-scheme: dark; --background: #0a101d; }</style></head><body></body></html>`;
+    const light = `<!doctype html><html><head><style>:root { color-scheme: light; --background: #ffffff; }</style></head><body></body></html>`;
+    expect(checkDarkTheme("dark.html", dark)).toEqual([]);
+    expect(checkDarkTheme("light.html", light).length).toBeGreaterThan(0);
   });
 });

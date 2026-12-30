@@ -6,6 +6,7 @@ import { createRadarCache } from "./radarCache.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "../dist");
+const MEDIA_DIR = path.resolve(process.env.MEDIA_DIR || path.join(__dirname, "../media"));
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
 const APP_VERSION = process.env.APP_VERSION || "0.1.0";
@@ -31,6 +32,10 @@ const MIME = {
   ".woff": "font/woff",
   ".ttf": "font/ttf",
   ".ico": "image/x-icon",
+  ".opus": "audio/ogg; codecs=opus",
+  ".ogg": "audio/ogg",
+  ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
   ".pf_fragment": "application/octet-stream",
   ".pf_index": "application/octet-stream",
   ".pf_meta": "application/octet-stream",
@@ -91,6 +96,44 @@ const server = http.createServer((req, res) => {
   if (url.pathname === "/radar.ics") {
     res.writeHead(302, { Location: RADAR_ICS_URL });
     res.end();
+    return;
+  }
+
+  if (url.pathname.startsWith("/media/")) {
+    let rel;
+    try { rel = decodeURIComponent(url.pathname.slice("/media/".length)); } catch { res.writeHead(400); res.end(); return; }
+    const target = path.join(MEDIA_DIR, path.posix.normalize(rel));
+    if (!target.startsWith(MEDIA_DIR) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Not Found");
+      return;
+    }
+    const stat = fs.statSync(target);
+    const mime = MIME[path.extname(target).toLowerCase()] || "application/octet-stream";
+    const range = req.headers.range;
+    if (range) {
+      const m = range.match(/bytes=(\d*)-(\d*)/);
+      const start = m && m[1] ? Number(m[1]) : 0;
+      const end = m && m[2] ? Math.min(Number(m[2]), stat.size - 1) : stat.size - 1;
+      if (start >= stat.size || start > end) {
+        res.writeHead(416, { "Content-Range": `bytes */${stat.size}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        "Content-Type": mime,
+        "Accept-Ranges": "bytes",
+        "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+        "Content-Length": end - start + 1,
+        "Cache-Control": "public, max-age=86400",
+      });
+      if (method === "HEAD") { res.end(); return; }
+      fs.createReadStream(target, { start, end }).pipe(res);
+      return;
+    }
+    res.writeHead(200, { "Content-Type": mime, "Accept-Ranges": "bytes", "Content-Length": stat.size, "Cache-Control": "public, max-age=86400" });
+    if (method === "HEAD") { res.end(); return; }
+    fs.createReadStream(target).pipe(res);
     return;
   }
 

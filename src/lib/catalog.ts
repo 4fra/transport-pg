@@ -4,10 +4,12 @@ import { parse as parseYaml } from "yaml";
 import {
   catalogSchema,
   flashcardsSchema,
+  mindMapNodeSchema,
   problemSetSchema,
   quizSchema,
   type Catalog,
   type Flashcards,
+  type MindMapNode,
   type ProblemSet,
   type Quiz,
 } from "../schemas/content.js";
@@ -43,6 +45,46 @@ export function loadQuiz(relPath: string | undefined): Quiz | null {
 export function loadFlashcards(relPath: string | undefined): Flashcards | null {
   const data = readJsonFile(relPath);
   return data ? flashcardsSchema.parse(data) : null;
+}
+
+export function loadMindMap(relPath: string | undefined): MindMapNode | null {
+  const data = readJsonFile(relPath);
+  return data ? mindMapNodeSchema.parse(data) : null;
+}
+
+export function loadDataTableCsv(relPath: string | undefined): string[][] | null {
+  if (!relPath) return null;
+  const abs = path.join(ROOT, relPath);
+  if (!fs.existsSync(abs)) return null;
+  const raw = fs.readFileSync(abs, "utf8").replace(/^\uFEFF/, "");
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i];
+    if (inQuotes) {
+      if (ch === '"' && raw[i + 1] === '"') { field += '"'; i += 1; }
+      else if (ch === '"') inQuotes = false;
+      else field += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field.trim());
+      field = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && raw[i + 1] === "\n") i += 1;
+      row.push(field.trim());
+      if (row.some(Boolean)) rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+  row.push(field.trim());
+  if (row.some(Boolean)) rows.push(row);
+  return rows;
 }
 
 export interface RecentItem {

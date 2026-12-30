@@ -1,0 +1,24 @@
+---
+import type { MindMapNode } from "../schemas/content.js";
+
+interface Props {
+  root: MindMapNode;
+}
+
+const { root } = Astro.props;
+
+function renderNodeHtml(node: MindMapNode, depth = 0): string {
+  const esc = (s: string) =>
+    s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  if (!node.children || node.children.length === 0) {
+    return `<li style="padding:2px 0;">${esc(node.name)}</li>`;
+  }
+  const open = depth === 0 ? " open" : "";
+  const kids = node.children.map((c) => renderNodeHtml(c, depth + 1)).join("");
+  return `<li style="padding:3px 0;list-style:none;"><details${open}><summary style="cursor:pointer;font-weight:${depth === 0 ? 700 : 600};">${esc(node.name)}</summary><ul style="margin:4px 0 4px 16px;padding-left:10px;border-left:1px solid var(--line);">${kids}</ul></details></li>`;
+}
+---
+<details class="fold">
+  <summary>Mapa pojęć (szkielet przedmiotu)</summary>
+  <ul style="margin:8px 0 0;padding:0;" set:html={renderNodeHtml(root)} />
+</details>

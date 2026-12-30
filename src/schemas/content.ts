@@ -9,6 +9,18 @@ export const cheatSheetSchema = z.object({
   pitfalls: z.array(z.string().min(1)).default([]),
 });
 
+export interface MindMapNode {
+  name: string;
+  children?: MindMapNode[];
+}
+
+export const mindMapNodeSchema: z.ZodType<MindMapNode> = z.lazy(() =>
+  z.object({
+    name: z.string().min(1),
+    children: z.array(mindMapNodeSchema).optional(),
+  }),
+);
+
 export const topicModuleSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -29,6 +41,11 @@ export const subjectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   shortTitle: z.string().min(1),
+  mindMapPath: z.string().optional(),
+  dataTablePath: z.string().optional(),
+  audioPath: z.string().startsWith("/media/").optional(),
+  audioTitle: z.string().min(1).optional(),
+  audioDurationMin: z.number().int().positive().optional(),
   modules: z.array(topicModuleSchema).default([]),
 });
 
@@ -94,14 +111,7 @@ export const flashcardsSchema = z.object({
   schemaVersion: z.literal(1),
   title: z.string().min(1),
   topic: z.string().min(1),
-  cards: z
-    .array(
-      z.object({
-        front: z.string().min(1),
-        back: z.string().min(1),
-      }),
-    )
-    .min(1),
+  cards: z.array(z.object({ front: z.string().min(1), back: z.string().min(1) })).min(1),
 });
 
 export const guideSchema = z.object({

@@ -9,4 +9,5 @@ public/radar-seed.json
 !.env.example
 *.log
 coverage/
+media/
 .DS_Store

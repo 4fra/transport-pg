@@ -4,6 +4,7 @@ const FORBIDDEN_PATTERNS: ReadonlyArray<RegExp> = [
   /^openspec(\/|$)/,
   /(^|\/)\.openspec/,
   /^staging(\/|$)/,
+  /^media(\/|$)/,
   /^\.agent(\/|$)/,
   /^\.agents(\/|$)/,
 ];

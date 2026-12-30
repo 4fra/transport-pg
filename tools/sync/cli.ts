@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { catalogSchema, problemSetSchema } from "../../src/schemas/content.js";
+import { checkCatalogCoverage } from "./coverageGuard.js";
 import { verifyLockfile, writeLockfile } from "./lockfile.js";
 import {
   downloadStudioFile,
@@ -13,7 +14,7 @@ import {
 } from "./nlmClient.js";
 import { injectTopBar } from "./normalizer.js";
 import { verifyRepoClean } from "./repoGuard.js";
-import { runSemanticAuditOllama, scanText } from "./sanitizer.js";
+import { checkDarkTheme, runSemanticAuditOllama, scanText } from "./sanitizer.js";
 import { verifyProblemSet } from "./sympyVerifier.js";
 
 const TEXT_EXTS = new Set([".md", ".json", ".html", ".csv", ".yaml", ".yml"]);
@@ -163,16 +164,47 @@ function cmdApprove(args: string[]): number {
   return 0;
 }
 
+function cmdVerifyDarkTheme(): number {
+  const htmlFiles = collectTextFiles("public/reports").filter((f) => f.endsWith(".html"));
+  const findings = [];
+  for (const rel of htmlFiles) {
+    const raw = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    findings.push(...checkDarkTheme(rel, raw));
+  }
+  if (findings.length > 0) {
+    console.error("FAIL verify:dark-theme", findings);
+    return 1;
+  }
+  console.log(`PASS verify:dark-theme (${htmlFiles.length} HTML reports verified dark)`);
+  return 0;
+}
+
+function cmdVerifyCoverage(strict: boolean): number {
+  const catalogRaw = fs.readFileSync(path.join(ROOT, "content/catalog.yaml"), "utf8");
+  const catalog = catalogSchema.parse(parseYaml(catalogRaw));
+  const issues = checkCatalogCoverage(catalog, ROOT, { strict });
+  if (issues.length > 0) {
+    console.error(`FAIL verify:coverage (${issues.length} issues)`, issues);
+    return 1;
+  }
+  console.log(`PASS verify:coverage (strict=${strict})`);
+  return 0;
+}
+
 async function main(): Promise<number> {
   const [cmd, ...rest] = process.argv.slice(2);
   if (cmd === "verify:repo-clean") return cmdVerifyRepoClean();
   if (cmd === "verify:lock") return cmdVerifyLock();
   if (cmd === "verify:sanitize") return cmdVerifySanitize(rest.includes("--semantic"));
+  if (cmd === "verify:dark-theme") return cmdVerifyDarkTheme();
+  if (cmd === "verify:coverage") return cmdVerifyCoverage(rest.includes("--strict"));
   if (cmd === "verify:all") {
     const a = cmdVerifyRepoClean();
     const b = cmdVerifyLock();
     const c = await cmdVerifySanitize(rest.includes("--semantic"));
-    return a === 0 && b === 0 && c === 0 ? 0 : 1;
+    const d = rest.includes("--strict") ? cmdVerifyDarkTheme() : 0;
+    const e = rest.includes("--strict") ? cmdVerifyCoverage(true) : 0;
+    return a === 0 && b === 0 && c === 0 && d === 0 && e === 0 ? 0 : 1;
   }
   if (cmd === "discover") return cmdDiscover();
   if (cmd === "pull") return cmdPull(rest);

@@ -95,3 +95,39 @@ export function downloadStudioFlashcards(notebookId: string, artifactId: string,
     throw new Error(res.stderr.trim() || `nlm download flashcards failed (${res.status})`);
   }
 }
+
+export function downloadStudioMindMap(notebookId: string, artifactId: string, outPath: string): void {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const res = spawnSync(
+    nlmBin(),
+    ["download", "mind-map", notebookId, "--id", artifactId, "--output", outPath],
+    { encoding: "utf8", timeout: 120_000 },
+  );
+  if (res.status !== 0) {
+    throw new Error(res.stderr.trim() || `nlm download mind-map failed (${res.status})`);
+  }
+}
+
+export function downloadStudioDataTable(notebookId: string, artifactId: string, outPath: string): void {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const res = spawnSync(
+    nlmBin(),
+    ["download", "data-table", notebookId, "--id", artifactId, "--format", "csv", "--output", outPath],
+    { encoding: "utf8", timeout: 120_000 },
+  );
+  if (res.status !== 0) {
+    throw new Error(res.stderr.trim() || `nlm download data-table failed (${res.status})`);
+  }
+}
+
+export function downloadStudioAudio(notebookId: string, artifactId: string, outPath: string): void {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const res = spawnSync(
+    nlmBin(),
+    ["download", "audio", notebookId, "--id", artifactId, "--output", outPath],
+    { encoding: "utf8", timeout: 300_000 },
+  );
+  if (res.status !== 0) {
+    throw new Error(res.stderr.trim() || `nlm download audio failed (${res.status})`);
+  }
+}
