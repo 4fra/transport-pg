@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Podstawy logistyki — Interaktywny przewodnik akademicki</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-area: rgba(223, 170, 91, 0.10);
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e09f46;
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --focus: #dfaa5b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.45rem, 1.5rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+      max-width: 19ch;
+    }
+    h1 em, h2 em {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lead-prose {
+      font-size: clamp(1.0625rem, 1.02rem + 0.25vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin-top: var(--space-md);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .muted-note {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .tabular {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Chapter TOC strip */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .toc-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    /* Panels & observation wells (Nocturne Treatments 1 & 5) */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .badge-warning {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+
+    /* Section structure */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Asymmetric layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-prose-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Container queries */
+    .adaptive-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 559px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Definition callout */
+    .definition-block {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .definition-block blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      line-height: 1.42;
+      color: var(--on-surface);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-tab[aria-pressed="true"],
+    .btn-tab.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    /* Form inputs with always-visible labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Process chips grid */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .process-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 68px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .process-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .process-btn[aria-pressed="true"] {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+    .process-btn .p-cat {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .process-btn[aria-pressed="true"] .p-cat {
+      color: var(--primary);
+    }
+    .process-btn .p-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      line-height: 1.3;
+    }
+
+    /* 7W Pillars */
+    .w7-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .w7-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      min-height: 108px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .w7-card:hover { background: var(--surface-container-high); }
+    .w7-card.is-ok {
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+      background: color-mix(in srgb, var(--positive) 6%, var(--surface-container-low));
+    }
+    .w7-card.is-broken {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+    .w7-status {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .w7-card.is-ok .w7-status { color: var(--positive); }
+    .w7-card.is-broken .w7-status { color: var(--error); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Chart containers */
+    .chart-well {
+      position: relative;
+      min-height: 310px;
+      height: 310px;
+      width: 100%;
+    }
+
+    /* Matrix 3x3 */
+    .matrix-3x3 {
+      display: grid;
+      grid-template-columns: auto repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: stretch;
+    }
+    .matrix-header {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .matrix-row-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: right;
+    }
+    .matrix-cell {
+      padding: var(--space-sm) var(--space-md);
+      min-height: 76px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-cell:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .matrix-cell.is-selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .matrix-cell strong {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    /* Supplier score inputs */
+    .score-input {
+      width: 68px;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Quiz styles */
+    .quiz-item {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container-high); border-color: var(--outline); }
+    .quiz-opt.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      background: var(--surface-container-low);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-prose-rail,
+      .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+      .matrix-3x3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .matrix-header, .matrix-row-label {
+        justify-content: flex-start;
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-logistyki" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy logistyki</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Podstawy logistyki i zaopatrzenie</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <h1>Logistyka od przepływu dóbr po <em>wybór</em> dostawcy</h1>
+      <div class="deck-brass">Podręcznik akademicki · Podstawy logistyki · Zasada 7W, transport, zaopatrzenie i ocena partnerów</div>
+      <p class="lead-prose">
+        Współczesna logistyka nie ogranicza się do fizycznego przewozu ładunków z punktu A do punktu B. Stanowi zintegrowany system planowania, uruchamiania i kontroli przepływu surowców, wyrobów gotowych oraz informacji — od źródeł zaopatrzenia aż po konsumenta końcowego. Niniejszy przewodnik porządkuje fundamentalne pojęcia, ukazuje praktyczną rolę transportu oraz przeprowadza przez metodykę zaopatrzenia i wielokryterialnej oceny dostawców.
+      </p>
+
+      <nav class="toc-grid" aria-label="Spis rozdziałów przewodnika">
+        <a class="toc-link" href="#rozdzial-1">
+          <span class="toc-num">Rozdział I</span>
+          <span class="toc-title">Definicja, zakres i procesy logistyki</span>
+        </a>
+        <a class="toc-link" href="#rozdzial-2">
+          <span class="toc-num">Rozdział II</span>
+          <span class="toc-title">Cel logistyki — zasada „7W”</span>
+        </a>
+        <a class="toc-link" href="#rozdzial-3">
+          <span class="toc-num">Rozdział III</span>
+          <span class="toc-title">Rola transportu w sieci logistycznej</span>
+        </a>
+        <a class="toc-link" href="#rozdzial-4">
+          <span class="toc-num">Rozdział IV</span>
+          <span class="toc-title">Procesy zaopatrzenia i opis zamówienia</span>
+        </a>
+        <a class="toc-link" href="#rozdzial-5">
+          <span class="toc-num">Rozdział V</span>
+          <span class="toc-title">Wybór i ocena dostawców</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ROZDZIAŁ I -->
+    <section id="rozdzial-1" class="chapter reveal-section">
+      <div class="chapter-head">
+        <h2>Od prostego przewozu do zintegrowanego <em>łańcucha</em> dostaw</h2>
+        <div class="deck-brass">Rozdział I · Istota pojęcia, trzy poziomy złożoności oraz mapa procesów</div>
+      </div>
+
+      <div class="split-prose-rail">
+        <div>
+          <p>
+            W ujęciu akademickim i zarządczym <strong>logistyka</strong> oznacza część procesu łańcucha dostaw odpowiedzialną za planowanie, realizację (uruchamianie) oraz kontrolowanie sprawnego i ekonomicznie efektywnego przepływu surowców, produkcji w toku, wyrobów gotowych, usług i powiązanych z nimi informacji — od miejsca pochodzenia do miejsca konsumpcji, w celu zaspokojenia wymagań klientów.
+          </p>
+          <p>
+            Kluczem do zrozumienia tej dyscypliny jest rozróżnienie trzech poziomów organizacji przepływów dóbr: od najprostszego <strong>transferu dóbr</strong>, przez <strong>wewnętrzną integrację funkcji w jednym przedsiębiorstwie</strong>, aż po ponadorganizacyjny <strong>łańcuch dostaw</strong>. Każdy kolejny poziom poszerza zakres czynności, zwiększa złożoność koordynacji oraz wydłuża zasięg przestrzenny i podmiotowy.
+          </p>
+        </div>
+
+        <aside class="definition-block" aria-label="Kanon definicyjny logistyki">
+          <div class="coord-label" style="margin-bottom: var(--space-xs);">Definicja operacyjna</div>
+          <blockquote>
+            „Logistyka spaja przepływ fizyczny dóbr z przepływem informacji tak, aby cała sieć — od surowca po odbiorcę — działała w sposób sprawny i ekonomicznie uzasadniony.”
+          </blockquote>
+        </aside>
+      </div>
+
+      <!-- Interactive 1A: 3 levels of scope -->
+      <div class="panel">
+        <div class="split-asymmetric">
+          <div>
+            <div class="coord-label">Analiza porównawcza poziomów</div>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Wybierz poziom organizacji przepływów</h3>
+            <p class="muted-note" style="margin-bottom: var(--space-md);">
+              Przełączaj kolejne stopnie integracji, aby porównać ich zakres czynności, strukturę relacji oraz wymagania informacyjne.
+            </p>
+            <div class="btn-row" role="group" aria-label="Poziomy organizacji przepływów">
+              <button type="button" class="btn btn-tab is-active" id="scope-btn-0" aria-pressed="true" onclick="selectScopeLevel(0)">1. Transfer dóbr</button>
+              <button type="button" class="btn btn-tab" id="scope-btn-1" aria-pressed="false" onclick="selectScopeLevel(1)">2. Przepływy w firmie</button>
+              <button type="button" class="btn btn-tab" id="scope-btn-2" aria-pressed="false" onclick="selectScopeLevel(2)">3. Łańcuch dostaw</button>
+            </div>
+
+            <div id="scope-detail-box" class="panel-low" style="margin-top: var(--space-md);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Schemat przepływu fizycznego i informacyjnego</div>
+            <svg id="scope-svg" viewBox="0 0 560 280" width="100%" height="260" aria-label="Schemat porównawczy poziomów przepływu dóbr">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+            <div id="scope-svg-caption" class="muted-note" style="margin-top: var(--space-sm); font-size: 0.85rem;"></div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap" style="margin-top: var(--space-lg);">
+          <table>
+            <thead>
+              <tr>
+                <th>Poziom ujęcia</th>
+                <th>Zakres czynności</th>
+                <th>Złożoność koordynacji</th>
+                <th>Zasięg i granice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Transfer dóbr</strong></td>
+                <td>Fizyczne przemieszczenie ładunku z punktu nadania do odbioru, podstawowy załadunek i rozładunek.</td>
+                <td>Niska — koncentracja na pojedynczej operacji przewozowej i czasie trasy.</td>
+                <td>Punkt–punkt (relacja wycinkowa, bez integracji zapasów i planów produkcji).</td>
+              </tr>
+              <tr>
+                <td><strong>Organizacja przepływów w przedsiębiorstwie</strong></td>
+                <td>Stopniowa integracja zaopatrzenia, produkcji, magazynowania i dystrybucji; uzgadnianie planów sprzedaży z zakupami i wysyłką.</td>
+                <td>Średnia — wymaga spójnego obiegu danych między działami jednej firmy.</td>
+                <td>Wewnętrzny obszar jednego przedsiębiorstwa (od bramy przyjęcia po bramę wydania).</td>
+              </tr>
+              <tr>
+                <td><strong>Łańcuch dostaw</strong></td>
+                <td>Złożona koordynacja wielu podmiotów tworzących łańcuch logistyczny między punktami węzłowymi (dostawcy, producenci, operatorzy, handel, zwroty).</td>
+                <td>Wysoka — podmioty zachowują odrębność własnościową, lecz muszą działać umownie jak jeden organizm i zawierać kompromisy.</td>
+                <td>Międzyorganizacyjna sieć od miejsca pozyskania surowca do miejsca konsumpcji.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive 1B: Logistics Processes Explorer -->
+      <div class="panel">
+        <div class="coord-label">Architektura operacyjna przedsiębiorstwa</div>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Podstawowe procesy logistyczne i ich wpływ na efektywność</h3>
+        <p class="muted-note" style="margin-bottom: var(--space-md);">
+          Każdy proces logistyczny oddziałuje jednocześnie na koszt całkowity i poziom obsługi odbiorcy. Wybierz dowolny proces, aby przeanalizować jego funkcję oraz sprzężenia z pozostałymi ogniwami systemu.
+        </p>
+
+        <div class="split-asymmetric">
+          <div class="process-grid" id="process-buttons" role="group" aria-label="Lista procesów logistycznych">
+            <!-- Populated by JS -->
+          </div>
+          <div class="observation-well" id="process-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ II -->
+    <section id="rozdzial-2" class="chapter reveal-section">
+      <div class="chapter-head">
+        <h2>Siedem warunków dostawy: dlaczego jedno ogniwo <em>decyduje</em> o sukcesie</h2>
+        <div class="deck-brass">Rozdział II · Zasada „7W” oraz standard zamówienia bezbłędnego</div>
+      </div>
+
+      <p>
+        Nadrzędnym celem logistyki nie jest po prostu wysłanie przesyłki, lecz realizacja tzw. <strong>zasady „7W”</strong>. W tym ujęciu „dostawa” oznacza jednoczesne spełnienie siedmiu warunków: właściwy produkt musi trafić do właściwego klienta, we właściwej ilości i właściwej jakości, we właściwym czasie, na właściwe miejsce oraz po właściwych kosztach. Operacyjnym miernikiem jakości wykonania tych założeń jest wskaźnik <strong>zamówienia bezbłędnie zrealizowanego (doskonałego)</strong>, które musi być jednocześnie punktualne, kompletne, nieuszkodzone i prawidłowo fakturowane.
+      </p>
+
+      <div class="panel">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Symulator diagnostyczny zasady 7W</div>
+            <h3 style="margin-top: var(--space-xs);">Kliknij dowolny filar, aby zasymulować zakłócenie</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="apply7WPreset('all_ok')">Przywróć 7/7</button>
+            <button type="button" class="btn" onclick="apply7WPreset('express_cost')">Scenariusz: Ratunek ekspresowy</button>
+            <button type="button" class="btn" onclick="apply7WPreset('picking_error')">Scenariusz: Błąd kompletacji</button>
+          </div>
+        </div>
+
+        <div class="w7-grid" id="w7-pillars" role="group" aria-label="Siedem filarów zasady 7W">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="observation-well" style="margin-top: var(--space-md);">
+          <div class="split-equal" style="align-items: start;">
+            <div>
+              <div class="coord-label">Ocena operacyjna — zamówienie bezbłędne</div>
+              <div id="w7-overall-badge" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);"></div>
+              <div class="kpi-strip" id="w7-perfect-order-grid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+            <div>
+              <div class="coord-label">Analiza skutków systemowych</div>
+              <div id="w7-diagnostic-text" style="margin-top: var(--space-sm);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ III -->
+    <section id="rozdzial-3" class="chapter reveal-section">
+      <div class="chapter-head">
+        <h2>Transport jako krwioobieg systemu — <em>niezbędny</em>, lecz niewystarczający</h2>
+        <div class="deck-brass">Rozdział III · Fizyczne przemieszczanie, sieć logistyczna i kompromis zapasowo-transportowy</div>
+      </div>
+
+      <div class="split-prose-rail">
+        <div>
+          <p>
+            Relacja między transportem a logistyką ma charakter wzajemnej zależności: <strong>transport bez logistyki nie ma sensu</strong>, gdyż byłby pozbawiony celu i koordynacji z popytem, natomiast <strong>logistyka bez transportu nie funkcjonuje</strong>, ponieważ nie dochodziłoby do fizycznego pokonania przestrzeni. Transport koncentruje się na samym przemieszczaniu dóbr, podczas gdy logistyka osadza ten ruch w szerszej <strong>sieci logistycznej</strong>.
+          </p>
+          <p>
+            Sieć tę współtworzą nie tylko przewoźnicy realizujący fizyczny transport, lecz także <strong>spedytorzy</strong> (organizujący cały proces przewozu, dokumentację, listy przewozowe czy złożone procedury celne), operatorzy logistyczni, pośrednicy oraz dostawcy usług towarzyszących i finansowych. Z perspektywy systemowej logistyka bywa wręcz definiowana jako <em>zarządzanie zapasami w magazynie oraz zapasami w drodze</em>.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <div class="coord-label">Rozróżnienie funkcjonalne</div>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Przewóz a spedycja w sieci</h3>
+          <div style="display: grid; gap: var(--space-sm);">
+            <div class="observation-well">
+              <div class="badge badge-brass" style="margin-bottom: var(--space-xs);">Transport (Przewoźnik)</div>
+              <p class="muted-note" style="font-size: 0.88rem;">
+                Fizyczne przemieszczenie ładunku w przestrzeni za pomocą dobranego środka transportu pomiędzy punktami nadania i odbioru.
+              </p>
+            </div>
+            <div class="observation-well">
+              <div class="badge" style="margin-bottom: var(--space-xs);">Spedycja (Spedytor)</div>
+              <p class="muted-note" style="font-size: 0.88rem;">
+                Organizacja procesu przemieszczenia w sieci: dobór przewoźników, konsolidacja, obieg listów przewozowych, ubezpieczenia i wyspecjalizowana obsługa celna.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Anchor 3: Transport vs Inventory Network Trade-off -->
+      <div class="panel">
+        <div class="split-asymmetric">
+          <div>
+            <div class="coord-label">Model kompromisu sieciowego (Trade-off)</div>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Rozmieszczenie zapasów a koszt transportu</h3>
+            <p class="muted-note" style="margin-bottom: var(--space-md);">
+              Przesuwanie zapasów z centralnego magazynu bliżej klienta końcowego skraca czas dostawy i obniża koszt przewozów na krótkim dystansie („ostatnia mila”). Jednocześnie rośnie jednak koszt utrzymania rozproszonych zapasów bezpieczeństwa i obiektów magazynowych. Zbadaj punkt równowagi kosztowej.
+            </p>
+
+            <div class="field-group">
+              <label class="field-label" for="nodes-slider">Liczba regionalnych lub lokalnych węzłów magazynowych (1–8)</label>
+              <input type="range" id="nodes-slider" min="1" max="8" step="1" value="3" oninput="updateNetworkChart(this.value)">
+            </div>
+
+            <div class="kpi-strip" style="margin-top: var(--space-md);">
+              <div class="kpi-tile">
+                <span class="coord-label">Węzły w sieci</span>
+                <span class="kpi-value" id="net-kpi-nodes">3</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="coord-label">Łączny koszt</span>
+                <span class="kpi-value" id="net-kpi-total">118 j.</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="coord-label">Śr. czas dostawy</span>
+                <span class="kpi-value" id="net-kpi-time">24 h</span>
+              </div>
+            </div>
+
+            <div id="net-verdict" class="panel-low" style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <div class="observation-well">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Krzywe kosztów: utrzymanie zapasów vs. transport</div>
+            <div class="chart-well">
+              <canvas id="network-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ IV -->
+    <section id="rozdzial-4" class="chapter reveal-section">
+      <div class="chapter-head">
+        <h2>Zaopatrzenie jako planowanie <em>wyprzedzające</em> i precyzja zamówienia</h2>
+        <div class="deck-brass">Rozdział IV · Proces zaopatrzenia, harmonogramowanie MRP oraz specyfikacja vs. wynik</div>
+      </div>
+
+      <p>
+        Proces zaopatrzenia obejmuje zbiór powiązanych czynności zapewniających dostępność odpowiednich surowców, komponentów i usług. Jego punktem wyjścia jest rozpoznanie potrzeb wynikających z planów produkcji i sprzedaży. Aby gotowy produkt mógł powstać na ustalony moment w przyszłości, wszystkie materiały składowe muszą zostać zamówione i zgromadzone z wyprzedzeniem — taką logikę realizuje <strong>planowanie potrzeb materiałowych (MRP)</strong>. Równocześnie przedsiębiorstwa rozstrzygają decyzje typu <strong>„produkować czy kupić” (Make or Buy)</strong>: w wielu branżach (np. motoryzacyjnej czy AGD) wytwórcy korzystają z gotowych, modułowych platform i uniwersalnych zespołów z rynku, skupiając własne zasoby na elementach decydujących o przewadze konkurencyjnej.
+      </p>
+
+      <!-- Interactive Anchor 4A: MRP Backward Scheduling -->
+      <div class="panel">
+        <div class="coord-label">Planowanie wyprzedzające (logika MRP)</div>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Harmonogram wsteczny zaopatrzenia i produkcji</h3>
+        <p class="muted-note" style="margin-bottom: var(--space-md);">
+          Dostosuj czasy realizacji kolejnych etapów, aby wyznaczyć najpóźniejszy moment uruchomienia zamówienia zaopatrzeniowego u dostawców przed terminem dostawy wyrobu gotowego (Dzień 30).
+        </p>
+
+        <div class="adaptive-wrapper">
+          <div class="card-grid" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="mrp-supply-days">Czas dostawy komponentów (dni): <span id="mrp-supply-val" class="tabular">10</span></label>
+              <input type="range" id="mrp-supply-days" min="3" max="18" value="10" oninput="updateMrpTimeline()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="mrp-prod-days">Czas przetwarzania i montażu (dni): <span id="mrp-prod-val" class="tabular">8</span></label>
+              <input type="range" id="mrp-prod-days" min="2" max="14" value="8" oninput="updateMrpTimeline()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="mrp-pack-days">Pakowanie, kontrola i transport (dni): <span id="mrp-pack-val" class="tabular">4</span></label>
+              <input type="range" id="mrp-pack-days" min="1" max="8" value="4" oninput="updateMrpTimeline()">
+            </div>
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <svg id="mrp-svg" viewBox="0 0 760 190" width="100%" height="190" aria-label="Wykres Gantta planowania wyprzedzającego MRP"></svg>
+          <div id="mrp-summary" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Anchor 4B: Specyfikacja vs Charakterystyka wyniku -->
+      <div class="split-equal">
+        <div class="panel">
+          <div class="badge badge-brass" style="margin-bottom: var(--space-sm);">Metoda 1 · Kontrola techniczna</div>
+          <h3 style="margin-bottom: var(--space-sm);">Opis według specyfikacji</h3>
+          <p class="muted-note">
+            Zamawiający szczegółowo definiuje cechy produktu, zastosowane materiały, technologię wykonania, wymagane etapy procesu produkcyjnego oraz dokładne wymiary.
+          </p>
+          <ul class="muted-note" style="padding-left: var(--space-md); margin-top: var(--space-sm);">
+            <li>Sposób wykonania jest ściśle narzucony przez odbiorcę.</li>
+            <li>Sprawdza się przy elementach znormalizowanych, rysunkach technicznych i ścisłej kompatybilności montażowej.</li>
+            <li>Ryzyko błędnego doboru technologii spoczywa w dużej mierze na zamawiającym.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="badge" style="margin-bottom: var(--space-sm);">Metoda 2 · Rozwiązanie funkcjonalne</div>
+          <h3 style="margin-bottom: var(--space-sm);">Opis według charakterystyki wyniku</h3>
+          <p class="muted-note">
+            Zamawiający określa wyłącznie oczekiwane rezultaty, parametry użytkowe oraz wydajność produktu lub usługi, pozostawiając <strong>sposób osiągnięcia wyniku po stronie dostawcy</strong>.
+          </p>
+          <ul class="muted-note" style="padding-left: var(--space-md); margin-top: var(--space-sm);">
+            <li>Uwalnia innowacyjność oraz specjalistyczną wiedzę dostawców.</li>
+            <li>Idealne przy złożonych systemach, infrastrukturze lub usługach (np. w postępowaniach przetargowych).</li>
+            <li>Wymaga precyzyjnego zdefiniowania mierzalnych kryteriów odbioru efektu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-low">
+        <div class="coord-label">Ćwiczenie decyzyjne</div>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Dobierz sposób opisu zamówienia do sytuacji zakupowej</h3>
+        <div id="spec-trainer" class="card-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ V -->
+    <section id="rozdzial-5" class="chapter reveal-section">
+      <div class="chapter-head">
+        <h2>System oceny dostawców: od kryteriów do decyzji <em>ważonej</em></h2>
+        <div class="deck-brass">Rozdział V · Proporcjonalność procedury oceny oraz wielokryterialna karta punktowa</div>
+      </div>
+
+      <p>
+        Identyfikacja i ocena dostawców ma na celu wyodrębnienie kluczowych obszarów, w których weryfikuje się potencjalnych i obecnych kontrahentów — od oceny wstępnej w postępowaniach zakupowych i przetargowych, aż po stały monitoring realizacji dostaw. Podstawowa reguła projektowania takiego narzędzia głosi, że <strong>stopień złożoności systemu oceny rośnie proporcjonalnie do złożoności i wartości produktu lub usługi oraz do planowanego charakteru relacji z dostawcą</strong>.
+      </p>
+
+      <!-- Interactive Anchor 5A: 3x3 Complexity Matrix -->
+      <div class="panel">
+        <div class="split-asymmetric">
+          <div>
+            <div class="coord-label">Macierz doboru rygoru oceny</div>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Złożoność produktu a horyzont relacji</h3>
+            <p class="muted-note" style="margin-bottom: var(--space-md);">
+              Kliknij wybraną komórkę macierzy 3×3, aby odczytać zalecany poziom formalizacji i zakres weryfikacji dostawcy.
+            </p>
+
+            <div class="matrix-3x3" role="grid" aria-label="Macierz złożoności oceny dostawców">
+              <div></div>
+              <div class="matrix-header">Relacja doraźna / rynkowa</div>
+              <div class="matrix-header">Relacja powtarzalna / ramowa</div>
+              <div class="matrix-header">Relacja strategiczna / partnerska</div>
+
+              <div class="matrix-row-label">Niska wartość i złożoność</div>
+              <button type="button" class="matrix-cell is-selected" id="mat-0-0" onclick="selectMatrixCell(0,0)"><strong>Poziom 1</strong>Szybka weryfikacja ceny i dostępności</button>
+              <button type="button" class="matrix-cell" id="mat-0-1" onclick="selectMatrixCell(0,1)"><strong>Poziom 2</strong>Kontrola katalogowa i terminowość</button>
+              <button type="button" class="matrix-cell" id="mat-0-2" onclick="selectMatrixCell(0,2)"><strong>Poziom 3</strong>Standaryzacja KPI i SLA dostaw</button>
+
+              <div class="matrix-row-label">Średnia wartość i złożoność</div>
+              <button type="button" class="matrix-cell" id="mat-1-0" onclick="selectMatrixCell(1,0)"><strong>Poziom 2</strong>Analiza referencji i próbek</button>
+              <button type="button" class="matrix-cell" id="mat-1-1" onclick="selectMatrixCell(1,1)"><strong>Poziom 3</strong>Karta punktowa i ocena okresowa</button>
+              <button type="button" class="matrix-cell" id="mat-1-2" onclick="selectMatrixCell(1,2)"><strong>Poziom 4</strong>Audyt jakościowy i zdolności</button>
+
+              <div class="matrix-row-label">Wysoka wartość i złożoność</div>
+              <button type="button" class="matrix-cell" id="mat-2-0" onclick="selectMatrixCell(2,0)"><strong>Poziom 3</strong>Rozbudowane postępowanie przetargowe</button>
+              <button type="button" class="matrix-cell" id="mat-2-1" onclick="selectMatrixCell(2,1)"><strong>Poziom 4</strong>Audyt techniczny, finansowy i ryzyka</button>
+              <button type="button" class="matrix-cell" id="mat-2-2" onclick="selectMatrixCell(2,2)"><strong>Poziom 5</strong>Pełny audyt zintegrowany i rozwój partnera</button>
+            </div>
+          </div>
+
+          <div class="observation-well" id="matrix-detail-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Anchor 5B: Weighted Supplier Scorecard -->
+      <div class="panel">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Narzędzie decyzyjne · Metoda punktowo-ważona</div>
+            <h3 style="margin-top: var(--space-xs);">Wielokryterialna ocena trzech kandydatów na dostawcę</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="applySupplierProfile('balanced')">Profil: Zbalansowany</button>
+            <button type="button" class="btn" onclick="applySupplierProfile('cost')">Profil: Priorytet kosztowy</button>
+            <button type="button" class="btn" onclick="applySupplierProfile('critical')">Profil: Komponent krytyczny</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div>
+            <div class="data-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kryterium oceny</th>
+                    <th class="num-cell">Waga (%)</th>
+                    <th class="num-cell">Alfa</th>
+                    <th class="num-cell">Beta</th>
+                    <th class="num-cell">Gamma</th>
+                  </tr>
+                </thead>
+                <tbody id="scorecard-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            <p class="muted-note" style="margin-top: var(--space-sm); font-size: 0.85rem;">
+              Skala ocen cząstkowych: 1–10 punktów. Wagi są automatycznie normalizowane do 100%, aby zachować spójność porównania nawet po ręcznej korekcie priorytetów.
+            </p>
+          </div>
+
+          <div class="observation-well">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Wynik ważony i struktura przewagi</div>
+            <div class="kpi-strip" id="supplier-kpi-row" style="margin-bottom: var(--space-md);"></div>
+            <div class="chart-well" style="min-height: 250px; height: 250px;">
+              <canvas id="supplier-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYNTEZA I TEST ZROZUMIENIA -->
+    <section id="synteza" class="chapter reveal-section">
+      <div class="chapter-head">
+        <h2>Synteza i weryfikacja <em>zrozumienia</em></h2>
+        <div class="deck-brass">Podsumowanie kluczowych zależności · Zestaw pytań kontrolnych</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel-low">
+          <div class="coord-label">1. Zasięg systemu</div>
+          <p class="muted-note" style="margin-top: var(--space-xs);">Transfer dóbr obejmuje pojedynczy ruch fizyczny; logistyka wewnątrzzakładowa integruje plany firmy, a łańcuch dostaw spina niezależne przedsiębiorstwa.</p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">2. Komplementarność 7W</div>
+          <p class="muted-note" style="margin-top: var(--space-xs);">Naruszenie nawet jednego parametru zasady 7W (np. nadmierny koszt lub opóźnienie) podważa jakość całego zamówienia bezbłędnego.</p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">3. Transport i zapasy</div>
+          <p class="muted-note" style="margin-top: var(--space-xs);">Transport zyskuje sens dopiero w koordynacji sieciowej, gdzie równoważy się koszt przewozów z kosztem utrzymania zapasów w węzłach.</p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">4. Zaopatrzenie i ocena</div>
+          <p class="muted-note" style="margin-top: var(--space-xs);">Precyzyjny opis zamówienia (specyfikacja lub wynik), planowanie wyprzedzające MRP oraz proporcjonalna ocena dostawców chronią ciągłość operacyjną.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Autokontrola wiedzy akademickiej</div>
+            <h3 style="margin-top: var(--space-xs);">Sprawdź kluczowe rozróżnienia pojęciowe</h3>
+          </div>
+          <div class="btn-row">
+            <span id="quiz-score-badge" class="badge">Wynik: 0 / 5</span>
+            <button type="button" class="btn" onclick="resetKnowledgeQuiz()">Wyczyść odpowiedzi</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="coord-label">Podstawy logistyki · Przewodnik akademicki</div>
+        <p class="muted-note" style="margin-top: var(--space-xs); font-size: 0.88rem;">
+          Opracowanie dydaktyczne obejmujące definicję i zakres logistyki, zasadę 7W, rolę transportu w sieci, procesy zaopatrzenia oraz metodykę wyboru i oceny dostawców.
+        </p>
+      </div>
+      <div class="coord-label" style="color: var(--on-surface-variant);">
+        Edycja akademicka · Język polski
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Safe CSS variable reader for Chart.js */
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* 1A. Three Levels of Logistics Scope */
+    const scopeLevels = [
+      {
+        title: `1. Transfer dóbr (czyste przemieszczenie fizyczne)`,
+        badge: `Zasięg: Punkt–punkt · Złożoność: Niska`,
+        summary: `Najwęższe ujęcie skoncentrowane wyłącznie na mechanicznym pokonaniu przestrzeni między nadawcą a odbiorcą. Obejmuje podstawowe czynności przewozowe, załadunek i wyładunek bez uzgadniania planów produkcji, popytu czy poziomu zapasów po obu stronach.`,
+        dimensions: [
+          `Zakres czynności: przewóz, obsługa dokumentu przewozowego, przekazanie ładunku.`,
+          `Ograniczenie: brak koordynacji z gospodarką magazynową i zaopatrzeniem odbiorcy.`
+        ],
+        caption: `Rys. 1.1 — W transferze dóbr relacja kończy się na fizycznym dowiezieniu ładunku między dwoma punktami.`
+      },
+      {
+        title: `2. Organizacja przepływów w obrębie jednego przedsiębiorstwa`,
+        badge: `Zasięg: Wewnątrzzakładowy · Złożoność: Średnia`,
+        summary: `Logistyka integruje wewnętrzne funkcje jednego podmiotu: zaopatrzenie, produkcję wraz z magazynowaniem oraz dystrybucję. Kluczowym mechanizmem jest wewnętrzna koordynacja planów — plany sprzedaży są na bieżąco uzgadniane z planami zakupu materiałów i planami wysyłek.`,
+        dimensions: [
+          `Zakres czynności: integracja zaopatrzenia, obrotu materiałami, magazynu i dystrybucji.`,
+          `Efekt: eliminacja lokalnych „wąskich gardeł” i synchronizacja zapasów w ramach jednej firmy.`
+        ],
+        caption: `Rys. 1.2 — Pełna integracja wewnętrzna spina funkcje zaopatrzenia, produkcji/magazynu i dystrybucji wspólnym przepływem informacji.`
+      },
+      {
+        title: `3. Łańcuch dostaw i powiązany łańcuch logistyczny`,
+        badge: `Zasięg: Międzyorganizacyjny · Złożoność: Wysoka`,
+        summary: `Większość przedsiębiorstw stanowi ogniwo dłuższego łańcucha dostaw łączącego niezależnych właścicielsko partnerów — od miejsca pozyskania surowca po konsumenta. Choć nie zachodzą zmiany własnościowe, sieć trzeba umownie traktować jak jeden organizm, akceptując kompromisy i dostosowując procesy do wymagań najsilniejszego ogniwa.`,
+        dimensions: [
+          `Łańcuch dostaw: forma organizacyjna i koordynacja przepływów informacji oraz decyzji między firmami.`,
+          `Łańcuch logistyczny: fizyczna droga pokonywana przez produkt między wybranymi punktami węzłowymi.`
+        ],
+        caption: `Rys. 1.3 — Fizyczny łańcuch logistyczny pomiędzy węzłami wsparty jest międzyorganizacyjną koordynacją całego łańcucha dostaw.`
+      }
+    ];
+
+    function renderScopeSvg(idx) {
+      const svg = document.getElementById('scope-svg');
+      if (!svg) return;
+      const strokeBg = `var(--outline)`;
+      const primary = `var(--primary)`;
+      const sky = `var(--tertiary)`;
+      const mint = `var(--positive)`;
+      const panel = `var(--surface-container)`;
+      const text = `var(--on-surface)`;
+      const muted = `var(--on-surface-variant)`;
+
+      let html = `
+        <defs>
+          <marker id="arr-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${primary}" />
+          </marker>
+          <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${sky}" />
+          </marker>
+        </defs>
+      `;
+
+      if (idx === 0) {
+        html += `
+          <rect x="44" y="102" width="140" height="72" rx="6" fill="${panel}" stroke="${strokeBg}" stroke-width="1.5"/>
+          <text x="114" y="134" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="13" font-weight="600">Punkt nadania</text>
+          <text x="114" y="154" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="10">Rampa A</text>
+
+          <rect x="376" y="102" width="140" height="72" rx="6" fill="${panel}" stroke="${strokeBg}" stroke-width="1.5"/>
+          <text x="446" y="134" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="13" font-weight="600">Punkt odbioru</text>
+          <text x="446" y="154" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="10">Rampa B</text>
+
+          <line x1="190" y1="138" x2="366" y2="138" stroke="${primary}" stroke-width="2.5" marker-end="url(#arr-brass)"/>
+          <text x="278" y="124" text-anchor="middle" fill="${primary}" font-family="JetBrains Mono" font-size="11">FIZYCZNY PRZEWÓZ DÓBR</text>
+          <text x="278" y="218" text-anchor="middle" fill="${muted}" font-family="Plus Jakarta Sans" font-size="12">Brak integracji planów magazynowych i produkcyjnych</text>
+        `;
+      } else if (idx === 1) {
+        html += `
+          <rect x="28" y="42" width="504" height="196" rx="10" fill="none" stroke="${sky}" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <text x="280" y="64" text-anchor="middle" fill="${sky}" font-family="JetBrains Mono" font-size="11">GRANICE JEDNEGO PRZEDSIĘBIORSTWA (INTEGRACJA WEWNĘTRZNA)</text>
+
+          <rect x="52" y="108" width="128" height="68" rx="6" fill="${panel}" stroke="${primary}" stroke-width="1.5"/>
+          <text x="116" y="138" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="13" font-weight="600">Zaopatrzenie</text>
+          <text x="116" y="156" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="10">Plany zakupów</text>
+
+          <rect x="216" y="108" width="128" height="68" rx="6" fill="${panel}" stroke="${primary}" stroke-width="1.5"/>
+          <text x="280" y="136" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="12.5" font-weight="600">Produkcja /</text>
+          <text x="280" y="154" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="12.5" font-weight="600">Magazyn</text>
+
+          <rect x="380" y="108" width="128" height="68" rx="6" fill="${panel}" stroke="${primary}" stroke-width="1.5"/>
+          <text x="444" y="138" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="13" font-weight="600">Dystrybucja</text>
+          <text x="444" y="156" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="10">Plany sprzedaży</text>
+
+          <line x1="182" y1="142" x2="210" y2="142" stroke="${primary}" stroke-width="2" marker-end="url(#arr-brass)"/>
+          <line x1="346" y1="142" x2="374" y2="142" stroke="${primary}" stroke-width="2" marker-end="url(#arr-brass)"/>
+
+          <path d="M 444 182 Q 280 226 116 182" fill="none" stroke="${sky}" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-sky)"/>
+          <text x="280" y="218" text-anchor="middle" fill="${sky}" font-family="JetBrains Mono" font-size="10.5">WEWNĘTRZNA KOORDYNACJA PLANÓW I INFORMACJI</text>
+        `;
+      } else {
+        html += `
+          <rect x="18" y="34" width="524" height="212" rx="10" fill="none" stroke="${mint}" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <text x="280" y="56" text-anchor="middle" fill="${mint}" font-family="JetBrains Mono" font-size="11">ŁAŃCUCH DOSTAW (WSPÓŁPRACA NIEZALEŻNYCH PODMIOTÓW)</text>
+
+          <rect x="30" y="106" width="105" height="64" rx="6" fill="${panel}" stroke="${strokeBg}" stroke-width="1.5"/>
+          <text x="82" y="135" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="12" font-weight="600">Dostawcy</text>
+          <text x="82" y="152" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="9.5">Pochodzenie</text>
+
+          <rect x="164" y="106" width="105" height="64" rx="6" fill="${panel}" stroke="${primary}" stroke-width="1.5"/>
+          <text x="216" y="135" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="12" font-weight="600">Producent</text>
+          <text x="216" y="152" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="9.5">Węzeł wytw.</text>
+
+          <rect x="298" y="106" width="105" height="64" rx="6" fill="${panel}" stroke="${strokeBg}" stroke-width="1.5"/>
+          <text x="350" y="135" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="12" font-weight="600">Dystrybucja</text>
+          <text x="350" y="152" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="9.5">Hub / Detal</text>
+
+          <rect x="432" y="106" width="98" height="64" rx="6" fill="${panel}" stroke="${mint}" stroke-width="1.5"/>
+          <text x="481" y="135" text-anchor="middle" fill="${text}" font-family="Plus Jakarta Sans" font-size="12" font-weight="600">Klient</text>
+          <text x="481" y="152" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono" font-size="9.5">Konsumpcja</text>
+
+          <line x1="136" y1="138" x2="159" y2="138" stroke="${primary}" stroke-width="2" marker-end="url(#arr-brass)"/>
+          <line x1="270" y1="138" x2="293" y2="138" stroke="${primary}" stroke-width="2" marker-end="url(#arr-brass)"/>
+          <line x1="404" y1="138" x2="427" y2="138" stroke="${primary}" stroke-width="2" marker-end="url(#arr-brass)"/>
+
+          <path d="M 481 98 Q 280 68 82 98" fill="none" stroke="${sky}" stroke-width="1.6" marker-end="url(#arr-sky)"/>
+          <text x="280" y="79" text-anchor="middle" fill="${sky}" font-family="JetBrains Mono" font-size="10">PRZEPŁYW INFORMACJI POPYTOWYCH I ZAMÓWIEŃ</text>
+
+          <path d="M 481 178 Q 350 220 216 178" fill="none" stroke="${mint}" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arr-sky)"/>
+          <text x="348" y="218" text-anchor="middle" fill="${mint}" font-family="JetBrains Mono" font-size="10">PRZEPŁYWY ZWROTNE (REKLAMACJE, RECYKLING)</text>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    function selectScopeLevel(idx) {
+      const data = scopeLevels[idx];
+      if (!data) return;
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById('scope-btn-' + i);
+        if (btn) {
+          const active = i === idx;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('is-active', active);
+        }
+      }
+      const box = document.getElementById('scope-detail-box');
+      if (box) {
+        box.innerHTML = `
+          <div class="badge ${idx === 2 ? 'badge-positive' : 'badge-brass'}" style="margin-bottom: var(--space-sm);">${data.badge}</div>
+          <h4 style="margin: 0 0 var(--space-xs) 0; font-size: 1.05rem;">${data.title}</h4>
+          <p class="muted-note" style="margin-bottom: var(--space-sm);">${data.summary}</p>
+          <ul class="muted-note" style="padding-left: var(--space-md); margin: 0; font-size: 0.9rem;">
+            <li>${data.dimensions[0]}</li>
+            <li>${data.dimensions[1]}</li>
+          </ul>
+        `;
+      }
+      const cap = document.getElementById('scope-svg-caption');
+      if (cap) cap.textContent = data.caption;
+      renderScopeSvg(idx);
+    }
+
+    /* 1B. Logistics Processes Explorer */
+    const logisticsProcesses = [
+      {
+        id: `transport`,
+        cat: `Przepływ fizyczny`,
+        name: `Transport`,
+        desc: `Odpowiada za przemieszczanie surowców i wyrobów gotowych w sieci logistycznej pomiędzy nadawcami, magazynami a odbiorcami końcowymi.`,
+        link: `Łączy się bezpośrednio z rozmieszczeniem zapasów i harmonogramem realizacji zamówień.`,
+        impact: `Kształtuje znaczną część kosztów logistyki oraz determinuje punktualność dostaw (właściwy czas i miejsce w 7W).`
+      },
+      {
+        id: `prognozowanie`,
+        cat: `Planowanie`,
+        name: `Prognozowanie`,
+        desc: `Szacowanie przyszłego popytu rynkowego jako punkt wyjścia dla planów sprzedaży, produkcji i zaopatrzenia.`,
+        link: `Stanowi bazę danych wejściowych dla planowania potrzeb materiałowych (MRP) oraz dystrybucyjnych (DRP).`,
+        impact: `Ogranicza zarówno ryzyko kosztownych braków towarowych, jak i zamrażania kapitału w nadmiernych zapasach.`
+      },
+      {
+        id: `planowanie_prod`,
+        cat: `Wytwarzanie`,
+        name: `Planowanie produkcji`,
+        desc: `Ustalanie wielkości, kolejności i terminów wytwarzania z zachowaniem ciągłości zasilania stanowisk roboczych w materiały i komponenty.`,
+        link: `Wymusza planowanie wyprzedzające w zaopatrzeniu oraz wyznacza moment wprowadzania wyrobów do sieci dystrybucji.`,
+        impact: `Zapobiega kosztownym przestojom linii produkcyjnych i opóźnieniom w realizacji kontraktów.`
+      },
+      {
+        id: `magazynowanie`,
+        cat: `Składowanie`,
+        name: `Magazynowanie`,
+        desc: `Przyjmowanie, przechowywanie, kompletacja i wydawanie dóbr w obiektach węzłowych, niwelujące różnice czasowe i ilościowe między podażą a popytem.`,
+        link: `Współpracuje z obrotem materiałami, pakowaniem i transportem.`,
+        impact: `Bezpośrednio wpływa na kompletność i stan fizyczny przesyłek (brak uszkodzeń) oraz koszty stałe obiektów.`
+      },
+      {
+        id: `realizacja_zam`,
+        cat: `Cykl zamówienia`,
+        name: `Realizacja zamówień`,
+        desc: `Całość czynności od przyjęcia zlecenia klienta, przez weryfikację dostępności i kompletację, aż po wystawienie dokumentów i wydanie ładunku.`,
+        link: `Spaja przepływ informacji sprzedażowej z fizyczną pracą magazynu i przewoźnika.`,
+        impact: `Wyznacza czas cyklu zamówienia oraz bezpośrednio buduje wynik wskaźnika zamówienia bezbłędnego.`
+      },
+      {
+        id: `obsluga_klienta`,
+        cat: `Relacja rynkowa`,
+        name: `Obsługa klienta`,
+        desc: `Definiowanie i utrzymywanie standardów dostępności, terminowości, komunikacji oraz obsługi posprzedażowej i zwrotów (np. w handlu elektronicznym).`,
+        link: `Przekłada oczekiwania rynku na parametry techniczne dla całego systemu logistycznego.`,
+        impact: `Stanowi główny wyznacznik konkurencyjności oferty i utrzymania lojalności odbiorców.`
+      },
+      {
+        id: `pakowanie`,
+        cat: `Zabezpieczenie`,
+        name: `Pakowanie`,
+        desc: `Dobór opakowań jednostkowych, zbiorczych i transportowych zapewniających ochronę ładunku, standaryzację jednostek ładunkowych oraz informację logistyczną.`,
+        link: `Warunkuje bezpieczeństwo w transporcie, efektywność piętrzenia w magazynie oraz sprawność przeładunków.`,
+        impact: `Redukuje straty z tytułu uszkodzeń i maksymalizuje wykorzystanie przestrzeni ładunkowej.`
+      },
+      {
+        id: `obrot_mat`,
+        cat: `Manipulacja`,
+        name: `Obrót materiałami`,
+        desc: `Wewnętrzne przemieszczanie, przeładunek i manipulacja ładunkami w obrębie zakładów produkcyjnych, terminali przeładunkowych i magazynów.`,
+        link: `Wspiera bezpośrednio przepływ na liniach produkcyjnych oraz szybkość operacji przyjęcia i wysyłki.`,
+        impact: `Skraca czas operacji przeładunkowych i obniża pracochłonność robót manipulacyjnych.`
+      },
+      {
+        id: `rozmieszczenie_zap`,
+        cat: `Struktura sieci`,
+        name: `Rozmieszczenie zapasów`,
+        desc: `Decyzje o tym, ile zapasów i w jakich punktach sieci (centralnych czy lokalnych bliżej klienta) utrzymywać dla zaspokojenia popytu.`,
+        link: `Pozostaje w bezpośrednim kompromisowym sprzężeniu z kosztami transportu oraz czasem reakcji na zamówienie.`,
+        impact: `Decyduje o poziomie zamrożonego kapitału obrotowego oraz o całkowitym koszcie obsługi sieci dystrybucji.`
+      }
+    ];
+
+    function initProcesses() {
+      const container = document.getElementById('process-buttons');
+      if (!container) return;
+      container.innerHTML = logisticsProcesses.map((p, i) => `
+        <button type="button" class="process-btn" id="proc-btn-${i}" aria-pressed="${i === 0 ? 'true' : 'false'}" onclick="selectProcess(${i})">
+          <span class="p-cat">${p.cat}</span>
+          <span class="p-name">${p.name}</span>
+        </button>
+      `).join('');
+      selectProcess(0);
+    }
+
+    function selectProcess(idx) {
+      const p = logisticsProcesses[idx];
+      if (!p) return;
+      logisticsProcesses.forEach((_, i) => {
+        const b = document.getElementById('proc-btn-' + i);
+        if (b) b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      const detail = document.getElementById('process-detail-panel');
+      if (!detail) return;
+      detail.innerHTML = `
+        <div class="badge badge-brass" style="margin-bottom: var(--space-sm);">${p.cat}</div>
+        <h4 style="margin: 0 0 var(--space-sm) 0; font-size: 1.2rem; font-family: var(--font-headline); font-weight: 500;">${p.name}</h4>
+        <p style="font-size: 0.96rem; margin-bottom: var(--space-md);">${p.desc}</p>
+        <div style="display: grid; gap: var(--space-sm); border-top: var(--hairline); padding-top: var(--space-md);">
+          <div>
+            <div class="coord-label" style="font-size: 0.72rem;">Powiązanie w systemie</div>
+            <p class="muted-note" style="font-size: 0.9rem; margin-top: var(--space-xs);">${p.link}</p>
+          </div>
+          <div>
+            <div class="coord-label" style="font-size: 0.72rem; color: var(--positive);">Wpływ na efektywność</div>
+            <p class="muted-note" style="font-size: 0.9rem; margin-top: var(--space-xs);">${p.impact}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* 2. 7W Simulator */
+    const w7Data = [
+      { id: `klient`, label: `Właściwy klient`, brokenNote: `Towar wydany błędnemu odbiorcy — konieczność kosztownego zwrotu i ponownej wysyłki.`, affects: [`punktualnosc`, `fakturowanie`] },
+      { id: `produkt`, label: `Właściwy produkt`, brokenNote: `Pomyłka indeksowa w kompletacji — odbiorca otrzymuje niezgodny asortyment.`, affects: [`kompletnosc`] },
+      { id: `ilosc`, label: `Właściwa ilość`, brokenNote: `Niedobór lub nadwyżka względem zamówienia zaburza produkcję lub wymaga korekty faktury.`, affects: [`kompletnosc`, `fakturowanie`] },
+      { id: `jakosc`, label: `Właściwa jakość`, brokenNote: `Wady materiałowe lub uszkodzenia w transporcie dyskwalifikują dostawę przy odbiorze.`, affects: [`nieuszkodzone`] },
+      { id: `czas`, label: `Właściwy czas`, brokenNote: `Opóźnienie dostawy przerywa ciągłość produkcji albo wstrzymuje sprzedaż detaliczną.`, affects: [`punktualnosc`] },
+      { id: `miejsce`, label: `Właściwe miejsce`, brokenNote: `Rozładunek pod złym adresem lub niewłaściwą rampą generuje przestoje i koszty dodatkowe.`, affects: [`punktualnosc`] },
+      { id: `koszt`, label: `Właściwy koszt`, brokenNote: `Zastosowanie drogiego transportu awaryjnego ratuje termin, ale niszczy marżę operacyjną.`, affects: [`fakturowanie`] }
+    ];
+    let w7State = [true, true, true, true, true, true, true];
+
+    function renderW7() {
+      const grid = document.getElementById('w7-pillars');
+      if (!grid) return;
+      grid.innerHTML = w7Data.map((item, idx) => {
+        const ok = w7State[idx];
+        return `
+          <button type="button" class="w7-card ${ok ? 'is-ok' : 'is-broken'}" aria-pressed="${!ok}" onclick="toggleW7(${idx})">
+            <span class="w7-status">${ok ? 'Spełnione' : 'Zakłócone'}</span>
+            <strong style="font-size: 0.95rem; line-height: 1.3;">${item.label}</strong>
+          </button>
+        `;
+      }).join('');
+
+      const brokenIndices = w7State.map((v, i) => v ? -1 : i).filter(i => i !== -1);
+      const okCount = 7 - brokenIndices.length;
+
+      const perfectMetrics = {
+        punktualnosc: true,
+        kompletnosc: true,
+        nieuszkodzone: true,
+        fakturowanie: true
+      };
+      brokenIndices.forEach(i => {
+        w7Data[i].affects.forEach(k => { perfectMetrics[k] = false; });
+      });
+
+      const overallBadge = document.getElementById('w7-overall-badge');
+      if (overallBadge) {
+        if (okCount === 7) {
+          overallBadge.innerHTML = `<span class="badge badge-positive">7 / 7 · Zamówienie bezbłędne (doskonałe)</span>`;
+        } else {
+          overallBadge.innerHTML = `<span class="badge badge-error">${okCount} / 7 · Naruszenie standardu 7W</span>`;
+        }
+      }
+
+      const poGrid = document.getElementById('w7-perfect-order-grid');
+      if (poGrid) {
+        const labels = [
+          [`Punktualność`, perfectMetrics.punktualnosc],
+          [`Kompletność`, perfectMetrics.kompletnosc],
+          [`Brak uszkodzeń`, perfectMetrics.nieuszkodzone],
+          [`Prawidłowe fakturowanie`, perfectMetrics.fakturowanie]
+        ];
+        poGrid.innerHTML = labels.map(([lbl, ok]) => `
+          <div class="kpi-tile">
+            <span class="coord-label" style="font-size: 0.7rem; color: var(--on-surface-variant);">${lbl}</span>
+            <span style="font-family: var(--font-label); font-size: 0.9rem; font-weight: 600; color: ${ok ? 'var(--positive)' : 'var(--error)'};">
+              ${ok ? 'TAK — ZGODNE' : 'NIE — BŁĄD'}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      const diag = document.getElementById('w7-diagnostic-text');
+      if (diag) {
+        if (brokenIndices.length === 0) {
+          diag.innerHTML = `
+            <p style="font-size: 0.95rem;">
+              Wszystkie siedem warunków pozostaje w równowadze. Odbiorca otrzymuje dokładnie zamówiony produkt bez usterek, na czas, pod właściwy adres oraz w uzgodnionym koszcie całkowitym.
+            </p>
+          `;
+        } else {
+          diag.innerHTML = `
+            <ul style="padding-left: var(--space-md); margin: 0; display: grid; gap: var(--space-xs); font-size: 0.92rem;">
+              ${brokenIndices.map(i => `<li><strong style="color: var(--error);">${w7Data[i].label}:</strong> ${w7Data[i].brokenNote}</li>`).join('')}
+            </ul>
+          `;
+        }
+      }
+    }
+
+    function toggleW7(idx) {
+      w7State[idx] = !w7State[idx];
+      renderW7();
+    }
+
+    function apply7WPreset(mode) {
+      if (mode === 'all_ok') w7State = [true, true, true, true, true, true, true];
+      if (mode === 'express_cost') w7State = [true, true, true, true, true, true, false];
+      if (mode === 'picking_error') w7State = [true, false, false, true, true, true, true];
+      renderW7();
+    }
+
+    /* 3. Network Trade-off Chart (Chart.js) */
+    let networkChartInstance = null;
+    const netNodes = [1, 2, 3, 4, 5, 6, 7, 8];
+    const netTransportCost = [96, 72, 56, 46, 40, 36, 34, 33];
+    const netInventoryCost = [34, 48, 62, 77, 93, 110, 128, 147];
+    const netTotalCost = netNodes.map((_, i) => netTransportCost[i] + netInventoryCost[i]);
+    const netDeliveryHours = [48, 32, 24, 18, 14, 11, 9, 8];
+
+    function initNetworkChart() {
+      const canvas = document.getElementById('network-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const cBrass = cssVar('--data-1');
+      const cSky = cssVar('--data-2');
+      const cCoral = cssVar('--data-4');
+      const cGrid = cssVar('--outline-variant');
+      const cText = cssVar('--on-surface-variant');
+
+      networkChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: netNodes.map(n => `${n} węz.`),
+          datasets: [
+            {
+              label: `Łączny koszt systemu`,
+              data: netTotalCost,
+              borderColor: cBrass,
+              backgroundColor: cssVar('--brass-area'),
+              fill: true,
+              borderWidth: 2.5,
+              pointRadius: netNodes.map((_, i) => i === 2 ? 6 : 3),
+              pointBackgroundColor: cBrass,
+              tension: 0.25
+            },
+            {
+              label: `Koszt transportu końcowego`,
+              data: netTransportCost,
+              borderColor: cSky,
+              borderWidth: 2,
+              pointRadius: 3,
+              tension: 0.25
+            },
+            {
+              label: `Koszt utrzymania zapasów i magazynów`,
+              data: netInventoryCost,
+              borderColor: cCoral,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 3,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: cText,
+                font: { family: `JetBrains Mono`, size: 11 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid },
+              ticks: { color: cText, font: { family: `JetBrains Mono`, size: 11 } }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: { color: cText, font: { family: `JetBrains Mono`, size: 11 } },
+              title: {
+                display: true,
+                text: `Indeks kosztowy (j.)`,
+                color: cText,
+                font: { family: `JetBrains Mono`, size: 11 }
+              }
+            }
+          }
+        }
+      });
+      updateNetworkChart(3);
+    }
+
+    function updateNetworkChart(val) {
+      const n = parseInt(val, 10) || 3;
+      const idx = n - 1;
+      const kpiNodes = document.getElementById('net-kpi-nodes');
+      const kpiTotal = document.getElementById('net-kpi-total');
+      const kpiTime = document.getElementById('net-kpi-time');
+      const verdict = document.getElementById('net-verdict');
+
+      if (kpiNodes) kpiNodes.textContent = String(n);
+      if (kpiTotal) kpiTotal.textContent = `${netTotalCost[idx]} j.`;
+      if (kpiTime) kpiTime.textContent = `${netDeliveryHours[idx]} h`;
+
+      if (networkChartInstance) {
+        networkChartInstance.data.datasets[0].pointRadius = netNodes.map((_, i) => i === idx ? 7 : 3);
+        networkChartInstance.update();
+      }
+
+      if (verdict) {
+        let msg = ``;
+        let badgeClass = `badge-brass`;
+        let badgeText = `Konfiguracja`;
+        if (n <= 2) {
+          badgeClass = `badge-warning`;
+          badgeText = `Silna centralizacja`;
+          msg = `Koszty utrzymania zapasów są najniższe, lecz długie trasy dowozowe podnoszą wydatki na transport i wydłużają czas reakcji do ${netDeliveryHours[idx]} h.`;
+        } else if (n === 3) {
+          badgeClass = `badge-positive`;
+          badgeText = `Optimum kosztowe (118 j.)`;
+          msg = `Przy 3 węzłach regionalnych przyrost kosztu utrzymania zapasów i oszczędność na transporcie osiągają najniższy koszt całkowity w sieci.`;
+        } else {
+          badgeClass = `badge`;
+          badgeText = `Wysoka dostępność lokalna`;
+          msg = `Zbliżenie zapasów do klienta skraca czas dostawy do ${netDeliveryHours[idx]} h, jednak powielanie zapasu bezpieczeństwa podnosi koszt całkowity do ${netTotalCost[idx]} j.`;
+        }
+        verdict.innerHTML = `
+          <span class="badge ${badgeClass}" style="margin-bottom: var(--space-xs);">${badgeText}</span>
+          <p class="muted-note" style="font-size: 0.9rem;">${msg}</p>
+        `;
+      }
+    }
+
+    /* 4A. MRP Backward Scheduling SVG */
+    function updateMrpTimeline() {
+      const sEl = document.getElementById('mrp-supply-days');
+      const pEl = document.getElementById('mrp-prod-days');
+      const kEl = document.getElementById('mrp-pack-days');
+      if (!sEl || !pEl || !kEl) return;
+
+      const sDays = parseInt(sEl.value, 10);
+      const pDays = parseInt(pEl.value, 10);
+      const kDays = parseInt(kEl.value, 10);
+
+      const sVal = document.getElementById('mrp-supply-val');
+      const pVal = document.getElementById('mrp-prod-val');
+      const kVal = document.getElementById('mrp-pack-val');
+      if (sVal) sVal.textContent = String(sDays);
+      if (pVal) pVal.textContent = String(pDays);
+      if (kVal) kVal.textContent = String(kDays);
+
+      const targetDay = 30;
+      const packStart = targetDay - kDays;
+      const prodStart = packStart - pDays;
+      const orderStart = prodStart - sDays;
+      const totalLead = sDays + pDays + kDays;
+
+      const svg = document.getElementById('mrp-svg');
+      if (svg) {
+        const minDay = Math.min(0, orderStart - 2);
+        const span = targetDay - minDay + 2;
+        const mapX = d => 36 + ((d - minDay) / span) * 690;
+
+        const cGrid = `var(--outline-variant)`;
+        const cText = `var(--on-surface-variant)`;
+        const cBrass = `var(--data-1)`;
+        const cSky = `var(--data-2)`;
+        const cMint = `var(--data-3)`;
+        const cErr = `var(--error)`;
+
+        let gridLines = ``;
+        for (let d = Math.ceil(minDay / 5) * 5; d <= 30; d += 5) {
+          const x = mapX(d).toFixed(1);
+          gridLines += `
+            <line x1="${x}" y1="22" x2="${x}" y2="152" stroke="${d === 0 ? cErr : cGrid}" stroke-width="${d === 0 ? 1.5 : 1}" stroke-dasharray="${d === 30 || d === 0 ? 'none' : '3 3'}"/>
+            <text x="${x}" y="172" text-anchor="middle" fill="${d === 0 ? cErr : cText}" font-family="JetBrains Mono" font-size="10">Dzień ${d}</text>
+          `;
+        }
+
+        const xOrder = mapX(orderStart);
+        const xProd = mapX(prodStart);
+        const xPack = mapX(packStart);
+        const xEnd = mapX(targetDay);
+
+        svg.innerHTML = `
+          ${gridLines}
+          <rect x="${xOrder.toFixed(1)}" y="34" width="${Math.max(4, xProd - xOrder).toFixed(1)}" height="28" rx="4" fill="${cSky}" fill-opacity="0.25" stroke="${cSky}" stroke-width="1.5"/>
+          <text x="${(xOrder + 6).toFixed(1)}" y="52" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="10.5">Zaopatrzenie (${sDays}d)</text>
+
+          <rect x="${xProd.toFixed(1)}" y="72" width="${Math.max(4, xPack - xProd).toFixed(1)}" height="28" rx="4" fill="${cBrass}" fill-opacity="0.25" stroke="${cBrass}" stroke-width="1.5"/>
+          <text x="${(xProd + 6).toFixed(1)}" y="90" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="10.5">Produkcja (${pDays}d)</text>
+
+          <rect x="${xPack.toFixed(1)}" y="110" width="${Math.max(4, xEnd - xPack).toFixed(1)}" height="28" rx="4" fill="${cMint}" fill-opacity="0.25" stroke="${cMint}" stroke-width="1.5"/>
+          <text x="${(xPack + 6).toFixed(1)}" y="128" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="10.5">Pakowanie i wysyłka (${kDays}d)</text>
+
+          <circle cx="${xOrder.toFixed(1)}" cy="48" r="4.5" fill="${orderStart < 0 ? cErr : cBrass}"/>
+          <circle cx="${xEnd.toFixed(1)}" cy="124" r="4.5" fill="${cMint}"/>
+        `;
+      }
+
+      const summary = document.getElementById('mrp-summary');
+      if (summary) {
+        if (orderStart >= 0) {
+          summary.innerHTML = `
+            <span class="badge badge-positive">Wykonalne w horyzoncie</span>
+            <p class="muted-note" style="margin-top: var(--space-xs); font-size: 0.92rem;">
+              Łączny czas wyprzedzenia wynosi <strong class="tabular">${totalLead} dni</strong>. Aby dostarczyć wyrób gotowy na Dzień 30, zamówienie zaopatrzeniowe należy uruchomić najpóźniej w <strong class="tabular" style="color: var(--primary);">Dniu ${orderStart}</strong>.
+            </p>
+          `;
+        } else {
+          summary.innerHTML = `
+            <span class="badge badge-error">Przekroczony horyzont planowania</span>
+            <p class="muted-note" style="margin-top: var(--space-xs); font-size: 0.92rem;">
+              Suma czasów (<strong class="tabular">${totalLead} dni</strong>) przekracza dostępny 30-dniowy horyzont o <strong class="tabular" style="color: var(--error);">${Math.abs(orderStart)} dni</strong>. Wymagana jest redukcja czasu dostawy komponentów lub utrzymywanie zapasu wyprzedzającego.
+            </p>
+          `;
+        }
+      }
+    }
+
+    /* 4B. Specyfikacja vs Charakterystyka wyniku trainer */
+    const specCases = [
+      {
+        title: `1. Śruba kołnierzowa ze stali nierdzewnej A4`,
+        desc: `Ściśle znormalizowana geometria gwintu, materiał oraz tolerancja wymiarowa pod linię montażową.`,
+        correct: `spec`,
+        rationale: `Poprawnie — opis według specyfikacji gwarantuje pełną zamienność techniczną i zgodność materiałową detalu.`
+      },
+      {
+        title: `2. System chłodzenia hali magazynowej`,
+        desc: `Wymóg utrzymania temperatury 2–6 °C przy określonym poborze mocy — technologia doboru sprężarek po stronie oferenta.`,
+        correct: `result`,
+        rationale: `Poprawnie — opis według charakterystyki wyniku pozwala wykorzystać specjalistyczne know-how wykonawcy przy mierzalnym efekcie końcowym.`
+      },
+      {
+        title: `3. Usługa gospodarki odpadami opakowaniowymi`,
+        desc: `Zapewnienie określonego poziomu odzysku surowców i terminowego opróżniania gniazd załadunkowych.`,
+        correct: `result`,
+        rationale: `Poprawnie — definiujesz wymagany rezultat środowiskowy i operacyjny, nie narzucając metody logistycznej dostawcy.`
+      }
+    ];
+
+    function initSpecTrainer() {
+      const wrap = document.getElementById('spec-trainer');
+      if (!wrap) return;
+      wrap.innerHTML = specCases.map((c, idx) => `
+        <div class="observation-well" style="display: grid; gap: var(--space-sm); align-content: start;">
+          <strong style="font-size: 0.95rem;">${c.title}</strong>
+          <p class="muted-note" style="font-size: 0.88rem;">${c.desc}</p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="spec-btn-${idx}-spec" onclick="answerSpec(${idx}, 'spec')">Specyfikacja</button>
+            <button type="button" class="btn" id="spec-btn-${idx}-result" onclick="answerSpec(${idx}, 'result')">Wynik</button>
+          </div>
+          <div id="spec-fb-${idx}" class="muted-note" style="font-size: 0.85rem;"></div>
+        </div>
+      `).join('');
+    }
+
+    function answerSpec(idx, choice) {
+      const item = specCases[idx];
+      const fb = document.getElementById('spec-fb-' + idx);
+      if (!item || !fb) return;
+      const isRight = choice === item.correct;
+      fb.innerHTML = isRight
+        ? `<span style="color: var(--positive);">${item.rationale}</span>`
+        : `<span style="color: var(--error);">Warto przemyśleć ponownie: sprawdź, kto powinien decydować o technologii wykonania w tym przypadku.</span>`;
+    }
+
+    /* 5A. 3x3 Supplier Complexity Matrix */
+    const matrixDetails = [
+      [
+        { level: `Poziom 1 · Procedura uproszczona`, tools: `Weryfikacja ceny rynkowej, dostępności „od ręki” i podstawowej wiarygodności rejestrowej.`, freq: `Jednorazowo przed zakupem` },
+        { level: `Poziom 2 · Ocena standardowa`, tools: `Porównanie ofert katalogowych, analiza terminowości dostaw i zgodności fakturowania.`, freq: `Przegląd roczny` },
+        { level: `Poziom 3 · Koordynacja operacyjna`, tools: `Ustandaryzowane wskaźniki SLA (np. udział zamówień bezbłędnych) i kwartalne podsumowania.`, freq: `Kwartalnie` }
+      ],
+      [
+        { level: `Poziom 2 · Weryfikacja przedzakupowa`, tools: `Zapytanie ofertowe (RFQ), weryfikacja próbek jakościowych i referencji z rynku.`, freq: `Przed kontraktem` },
+        { level: `Poziom 3 · Karta punktowo-ważona`, tools: `Wielokryterialna ocena jakości, kosztu całkowitego, punktualności i elastyczności wolumenowej.`, freq: `Półrocznie` },
+        { level: `Poziom 4 · Audyt partnerski`, tools: `Wizyta audytowa w zakładzie dostawcy, ocena zdolności produkcyjnych i planów ciągłości działania.`, freq: `Ciągły monitoring KPI` }
+      ],
+      [
+        { level: `Poziom 3 · Postępowanie przetargowe`, tools: `Formalna procedura przetargowa oparta na specyfikacji lub charakterystyce wyniku oraz gwarancjach należytego wykonania.`, freq: `Projektowo / przetarg` },
+        { level: `Poziom 4 · Wielowymiarowy audyt ryzyka`, tools: `Audyt technologiczny, stabilności finansowej, łańcucha poddostawców i bezpieczeństwa logistycznego.`, freq: `Kwartalnie + audyty` },
+        { level: `Poziom 5 · Partnerstwo strategiczne`, tools: `Pełny audyt zintegrowany, wspólne planowanie pojemności (S&OP), współdzielenie danych popytowych i programy rozwoju dostawcy.`, freq: `Wspólne przeglądy zarządcze` }
+      ]
+    ];
+
+    function selectMatrixCell(r, c) {
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          const cell = document.getElementById(`mat-${i}-${j}`);
+          if (cell) cell.classList.toggle('is-selected', i === r && j === c);
+        }
+      }
+      const d = matrixDetails[r][c];
+      const box = document.getElementById('matrix-detail-box');
+      if (!box || !d) return;
+      box.innerHTML = `
+        <div class="badge badge-brass" style="margin-bottom: var(--space-sm);">${d.level}</div>
+        <h4 style="margin: 0 0 var(--space-sm) 0; font-size: 1.15rem; font-family: var(--font-headline); font-weight: 500;">Zalecany zakres oceny</h4>
+        <p style="font-size: 0.95rem; margin-bottom: var(--space-md);">${d.tools}</p>
+        <div style="border-top: var(--hairline); padding-top: var(--space-sm);">
+          <span class="coord-label" style="font-size: 0.72rem;">Częstotliwość weryfikacji:</span>
+          <span class="tabular" style="margin-left: var(--space-xs); color: var(--on-surface); font-size: 0.9rem;">${d.freq}</span>
+        </div>
+      `;
+    }
+
+    /* 5B. Weighted Supplier Scorecard & Chart.js */
+    const criteriaState = [
+      { id: `qual`, name: `Jakość i brak wad`, weight: 30, scores: [9, 7, 8] },
+      { id: `time`, name: `Terminowość i punktualność`, weight: 25, scores: [8, 7, 9] },
+      { id: `cost`, name: `Koszt całkowity dostawy`, weight: 25, scores: [6, 9, 7] },
+      { id: `flex`, name: `Elastyczność wolumenowa`, weight: 10, scores: [8, 6, 9] },
+      { id: `inv`, name: `Bezbłędność fakturowania`, weight: 10, scores: [9, 7, 8] }
+    ];
+    let supplierChartInstance = null;
+
+    function renderScorecardTable() {
+      const tbody = document.getElementById('scorecard-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = criteriaState.map((cr, r) => `
+        <tr>
+          <td>
+            <label for="w-${r}" style="font-weight: 500; font-size: 0.9rem;">${cr.name}</label>
+          </td>
+          <td class="num-cell">
+            <input type="number" id="w-${r}" class="score-input" min="0" max="100" value="${cr.weight}" aria-label="Waga dla kryterium ${cr.name}" oninput="updateWeight(${r}, this.value)">
+          </td>
+          <td class="num-cell">
+            <input type="number" id="s-${r}-0" class="score-input" min="1" max="10" value="${cr.scores[0]}" aria-label="Ocena Dostawcy Alfa za ${cr.name}" oninput="updateSupplierScore(${r}, 0, this.value)">
+          </td>
+          <td class="num-cell">
+            <input type="number" id="s-${r}-1" class="score-input" min="1" max="10" value="${cr.scores[1]}" aria-label="Ocena Dostawcy Beta za ${cr.name}" oninput="updateSupplierScore(${r}, 1, this.value)">
+          </td>
+          <td class="num-cell">
+            <input type="number" id="s-${r}-2" class="score-input" min="1" max="10" value="${cr.scores[2]}" aria-label="Ocena Dostawcy Gamma za ${cr.name}" oninput="updateSupplierScore(${r}, 2, this.value)">
+          </td>
+        </tr>
+      `).join('');
+      recomputeSuppliers();
+    }
+
+    function updateWeight(row, val) {
+      const v = Math.max(0, Math.min(100, parseFloat(val) || 0));
+      criteriaState[row].weight = v;
+      recomputeSuppliers();
+    }
+
+    function updateSupplierScore(row, col, val) {
+      const v = Math.max(1, Math.min(10, parseFloat(val) || 1));
+      criteriaState[row].scores[col] = v;
+      recomputeSuppliers();
+    }
+
+    function applySupplierProfile(profile) {
+      const presets = {
+        balanced: [30, 25, 25, 10, 10],
+        cost: [15, 15, 50, 10, 10],
+        critical: [40, 30, 10, 15, 5]
+      };
+      const w = presets[profile] || presets.balanced;
+      criteriaState.forEach((cr, i) => { cr.weight = w[i]; });
+      renderScorecardTable();
+    }
+
+    function recomputeSuppliers() {
+      const totalW = criteriaState.reduce((acc, c) => acc + c.weight, 0) || 1;
+      const totals = [0, 1, 2].map(col => {
+        const raw = criteriaState.reduce((acc, c) => acc + (c.weight / totalW) * c.scores[col], 0);
+        return Number(raw.toFixed(2));
+      });
+      const maxVal = Math.max(...totals);
+      const names = [`Dostawca Alfa`, `Dostawca Beta`, `Dostawca Gamma`];
+
+      const kpiRow = document.getElementById('supplier-kpi-row');
+      if (kpiRow) {
+        kpiRow.innerHTML = totals.map((t, i) => `
+          <div class="kpi-tile" style="${t === maxVal ? 'border-color: var(--primary);' : ''}">
+            <span class="coord-label" style="font-size: 0.7rem;">${names[i]}</span>
+            <span class="kpi-value" style="color: ${t === maxVal ? 'var(--primary)' : 'var(--on-surface)'};">${t.toFixed(2)} / 10</span>
+            <span class="muted-note" style="font-size: 0.78rem;">${t === maxVal ? 'Lider rankingu' : 'Wariant rezerwowy'}</span>
+          </div>
+        `).join('');
+      }
+
+      if (supplierChartInstance) {
+        supplierChartInstance.data.datasets[0].data = totals;
+        supplierChartInstance.data.datasets[0].backgroundColor = totals.map(t =>
+          t === maxVal ? cssVar('--data-1') : cssVar('--data-2')
+        );
+        supplierChartInstance.update();
+      }
+    }
+
+    function initSupplierChart() {
+      const canvas = document.getElementById('supplier-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const cGrid = cssVar('--outline-variant');
+      const cText = cssVar('--on-surface-variant');
+
+      supplierChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [`Dostawca Alfa`, `Dostawca Beta`, `Dostawca Gamma`],
+          datasets: [{
+            label: `Wynik ważony (maks. 10,00)`,
+            data: [8.0, 7.65, 8.1],
+            backgroundColor: [cssVar('--data-2'), cssVar('--data-2'), cssVar('--data-1')],
+            borderRadius: 4,
+            barThickness: 28
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 10,
+              grid: { color: cGrid },
+              ticks: { color: cText, font: { family: `JetBrains Mono`, size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cssVar('--on-surface'), font: { family: `Plus Jakarta Sans`, size: 12, weight: `600` } }
+            }
+          }
+        }
+      });
+      recomputeSuppliers();
+    }
+
+    /* Knowledge Quiz */
+    const quizQuestions = [
+      {
+        q: `1. Czym organizacja przepływów w łańcuchu dostaw różni się zasadniczo od zarządzania przepływami wewnątrz jednego przedsiębiorstwa?`,
+        options: [
+          `Obejmuje wyłącznie fizyczny transport drogowy między dwiema rampami załadunkowymi.`,
+          `Koordynuje wiele niezależnych własnościowo podmiotów od źródła surowca do konsumenta, wymagając kompromisów i dostosowania mimo braku jednej struktury własnościowej.`,
+          `Dotyczy tylko wyceny faktur i rozliczeń celnych na granicy.`
+        ],
+        correct: 1,
+        explain: `Łańcuch dostaw wykracza poza granice jednego przedsiębiorstwa: integruje wiele podmiotów (dostawców, producentów, operatorów, handel), które trzeba umownie traktować jak jeden system.`
+      },
+      {
+        q: `2. Jeśli przesyłka dotarła dokładnie na czas, w idealnym stanie i pełnej ilości, ale wymagała użycia niezwykle drogiego transportu awaryjnego, które kryterium zasady 7W zostało naruszone?`,
+        options: [
+          `Właściwy koszt`,
+          `Właściwe miejsce`,
+          `Właściwy produkt`
+        ],
+        correct: 0,
+        explain: `Zasada 7W wymaga jednoczesnego spełnienia wszystkich siedmiu wymiarów — ratowanie terminu kosztem rujnującym rentowność narusza warunek właściwych kosztów.`
+      },
+      {
+        q: `3. Które stwierdzenie najtrafniej opisuje relację między transportem a logistyką?`,
+        options: [
+          `Logistyka i transport to pojęcia identyczne i w pełni wymienne.`,
+          `Transport zajmuje się fizycznym przemieszczaniem dóbr, a logistyka nadaje mu cel, organizację i osadza go w sieci logistycznej.`,
+          `Spedycja zastępuje transport i eliminuje potrzebę utrzymywania jakichkolwiek zapasów.`
+        ],
+        correct: 1,
+        explain: `Transport bez logistyki byłby pozbawiony celu i koordynacji, natomiast logistyka bez transportu nie mogłaby fizycznie przemieścić dóbr w przestrzeni.`
+      },
+      {
+        q: `4. Kiedy w procesie zaopatrzenia warto zastosować opis zamówienia według charakterystyki wyniku zamiast szczegółowej specyfikacji?`,
+        options: [
+          `Gdy zamawiający chce narzucić dokładną technologię obróbki, wymiary i skład stopu śruby.`,
+          `Gdy zamawiający określa oczekiwane parametry użytkowe i efekt końcowy, a wybór sposobu osiągnięcia wyniku pozostawia specjalistycznej wiedzy dostawcy.`,
+          `Wyłącznie wtedy, gdy wartość zamówienia jest bardzo niska i zakup ma charakter jednorazowy.`
+        ],
+        correct: 1,
+        explain: `Opis według charakterystyki wyniku definiuje rezultat, otwierając przestrzeń dla kompetencji i innowacyjności dostawców.`
+      },
+      {
+        q: `5. Od czego powinien zależeć stopień złożoności systemu oceny dostawców w przedsiębiorstwie?`,
+        options: [
+          `Powinien być identycznie rozbudowany dla każdego zakupu, niezależnie od wartości.`,
+          `Powinien rosnąć proporcjonalnie do złożoności i wartości produktu lub usługi oraz planowanego charakteru relacji z dostawcą.`,
+          `Powinien zależeć wyłącznie od liczby pracowników zatrudnionych w magazynie odbiorcy.`
+        ],
+        correct: 1,
+        explain: `Zasada proporcjonalności chroni dział zakupów przed nadmierną biurokracją przy drobnych zakupach oraz przed niedoszacowaniem ryzyka przy partnerstwach strategicznych.`
+      }
+    ];
+    let quizAnswers = new Array(quizQuestions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = quizQuestions.map((item, qi) => {
+        const chosen = quizAnswers[qi];
+        return `
+          <div class="quiz-item">
+            <strong style="font-size: 0.98rem;">${item.q}</strong>
+            <div class="quiz-options">
+              ${item.options.map((opt, oi) => {
+                let cls = `quiz-opt`;
+                if (chosen !== null) {
+                  if (oi === item.correct) cls += ` is-correct`;
+                  else if (oi === chosen) cls += ` is-wrong`;
+                }
+                return `<button type="button" class="${cls}" onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${chosen !== null ? `<div class="muted-note" style="font-size: 0.88rem; color: ${chosen === item.correct ? 'var(--positive)' : 'var(--tertiary)'};">${item.explain}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const score = quizAnswers.reduce((acc, a, i) => acc + (a === quizQuestions[i].correct ? 1 : 0), 0);
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) {
+        badge.textContent = `Wynik: ${score} / ${quizQuestions.length}`;
+        badge.className = score === quizQuestions.length ? `badge badge-positive` : `badge`;
+      }
+    }
+
+    function answerQuiz(qi, oi) {
+      quizAnswers[qi] = oi;
+      renderQuiz();
+    }
+
+    function resetKnowledgeQuiz() {
+      quizAnswers = new Array(quizQuestions.length).fill(null);
+      renderQuiz();
+    }
+
+    /* Scroll reveal observer */
+    function initReveals() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(s => s.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      selectScopeLevel(0);
+      initProcesses();
+      renderW7();
+      initNetworkChart();
+      updateMrpTimeline();
+      initSpecTrainer();
+      selectMatrixCell(0, 0);
+      renderScorecardTable();
+      initSupplierChart();
+      renderQuiz();
+      initReveals();
+    });
+  </script>
+</body>
+</html>

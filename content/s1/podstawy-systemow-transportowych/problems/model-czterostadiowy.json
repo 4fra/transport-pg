@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "model-czterostadiowy",
+  "title": "4-stadiowy model ruchu i bilansowanie macierzy",
+  "topic": "siec-transportowa-i-ruch",
+  "problems": [
+    {
+      "id": "generacja-produkcji-podrozy",
+      "difficulty": 1,
+      "statementMd": "Rejon komunikacyjny liczy $4000$ mieszkańców, a średni wskaźnik ruchliwości wynosi $2{,}4$ podróży na mieszkańca na dobę. Wyznacz dobową produkcję podróży $P_i$ tego rejonu.",
+      "hints": ["$P_i = M_i \\cdot w_r$."],
+      "solutionStepsMd": [
+        "Produkcja podróży: $P_i = 4000 \\cdot 2{,}4 = 9600\\,\\text{podróży/dobę}$."
+      ],
+      "answerMd": "$P_i = 9600\\,\\text{podróży/dobę}$",
+      "verificationPy": "assert sp.Integer(4000) * sp.Rational(24, 10) == 9600"
+    },
+    {
+      "id": "bilans-produkcji-atrakcji",
+      "difficulty": 1,
+      "statementMd": "Dla 2-rejonowego układu suma produkcji wynosi $\\sum P_i = 1000$, a suma atrakcji $\\sum A_j = 800$. Oblicz współczynnik korygujący $k$ do zbilansowania atrakcji do sumy produkcji oraz skorygowaną atrakcję dla rejonu z $A_1 = 500$.",
+      "hints": ["$k = \\frac{\\sum P_i}{\\sum A_j}$."],
+      "solutionStepsMd": [
+        "Współczynnik korygujący: $k = \\frac{1000}{800} = 1{,}25$.",
+        "Skorygowana atrakcja: $A_1' = 500 \\cdot 1{,}25 = 625$."
+      ],
+      "answerMd": "$k = 1{,}25$, $A_1' = 625$",
+      "verificationPy": "k = sp.Rational(1000, 800)\nassert k == sp.Rational(5, 4) and 500 * k == 625"
+    },
+    {
+      "id": "czas-podrozy-odcinek",
+      "difficulty": 1,
+      "statementMd": "Długość trasy drogowej między rejonami wynosi $L = 12\\,\\text{km}$, a średnia prędkość podróży dla danej klasy technicznej wynosi $V = 48\\,\\text{km/h}$. Oblicz czas przejazdu $t$ w minutach.",
+      "hints": ["$t = \\frac{L}{V} \\cdot 60\\,\\text{min}$."],
+      "solutionStepsMd": [
+        "Czas w godzinach: $\\frac{12}{48} = 0{,}25\\,\\text{h}$, czyli $0{,}25 \\cdot 60 = 15\\,\\text{min}$."
+      ],
+      "answerMd": "$t = 15\\,\\text{min}$",
+      "verificationPy": "assert sp.Rational(12, 48) * 60 == 15"
+    },
+    {
+      "id": "podzial-modalny-procent",
+      "difficulty": 2,
+      "statementMd": "W relacji międzyrejonowej realizowanych jest $T = 2400$ podróży na dobę. Jeśli $35\\%$ podróży odbywa się transportem zbiorowym, $55\\%$ samochodem osobowym, a reszta pieszo/rowerem, wyznacz liczbę podróży w każdym segmencie.",
+      "hints": ["Udział pozostałych wynosi $100\\% - 35\\% - 55\\% = 10\\%$."],
+      "solutionStepsMd": [
+        "Transport zbiorowy: $2400 \\cdot 0{,}35 = 840$.",
+        "Samochód osobowy: $2400 \\cdot 0{,}55 = 1320$.",
+        "Ruch pieszy/rowerowy: $2400 \\cdot 0{,}10 = 240$."
+      ],
+      "answerMd": "TZ: $840$, samochód: $1320$, pieszo/rower: $240$",
+      "verificationPy": "T = sp.Integer(2400)\nassert T*sp.Rational(35,100) == 840 and T*sp.Rational(55,100) == 1320 and T*sp.Rational(10,100) == 240"
+    }
+  ]
+}

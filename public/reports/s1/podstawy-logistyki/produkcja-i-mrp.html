@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Logistyka produkcji, struktura produktu BOM i metoda MRP krok po kroku</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus & accessibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .prose-muted {
+      color: var(--on-surface-variant);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+    .tabular {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-lede {
+      margin-top: var(--space-md);
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+    .hero-toc {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .toc-list {
+      list-style: none;
+      margin: var(--space-xs) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.94rem;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections & Panels */
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+
+    /* Split Grids (Asymmetric editorial rhythm) */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-wide-viz {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Interactive Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-seg.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Inputs & Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .input-box, select.input-box {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+    }
+    select.input-box {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Callout / Pull Quote */
+    .callout-rule {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-sm) 0;
+    }
+    .callout-rule strong {
+      color: var(--on-surface);
+    }
+
+    /* Decoupling Point Interactive Diagram */
+    .decoupling-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .decoupling-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .stat-tile-value {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* BOM Tree SVG */
+    .bom-tree-wrap {
+      overflow-x: auto;
+    }
+    .bom-svg {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      display: block;
+    }
+    .bom-node-group {
+      cursor: pointer;
+    }
+    .bom-node-rect {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .bom-node-group:hover .bom-node-rect,
+    .bom-node-group.selected .bom-node-rect {
+      fill: var(--surface-container-high);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .bom-node-group.shared .bom-node-rect {
+      stroke: var(--tertiary);
+    }
+    .bom-node-group.impacted .bom-node-rect {
+      fill: var(--coral-tint);
+      stroke: var(--warning);
+      stroke-width: 2;
+    }
+    .bom-edge {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .bom-edge.highlighted {
+      stroke: var(--primary);
+      stroke-width: 2.25;
+    }
+    .bom-edge.impacted {
+      stroke: var(--warning);
+      stroke-width: 2.25;
+      stroke-dasharray: 5 3;
+    }
+
+    /* Gantt Backward Scheduling */
+    .gantt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+    }
+    .gantt-table th, .gantt-table td {
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+    }
+    .gantt-table th:first-child, .gantt-table td:first-child {
+      text-align: left;
+      padding-left: var(--space-sm);
+      width: 34%;
+    }
+    .gantt-table th {
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      font-size: var(--label-size);
+    }
+    .gantt-bar {
+      display: block;
+      height: 26px;
+      line-height: 26px;
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gantt-l0 {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+    }
+    .gantt-l1 {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 50%, transparent);
+    }
+    .gantt-l2 {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+    .gantt-warn {
+      background: var(--coral-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 55%, transparent);
+    }
+
+    /* Formula cards */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .formula-math {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+      overflow-x: auto;
+      color: var(--primary);
+    }
+
+    /* MRP Tables */
+    .mrp-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    .mrp-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .mrp-table th, .mrp-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      text-align: right;
+    }
+    .mrp-table th:first-child, .mrp-table td:first-child {
+      text-align: left;
+      padding-left: var(--space-md);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      min-width: 195px;
+    }
+    .mrp-table thead th {
+      color: var(--tertiary);
+      text-transform: uppercase;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      background: var(--surface-container-low);
+    }
+    .mrp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .mrp-cell-btn {
+      width: 100%;
+      min-height: 36px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      text-align: right;
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .mrp-cell-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .mrp-cell-btn.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+      font-weight: 600;
+    }
+    .mrp-cell-btn.is-source {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .mrp-cell-btn.is-order {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .mrp-cell-btn.is-urgent {
+      background: var(--coral-tint);
+      color: var(--warning);
+      box-shadow: inset 0 0 0 1px var(--warning);
+      font-weight: 600;
+    }
+    .mrp-cell-input {
+      width: 72px;
+      min-height: 36px;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      text-align: right;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .mrp-col-active {
+      background: color-mix(in srgb, var(--primary) 6%, transparent);
+    }
+    .mrp-col-early {
+      background: color-mix(in srgb, var(--warning) 8%, transparent);
+    }
+
+    /* Chart well */
+    .chart-container {
+      position: relative;
+      min-height: 280px;
+      width: 100%;
+    }
+
+    /* Quiz / Checkpoints */
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--mint-tint);
+      border: 1px solid color-mix(in srgb, var(--positive) 40%, transparent);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.err {
+      background: var(--error-tint);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container query adaptation for workbench */
+    .workbench-wrap {
+      container-type: inline-size;
+    }
+    .workbench-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 720px) {
+      .workbench-meta-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .split-editorial,
+      .split-wide-viz {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md);
+      }
+      .panel, .panel-low, .quiz-card {
+        padding: var(--space-md);
+      }
+      .control-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-logistyki" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy logistyki</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Produkcja, BOM i MRP</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <div class="coord-label">Podręcznik akademicki · Zarządzanie przepływami produkcyjnymi</div>
+        <h1 style="margin-top: var(--space-sm);">Logistyka produkcji, struktura <em>BOM</em> i metoda MRP</h1>
+        <div class="deck-brass">Od ciągłości procesów wytwórczych do harmonogramu zamówień krok po kroku</div>
+        <p class="hero-lede">
+          Współczesne systemy wytwórcze działają jak zsynchronizowany mechanizm zegarowy: brak jednego drobnego elementu potrafi zatrzymać całą linię montażową lub wymusić utylizację partii produkcyjnej. Ten przewodnik prowadzi od roli logistyki w produkcji, przez dekompozycję wyrobu na liście materiałowej, aż po precyzyjne wyznaczanie zapotrzebowania netto i momentów składania zamówień.
+        </p>
+      </div>
+
+      <nav class="hero-toc" aria-label="Spis rozdziałów">
+        <div class="coord-label">Mapa zagadnień</div>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#rozdzial-1"><span class="toc-num">01</span><span>Ciągłość produkcji i punkt indywidualizacji</span></a></li>
+          <li><a class="toc-link" href="#rozdzial-2"><span class="toc-num">02</span><span>Lista materiałowa (BOM) i elementy wspólne</span></a></li>
+          <li><a class="toc-link" href="#rozdzial-3"><span class="toc-num">03</span><span>Planowanie wsteczne i rozbiór na osi czasu</span></a></li>
+          <li><a class="toc-link" href="#rozdzial-4"><span class="toc-num">04</span><span>Algorytm tabeli MRP krok po kroku</span></a></li>
+          <li><a class="toc-link" href="#rozdzial-5"><span class="toc-num">05</span><span>Laboratorium MRP: symulator wielopoziomowy</span></a></li>
+          <li><a class="toc-link" href="#rozdzial-6"><span class="toc-num">06</span><span>Warunki wdrożenia i zadania kontrolne</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ROZDZIAŁ 1 -->
+    <section id="rozdzial-1" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział I · Zakres i rola logistyki produkcji</div>
+        <h2>Przerwanie ciągłości produkcji kosztuje więcej niż <em>zapas</em></h2>
+      </div>
+
+      <div class="split-editorial">
+        <div>
+          <p>
+            Logistyka produkcji nie ogranicza się do przewożenia materiałów wózkiem między halami. Jej nadrzędnym celem jest <strong>zapewnienie ciągłości i rytmiczności procesów wytwórczych</strong> poprzez sprawne zasilanie stanowisk w surowce, komponenty i półprodukty oraz odbiór wyrobów gotowych. W procesach ciągłych — takich jak produkcja chemiczna czy spożywcza, gdzie składniki dozuje się w ściśle określonej kolejności i momencie — brak jednego komponentu oznacza nie tylko przestój i kary umowne, lecz nierzadko konieczność utylizacji całej partii produkcyjnej.
+          </p>
+          <p>
+            Równocześnie należy wyznaczyć wyraźną granicę pojęciową: <strong>logistyka produkcji nie zajmuje się technologią ani inżynierią wytwarzania</strong> (doborem parametrów obróbki czy konstrukcją maszyn). Wspomaga ona system produkcyjny za pomocą zintegrowanego systemu transportowo-magazynowego, łącząc cztery obszary funkcjonalne przedsiębiorstwa: zaopatrzenie, obsługę linii produkcyjnej, magazynowanie oraz dystrybucję.
+          </p>
+          <div class="callout-rule">
+            <p>
+              <strong>Dwa rodzaje popytu w planowaniu:</strong> Popyt na wyrób końcowy ma charakter <em>niezależny</em> — wynika z zamówień rynkowych, prognoz sprzedaży oraz listy zleceń oczekujących (<em>backlog</em>). Natomiast zapotrzebowanie na podzespoły i części składowe to <strong>popyt zależny</strong>: nie trzeba go prognozować statystycznie, ponieważ wynika wprost z nadrzędnego planu produkcji (MPS) oraz struktury produktu.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="coord-label">Granica odpowiedzialności</div>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Co reguluje logistyka produkcji?</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div class="observation-well">
+              <div class="badge badge-mint" style="margin-bottom: var(--space-xs);">Obszar logistyki produkcji</div>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+                Zasilanie stanowisk roboczych, rozmieszczenie buforów międzyoperacyjnych, dobór środków transportu wewnętrznego (ich dostępność, wydajność i niezawodność) oraz bezkolizyjny układ dróg transportowych.
+              </p>
+            </div>
+            <div class="observation-well">
+              <div class="badge badge-coral" style="margin-bottom: var(--space-xs);">Poza zakresem (Inżynieria produkcji)</div>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+                Technologia wytwarzania, konstrukcja narzędzi, parametry chemiczne lub mechaniczne procesów obróbczych na samej maszynie.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interaktywny Eksplorator Punktu Indywidualizacji -->
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Model interaktywny · Położenie punktu indywidualizacji</div>
+            <h3 style="margin-top: var(--space-xs);">Jak stopień dostosowania produktu zmienia wymagania logistyczne</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Poziom indywidualizacji produkcji">
+            <button type="button" class="btn btn-seg active" id="btn-ind-mts" onclick="selectIndividualization('mts')">1. Do magazynu (MTS)</button>
+            <button type="button" class="btn btn-seg" id="btn-ind-ato" onclick="selectIndividualization('ato')">2. Montaż na zamówienie (ATO)</button>
+            <button type="button" class="btn btn-seg" id="btn-ind-mto" onclick="selectIndividualization('mto')">3. Wytwarzanie na zamówienie (MTO)</button>
+            <button type="button" class="btn btn-seg" id="btn-ind-eto" onclick="selectIndividualization('eto')">4. Projektowanie na zamówienie (ETO)</button>
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <svg id="decoupling-svg" class="decoupling-svg" viewBox="0 0 860 170" role="img" aria-label="Schemat łańcucha wartości i położenia punktu indywidualizacji">
+            <!-- Populated dynamically via JS -->
+          </svg>
+        </div>
+
+        <div id="decoupling-info" class="decoupling-details" aria-live="polite">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2 -->
+    <section id="rozdzial-2" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział II · Struktura wyrobu i BOM</div>
+        <h2>Lista materiałowa (<em>BOM</em>) zamienia wyrób końcowy w hierarchię części</h2>
+      </div>
+
+      <p>
+        Podstawą obliczeń w systemie planowania potrzeb materiałowych jest <strong>lista materiałowa</strong> (ang. <em>Bill of Material</em>, w skrócie <strong>BOM</strong>) — kompletne zestawienie wszystkich materiałów, części i podzespołów wchodzących w skład produktu wraz z liczbą jednostek potrzebnych na jedną sztukę elementu nadrzędnego. Listę tę przedstawia się graficznie w postaci <strong>drzewa struktury produktu</strong>, w którym <strong>poziom 0</strong> oznacza zawsze gotowy wyrób końcowy, a kolejne poziomy (1, 2, …) schodzą coraz niżej w głąb podzespołów i surowców.
+      </p>
+
+      <div class="split-wide-viz">
+        <div class="panel-low">
+          <div class="coord-label">Inspektor węzła BOM</div>
+          <div id="bom-node-detail" style="margin-top: var(--space-sm);" aria-live="polite">
+            <!-- Dynamic BOM node detail -->
+          </div>
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline);">
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Śledzenie zakłóceń</div>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+              System MRP pozwala prześledzić, jak opóźnienie na niskim poziomie wpływa na cały produkt. Wybierz element poniżej i sprawdź skutek braku dostawy:
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-seg" id="btn-fault-poprzeczka" onclick="toggleBomFault('poprzeczka')">Symuluj brak: Poprzeczka</button>
+              <button type="button" class="btn btn-seg" id="btn-fault-siedzenie" onclick="toggleBomFault('siedzenie')">Symuluj brak: Siedzenie</button>
+              <button type="button" class="btn" onclick="toggleBomFault(null)">Wyczyść</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <div class="coord-label">Drzewo struktury wyrobu · Przykład „Krzesło”</div>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">Kliknij dowolny element na schemacie, aby sprawdzić jego poziom, krotność oraz czas realizacji.</p>
+            </div>
+            <span class="badge">Wspólny element: Poprzeczka</span>
+          </div>
+          <div class="observation-well bom-tree-wrap">
+            <svg id="bom-tree-svg" class="bom-svg" viewBox="0 0 700 330" role="img" aria-label="Drzewo struktury produktu Krzesło z podziałem na poziomy 0, 1 i 2">
+              <!-- Edges -->
+              <path id="edge-krzeslo-oparcie" class="bom-edge" d="M 350 62 L 350 92 L 130 92 L 130 120" />
+              <path id="edge-krzeslo-siedzenie" class="bom-edge" d="M 350 62 L 350 120" />
+              <path id="edge-krzeslo-nogi_przod" class="bom-edge" d="M 350 62 L 350 92 L 560 92 L 560 120" />
+
+              <path id="edge-oparcie-listwy" class="bom-edge" d="M 130 176 L 130 206 L 75 206 L 75 240" />
+              <path id="edge-oparcie-nogi_tylne" class="bom-edge" d="M 130 176 L 130 206 L 205 206 L 205 240" />
+              <path id="edge-oparcie-poprzeczka_a" class="bom-edge" d="M 130 176 L 130 206 L 340 206 L 340 240" />
+
+              <path id="edge-nogi_przod-nogi_przednie" class="bom-edge" d="M 560 176 L 560 206 L 490 206 L 490 240" />
+              <path id="edge-nogi_przod-poprzeczka_b" class="bom-edge" d="M 560 176 L 560 206 L 620 206 L 620 240" />
+
+              <!-- Level guidelines -->
+              <text x="12" y="42" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">POZIOM 0</text>
+              <text x="12" y="152" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">POZIOM 1</text>
+              <text x="12" y="272" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">POZIOM 2</text>
+
+              <!-- Node: Krzesło (L0) -->
+              <g class="bom-node-group selected" id="node-krzeslo" onclick="selectBomNode('krzeslo')" tabindex="0" role="button" aria-label="Krzesło, poziom 0">
+                <rect class="bom-node-rect" x="275" y="14" width="150" height="48" rx="4" />
+                <text x="350" y="34" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="14" font-weight="600">Krzesło</text>
+                <text x="350" y="51" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">czas: 1 tydz.</text>
+              </g>
+
+              <!-- Level 1 Nodes -->
+              <g class="bom-node-group" id="node-oparcie" onclick="selectBomNode('oparcie')" tabindex="0" role="button" aria-label="Oparcie, poziom 1">
+                <rect class="bom-node-rect" x="60" y="120" width="140" height="56" rx="4" />
+                <text x="130" y="141" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Oparcie (1 szt.)</text>
+                <text x="130" y="160" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">czas: 1 tydz.</text>
+              </g>
+
+              <g class="bom-node-group" id="node-siedzenie" onclick="selectBomNode('siedzenie')" tabindex="0" role="button" aria-label="Siedzenie, poziom 1">
+                <rect class="bom-node-rect" x="280" y="120" width="140" height="56" rx="4" />
+                <text x="350" y="141" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Siedzenie (1 szt.)</text>
+                <text x="350" y="160" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">czas: 2 tyg.</text>
+              </g>
+
+              <g class="bom-node-group" id="node-nogi_przod" onclick="selectBomNode('nogi_przod')" tabindex="0" role="button" aria-label="Zespół nóg przednich, poziom 1">
+                <rect class="bom-node-rect" x="485" y="120" width="150" height="56" rx="4" />
+                <text x="560" y="141" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Nogi przód (1 kpl.)</text>
+                <text x="560" y="160" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">czas: 1 tydz.</text>
+              </g>
+
+              <!-- Level 2 Nodes -->
+              <g class="bom-node-group" id="node-listwy" onclick="selectBomNode('listwy')" tabindex="0" role="button" aria-label="Listwy oparcia, poziom 2">
+                <rect class="bom-node-rect" x="15" y="240" width="120" height="56" rx="4" />
+                <text x="75" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Listwy oparcia</text>
+                <text x="75" y="280" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">czas: 2 tyg.</text>
+              </g>
+
+              <g class="bom-node-group" id="node-nogi_tylne" onclick="selectBomNode('nogi_tylne')" tabindex="0" role="button" aria-label="Nogi tylne, poziom 2">
+                <rect class="bom-node-rect" x="145" y="240" width="120" height="56" rx="4" />
+                <text x="205" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Nogi tylne</text>
+                <text x="205" y="280" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">czas: 2 tyg.</text>
+              </g>
+
+              <g class="bom-node-group shared" id="node-poprzeczka_a" onclick="selectBomNode('poprzeczka')" tabindex="0" role="button" aria-label="Poprzeczka pod oparciem, wspólny element poziomu 2">
+                <rect class="bom-node-rect" x="280" y="240" width="120" height="56" rx="4" />
+                <text x="340" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Poprzeczka *</text>
+                <text x="340" y="280" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">czas: 2 tyg.</text>
+              </g>
+
+              <g class="bom-node-group" id="node-nogi_przednie" onclick="selectBomNode('nogi_przednie')" tabindex="0" role="button" aria-label="Nogi przednie, poziom 2">
+                <rect class="bom-node-rect" x="430" y="240" width="120" height="56" rx="4" />
+                <text x="490" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Nogi przednie</text>
+                <text x="490" y="280" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">czas: 2 tyg.</text>
+              </g>
+
+              <g class="bom-node-group shared" id="node-poprzeczka_b" onclick="selectBomNode('poprzeczka')" tabindex="0" role="button" aria-label="Poprzeczka w nogach przednich, wspólny element poziomu 2">
+                <rect class="bom-node-rect" x="560" y="240" width="120" height="56" rx="4" />
+                <text x="620" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Poprzeczka *</text>
+                <text x="620" y="280" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">czas: 2 tyg.</text>
+              </g>
+            </svg>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: var(--space-sm); margin-bottom: 0;">
+            <strong style="color: var(--tertiary);">Zasada agregacji wspólnych elementów (*):</strong> Gdy ten sam element (tutaj <em>Poprzeczka</em>) zasila dwie różne gałęzie drzewa BOM, jego zapotrzebowanie brutto w każdym tygodniu jest sumą planowanych zleceń z obu podzespołów nadrzędnych.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3 -->
+    <section id="rozdzial-3" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział III · Planowanie wsteczne</div>
+        <h2>Rozbiór listy materiałowej cofa harmonogram od daty gotowości <em>wstecz</em></h2>
+      </div>
+
+      <p>
+        Drugi filar procedury MRP — obok samej listy materiałowej — stanowi <strong>planowanie wsteczne</strong> (<em>backward scheduling</em>). Zamiast zaczynać od surowców i szacować, kiedy produkt będzie gotowy, wychodzimy od zaplanowanego terminu ukończenia wyrobu poziomu 0 (np. końca 5. tygodnia) i cofamy się na osi czasu o czasy realizacji (<em>lead time</em>) poszczególnych operacji montażowych i dostaw komponentów. Dzięki temu zlecenia nie pojawiają się ani za późno, ani zbyt wcześnie, co chroni magazyn przed zamrażaniem kapitału i nie przeciąża systemu produkcyjnego.
+      </p>
+
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Oś czasu · Rozbiór BOM wyrobu „Krzesło”</div>
+            <h3 style="margin-top: var(--space-xs);">Krokowe cofanie terminów i wrażliwość na czas realizacji</h3>
+          </div>
+          <div class="control-row">
+            <div class="btn-row" role="group" aria-label="Etapy planowania wstecznego">
+              <button type="button" class="btn btn-seg" id="btn-gantt-1" onclick="setGanttStep(1)">Krok 1: Poziom 0</button>
+              <button type="button" class="btn btn-seg" id="btn-gantt-2" onclick="setGanttStep(2)">Krok 2: Poziom 1</button>
+              <button type="button" class="btn btn-seg active" id="btn-gantt-3" onclick="setGanttStep(3)">Krok 3: Pełny rozbiór</button>
+            </div>
+            <div class="field" style="min-width: 210px;">
+              <label for="siedzenie-lt">Czas realizacji: Siedzenie (<span id="siedzenie-lt-val">2</span> tyg.)</label>
+              <input type="range" id="siedzenie-lt" min="1" max="4" step="1" value="2" oninput="updateSiedzenieLt(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="observation-well" style="overflow-x: auto;">
+          <table class="gantt-table" aria-label="Harmonogram planowania wstecznego dla wyrobu Krzesło">
+            <thead>
+              <tr>
+                <th>Element (Poziom BOM)</th>
+                <th>Tydz. 0 (przed horyzontem)</th>
+                <th>Tydzień 1</th>
+                <th>Tydzień 2</th>
+                <th>Tydzień 3</th>
+                <th>Tydzień 4</th>
+                <th>Tydzień 5 (Finał)</th>
+              </tr>
+            </thead>
+            <tbody id="gantt-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p id="gantt-note" style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-md); margin-bottom: 0;" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 4 -->
+    <section id="rozdzial-4" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział IV · Anatomia obliczeń MRP</div>
+        <h2>Sześć wierszy tabeli i precyzyjna kolejność <em>wyliczania</em> potrzeb</h2>
+      </div>
+
+      <p>
+        Tabela MRP jest jak ciąg klatek filmowych rejestrujących przepływ zapasów z tygodnia na tydzień. Wiersze mają ugruntowany układ prezentacyjny, ale <strong>nie liczy się ich mechanicznie od góry do dołu</strong>: stan końcowy zapasów wyznacza się dopiero po ustaleniu planowanych dostaw, a planowane zamówienia wpisuje się przez przesunięcie wstecz o <em>lead time</em>. Poniżej zestawiono definicje oraz równania definiujące każdy okres $t$.
+      </p>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="coord-label">1. Zapotrzebowanie brutto ($ZB_t$)</div>
+          <p style="font-size: 0.93rem; color: var(--on-surface-variant);">
+            Łączna liczba sztuk komponentu potrzebna w okresie $t$, wynikająca z planu elementu nadrzędnego i BOM — przed uwzględnieniem zapasów własnych oraz dostaw w drodze.
+          </p>
+          <div class="formula-math">$$ZB_t = \sum_{p \in \text{nadrzędne}} k_p \cdot PO^{(p)}_t$$</div>
+        </div>
+
+        <div class="formula-card">
+          <div class="coord-label">2. Zapotrzebowanie netto ($ZN_t$)</div>
+          <p style="font-size: 0.93rem; color: var(--on-surface-variant);">
+            Rzeczywisty niedobór w okresie $t$ po odjęciu zapasu z poprzedniego okresu ($EI_{t-1}$) i uzgodnionych dostaw ($SR_t$). Jeśli wynik jest $\le 0$, nie zamawiamy ($ZN_t = 0$).
+          </p>
+          <div class="formula-math">$$ZN_t = \max\left(0,\; ZB_t - EI_{t-1} - SR_t\right)$$</div>
+        </div>
+
+        <div class="formula-card">
+          <div class="coord-label">3. Planowane dostawy ($PD_t$) i zapas ($EI_t$)</div>
+          <p style="font-size: 0.93rem; color: var(--on-surface-variant);">
+            Gdy $ZN_t > 0$, dostawa musi spełnić minimum logistyczne ($MOQ$). Nadwyżka ponad $ZN_t$ zasila stan końcowy zapasów ($EI_t$) i przechodzi do okresu $t+1$.
+          </p>
+          <div class="formula-math">$$PD_t = \begin{cases} \max(ZN_t,\, MOQ) & ZN_t > 0 \\ 0 & ZN_t = 0 \end{cases} \quad EI_t = EI_{t-1} + SR_t + PD_t - ZB_t$$</div>
+        </div>
+
+        <div class="formula-card">
+          <div class="coord-label">4. Planowane zamówienia ($PO_t$)</div>
+          <p style="font-size: 0.93rem; color: var(--on-surface-variant);">
+            Moment faktycznego złożenia zamówienia lub uruchomienia zlecenia, cofnięty na osi czasu o czas realizacji (<em>lead time</em>, $L$).
+          </p>
+          <div class="formula-math">$$PO_t = PD_{t + L}$$</div>
+        </div>
+      </div>
+
+      <!-- Guided Step-Through -->
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Analiza krok po kroku · Przykład dydaktyczny z minimum logistycznym</div>
+            <h3 style="margin-top: var(--space-xs);">Prześledź obliczenia tydzień po tygodniu (L = 2 tyg., Min. zamówienie = 500 szt.)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-walk-prev" onclick="stepWalkthrough(-1)">Poprzedni tydzień</button>
+            <span class="badge badge-brass" id="walk-step-badge">Tydzień 1 / 6</span>
+            <button type="button" class="btn btn-primary" id="btn-walk-next" onclick="stepWalkthrough(1)">Następny tydzień</button>
+          </div>
+        </div>
+
+        <div class="mrp-scroll">
+          <table class="mrp-table" aria-label="Tabela MRP do prześledzenia krok po kroku">
+            <thead>
+              <tr>
+                <th>Pozycja tabeli MRP</th>
+                <th>Stan pocz. (0)</th>
+                <th id="wt-h-1">Tydz. 1</th>
+                <th id="wt-h-2">Tydz. 2</th>
+                <th id="wt-h-3">Tydz. 3</th>
+                <th id="wt-h-4">Tydz. 4</th>
+                <th id="wt-h-5">Tydz. 5</th>
+                <th id="wt-h-6">Tydz. 6</th>
+              </tr>
+            </thead>
+            <tbody id="walkthrough-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="walkthrough-explain" class="observation-well" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 5 -->
+    <section id="rozdzial-5" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział V · Laboratorium MRP</div>
+        <h2>Interaktywny symulator łańcucha zapotrzebowania i <em>czasu realizacji</em></h2>
+      </div>
+
+      <p>
+        Wybierz jeden z gotowych scenariuszy albo wprowadź własne dane do tabeli poniżej. Zobaczysz, jak planowane zamówienia poziomu wyższego stają się zapotrzebowaniem brutto poziomu niższego, kiedy aktywuje się minimum logistyczne dostawcy oraz w jakich sytuacjach długi <em>lead time</em> wymusza złożenie zamówienia wyprzedzającego przed pierwszym tygodniem horyzontu. Kliknij dowolną wyliczoną komórkę, aby podejrzeć jej dokładny wzór.
+      </p>
+
+      <div class="panel workbench-wrap">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-lg);">
+          <div class="btn-row" role="group" aria-label="Wybór scenariusza MRP">
+            <button type="button" class="btn btn-seg active" id="btn-scen-poprzeczka" onclick="loadScenario('poprzeczka')">Scenariusz A: Wspólna Poprzeczka (Krzesło)</button>
+            <button type="button" class="btn btn-seg" id="btn-scen-bc" onclick="loadScenario('bc')">Scenariusz B: Część B → Część C (MOQ 500)</button>
+            <button type="button" class="btn btn-seg" id="btn-scen-custom" onclick="loadScenario('custom')">Scenariusz C: Własna edycja</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="exportMrpCsv(this)">Eksportuj CSV</button>
+            <button type="button" class="btn" id="btn-reset-lab" onclick="resetLab(this)">Przywróć domyślne</button>
+          </div>
+        </div>
+
+        <!-- Parametry Poziomu 2 (sterowane bezpośrednio) -->
+        <div class="control-row" style="margin-bottom: var(--space-lg); padding-bottom: var(--space-md); border-bottom: var(--hairline);">
+          <div class="field">
+            <label for="lab-init-stock">Zapas początkowy (EI₀)</label>
+            <input type="number" class="input-box" id="lab-init-stock" min="0" max="20000" step="10" value="0" oninput="onLabParamChange()">
+          </div>
+          <div class="field">
+            <label for="lab-lead-time">Czas realizacji L (tyg.)</label>
+            <select class="input-box" id="lab-lead-time" onchange="onLabParamChange()">
+              <option value="0">0 tygodni (od ręki)</option>
+              <option value="1">1 tydzień</option>
+              <option value="2" selected>2 tygodnie</option>
+              <option value="3">3 tygodnie</option>
+              <option value="4">4 tygodnie</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lab-moq">Minimum logistyczne (MOQ)</label>
+            <input type="number" class="input-box" id="lab-moq" min="1" max="10000" step="50" value="500" oninput="onLabParamChange()">
+          </div>
+          <div class="field" id="lab-mult-wrap">
+            <label for="lab-multiplier">Krotność z BOM (szt. na podzespół)</label>
+            <select class="input-box" id="lab-multiplier" onchange="onLabParamChange()">
+              <option value="1" selected>1× (1 szt. na element nadrzędny)</option>
+              <option value="2">2× (2 szt. na element nadrzędny)</option>
+              <option value="3">3× (3 szt. na element nadrzędny)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabela źródłowa poziomu nadrzędnego -->
+        <div id="parent-stream-box" style="margin-bottom: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <div class="coord-label" id="parent-stream-title">Poziom nadrzędny — źródło zapotrzebowania brutto</div>
+            <span class="badge badge-mint" id="parent-stream-badge">Edytowalne strumienie nadrzędne</span>
+          </div>
+          <div class="mrp-scroll">
+            <table class="mrp-table" id="parent-table" aria-label="Tabela zapotrzebowania ze strumieni nadrzędnych">
+              <!-- Populated by JS -->
+            </table>
+          </div>
+        </div>
+
+        <!-- Główna tabela MRP poziomu docelowego -->
+        <div style="margin-bottom: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <div class="coord-label" id="target-mrp-title">Docelowy moduł MRP (kliknij dowolną komórkę wyniku, aby zobaczyć działanie)</div>
+            <span class="badge badge-brass" id="target-mrp-warning">Horyzont 6-tygodniowy</span>
+          </div>
+          <div class="mrp-scroll">
+            <table class="mrp-table" id="lab-mrp-table" aria-label="Interaktywna tabela obliczeń MRP">
+              <!-- Populated by JS -->
+            </table>
+          </div>
+        </div>
+
+        <!-- Inspektor + Wykres -->
+        <div class="workbench-meta-grid">
+          <div class="observation-well">
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Wykres przepływu: Zapotrzebowanie vs. Zapas końcowy i Zamówienia</div>
+            <div class="chart-container">
+              <canvas id="mrp-chart" aria-label="Wykres słupkowo-liniowy zapotrzebowania brutto, stanu zapasów i planowanych zamówień"></canvas>
+            </div>
+          </div>
+
+          <div class="observation-well" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);">
+            <div>
+              <div class="coord-label">Inspektor formuły komórki</div>
+              <div id="lab-cell-inspector" style="margin-top: var(--space-sm);" aria-live="polite">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+            <div id="lab-summary-kpis" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--hairline);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 6 -->
+    <section id="rozdzial-6" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział VI · Warunki wdrożenia i weryfikacja wiedzy</div>
+        <h2>Nawet najlepszy algorytm zawiedzie bez <em>dyscypliny</em> organizacyjnej</h2>
+      </div>
+
+      <div class="split-editorial">
+        <div class="panel-low">
+          <div class="coord-label">Zalety wdrożenia MRP</div>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); color: var(--on-surface-variant);">
+            <li><strong style="color: var(--on-surface);">Synchronizacja z planem nadrzędnym:</strong> wyznacza dokładne momenty i wielkości zamówień na wszystkie elementy składowe.</li>
+            <li><strong style="color: var(--on-surface);">Widoczność zakłóceń:</strong> pozwala śledzić zamówienia na niższych poziomach i od razu ocenić, jak opóźnienie dostawy wpłynie na termin produktu gotowego.</li>
+            <li><strong style="color: var(--on-surface);">Wsparcie budżetowania i pracy:</strong> dostarcza działom zakupów i produkcji twardych danych do planowania obciążenia stanowisk i przepływów finansowych.</li>
+          </ul>
+        </div>
+
+        <div class="panel-low">
+          <div class="coord-label">Warunki poprawnego działania</div>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); color: var(--on-surface-variant);">
+            <li><strong style="color: var(--on-surface);">Aktualna lista materiałowa (BOM):</strong> każda zmiana konstrukcyjna musi być natychmiast odzwierciedlona w drzewie produktu.</li>
+            <li><strong style="color: var(--on-surface);">Wiarygodne stany i czasy realizacji:</strong> błędny stan magazynowy z okresu $t-1$ zniekształca całe zapotrzebowanie netto w dół struktury.</li>
+            <li><strong style="color: var(--on-surface);">Dyscyplina organizacyjna:</strong> wszyscy użytkownicy muszą rozumieć logikę systemu i bezwzględnie stosować się do ustalonych procedur ewidencji ruchów magazynowych.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3 Zadania Weryfikacyjne -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm);">
+        <div>
+          <div class="coord-label">Sprawdź zrozumienie metody</div>
+          <h3 style="margin-top: var(--space-xs);">Trzy zadania obliczeniowe z natychmiastową informacją zwrotną</h3>
+        </div>
+        <span class="badge badge-mint" id="quiz-progress-badge">Ukończono: 0 / 3</span>
+      </div>
+
+      <div class="card-grid">
+        <!-- Zadanie 1 -->
+        <article class="quiz-card">
+          <div class="coord-label">Zadanie 1 · Zapotrzebowanie netto i minimum</div>
+          <p style="font-size: 0.95rem;">
+            W tygodniu 3 zapotrzebowanie brutto wynosi <strong>620 szt.</strong>, stan końcowy zapasów z tygodnia 2 to <strong>180 szt.</strong>, a uzgodniona dostawa na tydzień 3 wynosi <strong>100 szt.</strong> Minimum logistyczne dostawcy to <strong>500 szt.</strong> Ile wyniesie <em>stan końcowy zapasów</em> na koniec tygodnia 3?
+          </p>
+          <div class="control-row">
+            <div class="field" style="flex: 1;">
+              <label for="quiz-ans-1">Twój wynik (szt.)</label>
+              <input type="number" class="input-box" id="quiz-ans-1" min="0" step="1">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkQuiz(1)">Sprawdź wynik</button>
+          </div>
+          <div id="quiz-fb-1" class="quiz-feedback" aria-live="polite"></div>
+        </article>
+
+        <!-- Zadanie 2 -->
+        <article class="quiz-card">
+          <div class="coord-label">Zadanie 2 · Wspólny komponent z BOM</div>
+          <p style="font-size: 0.95rem;">
+            Śruba montażowa wchodzi po <strong>2 sztuki</strong> w skład modułu X oraz po <strong>3 sztuki</strong> w skład modułu Y. W tygodniu 4 planowane zamówienia na moduł X wynoszą <strong>150 szt.</strong>, a na moduł Y wynoszą <strong>100 szt.</strong> Ile wynosi zapotrzebowanie brutto na śrubę w tygodniu 4?
+          </p>
+          <div class="control-row">
+            <div class="field" style="flex: 1;">
+              <label for="quiz-ans-2">Twój wynik (szt.)</label>
+              <input type="number" class="input-box" id="quiz-ans-2" min="0" step="1">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkQuiz(2)">Sprawdź wynik</button>
+          </div>
+          <div id="quiz-fb-2" class="quiz-feedback" aria-live="polite"></div>
+        </article>
+
+        <!-- Zadanie 3 -->
+        <article class="quiz-card">
+          <div class="coord-label">Zadanie 3 · Przesunięcie o Lead Time</div>
+          <p style="font-size: 0.95rem;">
+            Planowana dostawa części D o wielkości <strong>5000 szt.</strong> musi znaleźć się w magazynie na tydzień <strong>5</strong>. Czas realizacji zamówienia u dostawcy wynosi <strong>4 tygodnie</strong>. W którym tygodniu należy złożyć planowane zamówienie?
+          </p>
+          <div class="control-row">
+            <div class="field" style="flex: 1;">
+              <label for="quiz-ans-3">Numer tygodnia</label>
+              <input type="number" class="input-box" id="quiz-ans-3" min="0" max="10" step="1">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkQuiz(3)">Sprawdź wynik</button>
+          </div>
+          <div id="quiz-fb-3" class="quiz-feedback" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    <p style="max-width: none; margin: 0;">
+      Opracowanie dydaktyczne z zakresu podstaw logistyki produkcji, struktury wyrobu (BOM) oraz planowania potrzeb materiałowych (MRP). Wszystkie obliczenia w symulatorze wykonywane są deterministycznie w czasie rzeczywistym zgodnie ze standardowymi równaniami bilansu zapasów.
+    </p>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       STATE & DATA DEFINITIONS (Backticks used for all string literals)
+       ========================================================================= */
+    const IND_MODES = {
+      mts: {
+        title: `Wytwarzanie do magazynu (Make-to-Stock)`,
+        splitIndex: 4,
+        stockLabel: `Zapas wyrobów gotowych`,
+        leadLabel: `Natychmiastowa (z półki)`,
+        marginLabel: `Standardowa (skala produkcji)`,
+        example: `Standardowa kuchnia lub mebel z marketu budowlanego, sprzedawany w gotowych paczkach.`,
+        logisticsRole: `Produkcja masowa w dużych seriach ułatwia optymalizację kosztów partii. Magazynowanie i dystrybucja dominują w dolnym biegu łańcucha.`
+      },
+      ato: {
+        title: `Montaż lub wykańczanie na zamówienie (Assemble-to-Order)`,
+        splitIndex: 3,
+        stockLabel: `Zapas modułów i podzespołów`,
+        leadLabel: `Krótka (czas montażu końcowego)`,
+        marginLabel: `Umiarkowanie podwyższona`,
+        example: `Samochody dostawcze lub osobowe składane na wspólnej platformie z uniwersalnych silników i konfigurowalnego nadwozia.`,
+        logisticsRole: `Kluczowa rola logistyki w zarządzaniu zapasem podzespołów modułowych oraz sprawnym przepływie w strefie montażu końcowego.`
+      },
+      mto: {
+        title: `Wytwarzanie na zamówienie (Make-to-Order)`,
+        splitIndex: 2,
+        stockLabel: `Zapas podstawowych surowców`,
+        leadLabel: `Wydłużona (produkcja + zaopatrzenie)`,
+        marginLabel: `Wysoka marża indywidualizacji`,
+        example: `Zabudowa meblowa na indywidualny wymiar wykonywana dopiero po potwierdzeniu zlecenia klienta.`,
+        logisticsRole: `Zwiększone wymagania wobec zaopatrzenia i planowania potrzeb materiałowych (MRP): brak zapasu wyrobu gotowego oznacza wysoką wrażliwość na czas dostaw.`
+      },
+      eto: {
+        title: `Projektowanie na zamówienie (Engineer-to-Order)`,
+        splitIndex: 1,
+        stockLabel: `Brak zapasu (zakupy pod projekt)`,
+        leadLabel: `Najdłuższa (projekt + zakupy + produkcja)`,
+        marginLabel: `Najwyższa marża jednostkowa`,
+        example: `Unikatowa linia technologiczna lub indywidualnie projektowana kuchnia ze specjalistycznego studia.`,
+        logisticsRole: `Najwyższe wymagania logistyczne: niestandardowe komponenty sprowadzane z odległych rynków wydłużają cykl i uniemożliwiają prostą optymalizację partii.`
+      }
+    };
+
+    const BOM_NODES = {
+      krzeslo: {
+        name: `Krzesło`,
+        level: 0,
+        leadTime: 1,
+        qtyPerParent: 1,
+        parent: `Produkt końcowy (MPS)`,
+        desc: `Wyrób gotowy poziomu 0. Montaż końcowy trwa 1 tydzień i wymaga kompletu trzech elementów poziomu 1: Oparcia, Siedzenia oraz zespołu Nóg przednich.`
+      },
+      oparcie: {
+        name: `Oparcie`,
+        level: 1,
+        leadTime: 1,
+        qtyPerParent: 1,
+        parent: `Krzesło (poziom 0)`,
+        desc: `Podzespół poziomu 1. Składany przez 1 tydzień z listew oparcia, nóg tylnych oraz poprzeczki.`
+      },
+      siedzenie: {
+        name: `Siedzenie`,
+        level: 1,
+        leadTime: 2,
+        qtyPerParent: 1,
+        parent: `Krzesło (poziom 0)`,
+        desc: `Element poziomu 1 montowany bezpośrednio w krześle. Czas wytworzenia lub dostawy wynosi 2 tygodnie — musi wystartować równolegle z innymi elementami przed montażem końcowym.`
+      },
+      nogi_przod: {
+        name: `Nogi przód (zespół)`,
+        level: 1,
+        leadTime: 1,
+        qtyPerParent: 1,
+        parent: `Krzesło (poziom 0)`,
+        desc: `Podzespół poziomu 1 łączący nogi przednie z poprzeczką w cyklu 1-tygodniowym.`
+      },
+      listwy: {
+        name: `Listwy oparcia`,
+        level: 2,
+        leadTime: 2,
+        qtyPerParent: 1,
+        parent: `Oparcie (poziom 1)`,
+        desc: `Komponent poziomu 2 o 2-tygodniowym czasie realizacji. Musi być gotowy przed rozpoczęciem montażu Oparcia.`
+      },
+      nogi_tylne: {
+        name: `Nogi tylne`,
+        level: 2,
+        leadTime: 2,
+        qtyPerParent: 1,
+        parent: `Oparcie (poziom 1)`,
+        desc: `Komponent poziomu 2 wchodzący w skład Oparcia. Czas realizacji: 2 tygodnie.`
+      },
+      nogi_przednie: {
+        name: `Nogi przednie`,
+        level: 2,
+        leadTime: 2,
+        qtyPerParent: 1,
+        parent: `Nogi przód (poziom 1)`,
+        desc: `Komponent poziomu 2 wchodzący w skład zespołu Nóg przednich. Czas realizacji: 2 tygodnie.`
+      },
+      poprzeczka: {
+        name: `Poprzeczka (element wspólny)`,
+        level: 2,
+        leadTime: 2,
+        qtyPerParent: `1 w Oparciu + 1 w Nogach przód`,
+        parent: `Oparcie oraz Nogi przód (poziom 1)`,
+        desc: `Kluczowy przypadek w metodzie MRP: ten sam komponent występuje w dwóch gałęziach drzewa BOM. Zapotrzebowanie brutto oblicza się jako sumę planowanych zamówień z Oparcia i zespołu Nóg przednich w każdym tygodniu.`
+      }
+    };
+
+    const WALKTHROUGH_DATA = {
+      leadTime: 2,
+      moq: 500,
+      initStock: 100,
+      gross: [200, 350, 400, 150, 500, 300],
+      sched: [0, 300, 0, 0, 0, 0]
+    };
+
+    const SCENARIOS = {
+      poprzeczka: {
+        mode: `dual-parent`,
+        parentTitle: `Poziom 1: Planowane zamówienia dla Oparcia i Nóg przednich → suma ZB dla Poprzeczki`,
+        parentBadge: `Agregacja dwóch gałęzi BOM`,
+        targetTitle: `Poziom 2: Poprzeczka — tabela MRP (kliknij komórkę, aby zobaczyć wyliczenie)`,
+        branchAName: `Zapotrzebowanie z Oparcia (PO₁)`,
+        branchBName: `Zapotrzebowanie z Nóg przód (PO₂)`,
+        branchA: [0, 0, 1000, 0, 1000, 0],
+        branchB: [0, 0, 250, 400, 300, 0],
+        initStock: 0,
+        leadTime: 2,
+        moq: 500,
+        multiplier: 1,
+        sched: [0, 0, 0, 0, 0, 0]
+      },
+      bc: {
+        mode: `chain`,
+        parentTitle: `Poziom 1: Część B (czas realizacji = 1 tydz., min. zamówienie = 1 szt.)`,
+        parentBadge: `Kaskada B → C`,
+        targetTitle: `Poziom 2: Część C — tabela MRP (L = 3 tyg., min. zamówienie = 500 szt.)`,
+        parentGross: [0, 250, 300, 300, 300, 200],
+        parentLeadTime: 1,
+        parentMoq: 1,
+        parentInitStock: 0,
+        initStock: 0,
+        leadTime: 3,
+        moq: 500,
+        multiplier: 1,
+        sched: [0, 400, 500, 0, 0, 0]
+      },
+      custom: {
+        mode: `direct`,
+        parentTitle: `Bezpośrednie zapotrzebowanie brutto (tryb własny)`,
+        parentBadge: `Pełna edycja użytkownika`,
+        targetTitle: `Własny komponent — tabela MRP`,
+        gross: [150, 400, 250, 600, 300, 450],
+        initStock: 200,
+        leadTime: 2,
+        moq: 400,
+        multiplier: 1,
+        sched: [0, 200, 0, 0, 0, 0]
+      }
+    };
+
+    const QUIZ_SOLUTIONS = {
+      1: {
+        answer: 160,
+        okText: `Poprawnie! Zapotrzebowanie netto wynosi ZN₃ = 620 − 180 − 100 = 340 szt. Ponieważ 340 > 0 oraz MOQ = 500 szt., planowana dostawa PD₃ = 500 szt. Stan końcowy to EI₃ = 180 + 100 + 500 − 620 = 160 szt.`,
+        errText: `Sprawdź rachunek krok po kroku: najpierw ZN₃ = max(0, 620 − 180 − 100) = 340 szt. Ponieważ obowiązuje minimum logistyczne 500 szt., dostarczamy PD₃ = 500 szt. Nadwyżka ponad zapotrzebowanie netto zostaje w magazynie: EI₃ = 500 − 340 = 160 szt.`
+      },
+      2: {
+        answer: 600,
+        okText: `Znakomicie! Zapotrzebowanie brutto na wspólny element sumuje się z obu gałęzi z uwzględnieniem krotności BOM: ZB₄ = (2 × 150) + (3 × 100) = 300 + 300 = 600 szt.`,
+        errText: `Pamiętaj o krotności z listy materiałowej i sumowaniu gałęzi: 2 śruby × 150 modułów X = 300 szt., oraz 3 śruby × 100 modułów Y = 300 szt. Razem ZB₄ = 600 szt.`
+      },
+      3: {
+        answer: 1,
+        okText: `Zgadza się! Planowane zamówienie wyznaczamy przez cofnięcie o czas realizacji: t − L = 5 − 4 = 1. Zamówienie musi zostać złożone w 1. tygodniu.`,
+        errText: `Zastosuj planowanie wsteczne: od tygodnia planowanej dostawy (5) odejmij czas realizacji (4 tygodnie). Zamówienie przypada na tydzień 5 − 4 = 1.`
+      }
+    };
+
+    let appState = {
+      indMode: `mts`,
+      bomNode: `krzeslo`,
+      bomFault: null,
+      ganttStep: 3,
+      siedzenieLt: 2,
+      walkWeek: 1,
+      scenarioKey: `poprzeczka`,
+      labParams: null,
+      selectedCell: { row: `net`, week: 3 },
+      quizSolved: { 1: false, 2: false, 3: false }
+    };
+
+    let mrpChartInstance = null;
+
+    /* =========================================================================
+       CORE MRP ENGINE (Pure deterministic logic)
+       ========================================================================= */
+    function computeMrp(grossArr, schedArr, initStock, leadTime, moq) {
+      const n = grossArr.length;
+      const net = [];
+      const plannedRec = [];
+      const endInv = [];
+      const plannedOrd = new Array(n).fill(0);
+      const earlyOrders = []; // orders falling at t <= 0 (week index <= 0)
+
+      let prevInv = Math.max(0, Number(initStock) || 0);
+      const L = Math.max(0, Math.min(4, Math.round(Number(leadTime) || 0)));
+      const minQty = Math.max(1, Math.round(Number(moq) || 1));
+
+      for (let i = 0; i < n; i++) {
+        const zb = Math.max(0, Number(grossArr[i]) || 0);
+        const sr = Math.max(0, Number(schedArr[i]) || 0);
+        const rawNet = zb - prevInv - sr;
+        const zn = rawNet > 0 ? rawNet : 0;
+        const pd = zn > 0 ? Math.max(zn, minQty) : 0;
+        const ei = prevInv + sr + pd - zb;
+
+        net.push(zn);
+        plannedRec.push(pd);
+        endInv.push(ei);
+
+        if (pd > 0) {
+          const orderIdx = i - L;
+          if (orderIdx >= 0) {
+            plannedOrd[orderIdx] += pd;
+          } else {
+            earlyOrders.push({ week: orderIdx + 1, qty: pd, dueWeek: i + 1 });
+          }
+        }
+        prevInv = ei;
+      }
+
+      const earlyTotal = earlyOrders.reduce((acc, item) => acc + item.qty, 0);
+
+      return {
+        gross: grossArr.slice(),
+        sched: schedArr.slice(),
+        initStock: Math.max(0, Number(initStock) || 0),
+        leadTime: L,
+        moq: minQty,
+        net: net,
+        plannedRec: plannedRec,
+        endInv: endInv,
+        plannedOrd: plannedOrd,
+        earlyOrders: earlyOrders,
+        earlyTotal: earlyTotal
+      };
+    }
+
+    /* =========================================================================
+       STATE PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore storage error gracefully
+      }
+    }
+
+    function applySavedState(saved) {
+      if (saved.indMode && IND_MODES[saved.indMode]) appState.indMode = saved.indMode;
+      if (saved.bomNode && BOM_NODES[saved.bomNode]) appState.bomNode = saved.bomNode;
+      if (saved.bomFault === null || BOM_NODES[saved.bomFault]) appState.bomFault = saved.bomFault;
+      if (typeof saved.ganttStep === `number`) appState.ganttStep = saved.ganttStep;
+      if (typeof saved.siedzenieLt === `number`) appState.siedzenieLt = saved.siedzenieLt;
+      if (typeof saved.walkWeek === `number`) appState.walkWeek = saved.walkWeek;
+      if (saved.scenarioKey && SCENARIOS[saved.scenarioKey]) appState.scenarioKey = saved.scenarioKey;
+      if (saved.labParams && typeof saved.labParams === `object`) appState.labParams = saved.labParams;
+      if (saved.selectedCell && typeof saved.selectedCell === `object`) appState.selectedCell = saved.selectedCell;
+      if (saved.quizSolved && typeof saved.quizSolved === `object`) appState.quizSolved = saved.quizSolved;
+    }
+
+    /* =========================================================================
+       CHAPTER 1: DECOUPLING POINT EXPLORER
+       ========================================================================= */
+    function selectIndividualization(mode) {
+      if (!IND_MODES[mode]) return;
+      appState.indMode = mode;
+
+      [`mts`, `ato`, `mto`, `eto`].forEach(k => {
+        const btn = document.getElementById(`btn-ind-` + k);
+        if (btn) btn.classList.toggle(`active`, k === mode);
+      });
+
+      const data = IND_MODES[mode];
+      const svg = document.getElementById(`decoupling-svg`);
+      const info = document.getElementById(`decoupling-info`);
+      if (!svg || !info) return;
+
+      const stages = [
+        { label: `Projektowanie`, sub: `specyfikacja` },
+        { label: `Zaopatrzenie`, sub: `górny bieg` },
+        { label: `Produkcja`, sub: `wytwarzanie części` },
+        { label: `Montaż`, sub: `konfiguracja` },
+        { label: `Magazyn / Dystrybucja`, sub: `dolny bieg` }
+      ];
+
+      let svgHtml = ``;
+      const boxW = 148;
+      const gap = 20;
+      const startX = 20;
+
+      // Upstream / Downstream labels
+      const splitX = startX + data.splitIndex * (boxW + gap) - gap / 2;
+      svgHtml += `<line x1="${splitX}" y1="12" x2="${splitX}" y2="156" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" />`;
+      svgHtml += `<rect x="${Math.max(12, splitX - 92)}" y="4" width="184" height="22" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1" />`;
+      svgHtml += `<text x="${splitX}" y="19" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" font-weight="600">PUNKT INDYWIDUALIZACJI</text>`;
+
+      stages.forEach((st, idx) => {
+        const x = startX + idx * (boxW + gap);
+        const isForecast = idx < data.splitIndex;
+        const fill = isForecast ? `var(--surface-container)` : `var(--brass-tint)`;
+        const stroke = isForecast ? `var(--tertiary)` : `var(--primary)`;
+        const tag = isForecast ? `OPARTE NA PROGNOZIE` : `POD ZAMÓWIENIE KLIENTA`;
+        const tagColor = isForecast ? `var(--tertiary)` : `var(--primary)`;
+
+        svgHtml += `
+          <g>
+            <rect x="${x}" y="42" width="${boxW}" height="76" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+            <text x="${x + boxW / 2}" y="70" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">${st.label}</text>
+            <text x="${x + boxW / 2}" y="89" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">${st.sub}</text>
+            <text x="${x + boxW / 2}" y="138" text-anchor="middle" fill="${tagColor}" font-family="var(--font-label)" font-size="9">${tag}</text>
+          </g>
+        `;
+        if (idx < stages.length - 1) {
+          const ax = x + boxW + 2;
+          svgHtml += `<path d="M ${ax} 80 L ${ax + gap - 6} 80 M ${ax + gap - 10} 75 L ${ax + gap - 5} 80 L ${ax + gap - 10} 85" stroke="var(--secondary)" stroke-width="1.5" fill="none" />`;
+        }
+      });
+
+      svg.innerHTML = svgHtml;
+
+      info.innerHTML = `
+        <div class="stat-tile">
+          <div class="coord-label">Miejsce zapasu buforowego</div>
+          <div class="stat-tile-value">${data.stockLabel}</div>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${data.logisticsRole}</p>
+        </div>
+        <div class="stat-tile">
+          <div class="coord-label">Czas reakcji dla klienta</div>
+          <div class="stat-tile-value" style="color: var(--tertiary);">${data.leadLabel}</div>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: var(--space-xs);"><strong>Profil marży:</strong> ${data.marginLabel}</p>
+        </div>
+        <div class="stat-tile">
+          <div class="coord-label">Typowy przykład rynkowy</div>
+          <div class="stat-tile-value" style="font-size: 1.15rem; color: var(--primary);">${data.title}</div>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${data.example}</p>
+        </div>
+      `;
+
+      saveAppState();
+    }
+
+    /* =========================================================================
+       CHAPTER 2: BOM TREE INSPECTOR
+       ========================================================================= */
+    function selectBomNode(nodeId) {
+      if (!BOM_NODES[nodeId]) return;
+      appState.bomNode = nodeId;
+      renderBomInspector();
+      saveAppState();
+    }
+
+    function toggleBomFault(faultId) {
+      appState.bomFault = faultId;
+      renderBomInspector();
+      saveAppState();
+    }
+
+    function renderBomInspector() {
+      const node = BOM_NODES[appState.bomNode] || BOM_NODES.krzeslo;
+      const detail = document.getElementById(`bom-node-detail`);
+      if (!detail) return;
+
+      // Clear all node/edge states
+      document.querySelectorAll(`.bom-node-group`).forEach(el => {
+        el.classList.remove(`selected`, `impacted`);
+      });
+      document.querySelectorAll(`.bom-edge`).forEach(el => {
+        el.classList.remove(`highlighted`, `impacted`);
+      });
+
+      // Highlight selected
+      if (appState.bomNode === `poprzeczka`) {
+        const pa = document.getElementById(`node-poprzeczka_a`);
+        const pb = document.getElementById(`node-poprzeczka_b`);
+        if (pa) pa.classList.add(`selected`);
+        if (pb) pb.classList.add(`selected`);
+        [`edge-oparcie-poprzeczka_a`, `edge-nogi_przod-poprzeczka_b`, `edge-krzeslo-oparcie`, `edge-krzeslo-nogi_przod`].forEach(id => {
+          const e = document.getElementById(id);
+          if (e) e.classList.add(`highlighted`);
+        });
+      } else {
+        const nEl = document.getElementById(`node-` + appState.bomNode);
+        if (nEl) nEl.classList.add(`selected`);
+      }
+
+      // Highlight fault propagation
+      const btnPop = document.getElementById(`btn-fault-poprzeczka`);
+      const btnSie = document.getElementById(`btn-fault-siedzenie`);
+      if (btnPop) btnPop.classList.toggle(`active`, appState.bomFault === `poprzeczka`);
+      if (btnSie) btnSie.classList.toggle(`active`, appState.bomFault === `siedzenie`);
+
+      let faultBanner = ``;
+      if (appState.bomFault === `poprzeczka`) {
+        [`node-poprzeczka_a`, `node-poprzeczka_b`, `node-oparcie`, `node-nogi_przod`, `node-krzeslo`].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`impacted`);
+        });
+        [`edge-oparcie-poprzeczka_a`, `edge-nogi_przod-poprzeczka_b`, `edge-krzeslo-oparcie`, `edge-krzeslo-nogi_przod`].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`impacted`);
+        });
+        faultBanner = `
+          <div class="observation-well" style="margin-top: var(--space-md); border-color: var(--warning);">
+            <div class="badge badge-coral" style="margin-bottom: var(--space-xs);">Alarm łańcucha BOM: Brak Poprzeczki</div>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+              Opóźnienie dostawy <strong>Poprzeczki</strong> blokuje równocześnie montaż <strong>Oparcia</strong> oraz zespołu <strong>Nóg przednich</strong>, uniemożliwiając finalne złożenie wyrobu <strong>Krzesło</strong>.
+            </p>
+          </div>
+        `;
+      } else if (appState.bomFault === `siedzenie`) {
+        [`node-siedzenie`, `node-krzeslo`].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`impacted`);
+        });
+        const e = document.getElementById(`edge-krzeslo-siedzenie`);
+        if (e) e.classList.add(`impacted`);
+        faultBanner = `
+          <div class="observation-well" style="margin-top: var(--space-md); border-color: var(--warning);">
+            <div class="badge badge-coral" style="margin-bottom: var(--space-xs);">Alarm łańcucha BOM: Brak Siedzenia</div>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+              Mimo gotowości Oparcia i Nóg przednich, brak <strong>Siedzenia</strong> na początku tygodnia 5 wstrzymuje montaż końcowy wyrobu <strong>Krzesło</strong>.
+            </p>
+          </div>
+        `;
+      }
+
+      detail.innerHTML = `
+        <h3 style="color: var(--primary);">${node.name}</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-sm) 0;">
+          <span class="badge">Poziom ${node.level}</span>
+          <span class="badge badge-brass">Czas realizacji: ${node.leadTime} tyg.</span>
+        </div>
+        <p style="font-size: 0.93rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+          <strong style="color: var(--on-surface);">Element nadrzędny:</strong> ${node.parent}<br>
+          <strong style="color: var(--on-surface);">Krotność w BOM:</strong> ${node.qtyPerParent}
+        </p>
+        <p style="font-size: 0.94rem;">${node.desc}</p>
+        ${faultBanner}
+      `;
+    }
+
+    /* =========================================================================
+       CHAPTER 3: BACKWARD SCHEDULING GANTT
+       ========================================================================= */
+    function setGanttStep(step) {
+      appState.ganttStep = step;
+      [1, 2, 3].forEach(s => {
+        const b = document.getElementById(`btn-gantt-` + s);
+        if (b) b.classList.toggle(`active`, s === step);
+      });
+      renderGantt();
+      saveAppState();
+    }
+
+    function updateSiedzenieLt(val) {
+      appState.siedzenieLt = Math.max(1, Math.min(4, parseInt(val, 10) || 2));
+      const lbl = document.getElementById(`siedzenie-lt-val`);
+      if (lbl) lbl.textContent = String(appState.siedzenieLt);
+      renderGantt();
+      saveAppState();
+    }
+
+    function renderGantt() {
+      const tbody = document.getElementById(`gantt-body`);
+      const note = document.getElementById(`gantt-note`);
+      const slider = document.getElementById(`siedzenie-lt`);
+      const lbl = document.getElementById(`siedzenie-lt-val`);
+      if (!tbody || !note) return;
+
+      if (slider) slider.value = String(appState.siedzenieLt);
+      if (lbl) lbl.textContent = String(appState.siedzenieLt);
+
+      const sLt = appState.siedzenieLt;
+      // Krzesło finishes end of week 5 (runs week 5)
+      // Level 1 (Oparcie 1w, Nogi przód 1w) finish end of week 4 (run week 4)
+      // Siedzenie finishes end of week 4 -> starts week (5 - sLt), runs sLt weeks ending week 4
+      const siedStart = 5 - sLt; // if sLt=2, runs weeks 3..4; if sLt=4, runs weeks 1..4; if sLt=5 -> week 0
+
+      const rows = [
+        { name: `Krzesło (Poziom 0, 1 tydz.)`, minStep: 1, start: 5, end: 5, cls: `gantt-l0` },
+        { name: `Oparcie (Poziom 1, 1 tydz.)`, minStep: 2, start: 4, end: 4, cls: `gantt-l1` },
+        { name: `Siedzenie (Poziom 1, ${sLt} tyg.)`, minStep: 2, start: siedStart, end: 4, cls: siedStart <= 0 ? `gantt-warn` : `gantt-l1` },
+        { name: `Nogi przód (Poziom 1, 1 tydz.)`, minStep: 2, start: 4, end: 4, cls: `gantt-l1` },
+        { name: `Listwy oparcia (Poziom 2, 2 tyg.)`, minStep: 3, start: 2, end: 3, cls: `gantt-l2` },
+        { name: `Nogi tylne (Poziom 2, 2 tyg.)`, minStep: 3, start: 2, end: 3, cls: `gantt-l2` },
+        { name: `Poprzeczka (Poziom 2, 2 tyg.)`, minStep: 3, start: 2, end: 3, cls: `gantt-l2` },
+        { name: `Nogi przednie (Poziom 2, 2 tyg.)`, minStep: 3, start: 2, end: 3, cls: `gantt-l2` }
+      ];
+
+      let html = ``;
+      rows.forEach(r => {
+        if (appState.ganttStep < r.minStep) return;
+        html += `<tr><td>${r.name}</td>`;
+        for (let w = 0; w <= 5; w++) {
+          if (w >= r.start && w <= r.end) {
+            const label = w === r.start ? `Start` : (w === r.end ? `Gotowe` : `Praca`);
+            html += `<td><span class="gantt-bar ${r.cls}">${r.start === r.end ? `Realizacja` : label}</span></td>`;
+          } else {
+            html += `<td><span style="color: var(--outline);">·</span></td>`;
+          }
+        }
+        html += `</tr>`;
+      });
+      tbody.innerHTML = html;
+
+      if (appState.ganttStep === 1) {
+        note.innerHTML = `<strong>Krok 1:</strong> Wychodzimy od daty wydania wyrobu końcowego — <em>Krzesło</em> powstaje w 5. tygodniu. Oznacza to, że wszystkie podzespoły poziomu 1 muszą być skompletowane najpóźniej pod koniec 4. tygodnia.`;
+      } else if (appState.ganttStep === 2) {
+        note.innerHTML = `<strong>Krok 2:</strong> Cofamy się do poziomu 1. Montaż <em>Oparcia</em> i <em>Nóg przednich</em> trwa po 1 tygodniu (tydzień 4), natomiast <em>Siedzenie</em> przy czasie realizacji ${sLt} tyg. musi wystartować w tygodniu ${siedStart}.`;
+      } else {
+        note.innerHTML = `<strong>Krok 3 (pełny rozbiór):</strong> Aby komponenty dla <em>Oparcia</em> i <em>Nóg przednich</em> były dostępne na początek 4. tygodnia, ich 2-tygodniowe wytwarzanie/dostawa musi rozpocząć się już w <strong>2. tygodniu</strong>. Zauważ, jak zmiana czasu realizacji <em>Siedzenia</em> na ${sLt} tyg. przesuwa jego moment startu na tydzień ${siedStart}.`;
+      }
+    }
+
+    /* =========================================================================
+       CHAPTER 4: GUIDED STEP-THROUGH MRP TABLE
+       ========================================================================= */
+    function stepWalkthrough(delta) {
+      const next = Math.max(1, Math.min(6, appState.walkWeek + delta));
+      appState.walkWeek = next;
+      renderWalkthrough();
+      saveAppState();
+    }
+
+    function setWalkWeek(w) {
+      appState.walkWeek = Math.max(1, Math.min(6, w));
+      renderWalkthrough();
+      saveAppState();
+    }
+
+    function renderWalkthrough() {
+      const res = computeMrp(
+        WALKTHROUGH_DATA.gross,
+        WALKTHROUGH_DATA.sched,
+        WALKTHROUGH_DATA.initStock,
+        WALKTHROUGH_DATA.leadTime,
+        WALKTHROUGH_DATA.moq
+      );
+      const w = appState.walkWeek;
+      const idx = w - 1;
+
+      const badge = document.getElementById(`walk-step-badge`);
+      if (badge) badge.textContent = `Tydzień ${w} / 6`;
+
+      const prevBtn = document.getElementById(`btn-walk-prev`);
+      const nextBtn = document.getElementById(`btn-walk-next`);
+      if (prevBtn) prevBtn.disabled = w <= 1;
+      if (nextBtn) nextBtn.disabled = w >= 6;
+
+      for (let t = 1; t <= 6; t++) {
+        const th = document.getElementById(`wt-h-` + t);
+        if (th) th.classList.toggle(`mrp-col-active`, t === w);
+      }
+
+      const tbody = document.getElementById(`walkthrough-tbody`);
+      const explain = document.getElementById(`walkthrough-explain`);
+      if (!tbody || !explain) return;
+
+      const rowDefs = [
+        { label: `Zapotrzebowanie brutto (ZB)`, arr: res.gross, init: `—` },
+        { label: `Uzgodnione dostawy (SR)`, arr: res.sched, init: `—` },
+        { label: `Stan końcowy zapasów (EI)`, arr: res.endInv, init: String(res.initStock) },
+        { label: `Zapotrzebowanie netto (ZN)`, arr: res.net, init: `—` },
+        { label: `Planowane dostawy (PD)`, arr: res.plannedRec, init: `—` },
+        { label: `Planowane zamówienia (PO, L=2)`, arr: res.plannedOrd, init: res.earlyTotal > 0 ? `${res.earlyTotal} (t≤0)` : `—` }
+      ];
+
+      let html = ``;
+      rowDefs.forEach((r, rIdx) => {
+        html += `<tr><td>${r.label}</td>`;
+        const isPrevStockHighlight = rIdx === 2 && idx === 0;
+        html += `<td class="${isPrevStockHighlight ? `mrp-cell-btn is-source` : ``}" style="text-align:right;">${r.init}</td>`;
+        for (let i = 0; i < 6; i++) {
+          const isCur = i === idx;
+          const isPrevEI = rIdx === 2 && i === idx - 1;
+          const isOrderTarget = rIdx === 5 && i === idx - res.leadTime && res.plannedRec[idx] > 0;
+          let cls = `mrp-cell-btn`;
+          if (isCur) cls += ` is-active`;
+          else if (isPrevEI || isOrderTarget) cls += ` is-source`;
+          else if (rIdx === 5 && r.arr[i] > 0) cls += ` is-order`;
+          html += `<td class="${isCur ? `mrp-col-active` : ``}"><button type="button" class="${cls}" onclick="setWalkWeek(${i + 1})">${r.arr[i]}</button></td>`;
+        }
+        html += `</tr>`;
+      });
+      tbody.innerHTML = html;
+
+      const prevEI = idx === 0 ? res.initStock : res.endInv[idx - 1];
+      const zb = res.gross[idx];
+      const sr = res.sched[idx];
+      const zn = res.net[idx];
+      const pd = res.plannedRec[idx];
+      const ei = res.endInv[idx];
+      const ordWeek = w - res.leadTime;
+
+      let orderMsg = ``;
+      if (pd === 0) {
+        orderMsg = `Brak potrzeby składania nowego zamówienia (PD<sub>${w}</sub> = 0), ponieważ zapas początkowy (${prevEI}) i uzgodnione dostawy (${sr}) w pełni pokrywają zapotrzebowanie brutto (${zb}).`;
+      } else if (ordWeek >= 1) {
+        orderMsg = `Dostawa PD<sub>${w}</sub> = <strong>${pd} szt.</strong> (wymuszona przez minimum logistyczne 500 szt.) musi zostać zamówiona 2 tygodnie wcześniej, czyli jako <strong>PO<sub>${ordWeek}</sub> = ${pd} szt.</strong> w tygodniu ${ordWeek}.`;
+      } else {
+        orderMsg = `Dostawa PD<sub>${w}</sub> = <strong>${pd} szt.</strong> wymagałaby zamówienia w tygodniu ${ordWeek} (przed horyzontem planu, w kolumnie roboczej t ≤ 0) — sygnał do natychmiastowej interwencji zaopatrzeniowej.`;
+      }
+
+      explain.innerHTML = `
+        <div class="coord-label" style="margin-bottom: var(--space-xs);">Rozpisanie kroków dla tygodnia ${w}</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md);">
+          <div>
+            <strong style="color: var(--tertiary);">1. Zapotrzebowanie netto (ZN<sub>${w}</sub>)</strong><br>
+            <span class="tabular">max(0, ${zb} − ${prevEI} − ${sr}) = <strong>${zn} szt.</strong></span>
+          </div>
+          <div>
+            <strong style="color: var(--primary);">2. Planowana dostawa (PD<sub>${w}</sub>)</strong><br>
+            <span class="tabular">${zn > 0 ? `max(${zn}, MOQ 500) = ` : ``}<strong>${pd} szt.</strong></span>
+          </div>
+          <div>
+            <strong style="color: var(--positive);">3. Stan końcowy (EI<sub>${w}</sub>)</strong><br>
+            <span class="tabular">${prevEI} + ${sr} + ${pd} − ${zb} = <strong>${ei} szt.</strong></span>
+          </div>
+        </div>
+        <p style="margin-top: var(--space-sm); font-size: 0.92rem; color: var(--on-surface-variant);">${orderMsg}</p>
+      `;
+    }
+
+    /* =========================================================================
+       CHAPTER 5: INTERACTIVE MULTI-LEVEL MRP WORKBENCH
+       ========================================================================= */
+    function cloneScenarioParams(key) {
+      const src = SCENARIOS[key];
+      return {
+        mode: src.mode,
+        branchA: src.branchA ? src.branchA.slice() : null,
+        branchB: src.branchB ? src.branchB.slice() : null,
+        parentGross: src.parentGross ? src.parentGross.slice() : null,
+        parentLeadTime: src.parentLeadTime || 1,
+        parentMoq: src.parentMoq || 1,
+        parentInitStock: src.parentInitStock || 0,
+        gross: src.gross ? src.gross.slice() : [0, 0, 0, 0, 0, 0],
+        sched: src.sched.slice(),
+        initStock: src.initStock,
+        leadTime: src.leadTime,
+        moq: src.moq,
+        multiplier: src.multiplier
+      };
+    }
+
+    function loadScenario(key) {
+      if (!SCENARIOS[key]) return;
+      appState.scenarioKey = key;
+      appState.labParams = cloneScenarioParams(key);
+      appState.selectedCell = { row: `net`, week: 3 };
+
+      [`poprzeczka`, `bc`, `custom`].forEach(k => {
+        const b = document.getElementById(`btn-scen-` + k);
+        if (b) b.classList.toggle(`active`, k === key);
+      });
+
+      syncLabInputsFromState();
+      renderLab();
+      saveAppState();
+    }
+
+    function syncLabInputsFromState() {
+      const p = appState.labParams;
+      if (!p) return;
+      const stockEl = document.getElementById(`lab-init-stock`);
+      const ltEl = document.getElementById(`lab-lead-time`);
+      const moqEl = document.getElementById(`lab-moq`);
+      const multEl = document.getElementById(`lab-multiplier`);
+      const multWrap = document.getElementById(`lab-mult-wrap`);
+
+      if (stockEl) stockEl.value = String(p.initStock);
+      if (ltEl) ltEl.value = String(p.leadTime);
+      if (moqEl) moqEl.value = String(p.moq);
+      if (multEl) multEl.value = String(p.multiplier);
+      if (multWrap) multWrap.style.display = p.mode === `direct` ? `none` : `flex`;
+    }
+
+    function onLabParamChange() {
+      const p = appState.labParams;
+      if (!p) return;
+      const stockEl = document.getElementById(`lab-init-stock`);
+      const ltEl = document.getElementById(`lab-lead-time`);
+      const moqEl = document.getElementById(`lab-moq`);
+      const multEl = document.getElementById(`lab-multiplier`);
+
+      if (stockEl) p.initStock = Math.max(0, parseInt(stockEl.value, 10) || 0);
+      if (ltEl) p.leadTime = Math.max(0, Math.min(4, parseInt(ltEl.value, 10) || 0));
+      if (moqEl) p.moq = Math.max(1, parseInt(moqEl.value, 10) || 1);
+      if (multEl) p.multiplier = Math.max(1, parseInt(multEl.value, 10) || 1);
+
+      renderLab();
+      saveAppState();
+    }
+
+    function updateParentCell(which, weekIdx, val) {
+      const p = appState.labParams;
+      if (!p) return;
+      const num = Math.max(0, parseInt(val, 10) || 0);
+      if (which === `branchA` && p.branchA) p.branchA[weekIdx] = num;
+      else if (which === `branchB` && p.branchB) p.branchB[weekIdx] = num;
+      else if (which === `parentGross` && p.parentGross) p.parentGross[weekIdx] = num;
+      else if (which === `directGross` && p.gross) p.gross[weekIdx] = num;
+      renderLab();
+      saveAppState();
+    }
+
+    function updateSchedCell(weekIdx, val) {
+      const p = appState.labParams;
+      if (!p) return;
+      p.sched[weekIdx] = Math.max(0, parseInt(val, 10) || 0);
+      renderLab();
+      saveAppState();
+    }
+
+    function selectLabCell(row, week) {
+      appState.selectedCell = { row: row, week: week };
+      renderLab();
+      saveAppState();
+    }
+
+    function resetLab(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Kliknij ponownie, aby zresetować`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Przywróć domyślne`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Przywróć domyślne`;
+      }
+      loadScenario(appState.scenarioKey);
+    }
+
+    function getLabComputed() {
+      const p = appState.labParams;
+      const scenMeta = SCENARIOS[appState.scenarioKey];
+      let targetGross = [0, 0, 0, 0, 0, 0];
+      let parentMrp = null;
+
+      if (p.mode === `dual-parent`) {
+        for (let i = 0; i < 6; i++) {
+          targetGross[i] = p.multiplier * ((p.branchA[i] || 0) + (p.branchB[i] || 0));
+        }
+      } else if (p.mode === `chain`) {
+        parentMrp = computeMrp(p.parentGross, [0, 0, 0, 0, 0, 0], p.parentInitStock, p.parentLeadTime, p.parentMoq);
+        for (let i = 0; i < 6; i++) {
+          targetGross[i] = p.multiplier * parentMrp.plannedOrd[i];
+        }
+      } else {
+        targetGross = p.gross.slice();
+      }
+
+      const targetMrp = computeMrp(targetGross, p.sched, p.initStock, p.leadTime, p.moq);
+      return { scenMeta, p, parentMrp, targetMrp };
+    }
+
+    function renderLab() {
+      if (!appState.labParams) appState.labParams = cloneScenarioParams(appState.scenarioKey);
+      const { scenMeta, p, parentMrp, targetMrp } = getLabComputed();
+
+      const pTitle = document.getElementById(`parent-stream-title`);
+      const pBadge = document.getElementById(`parent-stream-badge`);
+      const tTitle = document.getElementById(`target-mrp-title`);
+      const tWarn = document.getElementById(`target-mrp-warning`);
+      if (pTitle) pTitle.textContent = scenMeta.parentTitle;
+      if (pBadge) pBadge.textContent = scenMeta.parentBadge;
+      if (tTitle) tTitle.textContent = scenMeta.targetTitle;
+
+      if (tWarn) {
+        if (targetMrp.earlyTotal > 0) {
+          tWarn.textContent = `Uwaga: ${targetMrp.earlyTotal} szt. do zamówienia w kol. t ≤ 0`;
+          tWarn.className = `badge badge-coral`;
+        } else {
+          tWarn.textContent = `Wszystkie zamówienia mieszczą się w tyg. 1–6`;
+          tWarn.className = `badge badge-mint`;
+        }
+      }
+
+      // Render Parent Table
+      const parentTable = document.getElementById(`parent-table`);
+      if (parentTable) {
+        let pHtml = `<thead><tr><th>Poziom nadrzędny</th><th>Tydz. 1</th><th>Tydz. 2</th><th>Tydz. 3</th><th>Tydz. 4</th><th>Tydz. 5</th><th>Tydz. 6</th></tr></thead><tbody>`;
+        if (p.mode === `dual-parent`) {
+          pHtml += `<tr><td>${scenMeta.branchAName}</td>`;
+          for (let i = 0; i < 6; i++) {
+            pHtml += `<td><input type="number" class="mrp-cell-input" aria-label="Oparcie tydzień ${i+1}" min="0" step="50" value="${p.branchA[i]}" onchange="updateParentCell('branchA', ${i}, this.value)"></td>`;
+          }
+          pHtml += `</tr><tr><td>${scenMeta.branchBName}</td>`;
+          for (let i = 0; i < 6; i++) {
+            pHtml += `<td><input type="number" class="mrp-cell-input" aria-label="Nogi przód tydzień ${i+1}" min="0" step="50" value="${p.branchB[i]}" onchange="updateParentCell('branchB', ${i}, this.value)"></td>`;
+          }
+          pHtml += `</tr>`;
+        } else if (p.mode === `chain` && parentMrp) {
+          pHtml += `<tr><td>Zapotrzebowanie brutto Części B</td>`;
+          for (let i = 0; i < 6; i++) {
+            pHtml += `<td><input type="number" class="mrp-cell-input" aria-label="Zapotrzebowanie brutto B tydzień ${i+1}" min="0" step="50" value="${p.parentGross[i]}" onchange="updateParentCell('parentGross', ${i}, this.value)"></td>`;
+          }
+          pHtml += `</tr><tr><td>Planowane zamówienia Części B (L=1)</td>`;
+          for (let i = 0; i < 6; i++) {
+            pHtml += `<td class="tabular" style="color: var(--tertiary); font-weight: 600;">${parentMrp.plannedOrd[i]}</td>`;
+          }
+          pHtml += `</tr>`;
+        } else {
+          pHtml += `<tr><td>Zapotrzebowanie brutto (ZB)</td>`;
+          for (let i = 0; i < 6; i++) {
+            pHtml += `<td><input type="number" class="mrp-cell-input" aria-label="Zapotrzebowanie brutto tydzień ${i+1}" min="0" step="50" value="${p.gross[i]}" onchange="updateParentCell('directGross', ${i}, this.value)"></td>`;
+          }
+          pHtml += `</tr>`;
+        }
+        pHtml += `</tbody>`;
+        parentTable.innerHTML = pHtml;
+      }
+
+      // Render Target MRP Table
+      const mrpTable = document.getElementById(`lab-mrp-table`);
+      if (mrpTable) {
+        const sel = appState.selectedCell || { row: `net`, week: 3 };
+        let mHtml = `
+          <thead>
+            <tr>
+              <th>Wiersz tabeli MRP</th>
+              <th class="mrp-col-early">Kol. robocza (t ≤ 0)</th>
+              <th>Tydz. 1</th>
+              <th>Tydz. 2</th>
+              <th>Tydz. 3</th>
+              <th>Tydz. 4</th>
+              <th>Tydz. 5</th>
+              <th>Tydz. 6</th>
+            </tr>
+          </thead>
+          <tbody>
+        `;
+
+        // Row 1: Gross
+        mHtml += `<tr><td>Zapotrzebowanie brutto (ZB)</td><td class="mrp-col-early" style="color: var(--outline);">—</td>`;
+        for (let i = 0; i < 6; i++) {
+          const act = sel.row === `gross` && sel.week === i + 1;
+          mHtml += `<td><button type="button" class="mrp-cell-btn ${act ? `is-active` : ``}" onclick="selectLabCell('gross', ${i + 1})">${targetMrp.gross[i]}</button></td>`;
+        }
+        mHtml += `</tr>`;
+
+        // Row 2: Scheduled receipts (editable!)
+        mHtml += `<tr><td>Uzgodnione dostawy (SR)</td><td class="mrp-col-early" style="color: var(--outline);">—</td>`;
+        for (let i = 0; i < 6; i++) {
+          mHtml += `<td><input type="number" class="mrp-cell-input" aria-label="Uzgodnione dostawy tydzień ${i+1}" min="0" step="50" value="${p.sched[i]}" onchange="updateSchedCell(${i}, this.value)"></td>`;
+        }
+        mHtml += `</tr>`;
+
+        // Row 3: Ending Inventory
+        mHtml += `<tr><td>Stan końcowy zapasów (EI)</td><td class="mrp-col-early tabular" style="color: var(--tertiary);">EI₀ = ${targetMrp.initStock}</td>`;
+        for (let i = 0; i < 6; i++) {
+          const act = sel.row === `endInv` && sel.week === i + 1;
+          mHtml += `<td><button type="button" class="mrp-cell-btn ${act ? `is-active` : ``}" onclick="selectLabCell('endInv', ${i + 1})">${targetMrp.endInv[i]}</button></td>`;
+        }
+        mHtml += `</tr>`;
+
+        // Row 4: Net
+        mHtml += `<tr><td>Zapotrzebowanie netto (ZN)</td><td class="mrp-col-early" style="color: var(--outline);">—</td>`;
+        for (let i = 0; i < 6; i++) {
+          const act = sel.row === `net` && sel.week === i + 1;
+          mHtml += `<td><button type="button" class="mrp-cell-btn ${act ? `is-active` : ``}" onclick="selectLabCell('net', ${i + 1})">${targetMrp.net[i]}</button></td>`;
+        }
+        mHtml += `</tr>`;
+
+        // Row 5: Planned Receipts
+        mHtml += `<tr><td>Planowane dostawy (PD)</td><td class="mrp-col-early" style="color: var(--outline);">—</td>`;
+        for (let i = 0; i < 6; i++) {
+          const act = sel.row === `plannedRec` && sel.week === i + 1;
+          const cls = act ? `is-active` : (targetMrp.plannedRec[i] > 0 ? `is-order` : ``);
+          mHtml += `<td><button type="button" class="mrp-cell-btn ${cls}" onclick="selectLabCell('plannedRec', ${i + 1})">${targetMrp.plannedRec[i]}</button></td>`;
+        }
+        mHtml += `</tr>`;
+
+        // Row 6: Planned Orders
+        const earlyAct = sel.row === `plannedOrd` && sel.week === 0;
+        const earlyCls = earlyAct ? `is-active` : (targetMrp.earlyTotal > 0 ? `is-urgent` : ``);
+        mHtml += `<tr><td>Planowane zamówienia (PO, L=${targetMrp.leadTime})</td>`;
+        mHtml += `<td class="mrp-col-early"><button type="button" class="mrp-cell-btn ${earlyCls}" onclick="selectLabCell('plannedOrd', 0)">${targetMrp.earlyTotal}</button></td>`;
+        for (let i = 0; i < 6; i++) {
+          const act = sel.row === `plannedOrd` && sel.week === i + 1;
+          const cls = act ? `is-active` : (targetMrp.plannedOrd[i] > 0 ? `is-order` : ``);
+          mHtml += `<td><button type="button" class="mrp-cell-btn ${cls}" onclick="selectLabCell('plannedOrd', ${i + 1})">${targetMrp.plannedOrd[i]}</button></td>`;
+        }
+        mHtml += `</tr></tbody>`;
+        mrpTable.innerHTML = mHtml;
+      }
+
+      renderLabInspector(p, targetMrp);
+      renderLabChart(targetMrp);
+    }
+
+    function renderLabInspector(p, mrp) {
+      const box = document.getElementById(`lab-cell-inspector`);
+      const kpis = document.getElementById(`lab-summary-kpis`);
+      if (!box || !kpis) return;
+
+      const sel = appState.selectedCell || { row: `net`, week: 3 };
+      const w = sel.week;
+      const idx = w - 1;
+      let html = ``;
+
+      if (sel.row === `plannedOrd` && w === 0) {
+        if (mrp.earlyTotal === 0) {
+          html = `<p style="font-size: 0.92rem;">W kolumnie roboczej (t ≤ 0) nie ma żadnych zaległych zamówień. Czas realizacji (${mrp.leadTime} tyg.) mieści się w horyzoncie planu.</p>`;
+        } else {
+          const details = mrp.earlyOrders.map(o => `<li><strong>${o.qty} szt.</strong> na dostawę w tyg. ${o.dueWeek} (termin zamówienia wypada w t = ${o.week})</li>`).join(``);
+          html = `
+            <p style="font-size: 0.92rem; color: var(--warning);"><strong>Zamówienia wyprzedzające (t ≤ 0):</strong></p>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); font-size: 0.88rem; color: var(--on-surface-variant);">${details}</ul>
+          `;
+        }
+      } else {
+        const prevEI = idx === 0 ? mrp.initStock : mrp.endInv[idx - 1];
+        const zb = mrp.gross[idx];
+        const sr = mrp.sched[idx];
+        const zn = mrp.net[idx];
+        const pd = mrp.plannedRec[idx];
+        const ei = mrp.endInv[idx];
+
+        if (sel.row === `gross`) {
+          let srcDesc = `Wartość bazowa z planu nadrzędnego.`;
+          if (p.mode === `dual-parent`) {
+            srcDesc = `Agregacja BOM: ${p.multiplier} × (${p.branchA[idx]} + ${p.branchB[idx]}) = <strong>${zb} szt.</strong>`;
+          } else if (p.mode === `chain`) {
+            srcDesc = `Przekazanie z Części B: ${p.multiplier} × PO<sub>${w}</sub> = <strong>${zb} szt.</strong>`;
+          }
+          html = `<p style="font-size: 0.92rem;"><strong>ZB<sub>${w}</sub> = ${zb} szt.</strong></p><p style="font-size: 0.88rem; color: var(--on-surface-variant);">${srcDesc}</p>`;
+        } else if (sel.row === `net`) {
+          html = `
+            <p style="font-size: 0.92rem;"><strong>ZN<sub>${w}</sub> = max(0, ZB<sub>${w}</sub> − EI<sub>${w-1}</sub> − SR<sub>${w}</sub>)</strong></p>
+            <p class="tabular" style="font-size: 0.9rem; color: var(--primary);">max(0, ${zb} − ${prevEI} − ${sr}) = ${zn} szt.</p>
+          `;
+        } else if (sel.row === `plannedRec`) {
+          html = `
+            <p style="font-size: 0.92rem;"><strong>PD<sub>${w}</sub> = ${pd} szt.</strong></p>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">${zn > 0 ? `Ponieważ ZN<sub>${w}</sub> = ${zn} > 0, zastosowano max(${zn}, MOQ ${mrp.moq}) = ${pd} szt.` : `Zapotrzebowanie netto wynosi 0, więc nie planuje się dostawy.`}</p>
+          `;
+        } else if (sel.row === `endInv`) {
+          html = `
+            <p style="font-size: 0.92rem;"><strong>EI<sub>${w}</sub> = EI<sub>${w-1}</sub> + SR<sub>${w}</sub> + PD<sub>${w}</sub> − ZB<sub>${w}</sub></strong></p>
+            <p class="tabular" style="font-size: 0.9rem; color: var(--positive);">${prevEI} + ${sr} + ${pd} − ${zb} = ${ei} szt.</p>
+          `;
+        } else if (sel.row === `plannedOrd`) {
+          const targetIdx = idx + mrp.leadTime;
+          const targetVal = targetIdx < 6 ? mrp.plannedRec[targetIdx] : 0;
+          html = `
+            <p style="font-size: 0.92rem;"><strong>PO<sub>${w}</sub> = PD<sub>${w} + ${mrp.leadTime}</sub></strong></p>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">${targetIdx < 6 ? `Przeniesienie planowanej dostawy z tygodnia ${targetIdx + 1} (${targetVal} szt.) o ${mrp.leadTime} tyg. wstecz.` : `Tydzień docelowy (${targetIdx + 1}) wykracza poza 6-tygodniowe okno planu.`}</p>
+          `;
+        }
+      }
+      box.innerHTML = html;
+
+      const totalGross = mrp.gross.reduce((a, b) => a + b, 0);
+      const totalOrders = mrp.plannedRec.reduce((a, b) => a + b, 0);
+      const avgEndInv = Math.round(mrp.endInv.reduce((a, b) => a + b, 0) / 6);
+
+      kpis.innerHTML = `
+        <div>
+          <div class="coord-label">Suma potrzeb (ZB)</div>
+          <div class="tabular" style="font-size: 1.15rem; color: var(--on-surface);">${totalGross} szt.</div>
+        </div>
+        <div>
+          <div class="coord-label">Suma dostaw (PD)</div>
+          <div class="tabular" style="font-size: 1.15rem; color: var(--primary);">${totalOrders} szt.</div>
+        </div>
+        <div>
+          <div class="coord-label">Śr. zapas końcowy</div>
+          <div class="tabular" style="font-size: 1.15rem; color: var(--positive);">${avgEndInv} szt.</div>
+        </div>
+        <div>
+          <div class="coord-label">Pilne (t ≤ 0)</div>
+          <div class="tabular" style="font-size: 1.15rem; color: ${mrp.earlyTotal > 0 ? `var(--warning)` : `var(--on-surface-variant)`};">${mrp.earlyTotal} szt.</div>
+        </div>
+      `;
+    }
+
+    function renderLabChart(mrp) {
+      const canvas = document.getElementById(`mrp-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cBrass = styles.getPropertyValue(`--data-1`).trim();
+      const cSky = styles.getPropertyValue(`--data-2`).trim();
+      const cMint = styles.getPropertyValue(`--data-3`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const cText = styles.getPropertyValue(`--on-surface-variant`).trim();
+
+      const labels = [`Tydz. 1`, `Tydz. 2`, `Tydz. 3`, `Tydz. 4`, `Tydz. 5`, `Tydz. 6`];
+
+      if (mrpChartInstance) {
+        mrpChartInstance.data.datasets[0].data = mrp.gross;
+        mrpChartInstance.data.datasets[1].data = mrp.plannedOrd;
+        mrpChartInstance.data.datasets[2].data = mrp.endInv;
+        mrpChartInstance.update();
+        return;
+      }
+
+      mrpChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Zapotrzebowanie brutto (ZB)`,
+              data: mrp.gross,
+              backgroundColor: cSky,
+              borderRadius: 3,
+              order: 2
+            },
+            {
+              label: `Planowane zamówienia (PO)`,
+              data: mrp.plannedOrd,
+              backgroundColor: cBrass,
+              borderRadius: 3,
+              order: 3
+            },
+            {
+              type: `line`,
+              label: `Stan końcowy zapasów (EI)`,
+              data: mrp.endInv,
+              borderColor: cMint,
+              backgroundColor: cMint,
+              borderWidth: 2,
+              tension: 0.2,
+              pointRadius: 4,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: cText,
+                font: { family: `JetBrains Mono, monospace`, size: 11 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: cText, font: { family: `JetBrains Mono, monospace`, size: 11 } },
+              grid: { color: cGrid }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: cText, font: { family: `JetBrains Mono, monospace`, size: 11 } },
+              grid: { color: cGrid }
+            }
+          }
+        }
+      });
+    }
+
+    function exportMrpCsv(btn) {
+      const { targetMrp } = getLabComputed();
+      const rows = [
+        [`Wiersz`, `Kol_robocza_t<=0`, `Tydz_1`, `Tydz_2`, `Tydz_3`, `Tydz_4`, `Tydz_5`, `Tydz_6`],
+        [`Zapotrzebowanie_brutto`, ``, ...targetMrp.gross],
+        [`Uzgodnione_dostawy`, ``, ...targetMrp.sched],
+        [`Stan_koncowy_zapasow`, targetMrp.initStock, ...targetMrp.endInv],
+        [`Zapotrzebowanie_netto`, ``, ...targetMrp.net],
+        [`Planowane_dostawy`, ``, ...targetMrp.plannedRec],
+        [`Planowane_zamowienia`, targetMrp.earlyTotal, ...targetMrp.plannedOrd]
+      ];
+      const csv = rows.map(r => r.join(`;`)).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `harmonogram_mrp.csv`
+        });
+      }
+      if (btn) {
+        btn.textContent = `Wyeksportowano CSV`;
+        setTimeout(() => {
+          btn.textContent = `Eksportuj CSV`;
+        }, 2500);
+      }
+    }
+
+    /* =========================================================================
+       CHAPTER 6: DIAGNOSTIC QUIZ
+       ========================================================================= */
+    function checkQuiz(qNum) {
+      const input = document.getElementById(`quiz-ans-` + qNum);
+      const fb = document.getElementById(`quiz-fb-` + qNum);
+      const sol = QUIZ_SOLUTIONS[qNum];
+      if (!input || !fb || !sol) return;
+
+      const raw = input.value.trim();
+      if (raw === ``) {
+        fb.className = `quiz-feedback visible err`;
+        fb.textContent = `Wpisz wartość liczbową przed sprawdzeniem rozwiązania.`;
+        return;
+      }
+
+      const val = Number(raw);
+      if (val === sol.answer) {
+        fb.className = `quiz-feedback visible ok`;
+        fb.textContent = sol.okText;
+        appState.quizSolved[qNum] = true;
+      } else {
+        fb.className = `quiz-feedback visible err`;
+        fb.textContent = sol.errText;
+        appState.quizSolved[qNum] = false;
+      }
+
+      updateQuizBadge();
+      saveAppState();
+    }
+
+    function updateQuizBadge() {
+      const badge = document.getElementById(`quiz-progress-badge`);
+      if (!badge) return;
+      const count = [1, 2, 3].filter(k => Boolean(appState.quizSolved[k])).length;
+      badge.textContent = `Ukończono: ${count} / 3`;
+    }
+
+    function restoreSolvedQuizzes() {
+      [1, 2, 3].forEach(qNum => {
+        if (appState.quizSolved[qNum]) {
+          const input = document.getElementById(`quiz-ans-` + qNum);
+          const fb = document.getElementById(`quiz-fb-` + qNum);
+          const sol = QUIZ_SOLUTIONS[qNum];
+          if (input && sol) input.value = String(sol.answer);
+          if (fb && sol) {
+            fb.className = `quiz-feedback visible ok`;
+            fb.textContent = sol.okText;
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       KEYBOARD ACCESSIBILITY FOR SVG BOM NODES & SCROLL REVEAL
+       ========================================================================= */
+    function initInteractions() {
+      document.querySelectorAll(`.bom-node-group`).forEach(el => {
+        el.addEventListener(`keydown`, evt => {
+          if (evt.key === `Enter` || evt.key === ` `) {
+            evt.preventDefault();
+            const id = el.id.replace(`node-`, ``).replace(`_a`, ``).replace(`_b`, ``);
+            selectBomNode(id);
+          }
+        });
+      });
+
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`in-view`);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(r => io.observe(r));
+      } else {
+        reveals.forEach(r => r.classList.add(`in-view`));
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            applySavedState(saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      if (!appState.labParams) {
+        appState.labParams = cloneScenarioParams(appState.scenarioKey);
+      }
+
+      selectIndividualization(appState.indMode);
+      renderBomInspector();
+      setGanttStep(appState.ganttStep);
+      renderWalkthrough();
+
+      [`poprzeczka`, `bc`, `custom`].forEach(k => {
+        const b = document.getElementById(`btn-scen-` + k);
+        if (b) b.classList.toggle(`active`, k === appState.scenarioKey);
+      });
+      syncLabInputsFromState();
+      renderLab();
+      restoreSolvedQuizzes();
+      updateQuizBadge();
+      initInteractions();
+
+      renderMathSafely();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function renderMathSafely() {
+      if (typeof renderMathInElement === `function`) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+    window.addEventListener(`load`, renderMathSafely);
+  </script>
+</body>
+</html>

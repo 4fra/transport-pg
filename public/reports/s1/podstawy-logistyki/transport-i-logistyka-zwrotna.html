@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Przepływ wartości w sieciach dystrybucji i logistyce zwrotnej — Przewodnik akademicki</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight surfaces */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic & Focus */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --positive-border: color-mix(in srgb, var(--positive) 38%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --warning-border: color-mix(in srgb, var(--warning) 38%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 38%, transparent);
+      --data-1-area: color-mix(in srgb, var(--data-1) 12%, transparent);
+      --data-2-area: color-mix(in srgb, var(--data-2) 10%, transparent);
+
+      /* Type scale (Narrative, adjusted slightly upward for EB Garamond x-height) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.07;
+      max-width: 22ch;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      max-width: 30ch;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .mono-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Nocturne Treatments */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+    .badge-warning {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    /* Chapter index links */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--on-surface);
+      text-decoration: underline;
+    }
+
+    /* Hero thesis grid (asymmetric 1.3fr 1fr 1fr) */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .thesis-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .thesis-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section structure */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-wide-right {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-tab {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      text-align: left;
+    }
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 1px 0 var(--brass-border);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .control-value {
+      color: var(--primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    select.nocturne-select,
+    input[type="number"].nocturne-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+    }
+    input[type="range"].nocturne-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Readouts & Key Figures */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .kpi-figure {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-figure-mono {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tables (Nocturne: no vertical rules, hairline between rows, mono headers) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+      box-shadow: var(--panel-highlight);
+    }
+    table.nocturne-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .nocturne-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    .nocturne-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .nocturne-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .nocturne-table th.col-active {
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .nocturne-table td.col-active {
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+    .nocturne-table [data-col] {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nocturne-table [data-col]:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    .adaptive-pair {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 480px) {
+      .adaptive-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    @container (max-width: 479px) {
+      .adaptive-pair { grid-template-columns: 1fr; }
+    }
+
+    /* SVG Diagrams */
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-box {
+      min-height: 240px;
+      display: grid;
+      align-items: center;
+    }
+
+    /* Reverse logistics 5 principles list */
+    .principles-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .principles-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .principle-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Self-check diagnostic cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      justify-content: flex-start;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-tint);
+      border: 1px solid var(--error-border);
+      color: var(--on-surface);
+    }
+
+    /* Callout quote / formula strip */
+    .definition-strip {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .guide-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .thesis-grid,
+      .split-layout,
+      .split-layout-wide-right {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .panel-low, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-logistyki" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy logistyki</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Dystrybucja i logistyka zwrotna</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">Podręcznik akademicki · Systemy logistyczne</div>
+      <div>
+        <h1 class="hero-title">Przepływ <em>wartości</em> w sieciach dystrybucji i logistyce zwrotnej</h1>
+        <div class="deck-brass">Kanały rynkowe · Centra logistyczne · Zapasy cykliczne · Odzysk i recykling</div>
+      </div>
+      <p class="prose-muted">
+        Logistyka nie kończy się na bramie zakładu produkcyjnego ani na dostarczeniu paczki pod drzwi odbiorcy.
+        Jest spójnym systemem planowania, realizacji i kontroli przepływu dóbr oraz informacji — od punktu pochodzenia do miejsca konsumpcji i z powrotem, aż do pełnego odzysku wartości lub bezpiecznego unieszkodliwienia.
+      </p>
+
+      <div class="thesis-grid">
+        <article class="thesis-card">
+          <span class="coord-label">Teza 01 · Integracja</span>
+          <h2 class="subhead">Łańcuch tworzy wartość przez synchronizację</h2>
+          <p>Skuteczna dystrybucja wymaga ścisłego sprzężenia planów sprzedaży z zakupami, zapasami i produkcją w całym łańcuchu dostaw.</p>
+        </article>
+        <article class="thesis-card">
+          <span class="coord-label">Teza 02 · Topologia</span>
+          <h2 class="subhead">Bliskość klienta podnosi koszt zapasu</h2>
+          <p>Wybór między wysyłką bezpośrednią, konsolidacją w drodze a regionalnym centrum dystrybucyjnym rozstrzyga relacja czasu dostawy do kapitału zamrożonego w zapasach.</p>
+        </article>
+        <article class="thesis-card">
+          <span class="coord-label">Teza 03 · Pętla wsteczna</span>
+          <h2 class="subhead">Szybka selekcja chroni marżę zwrotu</h2>
+          <p>W logistyce zwrotnej o odzyskanej wartości decyduje czas i trafność decyzji o przeznaczeniu, lecz najtańszym zwrotem pozostaje ten, któremu zapobieżono.</p>
+        </article>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Spis rozdziałów">
+        <a class="chapter-link" href="#sekcja-system">01 · Punkt indywidualizacji</a>
+        <a class="chapter-link" href="#sekcja-kanaly">02 · Kanały dystrybucji</a>
+        <a class="chapter-link" href="#sekcja-konfiguracja">03 · Konfiguracja sieci i DRP</a>
+        <a class="chapter-link" href="#sekcja-centra">04 · Centra logistyczne i piła zapasów</a>
+        <a class="chapter-link" href="#sekcja-zwrotna">05 · Logistyka zwrotna i recykling</a>
+        <a class="chapter-link" href="#sekcja-synteza">06 · Weryfikacja wiedzy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SEKCJA 1: DEFINICJA LOGISTYKI I PUNKT INDYWIDUALIZACJI -->
+    <section id="sekcja-system" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">01 · Systemowe ujęcie logistyki i łańcucha wartości</div>
+        <h2 class="section-title">Położenie punktu indywidualizacji wyznacza reguły gry między kosztem a czasem reakcji</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="control-group" style="gap: var(--space-md);">
+          <div class="definition-strip">
+            <span class="coord-label">Definicja operacyjna</span>
+            <p class="prose">
+              <strong>Logistyka</strong> to część procesu łańcucha dostaw zajmująca się planowaniem, uruchomieniem, realizacją i kontrolą sprawnego oraz ekonomicznie efektywnego przepływu surowców, produkcji w toku, wyrobów gotowych, usług i związanych z nimi informacji — od miejsca pochodzenia do miejsca konsumpcji w celu zaspokojenia potrzeb klientów.
+            </p>
+          </div>
+          <p class="prose">
+            Wewnątrz przedsiębiorstwa logistyka integruje funkcje zaopatrzenia, produkcji, magazynowania i dystrybucji, koordynując plany sprzedaży z planami zakupów materiałowych oraz harmonogramem wysyłek. Ponieważ jednak większość firm działa jako ogniwo dłuższego łańcucha dostaw, kluczowe staje się aktywne kształtowanie wszystkich procesów między ogniwami.
+          </p>
+          <p class="prose-muted">
+            Praktyczną odpowiedzią na presję czasu i kosztów jest <strong>modułowe składanie</strong>: wykorzystanie wspólnych platform i uniwersalnych podzespołów (np. w motoryzacji czy sprzęcie AGD), co pozwala kupować sprawdzone komponenty z rynku, projektować własne tylko tam, gdzie dają przewagę konkurencyjną, i przesuwać moment dostosowania wyrobu do konkretnego klienta jak najdalej w dół procesu.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="control-group" style="gap: var(--space-md);">
+            <div class="control-group">
+              <span class="coord-label">Symulator punktu rozdziału</span>
+              <h3 class="subhead">Wybierz strategię indywidualizacji</h3>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Strategia punktu indywidualizacji">
+              <button type="button" class="btn btn-tab" id="dp-btn-mts" aria-pressed="true" onclick="selectDecoupling('mts')">MTS · Na magazyn</button>
+              <button type="button" class="btn btn-tab" id="dp-btn-ato" aria-pressed="false" onclick="selectDecoupling('ato')">ATO · Modułowy</button>
+              <button type="button" class="btn btn-tab" id="dp-btn-mto" aria-pressed="false" onclick="selectDecoupling('mto')">MTO · Na zamówienie</button>
+              <button type="button" class="btn btn-tab" id="dp-btn-eto" aria-pressed="false" onclick="selectDecoupling('eto')">ETO · Projektowy</button>
+            </div>
+
+            <div class="observation-well">
+              <svg id="dp-svg" class="svg-stage" viewBox="0 0 560 150" role="img" aria-label="Schemat położenia punktu indywidualizacji w łańcuchu wartości">
+                <!-- Background gridlines -->
+                <line x1="20" y1="75" x2="540" y2="75" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- Stage nodes -->
+                <rect x="18" y="48" width="94" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+                <text x="65" y="71" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">PROJEKT</text>
+                <text x="65" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">i specyfikacja</text>
+
+                <rect x="128" y="48" width="94" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+                <text x="175" y="71" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">SUROWCE</text>
+                <text x="175" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">i półprodukty</text>
+
+                <rect x="238" y="48" width="94" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+                <text x="285" y="71" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">MONTAŻ</text>
+                <text x="285" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">modułowy</text>
+
+                <rect x="348" y="48" width="94" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+                <text x="395" y="71" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">DYSTRYBUCJA</text>
+                <text x="395" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">zapas gotowy</text>
+
+                <rect x="458" y="48" width="84" height="54" rx="4" fill="var(--surface-container-high)" stroke="var(--tertiary)"/>
+                <text x="500" y="79" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">KLIENT</text>
+
+                <!-- Dynamic highlight bars -->
+                <rect id="dp-forecast-bar" x="18" y="114" width="424" height="6" rx="3" fill="var(--data-2)"/>
+                <rect id="dp-order-bar" x="446" y="114" width="96" height="6" rx="3" fill="var(--data-1)"/>
+
+                <!-- Dynamic decoupling marker -->
+                <line id="dp-marker-line" x1="446" y1="16" x2="446" y2="128" stroke="var(--primary)" stroke-width="2"/>
+                <circle id="dp-marker-dot" cx="446" cy="117" r="5" fill="var(--primary)"/>
+                <text id="dp-marker-label" x="446" y="14" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">PUNKT INDYWIDUALIZACJI</text>
+
+                <!-- Legend captions -->
+                <text x="18" y="138" fill="var(--data-2)" font-family="var(--font-label)" font-size="10">STEROWANIE PROGNOZĄ (PUSH)</text>
+                <text x="542" y="138" text-anchor="end" fill="var(--data-1)" font-family="var(--font-label)" font-size="10">ZAMÓWIENIE KLIENTA (PULL)</text>
+              </svg>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-tile">
+                <span class="mono-note">Czas dostawy</span>
+                <div class="kpi-figure-mono" id="dp-leadtime">Od ręki (1–2 dni)</div>
+              </div>
+              <div class="kpi-tile">
+                <span class="mono-note">Marża i złożoność</span>
+                <div class="kpi-figure-mono" id="dp-margin">Niska · Zapas wyrobów</div>
+              </div>
+            </div>
+            <p class="prose-muted" id="dp-desc" style="font-size: 0.95rem;">
+              Wytwarzanie na magazyn (Make-to-Stock): pełna standaryzacja produktu. Klient otrzymuje wyrób natychmiast z magazynu dystrybucyjnego, a ryzyko logistyczne spoczywa na trafności prognoz popytu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 2: KANAŁY DYSTRYBUCJI -->
+    <section id="sekcja-kanaly" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">02 · Istota i szerokość kanałów dystrybucji</div>
+        <h2 class="section-title">Szerokość kanału zależy od ceny produktu, profilu nabywcy i potrzeby kontroli nad rynkiem</h2>
+      </div>
+
+      <p class="prose">
+        <strong>Dystrybucja</strong> służy udostępnieniu produktu w czasie i miejscu odpowiadającym potrzebom nabywców. Opiera się na kanałach dystrybucji rozumianych podwójnie: jako fizyczna droga towarów oraz jako sieć powiązań organizacyjnych, prawnych i informacyjnych między podmiotami łańcucha logistycznego. Podczas gdy dobra konsumpcyjne wymagają szerokiego zasięgu i dłuższego kanału z udziałem hurtowników i detalistów, duże zamówienia B2B wymagające doradztwa technicznego i serwisu prowadzą do skrócenia kanału i zacieśnienia relacji bezpośrednich.
+      </p>
+
+      <div class="split-layout-wide-right">
+        <div class="table-wrap">
+          <table class="nocturne-table" aria-label="Porównanie szerokości kanałów dystrybucji">
+            <thead>
+              <tr>
+                <th>Kryterium</th>
+                <th class="col-active" data-col="int" onclick="selectChannel('int')">Intensywna</th>
+                <th data-col="sel" onclick="selectChannel('sel')">Selektywna</th>
+                <th data-col="exc" onclick="selectChannel('exc')">Wyłączna</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cel strategiczny</strong></td>
+                <td class="col-active" data-col="int" onclick="selectChannel('int')">Szeroka dostępność w możliwie największej liczbie punktów</td>
+                <td data-col="sel" onclick="selectChannel('sel')">Podkreślenie solidności firmy, wysoka kontrola nad kanałem</td>
+                <td data-col="exc" onclick="selectChannel('exc')">Podkreślenie prestiżu związanego z nabywaniem</td>
+              </tr>
+              <tr>
+                <td><strong>Rodzaj nabywców</strong></td>
+                <td class="col-active" data-col="int" onclick="selectChannel('int')">Duża liczba, przeciętne wymagania</td>
+                <td data-col="sel" onclick="selectChannel('sel')">Niewielka liczba, średnie wymagania</td>
+                <td data-col="exc" onclick="selectChannel('exc')">Mała liczba zamożnych lub wyspecjalizowanych nabywców</td>
+              </tr>
+              <tr>
+                <td><strong>Cechy produktu</strong></td>
+                <td class="col-active" data-col="int" onclick="selectChannel('int')">Prosty, tani, powszechny, częsty zakup</td>
+                <td data-col="sel" onclick="selectChannel('sel')">Zakupy okresowe, średnia cena</td>
+                <td data-col="exc" onclick="selectChannel('exc')">Sporadyczne zakupy, bardzo wysoka cena lub wymóg serwisu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="control-group" style="gap: var(--space-md);">
+            <div class="control-group">
+              <span class="coord-label">Profil operacyjny kanału</span>
+              <h3 class="subhead" id="ch-title">Dystrybucja intensywna · Maksymalna ekspozycja</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Wybór strategii lub modelu nowoczesnego">
+              <button type="button" class="btn btn-tab" id="ch-btn-int" aria-pressed="true" onclick="selectChannel('int')">Intensywna</button>
+              <button type="button" class="btn btn-tab" id="ch-btn-sel" aria-pressed="false" onclick="selectChannel('sel')">Selektywna</button>
+              <button type="button" class="btn btn-tab" id="ch-btn-exc" aria-pressed="false" onclick="selectChannel('exc')">Wyłączna</button>
+              <button type="button" class="btn btn-tab" id="ch-btn-omni" aria-pressed="false" onclick="selectChannel('omni')">Omnichannel &amp; D2C</button>
+            </div>
+            <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+              <div class="badge" id="ch-badge">Długi kanał · Wysoka rotacja</div>
+              <p class="prose" id="ch-body" style="font-size: 0.95rem;">
+                Priorytetem jest fizyczna obecność produktu w każdym możliwym punkcie sprzedaży (dyskonty, sklepy osiedlowe, stacje paliw). Wymaga sprawnego systemu uzupełniania zapasów i wysokiego poziomu standaryzacji logistycznej.
+              </p>
+              <div class="mono-note" id="ch-meta">Wymóg informacyjny: ciągła synchronizacja stanów magazynowych i prognoz popytu w czasie zbliżonym do rzeczywistego.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 3: KONFIGURACJA SIECI DYSTRYBUCJI, DRP I KOSZT UTRZYMANIA ZAPASU -->
+    <section id="sekcja-konfiguracja" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">03 · Konfiguracja sieci dystrybucji i planowanie potrzeb (DRP)</div>
+        <h2 class="section-title">Cztery warianty sieci dystrybucji dzielą odpowiedzialność za zapas i ostatnią milę</h2>
+      </div>
+
+      <p class="prose">
+        Nowoczesny handel łączy sprzedaż wielokanałową (<strong>omnichannel</strong>), bezpośrednią dystrybucję producencką (<strong>D2C</strong>), platformy cyfrowe oraz operatorów logistyki kontraktowej (<strong>3PL</strong> i centra <em>e-fulfillment</em>). W praktyce projektowej wybiera się jeden z czterech wariantów konfiguracji sieci, pamiętając o mechanizmie <strong>DRP (Distribution Requirements Planning)</strong>: sieć sprzedaży przekazuje informacje o stanach zapasów i zapotrzebowaniu do działu zaopatrzenia i dystrybucji producenta, który na tej podstawie uruchamia zlecenia produkcyjne i alokacje wysyłek.
+      </p>
+
+      <div class="panel card-wrapper">
+        <div class="control-group" style="gap: var(--space-md);">
+          <div class="btn-row" role="group" aria-label="Warianty konfiguracji sieci dystrybucji">
+            <button type="button" class="btn btn-tab" id="net-btn-1" aria-pressed="true" onclick="selectNetwork(1)">1. Producent + Dropshipping</button>
+            <button type="button" class="btn btn-tab" id="net-btn-2" aria-pressed="false" onclick="selectNetwork(2)">2. Producent + Merge-in-transit</button>
+            <button type="button" class="btn btn-tab" id="net-btn-3" aria-pressed="false" onclick="selectNetwork(3)">3. Dystrybutor + Kurierzy (3PL)</button>
+            <button type="button" class="btn btn-tab" id="net-btn-4" aria-pressed="false" onclick="selectNetwork(4)">4. Dystrybutor + Własna ostatnia mila</button>
+          </div>
+
+          <div class="split-layout">
+            <div class="observation-well">
+              <svg id="net-svg" class="svg-stage" viewBox="0 0 600 220" role="img" aria-label="Schemat konfiguracji sieci dystrybucji">
+                <!-- Static node frames, paths updated dynamically by JS -->
+                <defs>
+                  <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/>
+                  </marker>
+                  <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"/>
+                  </marker>
+                </defs>
+                <g id="net-paths"></g>
+                <g id="net-nodes"></g>
+              </svg>
+            </div>
+
+            <div class="control-group" style="gap: var(--space-md);">
+              <div>
+                <span class="coord-label" id="net-code">WARIANT 01 · WYSYŁKA BEZPOŚREDNIA</span>
+                <h3 class="subhead" id="net-title">Magazyn producenta + wysyłka bezpośrednia (Dropshipping)</h3>
+              </div>
+              <p class="prose" id="net-desc" style="font-size: 0.96rem;">
+                Detalista pełni wyłącznie funkcję informacyjno-handlową i nie utrzymuje zapasu fizycznego. Zamówienie klienta trafia do magazynu producenta, skąd towar jest nadawany bezpośrednio do odbiorcy końcowego.
+              </p>
+              <div class="adaptive-pair">
+                <div class="kpi-tile">
+                  <span class="mono-note">Utrzymanie zapasu w detalu</span>
+                  <div class="kpi-figure-mono" id="net-inv">Zerowe (0%)</div>
+                </div>
+                <div class="kpi-tile">
+                  <span class="mono-note">Ryzyko konsolidacji</span>
+                  <div class="kpi-figure-mono" id="net-risk">Wiele paczek z kilku źródeł</div>
+                </div>
+              </div>
+              <div class="mono-note" id="net-drp">
+                Przepływ DRP: stany magazynowe producenta są współdzielone cyfrowo z siecią sprzedaży w czasie rzeczywistym.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dylemat lokalizacji zapasu -->
+      <div class="panel-low">
+        <div class="split-layout">
+          <div class="control-group" style="gap: var(--space-sm);">
+            <span class="coord-label">Rachunek ekonomiczny sieci</span>
+            <h3 class="subhead">Przeniesienie zapasów do końcówki sieci vs. regionalne centra dystrybucyjne</h3>
+            <p class="prose" style="font-size: 0.96rem;">
+              Jedną z fundamentalnych decyzji projektowych jest odpowiedź na pytanie: czy utrzymywać zapas blisko klienta końcowego, czy konsolidować go w regionalnych centrach dystrybucyjnych? Kluczową rolę odgrywa tu <strong>czynnik utrzymania zapasów</strong> — firma porównuje wzrost kosztów magazynowania, kapitału zamrożonego i zapasu bezpieczeństwa w wielu punktach końcowych z oszczędnościami na czasie reakcji i krótszym transporcie ostatniej mili.
+            </p>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="mono-note">Model scentralizowany</span>
+              <div class="kpi-figure" style="color: var(--data-2);">Niższy zapas</div>
+              <p class="mono-note" style="margin: 0;">Efekt skali w centrum regionalnym, mniejszy zapas bezpieczeństwa, dłuższa ostatnia mila.</p>
+            </div>
+            <div class="kpi-tile">
+              <span class="mono-note">Model rozproszony</span>
+              <div class="kpi-figure" style="color: var(--data-1);">Szybsza dostawa</div>
+              <p class="mono-note" style="margin: 0;">Towar blisko nabywcy, lecz wyższy sumaryczny koszt utrzymania zapasów w końcówce sieci.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 4: CENTRA LOGISTYCZNE A MAGAZYNY + WYKRES PIŁY ZAPASÓW -->
+    <section id="sekcja-centra" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">04 · Infrastruktura węzłowa i dynamika zapasu cyklicznego</div>
+        <h2 class="section-title">Centrum logistyczne pełni funkcję integrującego węzła sieci, a nie biernego składowiska</h2>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="adaptive-pair">
+          <article class="panel">
+            <div class="control-group" style="gap: var(--space-sm);">
+              <span class="badge">Obiekt punktowy</span>
+              <h3 class="subhead">Klasyczny magazyn</h3>
+              <p class="prose-muted" style="font-size: 0.95rem;">
+                Koncentruje się na składowaniu, ochronie zapasów, buforowaniu wahań popytu i kompletacji zamówień jednego przedsiębiorstwa lub wąskiej grupy dostawców.
+              </p>
+              <ul class="prose" style="font-size: 0.93rem; padding-left: 1.2rem; margin: 0;">
+                <li>Dominują operacje przyjęcia, składowania, kompletacji i wydania.</li>
+                <li>Lokalizacja podporządkowana pojedynczemu zakładowi lub rynkowi zbytu.</li>
+                <li>Ograniczona integracja międzygałęziowa transportu.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="control-group" style="gap: var(--space-sm);">
+              <span class="badge badge-brass">Węzeł sieciowy</span>
+              <h3 class="subhead">Centrum logistyczne</h3>
+              <p class="prose-muted" style="font-size: 0.95rem;">
+                Wielofunkcyjna platforma łącząca wielu niezależnych operatorów, przeładunki międzygałęziowe (np. kolej–droga) oraz zaawansowane usługi wartości dodanej (VAS).
+              </p>
+              <ul class="prose" style="font-size: 0.93rem; padding-left: 1.2rem; margin: 0;">
+                <li>Konsolidacja, dekonsolidacja (cross-docking) i wsparcie celne.</li>
+                <li>Decyzje lokalizacyjne oparte na analizie ciążenia popytu i wskaźnikach obrotu.</li>
+                <li>Integracja informacyjna wielu uczestników łańcucha dostaw.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Interaktywny Wykres Piły Zapasów -->
+      <div class="panel">
+        <div class="control-group" style="gap: var(--space-lg);">
+          <div class="control-group" style="gap: var(--space-xs);">
+            <span class="coord-label">Modelowanie zapasu cyklicznego</span>
+            <h3 class="subhead">Metoda stałego okresu zamawiania i wykres „piły” zapasów</h3>
+            <p class="prose-muted" style="font-size: 0.95rem;">
+              Stałe odstępy między zamówieniami sprawdzają się szczególnie przy uzupełnianiu <strong>zapasu cyklicznego</strong> o regularnym, łatwo prognozowalnym zużyciu. Przy produktach o niskiej wartości drobne niedoszacowanie nie paraliżuje systemu, natomiast przy wyrobach o wysokiej wartości metoda wymaga bardzo rzetelnych danych wejściowych.
+            </p>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label" for="saw-period">
+                <span>Stały okres zamawiania (T)</span>
+                <span class="control-value" id="saw-period-val">15 dni</span>
+              </label>
+              <input type="range" class="nocturne-range" id="saw-period" min="7" max="30" step="1" value="15" oninput="updateSawtooth()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="saw-demand">
+                <span>Regularne zużycie dzienne (D)</span>
+                <span class="control-value" id="saw-demand-val">24 szt./dzień</span>
+              </label>
+              <input type="range" class="nocturne-range" id="saw-demand" min="10" max="60" step="2" value="24" oninput="updateSawtooth()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="saw-safety">
+                <span>Zapas bezpieczeństwa (Zb)</span>
+                <span class="control-value" id="saw-safety-val">120 szt.</span>
+              </label>
+              <input type="range" class="nocturne-range" id="saw-safety" min="40" max="280" step="20" value="120" oninput="updateSawtooth()">
+            </div>
+          </div>
+
+          <div class="observation-well chart-box">
+            <svg id="saw-svg" class="svg-stage" viewBox="0 0 760 250" role="img" aria-label="Wykres piły zapasów w metodzie stałego okresu zamawiania"></svg>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="mono-note">Wielkość dostawy cyklicznej (Q = D × T)</span>
+              <div class="kpi-figure-mono" id="saw-q">360 szt.</div>
+            </div>
+            <div class="kpi-tile">
+              <span class="mono-note">Stan maksymalny (Q + Zb)</span>
+              <div class="kpi-figure-mono" id="saw-max">480 szt.</div>
+            </div>
+            <div class="kpi-tile">
+              <span class="mono-note">Średni zapas całkowity (Q/2 + Zb)</span>
+              <div class="kpi-figure-mono" id="saw-avg">300 szt.</div>
+            </div>
+            <div class="kpi-tile">
+              <span class="mono-note">Częstotliwość zamówień (60 dni)</span>
+              <div class="kpi-figure-mono" id="saw-cycles">4 cykle</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 5: LOGISTYKA ZWROTNA, RECYKLING I UPCYCLING -->
+    <section id="sekcja-zwrotna" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">05 · Logistyka zwrotna, odzysk wartości i gospodarka cyrkularna</div>
+        <h2 class="section-title">Co dzieje się z butami odesłanymi do e-sklepu? O ekonomice zwrotu decyduje pierwsza selekcja</h2>
+      </div>
+
+      <div class="definition-strip">
+        <span class="coord-label">Definicja logistyki zwrotnej (Reverse Logistics)</span>
+        <p class="prose">
+          Planowanie, realizacja i kontrola sprawnego oraz efektywnego kosztowo przepływu surowców, zapasów, wyrobów gotowych i związanych z nimi informacji <strong>od miejsca konsumpcji do miejsca pochodzenia</strong> w celu odzyskania wartości lub właściwego unieszkodliwienia.
+        </p>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="adaptive-pair">
+          <div class="panel-low">
+            <div class="control-group" style="gap: var(--space-xs);">
+              <span class="badge badge-positive">Cel 1 · Odzysk wartości</span>
+              <h3 class="subhead">Hierarchia powrotu produktu na rynek</h3>
+              <p class="prose-muted" style="font-size: 0.95rem;">
+                Od najwyższej zachowanej wartości ekonomicznej ku odzyskowi materiałowemu: <strong>ponowna sprzedaż</strong> (e-commerce / outlet) &rarr; <strong>naprawa i odnowienie</strong> &rarr; <strong>odzysk części zamiennych</strong> &rarr; <strong>recykling lub upcycling surowców</strong>.
+              </p>
+            </div>
+          </div>
+          <div class="panel-low">
+            <div class="control-group" style="gap: var(--space-xs);">
+              <span class="badge badge-warning">Cel 2 · Właściwe usunięcie</span>
+              <h3 class="subhead">Bezpieczna utylizacja frakcji nieodzyskiwalnych</h3>
+              <p class="prose-muted" style="font-size: 0.95rem;">
+                To, czego nie da się wykorzystać ekonomicznie ani technologicznie, musi zostać wycofane z obiegu w sposób bezpieczny środowiskowo i udokumentowany kosztowo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interaktywny Symulator Triage'u Zwrotów -->
+      <div class="panel">
+        <div class="control-group" style="gap: var(--space-lg);">
+          <div class="control-group" style="gap: var(--space-xs);">
+            <span class="coord-label">Symulator decyzji o przeznaczeniu zwrotu</span>
+            <h3 class="subhead">Wpływ rodzaju zwrotu i opóźnienia selekcji na odzyskaną wartość</h3>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label" for="rev-case">Scenariusz zwrotu</label>
+              <select id="rev-case" class="nocturne-select" onchange="updateReverseSim()">
+                <option value="shoes_mint">Obuwie z e-sklepu — nietrafiony rozmiar, stan idealny</option>
+                <option value="shoes_scuff">Obuwie z e-sklepu — uszkodzone pudełko lub drobne zabrudzenie</option>
+                <option value="electronics_fault">Urządzenie z wadą modułu — sprawna większość podzespołów</option>
+                <option value="wind_blade">Kompozytowa łopata morskiej turbiny wiatrowej po eksploatacji</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="rev-delay">
+                <span>Czas do decyzji sortowniczej</span>
+                <span class="control-value" id="rev-delay-val">3 dni</span>
+              </label>
+              <input type="range" class="nocturne-range" id="rev-delay" min="1" max="45" step="1" value="3" oninput="updateReverseSim()">
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="observation-well chart-box">
+              <svg id="rev-svg" class="svg-stage" viewBox="0 0 540 230" role="img" aria-label="Krzywa utraty wartości zwrotu w czasie i ścieżka przeznaczenia"></svg>
+            </div>
+
+            <div class="control-group" style="gap: var(--space-md);">
+              <div class="kpi-grid">
+                <div class="kpi-tile">
+                  <span class="mono-note">Odzyskana wartość bazowa</span>
+                  <div class="kpi-figure" id="rev-value" style="color: var(--positive);">88%</div>
+                </div>
+                <div class="kpi-tile">
+                  <span class="mono-note">Presja kosztu całkowitego</span>
+                  <div class="kpi-figure-mono" id="rev-cost">Umiarkowana</div>
+                </div>
+              </div>
+              <div class="observation-well" style="display: grid; gap: var(--space-xs);">
+                <div class="badge badge-brass" id="rev-action-badge">Ścieżka: Ponowna sprzedaż</div>
+                <p class="prose" id="rev-explanation" style="font-size: 0.95rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 zasad logistyki zwrotnej i rozróżnienie recykling vs upcycling -->
+      <div class="split-layout">
+        <div class="control-group" style="gap: var(--space-sm);">
+          <span class="coord-label">Kanon operacyjny</span>
+          <h3 class="subhead">Pięć reguł zarządzania przepływem wstecznym</h3>
+          <ol class="principles-list">
+            <li>
+              <span class="principle-num">01</span>
+              <div><strong>Część systemu:</strong> przepływ wstecz jest pełnoprawnym elementem systemu logistycznego i wymaga planowania na równi z dystrybucją pierwotną.</div>
+            </li>
+            <li>
+              <span class="principle-num">02</span>
+              <div><strong>Różnorodność organizacji:</strong> zwroty konsumenckie, gwarancyjne, wycofania partii i odpady poużytkowe wymagają odrębnych procesów.</div>
+            </li>
+            <li>
+              <span class="principle-num">03</span>
+              <div><strong>Czas i selekcja:</strong> o odzyskanej wartości decyduje szybka i trafna decyzja o przeznaczeniu w punkcie przyjęcia.</div>
+            </li>
+            <li>
+              <span class="principle-num">04</span>
+              <div><strong>Koszt całkowity i prewencja:</strong> zwrot liczymy w koszcie całkowitym (transport, inspekcja, utrata marży), a najtańszy jest ten, któremu zapobiegliśmy.</div>
+            </li>
+            <li>
+              <span class="principle-num">05</span>
+              <div><strong>Recykling a upcycling:</strong> recykling odzyskuje materiał (często do zastosowań o niższej klasie), natomiast upcycling podnosi wartość produktu lub komponentu — oba procesy wymagają sprawnej logistyki.</div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="panel" aria-label="Studium przemysłowe upcyclingu i recyklingu">
+          <div class="control-group" style="gap: var(--space-md);">
+            <span class="badge badge-positive">Studium przemysłowe</span>
+            <h3 class="subhead">Recykling i upcycling wielkogabarytowych kompozytów</h3>
+            <p class="prose-muted" style="font-size: 0.95rem;">
+              Wycofywane z eksploatacji łopaty morskich turbin wiatrowych stanowią ekstremalne wyzwanie dla logistyki zwrotnej ze względu na gabaryty, ciężar i złożoną strukturę żywiczno-włóknistą.
+            </p>
+            <p class="prose-muted" style="font-size: 0.95rem;">
+              Wdrożenie nowych żywic umożliwiających chemiczne rozdzielenie materiałów pozwala odzyskać czyste włókna i komponenty do wtórnych zastosowań bez utraty parametrów. Równie istotny pozostaje jednak <strong>transport powrotny, demontaż na miejscu i konsolidacja ładunków</strong> — bez zaplanowanej sieci zwrotnej nawet zaawansowana technologia materiałowa nie zamknie obiegu.
+            </p>
+            <div class="observation-well">
+              <div class="mono-note">Zasada zamykania pętli: technologia odzysku materiałowego działa wyłącznie wtedy, gdy towarzyszy jej opłacalna logistyka zbiórki i przeładunku.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEKCJA 6: WERYFIKACJA ZROZUMIENIA -->
+    <section id="sekcja-synteza" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">06 · Weryfikacja zrozumienia</div>
+        <h2 class="section-title">Cztery scenariusze sprawdzające intuicję projektową</h2>
+      </div>
+
+      <div class="btn-row" style="justify-content: space-between;">
+        <p class="prose-muted" id="quiz-score-line" style="font-size: 0.95rem;">
+          Wybierz odpowiedź w każdym scenariuszu, aby zweryfikować uzasadnienie systemowe. Wynik bieżący: <strong id="quiz-score">0 / 4</strong>.
+        </p>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Wyczyść odpowiedzi</button>
+      </div>
+
+      <div class="quiz-grid">
+        <article class="quiz-card" id="qcard-1">
+          <div class="coord-label">Scenariusz 01 · Łańcuch wartości</div>
+          <h3 class="subhead">Producent sprzętu AGD stosuje wspólną platformę bazową i uniwersalne silniki, a obudowy i panel sterowania dopasowuje po wpłynięciu zamówienia z rynku. Co osiąga?</h3>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 0, false)">Całkowite przejście na projektowanie od zera (ETO) bez utrzymywania jakichkolwiek zapasów.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 1, true)">Efekt modułowości (ATO): redukcję kosztów przez standaryzację bazy i krótszy czas reakcji niż przy produkcji od podstaw.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 2, false)">Wydłużenie kanału dystrybucji intensywnej bez wpływu na elastyczność produkcji.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-1"></div>
+        </article>
+
+        <article class="quiz-card" id="qcard-2">
+          <div class="coord-label">Scenariusz 02 · Konfiguracja sieci</div>
+          <h3 class="subhead">Klient zamawia w sklepie internetowym zestaw złożony z trzech produktów pochodzących od różnych producentów i oczekuje jednej wspólnej przesyłki. Który wariant jest właściwy?</h3>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 0, false)">Klasyczny dropshipping z wysyłką bezpośrednio z trzech odrębnych magazynów producentów.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 1, true)">Konsolidacja w drodze (merge-in-transit) łącząca części zamówienia w węźle tranzytowym przed klientem.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 2, false)">Dystrybucja wyłączna bez żadnej wymiany informacji między ogniwami.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-2"></div>
+        </article>
+
+        <article class="quiz-card" id="qcard-3">
+          <div class="coord-label">Scenariusz 03 · Zapasy i centra</div>
+          <h3 class="subhead">Kiedy metoda stałego okresu zamawiania sprawdza się najpewniej i co odróżnia centrum logistyczne od klasycznego magazynu?</h3>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 0, true)">Przy regularnym zużyciu zapasu cyklicznego; centrum logistyczne integruje transport międzygałęziowy i usługi dodane wielu podmiotów.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 1, false)">Wyłącznie przy zupełnie nieprzewidywalnym popycie projektowym; oba obiekty różnią się tylko powierzchnią dachu.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 2, false)">Tylko w logistyce zwrotnej; centrum logistyczne nigdy nie realizuje przeładunków.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-3"></div>
+        </article>
+
+        <article class="quiz-card" id="qcard-4">
+          <div class="coord-label">Scenariusz 04 · Logistyka zwrotna</div>
+          <h3 class="subhead">Które twierdzenie najtrafniej opisuje ekonomię logistyki zwrotnej i relację między recyklingiem a upcyclingiem?</h3>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(4, 0, false)">Zwrot należy rozliczać wyłącznie w koszcie transportu powrotnego, a czas decyzji selekcyjnej nie wpływa na marżę.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(4, 1, false)">Recykling i upcycling oznaczają dokładnie to samo i nie wymagają planowania logistycznego.</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(4, 2, true)">Zwrot liczymy w koszcie całkowitym, najtańszy jest ten, któremu zapobiegliśmy, a upcycling podnosi wartość w przeciwieństwie do zwykłego odzysku materiału.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-4"></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="guide-footer">
+    <div class="coord-label">Zakres merytoryczny podręcznika</div>
+    <p class="prose-muted" style="font-size: 0.9rem;">
+      Opracowanie obejmuje podstawy definicyjne logistyki i łańcucha dostaw, punkty indywidualizacji, projektowanie i szerokość kanałów dystrybucji, warianty konfiguracji sieci wraz z planowaniem potrzeb dystrybucyjnych (DRP), funkcje centrów logistycznych, zarządzanie zapasem cyklicznym oraz zasady logistyki zwrotnej, recyklingu i upcyclingu.
+    </p>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       1. DECOUPLING POINT SIMULATOR
+       ========================================================== */
+    const DECOUPLING_DATA = {
+      mts: {
+        x: 446,
+        leadtime: `Od ręki (1–2 dni)`,
+        margin: `Niska · Zapas wyrobów`,
+        desc: `Wytwarzanie na magazyn (Make-to-Stock): pełna standaryzacja produktu. Klient otrzymuje wyrób natychmiast z magazynu dystrybucyjnego, a ryzyko logistyczne spoczywa na trafności prognoz popytu.`
+      },
+      ato: {
+        x: 338,
+        leadtime: `Krótki (3–7 dni)`,
+        margin: `Średnia · Moduły bazowe`,
+        desc: `Montaż na zamówienie (Assemble-to-Order): wspólne platformy i uniwersalne podzespoły są produkowane pod prognozę, a finalna konfiguracja dla odbiorcy następuje po złożeniu zamówienia.`
+      },
+      mto: {
+        x: 228,
+        leadtime: `Średni (2–4 tyg.)`,
+        margin: `Podwyższona · Zapasy surowców`,
+        desc: `Wytwarzanie na zamówienie (Make-to-Order): w magazynie utrzymywane są głównie surowce i półprodukty. Produkcja właściwa rusza pod konkretne zlecenie klienta.`
+      },
+      eto: {
+        x: 118,
+        leadtime: `Długi (kilka mies.)`,
+        margin: `Wysoka · Indywidualny projekt`,
+        desc: `Projektowanie na zamówienie (Engineer-to-Order): między produkcją na magazyn a projektem pod klienta przebiega wyraźna przepaść jakościowa — każde zlecenie wymaga prac inżynierskich i dedykowanych zakupów.`
+      }
+    };
+
+    function selectDecoupling(mode) {
+      const cfg = DECOUPLING_DATA[mode];
+      if (!cfg) return;
+
+      const keys = [`mts`, `ato`, `mto`, `eto`];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`dp-btn-` + keys[i]);
+        if (btn) btn.setAttribute(`aria-pressed`, keys[i] === mode ? `true` : `false`);
+      }
+
+      const fBar = document.getElementById(`dp-forecast-bar`);
+      const oBar = document.getElementById(`dp-order-bar`);
+      const mLine = document.getElementById(`dp-marker-line`);
+      const mDot = document.getElementById(`dp-marker-dot`);
+      const mLbl = document.getElementById(`dp-marker-label`);
+
+      if (fBar) fBar.setAttribute(`width`, String(Math.max(0, cfg.x - 18)));
+      if (oBar) {
+        oBar.setAttribute(`x`, String(cfg.x));
+        oBar.setAttribute(`width`, String(Math.max(0, 542 - cfg.x)));
+      }
+      if (mLine) {
+        mLine.setAttribute(`x1`, String(cfg.x));
+        mLine.setAttribute(`x2`, String(cfg.x));
+      }
+      if (mDot) mDot.setAttribute(`cx`, String(cfg.x));
+      if (mLbl) mLbl.setAttribute(`x`, String(cfg.x));
+
+      const ltEl = document.getElementById(`dp-leadtime`);
+      const mgEl = document.getElementById(`dp-margin`);
+      const dsEl = document.getElementById(`dp-desc`);
+      if (ltEl) ltEl.textContent = cfg.leadtime;
+      if (mgEl) mgEl.textContent = cfg.margin;
+      if (dsEl) dsEl.textContent = cfg.desc;
+    }
+
+    /* ==========================================================
+       2. DISTRIBUTION CHANNELS INSPECTOR
+       ========================================================== */
+    const CHANNEL_DATA = {
+      int: {
+        title: `Dystrybucja intensywna · Maksymalna ekspozycja`,
+        badge: `Długi kanał · Wysoka rotacja`,
+        body: `Priorytetem jest fizyczna obecność produktu w każdym możliwym punkcie sprzedaży (dyskonty, sklepy osiedlowe, stacje paliw). Wymaga sprawnego systemu uzupełniania zapasów i wysokiego poziomu standaryzacji logistycznej.`,
+        meta: `Wymóg informacyjny: ciągła synchronizacja stanów magazynowych i prognoz popytu w czasie zbliżonym do rzeczywistego.`
+      },
+      sel: {
+        title: `Dystrybucja selektywna · Równowaga zasięgu i kontroli`,
+        badge: `Średni kanał · Dobór partnerów`,
+        body: `Producent wybiera ograniczoną liczbę wyspecjalizowanych pośredników, którzy gwarantują odpowiedni standard ekspozycji, solidność obsługi oraz kontrolę nad polityką cenową i zapasami.`,
+        meta: `Zastosowanie: dobra trwałego użytku, zakupy okresowe o średniej cenie (elektronika użytkowa, odzież specjalistyczna).`
+      },
+      exc: {
+        title: `Dystrybucja wyłączna · Prestiż i doradztwo`,
+        badge: `Krótki kanał · Wysoka marża`,
+        body: `W danym regionie działa jeden autoryzowany partner lub sprzedaż odbywa się bezpośrednio. Strategia chroni prestiż marki oraz zabezpiecza specjalistyczne wsparcie techniczne i serwisowe przy dużych lub kosztownych transakcjach.`,
+        meta: `Zastosowanie: dobra luksusowe oraz specjalistyczne systemy B2B wymagające opieki posprzedażowej.`
+      },
+      omni: {
+        title: `Omnichannel, D2C i platformy e-fulfillment`,
+        badge: `Kanał hybrydowy · Integracja cyfrowa`,
+        body: `Klient swobodnie łączy zakup online z odbiorem lub zwrotem w punkcie stacjonarnym. Modele Direct-to-Consumer (D2C) oraz platformy marketplace opierają się na zintegrowanych centrach e-fulfillment i wyspecjalizowanych operatorach 3PL.`,
+        meta: `Klucz sukcesu: jednolity widok zapasów niezależnie od tego, czy towar opuszcza magazyn centralny, czy sklep lokalny.`
+      }
+    };
+
+    function selectChannel(key) {
+      const cfg = CHANNEL_DATA[key];
+      if (!cfg) return;
+
+      const btnKeys = [`int`, `sel`, `exc`, `omni`];
+      for (let i = 0; i < btnKeys.length; i++) {
+        const btn = document.getElementById(`ch-btn-` + btnKeys[i]);
+        if (btn) btn.setAttribute(`aria-pressed`, btnKeys[i] === key ? `true` : `false`);
+      }
+
+      const colCells = document.querySelectorAll(`.nocturne-table [data-col]`);
+      for (let i = 0; i < colCells.length; i++) {
+        const cell = colCells[i];
+        if (cell.getAttribute(`data-col`) === key) {
+          cell.classList.add(`col-active`);
+        } else {
+          cell.classList.remove(`col-active`);
+        }
+      }
+
+      const titleEl = document.getElementById(`ch-title`);
+      const badgeEl = document.getElementById(`ch-badge`);
+      const bodyEl = document.getElementById(`ch-body`);
+      const metaEl = document.getElementById(`ch-meta`);
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (badgeEl) badgeEl.textContent = cfg.badge;
+      if (bodyEl) bodyEl.textContent = cfg.body;
+      if (metaEl) metaEl.textContent = cfg.meta;
+    }
+
+    /* ==========================================================
+       3. DISTRIBUTION NETWORK CONFIGURATOR
+       ========================================================== */
+    const NETWORK_DATA = {
+      1: {
+        code: `WARIANT 01 · WYSYŁKA BEZPOŚREDNIA`,
+        title: `Magazyn producenta + wysyłka bezpośrednia (Dropshipping)`,
+        desc: `Detalista pełni wyłącznie funkcję informacyjno-handlową i nie utrzymuje zapasu fizycznego. Zamówienie klienta trafia do magazynu producenta, skąd towar jest nadawany bezpośrednio do odbiorcy końcowego.`,
+        inv: `Zerowe (0%)`,
+        risk: `Rozbicie koszyka na wiele paczek`,
+        drp: `Przepływ DRP: stany magazynowe producenta są współdzielone cyfrowo z siecią sprzedaży w czasie rzeczywistym.`
+      },
+      2: {
+        code: `WARIANT 02 · KONSOLIDACJA W DRODZE`,
+        title: `Magazyn producenta + konsolidacja w drodze (Merge-in-transit)`,
+        desc: `Części zamówienia pochodzące od kilku różnych dostawców lub fabryk płyną równolegle do punktu przeładunkowego (bez długotrwałego składowania) i zostają scalone w jedną przesyłkę przed dostawą do klienta.`,
+        inv: `Brak zapasu w punkcie styku`,
+        risk: `Synchronizacja terminów dostaw składowych`,
+        drp: `Przepływ DRP: harmonogramy wysyłek kilku zakładów muszą zbiec się w jednym oknie czasowym w węźle konsolidacyjnym.`
+      },
+      3: {
+        code: `WARIANT 03 · CENTRA E-FULFILLMENT I 3PL`,
+        title: `Magazyn dystrybutora + przesyłki kurierskie`,
+        desc: `Zapas znajduje się w magazynie dystrybutora, na platformie handlowej lub w centrum e-fulfillment operatora 3PL. Kompletacja odbywa się na miejscu, a ostatni odcinek obsługuje zewnętrzna sieć kurierska.`,
+        inv: `Skupione w węzłach 3PL`,
+        risk: `Zależność od stawek i jakości kurierów`,
+        drp: `Przepływ DRP: centrum dystrybucyjne agreguje prognozy sprzedaży i generuje zbiorcze zamówienia uzupełniające do producentów.`
+      },
+      4: {
+        code: `WARIANT 04 · WŁASNA OSTATNIA MILA`,
+        title: `Magazyn dystrybutora + własna ostatnia mila`,
+        desc: `Dystrybutor utrzymuje regionalne lub lokalne zapasy i samodzielnie organizuje końcowy dowóz własną flotą. Zapewnia najwyższą kontrolę nad oknami dostaw, wniesieniem lub odbiorem zwrotów.`,
+        inv: `Wysokie · Blisko odbiorcy`,
+        risk: `Koszt floty i utrzymania zapasu`,
+        drp: `Przepływ DRP: ścisłe planowanie rotacji lokalnej minimalizuje koszt zamrożonego kapitału przy zachowaniu szybkiego serwisu.`
+      }
+    };
+
+    function svgEl(tag, attrs, text) {
+      const el = document.createElementNS(`http://www.w3.org/2000/svg`, tag);
+      for (const k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          el.setAttribute(k, String(attrs[k]));
+        }
+      }
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function drawNode(parent, x, y, w, h, title, sub, accent) {
+      const stroke = accent ? `var(--primary)` : `var(--outline)`;
+      const fill = accent ? `var(--surface-container-high)` : `var(--surface-container)`;
+      parent.appendChild(svgEl(`rect`, { x: x, y: y, width: w, height: h, rx: 4, fill: fill, stroke: stroke, 'stroke-width': 1.5 }));
+      parent.appendChild(svgEl(`text`, { x: x + w / 2, y: y + h / 2 - 4, 'text-anchor': `middle`, fill: `var(--on-surface)`, 'font-family': `var(--font-label)`, 'font-size': 11, 'font-weight': 600 }, title));
+      if (sub) {
+        parent.appendChild(svgEl(`text`, { x: x + w / 2, y: y + h / 2 + 12, 'text-anchor': `middle`, fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`, 'font-size': 9 }, sub));
+      }
+    }
+
+    function selectNetwork(variant) {
+      const cfg = NETWORK_DATA[variant];
+      if (!cfg) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`net-btn-` + i);
+        if (btn) btn.setAttribute(`aria-pressed`, i === variant ? `true` : `false`);
+      }
+
+      const codeEl = document.getElementById(`net-code`);
+      const titleEl = document.getElementById(`net-title`);
+      const descEl = document.getElementById(`net-desc`);
+      const invEl = document.getElementById(`net-inv`);
+      const riskEl = document.getElementById(`net-risk`);
+      const drpEl = document.getElementById(`net-drp`);
+
+      if (codeEl) codeEl.textContent = cfg.code;
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (descEl) descEl.textContent = cfg.desc;
+      if (invEl) invEl.textContent = cfg.inv;
+      if (riskEl) riskEl.textContent = cfg.risk;
+      if (drpEl) drpEl.textContent = cfg.drp;
+
+      const pathsG = document.getElementById(`net-paths`);
+      const nodesG = document.getElementById(`net-nodes`);
+      if (!pathsG || !nodesG) return;
+      pathsG.innerHTML = ``;
+      nodesG.innerHTML = ``;
+
+      if (variant === 1) {
+        drawNode(nodesG, 24, 34, 150, 56, `PRODUCENT`, `zapas gotowy`, true);
+        drawNode(nodesG, 24, 134, 150, 52, `DETALISTA`, `brak zapasu (0%)`, false);
+        drawNode(nodesG, 430, 82, 146, 58, `KLIENT`, `odbiór bezpośredni`, true);
+
+        pathsG.appendChild(svgEl(`path`, { d: `M 430 120 Q 300 165 174 160`, fill: `none`, stroke: `var(--data-2)`, 'stroke-width': 1.8, 'stroke-dasharray': `4 3`, 'marker-end': `url(#arrow-sky)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 99 134 L 99 94`, fill: `none`, stroke: `var(--data-2)`, 'stroke-width': 1.8, 'stroke-dasharray': `4 3`, 'marker-end': `url(#arrow-sky)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 174 62 Q 305 56 426 102`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2.2, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`text`, { x: 300, y: 50, 'text-anchor': `middle`, fill: `var(--data-1)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `PRZEPŁYW TOWARU (WYSYŁKA BEZPOŚREDNIA)`));
+        pathsG.appendChild(svgEl(`text`, { x: 305, y: 174, 'text-anchor': `middle`, fill: `var(--data-2)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `ZAMÓWIENIE I INFORMACJA`));
+      } else if (variant === 2) {
+        drawNode(nodesG, 22, 26, 136, 48, `DOSTAWCA A`, `komponenty`, false);
+        drawNode(nodesG, 22, 144, 136, 48, `DOSTAWCA B`, `akcesoria`, false);
+        drawNode(nodesG, 226, 82, 148, 56, `MERGE-IN-TRANSIT`, `konsolidacja w drodze`, true);
+        drawNode(nodesG, 434, 82, 142, 56, `KLIENT`, `jedna paczka`, true);
+
+        pathsG.appendChild(svgEl(`path`, { d: `M 158 50 L 222 98`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 158 168 L 222 122`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 374 110 L 430 110`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2.5, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 505 138 Q 300 206 90 194`, fill: `none`, stroke: `var(--data-2)`, 'stroke-width': 1.6, 'stroke-dasharray': `4 3`, 'marker-end': `url(#arrow-sky)` }));
+        pathsG.appendChild(svgEl(`text`, { x: 402, y: 98, 'text-anchor': `middle`, fill: `var(--data-1)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `SCALONA`));
+        pathsG.appendChild(svgEl(`text`, { x: 300, y: 205, 'text-anchor': `middle`, fill: `var(--data-2)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `SYNCHRONIZACJA DRP ZAMÓWIENIA`));
+      } else if (variant === 3) {
+        drawNode(nodesG, 20, 82, 126, 56, `PRODUCENT`, `dostawy paletowe`, false);
+        drawNode(nodesG, 198, 76, 158, 68, `E-FULFILLMENT`, `dystrybutor / 3PL`, true);
+        drawNode(nodesG, 408, 34, 168, 48, `KURIER · PACZKA`, `sieć zewnętrzna`, false);
+        drawNode(nodesG, 408, 134, 168, 48, `KLIENT KOŃCOWY`, `dostawa standard`, true);
+
+        pathsG.appendChild(svgEl(`path`, { d: `M 146 110 L 194 110`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2.2, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 356 96 L 404 62`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 492 82 L 492 130`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 408 160 L 277 148`, fill: `none`, stroke: `var(--data-2)`, 'stroke-width': 1.6, 'stroke-dasharray': `4 3`, 'marker-end': `url(#arrow-sky)` }));
+        pathsG.appendChild(svgEl(`text`, { x: 170, y: 98, 'text-anchor': `middle`, fill: `var(--data-1)`, 'font-family': `var(--font-label)`, 'font-size': 9 }, `UZUPEŁNIENIE`));
+        pathsG.appendChild(svgEl(`text`, { x: 332, y: 176, 'text-anchor': `middle`, fill: `var(--data-2)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `ZAMÓWIENIE PLATFORMY`));
+      } else {
+        drawNode(nodesG, 20, 82, 130, 56, `PRODUCENT`, `zasilanie bazy`, false);
+        drawNode(nodesG, 202, 76, 160, 68, `MAGAZYN LOKALNY`, `zapas blisko klienta`, true);
+        drawNode(nodesG, 418, 76, 160, 68, `WŁASNA FLOTA`, `ostatnia mila + zwrot`, true);
+
+        pathsG.appendChild(svgEl(`path`, { d: `M 150 110 L 198 110`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2.2, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 362 110 L 414 110`, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2.5, 'marker-end': `url(#arrow-brass)` }));
+        pathsG.appendChild(svgEl(`path`, { d: `M 498 144 Q 290 198 85 142`, fill: `none`, stroke: `var(--data-2)`, 'stroke-width': 1.6, 'stroke-dasharray': `4 3`, 'marker-end': `url(#arrow-sky)` }));
+        pathsG.appendChild(svgEl(`text`, { x: 290, y: 192, 'text-anchor': `middle`, fill: `var(--data-2)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `PEŁNA KONTROLA DRP I OKIEN DORĘCZENIA`));
+        pathsG.appendChild(svgEl(`text`, { x: 282, y: 58, 'text-anchor': `middle`, fill: `var(--data-1)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `KRÓTKI CZAS REAKCJI · WYŻSZY KOSZT ZAPASU`));
+      }
+    }
+
+    /* ==========================================================
+       4. SAWTOOTH INVENTORY CHART
+       ========================================================== */
+    function updateSawtooth() {
+      const pInput = document.getElementById(`saw-period`);
+      const dInput = document.getElementById(`saw-demand`);
+      const sInput = document.getElementById(`saw-safety`);
+      const svg = document.getElementById(`saw-svg`);
+      if (!pInput || !dInput || !sInput || !svg) return;
+
+      const T = parseInt(pInput.value, 10);
+      const D = parseInt(dInput.value, 10);
+      const Zb = parseInt(sInput.value, 10);
+
+      const pVal = document.getElementById(`saw-period-val`);
+      const dVal = document.getElementById(`saw-demand-val`);
+      const sVal = document.getElementById(`saw-safety-val`);
+      if (pVal) pVal.textContent = T + ` dni`;
+      if (dVal) dVal.textContent = D + ` szt./dzień`;
+      if (sVal) sVal.textContent = Zb + ` szt.`;
+
+      const Q = D * T;
+      const maxStock = Q + Zb;
+      const avgStock = Math.round(Q / 2 + Zb);
+      const cycles = (60 / T).toFixed(1).replace(`.0`, ``);
+
+      const qEl = document.getElementById(`saw-q`);
+      const maxEl = document.getElementById(`saw-max`);
+      const avgEl = document.getElementById(`saw-avg`);
+      const cycEl = document.getElementById(`saw-cycles`);
+      if (qEl) qEl.textContent = Q + ` szt.`;
+      if (maxEl) maxEl.textContent = maxStock + ` szt.`;
+      if (avgEl) avgEl.textContent = avgStock + ` szt.`;
+      if (cycEl) cycEl.textContent = cycles + ` cykle`;
+
+      svg.innerHTML = ``;
+      const padL = 62;
+      const padR = 24;
+      const padT = 26;
+      const padB = 38;
+      const W = 760 - padL - padR;
+      const H = 250 - padT - padB;
+      const yMax = Math.max(maxStock * 1.12, 400);
+
+      function mapX(day) {
+        return padL + (day / 60) * W;
+      }
+      function mapY(qty) {
+        return padT + H - (qty / yMax) * H;
+      }
+
+      // Horizontal gridlines
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const val = Math.round((yMax / ticks) * i);
+        const y = mapY(val);
+        svg.appendChild(svgEl(`line`, { x1: padL, y1: y, x2: padL + W, y2: y, stroke: `var(--outline-variant)`, 'stroke-width': 1, 'stroke-dasharray': i === 0 ? `none` : `3 3` }));
+        svg.appendChild(svgEl(`text`, { x: padL - 8, y: y + 4, 'text-anchor': `end`, fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, String(val)));
+      }
+
+      // X axis labels
+      for (let d = 0; d <= 60; d += 10) {
+        const x = mapX(d);
+        svg.appendChild(svgEl(`line`, { x1: x, y1: padT + H, x2: x, y2: padT + H + 5, stroke: `var(--outline)` }));
+        svg.appendChild(svgEl(`text`, { x: x, y: padT + H + 19, 'text-anchor': `middle`, fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `D` + d));
+      }
+
+      // Safety stock line
+      const ySafety = mapY(Zb);
+      svg.appendChild(svgEl(`line`, { x1: padL, y1: ySafety, x2: padL + W, y2: ySafety, stroke: `var(--data-2)`, 'stroke-width': 1.5, 'stroke-dasharray': `5 4` }));
+      svg.appendChild(svgEl(`text`, { x: padL + W, y: ySafety - 6, 'text-anchor': `end`, fill: `var(--data-2)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `ZAPAS BEZPIECZEŃSTWA (Zb = ` + Zb + `)`));
+
+      // Average stock line
+      const yAvg = mapY(avgStock);
+      svg.appendChild(svgEl(`line`, { x1: padL, y1: yAvg, x2: padL + W, y2: yAvg, stroke: `var(--data-3)`, 'stroke-width': 1.3, 'stroke-dasharray': `2 4` }));
+      svg.appendChild(svgEl(`text`, { x: padL + 8, y: yAvg - 6, fill: `var(--data-3)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `ŚREDNI ZAPAS = ` + avgStock + ` szt.`));
+
+      // Build sawtooth path across 60 days
+      let pathD = ``;
+      let areaD = ``;
+      let day = 0;
+      let first = true;
+      const replenishmentPoints = [];
+
+      while (day < 60) {
+        const nextDay = Math.min(60, day + T);
+        const endStock = maxStock - (nextDay - day) * D;
+        const x0 = mapX(day);
+        const y0 = mapY(maxStock);
+        const x1 = mapX(nextDay);
+        const y1 = mapY(endStock);
+
+        if (first) {
+          pathD += `M ` + x0.toFixed(1) + ` ` + y0.toFixed(1);
+          areaD += `M ` + x0.toFixed(1) + ` ` + mapY(0).toFixed(1) + ` L ` + x0.toFixed(1) + ` ` + y0.toFixed(1);
+          first = false;
+        } else {
+          pathD += ` L ` + x0.toFixed(1) + ` ` + y0.toFixed(1);
+          areaD += ` L ` + x0.toFixed(1) + ` ` + y0.toFixed(1);
+        }
+        replenishmentPoints.push({ x: x0, y: y0, day: day });
+        pathD += ` L ` + x1.toFixed(1) + ` ` + y1.toFixed(1);
+        areaD += ` L ` + x1.toFixed(1) + ` ` + y1.toFixed(1);
+        day = nextDay;
+      }
+      areaD += ` L ` + mapX(60).toFixed(1) + ` ` + mapY(0).toFixed(1) + ` Z`;
+
+      svg.appendChild(svgEl(`path`, { d: areaD, fill: `var(--data-1-area)` }));
+      svg.appendChild(svgEl(`path`, { d: pathD, fill: `none`, stroke: `var(--data-1)`, 'stroke-width': 2 }));
+
+      for (let i = 0; i < replenishmentPoints.length; i++) {
+        const pt = replenishmentPoints[i];
+        svg.appendChild(svgEl(`circle`, { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: 3.5, fill: `var(--data-1)` }));
+      }
+
+      // Direct callout annotation on first peak
+      const callX = mapX(Math.min(18, T * 0.45));
+      svg.appendChild(svgEl(`line`, { x1: mapX(0), y1: mapY(maxStock), x2: callX, y2: padT - 6, stroke: `var(--primary)`, 'stroke-width': 1 }));
+      svg.appendChild(svgEl(`text`, { x: callX + 4, y: padT - 4, fill: `var(--primary)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, `DOSTAWA CYKLICZNA Q = ` + Q + ` szt. co ` + T + ` dni`));
+    }
+
+    /* ==========================================================
+       5. REVERSE LOGISTICS TRIAGE SIMULATOR
+       ========================================================== */
+    const REVERSE_SCENARIOS = {
+      shoes_mint: {
+        baseValue: 94,
+        decayRate: 1.15,
+        fastAction: `Ścieżka: Ponowna sprzedaż (e-commerce)`,
+        slowAction: `Ścieżka: Przecena / Outlet sezonowy`,
+        threshold: 14,
+        fastText: `Szybka inspekcja w punkcie przyjęć przywraca parę obuwia do pełnowartościowej sprzedaży internetowej przy minimalnej utracie marży.`,
+        slowText: `Opóźnienie selekcji powoduje wyjście modelu z bieżącego okna sezonowego; produkt trafia do kanału wyprzedażowego przy wyższym koszcie magazynowania.`
+      },
+      shoes_scuff: {
+        baseValue: 74,
+        decayRate: 1.25,
+        fastAction: `Ścieżka: Odnowienie i przepakowanie`,
+        slowAction: `Ścieżka: Wyprzedaż klasy B / Części`,
+        threshold: 12,
+        fastText: `Wymiana kartonu i kosmetyczne odświeżenie przywracają wysoką wartość odzysku w kanale outletowym lub bezpośrednio u producenta.`,
+        slowText: `Przedłużone składowanie zamraża kapitał i zwiększa koszt całkowity obsługi zwrotu powyżej potencjalnej ceny odsprzedaży.`
+      },
+      electronics_fault: {
+        baseValue: 58,
+        decayRate: 0.95,
+        fastAction: `Ścieżka: Naprawa lub odzysk części zamiennych`,
+        slowAction: `Ścieżka: Recykling materiałowy podzespołów`,
+        threshold: 18,
+        fastText: `Sprawne moduły trafiają do serwisu jako pełnowartościowe części zamienne, ograniczając koszty zakupu nowych komponentów.`,
+        slowText: `Starzenie technologiczne szybko degraduje przydatność modułów — jedynym racjonalnym wyjściem staje się odzysk surowców wtórnych.`
+      },
+      wind_blade: {
+        baseValue: 48,
+        decayRate: 0.4,
+        fastAction: `Ścieżka: Upcycling lub odzysk włókien kompozytowych`,
+        slowAction: `Ścieżka: Rozdrobnienie / Unieszkodliwienie`,
+        threshold: 25,
+        fastText: `Zaplanowana logistyka demontażu oraz transportu wielkogabarytowego umożliwia upcycling elementów lub chemiczny odzysk żywic i włókien o wysokiej wartości.`,
+        slowText: `Brak skoordynowanej logistyki wstecznej podnosi koszty składowania placowego, spychając materiał w stronę kosztownego unieszkodliwienia.`
+      }
+    };
+
+    function updateReverseSim() {
+      const caseSel = document.getElementById(`rev-case`);
+      const delaySlider = document.getElementById(`rev-delay`);
+      const delayValEl = document.getElementById(`rev-delay-val`);
+      const svg = document.getElementById(`rev-svg`);
+      if (!caseSel || !delaySlider || !svg) return;
+
+      const key = caseSel.value;
+      const delay = parseInt(delaySlider.value, 10);
+      const cfg = REVERSE_SCENARIOS[key];
+      if (!cfg) return;
+
+      if (delayValEl) delayValEl.textContent = delay + (delay === 1 ? ` dzień` : ` dni`);
+
+      const recovered = Math.max(8, Math.round(cfg.baseValue - delay * cfg.decayRate));
+      const isFast = delay <= cfg.threshold;
+
+      const valEl = document.getElementById(`rev-value`);
+      const costEl = document.getElementById(`rev-cost`);
+      const badgeEl = document.getElementById(`rev-action-badge`);
+      const expEl = document.getElementById(`rev-explanation`);
+
+      if (valEl) {
+        valEl.textContent = recovered + `%`;
+        valEl.style.color = recovered >= 60 ? `var(--positive)` : recovered >= 35 ? `var(--primary)` : `var(--warning)`;
+      }
+      if (costEl) {
+        costEl.textContent = delay <= 10 ? `Niska (szybki obieg)` : delay <= 25 ? `Rosnąca (bufor)` : `Wysoka (koszt zamrożenia)`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = isFast ? cfg.fastAction : cfg.slowAction;
+      }
+      if (expEl) {
+        expEl.textContent = isFast ? cfg.fastText : cfg.slowText;
+      }
+
+      // Draw SVG value decay curve
+      svg.innerHTML = ``;
+      const padL = 50;
+      const padR = 20;
+      const padT = 26;
+      const padB = 38;
+      const W = 540 - padL - padR;
+      const H = 230 - padT - padB;
+
+      function mx(d) { return padL + ((d - 1) / 44) * W; }
+      function my(v) { return padT + H - (v / 100) * H; }
+
+      for (let p = 0; p <= 100; p += 25) {
+        const y = my(p);
+        svg.appendChild(svgEl(`line`, { x1: padL, y1: y, x2: padL + W, y2: y, stroke: `var(--outline-variant)`, 'stroke-width': 1, 'stroke-dasharray': p === 0 ? `none` : `3 3` }));
+        svg.appendChild(svgEl(`text`, { x: padL - 8, y: y + 4, 'text-anchor': `end`, fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, p + `%`));
+      }
+
+      const daysTicks = [1, 10, 20, 30, 45];
+      for (let i = 0; i < daysTicks.length; i++) {
+        const d = daysTicks[i];
+        const x = mx(d);
+        svg.appendChild(svgEl(`text`, { x: x, y: padT + H + 18, 'text-anchor': `middle`, fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`, 'font-size': 10 }, d + `d`));
+      }
+
+      // Curve points
+      let dPath = ``;
+      let aPath = ``;
+      for (let d = 1; d <= 45; d++) {
+        const val = Math.max(8, cfg.baseValue - d * cfg.decayRate);
+        const x = mx(d);
+        const y = my(val);
+        if (d === 1) {
+          dPath += `M ` + x.toFixed(1) + ` ` + y.toFixed(1);
+          aPath += `M ` + x.toFixed(1) + ` ` + my(0).toFixed(1) + ` L ` + x.toFixed(1) + ` ` + y.toFixed(1);
+        } else {
+          dPath += ` L ` + x.toFixed(1) + ` ` + y.toFixed(1);
+          aPath += ` L ` + x.toFixed(1) + ` ` + y.toFixed(1);
+        }
+      }
+      aPath += ` L ` + mx(45).toFixed(1) + ` ` + my(0).toFixed(1) + ` Z`;
+
+      svg.appendChild(svgEl(`path`, { d: aPath, fill: `var(--data-2-area)` }));
+      svg.appendChild(svgEl(`path`, { d: dPath, fill: `none`, stroke: `var(--data-2)`, 'stroke-width': 2 }));
+
+      // Threshold vertical guide
+      const tx = mx(cfg.threshold);
+      svg.appendChild(svgEl(`line`, { x1: tx, y1: padT, x2: tx, y2: padT + H, stroke: `var(--outline)`, 'stroke-dasharray': `4 3` }));
+      svg.appendChild(svgEl(`text`, { x: tx + 4, y: padT + 10, fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`, 'font-size': 9 }, `PRÓG DECYZYJNY (` + cfg.threshold + `d)`));
+
+      // Active delay marker
+      const curX = mx(delay);
+      const curY = my(recovered);
+      svg.appendChild(svgEl(`line`, { x1: curX, y1: curY, x2: curX, y2: padT + H, stroke: `var(--primary)`, 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl(`circle`, { cx: curX, cy: curY, r: 5.5, fill: `var(--primary)`, stroke: `var(--background)`, 'stroke-width': 1.5 }));
+      const labelAlign = delay > 32 ? `end` : `start`;
+      const labelOffset = delay > 32 ? -10 : 10;
+      svg.appendChild(svgEl(`text`, { x: curX + labelOffset, y: Math.max(padT + 12, curY - 8), 'text-anchor': labelAlign, fill: `var(--primary)`, 'font-family': `var(--font-label)`, 'font-size': 10, 'font-weight': 600 }, `ODZYSK ` + recovered + `% (` + delay + `d)`));
+    }
+
+    /* ==========================================================
+       6. DIAGNOSTIC QUIZ
+       ========================================================== */
+    const QUIZ_ANSWERS = {
+      1: {
+        ok: `Trafnie. Wspólna platforma i uniwersalne podzespoły obniżają koszty produkcji, a przesunięcie punktu indywidualizacji do montażu końcowego przyspiesza realizację zamówienia.`,
+        bad: `Sprawdź ponownie: połączenie wspólnej platformy z konfiguracją pod zamówienie to istota montażu modułowego (ATO), stanowiącego kompromis między kosztem a elastycznością.`
+      },
+      2: {
+        ok: `Zgadza się. Merge-in-transit łączy składowe zamówienia od wielu dostawców w węźle tranzytowym bez utrzymywania tam stałych zapasów magazynowych.`,
+        bad: `Nie do końca. Przy klasycznym dropshippingu z kilku fabryk klient otrzymałby osobne paczki, natomiast konsolidacja w drodze (merge-in-transit) scala je przed doręczeniem.`
+      },
+      3: {
+        ok: `Dokładnie. Stałe interwały pasują do regularnego zużycia zapasu cyklicznego, a centrum logistyczne wyróżnia się intermodalnością, wielopodmiotowością i usługami dodanymi.`,
+        bad: `Uwaga na podstawy: metoda stałego okresu wymaga stabilnego, łatwego do prognozowania zużycia, a centrum logistyczne to węzeł integrujący cały system transportowo-usługowy.`
+      },
+      4: {
+        ok: `W pełni poprawnie. Koszt całkowity obejmuje cały łańcuch zwrotu, prewencja jest zawsze najtańsza, a upcycling w odróżnieniu od recyklingu podnosi wartość wyrobu lub materiału.`,
+        bad: `Warto skorygować to założenie: o rentowności decyduje koszt całkowity i szybkość selekcji, zaś upcycling wyraźnie różni się od recyklingu podnoszeniem klasy wartości.`
+      }
+    };
+
+    const quizState = { 1: null, 2: null, 3: null, 4: null };
+
+    function answerQuiz(qId, optIdx, isCorrect) {
+      const card = document.getElementById(`qcard-` + qId);
+      const fb = document.getElementById(`qfb-` + qId);
+      if (!card || !fb) return;
+
+      const btns = card.querySelectorAll(`.quiz-opt`);
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].classList.remove(`is-correct`, `is-wrong`);
+        if (i === optIdx) {
+          btns[i].classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        }
+      }
+
+      quizState[qId] = isCorrect;
+      fb.classList.remove(`ok`, `bad`);
+      fb.classList.add(`is-visible`, isCorrect ? `ok` : `bad`);
+      fb.textContent = isCorrect ? QUIZ_ANSWERS[qId].ok : QUIZ_ANSWERS[qId].bad;
+
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      let score = 0;
+      for (let i = 1; i <= 4; i++) {
+        if (quizState[i] === true) score++;
+      }
+      const el = document.getElementById(`quiz-score`);
+      if (el) el.textContent = score + ` / 4`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Potwierdź wyczyszczenie`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Wyczyść odpowiedzi`;
+      }
+      for (let qId = 1; qId <= 4; qId++) {
+        quizState[qId] = null;
+        const card = document.getElementById(`qcard-` + qId);
+        const fb = document.getElementById(`qfb-` + qId);
+        if (card) {
+          const btns = card.querySelectorAll(`.quiz-opt`);
+          for (let i = 0; i < btns.length; i++) {
+            btns[i].classList.remove(`is-correct`, `is-wrong`);
+          }
+        }
+        if (fb) {
+          fb.classList.remove(`is-visible`, `ok`, `bad`);
+          fb.textContent = ``;
+        }
+      }
+      updateQuizScore();
+    }
+
+    /* ==========================================================
+       7. INITIALIZATION & SCROLL REVEAL
+       ========================================================== */
+    function initGuide() {
+      selectDecoupling(`mts`);
+      selectChannel(`int`);
+      selectNetwork(1);
+      updateSawtooth();
+      updateReverseSim();
+
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const io = new IntersectionObserver(function(entries) {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add(`is-visible`);
+              io.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+        for (let i = 0; i < reveals.length; i++) {
+          io.observe(reveals[i]);
+        }
+      } else {
+        for (let i = 0; i < reveals.length; i++) {
+          reveals[i].classList.add(`is-visible`);
+        }
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initGuide);
+  </script>
+</body>
+</html>

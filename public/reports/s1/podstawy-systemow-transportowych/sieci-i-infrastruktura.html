@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Sieci transportowe, teoria grafów i infrastruktura gałęziowa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: głębokie nocne odcienie pruskiego granatu (tło #0a101d, tekst #e5e7eb) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Tekst */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Obramowania */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Akcenty kontrastowe */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --on-tertiary: #0a101d;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Kolory semantyczne i serie danych */
+      --positive: #52d19c;
+      --warning: #e8b954;
+      --focus: #dfaa5b;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Typografia */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Skala typograficzna (forma Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Skala odstępów */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Kształt i efekty */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.06);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(223, 170, 91, 0.11), transparent 48%);
+      --sky-glow: radial-gradient(circle at 14% 85%, rgba(124, 196, 232, 0.06), transparent 42%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+
+      /* Ruch */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Reset bazowy */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow), var(--sky-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 22ch;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-md) 0 0;
+    }
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Spis rozdziałów w nagłówku */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .toc-num {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Sekcje podręcznika */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chapter-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .chapter-deck {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .prose {
+      max-width: 68ch;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 68ch;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Panele i karty Nocturne */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .brass-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    /* Układy dwukolumnowe i asymetryczne siatki */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-calculator {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Przyciski */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tagi i wskaźniki */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-warn {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    /* Formuły matematyczne akademickie */
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .math-eq var {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      padding: 0 var(--space-xs);
+    }
+    .frac-num {
+      border-bottom: 1px solid var(--on-surface-variant);
+      padding-bottom: 2px;
+      text-align: center;
+    }
+    .frac-den {
+      padding-top: 2px;
+      text-align: center;
+    }
+
+    /* Elementy interaktywne formularza */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="number"], select {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Lista wyboru układów geometrycznych */
+    .topology-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .topology-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .topology-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .topology-btn[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .topology-btn-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .topology-btn-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+
+    /* Tabele akademickie */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Metryki kalkulatora */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.9rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Pasek poziomu spójności */
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--hairline);
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Kanwas SVG */
+    .svg-stage {
+      width: 100%;
+      min-height: 430px;
+      display: block;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+    .svg-diagram {
+      width: 100%;
+      min-height: 300px;
+      display: block;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* Węzły w interaktywnym edytorze */
+    .graph-node, .sys-node {
+      cursor: pointer;
+    }
+    .graph-edge {
+      cursor: pointer;
+      transition: stroke var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+    }
+
+    /* Alerty walidacji inline */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .status-banner.info {
+      background: var(--sky-tint);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      color: var(--on-surface);
+    }
+    .status-banner.warn {
+      background: var(--warning-tint);
+      border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+      color: var(--on-surface);
+    }
+    .status-banner.error {
+      background: var(--error-tint);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--on-surface);
+    }
+    .status-banner.ok {
+      background: var(--mint-tint);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Karty gałęzi i listy definicyjne */
+    .def-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .def-list strong {
+      color: var(--on-surface);
+    }
+
+    .branch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    details.acad-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.acad-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    details.acad-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 900px) {
+      .split-layout,
+      .split-calculator,
+      .card-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-sm) var(--space-lg);
+      }
+      .card-grid-2,
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .svg-stage {
+        min-height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-systemow-transportowych" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy systemów transportowych</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Sieci i infrastruktura</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <h1 class="hero-title">Sieci i systemy <em>transportowe</em></h1>
+      <p class="deck-brass">Kompendium akademickie · Teoria grafów · Wskaźniki spójności · Infrastruktura gałęziowa</p>
+      <p class="hero-lede">
+        Podstawą sprawnego przemieszczania osób, ładunków oraz informacji jest spójna topologia sieci transportowej.
+        Zależność między strukturą geometryczną połączeń a sprawnością przewozową opisuje teoria grafów za pomocą
+        wskaźników spójności (&beta;, &gamma;, &alpha;), które łączą geometrię sieci z realną infrastrukturą drogową,
+        kolejową, wodną i lotniczą.
+      </p>
+      <nav class="toc-strip" aria-label="Spis rozdziałów">
+        <a class="toc-link" href="#rozdzial-1"><span class="toc-num">01</span> Architektura sieci</a>
+        <a class="toc-link" href="#rozdzial-2"><span class="toc-num">02</span> Układy geometryczne</a>
+        <a class="toc-link" href="#rozdzial-3"><span class="toc-num">03</span> Teoria grafów i kalkulator &beta;, &gamma;, &alpha;</a>
+        <a class="toc-link" href="#rozdzial-4"><span class="toc-num">04</span> Infrastruktura gałęziowa</a>
+        <a class="toc-link" href="#rozdzial-5"><span class="toc-num">05</span> Miary oceny systemu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ROZDZIAŁ 1 -->
+    <section class="chapter" id="rozdzial-1">
+      <div class="chapter-head">
+        <p class="chapter-deck">Rozdział 01 · Podstawy systemowe i elementy sieci</p>
+        <h2 class="chapter-title">Sieć transportowa jako zbiór <em>węzłów, połączeń i przepływów</em></h2>
+      </div>
+
+      <p class="prose">
+        Sieć transportowa stanowi system infrastruktury stałej złożonej z punktów transportowych (węzłów) oraz występujących między nimi powiązań (połączeń, ścieżek przewozu) o określonych charakterystykach technicznych i ruchowych. W ujęciu całościowym system transportowy obejmuje trzy nierozłączne filary: <strong>obiekty stałe</strong> (drogi, linie kolejowe, porty, lotniska, kanały), <strong>środki transportu</strong> (tabor korzystający z infrastruktury) oraz <strong>system organizacyjny</strong> regulujący ruch, sterowanie i bezpieczeństwo.
+      </p>
+
+      <div class="split-layout">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm); flex-wrap:wrap;">
+            <p class="coord-label">Schemat relacyjny systemu transportowego</p>
+            <span class="badge badge-brass">Kliknij element schematu</span>
+          </div>
+          <svg id="system-diagram-svg" class="svg-diagram" viewBox="0 0 640 360" aria-label="Interaktywny schemat relacji między elementami sieci transportowej">
+            <defs>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+              </marker>
+              <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+            </defs>
+            <!-- Połączenia relacyjne -->
+            <line x1="170" y1="88" x2="310" y2="88" stroke="var(--tertiary)" stroke-width="1.75" marker-end="url(#arrow-sky)" />
+            <line x1="330" y1="114" x2="455" y2="165" stroke="var(--primary)" stroke-width="1.75" marker-end="url(#arrow-brass)" />
+            <line x1="160" y1="114" x2="215" y2="178" stroke="var(--tertiary)" stroke-width="1.75" marker-end="url(#arrow-sky)" />
+            <line x1="255" y1="205" x2="415" y2="205" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-brass)" />
+            <line x1="220" y1="230" x2="310" y2="288" stroke="var(--tertiary)" stroke-width="1.75" marker-end="url(#arrow-sky)" />
+            <line x1="455" y1="230" x2="355" y2="288" stroke="var(--primary)" stroke-width="1.75" marker-end="url(#arrow-brass)" />
+            <line x1="115" y1="120" x2="115" y2="285" stroke="var(--outline)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <line x1="135" y1="305" x2="265" y2="305" stroke="var(--outline)" stroke-dasharray="4 4" stroke-width="1.5" />
+
+            <!-- Etykiety relacji -->
+            <text x="240" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">GENERUJE</text>
+            <text x="335" y="196" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">OBSŁUGUJE</text>
+
+            <!-- 6 bloków interaktywnych -->
+            <g class="sys-node" data-sys="demand" tabindex="0" role="button" aria-label="Zapotrzebowanie na transport" onclick="selectSysComponent('demand')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysComponent('demand');}">
+              <rect x="35" y="54" width="135" height="64" rx="6" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2" />
+              <text x="102" y="82" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Zapotrzebowanie</text>
+              <text x="102" y="101" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">POPYT (DEMAND)</text>
+            </g>
+
+            <g class="sys-node" data-sys="locations" tabindex="0" role="button" aria-label="Lokalizacje" onclick="selectSysComponent('locations')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysComponent('locations');}">
+              <rect x="260" y="54" width="145" height="64" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="332" y="82" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Lokalizacje</text>
+              <text x="332" y="101" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">ŹRÓDŁA I CELE</text>
+            </g>
+
+            <g class="sys-node" data-sys="nodes" tabindex="0" role="button" aria-label="Węzły" onclick="selectSysComponent('nodes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysComponent('nodes');}">
+              <rect x="135" y="176" width="130" height="62" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="200" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Węzły (V)</text>
+              <text x="200" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">WEJŚCIE / WYJŚCIE</text>
+            </g>
+
+            <g class="sys-node" data-sys="network" tabindex="0" role="button" aria-label="Sieć połączeń" onclick="selectSysComponent('network')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysComponent('network');}">
+              <rect x="415" y="176" width="155" height="62" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="492" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Sieć połączeń (E)</text>
+              <text x="492" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">ŁĄCZNOŚĆ I PODAŻ</text>
+            </g>
+
+            <g class="sys-node" data-sys="flow" tabindex="0" role="button" aria-label="Ruch i przepływy" onclick="selectSysComponent('flow')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysComponent('flow');}">
+              <rect x="245" y="280" width="150" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="320" y="306" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Ruch (Przepływy)</text>
+              <text x="320" y="324" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">POTOKI PASAŻ. / ŁAD.</text>
+            </g>
+
+            <g class="sys-node" data-sys="infrastructure" tabindex="0" role="button" aria-label="Infrastruktura" onclick="selectSysComponent('infrastructure')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysComponent('infrastructure');}">
+              <rect x="35" y="280" width="145" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="107" y="306" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Infrastruktura</text>
+              <text x="107" y="324" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">CENTRALNOŚĆ I KLASA</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel-low" id="sys-detail-panel" aria-live="polite">
+          <p class="brass-label" id="sys-detail-kicker">Element 01 / 06 · Popyt przewozowy</p>
+          <h3 class="subhead" id="sys-detail-title" style="margin-top:var(--space-xs);">Zapotrzebowanie na transport</h3>
+          <p class="prose" id="sys-detail-body" style="margin-top:var(--space-sm);">
+            Pochodna funkcja mobilności ludzi, przemieszczania ładunków oraz wymiany informacji w ramach aktywności społeczno-ekonomicznych (praca, nauka, handel, produkcja). Zapotrzebowanie pierwotne na dobra i usługi wywołuje wtórne zapotrzebowanie na przewóz w przestrzeni.
+          </p>
+          <div class="observation-well" style="margin-top:var(--space-md);">
+            <p class="coord-label">Rola w modelowaniu sieci</p>
+            <p id="sys-detail-role" style="margin:var(--space-xs) 0 0; font-size:0.9375rem; color:var(--on-surface-variant);">
+              Determinuje wielkość potoków (generację i absorpcję w rejonach transportowych), wymuszając odpowiednią podaż przepustowości na połączeniach sieciowych.
+            </p>
+          </div>
+          <div class="btn-row" style="margin-top:var(--space-md);">
+            <button type="button" class="btn" onclick="selectSysComponent('demand')">Zapotrzebowanie</button>
+            <button type="button" class="btn" onclick="selectSysComponent('locations')">Lokalizacje</button>
+            <button type="button" class="btn" onclick="selectSysComponent('nodes')">Węzły</button>
+            <button type="button" class="btn" onclick="selectSysComponent('network')">Sieć</button>
+            <button type="button" class="btn" onclick="selectSysComponent('flow')">Ruch</button>
+            <button type="button" class="btn" onclick="selectSysComponent('infrastructure')">Infrastruktura</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="panel-low">
+          <p class="coord-label">Składnik I · Podbudowa</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Obiekty stałe</h3>
+          <p class="prose-muted" style="margin-top:var(--space-sm); font-size:0.95rem;">
+            Drogi kołowe, ulice, linie i dworce kolejowe, porty morskie i lotniska, kanały żeglugowe oraz rurociągi o zdefiniowanej przepustowości i klasie technicznej.
+          </p>
+        </article>
+        <article class="panel-low">
+          <p class="coord-label">Składnik II · Środki</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Pojazdy i tabor</h3>
+          <p class="prose-muted" style="margin-top:var(--space-sm); font-size:0.95rem;">
+            Samochody osobowe i ciężarowe, autobusy, tramwaje, składy kolejowe, statki morskie i śródlądowe oraz statki powietrzne dostosowane do parametrów infrastruktury.
+          </p>
+        </article>
+        <article class="panel-low">
+          <p class="coord-label">Składnik III · Nadzór</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">System organizacyjny</h3>
+          <p class="prose-muted" style="margin-top:var(--space-sm); font-size:0.95rem;">
+            Przepisy ruchu, rozkłady jazdy, systemy sterowania i sygnalizacji, zarządzanie potokami, taryfikacja strefowa oraz kontrola bezpieczeństwa przewozu.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2 -->
+    <section class="chapter" id="rozdzial-2">
+      <div class="chapter-head">
+        <p class="chapter-deck">Rozdział 02 · Morfologia przestrzenna i planowanie układów</p>
+        <h2 class="chapter-title">Układy geometryczne sieci i <em>zasady ich kształtowania</em></h2>
+      </div>
+
+      <p class="prose">
+        Rozwijana pod wpływem narastających potrzeb przewozowych sieć transportowa przybiera w przestrzeni nieregularną postać, którą jednak w analizie teoretycznej można odwzorować za pomocą siedmiu podstawowych układów geometrycznych oraz układu ewolucyjnego promienisto-obwodnicowego. Kształtowanie sieci polega na poszukiwaniu równowagi między minimalizacją kosztów budowy infrastruktury (długości sieci) a minimalizacją kosztów eksploatacji i czasu podróży użytkowników.
+      </p>
+
+      <div class="split-layout">
+        <div class="topology-list" role="group" aria-label="Wybór układu geometrycznego sieci">
+          <button type="button" class="topology-btn" id="topo-btn-linear" aria-pressed="true" onclick="selectTopology('linear')">
+            <span class="topology-btn-title">1. Układ liniowy (pasmowy)</span>
+            <span class="topology-btn-meta">&beta; &lt; 1 · &alpha; = 0</span>
+          </button>
+          <button type="button" class="topology-btn" id="topo-btn-radial" aria-pressed="false" onclick="selectTopology('radial')">
+            <span class="topology-btn-title">2. Układ promienisty (gwiaździsty)</span>
+            <span class="topology-btn-meta">&beta; &lt; 1 · &alpha; = 0</span>
+          </button>
+          <button type="button" class="topology-btn" id="topo-btn-tree" aria-pressed="false" onclick="selectTopology('tree')">
+            <span class="topology-btn-title">3. Układ drzewiasty (gałęziowy)</span>
+            <span class="topology-btn-meta">&beta; &lt; 1 · &alpha; = 0</span>
+          </button>
+          <button type="button" class="topology-btn" id="topo-btn-grid" aria-pressed="false" onclick="selectTopology('grid')">
+            <span class="topology-btn-title">4. Układ rusztowy (prostokątny)</span>
+            <span class="topology-btn-meta">&beta; &gt; 1 · skrzyż. 4-wlot.</span>
+          </button>
+          <button type="button" class="topology-btn" id="topo-btn-triangle" aria-pressed="false" onclick="selectTopology('triangle')">
+            <span class="topology-btn-title">5. Układ trójkątny (triangulacja)</span>
+            <span class="topology-btn-meta">&gamma; &rarr; 1 · &alpha; &rarr; 1</span>
+          </button>
+          <button type="button" class="topology-btn" id="topo-btn-hex" aria-pressed="false" onclick="selectTopology('hex')">
+            <span class="topology-btn-title">6. Układ sześciokątny (heksagonalny)</span>
+            <span class="topology-btn-meta">optymalny L/P · 3 wloty</span>
+          </button>
+          <button type="button" class="topology-btn" id="topo-btn-hex_tri" aria-pressed="false" onclick="selectTopology('hex_tri')">
+            <span class="topology-btn-title">7. Heksagonalny z trójkątnymi połączeniami</span>
+            <span class="topology-btn-meta">wysoka spójność</span>
+          </button>
+          <button type="button" class="topology-btn" id="topo-btn-ring_radial" aria-pressed="false" onclick="selectTopology('ring_radial')">
+            <span class="topology-btn-title">8. Układ promienisto-obwodnicowy</span>
+            <span class="topology-btn-meta">ewolucja metropolitalna</span>
+          </button>
+        </div>
+
+        <div class="panel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm); flex-wrap:wrap;">
+            <div>
+              <p class="brass-label" id="topo-kicker">Model geometryczny 01 / 08</p>
+              <h3 class="subhead" id="topo-title" style="margin-top:var(--space-xs);">Układ liniowy (pasmowy)</h3>
+            </div>
+            <span class="badge" id="topo-metrics-badge">V = 6 · E = 5 · &beta; = 0,833</span>
+          </div>
+
+          <svg id="topo-svg" class="svg-diagram" viewBox="0 0 460 270" style="margin-top:var(--space-md); min-height:270px;" aria-label="Schemat geometryczny wybranego układu sieci transportowej"></svg>
+
+          <p class="prose-muted" id="topo-desc" style="margin-top:var(--space-md); font-size:0.95rem;"></p>
+
+          <div class="card-grid-2" style="margin-top:var(--space-md);">
+            <div class="observation-well">
+              <p class="coord-label">Zalety strukturalne</p>
+              <p id="topo-pros" style="margin:var(--space-xs) 0 0; font-size:0.875rem; color:var(--positive);"></p>
+            </div>
+            <div class="observation-well">
+              <p class="coord-label">Ograniczenia</p>
+              <p id="topo-cons" style="margin:var(--space-xs) 0 0; font-size:0.875rem; color:var(--warning);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-low">
+        <p class="brass-label">Teoria optymalizacji sieci i strefowanie funkcjonalne</p>
+        <div class="card-grid-2" style="margin-top:var(--space-md);">
+          <div>
+            <h3 class="subhead">Zasady kształtowania sieci transportowej</h3>
+            <ul class="def-list" style="margin-top:var(--space-sm); font-size:0.95rem;">
+              <li><strong>Zasada ciągłości:</strong> każdy węzeł w danej klasie sieci powinien mieć połączenie z pozostałymi węzłami (ciągłość sieci drogowej, rowerowej lub kolejowej).</li>
+              <li><strong>Zasada prostoliniowości (frakcji):</strong> dążenie do połączeń najkrótszych i najbardziej bezpośrednich między głównymi generatorami ruchu w granicach uwarunkowań terenowych.</li>
+              <li><strong>Zasada hierarchizacji:</strong> każda klasa techniczna drogi pełni ściśle przypisaną funkcję (ruch dalekobieżny i tranzytowy odseparowany od ruchu lokalnego i dojazdowego).</li>
+              <li><strong>Postulat najmniejszych obciążeń:</strong> maksymalizacja stosunku obsługiwanej powierzchni obszaru do łącznej długości sieci (układ heksagonalny osiąga najwyższą efektywność przestrzenną przy skrzyżowaniach maksymalnie trójwlotowych).</li>
+              <li><strong>Struktura korytarzowa i piasta–szprychy:</strong> koncentracja potoków wzdłuż wspólnych korytarzy (autostrada + równoległa linia kolejowa) lub przeładunek w głównych węzłach centralnych.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="subhead">Strefowe kształtowanie sieci miejskiej</h3>
+            <div style="display:grid; gap:var(--space-sm); margin-top:var(--space-sm);">
+              <div class="observation-well">
+                <span class="badge badge-brass">Strefa A · Centralna</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface-variant);">
+                  Priorytet dla transportu zbiorowego, ruchu pieszego i rowerowego. Celowe ograniczanie dostępności samochodów osobowych ze względu na deficyt przestrzeni i wysoką koncentrację celów podróży.
+                </p>
+              </div>
+              <div class="observation-well">
+                <span class="badge">Strefa B · Okalająca (pośrednia)</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface-variant);">
+                  Równowaga między transportem publicznym a indywidualnym; węzły przesiadkowe przejmujące ruch dolotowy ze stref zewnętrznych oraz pierścień obwodnic śródmiejskich.
+                </p>
+              </div>
+              <div class="observation-well">
+                <span class="badge badge-mint">Strefa C · Peryferyjna</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface-variant);">
+                  Obszary o niższej gęstości zabudowy; kluczowa rola połączeń dowozowych do korytarzy szynowych i układu drogowego wyższej klasy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3 -->
+    <section class="chapter" id="rozdzial-3">
+      <div class="chapter-head">
+        <p class="chapter-deck">Rozdział 03 · Topologiczna analiza sieci · Symulator i kalkulator</p>
+        <h2 class="chapter-title">Teoria grafów i <em>wskaźniki spójności (&beta;, &gamma;, &alpha;)</em></h2>
+      </div>
+
+      <p class="prose">
+        Aby obiektywnie porównywać sieci transportowe niezależnie od ich skali geograficznej, abstrahuje się układ infrastruktury do postaci <strong>grafu planarnego</strong> <var>G</var> = (<var>V</var>, <var>E</var>), w którym wierzchołki (<var>V</var>) reprezentują skrzyżowania, stacje lub terminale, krawędzie (<var>E</var>) oznaczają bezpośrednie odcinki połączeń, a <var>p</var> oznacza liczbę spójnych składowych (niezależnych podgrafów). Na tej podstawie wyznacza się trzy klasyczne wskaźniki spójności i złożoności topologicznej sieci (dla grafów nieskierowanych, bez pętli własnych i krawędzi wielokrotnych, przy <var>V</var> &ge; 3).
+      </p>
+
+      <!-- Karty wzorów -->
+      <div class="card-grid-3">
+        <div class="formula-box">
+          <p class="coord-label">Wskaźnik złożoności (&beta;)</p>
+          <div class="math-eq" aria-label="Wzór na wskaźnik beta równy E przez V">
+            <var>&beta;</var> <span>=</span>
+            <span class="frac"><span class="frac-num"><var>E</var></span><span class="frac-den"><var>V</var></span></span>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+            Średnia liczba krawędzi przypadająca na jeden wierzchołek. Dla drzew i sieci rozłącznych <var>&beta;</var> &lt; 1; dla pojedynczego cyklu <var>&beta;</var> = 1; dla sieci złożonych z obwodami <var>&beta;</var> &gt; 1 (maksymalnie poniżej 3 w grafie planarnym).
+          </p>
+        </div>
+
+        <div class="formula-box">
+          <p class="coord-label">Wskaźnik łączności (&gamma;)</p>
+          <div class="math-eq" aria-label="Wzór na wskaźnik gamma równy E przez 3 razy V minus 2">
+            <var>&gamma;</var> <span>=</span>
+            <span class="frac"><span class="frac-num"><var>E</var></span><span class="frac-den">3(<var>V</var> &minus; 2)</span></span>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+            Stosunek rzeczywistej liczby krawędzi do maksymalnej możliwej liczby krawędzi w grafie planarnym (<var>E</var><sub>max</sub> = 3<var>V</var> &minus; 6). Przyjmuje wartości od 0 do 1 (100% przy pełnej triangulacji planarnej).
+          </p>
+        </div>
+
+        <div class="formula-box">
+          <p class="coord-label">Wskaźnik obwodowości (&alpha;)</p>
+          <div class="math-eq" aria-label="Wzór na wskaźnik alfa równy E minus V plus p przez 2 razy V minus 5">
+            <var>&alpha;</var> <span>=</span>
+            <span class="frac"><span class="frac-num"><var>E</var> &minus; <var>V</var> + <var>p</var></span><span class="frac-den">2<var>V</var> &minus; 5</span></span>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+            Stosunek liczby niezależnych cykli fundamentalnych (<var>&mu;</var> = <var>E</var> &minus; <var>V</var> + <var>p</var>) do ich teoretycznego maksimum (2<var>V</var> &minus; 5). Wartość 0 oznacza brak pętli (drzewo), a 1 oznacza maksymalną redundancję tras.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM GRAFU + KALKULATOR -->
+      <div class="panel" id="graph-lab">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:var(--space-md); flex-wrap:wrap; margin-bottom:var(--space-md);">
+          <div>
+            <p class="brass-label">Interaktywne laboratorium topologii sieci</p>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">Konstruktor grafu i kalkulator wskaźników (&beta;, &gamma;, &alpha;, &mu;)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-active" id="sync-mode-graph" onclick="setLabMode('graph')">Synchronizuj z grafem</button>
+            <button type="button" class="btn" id="sync-mode-algebra" onclick="setLabMode('algebra')">Kalkulator algebraiczny (V, E, p)</button>
+            <button type="button" class="btn" onclick="exportGraphReport()">Eksportuj CSV</button>
+          </div>
+        </div>
+
+        <div class="split-calculator">
+          <!-- LEWA KOLUMNA: KONSTRUKTOR GRAFU -->
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="observation-well" style="display:grid; gap:var(--space-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <span class="coord-label">Narzędzia edycji grafu</span>
+                <span class="badge" id="graph-tool-hint">Kliknij dwa węzły, aby dodać lub usunąć połączenie</span>
+              </div>
+              <div class="btn-row" role="group" aria-label="Tryb narzędzia grafowego">
+                <button type="button" class="btn btn-active" id="tool-edge" onclick="setGraphTool('edge')">Łącz / usuń krawędź</button>
+                <button type="button" class="btn" id="tool-add-node" onclick="setGraphTool('addNode')">Dodaj węzeł</button>
+                <button type="button" class="btn" id="tool-del-node" onclick="setGraphTool('delNode')">Usuń węzeł</button>
+                <button type="button" class="btn" id="tool-path" onclick="setGraphTool('path')">Najkrótsza ścieżka</button>
+                <button type="button" class="btn btn-danger" id="btn-reset-graph" onclick="resetGraphConfirm(this)">Wyczyść sieć</button>
+              </div>
+            </div>
+
+            <svg id="graph-canvas" class="svg-stage" viewBox="0 0 640 430" aria-label="Interaktywny kanwas grafu sieci transportowej"></svg>
+
+            <div class="field-group">
+              <label class="field-label" for="preset-select">Wczytaj wzorcową strukturę sieci (preset)</label>
+              <div class="btn-row" style="align-items:stretch;">
+                <select id="preset-select" onchange="loadGraphPreset(this.value)" style="flex:1; min-width:220px;">
+                  <option value="grid3x3">Układ rusztowy 3&times;3 (V=9, E=12, p=1)</option>
+                  <option value="tree">Drzewo rozpinające — brak obwodów (V=7, E=6, p=1)</option>
+                  <option value="linear">Układ liniowy — korytarz (V=6, E=5, p=1)</option>
+                  <option value="radial">Układ promienisty — gwiazda (V=7, E=6, p=1)</option>
+                  <option value="hex">Siatka heksagonalna (V=10, E=12, p=1)</option>
+                  <option value="triangulated">Sieć maksymalnie planarna / ztriangulowana (V=7, E=15, p=1)</option>
+                  <option value="disconnected">Sieć rozłączna — dwie składowe (V=7, E=5, p=2)</option>
+                </select>
+                <button type="button" class="btn" onclick="loadGraphPreset(document.getElementById('preset-select').value)">Przywróć wzorzec</button>
+              </div>
+            </div>
+
+            <div class="status-banner info" id="path-status" aria-live="polite">
+              <strong>Analiza ścieżek:</strong> Wybierz narzędzie <em>Najkrótsza ścieżka</em> i wskaż kolejno dwa węzły na grafie, aby obliczyć liczbę odcinków pośrednich oraz współczynnik wydłużenia geometrycznego &lambda;.
+            </div>
+          </div>
+
+          <!-- PRAWA KOLUMNA: KALKULATOR WSKAŹNIKÓW -->
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="panel-low" style="display:grid; gap:var(--space-md);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <p class="coord-label">Parametry wejściowe grafu</p>
+                <span class="badge badge-brass" id="calc-source-badge">Źródło: aktywny graf</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-v">Liczba wierzchołków / węzłów (V)</label>
+                <div class="input-pair">
+                  <input type="range" id="slider-v" min="3" max="24" step="1" value="9" oninput="syncFromSliderV(this.value)">
+                  <input type="number" id="num-v" min="1" max="100" step="1" value="9" oninput="syncFromNumberV(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-e">Liczba krawędzi / połączeń (E)</label>
+                <div class="input-pair">
+                  <input type="range" id="slider-e" min="0" max="66" step="1" value="12" oninput="syncFromSliderE(this.value)">
+                  <input type="number" id="num-e" min="0" max="300" step="1" value="12" oninput="syncFromNumberE(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-p">Liczba składowych spójnych (p)</label>
+                <div class="input-pair">
+                  <input type="range" id="slider-p" min="1" max="8" step="1" value="1" oninput="syncFromSliderP(this.value)">
+                  <input type="number" id="num-p" min="1" max="50" step="1" value="1" oninput="syncFromNumberP(this.value)">
+                </div>
+              </div>
+
+              <div id="calc-validation-msg" class="status-banner ok" aria-live="polite"></div>
+            </div>
+
+            <!-- Wyniki wskaźników -->
+            <div class="kpi-grid" aria-live="polite">
+              <div class="kpi-tile">
+                <span class="coord-label">Wskaźnik &beta; = E / V</span>
+                <span class="kpi-value" id="out-beta">1,333</span>
+                <span class="kpi-sub" id="out-beta-note">Sieć z obwodami (&beta; &gt; 1)</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="coord-label">Wskaźnik &gamma; = E / 3(V&minus;2)</span>
+                <span class="kpi-value" id="out-gamma">0,571</span>
+                <span class="kpi-sub" id="out-gamma-note">57,1% łączności planarnej</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="coord-label">Wskaźnik &alpha; = &mu; / (2V&minus;5)</span>
+                <span class="kpi-value" id="out-alpha">0,308</span>
+                <span class="kpi-sub" id="out-alpha-note">30,8% obwodowości</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="coord-label">Cykle &mu; = E &minus; V + p</span>
+                <span class="kpi-value" id="out-mu">4</span>
+                <span class="kpi-sub" id="out-deg-note">Śr. stopień węzła: 2,67</span>
+              </div>
+            </div>
+
+            <!-- Diagnoza topologiczna i paski -->
+            <div class="panel-low" style="display:grid; gap:var(--space-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <span class="coord-label">Klasyfikacja spójności sieci</span>
+                <span class="badge badge-mint" id="topo-class-badge">Sieć siatkowa</span>
+              </div>
+              <p id="topo-class-desc" style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);"></p>
+
+              <div style="display:grid; gap:var(--space-xs); margin-top:var(--space-xs);">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-label); font-size:var(--label-size);">
+                  <span>Łączność (&gamma;)</span>
+                  <span id="bar-gamma-pct">57,1%</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="bar-gamma" style="width:57.1%; background:var(--tertiary);"></div></div>
+              </div>
+
+              <div style="display:grid; gap:var(--space-xs);">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-label); font-size:var(--label-size);">
+                  <span>Obwodowość (&alpha;)</span>
+                  <span id="bar-alpha-pct">30,8%</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="bar-alpha" style="width:30.8%; background:var(--primary);"></div></div>
+              </div>
+
+              <details class="acad-details" style="margin-top:var(--space-xs);">
+                <summary>Podstawienie liczbowe krok po kroku</summary>
+                <div id="step-by-step-math" style="font-family:var(--font-label); font-size:0.8125rem; color:var(--on-surface-variant); display:grid; gap:var(--space-xs);"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 4 -->
+    <section class="chapter" id="rozdzial-4">
+      <div class="chapter-head">
+        <p class="chapter-deck">Rozdział 04 · Podsystemy liniowe, punktowe i taborowe</p>
+        <h2 class="chapter-title">Infrastruktura <em>drogowa, kolejowa, wodna i lotnicza</em></h2>
+      </div>
+
+      <p class="prose">
+        Każda gałąź transportu kształtuje własną sieć węzłów i połączeń o odmiennej przepustowości, prędkości, skali przestrzennej oraz wrażliwości na środowisko. W nowoczesnych systemach transportowych gałęzie te nie działają w izolacji — łączą się w węzłach intermodalnych i hubach przeładunkowych, tworząc spójne korytarze przewozowe.
+      </p>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap; margin-bottom:var(--space-md);">
+          <p class="coord-label">Porównanie parametrów infrastruktury gałęziowej</p>
+          <div class="branch-pills" role="group" aria-label="Wybór gałęzi transportu">
+            <button type="button" class="btn btn-active" id="branch-btn-road" onclick="selectBranch('road')">Drogowa</button>
+            <button type="button" class="btn" id="branch-btn-rail" onclick="selectBranch('rail')">Kolejowa</button>
+            <button type="button" class="btn" id="branch-btn-water" onclick="selectBranch('water')">Wodna (morska i śródlądowa)</button>
+            <button type="button" class="btn" id="branch-btn-air" onclick="selectBranch('air')">Lotnicza</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="panel-low" id="branch-detail" aria-live="polite">
+            <p class="brass-label" id="branch-kicker">Gałąź 01 / 04 · Transport lądowy</p>
+            <h3 class="subhead" id="branch-title" style="margin-top:var(--space-xs);">Infrastruktura drogowa</h3>
+            <p class="prose-muted" id="branch-summary" style="margin-top:var(--space-sm); font-size:0.95rem;"></p>
+
+            <div class="card-grid-2" style="margin-top:var(--space-md);">
+              <div class="observation-well">
+                <p class="coord-label">Infrastruktura liniowa</p>
+                <p id="branch-linear" style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface);"></p>
+              </div>
+              <div class="observation-well">
+                <p class="coord-label">Infrastruktura punktowa</p>
+                <p id="branch-point" style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface);"></p>
+              </div>
+              <div class="observation-well">
+                <p class="coord-label">Tabor i ładunek</p>
+                <p id="branch-fleet" style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface);"></p>
+              </div>
+              <div class="observation-well">
+                <p class="coord-label">Zarządzanie i sterowanie</p>
+                <p id="branch-mgmt" style="margin:var(--space-xs) 0 0; font-size:0.9rem; color:var(--on-surface);"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-low">
+            <p class="coord-label">Profil operacyjny wybranej gałęzi (skala 1–10)</p>
+            <svg id="branch-profile-svg" class="svg-diagram" viewBox="0 0 420 290" style="margin-top:var(--space-sm); min-height:290px;" aria-label="Wykres porównawczy charakterystyk operacyjnych gałęzi transportu"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zestawienie szczegółowe: klasy dróg oraz typy jednostek i rozwiązań -->
+      <div class="card-grid-2">
+        <div class="panel-low">
+          <p class="brass-label">Hierarchia sieci drogowej</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs); margin-bottom:var(--space-sm);">Klasy techniczne dróg i ich rola w sieci</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Klasa</th>
+                  <th>Kategoria i funkcja</th>
+                  <th class="num">Dostępność / Węzły</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-brass">A</span></td>
+                  <td><strong>Autostrada</strong> — ruch dalekobieżny o najwyższej przepustowości</td>
+                  <td class="num">Pełna bezkolizyjność</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-brass">S</span></td>
+                  <td><strong>Droga ekspresowa</strong> — główne korytarze międzyregionalne</td>
+                  <td class="num">Ograniczona (węzły)</td>
+                </tr>
+                <tr>
+                  <td><span class="badge">GP</span></td>
+                  <td><strong>Główna ruchu przyspieszonego</strong> — trasy ponadlokalne</td>
+                  <td class="num">Skrzyż. skanalizowane</td>
+                </tr>
+                <tr>
+                  <td><span class="badge">G</span></td>
+                  <td><strong>Główna</strong> — szkielet układu miejskiego i regionalnego</td>
+                  <td class="num">Ronda / sygnalizacja</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-mint">Z / L / D</span></td>
+                  <td><strong>Zbiorcza, lokalna, dojazdowa</strong> — obsługa bezpośrednia</td>
+                  <td class="num">Swobodny dostęp</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-low">
+          <p class="brass-label">Specyfika kolejowa, wodna i lotnicza</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs); margin-bottom:var(--space-sm);">Rozwiązania techniczne w sieciach specjalistycznych</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gałąź</th>
+                  <th>Kluczowe parametry sieci i taboru</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kolej</strong></td>
+                  <td>Standardowy rozstaw szyn <strong>1435 mm</strong>; na liniach dużych prędkości całkowita bezkolizyjność, sygnalizacja kabinowa i separacja ruchu towarowego; węzły przeładunkowe intermodalne (kontenery, systemy przeładunku samych naczep).</td>
+                </tr>
+                <tr>
+                  <td><strong>Transport morski</strong></td>
+                  <td>Kontenerowce (prowadnice komórkowe), masowce (ładownie przestrzenne), zbiornikowce z <strong>podwójnym poszyciem kadłuba</strong> chroniącym przed wyciekiem przy uszkodzeniu; strategiczne znaczenie terminali kontenerowych i kanałów (np. sueski, panamski).</td>
+                </tr>
+                <tr>
+                  <td><strong>Żegluga śródlądowa</strong></td>
+                  <td>Rzeki i kanały ze stopniami wodnymi oraz <strong>śluzami</strong>; jednostki i barki <strong>płaskodenne</strong> dostosowane do ograniczonych głębokości szlaków wodnych.</td>
+                </tr>
+                <tr>
+                  <td><strong>Transport lotniczy</strong></td>
+                  <td>Drogi startowe, bramki wejściowe i terminale o wysokiej kontroli bezpieczeństwa; sieć <strong>korytarzy lotniczych</strong> obsługująca ruch średniego i dalekiego zasięgu przez globalne porty przesiadkowe (huby).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 5 -->
+    <section class="chapter" id="rozdzial-5">
+      <div class="chapter-head">
+        <p class="chapter-deck">Rozdział 05 · Ocena jakościowa i ilościowa systemu</p>
+        <h2 class="chapter-title">Miary oceny funkcjonowania <em>systemu transportowego</em></h2>
+      </div>
+
+      <p class="prose">
+        Zarządzanie infrastrukturą i inwestycjami wymaga mierzalnych wskaźników ilościowych (czas, odległość, prędkość, praca przewozowa) oraz jakościowych (bezpieczeństwo, komfort, niezawodność). Prawidłowo skonstruowana miara powinna być <strong>rzetelna</strong>, <strong>trafna</strong>, <strong>spójna wieloaspektowo</strong>, <strong>aktualna</strong>, <strong>porównywalna międzynarodowo</strong> oraz <strong>nieskorelowana z innymi kryteriami</strong> w analizie wielokryterialnej (aby uniknąć kilkukrotnego ważenia tej samej wielkości, np. jednoczesnego oceniania długości odcinka i pracy przewozowej w pasażerokilometrach).
+      </p>
+
+      <div class="card-grid-2">
+        <div class="panel-low">
+          <p class="brass-label">Grupa I · Efektywność makroekonomiczna i przestrzenna</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Ocena ogólna systemu</h3>
+          <ul class="def-list" style="margin-top:var(--space-sm); font-size:0.9375rem;">
+            <li><strong>Transportochłonność:</strong> stopień zaangażowania transportu w obsługę obszaru lub gospodarki (jednostkowa na jednostkę PKB, demograficzna na mieszkańca, obszarowa na km<sup>2</sup>).</li>
+            <li><strong>Kapitałochłonność:</strong> relacja kapitału zainwestowanego w środki pracy do uzyskanego efektu przewozowego lub gospodarczego.</li>
+            <li><strong>Majątkochłonność i pracochłonność:</strong> wartość środków trwałych oraz nakład pracy żywej na wytworzenie jednostki usługi.</li>
+            <li><strong>Wydłużenie drogi (&lambda;):</strong> stosunek długości trasy po sieci do odległości w linii prostej.</li>
+          </ul>
+        </div>
+
+        <div class="panel-low">
+          <p class="coord-label">Grupa II · Struktura i zdolność przewozowa</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Odległość przestrzenna i geometria</h3>
+          <ul class="def-list" style="margin-top:var(--space-sm); font-size:0.9375rem;">
+            <li><strong>Gęstość sieci transportowej:</strong> długość linii odniesiona do powierzchni obszaru lub liczby mieszkańców.</li>
+            <li><strong>Dostępność i bezpośredniość:</strong> łatwość dotarcia do węzła sieci oraz możliwość podróży bez przesiadek i przeładunków.</li>
+            <li><strong>Przepustowość:</strong> maksymalna liczba pojazdów lub ładunków mogąca przejechać przez przekrój lub skrzyżowanie w jednostce czasu.</li>
+            <li><strong>Częstotliwość, rytmiczność, punktualność i niezawodność:</strong> powtarzalność kursów i pewność dotarcia do celu.</li>
+          </ul>
+        </div>
+
+        <div class="panel-low">
+          <p class="coord-label">Grupa III · Charakterystyki czasowe i kosztowe</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Czas przewozu</h3>
+          <ul class="def-list" style="margin-top:var(--space-sm); font-size:0.9375rem;">
+            <li><strong>Szybkość przewozu:</strong> techniczna, komunikacyjna (z postojami) oraz handlowa (z czynnościami na krańcach trasy).</li>
+            <li><strong>Terminowość i regularność:</strong> zgodność realizacji przewozu z zadeklarowanym rozkładem i oknem czasowym.</li>
+            <li><strong>Dostępność w czasie:</strong> rozkład godzinowy funkcjonowania połączeń (szczyt komunikacyjny i okresy poza szczytem).</li>
+            <li><strong>Koszt transportu:</strong> ekonomiczny koszt pokonania przestrzeni ponoszony przez użytkownika i operatora.</li>
+          </ul>
+        </div>
+
+        <div class="panel-low">
+          <p class="coord-label">Grupa IV · Jakość obsługi pasażerów i ładunków</p>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Przedmiot przewozu</h3>
+          <ul class="def-list" style="margin-top:var(--space-sm); font-size:0.9375rem;">
+            <li><strong>Bezpieczeństwo:</strong> ochrona życia, zdrowia i ładunku przed uszkodzeniem (kryterium o najwyższej wadze w badaniach pasażerskich).</li>
+            <li><strong>Kompleksowość obsługi:</strong> pełna organizacja łańcucha przewozowego wraz z przeładunkami i informacją.</li>
+            <li><strong>Masowość:</strong> zdolność przewozu dużych potoków (np. kolej dużych prędkości, transport miejski szynowy, kontenerowce).</li>
+            <li><strong>Wygoda podróżowania:</strong> komfort jazdy, czystość taboru, ergonomia przestrzeni pasażerskiej.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mini kalkulator wskaźników przestrzennych sieci -->
+      <div class="panel">
+        <p class="brass-label">Narzędzie pomocnicze · Szybki kalkulator miar sieciowych</p>
+        <h3 class="subhead" style="margin-top:var(--space-xs);">Gęstość sieci oraz współczynnik wydłużenia drogi (&lambda;)</h3>
+        <div class="card-grid-3" style="margin-top:var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="net-length">Łączna długość sieci L [km]</label>
+            <input type="number" id="net-length" min="1" step="1" value="180" oninput="updateNetworkMetrics()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="net-area">Powierzchnia obszaru P [km&sup2;]</label>
+            <input type="number" id="net-area" min="1" step="1" value="260" oninput="updateNetworkMetrics()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="net-pop">Liczba mieszkańców M [tys.]</label>
+            <input type="number" id="net-pop" min="1" step="1" value="470" oninput="updateNetworkMetrics()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="route-net">Trasa po sieci L<sub>sieci</sub> [km]</label>
+            <input type="number" id="route-net" min="0.1" step="0.5" value="14.5" oninput="updateNetworkMetrics()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="route-air">Odległość w linii prostej L<sub>0</sub> [km]</label>
+            <input type="number" id="route-air" min="0.1" step="0.5" value="11.2" oninput="updateNetworkMetrics()">
+          </div>
+          <div class="observation-well" style="display:grid; gap:var(--space-xs); align-content:center;">
+            <span class="coord-label">Wyniki obliczeń</span>
+            <div style="font-family:var(--font-label); font-size:0.875rem;" id="net-metrics-out">
+              G<sub>S</sub> = 0,692 km/km&sup2; · G<sub>D</sub> = 0,383 km/1000 mk. · &lambda; = 1,295
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Podstawy systemów transportowych · Opracowanie teoretyczne i symulacyjne z zakresu sieci i infrastruktury transportu</span>
+    <span>Wskaźniki topologiczne grafów planarnych (&beta;, &gamma;, &alpha;) oraz klasyfikacja miar oceny systemu</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DANE ELEMENTÓW SYSTEMU TRANSPORTOWEGO (ROZDZIAŁ 1)
+    // =========================================================================
+    const SYS_COMPONENTS = {
+      demand: {
+        kicker: `Element 01 / 06 · Popyt przewozowy`,
+        title: `Zapotrzebowanie na transport`,
+        body: `Pochodna funkcja mobilności ludzi, przemieszczania ładunków oraz wymiany informacji w ramach aktywności społeczno-ekonomicznych (praca, nauka, handel, produkcja). Zapotrzebowanie pierwotne na dobra i usługi wywołuje wtórne zapotrzebowanie na przewóz w przestrzeni.`,
+        role: `Determinuje wielkość potoków (generację i absorpcję w rejonach transportowych), wymuszając odpowiednią podaż przepustowości na połączeniach sieciowych.`
+      },
+      locations: {
+        kicker: `Element 02 / 06 · Rozmieszczenie przestrzenne`,
+        title: `Lokalizacje (źródła, cele i punkty tranzytowe)`,
+        body: `Przestrzenny podział aktywności produkcyjnych, usługowych i mieszkaniowych. Określa, w których strefach występuje ruch źródłowy (generacja podróży), ruch docelowy (absorpcja) oraz ruch tranzytowy.`,
+        role: `Stanowi punkt odniesienia dla wyznaczania więźby podróży oraz odległości przestrzennej między rejonami transportowymi.`
+      },
+      nodes: {
+        kicker: `Element 03 / 06 · Wierzchołki grafu (V)`,
+        title: `Węzły transportowe`,
+        body: `Punkty wejścia do systemu transportowego lub wyjścia z niego. Różnią się skalą: od lokalnych przystanków i skrzyżowań drogowych przez stacje kolejowe po globalne terminale morskie i porty lotnicze.`,
+        role: `Umożliwiają zmianę kierunku jazdy, środka transportu lub przeładunek towarów w łańcuchach multimodalnych.`
+      },
+      network: {
+        kicker: `Element 04 / 06 · Krawędzie grafu (E)`,
+        title: `Sieć połączeń`,
+        body: `Zestaw liniowych odcinków (dróg, linii kolejowych, szlaków wodnych i korytarzy lotniczych) wyrażających łączność między źródłami i celami oraz zdolność przewozową infrastruktury.`,
+        role: `Jej geometria decyduje o dostępności przestrzennej, wydłużeniu drogi oraz odporności na zakłócenia ruchowe.`
+      },
+      flow: {
+        kicker: `Element 05 / 06 · Obciążenie sieci`,
+        title: `Ruch (przepływy osób i ładunków)`,
+        body: `Rzeczywista wielkość przepływów pasażerów, pojazdów i towarów w sieci złożonej z węzłów i połączeń. Powstaje jako funkcja łącząca popyt przewozowy oraz przepustowość odcinków.`,
+        role: `Przekraczanie przepustowości połączeń prowadzi do kongestii, wydłużenia czasu podróży i pogorszenia niezawodności systemu.`
+      },
+      infrastructure: {
+        kicker: `Element 06 / 06 · Zasoby fizyczne`,
+        title: `Infrastruktura stała i jej centralność`,
+        body: `Drogi, linie szynowe, terminale oraz urządzenia sterowania ruchem charakteryzowane łącznie przez centralność głównych węzłów i promieniujące z nich połączenia różnych klas technicznych.`,
+        role: `Tworzy fizyczną podaż (supply) ograniczającą maksymalne prędkości komunikacyjne i masowość przewozów.`
+      }
+    };
+
+    function selectSysComponent(key) {
+      const data = SYS_COMPONENTS[key];
+      if (!data) return;
+      const kickerEl = document.getElementById('sys-detail-kicker');
+      const titleEl = document.getElementById('sys-detail-title');
+      const bodyEl = document.getElementById('sys-detail-body');
+      const roleEl = document.getElementById('sys-detail-role');
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (roleEl) roleEl.textContent = data.role;
+
+      const svg = document.getElementById('system-diagram-svg');
+      if (svg) {
+        const nodes = svg.querySelectorAll('.sys-node');
+        nodes.forEach(function (g) {
+          const rect = g.querySelector('rect');
+          if (!rect) return;
+          if (g.getAttribute('data-sys') === key) {
+            rect.setAttribute('fill', 'var(--surface-container-high)');
+            rect.setAttribute('stroke', 'var(--primary)');
+            rect.setAttribute('stroke-width', '2');
+          } else {
+            rect.setAttribute('fill', 'var(--surface-container)');
+            rect.setAttribute('stroke', 'var(--outline)');
+            rect.setAttribute('stroke-width', '1.5');
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 2. DANE UKŁADÓW GEOMETRYCZNYCH SIECI (ROZDZIAŁ 2)
+    // =========================================================================
+    const TOPOLOGIES = {
+      linear: {
+        kicker: `Model geometryczny 01 / 08`,
+        title: `Układ liniowy (pasmowy)`,
+        desc: `Węzły ułożone są wzdłuż jednej dominującej osi komunikacyjnej (korytarza pasmowego), co często wynika z uwarunkowań geograficznych (doliny rzeczne, pasma wybrzeża, główne magistrale szynowe).`,
+        pros: `Bardzo niski koszt budowy infrastruktury liniowej oraz łatwość obsługi wysokowydajnym transportem szynowym wzdłuż głównego korytarza.`,
+        cons: `Brak połączeń alternatywnych (\u03B1 = 0) — awaria jednego odcinka przerywa ciągłość sieci; duże obciążenie osi głównej.`,
+        nodes: [[55,135],[125,135],[195,135],[265,135],[335,135],[405,135]],
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,5]]
+      },
+      radial: {
+        kicker: `Model geometryczny 02 / 08`,
+        title: `Układ promienisty (gwiaździsty)`,
+        desc: `Wszystkie połączenia zbiegają się bezpośrednio w jednym centralnym węźle (hubie). Występuje w układach historycznych miast oraz w koncentrycznych sieciach lotniczych i kolejowych typu piasta–szprychy.`,
+        pros: `Najkrótsze bezpośrednie połączenie każdego ośrodka satelitarnego z centrum; koncentracja potoków uzasadniająca wysoką częstotliwość kursów.`,
+        cons: `Podróże między ośrodkami sąsiednimi wymagają przejazdu przez zatłoczone centrum (wysokie wydłużenie drogi i przeciążenie węzła centralnego).`,
+        nodes: [[230,135],[230,38],[345,75],[345,195],[230,232],[115,195],[115,75]],
+        edges: [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]]
+      },
+      tree: {
+        kicker: `Model geometryczny 03 / 08`,
+        title: `Układ drzewiasty (gałęziowy)`,
+        desc: `Struktura hierarchiczna rozgałęziająca się od pnia głównego na coraz niższe klasy dróg lub linii dowozowych. Typowa dla sieci osadniczych o silnej hierarchii lub systemów zaopatrzeniowych.`,
+        pros: `Minimalna długość infrastruktury potrzebna do podłączenia wszystkich węzłów (\u03BC = 0); brak nakładania się tras równoległych.`,
+        cons: `Zerowa redundancja (\u03B1 = 0); każda para węzłów ma dokładnie jedną ścieżkę, brak możliwości objazdów.`,
+        nodes: [[75,135],[165,135],[255,75],[255,195],[360,42],[360,108],[360,162],[360,228]],
+        edges: [[0,1],[1,2],[1,3],[2,4],[2,5],[3,6],[3,7]]
+      },
+      grid: {
+        kicker: `Model geometryczny 04 / 08`,
+        title: `Układ rusztowy (prostokątny)`,
+        desc: `Siatka prostopadłych ciągów komunikacyjnych tworzących regularne kwadraty lub prostokąty. Charakterystyczny dla planowanych miast o ortogonalnej siatce ulic.`,
+        pros: `Równomierne rozłożenie potoków na wiele tras równoległych, wysoka odporność na zatory i łatwość orientacji przestrzennej.`,
+        cons: `Duże wydłużenie drogi dla relacji ukośnych (metryka miejska zamiast euklidesowej) oraz liczne skrzyżowania czterowlotowe o wyższej kolizyjności.`,
+        nodes: [[120,45],[230,45],[340,45],[120,135],[230,135],[340,135],[120,225],[230,225],[340,225]],
+        edges: [[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],[0,3],[3,6],[1,4],[4,7],[2,5],[5,8]]
+      },
+      triangle: {
+        kicker: `Model geometryczny 05 / 08`,
+        title: `Układ trójkątny (pełna triangulacja)`,
+        desc: `Węzły połączone są siecią tworzącą zamknięte trójkąty, co prowadzi do maksymalnej możliwej gęstości połączeń w grafie planarnym.`,
+        pros: `Bardzo wysoka bezpośredniość połączeń ukośnych (minimalne wydłużenie drogi) i najwyższa możliwa redundancja tras (\u03B3 \u2192 1).`,
+        cons: `Bardzo wysoki koszt budowy sieci i rozbudowane skrzyżowania wielowlotowe (nawet 6-wlotowe), trudne w organizacji bezpiecznego ruchu.`,
+        nodes: [[230,36],[130,115],[330,115],[80,218],[230,218],[380,218]],
+        edges: [[0,1],[0,2],[1,2],[1,3],[1,4],[2,4],[2,5],[3,4],[4,5]]
+      },
+      hex: {
+        kicker: `Model geometryczny 06 / 08`,
+        title: `Układ sześciokątny (heksagonalny)`,
+        desc: `W teoretycznych badaniach nad minimalizacją obciążeń transportowych układ sześciokątny maksymalizuje stosunek obsługiwanej powierzchni obszaru do łącznej długości sieci.`,
+        pros: `Najefektywniejsze wykorzystanie długości infrastruktury na jednostkę powierzchni; każde skrzyżowanie ma maksymalnie trzy wloty, co upraszcza sterowanie ruchem i zwiększa bezpieczeństwo.`,
+        cons: `Trudniejszy do wpasowania w nieregularną rzeźbę terenu i historyczną strukturę działek budowlanych.`,
+        nodes: [
+          [175,52],[245,52],[280,112],[245,172],[175,172],[140,112],
+          [350,112],[385,172],[350,232],[280,232]
+        ],
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6],[6,7],[7,8],[8,9],[9,3]]
+      },
+      hex_tri: {
+        kicker: `Model geometryczny 07 / 08`,
+        title: `Układ sześciokątny z wewnętrznymi połączeniami trójkątnymi`,
+        desc: `Rozwinięcie układu heksagonalnego wzbogacone o przekątne łączące węzeł centralny lub przeciwległe naroża w obrębie komórek sześciokąta.`,
+        pros: `Łączy dobrą obsługę powierzchniową z bezpośrednimi przejazdami średnicowymi bez konieczności objeżdżania obwodu sześciokąta.`,
+        cons: `Zwiększa liczbę wlotów na węzłach centralnych oraz nakłady inwestycyjne na budowę odcinków wewnętrznych.`,
+        nodes: [[230,135],[180,50],[280,50],[330,135],[280,220],[180,220],[130,135]],
+        edges: [[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]]
+      },
+      ring_radial: {
+        kicker: `Model geometryczny 08 / 08`,
+        title: `Układ promienisto-obwodnicowy`,
+        desc: `Historyczna ewolucja układu promienistego: wzdłuż dróg wylotowych narasta zabudowa, co wymusza budowę kolejnych pierścieni obwodnic odciążających śródmieście z ruchu tranzytowego i międzydzielnicowego.`,
+        pros: `Skutecznie wyprowadza ruch tranzytowy poza centrum (strefę A), zachowując wysoką dostępność do śródmieścia z wszystkich kierunków.`,
+        cons: `Wysoki koszt budowy pełnych pierścieni obwodowych i konieczność bezkolizyjnych węzłów na przecięciach z trasami promienistymi.`,
+        nodes: [[230,135],[230,45],[320,135],[230,225],[140,135],[294,71],[294,199],[166,199],[166,71]],
+        edges: [[0,1],[0,2],[0,3],[0,4],[1,5],[5,2],[2,6],[6,3],[3,7],[7,4],[4,8],[8,1]]
+      }
+    };
+
+    function selectTopology(key) {
+      const t = TOPOLOGIES[key];
+      if (!t) return;
+      Object.keys(TOPOLOGIES).forEach(function (k) {
+        const btn = document.getElementById('topo-btn-' + k);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+
+      const v = t.nodes.length;
+      const e = t.edges.length;
+      const beta = (e / v).toFixed(3).replace('.', ',');
+
+      const kickerEl = document.getElementById('topo-kicker');
+      const titleEl = document.getElementById('topo-title');
+      const badgeEl = document.getElementById('topo-metrics-badge');
+      const descEl = document.getElementById('topo-desc');
+      const prosEl = document.getElementById('topo-pros');
+      const consEl = document.getElementById('topo-cons');
+      if (kickerEl) kickerEl.textContent = t.kicker;
+      if (titleEl) titleEl.textContent = t.title;
+      if (badgeEl) badgeEl.textContent = 'V = ' + v + ' · E = ' + e + ' · β = ' + beta;
+      if (descEl) descEl.textContent = t.desc;
+      if (prosEl) prosEl.textContent = t.pros;
+      if (consEl) consEl.textContent = t.cons;
+
+      const svg = document.getElementById('topo-svg');
+      if (!svg) return;
+      let html = '';
+      // Delikatna siatka tła
+      for (let gx = 40; gx <= 420; gx += 40) {
+        html += '<line x1="' + gx + '" y1="15" x2="' + gx + '" y2="255" stroke="var(--outline-variant)" stroke-width="0.5" opacity="0.45" />';
+      }
+      for (let gy = 30; gy <= 240; gy += 40) {
+        html += '<line x1="20" y1="' + gy + '" x2="440" y2="' + gy + '" stroke="var(--outline-variant)" stroke-width="0.5" opacity="0.45" />';
+      }
+      // Krawędzie
+      t.edges.forEach(function (pair) {
+        const n1 = t.nodes[pair[0]];
+        const n2 = t.nodes[pair[1]];
+        html += '<line x1="' + n1[0] + '" y1="' + n1[1] + '" x2="' + n2[0] + '" y2="' + n2[1] + '" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" />';
+      });
+      // Węzły
+      t.nodes.forEach(function (pt, idx) {
+        html += '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="8" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2.2" />';
+        html += '<text x="' + pt[0] + '" y="' + (pt[1] + 3.5) + '" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="9" font-weight="600">' + (idx + 1) + '</text>';
+      });
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 3. INTERAKTYWNE LABORATORIUM GRAFU & KALKULATOR WSKAŹNIKÓW (ROZDZIAŁ 3)
+    // =========================================================================
+    const PRESETS = {
+      grid3x3: {
+        nodes: [
+          { id: 1, x: 160, y: 80 }, { id: 2, x: 320, y: 80 }, { id: 3, x: 480, y: 80 },
+          { id: 4, x: 160, y: 215 }, { id: 5, x: 320, y: 215 }, { id: 6, x: 480, y: 215 },
+          { id: 7, x: 160, y: 350 }, { id: 8, x: 320, y: 350 }, { id: 9, x: 480, y: 350 }
+        ],
+        edges: [[1,2],[2,3],[4,5],[5,6],[7,8],[8,9],[1,4],[4,7],[2,5],[5,8],[3,6],[6,9]]
+      },
+      tree: {
+        nodes: [
+          { id: 1, x: 110, y: 215 }, { id: 2, x: 245, y: 215 },
+          { id: 3, x: 380, y: 125 }, { id: 4, x: 380, y: 305 },
+          { id: 5, x: 525, y: 75 }, { id: 6, x: 525, y: 175 }, { id: 7, x: 525, y: 305 }
+        ],
+        edges: [[1,2],[2,3],[2,4],[3,5],[3,6],[4,7]]
+      },
+      linear: {
+        nodes: [
+          { id: 1, x: 75, y: 215 }, { id: 2, x: 173, y: 215 }, { id: 3, x: 271, y: 215 },
+          { id: 4, x: 369, y: 215 }, { id: 5, x: 467, y: 215 }, { id: 6, x: 565, y: 215 }
+        ],
+        edges: [[1,2],[2,3],[3,4],[4,5],[5,6]]
+      },
+      radial: {
+        nodes: [
+          { id: 1, x: 320, y: 215 },
+          { id: 2, x: 320, y: 65 }, { id: 3, x: 470, y: 130 }, { id: 4, x: 470, y: 300 },
+          { id: 5, x: 320, y: 365 }, { id: 6, x: 170, y: 300 }, { id: 7, x: 170, y: 130 }
+        ],
+        edges: [[1,2],[1,3],[1,4],[1,5],[1,6],[1,7]]
+      },
+      hex: {
+        nodes: [
+          { id: 1, x: 200, y: 75 }, { id: 2, x: 300, y: 75 }, { id: 3, x: 350, y: 162 },
+          { id: 4, x: 300, y: 249 }, { id: 5, x: 200, y: 249 }, { id: 6, x: 150, y: 162 },
+          { id: 7, x: 450, y: 162 }, { id: 8, x: 500, y: 249 }, { id: 9, x: 450, y: 336 },
+          { id: 10, x: 350, y: 336 }
+        ],
+        edges: [[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[3,7],[7,8],[8,9],[9,10],[10,4]]
+      },
+      triangulated: {
+        nodes: [
+          { id: 1, x: 320, y: 215 },
+          { id: 2, x: 320, y: 65 }, { id: 3, x: 465, y: 140 }, { id: 4, x: 465, y: 295 },
+          { id: 5, x: 320, y: 365 }, { id: 6, x: 175, y: 295 }, { id: 7, x: 175, y: 140 }
+        ],
+        edges: [
+          [1,2],[1,3],[1,4],[1,5],[1,6],[1,7],
+          [2,3],[3,4],[4,5],[5,6],[6,7],[7,2],
+          [2,6],[3,5],[5,7]
+        ]
+      },
+      disconnected: {
+        nodes: [
+          { id: 1, x: 115, y: 130 }, { id: 2, x: 235, y: 130 }, { id: 3, x: 175, y: 265 },
+          { id: 4, x: 385, y: 115 }, { id: 5, x: 525, y: 115 }, { id: 6, x: 525, y: 280 }, { id: 7, x: 385, y: 280 }
+        ],
+        edges: [[1,2],[2,3],[4,5],[5,6]]
+      }
+    };
+
+    let appState = {
+      labMode: 'graph', // 'graph' | 'algebra'
+      graphTool: 'edge', // 'edge' | 'addNode' | 'delNode' | 'path'
+      preset: 'grid3x3',
+      nodes: [],
+      edges: [],
+      selectedNodeId: null,
+      pathStartId: null,
+      pathEndId: null,
+      highlightedPath: [],
+      algebraV: 9,
+      algebraE: 12,
+      algebraP: 1,
+      sysComponent: 'demand',
+      topology: 'linear',
+      branch: 'road'
+    };
+
+    function clonePreset(key) {
+      const p = PRESETS[key] || PRESETS.grid3x3;
+      return {
+        nodes: p.nodes.map(function (n) { return { id: n.id, x: n.x, y: n.y }; }),
+        edges: p.edges.map(function (e) { return [e[0], e[1]]; })
+      };
+    }
+
+    function countConnectedComponents(nodes, edges) {
+      if (nodes.length === 0) return 0;
+      const adj = {};
+      nodes.forEach(function (n) { adj[n.id] = []; });
+      edges.forEach(function (e) {
+        if (adj[e[0]] && adj[e[1]]) {
+          adj[e[0]].push(e[1]);
+          adj[e[1]].push(e[0]);
+        }
+      });
+      const visited = {};
+      let components = 0;
+      nodes.forEach(function (n) {
+        if (!visited[n.id]) {
+          components++;
+          const q = [n.id];
+          visited[n.id] = true;
+          while (q.length > 0) {
+            const curr = q.shift();
+            adj[curr].forEach(function (nb) {
+              if (!visited[nb]) {
+                visited[nb] = true;
+                q.push(nb);
+              }
+            });
+          }
+        }
+      });
+      return components;
+    }
+
+    function findShortestPath(nodes, edges, startId, endId) {
+      const adj = {};
+      nodes.forEach(function (n) { adj[n.id] = []; });
+      edges.forEach(function (e) {
+        if (adj[e[0]] && adj[e[1]]) {
+          adj[e[0]].push(e[1]);
+          adj[e[1]].push(e[0]);
+        }
+      });
+      const queue = [[startId]];
+      const visited = {};
+      visited[startId] = true;
+      while (queue.length > 0) {
+        const path = queue.shift();
+        const curr = path[path.length - 1];
+        if (curr === endId) return path;
+        const neighbors = adj[curr] || [];
+        for (let i = 0; i < neighbors.length; i++) {
+          const nb = neighbors[i];
+          if (!visited[nb]) {
+            visited[nb] = true;
+            queue.push(path.concat([nb]));
+          }
+        }
+      }
+      return [];
+    }
+
+    function formatPl(num, digits) {
+      return Number(num).toFixed(digits).replace('.', ',');
+    }
+
+    function setLabMode(mode) {
+      appState.labMode = mode;
+      const btnGraph = document.getElementById('sync-mode-graph');
+      const btnAlg = document.getElementById('sync-mode-algebra');
+      const badge = document.getElementById('calc-source-badge');
+      if (btnGraph) btnGraph.className = mode === 'graph' ? 'btn btn-active' : 'btn';
+      if (btnAlg) btnAlg.className = mode === 'algebra' ? 'btn btn-active' : 'btn';
+      if (badge) badge.textContent = mode === 'graph' ? 'Źródło: aktywny graf' : 'Źródło: parametry ręczne';
+
+      if (mode === 'graph') {
+        syncAlgebraInputsFromGraph();
+      }
+      updateCalculatorUI();
+      persistState();
+    }
+
+    function setGraphTool(tool) {
+      appState.graphTool = tool;
+      appState.selectedNodeId = null;
+      appState.pathStartId = null;
+      appState.pathEndId = null;
+      appState.highlightedPath = [];
+
+      const map = {
+        edge: { id: 'tool-edge', hint: `Kliknij dwa węzły, aby dodać lub usunąć połączenie` },
+        addNode: { id: 'tool-add-node', hint: `Kliknij puste pole kanwasu, aby dodać nowy węzeł` },
+        delNode: { id: 'tool-del-node', hint: `Kliknij węzeł, aby usunąć go wraz z jego krawędziami` },
+        path: { id: 'tool-path', hint: `Wskaż węzeł początkowy i końcowy do analizy najkrótszej ścieżki` }
+      };
+      Object.keys(map).forEach(function (k) {
+        const b = document.getElementById(map[k].id);
+        if (b) b.className = k === tool ? 'btn btn-active' : 'btn';
+      });
+      const hintEl = document.getElementById('graph-tool-hint');
+      if (hintEl && map[tool]) hintEl.textContent = map[tool].hint;
+
+      renderGraphCanvas();
+      updatePathBanner();
+    }
+
+    function loadGraphPreset(key) {
+      const cloned = clonePreset(key);
+      appState.preset = key;
+      appState.nodes = cloned.nodes;
+      appState.edges = cloned.edges;
+      appState.selectedNodeId = null;
+      appState.pathStartId = null;
+      appState.pathEndId = null;
+      appState.highlightedPath = [];
+      const sel = document.getElementById('preset-select');
+      if (sel) sel.value = key;
+      if (appState.labMode === 'graph') {
+        syncAlgebraInputsFromGraph();
+      }
+      renderGraphCanvas();
+      updateCalculatorUI();
+      updatePathBanner();
+      persistState();
+    }
+
+    function resetGraphConfirm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Potwierdź wyczyszczenie`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Wyczyść sieć`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Wyczyść sieć`;
+      appState.nodes = [
+        { id: 1, x: 180, y: 215 },
+        { id: 2, x: 320, y: 125 },
+        { id: 3, x: 460, y: 215 }
+      ];
+      appState.edges = [];
+      appState.selectedNodeId = null;
+      appState.pathStartId = null;
+      appState.pathEndId = null;
+      appState.highlightedPath = [];
+      setLabMode('graph');
+      renderGraphCanvas();
+      updateCalculatorUI();
+      updatePathBanner();
+      persistState();
+    }
+
+    function syncAlgebraInputsFromGraph() {
+      const v = appState.nodes.length;
+      const e = appState.edges.length;
+      const p = countConnectedComponents(appState.nodes, appState.edges);
+      appState.algebraV = v;
+      appState.algebraE = e;
+      appState.algebraP = p;
+
+      const sV = document.getElementById('slider-v');
+      const nV = document.getElementById('num-v');
+      const sE = document.getElementById('slider-e');
+      const nE = document.getElementById('num-e');
+      const sP = document.getElementById('slider-p');
+      const nP = document.getElementById('num-p');
+      if (sV) sV.value = String(Math.max(3, Math.min(24, v)));
+      if (nV) nV.value = String(v);
+      if (sE) {
+        sE.max = String(Math.max(10, 3 * Math.max(3, v) - 6));
+        sE.value = String(e);
+      }
+      if (nE) nE.value = String(e);
+      if (sP) sP.value = String(Math.max(1, Math.min(8, p)));
+      if (nP) nP.value = String(p);
+    }
+
+    // Dedykowane handlery dla suwaków i pól numerycznych (brak błędu odbicia)
+    function syncFromSliderV(val) {
+      const nV = document.getElementById('num-v');
+      if (nV) nV.value = val;
+      appState.algebraV = parseInt(val, 10) || 3;
+      setLabMode('algebra');
+    }
+    function syncFromNumberV(val) {
+      const parsed = Math.max(1, Math.min(100, parseInt(val, 10) || 1));
+      const sV = document.getElementById('slider-v');
+      if (sV) sV.value = String(Math.max(3, Math.min(24, parsed)));
+      appState.algebraV = parsed;
+      setLabMode('algebra');
+    }
+    function syncFromSliderE(val) {
+      const nE = document.getElementById('num-e');
+      if (nE) nE.value = val;
+      appState.algebraE = parseInt(val, 10) || 0;
+      setLabMode('algebra');
+    }
+    function syncFromNumberE(val) {
+      const parsed = Math.max(0, Math.min(300, parseInt(val, 10) || 0));
+      const sE = document.getElementById('slider-e');
+      if (sE) sE.value = String(Math.min(Number(sE.max) || 66, parsed));
+      appState.algebraE = parsed;
+      setLabMode('algebra');
+    }
+    function syncFromSliderP(val) {
+      const nP = document.getElementById('num-p');
+      if (nP) nP.value = val;
+      appState.algebraP = parseInt(val, 10) || 1;
+      setLabMode('algebra');
+    }
+    function syncFromNumberP(val) {
+      const parsed = Math.max(1, Math.min(50, parseInt(val, 10) || 1));
+      const sP = document.getElementById('slider-p');
+      if (sP) sP.value = String(Math.min(8, parsed));
+      appState.algebraP = parsed;
+      setLabMode('algebra');
+    }
+
+    function updateCalculatorUI() {
+      const V = appState.labMode === 'graph' ? appState.nodes.length : appState.algebraV;
+      const E = appState.labMode === 'graph' ? appState.edges.length : appState.algebraE;
+      const p = appState.labMode === 'graph' ? countConnectedComponents(appState.nodes, appState.edges) : appState.algebraP;
+
+      const sE = document.getElementById('slider-e');
+      if (sE && V >= 3) {
+        sE.max = String(Math.max(10, 3 * V - 6));
+      }
+
+      const maxPlanarEdges = V >= 3 ? (3 * V - 6) : (V === 2 ? 1 : 0);
+      const minEdgesForP = Math.max(0, V - p);
+      const maxPlanarCycles = V >= 3 ? (2 * V - 5) : 0;
+
+      const valMsg = document.getElementById('calc-validation-msg');
+      let isValidPlanar = true;
+      let msgHtml = '';
+      if (V < 3) {
+        isValidPlanar = false;
+        msgHtml = `<strong>Uwaga topologiczna:</strong> Wzory na wskaźniki &gamma; oraz &alpha; dla grafu planarnego wymagają co najmniej <strong>V &ge; 3</strong> wierzchołków. Dodaj węzeł lub zwiększ V.`;
+        if (valMsg) valMsg.className = 'status-banner warn';
+      } else if (p > V) {
+        isValidPlanar = false;
+        msgHtml = `<strong>Błąd spójności:</strong> Liczba składowych spójnych (p = ` + p + `) nie może przekraczać liczby wierzchołków (V = ` + V + `). Zmniejsz p lub zwiększ V.`;
+        if (valMsg) valMsg.className = 'status-banner error';
+      } else if (E < minEdgesForP) {
+        isValidPlanar = false;
+        msgHtml = `<strong>Zbyt mało krawędzi dla zadanego p:</strong> Aby uzyskać p = ` + p + ` składowych przy V = ` + V + ` węzłach, potrzeba co najmniej <strong>E &ge; V &minus; p = ` + minEdgesForP + `</strong> krawędzi.`;
+        if (valMsg) valMsg.className = 'status-banner error';
+      } else if (E > maxPlanarEdges) {
+        isValidPlanar = false;
+        msgHtml = `<strong>Przekroczony warunek grafu planarnego:</strong> Dla V = ` + V + ` maksymalna liczba krawędzi bez przecięć poza węzłami wynosi <strong>3V &minus; 6 = ` + maxPlanarEdges + `</strong>. Wpisano E = ` + E + ` (graf nieplanarny — wielopoziomowe skrzyżowania).`;
+        if (valMsg) valMsg.className = 'status-banner warn';
+      } else {
+        msgHtml = `<strong>Graf planarny poprawny:</strong> Warunki spójności spełnione (V &minus; p = ` + minEdgesForP + ` &le; E = ` + E + ` &le; 3V &minus; 6 = ` + maxPlanarEdges + `).`;
+        if (valMsg) valMsg.className = 'status-banner ok';
+      }
+      if (valMsg) valMsg.innerHTML = msgHtml;
+
+      const beta = V > 0 ? (E / V) : 0;
+      const gammaDen = 3 * (V - 2);
+      const gamma = V >= 3 ? (E / gammaDen) : 0;
+      const mu = E - V + p;
+      const alphaDen = 2 * V - 5;
+      const alpha = V >= 3 ? (mu / alphaDen) : 0;
+      const avgDeg = V > 0 ? (2 * E / V) : 0;
+
+      const outBeta = document.getElementById('out-beta');
+      const outBetaNote = document.getElementById('out-beta-note');
+      const outGamma = document.getElementById('out-gamma');
+      const outGammaNote = document.getElementById('out-gamma-note');
+      const outAlpha = document.getElementById('out-alpha');
+      const outAlphaNote = document.getElementById('out-alpha-note');
+      const outMu = document.getElementById('out-mu');
+      const outDeg = document.getElementById('out-deg-note');
+
+      if (outBeta) outBeta.textContent = formatPl(beta, 3);
+      if (outBetaNote) {
+        if (beta < 1) outBetaNote.textContent = `Struktura drzewa lub rozłączna (\u03B2 < 1)`;
+        else if (Math.abs(beta - 1) < 0.001) outBetaNote.textContent = `Pojedynczy cykl lub obwód (\u03B2 = 1)`;
+        else outBetaNote.textContent = `Sieć złożona z obwodami (\u03B2 > 1)`;
+      }
+      if (outGamma) outGamma.textContent = V >= 3 ? formatPl(gamma, 3) : `—`;
+      if (outGammaNote) outGammaNote.textContent = V >= 3 ? formatPl(gamma * 100, 1) + `% połączeń planarnych` : `Wymaga V \u2265 3`;
+      if (outAlpha) outAlpha.textContent = V >= 3 ? formatPl(alpha, 3) : `—`;
+      if (outAlphaNote) outAlphaNote.textContent = V >= 3 ? formatPl(alpha * 100, 1) + `% obwodowości` : `Wymaga V \u2265 3`;
+      if (outMu) outMu.textContent = String(mu);
+      if (outDeg) outDeg.textContent = `Śr. stopień węzła: ` + formatPl(avgDeg, 2) + ` · p = ` + p;
+
+      // Paski i klasyfikacja topologiczna
+      const gammaClamped = Math.max(0, Math.min(100, gamma * 100));
+      const alphaClamped = Math.max(0, Math.min(100, alpha * 100));
+      const barGamma = document.getElementById('bar-gamma');
+      const barGammaPct = document.getElementById('bar-gamma-pct');
+      const barAlpha = document.getElementById('bar-alpha');
+      const barAlphaPct = document.getElementById('bar-alpha-pct');
+      if (barGamma) barGamma.style.width = gammaClamped.toFixed(1) + '%';
+      if (barGammaPct) barGammaPct.textContent = V >= 3 ? formatPl(gamma * 100, 1) + '%' : '—';
+      if (barAlpha) barAlpha.style.width = alphaClamped.toFixed(1) + '%';
+      if (barAlphaPct) barAlphaPct.textContent = V >= 3 ? formatPl(alpha * 100, 1) + '%' : '—';
+
+      const classBadge = document.getElementById('topo-class-badge');
+      const classDesc = document.getElementById('topo-class-desc');
+      let cTitle = '';
+      let cText = '';
+      let cClass = 'badge badge-mint';
+
+      if (p > 1) {
+        cTitle = `Sieć niespójna (p = ` + p + `)`;
+        cText = `Graf składa się z ` + p + ` odizolowanych podgrafów. Brak ciągłości sieci między składowymi uniemożliwia przejazd między wybranymi rejonami.`;
+        cClass = 'badge badge-error';
+      } else if (mu <= 0) {
+        cTitle = `Drzewo / układ bezcykliczny`;
+        cText = `Brak niezależnych obwodów (\u03B1 = 0, \u03BC = 0). Każda para węzłów ma jedną unikalną ścieżkę; wyłączenie dowolnej krawędzi dzieli sieć na dwie części.`;
+        cClass = 'badge badge-warn';
+      } else if (alpha < 0.25) {
+        cTitle = `Sieć o niskiej obwodowości`;
+        cText = `Występują pierwsze pętle objazdowe (\u03BC = ` + mu + `), lecz przeważa struktura szkieletowa lub gałęziowa. Wrażliwość na zatory w głównych węzłach jest wciąż podwyższona.`;
+        cClass = 'badge';
+      } else if (alpha < 0.65) {
+        cTitle = `Sieć siatkowa / rusztowa`;
+        cText = `Zrównoważony poziom redundancji (\u03B1 = ` + formatPl(alpha, 2) + `). Liczne trasy alternatywne umożliwiają elastyczne rozłożenie potoków ruchu i prowadzenie objazdów.`;
+        cClass = 'badge badge-mint';
+      } else if (isValidPlanar) {
+        cTitle = `Sieć o wysokiej redundancji`;
+        cText = `Struktura zbliżona do pełnej triangulacji planarnej (\u03B3 = ` + formatPl(gamma, 2) + `). Maksymalna bezpośredniość i odporność na awarie odcinków przy wysokich kosztach infrastruktury.`;
+        cClass = 'badge badge-brass';
+      } else {
+        cTitle = `Graf nieplanarny / bezkolizyjny`;
+        cText = `Liczba krawędzi przekracza limit grafu planarnego 3V \u2212 6 (` + maxPlanarEdges + `). Wymaga połączeń wielopoziomowych (wiaduktów, tuneli lub niezależnych korytarzy).`;
+        cClass = 'badge badge-warn';
+      }
+      if (classBadge) {
+        classBadge.className = cClass;
+        classBadge.textContent = cTitle;
+      }
+      if (classDesc) classDesc.textContent = cText;
+
+      // Podsumowanie krok po kroku
+      const stepEl = document.getElementById('step-by-step-math');
+      if (stepEl) {
+        stepEl.innerHTML =
+          '<div>\u03B2 = ' + E + ' / ' + V + ' = <strong>' + formatPl(beta, 4) + '</strong></div>' +
+          '<div>\u03BC = ' + E + ' \u2212 ' + V + ' + ' + p + ' = <strong>' + mu + '</strong> cykli fundamentalnych</div>' +
+          '<div>\u03B3 = ' + E + ' / [3 \u00B7 (' + V + ' \u2212 2)] = ' + E + ' / ' + gammaDen + ' = <strong>' + (V >= 3 ? formatPl(gamma, 4) : '—') + '</strong></div>' +
+          '<div>\u03B1 = ' + mu + ' / [2 \u00B7 ' + V + ' \u2212 5] = ' + mu + ' / ' + alphaDen + ' = <strong>' + (V >= 3 ? formatPl(alpha, 4) : '—') + '</strong></div>';
+      }
+    }
+
+    function renderGraphCanvas() {
+      const svg = document.getElementById('graph-canvas');
+      if (!svg) return;
+
+      let html = '';
+      // Tło siatki współrzędnych
+      for (let x = 40; x <= 600; x += 40) {
+        html += '<line x1="' + x + '" y1="20" x2="' + x + '" y2="410" stroke="var(--outline-variant)" stroke-width="0.5" opacity="0.4" />';
+      }
+      for (let y = 40; y <= 400; y += 40) {
+        html += '<line x1="20" y1="' + y + '" x2="620" y2="' + y + '" stroke="var(--outline-variant)" stroke-width="0.5" opacity="0.4" />';
+      }
+
+      // Mapa węzłów po ID
+      const nodeMap = {};
+      appState.nodes.forEach(function (n) { nodeMap[n.id] = n; });
+
+      // Zbiór par krawędzi w podświetlonej najkrótszej ścieżce
+      const pathEdgeSet = {};
+      for (let i = 0; i < appState.highlightedPath.length - 1; i++) {
+        const a = appState.highlightedPath[i];
+        const b = appState.highlightedPath[i + 1];
+        pathEdgeSet[Math.min(a, b) + '-' + Math.max(a, b)] = true;
+      }
+
+      // Renderowanie krawędzi
+      appState.edges.forEach(function (edge, idx) {
+        const n1 = nodeMap[edge[0]];
+        const n2 = nodeMap[edge[1]];
+        if (!n1 || !n2) return;
+        const key = Math.min(edge[0], edge[1]) + '-' + Math.max(edge[0], edge[1]);
+        const isPath = Boolean(pathEdgeSet[key]);
+        const strokeCol = isPath ? 'var(--positive)' : 'var(--tertiary)';
+        const strokeW = isPath ? '4' : '2.4';
+        // Niewidzialna grubsza linia do łatwego kliknięcia
+        html += '<line class="graph-edge" data-edge-idx="' + idx + '" x1="' + n1.x + '" y1="' + n1.y + '" x2="' + n2.x + '" y2="' + n2.y + '" stroke="transparent" stroke-width="14" />';
+        html += '<line pointer-events="none" x1="' + n1.x + '" y1="' + n1.y + '" x2="' + n2.x + '" y2="' + n2.y + '" stroke="' + strokeCol + '" stroke-width="' + strokeW + '" stroke-linecap="round" />';
+      });
+
+      // Renderowanie węzłów
+      appState.nodes.forEach(function (n) {
+        const isSelected = appState.selectedNodeId === n.id;
+        const isPathEnd = appState.pathStartId === n.id || appState.pathEndId === n.id;
+        const isInPath = appState.highlightedPath.indexOf(n.id) !== -1;
+        let stroke = 'var(--primary)';
+        let fill = 'var(--surface-container-high)';
+        let radius = 14;
+
+        if (isSelected || isPathEnd) {
+          stroke = 'var(--positive)';
+          fill = 'var(--surface-container)';
+          radius = 16;
+        } else if (isInPath) {
+          stroke = 'var(--positive)';
+        }
+
+        html += '<g class="graph-node" data-node-id="' + n.id + '" tabindex="0" role="button" aria-label="Węzeł ' + n.id + '">';
+        if (isSelected || isPathEnd) {
+          html += '<circle cx="' + n.x + '" cy="' + n.y + '" r="22" fill="none" stroke="var(--positive)" stroke-width="1.2" stroke-dasharray="3 3" />';
+        }
+        html += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + radius + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4" />';
+        html += '<text x="' + n.x + '" y="' + (n.y + 4) + '" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">' + n.id + '</text>';
+        html += '</g>';
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function updatePathBanner() {
+      const banner = document.getElementById('path-status');
+      if (!banner) return;
+
+      if (appState.graphTool !== 'path') {
+        banner.className = 'status-banner info';
+        banner.innerHTML = `<strong>Analiza ścieżek:</strong> Wybierz narzędzie <em>Najkrótsza ścieżka</em> i wskaż kolejno dwa węzły na grafie, aby obliczyć liczbę odcinków pośrednich oraz współczynnik wydłużenia geometrycznego &lambda;.`;
+        return;
+      }
+
+      if (!appState.pathStartId) {
+        banner.className = 'status-banner info';
+        banner.innerHTML = `<strong>Krok 1 / 2:</strong> Kliknij węzeł źródłowy na kanwasie grafu.`;
+        return;
+      }
+
+      if (!appState.pathEndId) {
+        banner.className = 'status-banner info';
+        banner.innerHTML = `<strong>Krok 2 / 2:</strong> Wybrano węzeł źródłowy <strong>V` + appState.pathStartId + `</strong>. Kliknij węzeł docelowy.`;
+        return;
+      }
+
+      if (appState.highlightedPath.length === 0) {
+        banner.className = 'status-banner error';
+        banner.innerHTML = `<strong>Brak połączenia:</strong> Węzły V` + appState.pathStartId + ` i V` + appState.pathEndId + ` leżą w różnych składowych spójnych grafu (sieć rozłączna).`;
+        return;
+      }
+
+      const nodeMap = {};
+      appState.nodes.forEach(function (n) { nodeMap[n.id] = n; });
+      let netDist = 0;
+      for (let i = 0; i < appState.highlightedPath.length - 1; i++) {
+        const a = nodeMap[appState.highlightedPath[i]];
+        const b = nodeMap[appState.highlightedPath[i + 1]];
+        if (a && b) netDist += Math.hypot(b.x - a.x, b.y - a.y);
+      }
+      const pStart = nodeMap[appState.pathStartId];
+      const pEnd = nodeMap[appState.pathEndId];
+      const airDist = (pStart && pEnd) ? Math.hypot(pEnd.x - pStart.x, pEnd.y - pStart.y) : 1;
+      const lambda = airDist > 0 ? (netDist / airDist) : 1;
+
+      banner.className = 'status-banner ok';
+      banner.innerHTML =
+        `<strong>Najkrótsza trasa (V` + appState.pathStartId + ` &rarr; V` + appState.pathEndId + `):</strong> ` +
+        appState.highlightedPath.map(function (id) { return 'V' + id; }).join(' &rarr; ') +
+        ` &nbsp;|&nbsp; Liczba krawędzi: <strong>` + (appState.highlightedPath.length - 1) + `</strong>` +
+        ` &nbsp;|&nbsp; Wydłużenie geometryczne &lambda; = <strong>` + formatPl(lambda, 3) + `</strong>`;
+    }
+
+    function handleGraphCanvasClick(event) {
+      const svg = document.getElementById('graph-canvas');
+      if (!svg) return;
+
+      const nodeEl = event.target.closest ? event.target.closest('.graph-node') : null;
+      const edgeEl = event.target.closest ? event.target.closest('.graph-edge') : null;
+
+      if (appState.graphTool === 'edge') {
+        if (edgeEl) {
+          const idx = parseInt(edgeEl.getAttribute('data-edge-idx'), 10);
+          if (!isNaN(idx)) {
+            appState.edges.splice(idx, 1);
+            appState.selectedNodeId = null;
+            setLabMode('graph');
+            renderGraphCanvas();
+            updateCalculatorUI();
+            persistState();
+          }
+          return;
+        }
+        if (nodeEl) {
+          const nid = parseInt(nodeEl.getAttribute('data-node-id'), 10);
+          if (appState.selectedNodeId === null) {
+            appState.selectedNodeId = nid;
+          } else if (appState.selectedNodeId === nid) {
+            appState.selectedNodeId = null;
+          } else {
+            const a = appState.selectedNodeId;
+            const b = nid;
+            const existingIdx = appState.edges.findIndex(function (e) {
+              return (e[0] === a && e[1] === b) || (e[0] === b && e[1] === a);
+            });
+            if (existingIdx !== -1) {
+              appState.edges.splice(existingIdx, 1);
+            } else {
+              appState.edges.push([a, b]);
+            }
+            appState.selectedNodeId = null;
+            setLabMode('graph');
+            updateCalculatorUI();
+            persistState();
+          }
+          renderGraphCanvas();
+        }
+        return;
+      }
+
+      if (appState.graphTool === 'addNode') {
+        if (nodeEl) return;
+        const rect = svg.getBoundingClientRect();
+        const scaleX = 640 / (rect.width || 640);
+        const scaleY = 430 / (rect.height || 430);
+        const x = Math.round(Math.max(30, Math.min(610, (event.clientX - rect.left) * scaleX)));
+        const y = Math.round(Math.max(30, Math.min(400, (event.clientY - rect.top) * scaleY)));
+        let maxId = 0;
+        appState.nodes.forEach(function (n) { if (n.id > maxId) maxId = n.id; });
+        appState.nodes.push({ id: maxId + 1, x: x, y: y });
+        setLabMode('graph');
+        renderGraphCanvas();
+        updateCalculatorUI();
+        persistState();
+        return;
+      }
+
+      if (appState.graphTool === 'delNode') {
+        if (!nodeEl) return;
+        if (appState.nodes.length <= 1) return;
+        const nid = parseInt(nodeEl.getAttribute('data-node-id'), 10);
+        appState.nodes = appState.nodes.filter(function (n) { return n.id !== nid; });
+        appState.edges = appState.edges.filter(function (e) { return e[0] !== nid && e[1] !== nid; });
+        setLabMode('graph');
+        renderGraphCanvas();
+        updateCalculatorUI();
+        persistState();
+        return;
+      }
+
+      if (appState.graphTool === 'path') {
+        if (!nodeEl) return;
+        const nid = parseInt(nodeEl.getAttribute('data-node-id'), 10);
+        if (!appState.pathStartId || (appState.pathStartId && appState.pathEndId)) {
+          appState.pathStartId = nid;
+          appState.pathEndId = null;
+          appState.highlightedPath = [];
+        } else if (appState.pathStartId !== nid) {
+          appState.pathEndId = nid;
+          appState.highlightedPath = findShortestPath(appState.nodes, appState.edges, appState.pathStartId, appState.pathEndId);
+        }
+        renderGraphCanvas();
+        updatePathBanner();
+      }
+    }
+
+    function exportGraphReport() {
+      const V = appState.labMode === 'graph' ? appState.nodes.length : appState.algebraV;
+      const E = appState.labMode === 'graph' ? appState.edges.length : appState.algebraE;
+      const p = appState.labMode === 'graph' ? countConnectedComponents(appState.nodes, appState.edges) : appState.algebraP;
+      const beta = V > 0 ? (E / V).toFixed(4) : '0';
+      const gamma = V >= 3 ? (E / (3 * (V - 2))).toFixed(4) : '0';
+      const mu = E - V + p;
+      const alpha = V >= 3 ? (mu / (2 * V - 5)).toFixed(4) : '0';
+
+      const csv =
+        'Parametr;Wartosc\n' +
+        'Wierzcholki (V);' + V + '\n' +
+        'Krawedzie (E);' + E + '\n' +
+        'Skladowe spojne (p);' + p + '\n' +
+        'Cykle fundamentalne (mu);' + mu + '\n' +
+        'Wskaznik beta;' + beta + '\n' +
+        'Wskaznik gamma;' + gamma + '\n' +
+        'Wskaznik alpha;' + alpha + '\n';
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'wskazniki_grafu_sieci.csv'
+        });
+      } else {
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'wskazniki_grafu_sieci.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // =========================================================================
+    // 4. INFRASTRUKTURA GAŁĘZIOWA (ROZDZIAŁ 4)
+    // =========================================================================
+    const BRANCHES = {
+      road: {
+        kicker: `Gałąź 01 / 04 · Transport lądowy`,
+        title: `Infrastruktura drogowa`,
+        summary: `Zapewnia najwyższą gęstość sieci i bezpośrednią dostępność przestrzenną typu „od drzwi do drzwi”. Wymaga ścisłej hierarchizacji klas technicznych od autostrad bezkolizyjnych po ulice dojazdowe.`,
+        linear: `Autostrady (A), drogi ekspresowe (S), główne ruchu przyspieszonego (GP), główne (G), zbiorcze (Z), lokalne (L) oraz dojazdowe (D).`,
+        point: `Skrzyżowania zwykłe i skanalizowane, ronda, węzły bezkolizyjne, place ładunkowe, parkingi oraz pętle autobusowe.`,
+        fleet: `Samochody osobowe, ciężarowe, autobusy komunikacji zbiorowej oraz lekkie pojazdy dostawcze.`,
+        mgmt: `Sygnalizacja świetlna, organizacja ruchu, inteligentne systemy transportowe (ITS), strefowe zarządzanie prędkością i parkowaniem.`,
+        scores: [9, 6, 6, 5, 7] // Dostępność, Prędkość, Przepustowość, Masowość, Niezależność od pogody
+      },
+      rail: {
+        kicker: `Gałąź 02 / 04 · Transport szynowy`,
+        title: `Infrastruktura kolejowa`,
+        summary: `Podstawa masowego transportu średniego i dalekiego zasięgu oraz aglomeracyjnych korytarzy dojazdowych. Charakteryzuje się wysoką przepustowością przy ograniczonym zużyciu terenu i niskim oporze toczenia.`,
+        linear: `Tory o standardowym rozstawie szyn 1435 mm (linie jedno- i wielotorowe), sieć trakcyjna, obiekty inżynieryjne (tunele, estakady).`,
+        point: `Stacje pasażerskie, perony, stacje rozrządowe, centra logistyczne i terminale intermodalne (w tym bezrampowy przeładunek naczep).`,
+        fleet: `Pociągi pasażerskie regionalne, dalekobieżne, składy dużych prędkości, lokomotywy i wagony towarowe (intermodalne, masowe).`,
+        mgmt: `Systemy sterowania ruchem kolejowym (blokady liniowe, sygnalizacja kabinowa przy dużych prędkościach), rozkłady jazdy, pełna bezkolizyjność tras KDP.`,
+        scores: [5, 8, 9, 9, 9]
+      },
+      water: {
+        kicker: `Gałąź 03 / 04 · Transport morski i śródlądowy`,
+        title: `Infrastruktura wodna`,
+        summary: `Najbardziej masowa i energooszczędna gałąź obsługująca globalny handel międzykontynentalny oraz transport ładunków masowych wzdłuż uregulowanych rzek i kanałów.`,
+        linear: `Morskie szlaki żeglugowe, kanały międzyoceaniczne (strategiczne przewężenia sieci), uregulowane rzeki i kanały śródlądowe.`,
+        point: `Porty morskie, głębokowodne terminale kontenerowe, nabrzeża przeładunkowe, śluzy i pochylnie na drogach śródlądowych.`,
+        fleet: `Kontenerowce z prowadnicami komórkowymi, masowce, zbiornikowce z podwójnym poszyciem kadłuba, barki i jednostki płaskodenne na śródlądziu.`,
+        mgmt: `Systemy kontroli ruchu morskiego (VTS), obsługa śluzowania, międzynarodowe regulacje bezpieczeństwa żeglugi i zarządzanie terminalami portowymi.`,
+        scores: [2, 3, 10, 10, 5]
+      },
+      air: {
+        kicker: `Gałąź 04 / 04 · Transport powietrzny`,
+        title: `Infrastruktura lotnicza`,
+        summary: `Najszybsza gałąź transportu na dużych i międzykontynentalnych dystansach, działająca w układzie punktowym typu piasta–szprychy łączącym główne aglomeracje globalne.`,
+        linear: `Przestrzenne korytarze lotnicze wyznaczane w kontrolowanej przestrzeni powietrznej (brak fizycznej ciągłej nawierzchni między węzłami).`,
+        point: `Porty lotnicze (huby i porty regionalne), drogi startowe, drogi kołowania, terminale pasażerskie i cargo, bramki wejściowe.`,
+        fleet: `Samoloty pasażerskie wąsko- i szerokokadłubowe, frachtowce lotnicze dostosowane do przewozu ładunków pilnych i o wysokiej wartości.`,
+        mgmt: `Systemy kontroli ruchu lotniczego (ATC), przydział slotów startowych i lądowania, rygorystyczne procedury bezpieczeństwa i ochrony lotnictwa.`,
+        scores: [3, 10, 4, 4, 4]
+      }
+    };
+
+    const BRANCH_LABELS = [
+      `Dostępność (door-to-door)`,
+      `Prędkość komunikacyjna`,
+      `Przepustowość korytarza`,
+      `Masowość przewozów`,
+      `Odporność na warunki`
+    ];
+
+    function selectBranch(key) {
+      const b = BRANCHES[key];
+      if (!b) return;
+      appState.branch = key;
+
+      Object.keys(BRANCHES).forEach(function (k) {
+        const btn = document.getElementById('branch-btn-' + k);
+        if (btn) btn.className = k === key ? 'btn btn-active' : 'btn';
+      });
+
+      const kickerEl = document.getElementById('branch-kicker');
+      const titleEl = document.getElementById('branch-title');
+      const sumEl = document.getElementById('branch-summary');
+      const linEl = document.getElementById('branch-linear');
+      const ptEl = document.getElementById('branch-point');
+      const flEl = document.getElementById('branch-fleet');
+      const mgEl = document.getElementById('branch-mgmt');
+      if (kickerEl) kickerEl.textContent = b.kicker;
+      if (titleEl) titleEl.textContent = b.title;
+      if (sumEl) sumEl.textContent = b.summary;
+      if (linEl) linEl.textContent = b.linear;
+      if (ptEl) ptEl.textContent = b.point;
+      if (flEl) flEl.textContent = b.fleet;
+      if (mgEl) mgEl.textContent = b.mgmt;
+
+      const svg = document.getElementById('branch-profile-svg');
+      if (!svg) return;
+      let html = '';
+      const barColors = ['var(--primary)', 'var(--tertiary)', 'var(--positive)', 'var(--data-4)', 'var(--primary)'];
+      b.scores.forEach(function (val, idx) {
+        const y = 32 + idx * 50;
+        const maxW = 240;
+        const w = (val / 10) * maxW;
+        html += '<text x="16" y="' + (y - 6) + '" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">' + BRANCH_LABELS[idx] + '</text>';
+        html += '<rect x="16" y="' + y + '" width="' + maxW + '" height="14" rx="3" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1" />';
+        html += '<rect x="16" y="' + y + '" width="' + w + '" height="14" rx="3" fill="' + barColors[idx] + '" />';
+        html += '<text x="' + (16 + maxW + 14) + '" y="' + (y + 11) + '" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">' + val + ' / 10</text>';
+      });
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 5. KALKULATOR MIAR SIECIOWYCH (ROZDZIAŁ 5)
+    // =========================================================================
+    function updateNetworkMetrics() {
+      const lenEl = document.getElementById('net-length');
+      const areaEl = document.getElementById('net-area');
+      const popEl = document.getElementById('net-pop');
+      const rNetEl = document.getElementById('route-net');
+      const rAirEl = document.getElementById('route-air');
+      const outEl = document.getElementById('net-metrics-out');
+      if (!lenEl || !areaEl || !popEl || !rNetEl || !rAirEl || !outEl) return;
+
+      const L = Math.max(0.1, parseFloat(lenEl.value) || 0.1);
+      const P = Math.max(0.1, parseFloat(areaEl.value) || 0.1);
+      const M = Math.max(0.1, parseFloat(popEl.value) || 0.1);
+      const rNet = Math.max(0.1, parseFloat(rNetEl.value) || 0.1);
+      const rAir = Math.max(0.1, parseFloat(rAirEl.value) || 0.1);
+
+      const gs = L / P;
+      const gd = L / M; // km na 1000 mieszk. przy M w tys.
+      const lambda = rNet / rAir;
+
+      outEl.innerHTML =
+        'G<sub>S</sub> = <strong>' + formatPl(gs, 3) + '</strong> km/km&sup2; &nbsp;&middot;&nbsp; ' +
+        'G<sub>D</sub> = <strong>' + formatPl(gd, 3) + '</strong> km/1000 mk. &nbsp;&middot;&nbsp; ' +
+        '&lambda; = <strong>' + formatPl(lambda, 3) + '</strong>';
+    }
+
+    // =========================================================================
+    // 6. UTRWALANIE STANU (notebookAppApi) I INICJALIZACJA
+    // =========================================================================
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          labMode: appState.labMode,
+          preset: appState.preset,
+          nodes: appState.nodes,
+          edges: appState.edges,
+          algebraV: appState.algebraV,
+          algebraE: appState.algebraE,
+          algebraP: appState.algebraP
+        });
+      } catch (e) {
+        // Ignoruj błędy zapisu w trybie podglądu
+      }
+    }
+
+    async function initApp() {
+      // Domyślny stan
+      const initial = clonePreset('grid3x3');
+      appState.nodes = initial.nodes;
+      appState.edges = initial.edges;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.nodes) && saved.nodes.length > 0 && Array.isArray(saved.edges)) {
+            appState.nodes = saved.nodes;
+            appState.edges = saved.edges;
+            if (saved.preset) appState.preset = saved.preset;
+            if (saved.labMode === 'algebra' || saved.labMode === 'graph') appState.labMode = saved.labMode;
+            if (typeof saved.algebraV === 'number') appState.algebraV = saved.algebraV;
+            if (typeof saved.algebraE === 'number') appState.algebraE = saved.algebraE;
+            if (typeof saved.algebraP === 'number') appState.algebraP = saved.algebraP;
+          }
+        } catch (e) {
+          // Zachowaj stan początkowy
+        }
+      }
+
+      const canvas = document.getElementById('graph-canvas');
+      if (canvas) {
+        canvas.addEventListener('click', handleGraphCanvasClick);
+        canvas.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            const nodeEl = ev.target && ev.target.closest ? ev.target.closest('.graph-node') : null;
+            if (nodeEl) {
+              ev.preventDefault();
+              handleGraphCanvasClick({ target: nodeEl, clientX: 0, clientY: 0 });
+            }
+          }
+        });
+      }
+
+      const sel = document.getElementById('preset-select');
+      if (sel && PRESETS[appState.preset]) sel.value = appState.preset;
+
+      selectSysComponent('demand');
+      selectTopology('linear');
+      selectBranch('road');
+      updateNetworkMetrics();
+
+      if (appState.labMode === 'graph') {
+        syncAlgebraInputsFromGraph();
+      } else {
+        const sV = document.getElementById('slider-v');
+        const nV = document.getElementById('num-v');
+        const sE = document.getElementById('slider-e');
+        const nE = document.getElementById('num-e');
+        const sP = document.getElementById('slider-p');
+        const nP = document.getElementById('num-p');
+        if (sV) sV.value = String(Math.max(3, Math.min(24, appState.algebraV)));
+        if (nV) nV.value = String(appState.algebraV);
+        if (sE) sE.value = String(appState.algebraE);
+        if (nE) nE.value = String(appState.algebraE);
+        if (sP) sP.value = String(Math.max(1, Math.min(8, appState.algebraP)));
+        if (nP) nP.value = String(appState.algebraP);
+      }
+      setLabMode(appState.labMode);
+      renderGraphCanvas();
+      updatePathBanner();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

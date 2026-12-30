@@ -268,10 +268,34 @@ semesters:
       - slug: geometria-wykreslna
         title: "Geometria wykreślna"
         shortTitle: "Geometria"
+        mindMapPath: "content/s1/geometria-wykreslna/meta/mindmap.json"
+        dataTablePath: "content/s1/geometria-wykreslna/meta/wzory.csv"
         modules:
+          - slug: monge-punkty-proste
+            title: "Rzuty Monge'a: punkty, proste i płaszczyzny"
+            order: 1
+            tier: "S"
+            estMinutes: 30
+            summary: "Rzutnia pozioma i pionowa, ślady prostej i płaszczyzny, proste szczególne i przynależność."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Linia odnośna} \\perp x_{12}$"
+                - "$P \\in a \\iff P' \\in a' \\land P'' \\in a''$"
+                - "$a \\in \\alpha \\iff H_a \\in h_\\alpha \\land V_a \\in v_\\alpha$"
+              algorithmSteps:
+                - "Odwzoruj rzuty punktu $A', A''$ na wspólnej linii odnośnej prostopadłej do osi $x_{12}$."
+                - "Wyznacz ślady prostej $H_a$ (gdzie $a''$ przecina $x_{12}$) i $V_a$ (gdzie $a'$ przecina $x_{12}$)."
+                - "Dla poziomicy prowadź $p'' \\parallel x_{12}$, a dla czołówki $c' \\parallel x_{12}$."
+              pitfalls:
+                - "Ślady płaszczyzny $h_\\alpha$ i $v_\\alpha$ muszą przecinać się dokładnie w jednym punkcie na osi $x_{12}$."
+                - "Brak prostopadłości linii odnośnych do $x_{12}$ unieważnia całą konstrukcję."
+            interactiveReportPath: "/reports/s1/geometria-wykreslna/monge-punkty-proste.html"
+            quizPath: "content/s1/geometria-wykreslna/quizzes/monge-punkty-proste.json"
+            flashcardsPath: "content/s1/geometria-wykreslna/flashcards/geometria-s1.json"
+            updatedAt: "2026-12-30"
           - slug: przekroje-i-klad
             title: "Przekroje, przebicia i kład płaszczyzny"
-            order: 1
+            order: 2
             tier: "S"
             estMinutes: 35
             summary: "Wyznaczanie punktów przebicia, przekrojów płaszczyznami rzutującymi, widoczność i kład."
@@ -290,9 +314,29 @@ semesters:
             interactiveReportPath: "/reports/s1/geometria-wykreslna/przekroje-i-klad.html"
             quizPath: "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json"
             updatedAt: "2026-12-30"
+          - slug: bryly-i-przenikanie
+            title: "Wielościany, powierzchnie obrotowe i przenikanie brył"
+            order: 3
+            tier: "A"
+            estMinutes: 35
+            summary: "Stożek, walec, kula, przekroje stożkowe i wyznaczanie linii przenikania brył."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Metoda płaszczyzn pomocniczych} \\implies \\text{tworzące lub okręgi}$"
+                - "$\\text{Kąty stożka: } \\alpha < \\beta \\text{ (elipsa)},\\; \\alpha = \\beta \\text{ (parabola)},\\; \\alpha > \\beta \\text{ (hiperbola)}$"
+              algorithmSteps:
+                - "Wybierz rodzinę płaszczyzn pomocniczych dających najprostsze przekroje obu brył (trójkąty, prostokąty lub okręgi)."
+                - "Wyznacz punkty przecięcia otrzymanych przekrojów — leżą one na linii przenikania."
+                - "Połącz punkty w kolejności występowania na powierzchni i oceń widoczność każdego odcinka."
+              pitfalls:
+                - "Nie łącz punktów przenikania należących do niewspólnych płaszczyzn lub ścian."
+                - "Przy powierzchniach obrotowych zawsze wyznaczaj punkty ekstremalne (na konturach)."
+            interactiveReportPath: "/reports/s1/geometria-wykreslna/bryly-i-przenikanie.html"
+            quizPath: "content/s1/geometria-wykreslna/quizzes/bryly-i-przenikanie.json"
+            updatedAt: "2026-12-30"
           - slug: rzuty-cechowane
             title: "Rzuty cechowane i nachylenie"
-            order: 2
+            order: 4
             tier: "S"
             estMinutes: 30
             summary: "Cechowanie punktów i prostych, interwał, spadek, warstwice i płaszczyzna w rzucie cechowanym."
@@ -308,7 +352,7 @@ semesters:
                 - "Mylenie spadku $p$ z jego odwrotnością — interwałem $i$."
                 - "Niezachowanie prostopadłości linii spadu do warstwic."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/rzuty-cechowane.html"
-            quizPath: "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json"
+            quizPath: "content/s1/geometria-wykreslna/quizzes/rzuty-cechowane.json"
             updatedAt: "2026-12-30"
       - slug: podstawy-budownictwa
         title: "Podstawy budownictwa"
@@ -338,13 +382,39 @@ semesters:
       - slug: podstawy-logistyki
         title: "Podstawy logistyki"
         shortTitle: "Logistyka"
+        mindMapPath: "content/s1/podstawy-logistyki/meta/mindmap.json"
+        dataTablePath: "content/s1/podstawy-logistyki/meta/wzory.csv"
+        audioPath: "/media/audio/s1/podstawy-logistyki.opus"
+        audioTitle: "Przegląd semestru — Podstawy logistyki"
+        audioDurationMin: 6
         modules:
-          - slug: podstawy-i-zapasy
-            title: "Łańcuch dostaw, ABC-XYZ, EOQ i MRP"
+          - slug: zaopatrzenie-i-dystrybucja
+            title: "Zasada 7W, łańcuch dostaw i logistyka zaopatrzenia"
             order: 1
             tier: "S"
+            estMinutes: 25
+            summary: "Definicja logistyki, zasada 7W, łańcuch dostaw, wybór i ocena dostawców."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{7W: właściwy klient, produkt, ilość, jakość, czas, miejsce, koszt}$"
+                - "$\\text{Ocena dostawcy: } S = \\sum_i w_i \\cdot p_i, \\quad \\sum_i w_i = 1$"
+              algorithmSteps:
+                - "Zidentyfikuj przepływy rzeczowe, informacyjne i finansowe w łańcuchu dostaw."
+                - "Dobierz kryteria oceny dostawców (cena, terminowość, jakość, elastyczność) i przypisz wagi."
+                - "Oblicz ważoną sumę punktów i porównaj warianty."
+              pitfalls:
+                - "Wybór najtańszego dostawcy bez uwzględnienia kosztów jakości i opóźnień podnosi koszt całkowity."
+                - "Wagi kryteriów w analizie punktowej muszą sumować się do $1$ ($100\\%$)."
+            interactiveReportPath: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html"
+            quizPath: "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json"
+            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
+            updatedAt: "2026-12-30"
+          - slug: podstawy-i-zapasy
+            title: "Zarządzanie zapasami: ABC-XYZ, EOQ i ROP"
+            order: 2
+            tier: "S"
             estMinutes: 35
-            summary: "Definicja logistyki, zaopatrzenie, zarządzanie zapasami, produkcja, dystrybucja i logistyka zwrotna."
+            summary: "Analiza ABC-XYZ, optymalna wielkość zamówienia Wilsona (EOQ), punkt ROP i zapas bezpieczeństwa."
             cheatSheet:
               coreFormulas:
                 - "$EOQ = \\sqrt{\\frac{2DK}{H}}, \\quad N = \\frac{D}{EOQ}$"
@@ -353,39 +423,144 @@ semesters:
               algorithmSteps:
                 - "Ujednolić jednostki czasu (rok/dzień) we wzorze Wilsona $EOQ$ i punkcie $ROP$."
                 - "W analizie ABC sortuj pozycje malejąco po rocznej wartości zużycia, potem licz udział skumulowany."
-                - "W MRP rozpisuj zapotrzebowanie brutto, zapas dostępny i zapotrzebowanie netto z przesunięciem o czas realizacji."
+                - "Policz zapas bezpieczeństwa $SS$ i wyznacz punkt ponownego zamówienia $ROP$."
               pitfalls:
                 - "Łączenie dziennego popytu $D$ z rocznym kosztem utrzymania $H$."
-                - "Pomijanie zasady 7W (właściwy produkt, ilość, stan, miejsce, czas, klient, koszt)."
+                - "Mylenie grupy A (wartość zużycia) z grupą X (regularność popytu)."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json"
-            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
+            updatedAt: "2026-12-30"
+          - slug: produkcja-i-mrp
+            title: "Logistyka produkcji, struktura BOM i metoda MRP"
+            order: 3
+            tier: "S"
+            estMinutes: 30
+            summary: "Planowanie produkcji, drzewa BOM, harmonogram MPS, MRP, systemy pchające i ssące (Kanban, JIT)."
+            cheatSheet:
+              coreFormulas:
+                - "$N_{\\text{netto}}(t) = \\max\\bigl(0,\\; B_{\\text{brutto}}(t) - Z_{\\text{dost}}(t-1)\\bigr)$"
+                - "$t_{\\text{zwolnienia}} = t_{\\text{potrzeby}} - L$"
+              algorithmSteps:
+                - "Rozpisz drzewo struktury produktu (BOM) z poziomami i krotnościami komponentów."
+                - "Przenieś zapotrzebowanie brutto z harmonogramu MPS i uzupełnij zaplanowane dostawy."
+                - "Wylicz zapotrzebowanie netto i przesuń zwolnienia zamówień w lewo o czas realizacji $L$."
+              pitfalls:
+                - "Zapominanie o przesunięciu o czas realizacji (lead time) $L$ przy planowaniu zamówień komponentów."
+                - "Mnożenie przez złą liczbę sztuk komponentu na niższym poziomie BOM."
+            interactiveReportPath: "/reports/s1/podstawy-logistyki/produkcja-i-mrp.html"
+            problemSetPath: "content/s1/podstawy-logistyki/problems/produkcja-mrp.json"
+            quizPath: "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json"
+            updatedAt: "2026-12-30"
+          - slug: transport-i-logistyka-zwrotna
+            title: "Dystrybucja, DRP i logistyka zwrotna"
+            order: 4
+            tier: "A"
+            estMinutes: 25
+            summary: "Sieci dystrybucji, planowanie DRP, magazynowanie, przewozy i logistyka zwrotna (recykling, zwroty)."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Kanał dystrybucji: bezpośredni vs pośredni (centra dystrybucji, cross-docking)}$"
+                - "$\\text{Reverse Logistics: zwrot} \\to \\text{selekcja} \\to \\text{regeneracja / recykling / utylizacja}$"
+              algorithmSteps:
+                - "Porównaj koszty transportu z kosztami utrzymania zapasów przy wyborze liczby magazynów."
+                - "W DRP agreguj zapotrzebowanie punktów dystrybucji na magazyn centralny."
+                - "W logistyce zwrotnej określ ścieżkę odzysku wartości i wpływ na środowisko."
+              pitfalls:
+                - "Zbyt duża liczba magazynów obniża koszt dostawy końcowej, ale gwałtownie podnosi zapas bezpieczeństwa."
+                - "Cross-docking sprawdza się tylko dla szybkich, zsynchronizowanych potoków — nie dla buforowania sezonowego."
+            interactiveReportPath: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html"
+            quizPath: "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json"
             updatedAt: "2026-12-30"
       - slug: podstawy-systemow-transportowych
         title: "Podstawy systemów transportowych"
         shortTitle: "Systemy transp."
+        mindMapPath: "content/s1/podstawy-systemow-transportowych/meta/mindmap.json"
+        dataTablePath: "content/s1/podstawy-systemow-transportowych/meta/wzory.csv"
+        audioPath: "/media/audio/s1/podstawy-systemow-transportowych.opus"
+        audioTitle: "Przegląd semestru — Podstawy systemów transportowych"
+        audioDurationMin: 6
         modules:
-          - slug: model-czterostadiowy-i-sieci
-            title: "System, sieci transportowe i model 4-stadiowy"
+          - slug: system-i-potrzeby
+            title: "System transportowy, potrzeby i mobilność"
             order: 1
+            tier: "A"
+            estMinutes: 25
+            summary: "Potrzeby przewozowe pierwotne i wtórne, motywacje podróży, praca przewozowa i mobilność."
+            cheatSheet:
+              coreFormulas:
+                - "$W_p = Q \\cdot L \\;[\\text{tkm}], \\quad W_o = P \\cdot L \\;[\\text{pkm}]$"
+                - "$\\text{Ruchliwość: } R = \\frac{\\text{liczba podróży}}{\\text{liczba mieszkańców} \\cdot \\text{doba}}$"
+              algorithmSteps:
+                - "Rozróżnij popyt pierwotny (cel ekonomiczny/społeczny) od popytu wtórnego (sama potrzeba przemieszczenia)."
+                - "Sklasyfikuj podróże jako obligatoryjne (praca, szkoła) lub fakultatywne (rekreacja, zakupy)."
+                - "Policz pracę przewozową w odpowiednich jednostkach (tkm lub pkm)."
+              pitfalls:
+                - "Praca przewozowa to nie sama masa ani sama odległość — zawsze iloczyn obu wielkości."
+                - "Nie myl ruchu (pojazdy) z potokiem pasażerów lub ładunków."
+            interactiveReportPath: "/reports/s1/podstawy-systemow-transportowych/system-i-potrzeby.html"
+            quizPath: "content/s1/podstawy-systemow-transportowych/quizzes/system-i-potrzeby.json"
+            flashcardsPath: "content/s1/podstawy-systemow-transportowych/flashcards/model-czterostadiowy-i-sieci.json"
+            updatedAt: "2026-12-30"
+          - slug: sieci-i-infrastruktura
+            title: "Sieci transportowe, teoria grafów i infrastruktura"
+            order: 2
+            tier: "S"
+            estMinutes: 30
+            summary: "Grafy sieci, wskaźniki spójności (alfa, beta, gamma), infrastruktura liniowa i punktowa."
+            cheatSheet:
+              coreFormulas:
+                - "$\\beta = \\frac{e}{v}, \\quad \\gamma = \\frac{e}{3(v - 2)}, \\quad \\alpha = \\frac{e - v + p}{2v - 5}$"
+              algorithmSteps:
+                - "Zidentyfikuj liczbę wierzchołków $v$, krawędzi $e$ oraz spójnych składowych $p$ grafu sieci."
+                - "Oblicz wskaźniki spójności $\\beta, \\gamma, \\alpha$ dla grafu planarnego."
+                - "Zinterpretuj wynik: wyższe $\\gamma$ i $\\alpha$ oznaczają większą redundancję i odporność sieci."
+              pitfalls:
+                - "Wzory $\\gamma = e / (3(v-2))$ i $\\alpha = (e-v+p)/(2v-5)$ dotyczą grafów planarnych ($v \\ge 3$)."
+                - "Mylenie infrastruktury liniowej (drogi, tory) z punktową (dworce, porty, węzły)."
+            interactiveReportPath: "/reports/s1/podstawy-systemow-transportowych/sieci-i-infrastruktura.html"
+            quizPath: "content/s1/podstawy-systemow-transportowych/quizzes/sieci-i-infrastruktura.json"
+            updatedAt: "2026-12-30"
+          - slug: model-czterostadiowy-i-sieci
+            title: "Model czterostadiowy podróży"
+            order: 3
             tier: "S"
             estMinutes: 35
-            summary: "Potrzeby i motywacje podróży, struktura sieci, model 4-stadiowy, inżynieria ruchu i ocena systemu."
+            summary: "Generacja ruchu, rozkład przestrzenny (Furness, grawitacja), podział modalny i rozkład na sieć."
             cheatSheet:
               coreFormulas:
                 - "$\\text{4 stadia: Generacja} \\to \\text{Rozkład przestrzenny} \\to \\text{Podział modalny} \\to \\text{Rozkład na sieć}$"
                 - "$\\sum_j T_{ij} = P_i, \\quad \\sum_i T_{ij} = A_j \\quad (\\text{bilans macierzy})$"
               algorithmSteps:
-                - "Rozróżnij potrzeby pierwotne od wtórnych oraz podróże obligatoryjne od fakultatywnych."
                 - "W generacji policz potencjały produkcji $P_i$ i atrakcji $A_j$ dla każdego rejonu."
-                - "Bilansuj macierz podróży iteracyjnie (np. metoda Furnessa) aż sumy wierszy i kolumn będą zgodne."
+                - "Bilansuj macierz podróży iteracyjnie (metoda Furnessa), naprzemiennie skalując wiersze i kolumny."
+                - "Wyznacz podział modalny (np. model logitowy) i przypisz potoki na najkrótsze ścieżki w sieci."
               pitfalls:
                 - "Mylenie generacji ruchu (liczba podróży) z rozkładem przestrzennym (pary źródło–cel)."
                 - "Pomijanie współczynnika korygującego przy bilansowaniu sumy produkcji i atrakcji."
             interactiveReportPath: "/reports/s1/podstawy-systemow-transportowych/model-czterostadiowy-i-sieci.html"
+            problemSetPath: "content/s1/podstawy-systemow-transportowych/problems/model-czterostadiowy.json"
             quizPath: "content/s1/podstawy-systemow-transportowych/quizzes/model-czterostadiowy-i-sieci.json"
-            flashcardsPath: "content/s1/podstawy-systemow-transportowych/flashcards/model-czterostadiowy-i-sieci.json"
+            updatedAt: "2026-12-30"
+          - slug: inzynieria-ruchu-i-ocena
+            title: "Inżynieria ruchu, diagram q–v–k i ocena systemu"
+            order: 4
+            tier: "A"
+            estMinutes: 30
+            summary: "Natężenie, prędkość i gęstość ruchu, poziomy swobody ruchu (PSR), przepustowość i koszty zewnętrzne."
+            cheatSheet:
+              coreFormulas:
+                - "$q = k \\cdot v \\;[\\text{poj/h}], \\quad v(k) = v_f\\left(1 - \\frac{k}{k_j}\\right)$"
+                - "$q_{\\max} = \\frac{v_f \\cdot k_j}{4} \\quad (\\text{model Greenshieldsa})$"
+              algorithmSteps:
+                - "Ujednolić jednostki ($\\text{km/h}$, $\\text{poj/km}$, $\\text{poj/h}$) w równaniu fundamentalnym $q = k \\cdot v$."
+                - "Dla modelu Greenshieldsa znajdź przepustowość $q_{\\max}$ przy $k = k_j/2$ oraz $v = v_f/2$."
+                - "Oceń poziom swobody ruchu (PSR) oraz główne koszty zewnętrzne (kongestia, hałas, emisje, wypadki)."
+              pitfalls:
+                - "Ta sama wartość natężenia $q$ występuje dla dwóch różnych stanów: ruchu swobodnego i zatłoczonego!"
+                - "Nie myl przepustowości (maks. natężenia) z gęstością korka $k_j$."
+            interactiveReportPath: "/reports/s1/podstawy-systemow-transportowych/inzynieria-ruchu-i-ocena.html"
+            quizPath: "content/s1/podstawy-systemow-transportowych/quizzes/inzynieria-ruchu-i-ocena.json"
             updatedAt: "2026-12-30"
       - slug: srodki-transportu
         title: "Środki transportu"

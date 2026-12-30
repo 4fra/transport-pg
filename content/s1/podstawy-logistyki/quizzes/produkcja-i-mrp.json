@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Logistyka produkcji, BOM i MRP — quiz kontrolny",
+  "topic": "produkcja-i-mrp",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jakie jest podstawowe zadanie listy materiałowej (BOM – Bill of Materials) w procedurze planowania potrzeb materiałowych (MRP)?",
+      "options": [
+        "Przedstawienie struktury wyrobu oraz powiązań i ilości części składowych potrzebnych do wytworzenia jednostki produktu końcowego.",
+        "Określenie optymalnych tras transportowych pomiędzy punktami węzłowymi w zewnętrznej sieci dystrybucji.",
+        "Zbilansowanie rocznych kosztów utrzymania zapasów z kosztami składania zamówień według wzoru EWZ.",
+        "Klasyfikacja asortymentu według udziału w wartości sprzedaży na grupy A, B oraz C."
+      ],
+      "correctIndex": 0,
+      "explanation": "Lista materiałowa precyzyjnie definiuje wszystkie komponenty, podzespoły oraz ich wzajemne zależności ilościowe i hierarchiczne niezbędne do zmontowania gotowego wyrobu."
+    },
+    {
+      "id": "q2",
+      "prompt": "W drzewie struktury wyrobu wyrób końcowy znajduje się na poziomie 0, a jego bezpośrednie elementy składowe na poziomie 1. W jaki sposób oblicza się zapotrzebowanie brutto dla elementów znajdujących się na poziomie 2?",
+      "options": [
+        "Na podstawie zapotrzebowania brutto elementów nadrzędnych znajdujących się na poziomie 1 z uwzględnieniem mnożników wynikających ze struktury.",
+        "Wyłącznie na podstawie prognozy popytu rynkowego na elementy poziomu 2 bez uwzględniania planu wyrobu gotowego.",
+        "Poprzez odjęcie zapasu końcowego poziomu 0 od całkowitej wielkości sprzedaży w danym okresie.",
+        "Na podstawie wielkości dostaw uzgodnionych z dostawcami zewnętrznymi dla poziomu 0."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zapotrzebowanie brutto na elementy niższego poziomu wynika bezpośrednio z zapotrzebowania brutto na nadrzędne elementy z wyższego poziomu oraz ich przelicznika ilościowego."
+    },
+    {
+      "id": "q3",
+      "prompt": "W procedurze MRP zapotrzebowanie netto ($ZN_t$) w danym tygodniu $t$ oblicza się, aby ustalić potrzebę złożenia nowych zamówień. Które z poniższych równań prawidłowo przedstawia tę zależność?",
+      "options": [
+        "$ZN_t = ZB_t - EI_{t-1} - SR_t$",
+        "$ZN_t = ZB_t + EI_{t-1} + SR_t$",
+        "$ZN_t = ZB_t - EI_{t-1} + SR_t$",
+        "$ZN_t = EI_{t-1} - ZB_t - SR_t$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zapotrzebowanie netto to zapotrzebowanie brutto pomniejszone o zapas końcowy z poprzedniego okresu ($EI_{t-1}$) oraz uzgodnione dostawy w bieżącym okresie ($SR_t$)."
+    },
+    {
+      "id": "q4",
+      "prompt": "Co oznacza w praktyce produkcyjnej sytuacja, w której wyliczone zapotrzebowanie netto ($ZN_t$) dla danego komponentu wynosi 0 lub przyjmuje wartość ujemną?",
+      "options": [
+        "Dotychczasowy zapas oraz uzgodnione dostawy są wystarczające do pokrycia zapotrzebowania brutto i nie trzeba składać nowego zamówienia.",
+        "Wystąpił błąd w liście materiałowej BOM i należy natychmiast zatrzymać całą linię produkcyjną.",
+        "Należy złożyć awaryjne zamówienie na podwojoną ilość surowców u dostawcy strategicznego.",
+        "Wszystkie zgromadzone zapasy na magazynie uległy automatycznemu unieważnieniu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy suma dostępnego zapasu i pewnych dostaw pokrywa zapotrzebowanie brutto, brak jest niedoboru, co oznacza brak konieczności uruchamiania dodatkowego zamówienia."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jaka jest rola Planu Nadrzędnego (MPS – Master Production Schedule) w hierarchii systemów planowania i sterowania produkcją?",
+      "options": [
+        "Przekłada prognozy sprzedaży i zamówienia klientów na dokładne wielkości i terminy produkcji wyrobów gotowych.",
+        "Steruje ruchami pojemników i kart na poszczególnych stanowiskach w systemie jednokartowym.",
+        "Wyznacza koszty stałe i zmienne przedsiębiorstwa w celu ustalenia punktu obojętności.",
+        "Służy do bezpośredniego rejestrowania odchyleń jakościowych produktów na etapie kontroli końcowej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Plan nadrzędny precyzuje, ile wyrobów końcowych i w jakich terminach ma zostać wyprodukowanych, stanowiąc punkt wyjścia dla procedury MRP."
+    },
+    {
+      "id": "q6",
+      "prompt": "Na czym polega mechnizm „planowania wstecznego” (backward scheduling) stosowany w systemie MRP?",
+      "options": [
+        "Cofaniu się na osi czasu od wymaganej daty gotowości wyrobu końcowego o czasy realizacji (lead time) poszczególnych komponentów.",
+        "Rozpoczynaniu produkcji od surowców w momencie ich przybycia do magazynu i przesuwaniu ich w stronę klienta.",
+        "Korygowaniu listy BOM po zakończeniu cyklu produkcyjnego na podstawie rzeczywistego zużycia.",
+        "Prognozowaniu popytu na kolejny rok wyłącznie na podstawie wskaźników z ubiegłych okresów."
+      ],
+      "correctIndex": 0,
+      "explanation": "Planowanie wsteczne wyznacza momenty złożenia zamówień poprzez odejmowanie czasów dostaw i obróbki od daty docelowej ukończenia wyrobu gotowego."
+    },
+    {
+      "id": "q7",
+      "prompt": "Zapotrzebowanie na materiały i komponenty wyliczane w procedurze MRP określa się jako „zapotrzebowanie zależne”. Dlaczego stosuje się to pojęcie?",
+      "options": [
+        "Ponieważ wynika ono bezpośrednio z planu produkcji wyrobu gotowego wyższego poziomu, a nie z niezależnych prognoz rynkowych.",
+        "Ponieważ zależy wyłącznie od wahań cen surowców na giełdach towarowych.",
+        "Ponieważ jest ustalane przez zewnętrznych dostawców w zależności od ich mocy przerobowych.",
+        "Ponieważ jego wielkość zmienia się losowo i wymaga ciągłego szacowania statystycznego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zapotrzebowanie na części składowe jest ściśle powiązane ze strukturą BOM oraz rozplanowaną wielkością produkcji wyrobu końcowego."
+    },
+    {
+      "id": "q8",
+      "prompt": "W logistyce produkcji wyróżnia się systemy sterowania typu „push” (pchanie) oraz „pull” (ssanie). Jaka jest główna cecha charakterystyczna systemu typu „pull”?",
+      "options": [
+        "Sygnał do rozpoczęcia produkcji lub przemieszczenia materiału wynika z rzeczywistego zapotrzebowania zgłoszonego przez następne stanowisko lub klienta.",
+        "Produkcja realizowana jest w dużych partiach na zapas zgodnie ze sztywnym, długookresowym planem.",
+        "Materiały są przesuwane na kolejne stanowiska niezależnie od tego, czy występuje na nie aktualne zapotrzebowanie.",
+        "Brak jest jakiejkolwiek synchronizacji i kontroli nad przepływem zapasów w toku."
+      ],
+      "correctIndex": 0,
+      "explanation": "W systemie ssącym (pull) każde stanowisko pobiera (ssie) dokładnie tyle materiału, ile potrzebuje do realizacji aktualnego popytu ze strony kolejnego etapu."
+    },
+    {
+      "id": "q9",
+      "prompt": "System Kanban jest jedną z podstawowych technik sterowania produkcją powtarzalną. Jaką rolę pełnią w nim karty lub puste pojemniki?",
+      "options": [
+        "Służą jako proste, zdecentralizowane sygnały informujące o konieczności wyprodukowania lub przetransportowania określonej partii materiału.",
+        "Służą do wyliczania prognozy zapotrzebowania na produkty o wysokiej zmienności popytu w analizie XYZ.",
+        "Zastępują plan nadrzędny MPS na poziomie strategicznym zarządzania przedsiębiorstwem.",
+        "Umożliwiają bilansowanie kosztem zamawiania i utrzymania zapasów w modelu ekonomicznej wielkości zamówienia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Karty i pojemniki Kanban pełnią funkcję wskaźników wizualnych, które autoryzują produkcję lub ruch materiału tylko wtedy, gdy pojawi się popyt."
+    },
+    {
+      "id": "q10",
+      "prompt": "Co jest nadrzędnym celem wdrażania koncepcji Just-in-Time (JIT) w logistyce produkcji?",
+      "options": [
+        "Eliminacja wszelkich form marnotrawstwa poprzez dostarczanie materiałów dokładnie na czas i w wymaganej ilości przy minimalizacji zapasów.",
+        "Maksymalizacja zapasów bezpieczeństwa w celu zabezpieczenia przedsiębiorstwa przed awariami maszyn.",
+        "Wydłużenie czasów cyklu dostaw w celu obniżenia jednostkowych kosztów transportu zbiorczego.",
+        "Zwiększenie liczby dostawców dla każdego komponentu w celu wywołania presji cenowej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Filozofia JIT skupia się na eliminacji marnotrawstwa (zapasów, oczekiwania, nadprodukcji) i dostarczaniu dokładnie tego, co i kiedy jest potrzebne."
+    },
+    {
+      "id": "q11",
+      "prompt": "Dlaczego wysoka jakość surowców i niezawodność dostaw są bezwzględnymi warunkami sprawnego funkcjonowania systemu Just-in-Time?",
+      "options": [
+        "Ponieważ brak zapasów buforowych sprawia, że jakakolwiek wadliwa część lub opóźnienie natychmiast zatrzymuje proces produkcyjny.",
+        "Ponieważ wysoka jakość dostaw automatycznie obniża koszty stałe infrastruktury produkcyjnej.",
+        "Ponieważ pozwala to na rezygnację ze stosowania listy materiałowej (BOM) w planowaniu potrzeb.",
+        "Ponieważ system JIT wymaga przeprowadzania wielokrotnej, szczegółowej kontroli jakościowej na każdym etapie montażu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zredukowany zapas w systemie JIT oznacza brak rezerwy na wypadek wad materiałowych; jakikolwiek brak jakościowy paraliżuje ciągłość produkcji."
+    },
+    {
+      "id": "q12",
+      "prompt": "W jaki sposób zbilansowanie zapotrzebowania w rozbiorze listy materiałowej (BOM) wpływa na wyznaczenie momentów składania zamówień?",
+      "options": [
+        "Pozwala uwzględnić czasy realizacj dostaw/produkcji (lead time) i wyznaczyć dokładny tydzień, w którym należy złożyć zamówienie na dany komponent.",
+        "Umożliwia całkowite wyeliminowanie podziału wyrobu na poziomy hierarchiczne.",
+        "Zapewnia automatyczne przydzielenie towarów do odpowiedniej grupy w macierzy 3x3 analizy ABC/XYZ.",
+        "Zmniejsza wartość ceny jednostkowej kupowanych komponentów proporcjonalnie do poziomu w BOM."
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozbiór czasowy BOM zestawia terminy wyrobu końcowego z czasami wyprzedzenia elementów składowych, pokazując dokładny moment uwolnienia zamówienia."
+    }
+  ]
+}

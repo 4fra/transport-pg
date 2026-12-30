@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Dystrybucja i logistyka zwrotna — quiz kontrolny",
+  "topic": "transport-i-logistyka-zwrotna",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Czym charakteryzuje się logistyka zwrotna (reverse logistics) w kontekście zarządzania przepływami materiałowymi i informacyjnymi?",
+      "options": [
+        "Planowaniem, realizacją i kontrolą sprawnego przepływu dóbr od miejsca konsumpcji do miejsca pochodzenia w celu odzyskania wartości lub właściwego unieszkodliwienia.",
+        "Wyłącznie organizowaniem darmowego transportu kurierskiego dla klientów indywidualnych zwracających towar w sklepie internetowym.",
+        "Procesem likwidacji zbędnych magazynów regionalnych i przekazywaniem niesprzedanych zapasów do punktów utylizacji odpadów.",
+        "Zautomatyzowanym systemem obsługi reklamacji ukierunkowanym wyłącznie na natychmiastowy zwrot środków finansowych klientowi."
+      ],
+      "correctIndex": 0,
+      "explanation": "Definicja logistyki zwrotnej kładzie nacisk na odwrócony kierunek przepływu – od konsumenta do źródła – w celach ponownego wykorzystania wartości lub bezpiecznej utylizacji."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jaka jest główna różnica pomiędzy procesami recyklingu a upcyclingu w logistyce zwrotnej?",
+      "options": [
+        "Recykling skupia się na odzyskaniu samego surowca/materiału, podczas gdy upcycling prowadzi do przetworzenia go w produkt o wyższej wartości.",
+        "Recykling nie wymaga udziału procesów logistycznych, natomiast upcycling opiera się wyłącznie na zintegrowanym łańcuchu dostaw.",
+        "Upcycling polega na bezpowrotnym unieszkodliwianiu odpadów niebezpiecznych, natomiast recykling służy do bezpośredniej ponownej sprzedaży wyrobów gotowych.",
+        "Recykling dotyczy wyłącznie opakowań zbiorczych, podczas gdy upcycling odnosi się do wyrobów gotowych zwracanych przez konsumentów."
+      ],
+      "correctIndex": 0,
+      "explanation": "Recykling przywraca surowce do obiegu produkcyjnego, natomiast upcycling przekształca odpady w wyroby o większej wartości użytkowej lub rynkowej."
+    },
+    {
+      "id": "q3",
+      "prompt": "W klasycznych modelach zarządzania zapasami Ekonomiczna Wielkość Zamówienia ($EWZ$) wyznacza punkt, w którym:",
+      "options": [
+        "Roczny koszt utrzymania zapasów zrównuje się z rocznym kosztem zamawiania, minimalizując łączny koszt obu tych elementów.",
+        "Koszt zamawiania spada do zera, a roczny koszt utrzymania zapasów odpowiada wartości całkowitego rocznego popytu.",
+        "Poziom zapasu bezpieczeństwa osiąga poziom równy maksymalnej pojemności składowania w centrum dystrybucyjnym.",
+        "Czas cyklu dostawy od dostawcy zostaje skrócony do zera przy jednoczesnym braku kosztów magazynowania."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zależność $(Q/2)H = (D/Q)S$ wyznacza optymalną wielkość zamówienia $Q$, przy której suma kosztów utrzymania i zamawiania osiąga minimum."
+    },
+    {
+      "id": "q4",
+      "prompt": "Na jakiej podstawowej zasadzie opiera się metoda planowania potrzeb w sieci dystrybucji (DRP – Distribution Requirements Planning)?",
+      "options": [
+        "Zasadzie „pull”, w której prognozowane potrzeby punktów końcowych są kumulowane w górę sieci, wymuszając uzupełnianie zapasów na wyższych poziomach.",
+        "Zasadzie „push”, w której zakład produkcyjny narzuca wielkość dostaw do punktów dystrybucyjnych bez uwzględniania lokalnego popytu.",
+        "Zasadzie wyłącznego planowania czasowego zapotrzebowania na materiały bezpośrednio na linii produkcyjnej.",
+        "Zasadzie całkowitego wyeliminowania zapasów bezpieczeństwa we wszystkich punktach sieci dystrybucyjnej."
+      ],
+      "correctIndex": 0,
+      "explanation": "DRP zbiera zapotrzebowanie z najniższych węzłów sieci dystrybucji (np. sklepów) i przekazuje je hierarchicznie w górę aż do poziomu produkcji."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jaką główną rolę pełni obiekt typu cross-dock (sortownia) w strukturze sieci dystrybucyjnej?",
+      "options": [
+        "Umożliwia sprawny przeładunek i sortowanie przesyłek bez konieczności ich długoterminowego składowania.",
+        "Służy do utrzymywania zapasu głównego wyrobów gotowych oraz prowadzenia procesów kompletacji zamówień zbiorczych.",
+        "Pełni funkcję miejskiego punktu samoobsługowego odbioru paczek bezpośrednio przez klientów ostatecznych.",
+        "Jest dedykowany wyłącznie do gromadzenia i selektywnego składowania odpadów produkcyjnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Istotą cross-dockingu jest szybki przepływ towarów z transportu dojazdowego na odjazdowy z pominięciem etapu magazynowania zapasu."
+    },
+    {
+      "id": "q6",
+      "prompt": "Dlaczego etap „ostatniej mili” w dystrybucji e-commerce generuje wysokie koszty i stwarza znaczne trudności operacyjne?",
+      "options": [
+        "Charakteryzuje się rozproszeniem adresów dostaw, małymi przesyłkami jednostkowymi, kongestią miejską oraz ryzykiem nieudanych doręczeń.",
+        "Wymaga stosowania wyłącznie transportu lotniczego i ciężkiego sprzętu przeładunkowego na terenach zurbanizowanych.",
+        "Wynika z braku możliwości zastosowania jakichkolwiek rozwiązań konsolidacyjnych lub punktów odbioru typu PUDO.",
+        "Jej koszty wynikają wyłącznie z konieczności opłacania celnych deklaracji eksportowych dla każdej przesyłki miejskiej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dostarczenie jednostkowych paczek do wielu indywidualnych odbiorców w warunkach miejskich ogranicza efektywność skali i wydłuża czas transportu."
+    },
+    {
+      "id": "q7",
+      "prompt": "Do funkcji koordynacyjnej w obszarze logistyki dystrybucji zalicza się:",
+      "options": [
+        "Pozyskiwanie i przekazywanie informacji rynkowych, promocję produktów oraz negocjowanie warunków umów.",
+        "Fizyczną obsługę transportową, utrzymanie magazynów oraz zarządzenie poziomem zapasów wyrobów.",
+        "Planowanie wykorzystania zdolności produkcyjnych oraz sterowanie montażem na hali fabrycznej.",
+        "Selektywne składowanie odpadów poprodukcyjnych i organizowanie ich wysyłki do utylizacji."
+      ],
+      "correctIndex": 0,
+      "explanation": "Funkcja koordynacyjna odpowiada za sferę rynkową i informacyjną dopasowującą podaż do popytu przed i w trakcie transakcji."
+    },
+    {
+      "id": "q8",
+      "prompt": "Jaka relacja występuje pomiędzy doborem środka transportu a poziomem utrzymywanych zapasów w systemie logistycznym?",
+      "options": [
+        "Wybór szybszego i bardziej niezawodnego transportu pozwala zmniejszyć poziom zapasów (np. zapasu bezpieczeństwa), wpływając na optymalizację całego systemu.",
+        "Rodzaj środka transportu wpływa wyłącznie na koszty paliwa i nie wykazuje żadnego związku z poziomem magazynowanych produktów.",
+        "Wybór transportu wolniejszego zawsze obniża całkowity koszt logistyczny, ponieważ eliminowane są koszty utrzymania zapasów w drodze.",
+        "Szybszy środek transportu wymusza liniowy wzrost zapasu bezpieczeństwa w punktach końcowych sieci."
+      ],
+      "correctIndex": 0,
+      "explanation": "Krótszy czas dostawy i większa terminowość obniżają zapotrzebowanie na bufory w postaci zapasów w magazynach."
+    },
+    {
+      "id": "q9",
+      "prompt": "Zgodnie z zasadą liczenia zwrotu w koszcie całkowitym w logistyce zwrotnej, które rozwiązanie jest z ekonomicznego punktu widzenia najkorzystniejsze dla przedsiębiorstwa?",
+      "options": [
+        "Zapobieżenie powstawaniu zwrotu na etapie przedtransakcyjnym i sprzedażowym.",
+        "Przekazanie każdego zwróconego produktu bezpośrednio do zewnętrznego procesu upcyclingu.",
+        "Natychmiastowe unieszkodliwienie i zniszczenie zwróconego towaru na wysypisku odpadów.",
+        "Automatyczna ponowna sprzedaż zwracanych wyrobów jako towaru pełnowartościowego bez ich wcześniejszej weryfikacji."
+      ],
+      "correctIndex": 0,
+      "explanation": "Najtańszym zwrotem jest ten, do którego nie doszło, ponieważ eliminuje on wszelkie koszty transportu, obsługi i utraty wartości."
+    },
+    {
+      "id": "q10",
+      "prompt": "W strukturze sieci dystrybucyjnej e-commerce, jaką funkcję pełni obiekt typu mikrohub (dark store) w porównaniu do centralnego centrum dystrybucyjnego?",
+      "options": [
+        "Utrzymuje niewielki zapas lub realizuje przeładunek blisko klienta w miastach, podczas gdy centrum dystrybucyjne gromadzi zapas główny.",
+        "Mikrohub odpowiada wyłącznie za składowanie surowców produkcyjnych, a centrum dystrybucyjne realizuje dostawy lotnicze.",
+        "Centrum dystrybucyjne realizuje wyłącznie procesy upcyclingu, podczas gdy mikrohub stanowi punkt PUDO dla kurierów.",
+        "Mikrohub eliminuje potrzebę istnienia transportu na ostatniej mili poprzez automatyczne sortowanie przesyłek krajowych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mikrohuby są zlokalizowane blisko odbiorców w miastach, aby przyspieszyć ostatnią milę, a centra dystrybucyjne stanowią zaplecze magazynowe sieci."
+    },
+    {
+      "id": "q11",
+      "prompt": "Który zestaw informacji jest bezpośrednio wymagany do przeprowadzenia procedury bilansowania potrzeb w sieci dystrybucji metodą DRP?",
+      "options": [
+        "Prognozy popytu, czas cyklu dostawy, zapas początkowy, zapas bezpieczeństwa oraz wielkość zamówienia.",
+        "Wartość amortyzacji maszyn produkcyjnych, jednostkowy koszt paliwa transportowego i powierzchnia hali produkcyjnej.",
+        "Liczba dostawców surowców drugorzędnych oraz harmonogram przeglądów technicznych wózków widłowych.",
+        "Skład chemiczny opakowań jednostkowych oraz roczny poziom emisji spalin floty dostawczej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Bilansowanie potrzeb w DRP wymaga znajomości popytu końcowego, parametrów czasu i wielkości dostaw oraz stanów zapasów w węzłach."
+    },
+    {
+      "id": "q12",
+      "prompt": "W ramach operacji opakowaniowych w logistyce, działania ukierunkowane na zapewnienie **jakości** wykonania obejmują:",
+      "options": [
+        "Zabezpieczenie produktów przed uszkodzeniem poprzez dobór właściwego opakowania oraz właściwą obsługę podczas operacji magazynowych.",
+        "Zapewnienie kompetentnych osób sterujących operacjami oraz podział miejsc wydawania dyspozycji.",
+        "Dobór właściwego oprogramowania i wyposażenia wykonawczego do sterowania magazynem.",
+        "Wybór kanału dystrybucji oraz negocjowanie cen dostaw z przewoźnikami zewnętrznymi."
+      ],
+      "correctIndex": 0,
+      "explanation": "Jakość wykonania pakowania odnosi się bezpośrednio do ochrony fizycznej produktu i zachowania jego właściwości w procesach magazynowych."
+    }
+  ]
+}

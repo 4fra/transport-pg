@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "title": "Rzuty cechowane i spadek — quiz kontrolny",
+  "topic": "rzuty-cechowane",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Czym jest moduł (interwał) prostej lub płaszczyzny w rzutach cechowanych?",
+      "options": [
+        "Odległością na rzucie poziomym pomiędzy sąsiednimi stopniami (warstwicami) o różnicy wysokości równej jednostce $j$.",
+        "Rzeczywistą, naturalną długością odcinka w przestrzeni pomiędzy dwoma kolejnymi poziomami.",
+        "Kątem nachylenia linii spadu do płaszczyzny rzutni.",
+        "Różnicą cech wysokościowych dwóch dowolnych punktów położonych na prostej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Moduł określa odległość mierzoną na rzutni poziomej, która odpowiada zmianie wysokości w przestrzeni o dokładnie jedną przyjętą jednostkę $j$."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jakie elementy tworzą przyprostokątne w tzw. trójkącie spadu (trójkącie modułowym) płaszczyzny lub prostej?",
+      "options": [
+        "Jednostka wysokości $j$ oraz moduł $i_\\alpha$.",
+        "Kąt nachylenia płaszczyzny $\\alpha$ oraz naturalna wielkość odcinka spadu.",
+        "Różnica cech dwóch dowolnych warstwic oraz długość mierzona wzdłuż linii warstwowej.",
+        "Wysokość punktu nad rzutnią oraz promień okręgu modułowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "W trójkącie spadu jedna przyprostokątna odpowiada jednostce wysokości $j$ (odkładanej prostopadle), a druga odpowiada modułowi $i_\\alpha$ leżącemu na linii spadu."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaki jest wzajemny stosunek geometryczny pomiędzy linią spadu płaszczyzny a jej warstwicami na planie w rzucie cechowanym?",
+      "options": [
+        "Linia spadu jest zawsze prostopadła do warstwic tej płaszczyzny.",
+        "Linia spadu jest zawsze równoległa do warstwic tej płaszczyzny.",
+        "Linia spadu tworzy z warstwicami kąt równy kątowi nachylenia płaszczyzny do rzutni.",
+        "Relacja kątowa zależy od przyjętej jednostki $j$ i zmienia się w zależności od wysokości."
+      ],
+      "correctIndex": 0,
+      "explanation": "Linia największego spadu wskazuje kierunek najszybszego opadania płaszczyzny, co oznacza, że zawsze przecina linie poziomych wysokości (warstwice) pod kątem prostym $90^\\circ$."
+    },
+    {
+      "id": "q4",
+      "prompt": "Co wskazuje strzałka umieszczana na linii spadu płaszczyzny w rzucie cechowanym?",
+      "options": [
+        "Kierunek i zwrot opadania płaszczyzny (w stronę malejących cech).",
+        "Kierunek wzrostu cech wysokościowych płaszczyzny.",
+        "Kierunek prowadzenia profilu podłużnego drogi.",
+        "Oś symetrii korony drogi lub placu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Grot strzałki na linii spadu jednoznacznie określa zwrot obniżania się płaszczyzny, wskazując kierunek ku niższym wartościom wysokościowym."
+    },
+    {
+      "id": "q5",
+      "prompt": "W którą stronę powinny maleć cechy warstwic skarpy nasypu projektowanej wzdłuż korony drogi?",
+      "options": [
+        "Od krawędzi drogi na zewnątrz (w stronę terenu).",
+        "Od otaczającego terenu w stronę korony drogi.",
+        "Wzdłuż krawędzi drogi, zgodnie z kierunkiem jej spadku podłużnego.",
+        "Skarpa nasypu nie posiada linii spadu, ponieważ jej warstwice są pionowe."
+      ],
+      "correctIndex": 0,
+      "explanation": "W nasypie korona drogi znajduje się powyżej otaczającego terenu, więc skarpa opada od krawędzi drogi w dół do terenu, a jej rzędne maleją na zewnątrz."
+    },
+    {
+      "id": "q6",
+      "prompt": "Jak układa się cechy warstwic skarpy wykopu w stosunku do krawędzi korony drogi?",
+      "options": [
+        "Cechy warstwic skarpy wykopu rosną w miarę oddalania się od krawędzi drogi w stronę terenu.",
+        "Cechy warstwic skarpy wykopu maleją w miarę oddalania się od krawędzi drogi.",
+        "Warstwice skarpy wykopu są zawsze prostopadłe do krawędzi korony drogi.",
+        "Skarpa wykopu wymaga wyłącznie warstwic o cechach równych zero."
+      ],
+      "correctIndex": 0,
+      "explanation": "W wykopie jezdnia usytuowana jest poniżej terenu, dlatego skarpa wznosi się od krawędzi drogi ku górze, co wymaga rosnących wartości cech w stronę terenu."
+    },
+    {
+      "id": "q7",
+      "prompt": "Jak wyznacza się na planie linię styku (krawędź) płaszczyzny skarpy z powierzchnią terenu?",
+      "options": [
+        "Łącząc punkty przecięcia warstwic o tych samych cechach wysokościowych (warstwic jednoimiennych) skarpy i terenu.",
+        "Prowadząc prostą równoległą do osi drogi w odległości równej modułowi terenu.",
+        "Łącząc punkt wierzchołkowy terenu z najniższym punktem na koronie drogi.",
+        "Rysując linię prostopadłą do linii spadu skarpy przechodzącą przez środek okręgu modułowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Krawędź przecinających się powierzchni tworzą punkty wspólne leżące na tej samej wysokości, czyli punkty przecięcia warstwic o jednakowych cechach."
+    },
+    {
+      "id": "q8",
+      "prompt": "Do czego służy metoda interpolacji w graficznym opracowywaniu planu warstwicowego terenu?",
+      "options": [
+        "Do wyznaczenia punktów i linii o cechach pośrednich pomiędzy dwiema znanymi warstwicami.",
+        "Do wykreślenia warstwic poza obszarem posiadanych pomiarów wysokościowych.",
+        "Do określenia kąta nachylenia promieni rzutujących względem rzutni.",
+        "Do zamiany rzędnych dodatnich na rzędne ujemne."
+      ],
+      "correctIndex": 0,
+      "explanation": "Interpolacja polega na podziale przestrzeni między dwiema istniejącymi warstwicami w celu znalezienia punktów o pośrednich wartościach wysokościowych."
+    },
+    {
+      "id": "q9",
+      "prompt": "W jaki sposób wyznacza się rzut krawędzi wspólnej dwóch dowolnych płaszczyzn $\\alpha$ i $\\beta$ w rzucie cechowanym?",
+      "options": [
+        "Wyznacza się punkty przecięcia warstwic jednoimiennych obu płaszczyzn i łączy je prostą.",
+        "Prowadzi się prostą łączącą punkty spadu obu płaszczyzn z osią rzutów $x_{12}$.",
+        "Wykreśla się prostą prostopadłą do linii spadu płaszczyzny o większym nachyleniu.",
+        "Łączy się punkty przecięcia warstwic o cechach o przeciwnych znakach."
+      ],
+      "correctIndex": 0,
+      "explanation": "Krawędź dwóch płaszczyzn jest prostą przechodzącą przez punkty, w których przecinają się warstwice o tych samych wysokościach (np. $1_\\alpha$ z $1_\\beta$, $2_\\alpha$ z $2_\\beta$)."
+    },
+    {
+      "id": "q10",
+      "prompt": "Na czym polega wykreślenie profilu terenu płaszczyzną pionową w rzucie cechowanym?",
+      "options": [
+        "Na przenesieniu odległości punktów przecięcia linii cięcia z warstwicami na siatkę poziomych płaszczyzn warstwowych.",
+        "Na wyznaczeniu kąta obrotu kładu bocznego płaszczyzny rzutującej na rzutnię $\\pi_2$.",
+        "Na rzutowaniu wszystkich punktów terenu na oś podłużną drogi bez uwzględniania ich wysokości.",
+        "Na obliczeniu pola powierzchni wykopu przy pomocy wskaźnika modułowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Profil terenu tworzy się poprzez zebranie punktów przecinających linię przekroju z warstwicami i odłożenie ich wysokości na odpowiednich poziomach siatki warstwowej."
+    },
+    {
+      "id": "q11",
+      "prompt": "Jak na podstawie porównania cech terenu i projektowanej drogi ustala się, czy na danym odcinku występuje wykop?",
+      "options": [
+        "Wykop występuje wtedy, gdy cecha wysokościowa terenu jest wyższa niż cecha projektowanej drogi.",
+        "Wykop występuje wtedy, gdy cecha terenu jest niższa niż cecha projektowanej drogi.",
+        "Wykop występuje zawsze wtedy, gdy linia spadu terenu jest równoległa do osi drogi.",
+        "Wykop występuje tylko na odcinkach, gdzie cechy terenu są ujemne."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy istniejący teren leży powyżej projektowanej niwelety drogi, niezbędne jest usunięcie (wybranie) gruntu, czyli wykonanie wykopu."
+    }
+  ]
+}

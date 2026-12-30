@@ -1,91 +1,127 @@
 {
   "schemaVersion": 1,
-  "title": "Systemy transportowe — quiz kontrolny",
+  "title": "Model czterostadiowy — quiz kontrolny",
   "topic": "model-czterostadiowy-i-sieci",
   "questions": [
     {
       "id": "q1",
-      "prompt": "A regional traffic authority observes that during peak morning hours, travel times on a major arterial corridor increase exponentially even though the physical roadway capacity remains unchanged. According to transport supply and demand dynamics, which condition explains this sharp increase in travel time?",
+      "prompt": "Jakie są cztery kolejno po sobie następujące etapy klasycznego, czterostadiowego modelu planowania transportowego?",
       "options": [
-        "Transport demand ($D$) exceeds transport supply ($S$), creating bottleneck congestion and delayed throughput.",
-        "Transport supply ($S$) exceeds transport demand ($D$), inducing latent traffic across feeder links.",
-        "The physical transport supply ($S$) dynamically decreases in direct proportion to peak traffic volume.",
-        "Potential demand completely transforms into facultative demand, increasing spatial travel impedance."
+        "Generacja ruchu, rozkład przestrzenny ruchu, podział zadań przewozowych (modalny), rozkład ruchu na sieć.",
+        "Rozkład ruchu na sieć, podział zadań przewozowych, generacja ruchu, rozkład przestrzenny.",
+        "Generacja ruchu, podział zadań przewozowych, rozkład ruchu na sieć, rozkład przestrzenny ruchu.",
+        "Określenie przepustowości, generacja ruchu, rozkład przestrzenny ruchu, bilansowanie finansowe."
       ],
       "correctIndex": 0,
-      "explanation": "When travel demand exceeds available infrastructure capacity ($D > S$), vehicle queues form rapidly, leading to exponential delays and increased travel times."
+      "explanation": "Model czterostadiowy najpierw określa wielkość ruchu, następnie kierunki podróży, wybór środka transportu, a na końcu przydziela potoki ruchu do konkretnych ciągów komunikacyjnych."
     },
     {
       "id": "q2",
-      "prompt": "A logistical analysis is conducted for an international freight network that connects sea routes with inland rail and highway systems. Which of the following statements correctly characterize the structural elements of this transport network?",
+      "prompt": "W pierwszym etapie modelu czterostadiowego wyznacza się generację ($G_i$) i absorpcję ($A_j$) rejonów transportowych. Jak definiowana jest absorpcja (atrakcja) danego rejonu?",
       "options": [
-        "A seaport connecting maritime shipping lanes with land-based railway systems acts as a gateway.",
-        "Feeder lines collect freight volume from local origin nodes and direct it toward a central hub.",
-        "A network link represents a spatial point where production and consumption activities occur without physical infrastructure.",
-        "Network nodes function exclusively as local access points and cannot represent global logistics terminals."
+        "Jako liczba podróży kończących się w danym rejonie transportowym, wynikająca z jego potencjału celowego (np. liczby miejsc pracy, szkół, powierzchni handlowej).",
+        "Jako liczba podróży rozpoczynających się w danym rejonie transportowym, powiązana głównie z liczbą mieszkańców.",
+        "Jako całkowity przepływ pojazdów przejeżdżających tranzytem przez dany rejon transportowy bez zatrzymania.",
+        "Jako maksymalna przepustowość skrzyżowań podłączonych do danego rejonu transportowego."
       ],
       "correctIndex": 0,
-      "explanation": "Gateways are specialized network nodes that bridge distinct transport modes or subsystems, serving as mandatory transition points."
+      "explanation": "Absorpcja określa zdolność rejonu do przyciągania ruchu ze względu na obecne w nim cele podróży."
+    },
+    {
+      "id": "q3",
+      "prompt": "Podczas wyznaczania potencjałów ruchotwórczych suma generacji wszystkich rejonów ($\\sum G_i$) często różni się od sumy absorpcji ($\\sum A_j$). W jakim celu oblicza się atrakcję skorygowaną ($A'_j$) za pomocą współczynnika $K = \\frac{\\sum G_i}{\\sum A_j}$?",
+      "options": [
+        "Aby zrównoważyć bilans całego systemu transportowego poprzez sprowadzenie sumy podróży absorbowanych do poziomu sumy podróży generowanych.",
+        "Aby wyeliminować wpływ odległości geograficznej pomiędzy rejonami transportowymi na etap grawitacyjny.",
+        "Aby skorygować prędkości podróży przyjęte dla poszczególnych klas technicznych dróg na sieci.",
+        "Aby dokonać automatycznego rozdzielenia podróży na transport indywidualny i zbiorowy."
+      ],
+      "correctIndex": 0,
+      "explanation": "W zamkniętym systemie transportowym całkowita liczba podróży wyjeżdżających musi odpowiadać całkowitej liczbie podróży przyjeżdżających ($\\sum G_i = \\sum A'_j$)."
+    },
+    {
+      "id": "q4",
+      "prompt": "W klasycznym grawitacyjnym modelu rozkładu przestrzennego ruch pomiędzy rejonem źródłowym $i$ oraz docelowym $j$ ($P_{ij}$) wyznacza się ze wzoru $P_{ij} = \\frac{G_i \\cdot \\frac{A'_j}{L_{ij}^2}}{\\sum_{k \\neq i} \\frac{A'_k}{L_{ik}^2}}$. Na jakiej zasadzie opiera się ta zależność?",
+      "options": [
+        "Liczba podróży jest wprost proporcjonalna do potencjałów rejonów ($G_i, A'_j$) oraz odwrotnie proporcjonalna do kwadratu oporu przestrzeni ($L_{ij}^2$).",
+        "Liczba podróży zależy wyłącznie od czasu podróży i nie uwzględnia potencjału ruchotwórczego rejonu docelowego.",
+        "Liczba podróży rośnie liniowo wraz ze wzrostem odległości pomiędzy rejonem źródłowym a docelowym.",
+        "Liczba podróży pomiędzy dwoma rejonami jest zawsze stała i niezależna od atrakcyjności pozostałych rejonów w sieci."
+      ],
+      "correctIndex": 0,
+      "explanation": "Model grawitacyjny przenosi fizyczne prawo Newtona na grunt transportowy: większa atrakcyjność przyciąga ruch, a odległość stanowi podniesiony do kwadratu opór."
     },
     {
       "id": "q5",
-      "prompt": "Transport systems can be classified based on physical objects into carrier systems or network systems. How does this structural classification distinguish between transport system classes?",
+      "prompt": "Jeżeli odległość $L_{ij}$ pomiędzy rejonem $i$ a rejonem $j$ wzrośnie dwukrotnie, a potencjały ruchotwórcze rejonów pozostaną bez zmian, to jak wpłynie to na wartość elementu oporu przestrzeni $\\frac{1}{L_{ij}^2}$ w modelu grawitacyjnym?",
       "options": [
-        "Classifying by transport vehicles forms carrier system classes, whereas classifying by infrastructure networks forms transport network classes.",
-        "Classifying by vehicles forms suprastructure nodes, whereas classifying by infrastructure creates organizational subsystems.",
-        "Means of transport define the economic-legal subsystem, while physical networks define organizational rules.",
-        "Transport networks govern passenger systems, while means of transport govern freight systems exclusively."
+        "Wartość czynnika oporu zmniejszy się 4-krotnie, co osłabi siłę przyciągania podróży pomiędzy tymi rejonami.",
+        "Wartość czynnika oporu zmniejszy się 2-krotnie, prowadząc do proporcjonalnego spadku natężenia ruchu.",
+        "Wartość czynnika oporu wzrośnie 4-krotnie, zwiększając atrakcyjność komunikacyjną tej relacji.",
+        "Odległość nie wpływa na wartość oporu w podstawowej wersji modelu grawitacyjnego."
       ],
       "correctIndex": 0,
-      "explanation": "Vehicular suprastructure defines modal carrier systems (road, rail, air, sea vehicles), while fixed physical infrastructure defines transport network classes."
+      "explanation": "Ponieważ odległość występuje w kwadracie w mianowniku ($(2L)^2 = 4L^2$), dwukrotny wzrost odległości powoduje czterokrotne zmniejszenie czynnika $\\frac{1}{L^2}$."
     },
     {
       "id": "q6",
-      "prompt": "A municipal planning agency is using the standard four-step travel demand model to evaluate the impact of a new residential development. Which of the following stages are core components of this forecasting model?",
+      "prompt": "Po zastosowaniu surowego modelu grawitacyjnego otrzymujemy wstępną macierz podróży $P_{ij}^{(0)}$. Dlaczego konieczne jest przeprowadzenie procesu bilansowania macierzy (np. metodą Furnessa)?",
       "options": [
-        "Trip generation and absorption calculation for each zone based on land-use data.",
-        "Trip distribution to determine spatial destination choices between origin and destination pairs.",
-        "Traffic assignment to allocate calculated trips onto specific routes of the transport network.",
-        "Tariff standardization to convert environmental impacts into municipal tax credits."
+        "Ponieważ sumy kolumn w macierzy wstępnej z reguły nie zgadzają się z wcześniej wyznaczonymi wartościami atrakcji skorygowanej $A'_j$.",
+        "Ponieważ sumy wierszy w macierzy wstępnej nie odpowiadają wartościom generacji $G_i$.",
+        "Ponieważ metoda grawitacyjna uniemożliwia uwzględnienie podróży wewnątrzrejonowych.",
+        "Ponieważ bilansowanie jest wymagane do przeliczenia odległości w kilometrach na czas w sekundach."
       ],
       "correctIndex": 0,
-      "explanation": "Step 1 calculates the total number of trips produced by or attracted to each spatial zone using demographic and employment data."
+      "explanation": "Stosowanie prostego wzoru grawitacyjnego gwarantuje zgodność sum wierszy z generacją $G_i$, ale generuje rozbieżności w kolumnach względem docelowej atrakcji $A'_j$."
     },
     {
       "id": "q7",
-      "prompt": "A transportation operator coordinates internal employee schedules, manages inter-terminal operational rules with port authorities, and enforces state tariff regulations and taxation policies. Which option correctly maps these activities to transport subsystems?",
+      "prompt": "Jaki kluczowy niezmiennik matematyczny jest zachowany w macierzy podróży podczas kolejnych kroków iteracyjnego bilansowania metodą Furnessa?",
       "options": [
-        "Tariffs, taxes, and legal frameworks form the economic-legal subsystem, while operational ties and cooperation rules form the organizational subsystem.",
-        "Financial rules and tariffs constitute the suprastructure subsystem, while workflow coordination forms the infrastructure subsystem.",
-        "Fiscal policies form the organizational subsystem, while operational cooperation rules form the economic-legal subsystem.",
-        "Tariff regulations form the physical network subsystem, while operational schedules form the fiscal subsystem."
+        "Niezmiennik ilorazów krzyżowych (tzw. cross-ratio) pomiędzy elementami macierzy.",
+        "Stała suma wszystkich wyrazów na głównej przekątnej macierzy podróży.",
+        "Bezwzględny stosunek sumy wierszy do sumy kolumn równy dokładnie 1,0 w każdym kroku pośrednim.",
+        "Liniowa proporcja pomiędzy czasem przejazdu a odległością na wszystkich ścieżkach sieci."
       ],
       "correctIndex": 0,
-      "explanation": "The economic-legal subsystem encompasses financial rules, fiscal policies, and laws, whereas the organizational subsystem governs administrative ties and rules of operational cooperation."
+      "explanation": "Metoda Furnessa modyfikuje macierz poprzez naprzemienne mnożenie wierszy i kolumn przez czynniki skalujące, co zachowuje strukturę relatywnych proporcji (ilorazów krzyżowych)."
+    },
+    {
+      "id": "q8",
+      "prompt": "Trzeci etap modelu czterostadiowego to podział zadań przewozowych (podział modalny). Jaka jest główna rola modeli wyboru dyskretnego (np. modelu logitowego) w tym etapie?",
+      "options": [
+        "Określenie prawdopodobieństwa wyboru danego środka transportu przez podróżnych na podstawie użyteczności poszczególnych wariantów.",
+        "Rozłożenie strumieni pojazdów na poszczególne ulice i skrzyżowania w sieci drogowej.",
+        "Wyznaczenie całkowitej liczby podróży wygenerowanych przez rejon na podstawie liczby mieszkańców i miejsc pracy.",
+        "Skorygowanie przepustowości dróg w zależności od udziału ruchu ciężarowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Model logitowy szacuje udział modalny (np. samochód, autobus, kolej, pieszo) jako funkcję różnicy użyteczności (czasu, kosztu, wygody) dostępnych środków transportu."
+    },
+    {
+      "id": "q9",
+      "prompt": "Na czym polega czwarty etap klasycznego modelu planowania transportowego – rozkład ruchu na sieć?",
+      "options": [
+        "Na przypisaniu macierzy podróży pomiędzy rejonami do konkretnych tras i odcinków sieci transportowej przy uwzględnieniu ich oporów i przepustowości.",
+        "Na wyliczeniu całkowitej liczby mieszkańców i miejsc pracy w poszczególnych rejonach transportowych.",
+        "Na zbilansowaniu sum wierszy i kolumn macierzy grawitacyjnej za pomocą iteracji Furnessa.",
+        "Na podziale podróżnych na grupy wybierające transport zbiorowy oraz samochody osobowe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ostatni etap modelu obciąża konkretne krawędzie (odcinki dróg/linii) więźbą podróży, wyznaczając natężenia ruchu na trasach."
     },
     {
       "id": "q10",
-      "prompt": "Transport planners note that transport needs exhibit a high degree of spatial concentration during peak hours in major metropolitan centers. What fundamental characteristic of transport needs explains this phenomenon?",
+      "prompt": "Przypuśćmy, że w rejonie transportowym $j$ wybudowano nowe centrum handlowo-biurowe, co znacząco zwiększyło jego atrakcyjność $A'_j$. Jak ta zmiana wpłynie na strukturę podróży w zbilansowanej macierzy podróży?",
       "options": [
-        "Transport needs are derived needs stemming from the spatial separation of living, working, and social activities, causing trips to concentrate where land-use density is highest.",
-        "Transport supply is completely rigid, forcing human mobility needs to distribute uniformly across peripheral zones.",
-        "Transport needs represent primary biological drives that function independently of land-use patterns or economic activities.",
-        "Discretionary facultative trips displace obligatory commuting trips during peak hours in central business districts."
+        "Wzrośnie udział podróży kierowanych z innych rejonów do rejonu $j$, kosztem zmniejszenia relacji do rejonów o niższej atrakcyjności.",
+        "Zwiększy się wyłącznie całkowita generacja $G_i$ we wszystkich pozostałych rejonach, bez zmiany proporcji rozkładu ruchowego.",
+        "Podróże do rejonu $j$ wzrosną, ale nie wpłynie to w żaden sposób na zmniejszenie potoków ruchu w pozostałych relacjach.",
+        "Odległości $L_{ij}$ do rejonu $j$ ulegną automatycznemu zmniejszeniu w macierzy oporów."
       ],
       "correctIndex": 0,
-      "explanation": "Because transport demand is secondary (derived from the desire to reach geographically separated socio-economic activities), high land-use density creates concentrated travel patterns."
-    },
-    {
-      "id": "q11",
-      "prompt": "Which of the following factors directly influence the modal split stage (Step 3) within a four-step travel demand forecasting model?",
-      "options": [
-        "The relative generalized travel time and monetary cost between private automobiles and public transit.",
-        "Traveler socio-economic characteristics, such as household income and private vehicle ownership rates.",
-        "The operational quality, service frequency, and comfort provided by competing transport options.",
-        "The spatial distribution of attraction potential calculated during trip generation."
-      ],
-      "correctIndex": 0,
-      "explanation": "Travelers select modes by comparing relative Generalized Travel Costs, including travel duration, waiting times, and fares or vehicle running costs."
+      "explanation": "Wzrost atrakcyjności rejonu $j$ zwiększa jego siłę przyciągania w modelu grawitacyjnym, przejmując część potoków ruchu z alternatywnych kierunków."
     }
   ]
 }

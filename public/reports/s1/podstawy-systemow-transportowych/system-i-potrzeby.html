@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>System transportowy, potrzeby przewozowe i wskaźniki mobilności</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 35%, transparent);
+
+      /* Shared tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility focus ring */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .display-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-sm);
+    }
+    .display-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin-bottom: var(--space-xs);
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .muted-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .lede {
+      font-size: clamp(1.06rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin-top: var(--space-md);
+    }
+    .muted-text {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Chapter quick index (inline scroll links) */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+    }
+    .chapter-num {
+      color: var(--primary);
+    }
+
+    /* Panels and containers */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Section separator */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-section:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* Asymmetric and adaptive grids */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border: 1px solid var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border: 1px solid var(--coral-border);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      font-weight: 500;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+    }
+    .btn-secondary.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-danger-arm {
+      background: var(--coral-tint);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    /* Inputs & Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    label.field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+    }
+    .input-error-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--error);
+      min-height: 1.2em;
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Formula display */
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+    .formula-var {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15em;
+      color: var(--primary);
+    }
+    .formula-frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 var(--space-xs);
+    }
+    .formula-frac > span:first-child {
+      border-bottom: 1px solid var(--on-surface-variant);
+      padding: 0 var(--space-xs);
+    }
+    .formula-frac > span:last-child {
+      padding: 0 var(--space-xs);
+    }
+
+    /* KPI / Stat Readout */
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-primary {
+      background: var(--primary-container);
+      border-color: var(--brass-border);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.7rem, 1.35rem + 1vw, 2.25rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-tile.is-primary .kpi-value {
+      color: var(--on-primary-container);
+    }
+    .kpi-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Academic Callout */
+    .callout {
+      border-left: 3px solid var(--tertiary);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .callout-brass {
+      border-left-color: var(--primary);
+    }
+
+    /* Tables (Nocturne: no vertical rules, hairline between rows, tabular numbers) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive SVG Diagram */
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      position: relative;
+    }
+    .network-svg {
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-node rect {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: stroke var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+    .svg-node:hover rect,
+    .svg-node.is-selected rect {
+      fill: var(--surface-container-high);
+      stroke: var(--primary);
+      stroke-width: 2.2;
+    }
+    .svg-node.is-dimmed {
+      opacity: 0.35;
+    }
+    .svg-edge {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.8;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-edge.is-highlighted {
+      stroke: var(--primary);
+      stroke-width: 2.8;
+    }
+    .svg-edge.is-secondary-hl {
+      stroke: var(--tertiary);
+      stroke-width: 2.4;
+    }
+    .svg-edge.is-dimmed {
+      opacity: 0.22;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+    }
+
+    /* Progressive disclosure */
+    details.academic-drawer {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.academic-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.academic-drawer[open] summary {
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Container queries for internal card layout */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 480px) {
+      .calc-inputs-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 479px) {
+      .calc-inputs-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lists */
+    ul.academic-list {
+      margin: var(--space-sm) 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    ul.academic-list li::marker {
+      color: var(--primary);
+    }
+
+    /* Chain step strip */
+    .chain-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chain-step {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .chain-arrow {
+      color: var(--primary);
+      font-family: var(--font-label);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: var(--space-xl) auto 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-balanced,
+      .card-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .control-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chart-box {
+        min-height: 280px;
+        height: 290px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-block {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-systemow-transportowych" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy systemów transportowych</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">System i potrzeby przewozowe</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="deck-brass">Podręcznik akademicki · Inżynieria i planowanie transportu</div>
+      <h1 class="display-title">System <em>transportowy</em>, potrzeby przewozowe i wskaźniki mobilności</h1>
+      <p class="lede">
+        System transportowy nie jest jedynie zbiorem dróg i pojazdów. Stanowi on spójny układ powiązań technicznych, organizacyjnych oraz ekonomiczno-prawnych, który przekształca pierwotne potrzeby społeczne i gospodarcze w mierzalne przepływy osób i ładunków w przestrzeni.
+      </p>
+
+      <nav class="chapter-nav" aria-label="Spis rozdziałów">
+        <a class="chapter-link" href="#rozdzial-1"><span class="chapter-num">01</span> System i sieć</a>
+        <a class="chapter-link" href="#rozdzial-2"><span class="chapter-num">02</span> Potrzeby pierwotne i wtórne</a>
+        <a class="chapter-link" href="#rozdzial-3"><span class="chapter-num">03</span> Motywacje podróży</a>
+        <a class="chapter-link" href="#rozdzial-4"><span class="chapter-num">04</span> Podział modalny i strefy</a>
+        <a class="chapter-link" href="#rozdzial-5"><span class="chapter-num">05</span> Mobilność, MOE i KPI</a>
+        <a class="chapter-link" href="#rozdzial-6"><span class="chapter-num">06</span> Kalkulator pracy przewozowej</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Wprowadzenie syntetyczne -->
+    <section class="card-grid-3 reveal-block" aria-label="Trzy filary analizy systemu transportowego">
+      <article class="panel">
+        <div class="coord-label">01 · Struktura</div>
+        <h2 class="subhead" style="margin-top: var(--space-xs);">Triada systemu transportowego</h2>
+        <p class="muted-text">
+          O sprawności przemieszczania decyduje współdziałanie <strong>infrastruktury</strong> (drogi i punkty), <strong>suprastruktury</strong> (środków transportu) oraz <strong>podsystemu organizacyjno-prawnego</strong> (ludzi, reguł, taryf i zarządzania ruchem).
+        </p>
+      </article>
+      <article class="panel">
+        <div class="coord-label">02 · Geneza ruchu</div>
+        <h2 class="subhead" style="margin-top: var(--space-xs);">Pochodny charakter potrzeb</h2>
+        <p class="muted-text">
+          Potrzeba transportowa ma charakter wtórny — wynika z pierwotnych potrzeb pracy, nauki, zaopatrzenia i życia społecznego, przekształcając się z popytu potencjalnego w rzeczywiste podróże.
+        </p>
+      </article>
+      <article class="panel">
+        <div class="coord-label">03 · Ocena ilościowa</div>
+        <h2 class="subhead" style="margin-top: var(--space-xs);">Od mobilności do pracy przewozowej</h2>
+        <p class="muted-text">
+          Miary względne, wskaźniki mobilności, kryteria skuteczności MOE oraz praca przewozowa w <em>paskm</em> i <em>tkm</em> pozwalają obiektywnie porównywać alternatywne układy sieciowe.
+        </p>
+      </article>
+    </section>
+
+    <!-- ROZDZIAŁ 1 -->
+    <section id="rozdzial-1" class="chapter-section reveal-block">
+      <div>
+        <div class="deck-brass">Rozdział 01 · Architektura i taksonomia</div>
+        <h2 class="section-title">System transportowy jako układ <em>powiązań</em> technicznych, organizacyjnych i sieciowych</h2>
+        <p class="lede">
+          System transportowy określonego obszaru (miasta, regionu, państwa) obejmuje wyposażenie techniczne oraz organizację przewozów zapewniającą przemieszczanie osób i ładunków od punktu nadania, przez ewentualne punkty przeładunkowe lub przesiadkowe, aż do punktu odbioru.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel-low">
+          <div class="badge badge-brass">Podsystem techniczny</div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Infrastruktura i suprastruktura</h3>
+          <p class="muted-text">
+            <strong>Infrastruktura</strong> tworzy szkielet decydujący o dostępności transportowej obszaru: dzieli się na <em>liniową</em> (drogi kołowe, linie kolejowe, śródlądowe i morskie drogi wodne, rurociągi) oraz <em>punktową</em> (przystanki, stacje, terminale, porty, lotniska, budowle hydrotechniczne). <strong>Suprastrukturę</strong> stanowią środki transportu (tabor drogowy, kolejowy, statki wodne i powietrzne).
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="badge">Podsystem organizacyjny</div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Zarządzanie i relacje z otoczeniem</h3>
+          <p class="muted-text">
+            Tworzą go ludzie odpowiedzialni za funkcjonowanie systemu, organizacja procesów przewozowych, planowanie rozwoju sieci oraz powiązania i zasady współpracy zarówno wewnątrz działu transportu, jak i pomiędzy transportem a otoczeniem społeczno-gospodarczym.
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="badge badge-mint">Podsystem ekonomiczno-prawny</div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Taryfy, finanse i regulacje</h3>
+          <p class="muted-text">
+            Obejmuje taryfy przewozowe, system finansowania inwestycji i utrzymania, mechanizmy fiskalne oraz przepisy prawne regulujące działalność podmiotów sfery realnej transportu i zasady bezpiecznego prowadzenia ruchu.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interaktywny schemat powiązań -->
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Wizualizacja interaktywna 1.1</div>
+            <h3 class="subhead" style="margin-bottom: 0;">Interaktywny schemat powiązań systemu i sieci transportowej</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Scenariusze dynamiki systemu">
+            <button type="button" class="btn-secondary is-active" id="scen-btn-equilibrium" onclick="setNetworkScenario('equilibrium')">Stan równowagi</button>
+            <button type="button" class="btn-secondary" id="scen-btn-hub" onclick="setNetworkScenario('hub')">Rozbudowa hubu</button>
+            <button type="button" class="btn-secondary" id="scen-btn-bottleneck" onclick="setNetworkScenario('bottleneck')">Wąskie gardło</button>
+            <button type="button" class="btn-secondary" id="scen-btn-zone_a" onclick="setNetworkScenario('zone_a')">Priorytet w Strefie A</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div>
+            <div class="svg-well">
+              <svg id="network-svg" class="network-svg" viewBox="0 0 760 440" role="img" aria-label="Schemat powiązań elementów systemu transportowego">
+                <defs>
+                  <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+                  </marker>
+                  <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                  </marker>
+                  <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+                  </marker>
+                </defs>
+
+                <!-- Strefy tła w SVG -->
+                <rect x="14" y="14" width="732" height="412" rx="6" fill="none" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+                <text x="28" y="34" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">OTOCZENIE SPOŁECZNO-GOSPODARCZE I PRZESTRZENNE</text>
+
+                <!-- Połączenia (Edges) -->
+                <path id="edge-otoczenie-popyt" class="svg-edge" d="M 180 96 L 265 96" marker-end="url(#arrow-dim)" />
+                <path id="edge-popyt-lokalizacje" class="svg-edge" d="M 355 124 L 355 168" marker-end="url(#arrow-dim)" />
+                <path id="edge-lokalizacje-wezly" class="svg-edge" d="M 270 206 L 195 256" marker-end="url(#arrow-dim)" />
+                <path id="edge-lokalizacje-ruch" class="svg-edge" d="M 440 206 L 520 256" marker-end="url(#arrow-dim)" />
+                <path id="edge-infra-wezly" class="svg-edge" d="M 195 344 L 145 316" marker-end="url(#arrow-dim)" />
+                <path id="edge-wezly-ruch" class="svg-edge" d="M 235 286 L 470 286" marker-end="url(#arrow-dim)" />
+                <path id="edge-suprastruktura-ruch" class="svg-edge" d="M 445 352 L 520 316" marker-end="url(#arrow-dim)" />
+                <path id="edge-org-infra" class="svg-edge" d="M 530 100 L 245 344" stroke-dasharray="5 3" marker-end="url(#arrow-dim)" />
+                <path id="edge-org-suprastruktura" class="svg-edge" d="M 580 124 L 410 344" stroke-dasharray="5 3" marker-end="url(#arrow-dim)" />
+                <path id="edge-org-ruch" class="svg-edge" d="M 620 124 L 620 252" marker-end="url(#arrow-dim)" />
+                <path id="edge-ruch-otoczenie" class="svg-edge" d="M 640 316 C 710 360, 725 48, 180 68" stroke-dasharray="3 3" marker-end="url(#arrow-dim)" />
+
+                <!-- Węzły (Nodes) -->
+                <g class="svg-node" id="node-otoczenie" tabindex="0" role="button" aria-label="Potrzeby pierwotne i otoczenie" onclick="selectNetworkNode('otoczenie')" onkeydown="handleNodeKey(event, 'otoczenie')">
+                  <rect x="28" y="64" width="152" height="62" rx="5" />
+                  <text x="40" y="86" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">01 · GENEZA</text>
+                  <text x="40" y="106" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Potrzeby pierwotne</text>
+                </g>
+
+                <g class="svg-node" id="node-popyt" tabindex="0" role="button" aria-label="Zapotrzebowanie na transport" onclick="selectNetworkNode('popyt')" onkeydown="handleNodeKey(event, 'popyt')">
+                  <rect x="268" y="64" width="174" height="62" rx="5" />
+                  <text x="280" y="86" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">02 · POPYT</text>
+                  <text x="280" y="106" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Zapotrzebowanie</text>
+                </g>
+
+                <g class="svg-node" id="node-org" tabindex="0" role="button" aria-label="Podsystem organizacyjny i ekonomiczno-prawny" onclick="selectNetworkNode('org')" onkeydown="handleNodeKey(event, 'org')">
+                  <rect x="515" y="64" width="205" height="62" rx="5" />
+                  <text x="527" y="86" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="10">03 · REGULACJA</text>
+                  <text x="527" y="106" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Zarządzanie i taryfy</text>
+                </g>
+
+                <g class="svg-node" id="node-lokalizacje" tabindex="0" role="button" aria-label="Lokalizacje źródeł i celów" onclick="selectNetworkNode('lokalizacje')" onkeydown="handleNodeKey(event, 'lokalizacje')">
+                  <rect x="255" y="170" width="200" height="58" rx="5" />
+                  <text x="267" y="191" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">04 · PRZESTRZEŃ</text>
+                  <text x="267" y="211" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Lokalizacje (źródła/cele)</text>
+                </g>
+
+                <g class="svg-node" id="node-wezly" tabindex="0" role="button" aria-label="Węzły i sieć połączeń" onclick="selectNetworkNode('wezly')" onkeydown="handleNodeKey(event, 'wezly')">
+                  <rect x="42" y="256" width="192" height="60" rx="5" />
+                  <text x="54" y="278" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">05 · TOPOLOGIA</text>
+                  <text x="54" y="298" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Węzły, huby i sieć</text>
+                </g>
+
+                <g class="svg-node" id="node-ruch" tabindex="0" role="button" aria-label="Ruch i przepływy w sieci" onclick="selectNetworkNode('ruch')" onkeydown="handleNodeKey(event, 'ruch')">
+                  <rect x="472" y="254" width="212" height="62" rx="5" />
+                  <text x="484" y="276" fill="var(--data-4)" font-family="JetBrains Mono, monospace" font-size="10">06 · EFEKT UŻYTKOWY</text>
+                  <text x="484" y="296" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Ruch i przepływy (P, Q)</text>
+                </g>
+
+                <g class="svg-node" id="node-infra" tabindex="0" role="button" aria-label="Infrastruktura liniowa i punktowa" onclick="selectNetworkNode('infra')" onkeydown="handleNodeKey(event, 'infra')">
+                  <rect x="74" y="346" width="214" height="58" rx="5" />
+                  <text x="86" y="367" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">07 · PODSYSTEM TECH.</text>
+                  <text x="86" y="387" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Infrastruktura</text>
+                </g>
+
+                <g class="svg-node" id="node-suprastruktura" tabindex="0" role="button" aria-label="Suprastruktura czyli środki transportu" onclick="selectNetworkNode('suprastruktura')" onkeydown="handleNodeKey(event, 'suprastruktura')">
+                  <rect x="330" y="346" width="214" height="58" rx="5" />
+                  <text x="342" y="367" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">08 · PODSYSTEM TECH.</text>
+                  <text x="342" y="387" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Suprastruktura (tabor)</text>
+                </g>
+              </svg>
+            </div>
+            <div style="margin-top: var(--space-sm); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center;">
+              <span class="muted-label" id="network-scenario-caption">Scenariusz: stan równowagi między popytem a przepustowością sieci.</span>
+              <span class="badge" id="network-flow-badge">Dostępność: Wysoka</span>
+            </div>
+          </div>
+
+          <aside class="panel-low" aria-live="polite">
+            <div class="coord-label" id="node-detail-tag">Element systemu · 05</div>
+            <h4 class="subhead" id="node-detail-title" style="margin-top: var(--space-xs);">Węzły, huby i sieć połączeń</h4>
+            <p id="node-detail-desc" class="muted-text"></p>
+            <div style="border-top: var(--hairline); padding-top: var(--space-md); margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
+              <div>
+                <div class="muted-label">Przykłady pasażerskie i towarowe</div>
+                <p id="node-detail-examples" style="margin-top: var(--space-xs); font-size: 0.94rem;"></p>
+              </div>
+              <div>
+                <div class="muted-label">Kluczowe relacje w schemacie</div>
+                <p id="node-detail-relations" style="margin-top: var(--space-xs); font-size: 0.94rem; color: var(--tertiary);"></p>
+              </div>
+              <div class="observation-well" style="margin-top: var(--space-xs);">
+                <div class="muted-label">Wpływ aktywnego scenariusza</div>
+                <p id="node-detail-scenario" style="margin-top: var(--space-xs); font-size: 0.9rem; margin-bottom: 0;"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <details class="academic-drawer" style="margin-top: var(--space-md);">
+          <summary>Klasyfikacja gałęziowa, zasięgowa oraz rola węzłów przesiadkowych (hubów)</summary>
+          <div class="card-grid">
+            <div>
+              <div class="coord-label">Gałęzie i środowiska</div>
+              <ul class="academic-list muted-text">
+                <li><strong>Transport lądowy:</strong> drogowy, szynowy (kolejowy, tramwajowy, metro) oraz przesyłowy.</li>
+                <li><strong>Transport wodny:</strong> morski oraz żegluga śródlądowa (drogi wodne, budowle hydrotechniczne, jednostki płaskodenne).</li>
+                <li><strong>Transport powietrzny:</strong> lotniczy (przewozy dalekiego zasięgu osób i ładunków o wysokiej wartości).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="coord-label">Zasięg i skala sieci</div>
+              <ul class="academic-list muted-text">
+                <li><strong>Krajowy:</strong> obejmuje m.in. transport <em>wewnątrzzakładowy</em> (logistyka między obiektami i magazynami) oraz <em>zewnątrzosiedlowy</em> (dostępność szkół i usług).</li>
+                <li><strong>Międzynarodowy:</strong> przewozy przekraczające granice państw, wymagające spójnych standardów technicznych i prawnych.</li>
+                <li><strong>Huby (węzły intermodalne):</strong> punkty styku podsystemów (np. port łączący transport morski z koleją lub dworzec przesiadkowy).</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2 -->
+    <section id="rozdzial-2" class="chapter-section reveal-block">
+      <div>
+        <div class="deck-brass">Rozdział 02 · Geneza przemieszczeń</div>
+        <h2 class="section-title">Potrzeby przewozowe <em>pierwotne</em> i wtórne — od chęci przemieszczenia do popytu</h2>
+        <p class="lede">
+          Transport niemal nigdy nie stanowi celu samego w sobie. Zaspokaja on potrzeby wtórne (pochodne), ponieważ wynika z konieczności realizacji pierwotnych aktywności życiowych człowieka i procesów produkcyjno-handlowych gospodarki w różnych punktach przestrzeni.
+        </p>
+      </div>
+
+      <div class="split-balanced">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <div class="coord-label">Rozróżnienie pojęciowe</div>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Potrzeby pierwotne a potrzeba transportowa (wtórna)</h3>
+            <p class="muted-text">
+              <strong>Potrzeby pierwotne</strong> to fundamentalne dążenia do pracy, nauki, ochrony zdrowia, zaopatrzenia w dobra, wytwarzania produktów oraz kontaktów społecznych. Ponieważ miejsca realizacji tych potrzeb są rozproszone przestrzennie, powstaje <strong>potrzeba transportowa (wtórna)</strong> — czyli chęć lub konieczność przemieszczenia osób, ładunków lub informacji z jednego miejsca w drugie.
+            </p>
+          </div>
+
+          <div class="callout callout-brass">
+            <div class="muted-label">Popyt potencjalny vs. popyt rzeczywisty</div>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              Na osiedlu zamieszkanym przez <strong>1000 osób</strong> potencjalny popyt obejmuje każdego mieszkańca mogącego zgłosić potrzebę ruchu. To, jaka część przełoży się na <strong>popyt rzeczywisty</strong> (obciążający sieć zewnętrzną), zależy od zagospodarowania przestrzennego — im więcej usług (szkoła, handel) znajduje się w zasięgu lokalnym, tym mniejsza presja na dalekie przejazdy zmotoryzowane.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <div class="observation-well">
+              <div class="badge badge-brass">Podróże obligatoryjne</div>
+              <p class="muted-text" style="margin-top: var(--space-sm); font-size: 0.9rem;">
+                Wymuszone rytmem pracy i edukacji, powtarzalne w czasie i przestrzeni, o niskiej elastyczności zmiany godziny wyjazdu.
+              </p>
+            </div>
+            <div class="observation-well">
+              <div class="badge">Podróże fakultatywne</div>
+              <p class="muted-text" style="margin-top: var(--space-sm); font-size: 0.9rem;">
+                Dobrowolne (rekreacja, kultura, zakupy okazjonalne), podatne na zmianę celu, pory dnia lub rezygnację przy dużym oporze sieci.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interaktywny komponent #2: Konstruktor łańcucha podróży i konwersji popytu -->
+        <div class="panel">
+          <div class="coord-label">Symulator konwersji 2.1</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Podróż a przemieszczenia oraz filtracja popytu</h3>
+          <p class="muted-text" style="font-size: 0.93rem;">
+            Jedna <strong>podróż</strong> (określona jednym celem w punkcie docelowym) może składać się z wielu <strong>przemieszczeń</strong> (przejść pieszych i przejazdów kolejnymi środkami). Wybierz wariant i dostosuj samowystarczalność lokalną osiedla.
+          </p>
+
+          <div class="btn-row" style="margin: var(--space-md) 0;" role="group" aria-label="Typ łańcucha podróży">
+            <button type="button" class="btn-secondary is-active" id="chain-btn-tram" onclick="setChainMode('tram')">Pieszo + Tramwaj + Pieszo</button>
+            <button type="button" class="btn-secondary" id="chain-btn-car" onclick="setChainMode('car')">Przejazd bezpośredni autem</button>
+            <button type="button" class="btn-secondary" id="chain-btn-freight" onclick="setChainMode('freight')">Łańcuch intermodalny ładunku</button>
+          </div>
+
+          <div class="observation-well" style="margin-bottom: var(--space-md);">
+            <div class="muted-label" style="margin-bottom: var(--space-sm);">Struktura pojedynczej podróży / przewozu</div>
+            <div id="chain-visual" class="chain-strip"></div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="slider-local-capture">Udział potrzeb zaspokajanych wewnątrz osiedla (planowanie przestrzenne): <span id="local-capture-val" style="color: var(--primary);">30%</span></label>
+            <input type="range" id="slider-local-capture" min="0" max="75" value="30" oninput="updateDemandConversion(this.value)">
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="muted-label">Popyt potencjalny</span>
+              <span class="kpi-value">1 000</span>
+              <span class="kpi-unit">mieszkańców strefy</span>
+            </div>
+            <div class="kpi-tile is-primary">
+              <span class="muted-label">Popyt rzeczywisty zewnętrzny</span>
+              <span class="kpi-value" id="conv-external">700</span>
+              <span class="kpi-unit">podróży poza strefę</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="muted-label">Suma przemieszczeń (odcinków)</span>
+              <span class="kpi-value" id="conv-legs">2 100</span>
+              <span class="kpi-unit" id="conv-legs-note">3 przemieszczenia / podróż</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kategoria analityczna</th>
+              <th>Relacja względem badanego obszaru</th>
+              <th>Znaczenie w modelowaniu systemu transportowego</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Podróże wewnętrzne</strong></td>
+              <td>Źródło i cel leżą wewnątrz analizowanego obszaru (np. miasta)</td>
+              <td>Kształtują popyt na sieć lokalną, ulice zbiorcze i komunikację miejską</td>
+            </tr>
+            <tr>
+              <td><strong>Podróże zewnętrzne (źródłowo-docelowe)</strong></td>
+              <td>Jeden koniec podróży wewnątrz obszaru, drugi poza jego granicą</td>
+              <td>Wymagają sprawnych korytarzy wlotowych, kolei aglomeracyjnej i węzłów przesiadkowych</td>
+            </tr>
+            <tr>
+              <td><strong>Podróże tranzytowe</strong></td>
+              <td>Zarówno źródło, jak i cel znajdują się poza analizowanym obszarem</td>
+              <td>Obciążają przepustowość infrastruktury bez generowania lokalnej wartości; wyprowadzane obwodnicami</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3 -->
+    <section id="rozdzial-3" class="chapter-section reveal-block">
+      <div>
+        <div class="deck-brass">Rozdział 03 · Taksonomia zachowań</div>
+        <h2 class="section-title">Siedem podstawowych <em>motywacji podróży</em> oraz generacja i absorpcja ruchu</h2>
+        <p class="lede">
+          Aby opisać więźbę podróży (macierz przemieszczeń „skąd–dokąd”), ruch dzieli się na kategorie o zbliżonych wzorcach czasowych i wrażliwości na opór przestrzeni. Standardowa klasyfikacja wyróżnia siedem podstawowych motywacji podróży.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-md);">
+            <div>
+              <div class="coord-label">Wykres dynamiczny 3.1</div>
+              <h3 class="subhead" style="margin-bottom: 0;">Rozkład 7 motywacji podróży w strukturze obszaru</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Profil funkcjonalny miasta">
+              <button type="button" class="btn-secondary is-active" id="mot-btn-balanced" onclick="setMotivationProfile('balanced')">Miasto akademicko-usługowe</button>
+              <button type="button" class="btn-secondary" id="mot-btn-industrial" onclick="setMotivationProfile('industrial')">Ośrodek przemysłowy</button>
+              <button type="button" class="btn-secondary" id="mot-btn-suburban" onclick="setMotivationProfile('suburban')">Strefa podmiejska</button>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="slider-remote-work">Udział pracy i nauki zdalnej (redukcja dojazdów obligatoryjnych): <span id="remote-work-val" style="color: var(--primary);">15%</span></label>
+            <input type="range" id="slider-remote-work" min="0" max="50" value="15" oninput="updateMotivationChart(this.value)">
+          </div>
+
+          <div class="chart-box">
+            <canvas id="motivation-chart"></canvas>
+          </div>
+          <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between;">
+            <span class="badge badge-brass" id="mot-obligatory-badge">Obligatoryjne: 58%</span>
+            <span class="badge" id="mot-facultative-badge">Fakultatywne i NZD: 42%</span>
+          </div>
+        </div>
+
+        <div class="panel-low" style="display: grid; gap: var(--space-md);">
+          <div>
+            <div class="coord-label">7 motywacji źródło–cel</div>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Zestawienie kategorii</h3>
+            <ul class="academic-list muted-text">
+              <li><strong>1. Dom → Praca (D–P)</strong> i <strong>2. Praca → Dom (P–D):</strong> rdzeń szczytu porannego i popołudniowego, silnie zależny od rozmieszczenia miejsc pracy.</li>
+              <li><strong>3. Dom → Nauka (D–N)</strong> i <strong>4. Nauka → Dom (N–D):</strong> podróże do szkół i uczelni, skoncentrowane w wąskich przedziałach godzinowych.</li>
+              <li><strong>5. Dom → Inne (D–I)</strong> i <strong>6. Inne → Dom (I–D):</strong> zakupy, rekreacja, usługi, ochrona zdrowia — rozłożone równomierniej w ciągu dnia.</li>
+              <li><strong>7. Niezwiązane z domem (NZD):</strong> przemieszczenia między obiektami bez powrotu do miejsca zamieszkania (np. z pracy do sklepu).</li>
+            </ul>
+          </div>
+
+          <div class="observation-well">
+            <div class="muted-label">Od generacji i absorpcji do więźby podróży</div>
+            <p class="muted-text" style="margin-top: var(--space-xs); font-size: 0.92rem;">
+              W każdym rejonie wyznacza się <strong>generację</strong> (produkcję podróży wychodzących) oraz <strong>absorpcję / atrakcję</strong> (przyciąganie podróży docelowych, np. proporcjonalne do liczby miejsc pracy). Po skorygowaniu i zbilansowaniu sumy wyjazdów z sumą przyjazdów wylicza się przestrzenny rozkład podróży przy użyciu funkcji oporu (odległości lub czasu przejazdu).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 4 -->
+    <section id="rozdzial-4" class="chapter-section reveal-block">
+      <div>
+        <div class="deck-brass">Rozdział 04 · Wybór środka i strefy</div>
+        <h2 class="section-title"><em>Podział modalny</em> zadań przewozowych i strefowe kształtowanie miasta</h2>
+        <p class="lede">
+          Po ustaleniu skąd i dokąd przemieszczają się pasażerowie lub ładunki, kluczowym etapem jest określenie podziału zadań przewozowych pomiędzy poszczególne środki transportu. Na decyzję tę najsilniej wpływa polityka przestrzenna w trzech strefach miejskich.
+        </p>
+      </div>
+
+      <div class="split-balanced">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <div class="coord-label">Symulator podziału modalnego 4.1</div>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Kształtowanie struktury podróży</h3>
+            <p class="muted-text" style="font-size: 0.93rem;">
+              Zmieniaj parametry systemu dla korytarza miejskiego lub wybierz scenariusz wzorcowy, aby zobaczyć wpływ na udział gałęzi i zapotrzebowanie na przestrzeń.
+            </p>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Scenariusze polityki modalnej">
+            <button type="button" class="btn-secondary" id="modal-btn-car" onclick="setModalPreset('car')">Dominacja auta</button>
+            <button type="button" class="btn-secondary is-active" id="modal-btn-balanced" onclick="setModalPreset('balanced')">Miasto zrównoważone</button>
+            <button type="button" class="btn-secondary" id="modal-btn-zone_a" onclick="setModalPreset('zone_a')">Priorytet Strefy A</button>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="slider-pt-priority">Priorytet i częstotliwość transportu zbiorowego: <span id="pt-priority-val" style="color: var(--tertiary);">60</span>/100</label>
+            <input type="range" id="slider-pt-priority" min="10" max="100" value="60" oninput="updateModalSimulation()">
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="slider-active-infra">Spójność infrastruktury pieszej i rowerowej: <span id="active-infra-val" style="color: var(--data-3);">55</span>/100</label>
+            <input type="range" id="slider-active-infra" min="10" max="100" value="55" oninput="updateModalSimulation()">
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="slider-car-restraint">Ograniczenia parkowania i ruchu aut w Strefie A: <span id="car-restraint-val" style="color: var(--primary);">50</span>/100</label>
+            <input type="range" id="slider-car-restraint" min="0" max="100" value="50" oninput="updateModalSimulation()">
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="muted-label">Przestrzeń drogowa / 1000 os.</span>
+              <span class="kpi-value" id="modal-space-val">18 400</span>
+              <span class="kpi-unit">m² powierzchni pasa ruchu</span>
+            </div>
+            <div class="kpi-tile is-primary">
+              <span class="muted-label">Udział podróży niskoemisyjnych</span>
+              <span class="kpi-value" id="modal-green-val">62%</span>
+              <span class="kpi-unit">zbiorowy + rower + pieszo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div class="coord-label">Wynikowy podział modalny [%]</div>
+          <div class="chart-box" style="min-height: 270px; height: 280px;">
+            <canvas id="modal-chart"></canvas>
+          </div>
+          <div class="card-grid" style="margin-top: var(--space-xs);">
+            <div class="observation-well">
+              <div class="badge badge-brass">Strefa A (centralna)</div>
+              <p class="muted-text" style="margin-top: var(--space-xs); font-size: 0.88rem;">
+                Priorytet dla transportu zbiorowego i ruchu pieszego; ograniczanie wjazdu samochodów osobowych, które nie mieszczą się przestrzennie.
+              </p>
+            </div>
+            <div class="observation-well">
+              <div class="badge">Strefy B i C (okalająca i peryferyjna)</div>
+              <p class="muted-text" style="margin-top: var(--space-xs); font-size: 0.88rem;">
+                Równowaga węzłów przesiadkowych (Strefa B) oraz dowóz do szybkich korytarzy szynowych z obszarów o niższej gęstości zabudowy (Strefa C).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 5 -->
+    <section id="rozdzial-5" class="chapter-section reveal-block">
+      <div>
+        <div class="deck-brass">Rozdział 05 · Ewaluacja i wskaźniki</div>
+        <h2 class="section-title">Wskaźniki mobilności, <em>miary MOE i KPI</em> oraz transportochłonność</h2>
+        <p class="lede">
+          Ocena funkcjonowania systemu transportowego wymaga przejścia od surowych liczb bezwzględnych do miar względnych, kryteriów skuteczności (MOE) oraz wskaźników efektywności (KPI) odniesionych do populacji, powierzchni i gospodarki.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel-low">
+          <div class="coord-label">Miary bezwzględne vs. względne</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Dlaczego skala obszaru ma znaczenie</h3>
+          <p class="muted-text">
+            <strong>Miary bezwzględne</strong> (długość dróg, liczba pojazdów, przewiezieni pasażerowie, tonaż towarów) informują o wielkości zasobów, lecz nie pozwalają porównywać miast czy krajów o różnej powierzchni i liczbie ludności. Dopiero <strong>miary względne</strong> (np. liczba pasażerów lub pojazdów na mieszkańca, gęstość sieci na 100 km²) zapewniają obiektywną podstawę porównań.
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">Wskaźniki mobilności</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Ruchliwość komunikacyjna</h3>
+          <p class="muted-text">
+            Podstawowym miernikiem aktywności transportowej ludności jest <strong>wskaźnik mobilności</strong> wyrażający średnią liczbę podróży na jednego mieszkańca w jednostce czasu (np. dobę) oraz średnia długość i czas trwania podróży, będące bezpośrednią odpowiedzią na jakość oferty przewozowej i układ przestrzenny.
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">Transportochłonność gospodarki</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Trzy mierniki relacji do PKB</h3>
+          <p class="muted-text">
+            Zapotrzebowanie gospodarki na przewozy ładunków mierzy się względem jednostki produktu globalnego lub PKB za pomocą: (1) tonażu przewozów na jednostkę PKB, (2) <strong>pracy przewozowej [tkm] na jednostkę PKB</strong> (miernik najpowszechniejszy, ujmujący odległość i koszt) oraz (3) wartości usług transportowych na jednostkę PKB.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Grupa miar MOE (Measures of Effectiveness)</th>
+              <th>Kategoria oceny</th>
+              <th>Przykładowe wskaźniki pomiarowe i postulaty przewozowe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Miary ilościowe</strong></td>
+              <td>Wielkość przewozów i ruchu</td>
+              <td>Masa przewiezionych ładunków [t], liczba pasażerów [os.], natężenie ruchu pojazdów i pieszych, praca przewozowa [paskm, tkm]</td>
+            </tr>
+            <tr>
+              <td><strong>Miary jakościowe — Czas</strong></td>
+              <td>Minimalizacja czasu obsługi</td>
+              <td>Czas podróży i przejazdu [min, h], prędkość komunikacyjna [km/h], straty czasu na skrzyżowaniach i przesiadkach</td>
+            </tr>
+            <tr>
+              <td><strong>Miary jakościowe — Warunki ruchu</strong></td>
+              <td>Maksymalizacja płynności</td>
+              <td>Prędkość podróży w sieci, długość kolejek przed wlotami, poziom swobody ruchu</td>
+            </tr>
+            <tr>
+              <td><strong>Miary jakościowe — Komfort</strong></td>
+              <td>Maksymalizacja wygody</td>
+              <td>Liczba zatrzymań na trasie, przyspieszenia i opóźnienia pojazdu, stopień napełnienia taboru [%]</td>
+            </tr>
+            <tr>
+              <td><strong>Miary jakościowe — Bezpieczeństwo</strong></td>
+              <td>Maksymalizacja bezpieczeństwa</td>
+              <td>Liczba wypadków i kolizji, wskaźnik ciężkości i śmiertelności, liczba punktów konfliktowych</td>
+            </tr>
+            <tr>
+              <td><strong>Miary jakościowe — Środowisko i koszty</strong></td>
+              <td>Minimalizacja uciążliwości i nakładów</td>
+              <td>Poziom hałasu [dB], emisja gazów cieplarnianych i pyłów, koszty przejazdu, koszty paliwa oraz koszty strat czasu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 6: KALKULATOR PRACY PRZEWOZOWEJ -->
+    <section id="rozdzial-6" class="chapter-section reveal-block">
+      <div>
+        <div class="deck-brass">Rozdział 06 · Narzędzie obliczeniowe</div>
+        <h2 class="section-title">Interaktywny <em>kalkulator</em> pracy przewozowej, mobilności i transportochłonności</h2>
+        <p class="lede">
+          Wprowadź własne dane lub załaduj scenariusz wzorcowy, aby wyliczyć pracę przewozową, pracę eksploatacyjną, wykorzystanie taboru, prędkość komunikacyjną oraz wskaźniki względne. Zapisuj warianty do tabeli porównawczej.
+        </p>
+      </div>
+
+      <div class="panel card-wrapper">
+        <!-- Przełącznik trybu + presety -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--hairline);">
+          <div class="btn-row" role="group" aria-label="Tryb obliczeń kalkulatora">
+            <button type="button" class="btn-primary" id="calc-mode-passenger" onclick="setCalculatorMode('passenger')">
+              <i data-lucide="users" style="width:16px;height:16px;"></i>
+              Przewozy pasażerskie [paskm]
+            </button>
+            <button type="button" class="btn-secondary" id="calc-mode-freight" onclick="setCalculatorMode('freight')">
+              <i data-lucide="package" style="width:16px;height:16px;"></i>
+              Przewozy towarowe [tkm]
+            </button>
+          </div>
+          <div class="btn-row" id="calc-presets-container" aria-label="Scenariusze wzorcowe"></div>
+        </div>
+
+        <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+          <!-- Lewa kolumna: Parametry wejściowe -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="coord-label" id="calc-inputs-header">Parametry wejściowe · Przewozy pasażerskie (doba)</div>
+
+            <div class="calc-inputs-grid">
+              <div class="control-group">
+                <label class="field-label" id="lbl-volume" for="num-volume">Liczba pasażerów P [os.]</label>
+                <div class="control-row">
+                  <input type="range" id="slider-volume" min="100" max="150000" step="100" value="24000" oninput="syncFromVolumeSlider(this.value)">
+                  <input type="number" id="num-volume" min="1" max="5000000" step="100" value="24000" oninput="syncFromVolumeNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" id="lbl-distance" for="num-distance">Średnia odległość podróży L [km]</label>
+                <div class="control-row">
+                  <input type="range" id="slider-distance" min="1" max="150" step="0.5" value="8.5" oninput="syncFromDistanceSlider(this.value)">
+                  <input type="number" id="num-distance" min="0.1" max="5000" step="0.5" value="8.5" oninput="syncFromDistanceNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" id="lbl-time" for="num-time">Średni czas podróży t [min]</label>
+                <div class="control-row">
+                  <input type="range" id="slider-time" min="5" max="180" step="1" value="24" oninput="syncFromTimeSlider(this.value)">
+                  <input type="number" id="num-time" min="1" max="2000" step="1" value="24" oninput="syncFromTimeNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" id="lbl-trips" for="num-trips">Liczba wykonanych kursów K [kursy]</label>
+                <div class="control-row">
+                  <input type="range" id="slider-trips" min="1" max="1000" step="1" value="220" oninput="syncFromTripsSlider(this.value)">
+                  <input type="number" id="num-trips" min="1" max="50000" step="1" value="220" oninput="syncFromTripsNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" id="lbl-capacity" for="num-capacity">Pojemność jednego pojazdu C [miejsc]</label>
+                <div class="control-row">
+                  <input type="range" id="slider-capacity" min="4" max="600" step="1" value="180" oninput="syncFromCapacitySlider(this.value)">
+                  <input type="number" id="num-capacity" min="1" max="100000" step="1" value="180" oninput="syncFromCapacityNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" id="lbl-reference" for="num-reference">Populacja obszaru M [tys. mieszk.]</label>
+                <div class="control-row">
+                  <input type="range" id="slider-reference" min="5" max="1000" step="5" value="120" oninput="syncFromReferenceSlider(this.value)">
+                  <input type="number" id="num-reference" min="0.1" max="100000" step="1" value="120" oninput="syncFromReferenceNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div class="input-error-msg" id="calc-error-msg" role="alert"></div>
+
+            <!-- Zapisywanie wariantu -->
+            <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
+                <div style="flex: 1 1 220px;">
+                  <label class="field-label" for="variant-name-input">Nazwa wariantu do zapisania</label>
+                  <input type="text" id="variant-name-input" value="Linia tramwajowa — wariant bazowy" maxlength="64">
+                </div>
+                <button type="button" class="btn-primary" onclick="saveCurrentVariant()">
+                  <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                  Dodaj do porównania
+                </button>
+              </div>
+              <div class="inline-status" id="variant-status-msg" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Prawa kolumna: Kafelki wyników i wyprowadzenie wzorów -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="coord-label">Wyniki obliczeń na żywo</div>
+
+            <div class="kpi-grid">
+              <div class="kpi-tile is-primary">
+                <span class="muted-label" id="res-lbl-work">Praca przewozowa W<sub>p</sub></span>
+                <span class="kpi-value" id="res-val-work">204 000</span>
+                <span class="kpi-unit" id="res-unit-work">paskm</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="muted-label" id="res-lbl-rel">Wskaźnik mobilności / pasażerokm</span>
+                <span class="kpi-value" id="res-val-rel">0,200</span>
+                <span class="kpi-unit" id="res-unit-rel">podróży / mieszk. (1,70 paskm/os.)</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="muted-label">Praca eksploatacyjna pojazdów</span>
+                <span class="kpi-value" id="res-val-veh">1 870</span>
+                <span class="kpi-unit" id="res-unit-veh">wozokm</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="muted-label" id="res-lbl-util">Wykorzystanie pojemności i prędkość</span>
+                <span class="kpi-value" id="res-val-util">60,6%</span>
+                <span class="kpi-unit" id="res-unit-util">21,3 km/h</span>
+              </div>
+            </div>
+
+            <div class="formula-box" id="calc-formula-live" aria-live="polite">
+              <!-- Dynamicznie wypełniane z podstawionymi wartościami -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela i wykres porównania zapisanych wariantów -->
+        <div style="margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--hairline); display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <div class="coord-label">Porównanie scenariuszy i trwałość stanu</div>
+              <h3 class="subhead" style="margin-bottom: 0;">Zapisane warianty analizy</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="btn-export-csv" onclick="exportVariantsCsv()">
+                <i data-lucide="download" style="width:16px;height:16px;"></i>
+                Eksportuj CSV
+              </button>
+              <button type="button" class="btn-secondary" id="btn-reset-variants" onclick="resetVariantsSafe(this)">
+                <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+                Wyczyść listę
+              </button>
+            </div>
+          </div>
+
+          <div id="variants-empty-state" class="observation-well" style="display: none;">
+            <p class="muted-text" style="margin-bottom: var(--space-sm);">
+              Lista porównawcza jest pusta. Ustaw parametry powyżej i kliknij <strong>„Dodaj do porównania”</strong>, aby zestawić efektywność różnych środków transportu lub wariantów sieciowych.
+            </p>
+            <button type="button" class="btn-secondary" onclick="loadSampleComparison()">Załaduj przykładowe porównanie (4 środki)</button>
+          </div>
+
+          <div id="variants-populated-state" class="split-asymmetric">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Wariant</th>
+                    <th>Tryb</th>
+                    <th class="num-col">Wolumen</th>
+                    <th class="num-col">Dystans</th>
+                    <th class="num-col">Praca przewozowa</th>
+                    <th class="num-col">Wykorzystanie</th>
+                    <th class="num-col">Akcja</th>
+                  </tr>
+                </thead>
+                <tbody id="variants-table-body"></tbody>
+              </table>
+            </div>
+            <div class="panel-low">
+              <div class="muted-label" style="margin-bottom: var(--space-sm);">Zestawienie pracy przewozowej (skala logarytmiczna lub liniowa)</div>
+              <div class="chart-box" style="min-height: 260px; height: 270px;">
+                <canvas id="variants-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+      <div>
+        <div class="coord-label" style="margin-bottom: var(--space-xs);">Synteza metodologiczna</div>
+        <p class="muted-text" style="max-width: 72ch;">
+          Opracowanie akademickie z zakresu podstaw systemów transportowych: od definicji podsystemów technicznych, organizacyjnych i ekonomiczno-prawnych, przez genezę potrzeb pierwotnych i wtórnych oraz siedem motywacji podróży, po podział modalny, kryteria MOE/KPI i obliczenia pracy przewozowej.
+        </p>
+      </div>
+      <div class="muted-label">Jednostki układu SI · Obliczenia deterministyczne</div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. TOKENY KOLORÓW Z :root (spójność wykresów z motywem Nocturne)
+    // =========================================================================
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    const PALETTE = {
+      bg: getCssVar('--background'),
+      surface: getCssVar('--surface-container'),
+      text: getCssVar('--on-surface'),
+      textMuted: getCssVar('--on-surface-variant'),
+      outline: getCssVar('--outline-variant'),
+      data1: getCssVar('--data-1'),
+      data2: getCssVar('--data-2'),
+      data3: getCssVar('--data-3'),
+      data4: getCssVar('--data-4'),
+      context: getCssVar('--data-context')
+    };
+
+    // =========================================================================
+    // 2. DANE I INTERAKCJA: SCHEMAT POWIĄZAŃ SYSTEMU TRANSPORTOWEGO
+    // =========================================================================
+    const NETWORK_NODES = {
+      otoczenie: {
+        tag: `Element systemu · 01`,
+        title: `Potrzeby pierwotne i otoczenie`,
+        desc: `Otoczenie społeczno-gospodarcze stanowi źródło pierwotnych potrzeb człowieka i gospodarki (praca, nauka, produkcja, konsumpcja). System transportowy musi respektować otoczenie, ale sam aktywnie je kształtuje poprzez zwiększanie dostępności przestrzennej.`,
+        examples: `Rozwój strefy przemysłowej lub dzielnicy mieszkaniowej wymusza obsługę dojazdów do pracy oraz zaopatrzenia w surowce i towary.`,
+        relations: `Generuje zapotrzebowanie na transport (02) i odbiera efekty użytkowe ruchu (06).`
+      },
+      popyt: {
+        tag: `Element systemu · 02`,
+        title: `Zapotrzebowanie na transport (Popyt)`,
+        desc: `Pochodna funkcja mobilności ludzi, ładunków i informacji. Obejmuje przejście od popytu potencjalnego (wszystkich możliwych przemieszczeń) do popytu rzeczywistego, filtrowanego przez koszt, czas i postulaty przewozowe użytkowników.`,
+        examples: `Liczba pasażerów planujących poranny dojazd do centrum lub wolumen ton ładunków masowych zgłoszonych do wywozu.`,
+        relations: `Zasilany przez potrzeby pierwotne (01); lokalizuje się w przestrzeni między źródłami a celami (04).`
+      },
+      org: {
+        tag: `Element systemu · 03`,
+        title: `Podsystem organizacyjny i ekonomiczno-prawny`,
+        desc: `Zbiór reguł, zasad współpracy, taryf przewozowych, przepisów bezpieczeństwa ruchu, rozkładów jazdy oraz systemu finansowania i kadr zarządzających funkcjonowaniem całego układu.`,
+        examples: `Wspólny bilet strefowy, priorytety w sygnalizacji świetlnej, opłaty za dostęp do infrastruktury oraz przepisy ruchu drogowego i żeglugowego.`,
+        relations: `Steruje ruchem (06), utrzymaniem infrastruktury (07) i alokacją taboru (08).`
+      },
+      lokalizacje: {
+        tag: `Element systemu · 04`,
+        title: `Lokalizacje (źródła, cele, tranzyt)`,
+        desc: `Przestrzenny rozkład działań społeczno-ekonomicznych (produkcji i konsumpcji) wyznaczający miejsca powstawania ruchu źródłowego, ruchu docelowego oraz korytarzy ruchu tranzytowego.`,
+        examples: `Osiedla mieszkaniowe (źródła poranne), biurowce i fabryki (cele poranne), centra logistyczne i strefy tranzytowe.`,
+        relations: `Łączy zapotrzebowanie (02) z topologią węzłów (05) i natężeniem przepływów (06).`
+      },
+      wezly: {
+        tag: `Element systemu · 05`,
+        title: `Węzły, huby i sieć połączeń`,
+        desc: `Węzły to punkty wejścia i wyjścia do systemu (od przystanków po globalne terminale), natomiast sieć stanowi zestaw połączeń wyrażających łączność i zdolność obsługi potoków między źródłami a celami.`,
+        examples: `Port morski łączący żeglugę z koleją (hub), dworzec przesiadkowy kolejowo-autobusowy, skrzyżowanie skanalizowane lub rondo.`,
+        relations: `Opiera się na infrastrukturze (07), przyjmuje ruch z lokalizacji (04) i przekazuje przepływy (06).`
+      },
+      ruch: {
+        tag: `Element systemu · 06`,
+        title: `Ruch i przepływy w sieci`,
+        desc: `Wielkość przepływów osób i towarów (P, Q) w sieci złożonej z węzłów i połączeń. Jest funkcją równoważącą zgłoszony popyt z przepustowością infrastruktury i podażą taboru.`,
+        examples: `Potok 12 000 pasażerów na godzinę w korytarzu szynowym lub dobowe natężenie pojazdów na obwodnicy.`,
+        relations: `Kształtowany przez węzły (05), tabor (08) i zarządzanie (03); zwrotnie wpływa na atrakcyjność otoczenia (01).`
+      },
+      infra: {
+        tag: `Element systemu · 07`,
+        title: `Infrastruktura liniowa i punktowa`,
+        desc: `Trwały szkielet systemu decydujący o dostępności transportowej obszaru. Obejmuje drogi kołowe, linie kolejowe, drogi wodne i budowle hydrotechniczne oraz punkty przeładunkowe i terminale.`,
+        examples: `Jezdnie różnych klas technicznych (A, S, GP, G, Z, L), torowiska tramwajowe, nabrzeża portowe, ścieżki rowerowe i chodniki.`,
+        relations: `Stanowi fizyczną podstawę dla węzłów i sieci (05), podlegając zasadom utrzymania i finansowania (03).`
+      },
+      suprastruktura: {
+        tag: `Element systemu · 08`,
+        title: `Suprastruktura (Środki transportu)`,
+        desc: `Ruchome narzędzia przemieszczania osób i ładunków poruszające się po infrastrukturze: pojazdy drogowe, tabor szynowy, statki morskie, barki śródlądowe o płaskim dnie oraz statki powietrzne.`,
+        examples: `Tramwaje wieloczłonowe, pociągi dużych prędkości, kontenerowce komórkowe, zbiornikowce z podwójnym poszyciem kadłuba, rowery.`,
+        relations: `Realizuje fizyczny ruch (06) zgodnie z organizacją przewozów i rozkładem (03).`
+      }
+    };
+
+    const NETWORK_SCENARIOS = {
+      equilibrium: {
+        caption: `Scenariusz: stan równowagi między popytem a przepustowością sieci.`,
+        badge: `Dostępność: Wysoka`,
+        badgeClass: `badge`,
+        activeEdges: [`edge-otoczenie-popyt`, `edge-popyt-lokalizacje`, `edge-wezly-ruch`, `edge-suprastruktura-ruch`],
+        secondaryEdges: [`edge-infra-wezly`, `edge-org-ruch`],
+        note: `Wszystkie podsystemy pracują w nominalnych parametrach; straty czasu w węzłach są minimalne, a podaż taboru odpowiada popytowi rzeczywistemu.`
+      },
+      hub: {
+        caption: `Scenariusz: rozbudowa węzła intermodalnego (hubu) łączącego gałęzie.`,
+        badge: `Integracja modalna: +38%`,
+        badgeClass: `badge badge-mint`,
+        activeEdges: [`edge-infra-wezly`, `edge-wezly-ruch`, `edge-lokalizacje-wezly`],
+        secondaryEdges: [`edge-org-infra`, `edge-ruch-otoczenie`],
+        note: `Usprawnienie styku między podsystemami (np. kolej–port lub kolej–autobus) skraca czas przeładunku i przesiadki, zwiększając zasięg oddziaływania całego systemu.`
+      },
+      bottleneck: {
+        caption: `Scenariusz: wąskie gardło na połączeniu lub przeciążonym węźle.`,
+        badge: `Straty czasu: Krytyczne`,
+        badgeClass: `badge badge-coral`,
+        activeEdges: [`edge-lokalizacje-ruch`, `edge-wezly-ruch`, `edge-ruch-otoczenie`],
+        secondaryEdges: [`edge-popyt-lokalizacje`],
+        note: `Niedobór przepustowości infrastruktury przy wysokim popycie wywołuje kolejki, spadek prędkości podróży oraz pogorszenie jakościowych wskaźników MOE.`
+      },
+      zone_a: {
+        caption: `Scenariusz: wdrożenie priorytetu transportu zbiorowego i taryf w Strefie A.`,
+        badge: `Efektywność Strefy A: Optymalna`,
+        badgeClass: `badge badge-brass`,
+        activeEdges: [`edge-org-ruch`, `edge-org-suprastruktura`, `edge-suprastruktura-ruch`, `edge-ruch-otoczenie`],
+        secondaryEdges: [`edge-org-infra`, `edge-wezly-ruch`],
+        note: `Podsystem organizacyjny i ekonomiczno-prawny reguluje przepływ poprzez priorytety sygnalizacyjne i taryfy, przenosząc potoki na bardziej wydajne przestrzennie środki.`
+      }
+    };
+
+    const NODE_EDGES_MAP = {
+      otoczenie: [`edge-otoczenie-popyt`, `edge-ruch-otoczenie`],
+      popyt: [`edge-otoczenie-popyt`, `edge-popyt-lokalizacje`],
+      org: [`edge-org-infra`, `edge-org-suprastruktura`, `edge-org-ruch`],
+      lokalizacje: [`edge-popyt-lokalizacje`, `edge-lokalizacje-wezly`, `edge-lokalizacje-ruch`],
+      wezly: [`edge-lokalizacje-wezly`, `edge-infra-wezly`, `edge-wezly-ruch`],
+      ruch: [`edge-lokalizacje-ruch`, `edge-wezly-ruch`, `edge-suprastruktura-ruch`, `edge-org-ruch`, `edge-ruch-otoczenie`],
+      infra: [`edge-infra-wezly`, `edge-org-infra`],
+      suprastruktura: [`edge-suprastruktura-ruch`, `edge-org-suprastruktura`]
+    };
+
+    let activeNetworkNode = `wezly`;
+    let activeNetworkScenario = `equilibrium`;
+
+    function selectNetworkNode(nodeId) {
+      activeNetworkNode = nodeId;
+      renderNetworkDiagram();
+    }
+
+    function handleNodeKey(event, nodeId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectNetworkNode(nodeId);
+      }
+    }
+
+    function setNetworkScenario(scenarioId) {
+      activeNetworkScenario = scenarioId;
+      const ids = [`equilibrium`, `hub`, `bottleneck`, `zone_a`];
+      ids.forEach(function (id) {
+        const btn = document.getElementById(`scen-btn-` + id);
+        if (btn) {
+          if (id === scenarioId) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      renderNetworkDiagram();
+    }
+
+    function renderNetworkDiagram() {
+      const nodeData = NETWORK_NODES[activeNetworkNode];
+      const scenData = NETWORK_SCENARIOS[activeNetworkScenario];
+      if (!nodeData || !scenData) return;
+
+      const tagEl = document.getElementById(`node-detail-tag`);
+      const titleEl = document.getElementById(`node-detail-title`);
+      const descEl = document.getElementById(`node-detail-desc`);
+      const exEl = document.getElementById(`node-detail-examples`);
+      const relEl = document.getElementById(`node-detail-relations`);
+      const scenNoteEl = document.getElementById(`node-detail-scenario`);
+      const captionEl = document.getElementById(`network-scenario-caption`);
+      const badgeEl = document.getElementById(`network-flow-badge`);
+
+      if (tagEl) tagEl.textContent = nodeData.tag;
+      if (titleEl) titleEl.textContent = nodeData.title;
+      if (descEl) descEl.textContent = nodeData.desc;
+      if (exEl) exEl.textContent = nodeData.examples;
+      if (relEl) relEl.textContent = nodeData.relations;
+      if (scenNoteEl) scenNoteEl.textContent = scenData.note;
+      if (captionEl) captionEl.textContent = scenData.caption;
+      if (badgeEl) {
+        badgeEl.textContent = scenData.badge;
+        badgeEl.className = scenData.badgeClass;
+      }
+
+      const relatedEdges = NODE_EDGES_MAP[activeNetworkNode] || [];
+
+      Object.keys(NETWORK_NODES).forEach(function (id) {
+        const g = document.getElementById(`node-` + id);
+        if (!g) return;
+        g.classList.remove(`is-selected`, `is-dimmed`);
+        if (id === activeNetworkNode) {
+          g.classList.add(`is-selected`);
+        }
+      });
+
+      const allEdgeEls = document.querySelectorAll(`.svg-edge`);
+      allEdgeEls.forEach(function (edge) {
+        edge.classList.remove(`is-highlighted`, `is-secondary-hl`, `is-dimmed`);
+        edge.setAttribute(`marker-end`, `url(#arrow-dim)`);
+
+        const isNodeEdge = relatedEdges.indexOf(edge.id) !== -1;
+        const isScenActive = scenData.activeEdges.indexOf(edge.id) !== -1;
+        const isScenSec = scenData.secondaryEdges.indexOf(edge.id) !== -1;
+
+        if (isNodeEdge || isScenActive) {
+          edge.classList.add(`is-highlighted`);
+          edge.setAttribute(`marker-end`, `url(#arrow-brass)`);
+        } else if (isScenSec) {
+          edge.classList.add(`is-secondary-hl`);
+          edge.setAttribute(`marker-end`, `url(#arrow-sky)`);
+        } else {
+          edge.classList.add(`is-dimmed`);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. INTERAKCJA ROZDZIAŁ 2: ŁAŃCUCH PODRÓŻY I KONWERSJA POPYTU
+    // =========================================================================
+    const CHAIN_MODES = {
+      tram: {
+        legs: 3,
+        steps: [
+          { num: `Odcinek 1`, label: `Dojście piesze na przystanek` },
+          { num: `Odcinek 2`, label: `Przejazd tramwajem (korytarz)` },
+          { num: `Odcinek 3`, label: `Dojście piesze do celu` }
+        ],
+        note: `3 przemieszczenia na 1 podróż (cel: nauka lub praca)`
+      },
+      car: {
+        legs: 1,
+        steps: [
+          { num: `Odcinek 1`, label: `Bezpośredni przejazd samochodem „od drzwi do drzwi”` }
+        ],
+        note: `1 przemieszczenie na 1 podróż (wysokie obciążenie pasa ruchu)`
+      },
+      freight: {
+        legs: 3,
+        steps: [
+          { num: `Odcinek 1`, label: `Dowóz drogowy do terminalu` },
+          { num: `Odcinek 2`, label: `Przewóz magistralny koleją` },
+          { num: `Odcinek 3`, label: `Przeładunek portowy na statek` }
+        ],
+        note: `3 operacje przemieszczenia ładunku w jednym procesie nadania–odbioru`
+      }
+    };
+
+    let activeChainMode = `tram`;
+
+    function setChainMode(mode) {
+      activeChainMode = mode;
+      [`tram`, `car`, `freight`].forEach(function (id) {
+        const btn = document.getElementById(`chain-btn-` + id);
+        if (btn) {
+          if (id === mode) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      const slider = document.getElementById(`slider-local-capture`);
+      updateDemandConversion(slider ? slider.value : 30);
+    }
+
+    function updateDemandConversion(val) {
+      const pct = Math.max(0, Math.min(75, Number(val) || 0));
+      const valLabel = document.getElementById(`local-capture-val`);
+      if (valLabel) valLabel.textContent = pct + `%`;
+
+      const mode = CHAIN_MODES[activeChainMode];
+      const visualEl = document.getElementById(`chain-visual`);
+      if (visualEl && mode) {
+        let html = ``;
+        mode.steps.forEach(function (st, idx) {
+          html += `<div class="chain-step"><span class="coord-label">` + st.num + `</span><span>` + st.label + `</span></div>`;
+          if (idx < mode.steps.length - 1) {
+            html += `<span class="chain-arrow" aria-hidden="true">→</span>`;
+          }
+        });
+        visualEl.innerHTML = html;
+      }
+
+      const externalTrips = Math.round(1000 * (1 - pct / 100));
+      const totalLegs = externalTrips * (mode ? mode.legs : 1);
+
+      const extEl = document.getElementById(`conv-external`);
+      const legsEl = document.getElementById(`conv-legs`);
+      const noteEl = document.getElementById(`conv-legs-note`);
+
+      if (extEl) extEl.textContent = externalTrips.toLocaleString(`pl-PL`);
+      if (legsEl) legsEl.textContent = totalLegs.toLocaleString(`pl-PL`);
+      if (noteEl && mode) noteEl.textContent = mode.note;
+    }
+
+    // =========================================================================
+    // 4. WYKRES ROZDZIAŁ 3: 7 MOTYWACJI PODRÓŻY (CHART.JS)
+    // =========================================================================
+    const MOTIVATION_PROFILES = {
+      balanced: [17, 17, 13, 13, 14, 14, 12],
+      industrial: [25, 25, 7, 7, 11, 11, 14],
+      suburban: [22, 22, 12, 12, 12, 12, 8]
+    };
+    const MOTIVATION_LABELS = [
+      `Dom → Praca`,
+      `Praca → Dom`,
+      `Dom → Nauka`,
+      `Nauka → Dom`,
+      `Dom → Inne`,
+      `Inne → Dom`,
+      `Niezwiązane z domem`
+    ];
+
+    let activeMotivationProfile = `balanced`;
+    let motivationChartInstance = null;
+
+    function setMotivationProfile(profileId) {
+      activeMotivationProfile = profileId;
+      [`balanced`, `industrial`, `suburban`].forEach(function (id) {
+        const btn = document.getElementById(`mot-btn-` + id);
+        if (btn) {
+          if (id === profileId) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      const slider = document.getElementById(`slider-remote-work`);
+      updateMotivationChart(slider ? slider.value : 15);
+    }
+
+    function updateMotivationChart(remoteVal) {
+      const remotePct = Math.max(0, Math.min(50, Number(remoteVal) || 0));
+      const lblEl = document.getElementById(`remote-work-val`);
+      if (lblEl) lblEl.textContent = remotePct + `%`;
+
+      const base = MOTIVATION_PROFILES[activeMotivationProfile] || MOTIVATION_PROFILES.balanced;
+      const factor = 1 - remotePct / 100;
+
+      // Pierwsze 4 motywacje to podróże obligatoryjne, pozostałe 3 są fakultatywne / NZD
+      const raw = [
+        base[0] * factor,
+        base[1] * factor,
+        base[2] * (1 - remotePct / 200),
+        base[3] * (1 - remotePct / 200),
+        base[4] * (1 + remotePct / 180),
+        base[5] * (1 + remotePct / 180),
+        base[6] * (1 + remotePct / 220)
+      ];
+      const total = raw.reduce(function (a, b) { return a + b; }, 0);
+      const normalized = raw.map(function (v) { return Number(((v / total) * 100).toFixed(1)); });
+
+      const obligatorySum = Math.round(normalized[0] + normalized[1] + normalized[2] + normalized[3]);
+      const facultativeSum = 100 - obligatorySum;
+
+      const obBadge = document.getElementById(`mot-obligatory-badge`);
+      const facBadge = document.getElementById(`mot-facultative-badge`);
+      if (obBadge) obBadge.textContent = `Obligatoryjne: ` + obligatorySum + `%`;
+      if (facBadge) facBadge.textContent = `Fakultatywne i NZD: ` + facultativeSum + `%`;
+
+      const canvas = document.getElementById(`motivation-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const barColors = [
+        PALETTE.data1,
+        PALETTE.data1,
+        PALETTE.data2,
+        PALETTE.data2,
+        PALETTE.data3,
+        PALETTE.data3,
+        PALETTE.data4
+      ];
+
+      if (!motivationChartInstance) {
+        motivationChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: MOTIVATION_LABELS,
+            datasets: [{
+              label: `Udział w dobowej strukturze podróży [%]`,
+              data: normalized,
+              backgroundColor: barColors,
+              borderRadius: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: `y`,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: PALETTE.surface,
+                titleColor: PALETTE.text,
+                bodyColor: PALETTE.text,
+                borderColor: PALETTE.outline,
+                borderWidth: 1,
+                callbacks: {
+                  label: function (ctx) {
+                    return `Udział: ` + ctx.parsed.x + `%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 35,
+                grid: { color: PALETTE.outline },
+                ticks: {
+                  color: PALETTE.textMuted,
+                  font: { family: `JetBrains Mono` },
+                  callback: function (v) { return v + `%`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  color: PALETTE.text,
+                  font: { family: `Plus Jakarta Sans`, size: 12 }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        motivationChartInstance.data.datasets[0].data = normalized;
+        motivationChartInstance.update();
+      }
+    }
+
+    // =========================================================================
+    // 5. WYKRES ROZDZIAŁ 4: SYMULATOR PODZIAŁU MODALNEGO
+    // =========================================================================
+    let modalChartInstance = null;
+
+    function setModalPreset(preset) {
+      const pt = document.getElementById(`slider-pt-priority`);
+      const active = document.getElementById(`slider-active-infra`);
+      const car = document.getElementById(`slider-car-restraint`);
+
+      if (preset === `car`) {
+        if (pt) pt.value = 25;
+        if (active) active.value = 20;
+        if (car) car.value = 10;
+      } else if (preset === `balanced`) {
+        if (pt) pt.value = 60;
+        if (active) active.value = 55;
+        if (car) car.value = 50;
+      } else if (preset === `zone_a`) {
+        if (pt) pt.value = 90;
+        if (active) active.value = 85;
+        if (car) car.value = 88;
+      }
+
+      [`car`, `balanced`, `zone_a`].forEach(function (id) {
+        const btn = document.getElementById(`modal-btn-` + id);
+        if (btn) {
+          if (id === preset) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      updateModalSimulation();
+    }
+
+    function updateModalSimulation() {
+      const ptEl = document.getElementById(`slider-pt-priority`);
+      const activeEl = document.getElementById(`slider-active-infra`);
+      const carEl = document.getElementById(`slider-car-restraint`);
+
+      const ptVal = Number(ptEl ? ptEl.value : 60);
+      const actVal = Number(activeEl ? activeEl.value : 55);
+      const carRestraint = Number(carEl ? carEl.value : 50);
+
+      const ptTxt = document.getElementById(`pt-priority-val`);
+      const actTxt = document.getElementById(`active-infra-val`);
+      const carTxt = document.getElementById(`car-restraint-val`);
+      if (ptTxt) ptTxt.textContent = ptVal;
+      if (actTxt) actTxt.textContent = actVal;
+      if (carTxt) carTxt.textContent = carRestraint;
+
+      // Model logitowy uproszczony dla 4 gałęzi
+      const wPt = 18 + ptVal * 0.55 + carRestraint * 0.25;
+      const wBike = 5 + actVal * 0.28 + carRestraint * 0.12;
+      const wWalk = 12 + actVal * 0.22 + carRestraint * 0.10;
+      const wCar = Math.max(8, 82 - carRestraint * 0.55 - ptVal * 0.22 - actVal * 0.12);
+
+      const sumW = wPt + wBike + wWalk + wCar;
+      const sPt = Math.round((wPt / sumW) * 100);
+      const sBike = Math.round((wBike / sumW) * 100);
+      const sWalk = Math.round((wWalk / sumW) * 100);
+      const sCar = Math.max(0, 100 - sPt - sBike - sWalk);
+
+      const greenShare = sPt + sBike + sWalk;
+      // Szacowana powierzchnia pasa ruchu na 1000 pasażerów [m2]
+      const spaceRequired = Math.round(sCar * 410 + sPt * 38 + sBike * 45 + sWalk * 18);
+
+      const spaceEl = document.getElementById(`modal-space-val`);
+      const greenEl = document.getElementById(`modal-green-val`);
+      if (spaceEl) spaceEl.textContent = spaceRequired.toLocaleString(`pl-PL`);
+      if (greenEl) greenEl.textContent = greenShare + `%`;
+
+      const canvas = document.getElementById(`modal-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const values = [sPt, sCar, sWalk, sBike];
+      const labels = [
+        `Transport zbiorowy`,
+        `Samochód osobowy`,
+        `Ruch pieszy`,
+        `Rower i mikromobilność`
+      ];
+
+      if (!modalChartInstance) {
+        modalChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: labels,
+            datasets: [{
+              label: `Udział modalny [%]`,
+              data: values,
+              backgroundColor: [PALETTE.data2, PALETTE.data4, PALETTE.data3, PALETTE.data1],
+              borderRadius: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: PALETTE.surface,
+                titleColor: PALETTE.text,
+                bodyColor: PALETTE.text,
+                borderColor: PALETTE.outline,
+                borderWidth: 1,
+                callbacks: {
+                  label: function (ctx) { return `Udział: ` + ctx.parsed.y + `%`; }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 80,
+                grid: { color: PALETTE.outline },
+                ticks: {
+                  color: PALETTE.textMuted,
+                  font: { family: `JetBrains Mono` },
+                  callback: function (v) { return v + `%`; }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: {
+                  color: PALETTE.text,
+                  font: { family: `Plus Jakarta Sans`, size: 12 }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        modalChartInstance.data.datasets[0].data = values;
+        modalChartInstance.update();
+      }
+    }
+
+    // =========================================================================
+    // 6. KALKULATOR PRACY PRZEWOZOWEJ I WSKAŹNIKÓW + STAN (notebookAppApi)
+    // =========================================================================
+    const CALC_PRESETS = {
+      passenger: [
+        { id: `tram_peak`, label: `Tramwaj miejski`, name: `Linia tramwajowa (szczyt)`, vol: 24000, dist: 8.5, time: 24, trips: 220, cap: 180, ref: 120 },
+        { id: `rail_agglo`, label: `Kolej aglomeracyjna`, name: `Kolej aglomeracyjna`, vol: 38000, dist: 26, time: 32, trips: 110, cap: 450, ref: 350 },
+        { id: `car_corridor`, label: `Korytarz samochodowy`, name: `Ruch samochodowy w korytarzu`, vol: 18500, dist: 12, time: 28, trips: 14200, cap: 5, ref: 120 }
+      ],
+      freight: [
+        { id: `truck_haul`, label: `Transport drogowy`, name: `Ciąg drogowy (ciągniki siodłowe)`, vol: 3200, dist: 280, time: 270, trips: 145, cap: 24, ref: 420 },
+        { id: `rail_bulk`, label: `Pociąg towarowy`, name: `Pociąg towarowy (ładunek masowy)`, vol: 12500, dist: 410, time: 480, trips: 6, cap: 2400, ref: 850 },
+        { id: `barge_inland`, label: `Żegluga śródlądowa`, name: `Barka śródlądowa (droga wodna)`, vol: 6400, dist: 340, time: 1620, trips: 4, cap: 1800, ref: 600 }
+      ]
+    };
+
+    let calcMode = `passenger`;
+    let savedVariants = [];
+    let variantsChartInstance = null;
+    let isStateReady = false;
+
+    function setCalculatorMode(mode) {
+      calcMode = mode;
+      const btnPass = document.getElementById(`calc-mode-passenger`);
+      const btnFreight = document.getElementById(`calc-mode-freight`);
+      if (btnPass && btnFreight) {
+        if (mode === `passenger`) {
+          btnPass.className = `btn-primary`;
+          btnFreight.className = `btn-secondary`;
+        } else {
+          btnPass.className = `btn-secondary`;
+          btnFreight.className = `btn-primary`;
+        }
+      }
+
+      updateModeLabels();
+      renderCalcPresets();
+      const firstPreset = CALC_PRESETS[mode][0];
+      if (firstPreset) applyCalcPreset(firstPreset);
+    }
+
+    function updateModeLabels() {
+      const hdr = document.getElementById(`calc-inputs-header`);
+      const lVol = document.getElementById(`lbl-volume`);
+      const lDist = document.getElementById(`lbl-distance`);
+      const lTime = document.getElementById(`lbl-time`);
+      const lTrips = document.getElementById(`lbl-trips`);
+      const lCap = document.getElementById(`lbl-capacity`);
+      const lRef = document.getElementById(`lbl-reference`);
+
+      const sVol = document.getElementById(`slider-volume`);
+      const sDist = document.getElementById(`slider-distance`);
+      const sTime = document.getElementById(`slider-time`);
+      const sTrips = document.getElementById(`slider-trips`);
+      const sCap = document.getElementById(`slider-capacity`);
+      const sRef = document.getElementById(`slider-reference`);
+
+      if (calcMode === `passenger`) {
+        if (hdr) hdr.textContent = `Parametry wejściowe · Przewozy pasażerskie (doba)`;
+        if (lVol) lVol.textContent = `Liczba pasażerów P [os.]`;
+        if (lDist) lDist.textContent = `Średnia odległość podróży L [km]`;
+        if (lTime) lTime.textContent = `Średni czas podróży t [min]`;
+        if (lTrips) lTrips.textContent = `Liczba wykonanych kursów K [kursy]`;
+        if (lCap) lCap.textContent = `Pojemność jednego pojazdu C [miejsc]`;
+        if (lRef) lRef.textContent = `Populacja obszaru M [tys. mieszk.]`;
+
+        if (sVol) { sVol.min = 100; sVol.max = 150000; sVol.step = 100; }
+        if (sDist) { sDist.min = 1; sDist.max = 150; sDist.step = 0.5; }
+        if (sTime) { sTime.min = 5; sTime.max = 180; sTime.step = 1; }
+        if (sTrips) { sTrips.min = 1; sTrips.max = 15000; sTrips.step = 1; }
+        if (sCap) { sCap.min = 4; sCap.max = 600; sCap.step = 1; }
+        if (sRef) { sRef.min = 5; sRef.max = 1000; sRef.step = 5; }
+      } else {
+        if (hdr) hdr.textContent = `Parametry wejściowe · Przewozy towarowe`;
+        if (lVol) lVol.textContent = `Masa przewiezionego ładunku Q [t]`;
+        if (lDist) lDist.textContent = `Średnia odległość przewozu L [km]`;
+        if (lTime) lTime.textContent = `Czas przewozu t [min]`;
+        if (lTrips) lTrips.textContent = `Liczba kursów / składów n`;
+        if (lCap) lCap.textContent = `Ładowność nominalna jednostki q [t]`;
+        if (lRef) lRef.textContent = `Produkt globalny / PKB G [mln PLN]`;
+
+        if (sVol) { sVol.min = 50; sVol.max = 50000; sVol.step = 50; }
+        if (sDist) { sDist.min = 5; sDist.max = 1200; sDist.step = 5; }
+        if (sTime) { sTime.min = 15; sTime.max = 2400; sTime.step = 15; }
+        if (sTrips) { sTrips.min = 1; sTrips.max = 500; sTrips.step = 1; }
+        if (sCap) { sCap.min = 1; sCap.max = 3500; sCap.step = 1; }
+        if (sRef) { sRef.min = 10; sRef.max = 5000; sRef.step = 10; }
+      }
+    }
+
+    function renderCalcPresets() {
+      const container = document.getElementById(`calc-presets-container`);
+      if (!container) return;
+      const list = CALC_PRESETS[calcMode] || [];
+      container.innerHTML = ``;
+      list.forEach(function (p) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `btn-secondary`;
+        btn.textContent = p.label;
+        btn.onclick = function () { applyCalcPreset(p); };
+        container.appendChild(btn);
+      });
+    }
+
+    function applyCalcPreset(preset) {
+      setPairValues(`volume`, preset.vol);
+      setPairValues(`distance`, preset.dist);
+      setPairValues(`time`, preset.time);
+      setPairValues(`trips`, preset.trips);
+      setPairValues(`capacity`, preset.cap);
+      setPairValues(`reference`, preset.ref);
+      const nameIn = document.getElementById(`variant-name-input`);
+      if (nameIn) nameIn.value = preset.name;
+      updateCalculatorResults();
+    }
+
+    function setPairValues(key, val) {
+      const s = document.getElementById(`slider-` + key);
+      const n = document.getElementById(`num-` + key);
+      if (s) s.value = val;
+      if (n) n.value = val;
+    }
+
+    // Dedykowane handlery suwak -> pole liczbowe i pole liczbowe -> suwak (bez cofania)
+    function syncFromVolumeSlider(val) { const el = document.getElementById(`num-volume`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromVolumeNumber(val) { const el = document.getElementById(`slider-volume`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromDistanceSlider(val) { const el = document.getElementById(`num-distance`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromDistanceNumber(val) { const el = document.getElementById(`slider-distance`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromTimeSlider(val) { const el = document.getElementById(`num-time`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromTimeNumber(val) { const el = document.getElementById(`slider-time`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromTripsSlider(val) { const el = document.getElementById(`num-trips`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromTripsNumber(val) { const el = document.getElementById(`slider-trips`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromCapacitySlider(val) { const el = document.getElementById(`num-capacity`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromCapacityNumber(val) { const el = document.getElementById(`slider-capacity`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromReferenceSlider(val) { const el = document.getElementById(`num-reference`); if (el) el.value = val; updateCalculatorResults(); }
+    function syncFromReferenceNumber(val) { const el = document.getElementById(`slider-reference`); if (el) el.value = val; updateCalculatorResults(); }
+
+    function readCalculatorInputs() {
+      const vol = Number((document.getElementById(`num-volume`) || {}).value);
+      const dist = Number((document.getElementById(`num-distance`) || {}).value);
+      const timeMin = Number((document.getElementById(`num-time`) || {}).value);
+      const trips = Number((document.getElementById(`num-trips`) || {}).value);
+      const cap = Number((document.getElementById(`num-capacity`) || {}).value);
+      const ref = Number((document.getElementById(`num-reference`) || {}).value);
+      return { vol: vol, dist: dist, timeMin: timeMin, trips: trips, cap: cap, ref: ref };
+    }
+
+    function computeMetrics(inputs) {
+      const work = inputs.vol * inputs.dist;
+      const vehWork = inputs.trips * inputs.dist;
+      const offeredCapacityWork = inputs.trips * inputs.cap * inputs.dist;
+      const utilization = offeredCapacityWork > 0 ? (work / offeredCapacityWork) * 100 : 0;
+      const speedKmh = inputs.timeMin > 0 ? inputs.dist / (inputs.timeMin / 60) : 0;
+
+      let relPrimary = 0;
+      let relSecondary = 0;
+      if (calcMode === `passenger`) {
+        const pop = inputs.ref * 1000;
+        relPrimary = pop > 0 ? inputs.vol / pop : 0;
+        relSecondary = pop > 0 ? work / pop : 0;
+      } else {
+        relPrimary = inputs.ref > 0 ? work / inputs.ref : 0; // tkm / mln PLN PKB
+        relSecondary = inputs.ref > 0 ? inputs.vol / inputs.ref : 0; // t / mln PLN PKB
+      }
+
+      return {
+        work: work,
+        vehWork: vehWork,
+        utilization: utilization,
+        speedKmh: speedKmh,
+        relPrimary: relPrimary,
+        relSecondary: relSecondary
+      };
+    }
+
+    function updateCalculatorResults() {
+      const inp = readCalculatorInputs();
+      const errEl = document.getElementById(`calc-error-msg`);
+      if (inp.vol <= 0 || inp.dist <= 0 || inp.timeMin <= 0 || inp.trips <= 0 || inp.cap <= 0 || inp.ref <= 0) {
+        if (errEl) errEl.textContent = `Wszystkie wielkości wejściowe muszą być większe od zera (unikaj dzielenia przez zero w obliczeniach prędkości i wskaźników względnych).`;
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+
+      const m = computeMetrics(inp);
+
+      const rLblWork = document.getElementById(`res-lbl-work`);
+      const rValWork = document.getElementById(`res-val-work`);
+      const rUnitWork = document.getElementById(`res-unit-work`);
+      const rLblRel = document.getElementById(`res-lbl-rel`);
+      const rValRel = document.getElementById(`res-val-rel`);
+      const rUnitRel = document.getElementById(`res-unit-rel`);
+      const rValVeh = document.getElementById(`res-val-veh`);
+      const rUnitVeh = document.getElementById(`res-unit-veh`);
+      const rLblUtil = document.getElementById(`res-lbl-util`);
+      const rValUtil = document.getElementById(`res-val-util`);
+      const rUnitUtil = document.getElementById(`res-unit-util`);
+      const fBox = document.getElementById(`calc-formula-live`);
+
+      if (rValWork) rValWork.textContent = Math.round(m.work).toLocaleString(`pl-PL`);
+      if (rValVeh) rValVeh.textContent = Math.round(m.vehWork).toLocaleString(`pl-PL`);
+      if (rValUtil) rValUtil.textContent = m.utilization.toFixed(1).replace(`.`, `,`) + `%`;
+      if (rUnitUtil) rUnitUtil.textContent = `Prędkość: ` + m.speedKmh.toFixed(1).replace(`.`, `,`) + ` km/h`;
+
+      if (calcMode === `passenger`) {
+        if (rLblWork) rLblWork.innerHTML = `Praca przewozowa W<sub>p</sub>`;
+        if (rUnitWork) rUnitWork.textContent = `paskm (pasażerokilometrów)`;
+        if (rLblRel) rLblRel.textContent = `Wskaźnik mobilności w badanej relacji`;
+        if (rValRel) rValRel.textContent = m.relPrimary.toFixed(3).replace(`.`, `,`);
+        if (rUnitRel) rUnitRel.textContent = `podróży / mieszk. (` + m.relSecondary.toFixed(2).replace(`.`, `,`) + ` paskm/os.)`;
+        if (rUnitVeh) rUnitVeh.textContent = `wozokm / pockm`;
+        if (rLblUtil) rLblUtil.textContent = `Napełnienie taboru i prędkość`;
+
+        if (fBox) {
+          fBox.innerHTML =
+            `<div><span class="formula-var">W</span><sub>p</sub> = <span class="formula-var">P</span> · <span class="formula-var">L</span> = ` +
+            inp.vol.toLocaleString(`pl-PL`) + ` os. · ` + inp.dist.toFixed(1).replace(`.`, `,`) + ` km = <strong>` +
+            Math.round(m.work).toLocaleString(`pl-PL`) + ` paskm</strong></div>` +
+            `<div style="margin-top: var(--space-xs);"><span class="formula-var">V</span><sub>k</sub> = <span class="formula-frac"><span>` +
+            inp.dist.toFixed(1).replace(`.`, `,`) + ` km</span><span>(` + inp.timeMin + ` / 60) h</span></span> = <strong>` +
+            m.speedKmh.toFixed(1).replace(`.`, `,`) + ` km/h</strong> &nbsp;|&nbsp; <span class="formula-var">R</span><sub>m</sub> = ` +
+            m.relPrimary.toFixed(3).replace(`.`, `,`) + ` podróży/mieszk.</div>`;
+        }
+      } else {
+        if (rLblWork) rLblWork.innerHTML = `Praca przewozowa W<sub>t</sub>`;
+        if (rUnitWork) rUnitWork.textContent = `tkm (tonokilometrów)`;
+        if (rLblRel) rLblRel.textContent = `Transportochłonność względem PKB`;
+        if (rValRel) rValRel.textContent = Math.round(m.relPrimary).toLocaleString(`pl-PL`);
+        if (rUnitRel) rUnitRel.textContent = `tkm / mln PLN PKB (` + m.relSecondary.toFixed(1).replace(`.`, `,`) + ` t / mln PLN)`;
+        if (rUnitVeh) rUnitVeh.textContent = `pojazdokm / pockm`;
+        if (rLblUtil) rLblUtil.textContent = `Wykorzystanie ładowności i prędkość`;
+
+        if (fBox) {
+          fBox.innerHTML =
+            `<div><span class="formula-var">W</span><sub>t</sub> = <span class="formula-var">Q</span> · <span class="formula-var">L</span> = ` +
+            inp.vol.toLocaleString(`pl-PL`) + ` t · ` + inp.dist.toFixed(1).replace(`.`, `,`) + ` km = <strong>` +
+            Math.round(m.work).toLocaleString(`pl-PL`) + ` tkm</strong></div>` +
+            `<div style="margin-top: var(--space-xs);"><span class="formula-var">T</span><sub>PKB</sub> = <span class="formula-frac"><span>` +
+            Math.round(m.work).toLocaleString(`pl-PL`) + ` tkm</span><span>` + inp.ref.toLocaleString(`pl-PL`) + ` mln PLN</span></span> = <strong>` +
+            Math.round(m.relPrimary).toLocaleString(`pl-PL`) + ` tkm / mln PLN</strong> &nbsp;|&nbsp; <span class="formula-var">V</span> = ` +
+            m.speedKmh.toFixed(1).replace(`.`, `,`) + ` km/h</div>`;
+        }
+      }
+
+      if (isStateReady) persistAppState();
+    }
+
+    // Zapisywanie, usuwanie i porównanie wariantów
+    async function saveCurrentVariant() {
+      const inp = readCalculatorInputs();
+      if (inp.vol <= 0 || inp.dist <= 0 || inp.timeMin <= 0 || inp.trips <= 0 || inp.cap <= 0 || inp.ref <= 0) return;
+      const m = computeMetrics(inp);
+      const nameInput = document.getElementById(`variant-name-input`);
+      const statusEl = document.getElementById(`variant-status-msg`);
+      const rawName = (nameInput ? nameInput.value : ``).trim();
+      const label = rawName.length > 0 ? rawName : (calcMode === `passenger` ? `Wariant pasażerski` : `Wariant towarowy`);
+
+      savedVariants.push({
+        id: `var-` + Date.now(),
+        name: label,
+        mode: calcMode,
+        vol: inp.vol,
+        dist: inp.dist,
+        work: Math.round(m.work),
+        utilization: Number(m.utilization.toFixed(1)),
+        speedKmh: Number(m.speedKmh.toFixed(1))
+      });
+
+      if (statusEl) statusEl.textContent = `Zapisano wariant „` + label + `” w tabeli porównawczej.`;
+      renderVariantsList();
+      await persistAppState();
+    }
+
+    async function removeVariant(index) {
+      savedVariants.splice(index, 1);
+      renderVariantsList();
+      await persistAppState();
+    }
+
+    async function resetVariantsSafe(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        btn.textContent = `Kliknij ponownie, aby wyczyścić`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-arm`);
+      btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Wyczyść listę`;
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+
+      savedVariants = [];
+      const statusEl = document.getElementById(`variant-status-msg`);
+      if (statusEl) statusEl.textContent = `Lista wariantów została wyczyszczona.`;
+      renderVariantsList();
+      await persistAppState();
+    }
+
+    async function loadSampleComparison() {
+      savedVariants = [
+        { id: `smp-1`, name: `Tramwaj miejski (szczyt)`, mode: `passenger`, vol: 24000, dist: 8.5, work: 204000, utilization: 60.6, speedKmh: 21.3 },
+        { id: `smp-2`, name: `Kolej aglomeracyjna`, mode: `passenger`, vol: 38000, dist: 26, work: 988000, utilization: 76.8, speedKmh: 48.8 },
+        { id: `smp-3`, name: `Pociąg towarowy (masowy)`, mode: `freight`, vol: 12500, dist: 410, work: 5125000, utilization: 86.8, speedKmh: 51.3 },
+        { id: `smp-4`, name: `Ciąg drogowy (ładunki)`, mode: `freight`, vol: 3200, dist: 280, work: 896000, utilization: 92.0, speedKmh: 62.2 }
+      ];
+      renderVariantsList();
+      await persistAppState();
+    }
+
+    function renderVariantsList() {
+      const emptyEl = document.getElementById(`variants-empty-state`);
+      const popEl = document.getElementById(`variants-populated-state`);
+      const tbody = document.getElementById(`variants-table-body`);
+      if (!emptyEl || !popEl || !tbody) return;
+
+      if (savedVariants.length === 0) {
+        emptyEl.style.display = `block`;
+        popEl.style.display = `none`;
+        return;
+      }
+
+      emptyEl.style.display = `none`;
+      popEl.style.display = `grid`;
+      tbody.innerHTML = ``;
+
+      savedVariants.forEach(function (v, idx) {
+        const tr = document.createElement(`tr`);
+        const unitVol = v.mode === `passenger` ? `os.` : `t`;
+        const unitWork = v.mode === `passenger` ? `paskm` : `tkm`;
+        const modeBadge = v.mode === `passenger`
+          ? `<span class="badge">Pasażerski</span>`
+          : `<span class="badge badge-brass">Towarowy</span>`;
+
+        tr.innerHTML =
+          `<td><strong>` + escapeHtml(v.name) + `</strong></td>` +
+          `<td>` + modeBadge + `</td>` +
+          `<td class="num-col">` + v.vol.toLocaleString(`pl-PL`) + ` ` + unitVol + `</td>` +
+          `<td class="num-col">` + v.dist.toFixed(1).replace(`.`, `,`) + ` km</td>` +
+          `<td class="num-col"><strong>` + v.work.toLocaleString(`pl-PL`) + `</strong> ` + unitWork + `</td>` +
+          `<td class="num-col">` + v.utilization.toFixed(1).replace(`.`, `,`) + `%</td>` +
+          `<td class="num-col"><button type="button" class="btn-secondary" style="min-height:36px;padding:4px 10px;" onclick="removeVariant(` + idx + `)">Usuń</button></td>`;
+        tbody.appendChild(tr);
+      });
+
+      renderVariantsChart();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderVariantsChart() {
+      const canvas = document.getElementById(`variants-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = savedVariants.map(function (v) { return v.name; });
+      const dataValues = savedVariants.map(function (v) { return v.work; });
+      const colors = savedVariants.map(function (v) {
+        return v.mode === `passenger` ? PALETTE.data2 : PALETTE.data1;
+      });
+
+      if (!variantsChartInstance) {
+        variantsChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: labels,
+            datasets: [{
+              label: `Praca przewozowa [paskm / tkm]`,
+              data: dataValues,
+              backgroundColor: colors,
+              borderRadius: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: PALETTE.surface,
+                titleColor: PALETTE.text,
+                bodyColor: PALETTE.text,
+                borderColor: PALETTE.outline,
+                borderWidth: 1,
+                callbacks: {
+                  label: function (ctx) {
+                    const item = savedVariants[ctx.dataIndex];
+                    const unit = item && item.mode === `passenger` ? `paskm` : `tkm`;
+                    return `Praca przewozowa: ` + ctx.parsed.y.toLocaleString(`pl-PL`) + ` ` + unit;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: PALETTE.outline },
+                ticks: {
+                  color: PALETTE.textMuted,
+                  font: { family: `JetBrains Mono`, size: 11 }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: {
+                  color: PALETTE.text,
+                  font: { family: `Plus Jakarta Sans`, size: 11 }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        variantsChartInstance.data.labels = labels;
+        variantsChartInstance.data.datasets[0].data = dataValues;
+        variantsChartInstance.data.datasets[0].backgroundColor = colors;
+        variantsChartInstance.update();
+      }
+    }
+
+    function exportVariantsCsv() {
+      const statusEl = document.getElementById(`variant-status-msg`);
+      if (savedVariants.length === 0) {
+        if (statusEl) statusEl.textContent = `Brak zapisanych wariantów do wyeksportowania.`;
+        return;
+      }
+      const header = `Wariant;Tryb;Wolumen;Odleglosc_km;Praca_przewozowa;Wykorzystanie_pct;Predkosc_kmh`;
+      const rows = savedVariants.map(function (v) {
+        return [
+          `"` + v.name.replace(/"/g, `""`) + `"`,
+          v.mode === `passenger` ? `Pasazerski` : `Towarowy`,
+          v.vol,
+          v.dist,
+          v.work,
+          v.utilization,
+          v.speedKmh
+        ].join(`;`);
+      });
+      const csv = [header].concat(rows).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `praca_przewozowa_warianty.csv`
+        });
+        if (statusEl) statusEl.textContent = `Wyeksportowano zestawienie wariantów do pliku CSV.`;
+      } else {
+        const blob = new Blob([csv], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `praca_przewozowa_warianty.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Pobrano zestawienie wariantów w formacie CSV.`;
+      }
+    }
+
+    // =========================================================================
+    // 7. TRWAŁOŚĆ STANU (window.notebookAppApi) ORAZ INICJALIZACJA
+    // =========================================================================
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          calcMode: calcMode,
+          inputs: readCalculatorInputs(),
+          savedVariants: savedVariants
+        });
+      } catch (err) {
+        // Ignorujemy błędy zapisu w podglądzie lokalnym
+      }
+    }
+
+    async function restoreAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const state = await window.notebookAppApi.getAppState();
+        if (state && typeof state === `object`) {
+          if (state.calcMode === `freight` || state.calcMode === `passenger`) {
+            calcMode = state.calcMode;
+            const btnPass = document.getElementById(`calc-mode-passenger`);
+            const btnFreight = document.getElementById(`calc-mode-freight`);
+            if (btnPass && btnFreight) {
+              btnPass.className = calcMode === `passenger` ? `btn-primary` : `btn-secondary`;
+              btnFreight.className = calcMode === `freight` ? `btn-primary` : `btn-secondary`;
+            }
+            updateModeLabels();
+            renderCalcPresets();
+          }
+          if (state.inputs) {
+            if (state.inputs.vol) setPairValues(`volume`, state.inputs.vol);
+            if (state.inputs.dist) setPairValues(`distance`, state.inputs.dist);
+            if (state.inputs.timeMin) setPairValues(`time`, state.inputs.timeMin);
+            if (state.inputs.trips) setPairValues(`trips`, state.inputs.trips);
+            if (state.inputs.cap) setPairValues(`capacity`, state.inputs.cap);
+            if (state.inputs.ref) setPairValues(`reference`, state.inputs.ref);
+          }
+          if (Array.isArray(state.savedVariants)) {
+            savedVariants = state.savedVariants;
+          }
+        }
+      } catch (err) {
+        // Brak zapisanego stanu — korzystamy z domyślnego
+      }
+    }
+
+    function initScrollReveals() {
+      const blocks = document.querySelectorAll(`.reveal-block`);
+      if (!(`IntersectionObserver` in window)) {
+        blocks.forEach(function (b) { b.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      blocks.forEach(function (b) { obs.observe(b); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+      initScrollReveals();
+
+      // Inicjalizacja wizualizacji 1–4
+      renderNetworkDiagram();
+      updateDemandConversion(30);
+      updateMotivationChart(15);
+      updateModalSimulation();
+
+      // Domyślny stan kalkulatora
+      updateModeLabels();
+      renderCalcPresets();
+      savedVariants = [
+        { id: `init-1`, name: `Linia tramwajowa (szczyt)`, mode: `passenger`, vol: 24000, dist: 8.5, work: 204000, utilization: 60.6, speedKmh: 21.3 },
+        { id: `init-2`, name: `Kolej aglomeracyjna`, mode: `passenger`, vol: 38000, dist: 26, work: 988000, utilization: 76.8, speedKmh: 48.8 }
+      ];
+
+      await restoreAppState();
+      isStateReady = true;
+      updateCalculatorResults();
+      renderVariantsList();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

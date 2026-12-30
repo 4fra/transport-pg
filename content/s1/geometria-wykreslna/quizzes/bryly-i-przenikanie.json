@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Bryły i przenikanie powierzchni — quiz kontrolny",
+  "topic": "bryly-i-przenikanie",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "W geometrii wykreślnej pojęcie wierzchołka niewłaściwego ($W^\\infty$) stosuje się m.in. w odniesieniu do graniastosłupów. Co dokładnie oznacza wykonanie konstrukcji płaszczyzny pomocniczej przechodzącej przez zadany punkt oraz wierzchołek niewłaściwy graniastosłupa?",
+      "options": [
+        "Poprowadzenie płaszczyzny równolegle do krawędzi bocznych graniastosłupa.",
+        "Poprowadzenie płaszczyzny prostopadle do płaszczyzny podstawy graniastosłupa.",
+        "Skonstruowanie płaszczyzny przechodzącej przez środek ciężkości bryły i punkt podparcia.",
+        "Wyznaczenie płaszczyzny stykającej się z krawędzią podstawy wyłącznie w jej punktach skrajnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wierzchołek niewłaściwy reprezentuje punkt w nieskończoności, w którym przecinają się proste równoległe, zatem przejście przez ten wierzchołek geometrycznie oznacza zachowanie równoległości do krawędzi bocznych."
+    },
+    {
+      "id": "q2",
+      "prompt": "Przy kontroli poprawności wyznaczonego przekroju wielościanu płaszczyzną wykorzystuje się odwzorowania geometryczne. Które ze stwierdzeń prawidłowo określa zastosowanie kolineacji środkowej oraz powinowactwa osiowego w zależności od typu wielościanu?",
+      "options": [
+        "Kolineacja środkowa dotyczy przekrojów ostrosłupów, natomiast powinowactwo osiowe stosuje się w przypadku graniastosłupów.",
+        "Powinowactwo osiowe opisuje przekroje ostrosłupów, podczas gdy kolineacja środkowa dotyczy wyłącznie walców i stożków.",
+        "Kolineacja środkowa wymaga, aby wszystkie proste odpowiadające sobie były wzajemnie równoległe w przestrzeni.",
+        "Powinowactwo osiowe odnosi się do brył z wierzchołkiem właściwym, a kolineacja do brył z wierzchołkiem niewłaściwym."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ostrosłup posiada wierzchołek właściwy stanowiący środek kolineacji, natomiast graniastosłup ma krawędzie równoległe (wierzchołek w nieskończoności), co redukuje kolineację do powinowactwa osiowego."
+    },
+    {
+      "id": "q3",
+      "prompt": "Podczas wyznaczania przenikania dwóch wielościanów tworzy się siatkę znaków (rozwinięcie ścian). W jakim miejscu należy dokonać rozcięcia wielościanu przy budowaniu tej siatki, aby uzyskać poprawną i spójną pętlę połączeń?",
+      "options": [
+        "Wzdłuż krawędzi, która nie bierze udziału w przenikaniu (nie posiada punktów wbicia ani wybicia).",
+        "Wzdłuż krawędzi o największym kącie nachylenia do rzutni poziomej $\\pi_1$.",
+        "Przez wierzchołek o największym stężeniu punktów przekroju z płaszczyzną pomocniczą.",
+        "Wzdłuż dowolnej krawędzi podstawy leżącej bezpośrednio na osi rzutów $x_{12}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozcięcie wzdłuż krawędzi wolnej od punktów przenikania gwarantuje, że powstały wielobok przenikania nie zostanie przecięty na siatce i zamknie się w spójną pętlę."
+    },
+    {
+      "id": "q4",
+      "prompt": "Na siatce znaków służącej do wyznaczania widoczności przenikania wielościanów ściany oznacza się symbolami $+$ (ściana widoczna) oraz $-$ (ściana niewidoczna). Kiedy dany odcinek linii przenikania łączący dwa punkty jest widoczny w danym rzucie?",
+      "options": [
+        "Tylko wtedy, gdy obie ściany przenikających się brył, na których leży ten odcinek, są widoczne ($+$).",
+        "Gdy przynajmniej jedna z przenikających się ścian w danym obszarze posiada znak $+$.",
+        "Gdy odcinek ten łączy punkty przebicia leżące wyłącznie na krawędziach bocznych.",
+        "Wtedy, gdy ściana pierwszej bryły ma znak $+$, a ściana drugiej bryły ma znak $-$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Odcinek linii przenikania należy jednocześnie do ścian obu brył; jeśli choć jedna ze ścian jest zasłonięta ($-$), zasłania ona również leżącą na niej linię."
+    },
+    {
+      "id": "q5",
+      "prompt": "W dwurzutowym układzie Monge'a ocenia się widoczność krawędzi na rzucie pionowym (rzutnia $\\pi_2$). Na podstawie położenia rzutów na rzutni poziomej ($\\pi_1$), które elementy bryły będą widoczne na rzucie $\\pi_2$?",
+      "options": [
+        "Te punkty i ściany, których rzuty na rzutni $\\pi_1$ leżą dalej od osi $x_{12}$ (bliżej obserwatora).",
+        "Te punkty, których rzuty na rzutni $\\pi_1$ znajdują się najbliżej osi $x_{12}$.",
+        "Wyłącznie elementy leżące na płaszczyźnie symetrii przechodzącej przez oś $x_{12}$.",
+        "Wszystkie ściany, których rzut na rzutnię $\\pi_1$ ma najmniejsze pole powierzchni."
+      ],
+      "correctIndex": 0,
+      "explanation": "Patrząc na rzut poziomy $\\pi_1$ z dołu kartki w kierunku osi $x_{12}$, elementy położone dalej od osi $x_{12}$ znajdują się z przodu bryły, więc są widoczne na rzucie pionowym $\\pi_2$."
+    },
+    {
+      "id": "q6",
+      "prompt": "W metodzie transformacji rzutni sprowadza się płaszczyznę tnącą do położenia rzutującego poprzez wprowadzenie nowej osi rzutów $x_{13}$. W jaki sposób wyznacza się odległość rzutu punktu (np. $W'''$) od nowej osi $x_{13}$ na rzutni $\\pi_3$?",
+      "options": [
+        "Odmierza się wysokość punktu (odległość od osi $x_{12}$) z rzutu pionowego $\\pi_2$ i odkłada od osi $x_{13}$.",
+        "Odmierza się odległość punktu od osi $x_{12}$ na rzucie poziomym $\\pi_1$ i przenosi prostopadle do $x_{12}$.",
+        "Odkłada się stałą wartość modułu jednostkowego $j=0{,}5\\text{ cm}$ niezależnie od położenia punktu.",
+        "Mierzy się odległość punktu od wierzchołka ostrosłupa w rzucie poziomym i odkłada równolegle do $x_{13}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Trzeci rzut zachowuje rzędne wysokościowe z rzutu drugiego ($\\pi_2$), ponieważ rzutnia $\\pi_3$ jest prostopadła do rzutni $\\pi_1$."
+    },
+    {
+      "id": "q7",
+      "prompt": "Wyznaczając punkty przebicia ostrosłupa prostą skośną w położeniu ogólnym, wprowadza się pomocniczą płaszczyznę tnącą. Jakimi właściwościami powinna odznaczać się ta płaszczyzna, aby konstrukcja przekroju była możliwie najprostsza?",
+      "options": [
+        "Powinna przechodzić przez daną prostą oraz przez wierzchołek właściwy ostrosłupa.",
+        "Powinna być bezwzględnie prostopadła do osi rzutów $x_{12}$.",
+        "Musi być równoległa do krawędzi podstawy ostrosłupa i nie może przecinać jego wnętrza.",
+        "Powinna przechodzić przez środek ciężkości podstawy ostrosłupa i być równoległa do rzutni $\\pi_2$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Płaszczyzna przechodząca przez wierzchołek ostrosłupa ucina go wzdłuż trójkąta, co redukuje wyznaczenie przekroju do prostych linii łączących wierzchołek z podstawą."
+    },
+    {
+      "id": "q8",
+      "prompt": "W procesie wyznaczania przekroju wielościanu płaszczyzną tnącą $\\varepsilon$, proste zawierające boki podstawy leżące na płaszczyźnie $\\alpha$ oraz odpowiadające im proste przekroju leżące na $\\varepsilon$ przecinają się w punktach wspólnych. Gdzie leżą te punkty?",
+      "options": [
+        "Na osi kolineacji (lub powinowactwa), będącej krawędzią przenikania płaszczyzn $\\alpha$ i $\\varepsilon$.",
+        "Bezpośrednio na osi rzutów $x_{12}$ dla każdego rzutu bryły.",
+        "W rzucie wierzchołka właściwego ostrosłupa na rzutnię poziomach $\\pi_1$.",
+        "Na prostej prostopadłej do linii spadu przechodzącej przez spodek wysokości."
+      ],
+      "correctIndex": 0,
+      "explanation": "Krawędź części wspólnej płaszczyzny podstawy i płaszczyzny tnącej stanowi oś odwzorowania, na której muszą przecinać się wszystkie pary prostych odpowiadających sobie."
+    },
+    {
+      "id": "q9",
+      "prompt": "Płaszczyzna poziomo-rzutująca to płaszczyzna prostopadła do rzutni poziomej $\\pi_1$. Jak przedstawia się obraz takiej płaszczyzny na rzutniach $\\pi_1$ oraz $\\pi_2$ w rzutach Monge'a?",
+      "options": [
+        "Na rzutni $\\pi_1$ jej rzutem jest linia prosta (ślad), a na rzutni $\\pi_2$ rzut pokrywa całą powierzchnię rzutni.",
+        "Na rzutni $\\pi_2$ jej rzutem jest linia prosta, natomiast na rzutni $\\pi_1$ pokrywa całą powierzchnię.",
+        "Na obu rzutniach rzuty mają postać prostych równoległych do osi $x_{12}$.",
+        "Na rzutni $\\pi_1$ rzutem jest pojedynczy punkt, a na $\\pi_2$ linia nachylona pod kątem $45^\\circ$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wszystkie punkty płaszczyzny prostopadłej do $\\pi_1$ rzutują się na nią w postaci jednej prostej, natomiast na $\\pi_2$ rzutuje się ona jako pełny obszar dwuwymiarowy bez widocznej prostej-śladu."
+    },
+    {
+      "id": "q10",
+      "prompt": "Zgodnie ze standardami i wytycznymi graficznymi tworzenia dokumentacji w geometrii wykreślnej, które zestawienie prawidłowo określa rodzaj i grubość linii dla elementów konstrukcyjnych oraz niewidocznych krawędzi wynikowych?",
+      "options": [
+        "Linie odnoszące i konstrukcyjne – linia ciągła cienka ($0{,}1\\text{ mm}$); niewidoczne linie wynikowe – linia kreskowa ($0{,}4\\text{ mm}$).",
+        "Linie odnoszące – linia kreskowa cienka; niewidoczne krawędzie wynikowe – linia ciągła gruba ($0{,}8\\text{ mm}$).",
+        "Linie odnoszące i niewidoczne krawędzie – linia punktowa ($0{,}2\\text{ mm}$).",
+        "Niewidoczne krawędzie wynikowe – linia ciągła cienka; linie odnoszące – linia przerywana z kropką."
+      ],
+      "correctIndex": 0,
+      "explanation": "Linie pomocnicze wykonuje się ciągłą linią cienką ($0{,}1\\text{ mm}$), natomiast linie niewidoczne stanowiące wynik konstrukcji rysuje się linią kreskową o średniej grubości ($0{,}4\\text{ mm}$)."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "name": "Podstawy Systemów Transportowych",
+  "children": [
+    {
+      "name": "Wykłady i Teoria",
+      "children": [
+        {
+          "name": "Definicje i Istota Transportu",
+          "children": [
+            {
+              "name": "Transport vs Komunikacja"
+            },
+            {
+              "name": "Infrastruktura techniczno-ekonomiczna i społeczna"
+            },
+            {
+              "name": "Praca przewozowa (pas-km, ton-km)"
+            },
+            {
+              "name": "Praca eksploatacyjna (wozokilometry)"
+            }
+          ]
+        },
+        {
+          "name": "Ujęcia i Klasyfikacje",
+          "children": [
+            {
+              "name": "Ujęcia: Morfologiczne, Funkcjonalne, Behawioralne"
+            },
+            {
+              "name": "Podział gałęziowy: Lądowy, Wodny, Powietrzny"
+            },
+            {
+              "name": "Zasięg: Lokalny, Regionalny, Krajowy, Międzynarodowy"
+            }
+          ]
+        },
+        {
+          "name": "Sieć Transportowa",
+          "children": [
+            {
+              "name": "Elementy: Węzły, Połączenia, Zapotrzebowanie, Przepływ, Lokalizacje"
+            },
+            {
+              "name": "Kształty sieci: Liniowy, Rusztowy, Promienisty, Heksagonalny"
+            },
+            {
+              "name": "Strefowanie: Strefa A (Centrum), Strefa B (Przejściowa), Strefa C (Zewnętrzna)"
+            }
+          ]
+        },
+        {
+          "name": "Inżynieria Ruchu i Sterowanie",
+          "children": [
+            {
+              "name": "Parametry ruchu: Natężenie, Prędkość, Gęstość"
+            },
+            {
+              "name": "Wykres fundamentalny i zjawisko wstecznej fali"
+            },
+            {
+              "name": "Typy skrzyżowań: Zwykłe, Skanalizowane, Ronda (Turbinowe)"
+            },
+            {
+              "name": "Sygnalizacja świetlna i systemy ITS (np. TRISTAR)"
+            }
+          ]
+        },
+        {
+          "name": "Ocena i Efektywność Transportu",
+          "children": [
+            {
+              "name": "Kryteria: Czas, Odległość, Dostępność, Bezpieczeństwo (Wizja Zero)"
+            },
+            {
+              "name": "Wskaźniki: Transportochłonność, Wskaźnik motoryzacji"
+            },
+            {
+              "name": "Koszty zewnętrzne i środowiskowe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ćwiczenia Projektowe (Projekt nr 1)",
+      "children": [
+        {
+          "name": "Metoda Grawitacyjna",
+          "children": [
+            {
+              "name": "Generacja (Produkcja) i Absorpcja (Atrakcja)"
+            },
+            {
+              "name": "Motywacje podróży (Dom-Praca, Dom-Nauka, etc.)"
+            },
+            {
+              "name": "Współczynnik korekcyjny K i Atrakcja Skorygowana"
+            },
+            {
+              "name": "Opór przestrzeni (Kwadrat odległości L_ij^2)"
+            }
+          ]
+        },
+        {
+          "name": "Proces Bilansowania (Iteracje Furnessa)",
+          "children": [
+            {
+              "name": "Macierz bazowa (Krok 0)"
+            },
+            {
+              "name": "Krok 1: Bilansowanie wierszy (Generacja)"
+            },
+            {
+              "name": "Krok 2: Bilansowanie kolumn (Absorpcja)"
+            },
+            {
+              "name": "Wynikowa zbilansowana macierz podróży"
+            }
+          ]
+        },
+        {
+          "name": "Więźba Podróży",
+          "children": [
+            {
+              "name": "Schemat sieci drogowej (SK4, SK16, SK17)"
+            },
+            {
+              "name": "Rysowanie pasm proporcjonalnych do potoków"
+            },
+            {
+              "name": "Zasada ruchu prawostronnego"
+            }
+          ]
+        },
+        {
+          "name": "Raport i Wymagania Formalne",
+          "children": [
+            {
+              "name": "Format pliku PDF (Nazwa: NrTematu_Nazwisko_Imię)"
+            },
+            {
+              "name": "Platforma eNauczanie"
+            },
+            {
+              "name": "Interpretacja wyników i wnioski"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prezentacje Systemów Transportowych",
+      "children": [
+        {
+          "name": "Zasady i Zaliczenie",
+          "children": [
+            {
+              "name": "Praca w zespołach"
+            },
+            {
+              "name": "Prezentacja ~15 min (0-5 pkt)"
+            },
+            {
+              "name": "Termin oddania: 3 tygodnie od prezentacji"
+            }
+          ]
+        },
+        {
+          "name": "Przykłady Analizowanych Systemów",
+          "children": [
+            {
+              "name": "Shinkansen (Kolej dużych prędkości w Japonii)"
+            },
+            {
+              "name": "Metro w Kopenhadze (System zautomatyzowany)"
+            },
+            {
+              "name": "System Oyster w Londynie (Bilety i płatności)"
+            },
+            {
+              "name": "CargoBeamer (Transport intermodalny)"
+            },
+            {
+              "name": "Kolej aglomeracyjna RER (Paryż)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

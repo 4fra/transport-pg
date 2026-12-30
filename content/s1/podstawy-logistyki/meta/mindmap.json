@@ -1,0 +1,200 @@
+{
+  "name": "Podstawy Logistyki i Decyzje Logistyczne",
+  "children": [
+    {
+      "name": "Metody Analizy Zapasów",
+      "children": [
+        {
+          "name": "Klasyfikacja ABC (Wartość)",
+          "children": [
+            {
+              "name": "Kryterium: Wartość sprzedaży (Obrót)"
+            },
+            {
+              "name": "Grupa A: Wysoka wartość (do 80% narastająco)"
+            },
+            {
+              "name": "Grupa B: Średnia wartość (80%-95% narastająco)"
+            },
+            {
+              "name": "Grupa C: Niska wartość (95%-100% narastająco)"
+            },
+            {
+              "name": "Kroki w Excelu: SUMA, Wartość=Cena*Ilość, Sortowanie malejące, Udział %, Suma narastająca %"
+            }
+          ]
+        },
+        {
+          "name": "Klasyfikacja XYZ (Regularność)",
+          "children": [
+            {
+              "name": "Kryterium: Regularność popytu i przewidywalność"
+            },
+            {
+              "name": "Współczynnik zmienności (Xz): Średnia i Odchylenie standardowe"
+            },
+            {
+              "name": "Grupa X: Stały popyt, wysoka przewidywalność"
+            },
+            {
+              "name": "Grupa Y: Popyt sezonowy / zmienny"
+            },
+            {
+              "name": "Grupa Z: Popyt nieregularny, losowy"
+            }
+          ]
+        },
+        {
+          "name": "Macierz Połączona (ABC-XYZ)",
+          "children": [
+            {
+              "name": "Grupa AX: Kluczowe produkty, stała sprzedaż, mały zapas bezpieczeństwa"
+            },
+            {
+              "name": "Grupy AY/AZ: Wysoka wartość, ryzyko braku stanów, wymagane dokładne prognozy"
+            },
+            {
+              "name": "Grupa CZ: Niska wartość, nieregularny popyt, zamawianie pod klienta"
+            },
+            {
+              "name": "Narzędzia: Tabela przestawna, COUNTIFS, SUMIFS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Logistyka Zaopatrzenia i Planowanie (MRP/EWZ)",
+      "children": [
+        {
+          "name": "Planowanie Potrzeb Materiałowych (MRP)",
+          "children": [
+            {
+              "name": "Zasada: Planowanie wsteczne od daty wyrobu gotowego"
+            },
+            {
+              "name": "Struktura: Lista materiałowa (BOM) i Drzewo struktury produktu"
+            },
+            {
+              "name": "Pojęcia: Zapotrzebowanie brutto (ZB) i Zapotrzebowanie netto (ZN)"
+            },
+            {
+              "name": "Wzór ZN: ZNt = ZBt - EIt-1 - SRt"
+            }
+          ]
+        },
+        {
+          "name": "Ekonomiczna Wielkość Zamówienia (EWZ / EOQ)",
+          "children": [
+            {
+              "name": "Cel: Minimalizacja łącznego kosztu utrzymania zapasów i zamawiania"
+            },
+            {
+              "name": "Koszt utrzymania: (Q / 2) * H"
+            },
+            {
+              "name": "Koszt zamawiania: (D / Q) * S"
+            },
+            {
+              "name": "Punkt równowagi: (Q/2)H = (D/Q)S"
+            }
+          ]
+        },
+        {
+          "name": "Decyzje Zaopatrzeniowe",
+          "children": [
+            {
+              "name": "Make or Buy: Insourcing vs Outsourcing"
+            },
+            {
+              "name": "Modułowe składanie (np. branża motoryzacyjna, AGD, elektronika)"
+            },
+            {
+              "name": "Wymagania: Jakość, kompletność, terminowość, rytmiczność"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Logistyka Wewnątrzfirmowa i Produkcja",
+      "children": [
+        {
+          "name": "Przepływy Materialne",
+          "children": [
+            {
+              "name": "Dopływ materiałów do magazynów zaopatrzeniowych"
+            },
+            {
+              "name": "Transport wewnętrzny i czynności manipulacyjne"
+            },
+            {
+              "name": "Przepływ na linie produkcyjne i do punktów zbytu"
+            }
+          ]
+        },
+        {
+          "name": "Konstrukcja Systemu i Indywidualizacja",
+          "children": [
+            {
+              "name": "Koncepcja Just-in-Time (JIT): Dostawy na czas, eliminacja zapasów"
+            },
+            {
+              "name": "Współczynnik rozproszenia i drogi transportowe w magazynie"
+            },
+            {
+              "name": "Poziomy indywidualizacji: Produkcja na magazyn vs Projektowanie na zamówienie"
+            }
+          ]
+        },
+        {
+          "name": "Ocena Decyzji i Wydajności",
+          "children": [
+            {
+              "name": "Analiza punktu obojętności kosztów (Koszty stałe vs Koszty zmienne)"
+            },
+            {
+              "name": "Wskaźnik bezbłędnych zamówień: Iloczyn punktualności, kompletności, braku uszkodzeń i fakturowania"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dystrybucja i Logistyka Zwrotna (Reverse Logistics)",
+      "children": [
+        {
+          "name": "Dystrybucja i DRP",
+          "children": [
+            {
+              "name": "Planowanie potrzeb dystrybucyjnych (DRP)"
+            },
+            {
+              "name": "Wybór transportu: Samochodowy (tani, wolniejszy) vs Lotniczy (droższy, szybki)"
+            },
+            {
+              "name": "Koszty zapasu w tranzycie oraz w zakładach"
+            }
+          ]
+        },
+        {
+          "name": "Logistyka Zwrotna",
+          "children": [
+            {
+              "name": "Definicja: Przepływ od miejsca konsumpcji do pochodzenia"
+            },
+            {
+              "name": "Cele: Odzysk wartości (naprawa, ponowna sprzedaż) lub bezpieczne unieszkodliwienie"
+            },
+            {
+              "name": "Zwroty w E-commerce: Wysoki odsetek zwrotów, opłaty za zwrot kurierski"
+            },
+            {
+              "name": "Opakowania zwrotne: Wynajem z puli, kaucja, wymiana palet (np. EPAL)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

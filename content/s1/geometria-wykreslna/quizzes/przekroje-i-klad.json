@@ -1,79 +1,127 @@
 {
   "schemaVersion": 1,
-  "title": "Geometria wykreślna — quiz kontrolny",
+  "title": "Przekroje, przebicia i kład — quiz kontrolny",
   "topic": "przekroje-i-klad",
   "questions": [
     {
       "id": "q1",
-      "prompt": "In Monge's two-view orthographic projection system with ground line $x_{12}$, consider a solid with vertices $P$ and $Q$. Their horizontal projections on $\\pi_1$ are $P'$ and $Q'$, where $P'$ is located further away from the ground line $x_{12}$ toward the bottom of the drawing sheet than $Q'$. When analyzing edge visibility in the vertical projection view ($\\pi_2$), how are $P$ and $Q$ positioned relative to the observer?",
+      "prompt": "Jaką linią, zgodnie z wytycznymi graficznymi obowiązującymi w geometrii wykreślnej, należy kreślić linie odnoszące oraz linie konstrukcyjne?",
       "options": [
-        "$P$ is closer to the observer than $Q$, making features originating from $P$ visible in $\\pi_2$.",
-        "$Q$ is closer to the observer than $P$, making features originating from $Q$ visible in $\\pi_2$.",
-        "$P$ is higher in elevation than $Q$, ensuring it is visible in $\\pi_2$ regardless of distance from $x_{12}$.",
-        "Both $P$ and $Q$ are equally visible in $\\pi_2$ because horizontal position on $\\pi_1$ determines vertical visibility."
+        "Linią ciągłą cienką o grubości $0{,}1\\text{ mm}$.",
+        "Linią przerywaną (kreskową) o grubości $0{,}4\\text{ mm}$.",
+        "Linią punktową o grubości $0{,}2\\text{ mm}$.",
+        "Linią ciągłą grubą o grubości $0{,}8\\text{ mm}$."
       ],
       "correctIndex": 0,
-      "explanation": "In Monge's projections, looking at the vertical plane $\\pi_2$ corresponds to an observer standing at the bottom of the horizontal projection sheet $\\pi_1$ looking toward $x_{12}$; points located further down from $x_{12}$ are closer to the observer."
+      "explanation": "Linie pomocnicze, konstrukcyjne oraz odnoszące wykreśla się subtelną, ciągłą linią cienką, co zapewnia czytelność rysunku i wyraźnie odróżnia je od krawędzi wynikowych."
+    },
+    {
+      "id": "q2",
+      "prompt": "Płaszczyzna tnąca $\\alpha$ jest płaszczyzną poziomo-rzutującą, a jej rzut na rzutnię $\\pi_1$ spłaszcza się do odcinka $\\alpha'$. Na którym rzucie powstanie pełny, niespłaszczony wielokąt przekroju?",
+      "options": [
+        "Na rzucie pionowym $\\pi_2$.",
+        "Na rzucie poziomym $\\pi_1$.",
+        "Wyłącznie po wykonaniu dodatkowego kładu bocznego na rzutnię $\\pi_4$.",
+        "Na rzutni pomocniczej ustawionej równolegle do osi $x_{12}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy płaszczyzna stoi prostopadle do rzutni poziomej $\\pi_1$, jej rzut na $\\pi_1$ redukuje się do linii, wymuszając wyznaczenie rzeczywistego kształtu wielokąta przekroju na rzucie pionowym $\\pi_2$."
     },
     {
       "id": "q3",
-      "prompt": "Which of the following characteristics correctly describe a horizontally projecting plane $\\alpha$ in Monge's two-view orthographic projections?",
+      "prompt": "W jaki sposób na podstawie rzutu poziomego ($\\pi_1$) ustala się widoczność wewnętrznych krawędzi wielościanu na rzucie pionowym ($\\pi_2$)?",
       "options": [
-        "Its horizontal projection $\\alpha'$ collapses into a single straight line on $\\pi_1$.",
-        "Its vertical projection covers the entire projection plane $\\pi_2$, so no single trace line $\\alpha''$ is drawn.",
-        "Any point or line lying within plane $\\alpha$ has its first (horizontal) projection located directly on $\\alpha'$.",
-        "Its vertical projection $\\alpha''$ is always parallel to the ground line $x_{12}$."
+        "Widoczne na $\\pi_2$ są te krawędzie, których punkty w rzucie $\\pi_1$ leżą dalej od osi $x_{12}$ (bliżej obserwatora).",
+        "Widoczne na $\\pi_2$ są krawędzie położone w rzucie $\\pi_1$ najbliżej osi $x_{12}$.",
+        "Wszystkie krawędzie wewnętrzne na rzucie $\\pi_2$ rysuje się zawsze jako niewidoczne linią przerywaną.",
+        "O widoczności na $\\pi_2$ decyduje wyłącznie współrzędna wysokościowa odczytana z rzutu $\\pi_2$."
       ],
       "correctIndex": 0,
-      "explanation": "Because the plane is perpendicular to the horizontal projection plane $\\pi_1$, viewing it from directly above projects its entire surface onto a single straight line."
+      "explanation": "Obserwator patrzący na rzut pionowy znajduje się przed rzutnią $\\pi_1$, więc punkty bardziej oddalone od osi $x_{12}$ w dół arkusza zasłaniają elementy położone bliżej osi."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jaka podstawowa zasada dotyczy wyznaczania widoczności zewnętrznego obrysu (konturu) bryły na dowolnym rzucie?",
+      "options": [
+        "Zewnętrzny kontur bryły jest zawsze w pełni widoczny i rysowany linią ciągłą grubą.",
+        "Zewnętrzny kontur rysuje się linią przerywaną po stronie ścian przechodzących przez tylne wierzchołki.",
+        "Zewnętrzny kontur jest widoczny tylko na rzucie poziomym $\\pi_1$, a na pozostałych rzutach bywa niewidoczny.",
+        "Kontur zewnętrzny należy wykreślać linią punktową o grubości $0{,}2\\text{ mm}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Obrys zewnętrzny stanowi granicę widzialności obiektu w danym kierunku rzutowania, więc żaden jego odcinek nie może być przesłonięty przez wnętrze bryły."
     },
     {
       "id": "q5",
-      "prompt": "In graded projections (rzuty cechowane), what is the geometric relationship between the contour lines (warstwice) of an inclined plane and its line of steepest slope ($l_\\alpha'$)?",
+      "prompt": "W jaki sposób należy wprowadzić nową oś rzutów $x_{13}$ podczas transformacji, aby uzyskać rzeczywistą długość odcinka położonego dowolnie?",
       "options": [
-        "They intersect at right angles ($90^\\circ$) to each other on the projection plane.",
-        "They are parallel to each other across the entire projection plane.",
-        "They intersect at an angle equal to the plane's angle of inclination.",
-        "They coincide with each other along the principal trace of the plane."
+        "Nową oś $x_{13}$ przyjmuje się równolegle do istniejącego rzutu tego odcinka.",
+        "Nową oś $x_{13}$ prowadzi się prostopadle do rzutu tego odcinka.",
+        "Nową oś $x_{13}$ wyznacza się pod kątem $45^\\circ$ do osi $x_{12}$ w dowolnym miejscu.",
+        "Nową oś $x_{13}$ umieszcza się na linii odnoszącej łączącej wierzchołki odcinka."
       ],
       "correctIndex": 0,
-      "explanation": "By definition, the line of steepest slope indicates the maximum ascent direction on a plane, which is always perpendicular to horizontal contour lines."
+      "explanation": "Nowa rzutnia staje się równoległa do odcinka wtedy, gdy oś transformacji biegnie równolegle do jego rzutu, co eliminuje skrót rzutowy."
+    },
+    {
+      "id": "q6",
+      "prompt": "Który ciąg kroków przedstawia poprawną metodę wyznaczania punktu przebicia wielościanu prostą $a$, gdy jego ściany są w położeniu dowolnym?",
+      "options": [
+        "Przez prostą $a$ prowadzi się pomocniczą płaszczyznę rzutującą, wyznacza krawędź tej płaszczyzny ze ścianami wielościanu, a punkt przecięcia tej krawędzi z prostą $a$ daje punkt przebicia.",
+        "Prostą $a$ obraca się wokół osi $x_{12}$ do momentu, aż przecina wierzchołek podstawy wielościanu.",
+        "Łączy się punkty końcowe prostej $a$ ze spodkiem wysokości wielościanu i odczytuje punkt na osi $x_{12}$.",
+        "Wyznacza się odległość prostej $a$ od osi $x_{12}$ i odkłada ją jako promień okręgu w rzucie $\\pi_1$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wprowadzenie rzutującej płaszczyzny pomocniczej sprowadza problem do wyznaczenia krawędzi wspólnej z wielościanem, na której leży poszukiwany punkt przebicia."
     },
     {
       "id": "q7",
-      "prompt": "According to standardized graphic guidelines in Monge's orthographic projections, which of the following drawing conventions are correct?",
+      "prompt": "Po wykonaniu przekroju ostrosłupa płaszczyzną tnącą odrzucono jego górną część z wierzchołkiem $W$. Jak należy przedstawić figurę przekroju na rzucie poziomym ($\\pi_1$)?",
       "options": [
-        "The outer boundary contour (obrys zewnętrzny) of a solid in any projection view is always drawn as a thick continuous line.",
-        "Hidden edges of a solid are drawn using dashed (kreskowa) lines.",
-        "Projection ordinates (odnoszące) connecting corresponding projections of a point across $x_{12}$ are drawn as thin continuous lines.",
-        "All internal edges of a pyramid section are rendered as dashed lines regardless of observer orientation."
+        "Jako w pełni widoczny wielokąt narysowany linią ciągłą grubą z wypełnieniem w postaci cienkiego kreskowania.",
+        "Linią przerywaną na odcinkach leżących nad tylnymi ścianami ostrosłupa.",
+        "Linią ciągłą cienką, pozostawiając odrzucone krawędzie do wierzchołka $W'$ wykreślone linią grubą.",
+        "Jako spłaszczony odcinek leżący na osi $x_{12}$ połączony ze spodkiem wysokości."
       ],
       "correctIndex": 0,
-      "explanation": "The outer boundary of a projected solid separates the object from its background and is fully visible from any projection perspective."
+      "explanation": "Patrząc z góry na ściętą bryłę po odrzuceniu czubka, odsłonięta powierzchnia przekroju nie jest przez nic zasłonięta, co czyni cały wielokąt widocznym."
+    },
+    {
+      "id": "q8",
+      "prompt": "W rzutach cechowanych do wykonania kładu płaszczyzny w celu odczytania jej rzeczywistej wielkości stosuje się tzw. trójkąt modułowy. Z jakich elementów się on składa?",
+      "options": [
+        "Z jednostki $j$, modułu $m$ oraz odcinka reprezentującego naturalną wielkość.",
+        "Z trzech prostopadłych warstwic płaszczyzny o cechach dodatnich.",
+        "Z promienia obrotu, osi $x_{12}$ oraz odcinka odnoszącego.",
+        "Z podziałki skali drogowej, linii nasypu oraz linii wykopu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Trójkąt prostokątny tworzony przez przewyższenie (jednostkę $j$) i jej rzut (moduł $m$) ma przeciwprostokątną odpowiadającą rzeczywistej długości odcinka w przestrzeni."
     },
     {
       "id": "q9",
-      "prompt": "When introducing a third projection plane $\\pi_3$ with ground line $x_{13}$ to transform an inclined cutting plane $\\alpha$ into a projecting position, how must $x_{13}$ be oriented relative to plane $\\alpha$?",
+      "prompt": "Aby sprowadzić płaszczyznę tnącą wyznaczoną przez punkty $H, F, C$ do położenia rzutującego w trzecim rzucie, jak wyznacza się kierunek nowej osi rzutów $x_{13}$?",
       "options": [
-        "$x_{13}$ must be drawn perpendicular to a horizontal line (poziomica) belonging to plane $\\alpha$.",
-        "$x_{13}$ must be drawn parallel to the line of steepest slope of plane $\\alpha$.",
-        "$x_{13}$ must be drawn at a $45^\\circ$ angle to the original ground line $x_{12}$.",
-        "$x_{13}$ must pass through the apex of the polyhedron being cut."
+        "Prostopadle do rzutu poziomicy (prostej poziomej) należącej do tej płaszczyzny.",
+        "Równolegle do skrajnej krawędzi podstawy w rzucie pionowym $\\pi_2$.",
+        "Prostopadle do osi $x_{12}$ w punkcie przechodzącym przez spodek wysokości.",
+        "Równolegle do linii odnoszącej przechodzącej przez wierzchołek ostrosłupa $W$."
       ],
       "correctIndex": 0,
-      "explanation": "Drawing $x_{13}$ perpendicular to a horizontal line of plane $\\alpha$ makes that horizontal line project as a point in $\\pi_3$, causing the entire plane $\\alpha$ to project as a single straight line."
+      "explanation": "Ustawienie nowej osi $x_{13}$ prostopadle do rzutu poziomicy sprawia, że w nowym rzucie wszystkie poziomice płaszczyzny rzutują się w punkty, spłaszczając całą płaszczyznę do jednej prostej."
     },
     {
-      "id": "q11",
-      "prompt": "Which steps are involved in finding the piercing point of a straight line $m$ with a topographic terrain surface in graded projections?",
+      "id": "q10",
+      "prompt": "Na czym polega weryfikacja poprawności wyznaczonego przekroju wielościanu za pomocą relacji kolineacji (afinizacji)?",
       "options": [
-        "Pass an auxiliary plane $\\alpha$ through line $m$ by drawing its contour lines through points on $m$ having matching elevations.",
-        "Determine the intersection line (krawędź) between the auxiliary plane $\\alpha$ and the terrain surface by connecting points where same-elevation contour lines intersect.",
-        "Find the point where line $m$ intersects the constructed terrain-plane section curve.",
-        "Project line $m$ onto a vertical auxiliary plane $x_{12}$ to read the height directly off the elevation axis."
+        "Proste zawierające krawędzie podstawy oraz odpowiadające im proste krawędzi przekroju muszą przecinać się na osi kolineacji.",
+        "Wszystkie krawędzie przekroju w rzucie $\\pi_3$ muszą być dokładnie równe krawędziom podstawy.",
+        "Linie odnoszące łączące wierzchołki przekroju na rzutach $\\pi_1$ i $\\pi_2$ muszą być wzajemnie prostopadłe.",
+        "Suma pól powierzchni wielokąta przekroju na rzutniach $\\pi_1$ i $\\pi_2$ musi równać się polu podstawy."
       ],
       "correctIndex": 0,
-      "explanation": "Constructing an auxiliary plane that contains line $m$ requires matching the contour elevations of $\\alpha$ to the exact elevation points along $m$."
+      "explanation": "Oś kolineacji stanowi krawędź wspólną płaszczyzny podstawy i płaszczyzny przekroju, więc każda para odpowiadających sobie prostych musi mieć na niej swój punkt wspólny."
     }
   ]
 }

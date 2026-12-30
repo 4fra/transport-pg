@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "title": "Fiszki — Geometria wykreślna S1",
+  "topic": "monge-punkty-proste",
+  "cards": [
+    {
+      "front": "Jakie warunki muszą spełniać rzuty punktu $A$, aby punkt ten leżał na prostej $a$?",
+      "back": "Rzut poziomy punktu musi leżeć na rzucie poziomym prostej ($A' \\in a'$), a rzut pionowy punktu musi leżeć na rzucie pionowym prostej ($A'' \\in a''$), w wspólnej odnoszącej."
+    },
+    {
+      "front": "Czym jest linia odnosząca (odnośna) w rzutach Monge'a?",
+      "back": "To prosta prostopadła do osi rzutni $x_{12}$, na której muszą leżeć powiązane ze sobą rzuty tego samego punktu ($A'$ oraz $A''$)."
+    },
+    {
+      "front": "Co to jest prosta pionowa?",
+      "back": "Prosta pionowa to prosta prostopadła do rzutni poziomej $\\pi_1$ (i zarazem równoległa do rzutni pionowej $\\pi_2$)."
+    },
+    {
+      "front": "Wyjaśnij relację odległości $h$ widoczną na schemacie transformacji punktu $A$ do rzutu trzeciego $A'''$.",
+      "back": "Wysokość $h$ (odległość rzutu $A''$ od osi $x_{12}$) jest odkładana po nowej odnoszącej prostopadłej do osi $x_{13}$ od osi $x_{13}$ do rzutu $A'''$."
+    },
+    {
+      "front": "Co to jest prosta pozioma?",
+      "back": "Prosta pozioma to prosta równoległa do rzutni poziomej $\\pi_1$. W każdym swoim punkcie ma taką samą wysokość ($h$)."
+    },
+    {
+      "front": "Jakie znaki mają wysokość ($h$) i głębokość ($g$) punktu leżącego w II ćwiartce przestrzeni?",
+      "back": "W II ćwiartce wysokość jest dodatnia ($h > 0$), a głębokość jest ujemna ($g < 0$)."
+    },
+    {
+      "front": "Czym jest głębokość ($g$) punktu $A$?",
+      "back": "Głębokość ($g$) to odległość punktu $A$ w przestrzeni od rzutni pionowej $\\pi_2$. Na rozwiniętym układzie rzutni odpowiada jej odległość rzutu $A'$ od osi $x_{12}$."
+    },
+    {
+      "front": "Co to jest prosta czołowa?",
+      "back": "Prosta czołowa to prosta równoległa do rzutni pionowej $\\pi_2$. W każdym swoim punkcie ma jednakową głębokość ($g$)."
+    },
+    {
+      "front": "W jaki sposób można wyznaczyć płaszczyznę poziomorzutującą przechodzącą przez daną prostą $p$?",
+      "back": "Na rzucie pierwszym przyjmuje się rzut płaszczyzny pokrywający się z rzutem prostej $p'$, dopisując oznaczenie płaszczyzny ($p' = \\alpha'$). Na rzucie drugim obrazem jest cała rzutnia."
+    },
+    {
+      "front": "Jaka jest wysokość prostopadłościanu stojącego na rzutni $\\pi_1$ w zadaniach transformacji wielościanu podanych w ćwiczeniach?",
+      "back": "Wysokość wynosi $5\\text{ cm}$."
+    },
+    {
+      "front": "Jakie znaki mają wysokość ($h$) i głębokość ($g$) punktu leżącego w I ćwiartce przestrzeni?",
+      "back": "W I ćwiartce obie wartości są dodatnie: $h > 0$ oraz $g > 0$."
+    },
+    {
+      "front": "Co to jest prosta celowa?",
+      "back": "Prosta celowa to prosta prostopadła do rzutni pionowej $\\pi_2$ (i równoległa do rzutni poziomej $\\pi_1$)."
+    },
+    {
+      "front": "Na czym polega transformacja układu rzutni (wprowadzenie nowej rzutni $\\pi_3$)?",
+      "back": "Polega na wprowadzeniu nowej rzutni prostopadłej do jednej z dotychczasowych rzutni i utworzeniu nowej osi rzutni (np. $x_{13}$)."
+    },
+    {
+      "front": "Określ położenie punktu $D$, dla którego $h = 2$ oraz $g = -3$.",
+      "back": "Ponieważ $h > 0$ i $g < 0$, punkt $D$ leży w **II ćwiartce** przestrzeni."
+    },
+    {
+      "front": "Co oznacza, że punkt $A$ ma zerową głębokość ($g = 0$)?",
+      "back": "Punkt $A$ leży na rzutni pionowej $\\pi_2$. Jego rzut poziomy $A'$ leży na osi $x_{12}$."
+    },
+    {
+      "front": "W którym rzucie prosta czołowa odwzorowuje się w naturalnej wielkości?",
+      "back": "W rzucie drugim (pionowym) na rzutnię $\\pi_2$."
+    },
+    {
+      "front": "Określ położenie punktu $C$, dla którego $h = -2$ oraz $g = -1$.",
+      "back": "Ponieważ $h < 0$ i $g < 0$, punkt $C$ leży w **III ćwiartce** przestrzeni."
+    },
+    {
+      "front": "Jakie właściwości mają wysokość i głębokość punktu leżącego bezpośrednio na osi $x_{12}$?",
+      "back": "Punkt na osi $x_{12}$ ma zerową wysokość ($h = 0$) oraz zerową głębokość ($g = 0$). Oba jego rzuty pokrywają się na osi ($A' = A''$)."
+    },
+    {
+      "front": "W którym rzucie odcinek leżący na prostej poziomej odwzorowuje się w swojej naturalnej długości?",
+      "back": "W rzucie pierwszym (poziomym) na rzutnię $\\pi_1$."
+    },
+    {
+      "front": "Jakimi symbolami oznacza się płaszczyzny w przestrzeni oraz same rzutnie?",
+      "back": "Płaszczyzny oznacza się małymi literami alfabetu greckiego (np. $\\alpha, \\beta, \\gamma$). Rzutnie oznacza się jako $\\pi_1$ (pozioma), $\\pi_2$ (pionowa), $\\pi_3$ (trzecia rzutnia)."
+    },
+    {
+      "front": "Gdzie na rozwiniętym układzie rzutni znajduje się rzut pionowy $A''$, gdy wysokość punktu jest dodatnia ($h > 0$)?",
+      "back": "Rzut pionowy $A''$ znajduje się nad osią $x_{12}$."
+    },
+    {
+      "front": "Czym jest oś rzutni i jak oznacza się krawędź między pierwszą a drugą rzutnią?",
+      "back": "Oś rzutni to linia przenikania (krawędź) dwóch prostopadłych rzutni. Krawędź między rzutnią poziomą $\\pi_1$ a pionową $\\pi_2$ oznacza się symbolem $x_{12}$."
+    },
+    {
+      "front": "Gdzie leżą rzuty punktu $A$ ($A'$ i $A''$) na rozwiniętej rzutni, jeżeli punkt znajduje się w I ćwiartce?",
+      "back": "Rzut pionowy $A''$ leży nad osią $x_{12}$, a rzut poziomy $A'$ leży pod osią $x_{12}$."
+    },
+    {
+      "front": "Jakimi literami oznacza się prostą w przestrzeni i jej rzuty?",
+      "back": "Prostą oznacza się małą literą alfabetu (np. $a$). Jej rzuty oznacza się odpowiednio jako $a'$ (rzut poziomy) oraz $a''$ (rzut pionowy)."
+    },
+    {
+      "front": "Gdzie leżą rzuty punktu $D$ ($D'$ i $D''$) na rozwiniętym układzie rzutni, jeżeli punkt znajduje się w IV ćwiartce?",
+      "back": "Oba rzuty ($D'$ oraz $D''$) leżą pod osią $x_{12}$."
+    },
+    {
+      "front": "Jak wyglądają rzuty $d'$ i $d''$ prostej pionowej $d$?",
+      "back": "Rzut poziomy $d'$ jest pojedynczym punktem, a rzut pionowy $d''$ jest prostą prostopadłą do osi $x_{12}$."
+    },
+    {
+      "front": "W których ćwiartkach przestrzeni leżą kolejno punkty $A, B, C, D$ na powyższym rysunku?",
+      "back": "Punkt $A$ leży w I ćwiartce, punkt $B$ w II ćwiartce, punkt $C$ w III ćwiartce, a punkt $D$ w IV ćwiartce."
+    },
+    {
+      "front": "Gdzie znajduje się rzut pionowy podstawy wielościanu leżącego na rzutni $\\pi_1$?",
+      "back": "Rzut pionowy podstawy znajduje się bezpośrednio na osi $x_{12}$, ponieważ wszystkie punkty podstawy mają zerową wysokość ($h = 0$)."
+    },
+    {
+      "front": "Ile punktów niewspółliniowych jednoznacznie wyznacza płaszczyznę w przestrzeni?",
+      "back": "Płaszczyznę w przestrzeni jednoznacznie wyznaczają dokładnie trzy punkty nieleżące na jednej prostej."
+    },
+    {
+      "front": "Gdzie w ostrosłupie o danej podstawie leżącej na $\\pi_1$ znajduje się spodek wysokości według wytycznych do zadania?",
+      "back": "Spodek wysokości znajduje się w punkcie przecięcia przekątnych podstawy ostrosłupa."
+    },
+    {
+      "front": "Czym charakteryzuje się płaszczyzna pozioma?",
+      "back": "Płaszczyzna pozioma jest równoległa do rzutni poziomej $\\pi_1$. Jej rzut pionowy $\\alpha''$ jest prostą równoległą do osi $x_{12}$."
+    },
+    {
+      "front": "Określ położenie punktu $B$, dla którego $h = -2$ oraz $g = 1$.",
+      "back": "Ponieważ $h < 0$ i $g > 0$, punkt $B$ leży w **IV ćwiartce** przestrzeni."
+    },
+    {
+      "front": "Co oznacza, że punkt $A$ ma zerową wysokość ($h = 0$)?",
+      "back": "Punkt $A$ leży na rzutni poziomej $\\pi_1$. Jego rzut pionowy $A''$ leży na osi $x_{12}$."
+    },
+    {
+      "front": "Gdzie leżą rzuty punktu $B$ ($B'$ i $B''$) na rozwiniętym układzie rzutni, jeżeli punkt znajduje się w II ćwiartce?",
+      "back": "Oba rzuty ($B'$ oraz $B''$) leżą nad osią $x_{12}$."
+    },
+    {
+      "front": "Wymień cztery podstawowe sposoby geometrycznej reprezentacji płaszczyzny w rzutach.",
+      "back": "1. Trzy punkty nieleżące na jednej prostej.\n2. Punkt i prosta nieprzechodząca przez ten punkt.\n3. Dwie proste przecinające się.\n4. Dwie proste równoległe."
+    },
+    {
+      "front": "Czym charakteryzuje się płaszczyzna czołowa?",
+      "back": "Płaszczyzna czołowa jest równoległa do rzutni pionowej $\\pi_2$. Jej rzut poziomy $\\beta'$ jest prostą równoległą do osi $x_{12}$."
+    },
+    {
+      "front": "Jak na rzutach wielościanu oznacza się krawędzie niewidoczne?",
+      "back": "Krawędzie niewidoczne rysuje się linią przerywaną."
+    },
+    {
+      "front": "Jak wyglądają rzuty prostej $a$ leżącej w całości na rzutni poziomej $\\pi_1$?",
+      "back": "Rzut poziomy $a'$ pokrywa się z samą prostą $a$, a rzut pionowy $a''$ leży w całości na osi $x_{12}$ (gdyż wysokość każdego jej punktu wynosi zero)."
+    },
+    {
+      "front": "Gdzie na rozwiniętym układzie rzutni znajduje się rzut poziomy $A'$, gdy głębokość punktu jest dodatnia ($g > 0$)?",
+      "back": "Rzut poziomy $A'$ znajduje się pod osią $x_{12}$."
+    },
+    {
+      "front": "Czym jest płaszczyzna pionoworzutująca?",
+      "back": "Jest to płaszczyzna prostopadła do rzutni pionowej $\\pi_2$. Jej rzut na $\\pi_2$ odwzorowuje się w postaci prostej $\\beta''$ nachylonej pod kątem do osi $x_{12}$."
+    },
+    {
+      "front": "Jakie znaki mają wysokość ($h$) i głębokość ($g$) punktu leżącego w III ćwiartce przestrzeni?",
+      "back": "W III ćwiartce obie wartości są ujemne: $h < 0$ oraz $g < 0$."
+    },
+    {
+      "front": "Gdzie leżą rzuty punktu $C$ ($C'$ i $C''$) na rozwiniętym układzie rzutni, jeżeli punkt znajduje się w III ćwiartce?",
+      "back": "Rzut poziomy $C'$ leży nad osią $x_{12}$, a rzut pionowy $C''$ leży pod osią $x_{12}$."
+    },
+    {
+      "front": "Która współrzędna (wymiar) punktu jest przenoszona przy transformacji z układu $(\\pi_1, \\pi_2)$ do trzeciej rzutni $\\pi_3$ związanej z $\\pi_1$ poprzez oś $x_{13}$?",
+      "back": "Przenoszona jest wysokość punktu ($h$), czyli odległość dotychczasowego rzutu $A''$ od osi $x_{12}$."
+    },
+    {
+      "front": "Dlaczego dla nieograniczonej płaszczyzny poziomej $\\alpha$ nie rysuje się osobnego pojedynczego odcinka/prostej na rzucie poziomym?",
+      "back": "Ponieważ jej rzutem na $\\pi_1$ jest cała rzutnia pozioma (obraz pokrywa całą płaszczyznę $\\pi_1$)."
+    },
+    {
+      "front": "Jak wygląda rzut pionowy $a''$ prostej poziomej $a$ na płaszczyźnie rysunku?",
+      "back": "Rzut pionowy $a''$ jest równoległy do osi $x_{12}$ ($a'' \\parallel x_{12}$)."
+    },
+    {
+      "front": "Czym jest płaszczyzna poziomorzutująca?",
+      "back": "Jest to płaszczyzna prostopadła do rzutni poziomej $\\pi_1$ (ale nierównoległa do $\\pi_2$). Jej rzut na $\\pi_1$ odwzorowuje się w postaci prostej $\\alpha'$ nachylonej pod kątem do osi $x_{12}$."
+    },
+    {
+      "front": "Jak wyglądają rzuty prostej równoległej do obu rzutni (zarówno do $\\pi_1$, jak i do $\\pi_2$)?",
+      "back": "Oba rzuty tej prostej są równoległe do osi $x_{12}$ ($c' \\parallel x_{12}$ oraz $c'' \\parallel x_{12}$)."
+    },
+    {
+      "front": "Jak wygląda rzut poziomy $b'$ prostej czołowej $b$?",
+      "back": "Rzut poziomy $b'$ jest równoległy do osi $x_{12}$ ($b' \\parallel x_{12}$)."
+    },
+    {
+      "front": "Co oznacza oznaczenie $A' = E'$ na rzucie poziomym prostopadłościanu stojącego na $\\pi_1$?",
+      "back": "Oznacza, że wierzchołek dolnej podstawy $A$ oraz wierzchołek górnej podstawy $E$ leżą na tej samej pionowej krawędzi, więc ich rzuty poziome pokrywają się ze sobą."
+    },
+    {
+      "front": "Jakimi literami oznacza się punkt w przestrzeni oraz jego poszczególne rzuty w geometrii wykreślnej?",
+      "back": "Punkt w przestrzeni oznacza się dużą literą alfabetu (np. $A$). Jego rzuty to: $A'$ (rzut poziomy na $\\pi_1$), $A''$ (rzut pionowy na $\\pi_2$) oraz $A'''$ (rzut na trzecią rzutnię $\\pi_3$)."
+    },
+    {
+      "front": "Jakie znaki mają wysokość ($h$) i głębokość ($g$) punktu leżącego w IV ćwiartce przestrzeni?",
+      "back": "W IV ćwiartce wysokość jest ujemna ($h < 0$), a głębokość jest dodatnia ($g > 0$)."
+    },
+    {
+      "front": "Jak wyglądają rzuty $e'$ i $e''$ prostej celowej $e$?",
+      "back": "Rzut pionowy $e''$ jest pojedynczym punktem, a rzut poziomy $e'$ jest prostą prostopadłą do osi $x_{12}$."
+    },
+    {
+      "front": "W wykreślnym układzie rzutów Monge'a przedstawionym poniżej:\n\nJakie wymiary reprezentują odcinki $h$ oraz $g$?",
+      "back": "$h$ oznacza wysokość punktu (odległość rzutu pionowego $A''$ od osi $x_{12}$), natomiast $g$ oznacza głębokość punktu (odległość rzutu poziomego $A'$ od osi $x_{12}$)."
+    },
+    {
+      "front": "Określ położenie punktu $A$, dla którego $h = 2$ oraz $g = 3$.",
+      "back": "Ponieważ $h > 0$ i $g > 0$, punkt $A$ leży w **I ćwiartce** przestrzeni."
+    },
+    {
+      "front": "Czym jest wysokość ($h$) punktu $A$?",
+      "back": "Wysokość ($h$) to odległość punktu $A$ w przestrzeni od rzutni poziomej $\\pi_1$. Na rozwiniętym układzie rzutni odpowiada jej odległość rzutu $A''$ od osi $x_{12}$."
+    }
+  ]
+}

@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Rzuty Monge’a — Podręcznik i interaktywny wizualizator rzutni π₁/π₂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne palette */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* 2. Requested high-contrast text override */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #f08c70;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.06);
+      --brass-glow: radial-gradient(circle at 86% 12%, rgba(223, 170, 91, 0.1), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 13%, transparent);
+      --plane-p1-fill: rgba(124, 196, 232, 0.07);
+      --plane-p2-fill: rgba(223, 170, 91, 0.07);
+      --plane-alpha-fill: rgba(82, 209, 156, 0.13);
+      --plane-beta-fill: rgba(240, 140, 112, 0.12);
+      --grid-line: rgba(56, 77, 115, 0.36);
+
+      /* 3. Shared tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.42rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .lede {
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.16rem);
+    }
+
+    /* Notation strip */
+    .notation-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .notation-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .notation-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .notation-val {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section headings & prose */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .prose-col {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Interactive Visualizer Workspace */
+    .lab-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+      font-weight: 600;
+    }
+
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .epure-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .well-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .scale-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 360px;
+      display: block;
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    .svg-stage-3d {
+      width: 100%;
+      min-height: 240px;
+      display: block;
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-primary { background-color: var(--primary); }
+    .swatch-tertiary { background-color: var(--tertiary); }
+    .swatch-mint { background-color: var(--data-3); }
+    .swatch-coral { background-color: var(--data-4); }
+
+    /* Sliders and controls */
+    .control-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .sliders-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .slider-label-row label {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .slider-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn-sm:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-sm.is-selected {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .btn-action {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-action:hover { opacity: 0.9; }
+
+    .submode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Telemetry readout */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .telemetry-value {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .badge-ok {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 38%, transparent);
+    }
+    .badge-warn {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 38%, transparent);
+    }
+    .diag-box {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Adaptive card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .spec-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      height: 100%;
+      align-content: space-between;
+    }
+    .spec-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .spec-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .mini-svg {
+      width: 100%;
+      min-height: 145px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: block;
+    }
+
+    @container (min-width: 440px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+        align-items: center;
+      }
+    }
+
+    /* Two-column editorial + diagram layout */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Stepper for intersection construction */
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .step-indicator {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-left: auto;
+    }
+
+    /* Quiz cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .quiz-q {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.correct {
+      background: var(--mint-tint);
+      border-color: var(--data-3);
+      color: var(--data-3);
+    }
+    .quiz-opt.wrong {
+      background: var(--coral-tint);
+      border-color: var(--data-4);
+      color: var(--data-4);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      min-height: 1.5em;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .lab-workspace, .editorial-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .step-indicator {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/geometria-wykreslna" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Geometria wykreślna</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Rzuty Monge’a: punkty i proste</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">Geometria wykreślna · Odwzorowanie dwurzutniowe</p>
+      <h1 class="title">Rzuty <em>Monge’a</em> na rzutniach π₁ i π₂</h1>
+      <p class="lede">
+        Metoda Gasparda Monge’a odwzorowuje trójwymiarową przestrzeń euklidesową na dwie wzajemnie prostopadłe rzutnie — poziomą π₁ oraz pionową π₂ — po czym rozkłada je wzdłuż osi x₁₂ na płaszczyznę rysunku. Poniższy podręcznik łączy klasyczny wykład konstrukcyjny z interaktywnym epurem roboczym.
+      </p>
+
+      <div class="notation-strip" aria-label="Konwencja oznaczeń geometrycznych">
+        <div class="notation-item">
+          <span class="notation-key">Punkty i cyfry</span>
+          <span class="notation-val">Wielkie litery łacińskie: <span class="mono">A, B, P, H, V</span> lub cyfry <span class="mono">1, 2, 3</span></span>
+        </div>
+        <div class="notation-item">
+          <span class="notation-key">Proste i krawędzie</span>
+          <span class="notation-val">Małe litery łacińskie: <span class="mono">a, b, l, h, f, k, p</span></span>
+        </div>
+        <div class="notation-item">
+          <span class="notation-key">Płaszczyzny</span>
+          <span class="notation-val">Małe litery alfabetu greckiego: <span class="mono">α, β, ε, γ</span></span>
+        </div>
+        <div class="notation-item">
+          <span class="notation-key">Rzutnie i indeksy</span>
+          <span class="notation-val">Rzut poziomy na <span class="mono">π₁</span>: prim (<span class="mono">′</span>) · Rzut pionowy na <span class="mono">π₂</span>: bis (<span class="mono">″</span>)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- GŁÓWNY INTERAKTYWNY WIZUALIZATOR -->
+    <section id="wizualizator" class="section-block">
+      <div class="section-head">
+        <p class="section-subtitle">Interaktywne laboratorium epuru</p>
+        <h2 class="section-title">Symulator rzutni π₁ / π₂ i synchronizowany model 3D</h2>
+      </div>
+
+      <div class="panel lab-panel">
+        <div class="mode-bar" role="tablist" aria-label="Tryby pracy wizualizatora">
+          <button type="button" class="mode-btn active" id="tab-point" role="tab" aria-selected="true" onclick="setLabMode('point')">1. Punkt i ćwiartki</button>
+          <button type="button" class="mode-btn" id="tab-line" role="tab" aria-selected="false" onclick="setLabMode('line')">2. Prosta i ślady H, V</button>
+          <button type="button" class="mode-btn" id="tab-plane" role="tab" aria-selected="false" onclick="setLabMode('plane')">3. Płaszczyzna i ślady</button>
+          <button type="button" class="mode-btn" id="tab-belong" role="tab" aria-selected="false" onclick="setLabMode('belong')">4. Przynależność</button>
+          <button type="button" class="mode-btn" id="tab-parallel" role="tab" aria-selected="false" onclick="setLabMode('parallel')">5. Równoległość i krawędź</button>
+        </div>
+
+        <div class="lab-workspace">
+          <!-- Lewa kolumna: Epur 2D -->
+          <div class="epure-column">
+            <div class="observation-well">
+              <div class="well-header">
+                <span class="coord-label">Epur Monge’a · rzutnia π₂ / oś x₁₂ / rzutnia π₁</span>
+                <span class="scale-note">Skala siatki: 1 kratka = 1,0 j</span>
+              </div>
+              <svg id="epure-svg" class="svg-stage" viewBox="0 0 640 480" role="img" aria-label="Interaktywny rysunek rzutów Monge’a na rzutniach π₁ i π₂"></svg>
+              <div class="legend-row" aria-label="Legenda oznaczeń na epurze">
+                <span class="legend-item"><span class="legend-swatch swatch-primary"></span> Element główny / ślad pionowy V″, v_α</span>
+                <span class="legend-item"><span class="legend-swatch swatch-tertiary"></span> Rzut poziomy / ślad poziomy H′, h_α</span>
+                <span class="legend-item"><span class="legend-swatch swatch-mint"></span> Prosta pomocnicza h / krawędź k / punkt P ∈</span>
+                <span class="legend-item"><span class="legend-swatch swatch-coral"></span> Płaszczyzna β / druga prosta b</span>
+              </div>
+            </div>
+
+            <div class="telemetry-grid" id="telemetry-readouts" aria-live="polite"></div>
+            <div class="diag-box" id="lab-diagnosis" aria-live="polite"></div>
+          </div>
+
+          <!-- Prawa kolumna: Podgląd 3D + Suwaki -->
+          <div class="controls-column">
+            <div class="observation-well">
+              <div class="well-header">
+                <span class="coord-label">Przestrzeń 3D · rozkładanie rzutni π₁</span>
+                <span class="slider-val" id="val-unfold">0°</span>
+              </div>
+              <svg id="space3d-svg" class="svg-stage-3d" viewBox="0 0 380 265" role="img" aria-label="Trójwymiarowy podgląd rzutni π₁ i π₂ oraz promieni rzutujących"></svg>
+              <div class="slider-field" style="margin-top: var(--space-sm);">
+                <div class="slider-label-row">
+                  <label for="slider-unfold">Kąt rozłożenia rzutni π₁ wokół osi x₁₂</label>
+                  <span class="slider-val" id="label-unfold-state">Przestrzeń 3D (90°)</span>
+                </div>
+                <input type="range" id="slider-unfold" min="0" max="90" step="1" value="0" oninput="onUnfoldChange(this.value)">
+              </div>
+            </div>
+
+            <div class="control-card" id="dynamic-controls"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ I: PODSTAWY I ĆWIARTKI -->
+    <section id="rozdzial-1" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-subtitle">Rozdział I · Podstawy odwzorowania</p>
+        <h2 class="section-title">Rzutnie π₁ i π₂, linia odnosząca oraz cztery ćwiartki przestrzeni</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            W układzie Monge’a przyjmujemy dwie prostopadłe płaszczyzny rzutowania: rzutnię poziomą <strong>π₁</strong> oraz rzutnię pionową <strong>π₂</strong>. Ich prostą wspólną — krawędź między rzutniami — nazywamy osią rzutów i oznaczamy symbolem <strong>x₁₂</strong>. Rzutowanie na każdą rzutnię odbywa się równoległymi promieniami pod kątem prostym.
+          </p>
+          <p>
+            Dowolny punkt <strong>A</strong> w przestrzeni jednoznacznie określają dwa jego rzuty: rzut poziomy <strong>A′</strong> na rzutnię π₁ oraz rzut pionowy <strong>A″</strong> na rzutnię π₂. Po obróceniu rzutni π₁ o 90° wokół osi x₁₂ oba obrazy trafiają na wspólną kartkę, zachowując fundamentalny warunek: <strong>A′ i A″ zawsze leżą na jednej linii odnoszącej prostopadłej do osi x₁₂</strong>.
+          </p>
+          <p>
+            Odległość rzutu <strong>A″</strong> od osi x₁₂ odzwierciedla wysokość <strong>z</strong> punktu nad rzutnią π₁ (lub pod nią), natomiast odległość rzutu <strong>A′</strong> od osi x₁₂ wyznacza głębokość <strong>y</strong> — czyli położenie punktu przed rzutnią π₂ (y &gt; 0) albo za nią (y &lt; 0).
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Położenie punktu</th>
+                <th>Współrzędne (y, z)</th>
+                <th>Położenie rzutów względem x₁₂</th>
+                <th>Podgląd</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>I ćwiartka</strong></td>
+                <td class="mono">y &gt; 0, z &gt; 0</td>
+                <td>A″ nad osią x₁₂, A′ pod osią x₁₂</td>
+                <td><button type="button" class="btn-sm" onclick="loadPointPreset(1.8, 2.4, 2.6)">Wczytaj</button></td>
+              </tr>
+              <tr>
+                <td><strong>II ćwiartka</strong></td>
+                <td class="mono">y &lt; 0, z &gt; 0</td>
+                <td>Oba rzuty A″ i A′ nad osią x₁₂</td>
+                <td><button type="button" class="btn-sm" onclick="loadPointPreset(-1.4, -2.2, 3.0)">Wczytaj</button></td>
+              </tr>
+              <tr>
+                <td><strong>III ćwiartka</strong></td>
+                <td class="mono">y &lt; 0, z &lt; 0</td>
+                <td>A′ nad osią x₁₂, A″ pod osią x₁₂</td>
+                <td><button type="button" class="btn-sm" onclick="loadPointPreset(0.8, -2.6, -2.2)">Wczytaj</button></td>
+              </tr>
+              <tr>
+                <td><strong>IV ćwiartka</strong></td>
+                <td class="mono">y &gt; 0, z &lt; 0</td>
+                <td>Oba rzuty A″ i A′ pod osią x₁₂</td>
+                <td><button type="button" class="btn-sm" onclick="loadPointPreset(2.0, 2.8, -1.8)">Wczytaj</button></td>
+              </tr>
+              <tr>
+                <td><strong>Rzutnia π₁</strong></td>
+                <td class="mono">z = 0</td>
+                <td>A″ leży na osi x₁₂, A′ = A</td>
+                <td><button type="button" class="btn-sm" onclick="loadPointPreset(-2.0, 2.5, 0)">Wczytaj</button></td>
+              </tr>
+              <tr>
+                <td><strong>Rzutnia π₂</strong></td>
+                <td class="mono">y = 0</td>
+                <td>A′ leży na osi x₁₂, A″ = A</td>
+                <td><button type="button" class="btn-sm" onclick="loadPointPreset(2.2, 0, 2.8)">Wczytaj</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ II: PROSTA I JEJ ŚLADY -->
+    <section id="rozdzial-2" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-subtitle">Rozdział II · Odwzorowanie prostej</p>
+        <h2 class="section-title">Ślady prostej H i V oraz sześć położeń szczególnych</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Dwa rzuty prostej — <strong>l′</strong> na π₁ oraz <strong>l″</strong> na π₂ — wyznaczają dwie rzutujące płaszczyzny prostopadłe do odpowiednich rzutni; ich krawędź przecięcia jednoznacznie odtwarza prostą <strong>l</strong> w przestrzeni (z wyjątkiem prostej leżącej w płaszczyźnie profilu, prostopadłej do osi x₁₂, dla której trzeba wskazać dwa punkty).
+        </p>
+        <p>
+          Punkty przebicia prostej z rzutniami nazywamy <strong>śladami prostej</strong>: ślad poziomy <strong>H_l</strong> (przebicie z π₁, gdzie z = 0) ma swój drugi rzut <strong>H_l″</strong> na przecięciu <strong>l″</strong> z osią x₁₂, skąd linią odnoszącą wyznaczamy <strong>H_l′</strong> na <strong>l′</strong>. Analogicznie ślad pionowy <strong>V_l</strong> (przebicie z π₂, gdzie y = 0) ma pierwszy rzut <strong>V_l′</strong> w punkcie przecięcia <strong>l′</strong> z osią x₁₂, a <strong>V_l″</strong> leży na <strong>l″</strong>.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card-wrapper">
+          <article class="spec-card">
+            <h3>1. Prosta dowolna</h3>
+            <svg class="mini-svg" viewBox="0 0 260 150" aria-hidden="true">
+              <line x1="15" y1="75" x2="245" y2="75" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="230" y="68" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">x₁₂</text>
+              <line x1="35" y1="20" x2="220" y2="105" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="35" y1="112" x2="220" y2="55" stroke="var(--tertiary)" stroke-width="2"/>
+              <line x1="155" y1="75" x2="155" y2="130" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <line x1="155" y1="75" x2="155" y2="75" stroke="var(--secondary)"/>
+              <circle cx="155" cy="75" r="3.5" fill="var(--tertiary)"/>
+              <circle cx="155" cy="75" r="2" fill="var(--background)"/>
+              <line x1="99" y1="50" x2="99" y2="75" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <circle cx="99" cy="75" r="3.5" fill="var(--primary)"/>
+              <circle cx="99" cy="92" r="3.5" fill="var(--tertiary)"/>
+              <circle cx="155" cy="50" r="3.5" fill="var(--primary)"/>
+              <text x="45" y="22" fill="var(--primary)" font-family="var(--font-label)" font-size="11">l″</text>
+              <text x="45" y="126" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">l′</text>
+            </svg>
+            <p>Skośna do obu rzutni π₁ i π₂. Posiada zarówno ślad poziomy H, jak i ślad pionowy V; żaden z rzutów nie zachowuje naturalnej długości.</p>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('general')">Zobacz na epurze</button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="spec-card">
+            <h3>2. Prosta pozioma (h ∥ π₁)</h3>
+            <svg class="mini-svg" viewBox="0 0 260 150" aria-hidden="true">
+              <line x1="15" y1="75" x2="245" y2="75" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="35" y1="38" x2="225" y2="38" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="35" y1="130" x2="225" y2="55" stroke="var(--tertiary)" stroke-width="2"/>
+              <line x1="175" y1="38" x2="175" y2="75" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <circle cx="175" cy="75" r="3.5" fill="var(--primary)"/>
+              <circle cx="175" cy="38" r="3.5" fill="var(--primary)"/>
+              <text x="45" y="30" fill="var(--primary)" font-family="var(--font-label)" font-size="11">h″ ∥ x₁₂</text>
+              <text x="55" y="136" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">h′</text>
+              <text x="182" y="33" fill="var(--primary)" font-family="var(--font-label)" font-size="10">V_h″</text>
+            </svg>
+            <p>Równoległa do rzutni π₁ (stała wysokość z). Rzut h″ jest równoległy do osi x₁₂, brak śladu H, a na rzutni π₁ widać prawdziwą długość i kąt z π₂.</p>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('horizontal')">Zobacz na epurze</button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="spec-card">
+            <h3>3. Prosta czołowa (f ∥ π₂)</h3>
+            <svg class="mini-svg" viewBox="0 0 260 150" aria-hidden="true">
+              <line x1="15" y1="75" x2="245" y2="75" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="35" y1="115" x2="225" y2="115" stroke="var(--tertiary)" stroke-width="2"/>
+              <line x1="40" y1="95" x2="215" y2="22" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="88" y1="75" x2="88" y2="115" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <circle cx="88" cy="75" r="3.5" fill="var(--tertiary)"/>
+              <circle cx="88" cy="115" r="3.5" fill="var(--tertiary)"/>
+              <text x="45" y="132" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">f′ ∥ x₁₂</text>
+              <text x="175" y="30" fill="var(--primary)" font-family="var(--font-label)" font-size="11">f″</text>
+              <text x="95" y="110" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">H_f′</text>
+            </svg>
+            <p>Równoległa do rzutni π₂ (stała głębokość y). Rzut f′ jest równoległy do osi x₁₂, brak śladu V, a na rzutni π₂ zachowana jest długość i kąt z π₁.</p>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('frontal')">Zobacz na epurze</button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="spec-card">
+            <h3>4. Prosta pionowa (d ⊥ π₁)</h3>
+            <svg class="mini-svg" viewBox="0 0 260 150" aria-hidden="true">
+              <line x1="15" y1="75" x2="245" y2="75" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="130" y1="20" x2="130" y2="75" stroke="var(--primary)" stroke-width="2.2"/>
+              <line x1="130" y1="75" x2="130" y2="118" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <circle cx="130" cy="118" r="4.5" fill="var(--tertiary)"/>
+              <text x="138" y="38" fill="var(--primary)" font-family="var(--font-label)" font-size="11">d″ ⊥ x₁₂</text>
+              <text x="139" y="122" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">d′ = H_d′</text>
+            </svg>
+            <p>Prostopadła do rzutni π₁ i równoległa do π₂. Na rzutni π₁ ulega skróceniu do jednego punktu (d′ = A′ = B′), a na π₂ daje naturalną wielkość.</p>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('vertical')">Zobacz na epurze</button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="spec-card">
+            <h3>5. Prosta celowa (c ⊥ π₂)</h3>
+            <svg class="mini-svg" viewBox="0 0 260 150" aria-hidden="true">
+              <line x1="15" y1="75" x2="245" y2="75" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="130" y1="75" x2="130" y2="132" stroke="var(--tertiary)" stroke-width="2.2"/>
+              <line x1="130" y1="32" x2="130" y2="75" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <circle cx="130" cy="32" r="4.5" fill="var(--primary)"/>
+              <text x="139" y="36" fill="var(--primary)" font-family="var(--font-label)" font-size="11">c″ = V_c″</text>
+              <text x="138" y="120" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">c′ ⊥ x₁₂</text>
+            </svg>
+            <p>Prostopadła do rzutni π₂ i równoległa do π₁. Na rzutni π₂ jej obrazem jest pojedynczy punkt c″, a na π₁ — prosta prostopadła do osi x₁₂.</p>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('celowa')">Zobacz na epurze</button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="spec-card">
+            <h3>6. Prosta profilu (⊥ x₁₂)</h3>
+            <svg class="mini-svg" viewBox="0 0 260 150" aria-hidden="true">
+              <line x1="15" y1="75" x2="245" y2="75" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="130" y1="20" x2="130" y2="132" stroke="var(--data-3)" stroke-width="2"/>
+              <circle cx="130" cy="34" r="3.5" fill="var(--primary)"/>
+              <circle cx="130" cy="58" r="3.5" fill="var(--primary)"/>
+              <circle cx="130" cy="95" r="3.5" fill="var(--tertiary)"/>
+              <circle cx="130" cy="122" r="3.5" fill="var(--tertiary)"/>
+              <text x="139" y="37" fill="var(--primary)" font-family="var(--font-label)" font-size="10">A″</text>
+              <text x="139" y="61" fill="var(--primary)" font-family="var(--font-label)" font-size="10">B″</text>
+              <text x="139" y="98" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">A′</text>
+              <text x="139" y="125" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">B′</text>
+            </svg>
+            <p>Leży w płaszczyźnie prostopadłej do osi x₁₂. Oba jej rzuty pokrywają się ze sobą na jednej odnoszącej — wymaga wskazania pary punktów A i B.</p>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('profile')">Zobacz na epurze</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ III: PŁASZCZYZNA I ŚLADY -->
+    <section id="rozdzial-3" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-subtitle">Rozdział III · Odwzorowanie płaszczyzny</p>
+        <h2 class="section-title">Ślady płaszczyzny oraz płaszczyzny rzutujące</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            Płaszczyznę <strong>α</strong> można zadać trzema punktami niewspółliniowymi, prostą i punktem spoza niej, dwiema prostymi przecinającymi się lub równoległymi, a najczęściej w zadaniach konstrukcyjnych — <strong>śladami płaszczyzny</strong>. Ślad poziomy <strong>h_α</strong> jest krawędzią przecięcia płaszczyzny α z rzutnią π₁, a ślad pionowy <strong>v_α</strong> — z rzutnią π₂. Oba ślady zbiegają się zawsze w jednym punkcie na osi x₁₂ (chyba że płaszczyzna jest równoległa do x₁₂).
+          </p>
+          <p>
+            Szczególną rolę w konstrukcjach przekrojów i punktów przebicia pełnią <strong>płaszczyzny rzutujące</strong> — ustawione pod kątem prostym do jednej z rzutni:
+          </p>
+          <p>
+            <strong>Płaszczyzna poziomo rzutująca (α ⊥ π₁)</strong> stoi pionowo na rzutni π₁. Gdy patrzymy z góry, jej cała powierzchnia spłaszcza się do jednej linii prostej <strong>α′</strong> (pokrywającej się z h_α). Na rzutni π₂ jej obrazem jest cała płaszczyzna rzutni, dlatego nie rysuje się jej rzutu α″ (ślad v_α jest prostopadły do x₁₂). Każda figura na α rzutuje się na π₁ wprost na prostą α′.
+          </p>
+          <p>
+            <strong>Płaszczyzna pionowo rzutująca (β ⊥ π₂)</strong> jest prostopadła do rzutni π₂ — w rzucie pionowym widoczna jest wyłącznie jako prosta <strong>β″</strong> (bez zapisu β′, a h_β ⊥ x₁₂).
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="spec-card">
+            <h3>Płaszczyzna poziomo rzutująca (α ⊥ π₁)</h3>
+            <svg class="mini-svg" viewBox="0 0 260 155" aria-hidden="true">
+              <line x1="15" y1="78" x2="245" y2="78" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="125" y1="16" x2="125" y2="78" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,4"/>
+              <line x1="125" y1="78" x2="205" y2="142" stroke="var(--tertiary)" stroke-width="2.4"/>
+              <circle cx="155" cy="102" r="3.5" fill="var(--data-3)"/>
+              <circle cx="185" cy="126" r="3.5" fill="var(--data-3)"/>
+              <line x1="155" y1="30" x2="155" y2="102" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <line x1="185" y1="54" x2="185" y2="126" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <circle cx="155" cy="30" r="3.5" fill="var(--data-3)"/>
+              <circle cx="185" cy="54" r="3.5" fill="var(--data-3)"/>
+              <line x1="155" y1="30" x2="185" y2="54" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="131" y="29" fill="var(--primary)" font-family="var(--font-label)" font-size="10">v_α ⊥ x₁₂</text>
+              <text x="195" y="130" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">α′ = h_α</text>
+            </svg>
+            <p>Cały wielokąt (odcinek 1′2′ na α′) ma właściwy kształt widoczny na rzutni π₂.</p>
+            <button type="button" class="btn-sm" onclick="loadPlanePreset('hproj')">Ustaw α ⊥ π₁ w wizualizatorze</button>
+          </div>
+
+          <div class="spec-card">
+            <h3>Płaszczyzna pionowo rzutująca (β ⊥ π₂)</h3>
+            <svg class="mini-svg" viewBox="0 0 260 155" aria-hidden="true">
+              <line x1="15" y1="78" x2="245" y2="78" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="125" y1="78" x2="125" y2="142" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5,4"/>
+              <line x1="125" y1="78" x2="205" y2="18" stroke="var(--primary)" stroke-width="2.4"/>
+              <circle cx="155" cy="55" r="3.5" fill="var(--data-3)"/>
+              <circle cx="185" cy="33" r="3.5" fill="var(--data-3)"/>
+              <line x1="155" y1="55" x2="155" y2="122" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <line x1="185" y1="33" x2="185" y2="104" stroke="var(--secondary)" stroke-dasharray="3,3"/>
+              <circle cx="155" cy="122" r="3.5" fill="var(--data-3)"/>
+              <circle cx="185" cy="104" r="3.5" fill="var(--data-3)"/>
+              <line x1="155" y1="122" x2="185" y2="104" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="195" y="34" fill="var(--primary)" font-family="var(--font-label)" font-size="11">β″ = v_β</text>
+              <text x="131" y="138" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">h_β ⊥ x₁₂</text>
+            </svg>
+            <p>Na rzutni π₂ przekrój redukuje się do odcinka na β″, a jego wielokąt rysuje się na π₁.</p>
+            <button type="button" class="btn-sm" onclick="loadPlanePreset('vproj')">Ustaw β ⊥ π₂ w wizualizatorze</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ IV: PRZYNALEŻNOŚĆ, RÓWNOLEGŁOŚĆ I PRZEBICIE -->
+    <section id="rozdzial-4" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-subtitle">Rozdział IV · Relacje i elementy wspólne</p>
+        <h2 class="section-title">Przynależność, równoległość oraz konstrukcja punktu przebicia</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            <strong>Warunki przynależności:</strong> punkt <strong>P</strong> należy do prostej <strong>l</strong> wtedy i tylko wtedy, gdy <strong>P′ ∈ l′</strong>, <strong>P″ ∈ l″</strong> oraz oba rzuty leżą na wspólnej odnoszącej. Prosta <strong>l</strong> leży na płaszczyźnie <strong>α</strong>, jeśli jej ślady leżą na jednoimiennych śladach płaszczyzny (<strong>H_l′ ∈ h_α</strong> i <strong>V_l″ ∈ v_α</strong>). Aby wpisać punkt <strong>P</strong> w płaszczyznę α, najprościej poprowadzić przez niego należącą do α <strong>prostą poziomą h</strong> (h″ ∥ x₁₂, V_h″ ∈ v_α, h′ ∥ h_α) lub <strong>czołową f</strong> (f′ ∥ x₁₂, H_f′ ∈ h_α, f″ ∥ v_α).
+          </p>
+          <p>
+            <strong>Warunki równoległości:</strong> dwie proste w przestrzeni są równoległe (<strong>a ∥ b</strong>), gdy ich jednoimienne rzuty są równoległe (<strong>a′ ∥ b′</strong> oraz <strong>a″ ∥ b″</strong>). Dwie płaszczyzny są równoległe (<strong>α ∥ β</strong>), gdy ich jednoimienne ślady są równoległe (<strong>h_α ∥ h_β</strong> i <strong>v_α ∥ v_β</strong>). Prosta <strong>l</strong> jest równoległa do płaszczyzny <strong>α</strong>, jeżeli jest równoległa do choć jednej prostej leżącej na tej płaszczyźnie.
+          </p>
+          <p>
+            <strong>Punkt przebicia prostej p z dowolną płaszczyzną α</strong> wyznaczamy ogólną metodą płaszczyzny pomocniczej: przez prostą p prowadzimy płaszczyznę rzutującą ε, znajdujemy krawędź <strong>k = α ∩ ε</strong>, a następnie przecięcie <strong>P = p ∩ k</strong>.
+          </p>
+        </div>
+
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div class="well-header" style="margin-bottom: 0;">
+            <span class="coord-label">Algorytm przebicia: P = p ∩ α</span>
+            <span class="badge" id="pierce-step-badge">Krok 1 z 4</span>
+          </div>
+          <svg id="pierce-svg" class="svg-stage" style="min-height: 280px;" viewBox="0 0 460 300" role="img" aria-label="Krok po kroku konstrukcja punktu przebicia prostej z płaszczyzną"></svg>
+          <div class="diag-box" id="pierce-desc"></div>
+          <div class="stepper-controls">
+            <button type="button" class="btn-sm" onclick="stepPierce(-1)">Poprzedni krok</button>
+            <button type="button" class="btn-action" onclick="stepPierce(1)">Następny krok</button>
+            <span class="step-indicator" id="pierce-step-label">Etap 1/4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ V: ZADANIA KONTROLNE -->
+    <section id="rozdzial-5" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-subtitle">Rozdział V · Weryfikacja intuicji</p>
+        <h2 class="section-title">Krótkie zadania sprawdzające</h2>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Opracowanie dydaktyczne z geometrii wykreślnej · Układ dwurzutniowy Gasparda Monge’a (π₁ / π₂)</span>
+      <span class="mono">Oznaczenia zgodne z kanonem akademickim: punkty (A), proste (l), płaszczyzny (α)</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ===========================
+       STAN GLOBALNY WIZUALIZATORA
+       =========================== */
+    const appState = {
+      mode: 'point',
+      unfoldDeg: 0,
+      point: { x: 1.8, y: 2.4, z: 2.6 },
+      line: {
+        ax: -3.4, ay: 1.0, az: 3.0,
+        bx: 3.0, by: 3.4, bz: 0.8
+      },
+      plane: {
+        x0: -2.6, angH: 48, angV: 44,
+        showHoriz: true, zH: 1.8, sPos: 2.2
+      },
+      belong: {
+        submode: 'line',
+        px: 0.4, py: 2.3, pz: 1.8
+      },
+      parallel: {
+        submode: 'planes',
+        lineDx: 0.0, lineDy: -1.6, lineDz: 1.1, lineTilt: 0,
+        bx0: 1.6, bAngH: 132, bAngV: 52
+      },
+      pierceStep: 1
+    };
+
+    const QUIZZES = [
+      {
+        id: 'q1',
+        question: `Oba rzuty punktu A (A′ i A″) znalazły się na epurze powyżej osi x₁₂. W której ćwiartce przestrzeni leży punkt A?`,
+        options: [
+          `W I ćwiartce (y > 0, z > 0)`,
+          `W II ćwiartce (y < 0, z > 0)`,
+          `W IV ćwiartce (y > 0, z < 0)`
+        ],
+        correct: 1,
+        explanation: `Wysokość z > 0 utrzymuje A″ nad osią x₁₂, natomiast ujemna głębokość y < 0 (za rzutnią π₂) po obróceniu rzutni π₁ w dół przerzuca rzut A′ również powyżej osi x₁₂.`
+      },
+      {
+        id: 'q2',
+        question: `Który ze śladów nie istnieje jako punkt właściwy dla prostej poziomej h (h ∥ π₁, z ≠ 0)?`,
+        options: [
+          `Ślad poziomy H_h`,
+          `Ślad pionowy V_h`,
+          `Oba ślady istnieją i leżą na osi x₁₂`
+        ],
+        correct: 0,
+        explanation: `Prosta pozioma jest równoległa do rzutni π₁ (rzut h″ ∥ x₁₂), więc nigdy nie przebija rzutni π₁ — nie posiada śladu poziomego H_h.`
+      },
+      {
+        id: 'q3',
+        question: `Na epurze zadano płaszczyznę α wyłącznie jedną skośną kreską α′ na rzutni poziomej π₁ (bez rzutu α″). Co to oznacza?`,
+        options: [
+          `Płaszczyzna α jest równoległa do rzutni π₁`,
+          `Płaszczyzna α jest poziomo rzutująca (α ⊥ π₁)`,
+          `Płaszczyzna α jest pionowo rzutująca (α ⊥ π₂)`
+        ],
+        correct: 1,
+        explanation: `Płaszczyzna rzutuje się w jedną linię prostą tylko wtedy, gdy jest prostopadła do danej rzutni. Skoro kreska α′ leży na π₁, płaszczyzna α stoi pionowo na π₁ (α ⊥ π₁).`
+      },
+      {
+        id: 'q4',
+        question: `Aby znaleźć punkt przebicia prostej dowolnej p z płaszczyzną α, przez prostą p wprowadzamy pomocniczą płaszczyznę ε. Jak najprościej ją wybrać?`,
+        options: [
+          `Jako płaszczyznę równoległą do α`,
+          `Jako płaszczyznę rzutującą (np. ε ⊥ π₁, gdzie ε′ = p′)`,
+          `Jako płaszczyznę przechodzącą przez oś x₁₂`
+        ],
+        correct: 1,
+        explanation: `Dla płaszczyzny poziomo rzutującej ε (ε′ = p′) rzut poziomy krawędzi k = α ∩ ε jest znany od razu (k′ = p′), a szukany punkt P″ powstaje bezpośrednio jako przecięcie p″ ∩ k″.`
+      }
+    ];
+
+    /* ===========================
+       POMOCNICZE FUNKCJE SVG & MAT
+       =========================== */
+    const EP_CX = 320;
+    const EP_CY = 240;
+    const EP_SCALE = 40; // 40 px = 1 cm
+
+    const S3D_CX = 190;
+    const S3D_CY = 138;
+    const S3D_SCALE = 21.5;
+    const CAM_YAW = 28 * Math.PI / 180;
+    const CAM_PITCH = 22 * Math.PI / 180;
+
+    function fmt(n, digits) {
+      const d = digits === undefined ? 1 : digits;
+      const val = Math.abs(n) < 1e-4 ? 0 : n;
+      return val.toFixed(d).replace('.', ',');
+    }
+
+    function svgEl(tag, attrs, text) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = document.createElementNS(ns, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          el.setAttribute(k, String(attrs[k]));
+        });
+      }
+      if (text !== undefined && text !== null) {
+        el.textContent = String(text);
+      }
+      return el;
+    }
+
+    function toEpureP1(x, y) {
+      return { x: EP_CX + x * EP_SCALE, y: EP_CY + y * EP_SCALE };
+    }
+    function toEpureP2(x, z) {
+      return { x: EP_CX + x * EP_SCALE, y: EP_CY - z * EP_SCALE };
+    }
+
+    function project3D(X, Y, Z) {
+      const sx = S3D_CX + S3D_SCALE * (X * Math.cos(CAM_YAW) - Y * Math.sin(CAM_YAW));
+      const sy = S3D_CY + S3D_SCALE * (
+        X * Math.sin(CAM_YAW) * Math.sin(CAM_PITCH) +
+        Y * Math.cos(CAM_YAW) * Math.sin(CAM_PITCH) -
+        Z * Math.cos(CAM_PITCH)
+      );
+      return { x: sx, y: sy };
+    }
+
+    function rotateOnP1(x, y, unfoldDeg) {
+      const rad = unfoldDeg * Math.PI / 180;
+      return {
+        X: x,
+        Y: y * Math.cos(rad),
+        Z: -y * Math.sin(rad)
+      };
+    }
+
+    function clipLineToBox(p1, p2, xmin, ymin, xmax, ymax) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) return null;
+      let t0 = -1000;
+      let t1 = 1000;
+      const checks = [
+        [-dx, p1.x - xmin],
+        [dx, xmax - p1.x],
+        [-dy, p1.y - ymin],
+        [dy, ymax - p1.y]
+      ];
+      for (let i = 0; i < checks.length; i++) {
+        const p = checks[i][0];
+        const q = checks[i][1];
+        if (Math.abs(p) < 1e-9) {
+          if (q < 0) return null;
+        } else {
+          const r = q / p;
+          if (p < 0) {
+            if (r > t1) return null;
+            if (r > t0) t0 = r;
+          } else {
+            if (r < t0) return null;
+            if (r < t1) t1 = r;
+          }
+        }
+      }
+      return {
+        a: { x: p1.x + t0 * dx, y: p1.y + t0 * dy },
+        b: { x: p1.x + t1 * dx, y: p1.y + t1 * dy }
+      };
+    }
+
+    function planeCoefficients(x0, angHdeg, angVdeg) {
+      const ah = angHdeg * Math.PI / 180;
+      const av = angVdeg * Math.PI / 180;
+      const A = Math.sin(ah) * Math.sin(av);
+      const B = -Math.cos(ah) * Math.sin(av);
+      const C = -Math.sin(ah) * Math.cos(av);
+      const D = A * x0;
+      return { A: A, B: B, C: C, D: D };
+    }
+
+    function planeTracesPoints(x0, angHdeg, angVdeg) {
+      const ah = angHdeg * Math.PI / 180;
+      const av = angVdeg * Math.PI / 180;
+      const X = { x: x0, y: 0, z: 0 };
+      const Hdir = { x: Math.cos(ah), y: Math.sin(ah), z: 0 };
+      const Vdir = { x: Math.cos(av), y: 0, z: Math.sin(av) };
+      return { X: X, Hdir: Hdir, Vdir: Vdir };
+    }
+
+    /* ===========================
+       RYSOWANIE EPURU 2D
+       =========================== */
+    function drawEpureGrid(svg) {
+      svg.innerHTML = '';
+      // Tła strefowe (subtelne rozróżnienie π2 i π1)
+      svg.appendChild(svgEl('rect', {
+        x: 0, y: 0, width: 640, height: EP_CY,
+        fill: 'var(--plane-p2-fill)'
+      }));
+      svg.appendChild(svgEl('rect', {
+        x: 0, y: EP_CY, width: 640, height: 480 - EP_CY,
+        fill: 'var(--plane-p1-fill)'
+      }));
+
+      // Siatka co 1 cm
+      for (let gx = -7; gx <= 7; gx++) {
+        const px = EP_CX + gx * EP_SCALE;
+        svg.appendChild(svgEl('line', {
+          x1: px, y1: 12, x2: px, y2: 468,
+          stroke: 'var(--grid-line)',
+          'stroke-width': gx === 0 ? 1.2 : 0.75,
+          'stroke-dasharray': gx === 0 ? '4,4' : 'none'
+        }));
+      }
+      for (let gy = -5; gy <= 5; gy++) {
+        if (gy === 0) continue;
+        const py = EP_CY + gy * EP_SCALE;
+        svg.appendChild(svgEl('line', {
+          x1: 20, y1: py, x2: 620, y2: py,
+          stroke: 'var(--grid-line)',
+          'stroke-width': 0.75
+        }));
+      }
+
+      // Oś x12
+      svg.appendChild(svgEl('line', {
+        x1: 18, y1: EP_CY, x2: 622, y2: EP_CY,
+        stroke: 'var(--on-surface-variant)',
+        'stroke-width': 2
+      }));
+      svg.appendChild(svgEl('text', {
+        x: 24, y: EP_CY - 8,
+        fill: 'var(--on-surface-variant)',
+        'font-family': 'var(--font-label)',
+        'font-size': 12,
+        'font-weight': 600
+      }, 'x₁₂'));
+      svg.appendChild(svgEl('text', {
+        x: 600, y: EP_CY - 8,
+        fill: 'var(--on-surface-variant)',
+        'font-family': 'var(--font-label)',
+        'font-size': 12,
+        'font-weight': 600
+      }, 'x₁₂'));
+
+      // Etykiety rzutni
+      svg.appendChild(svgEl('text', {
+        x: 24, y: 26,
+        fill: 'var(--primary)',
+        'font-family': 'var(--font-label)',
+        'font-size': 12,
+        'font-weight': 600
+      }, 'π₂ · rzutnia pionowa (+z nad osią)'));
+      svg.appendChild(svgEl('text', {
+        x: 24, y: 462,
+        fill: 'var(--tertiary)',
+        'font-family': 'var(--font-label)',
+        'font-size': 12,
+        'font-weight': 600
+      }, 'π₁ · rzutnia pozioma (+y pod osią)'));
+    }
+
+    function drawEpurePoint(svg, x, y, z, name, colorP1, colorP2) {
+      const p1 = toEpureP1(x, y);
+      const p2 = toEpureP2(x, z);
+      const c1 = colorP1 || 'var(--tertiary)';
+      const c2 = colorP2 || 'var(--primary)';
+
+      // Linia odnosząca
+      const minY = Math.min(p1.y, p2.y, EP_CY);
+      const maxY = Math.max(p1.y, p2.y, EP_CY);
+      svg.appendChild(svgEl('line', {
+        x1: p1.x, y1: minY, x2: p1.x, y2: maxY,
+        stroke: 'var(--secondary)',
+        'stroke-width': 1.25,
+        'stroke-dasharray': '4,4'
+      }));
+
+      // Kreska na osi x12
+      svg.appendChild(svgEl('line', {
+        x1: p1.x, y1: EP_CY - 4, x2: p1.x, y2: EP_CY + 4,
+        stroke: 'var(--on-surface-variant)',
+        'stroke-width': 1.5
+      }));
+
+      // Rzut 1 (P')
+      svg.appendChild(svgEl('circle', {
+        cx: p1.x, cy: p1.y, r: 5.5,
+        fill: c1, stroke: 'var(--background)', 'stroke-width': 1.5
+      }));
+      const offY1 = (Math.abs(p1.y - p2.y) < 16 && p1.y >= p2.y) ? 17 : 15;
+      svg.appendChild(svgEl('text', {
+        x: p1.x + 8, y: p1.y + offY1,
+        fill: c1,
+        'font-family': 'var(--font-label)',
+        'font-size': 13,
+        'font-weight': 600
+      }, name + '′'));
+
+      // Rzut 2 (P'')
+      svg.appendChild(svgEl('circle', {
+        cx: p2.x, cy: p2.y, r: 5.5,
+        fill: c2, stroke: 'var(--background)', 'stroke-width': 1.5
+      }));
+      const offY2 = (Math.abs(p1.y - p2.y) < 16 && p2.y <= p1.y) ? -10 : -8;
+      svg.appendChild(svgEl('text', {
+        x: p2.x + 8, y: p2.y + offY2,
+        fill: c2,
+        'font-family': 'var(--font-label)',
+        'font-size': 13,
+        'font-weight': 600
+      }, name + '″'));
+    }
+
+    function drawEpureLineByPoints(svg, A, B, label, c1, c2, dashedExt) {
+      const a1 = toEpureP1(A.x, A.y);
+      const b1 = toEpureP1(B.x, B.y);
+      const a2 = toEpureP2(A.x, A.z);
+      const b2 = toEpureP2(B.x, B.z);
+
+      const box1 = clipLineToBox(a1, b1, 24, 18, 616, 462);
+      const box2 = clipLineToBox(a2, b2, 24, 18, 616, 462);
+
+      if (dashedExt && box1) {
+        svg.appendChild(svgEl('line', {
+          x1: box1.a.x, y1: box1.a.y, x2: box1.b.x, y2: box1.b.y,
+          stroke: c1, 'stroke-width': 1.25, 'stroke-dasharray': '5,5', opacity: 0.55
+        }));
+      }
+      if (dashedExt && box2) {
+        svg.appendChild(svgEl('line', {
+          x1: box2.a.x, y1: box2.a.y, x2: box2.b.x, y2: box2.b.y,
+          stroke: c2, 'stroke-width': 1.25, 'stroke-dasharray': '5,5', opacity: 0.55
+        }));
+      }
+
+      if (Math.hypot(b1.x - a1.x, b1.y - a1.y) > 2) {
+        svg.appendChild(svgEl('line', {
+          x1: a1.x, y1: a1.y, x2: b1.x, y2: b1.y,
+          stroke: c1, 'stroke-width': 2.6, 'stroke-linecap': 'round'
+        }));
+      }
+      if (Math.hypot(b2.x - a2.x, b2.y - a2.y) > 2) {
+        svg.appendChild(svgEl('line', {
+          x1: a2.x, y1: a2.y, x2: b2.x, y2: b2.y,
+          stroke: c2, 'stroke-width': 2.6, 'stroke-linecap': 'round'
+        }));
+      }
+
+      if (label) {
+        const lx1 = Math.max(30, Math.min(590, (a1.x + b1.x) / 2 + 8));
+        const ly1 = Math.max(28, Math.min(450, (a1.y + b1.y) / 2 + 16));
+        const lx2 = Math.max(30, Math.min(590, (a2.x + b2.x) / 2 + 8));
+        const ly2 = Math.max(28, Math.min(450, (a2.y + b2.y) / 2 - 10));
+        svg.appendChild(svgEl('text', {
+          x: lx1, y: ly1, fill: c1, 'font-family': 'var(--font-label)', 'font-size': 13, 'font-weight': 600
+        }, label + '′'));
+        svg.appendChild(svgEl('text', {
+          x: lx2, y: ly2, fill: c2, 'font-family': 'var(--font-label)', 'font-size': 13, 'font-weight': 600
+        }, label + '″'));
+      }
+    }
+
+    function drawPlaneTracesEpure(svg, x0, angH, angV, name, c1, c2) {
+      const tr = planeTracesPoints(x0, angH, angV);
+      const Xep = toEpureP1(tr.X.x, 0);
+      const H2 = toEpureP1(tr.X.x + tr.Hdir.x * 4, tr.Hdir.y * 4);
+      const V2 = toEpureP2(tr.X.x + tr.Vdir.x * 4, tr.Vdir.z * 4);
+
+      // Przedłużenia przerywane po drugiej stronie x12
+      const Hneg = toEpureP1(tr.X.x - tr.Hdir.x * 3, -tr.Hdir.y * 3);
+      const Vneg = toEpureP2(tr.X.x - tr.Vdir.x * 3, -tr.Vdir.z * 3);
+
+      const hClipPos = clipLineToBox(Xep, H2, 20, EP_CY, 620, 466);
+      const vClipPos = clipLineToBox(Xep, V2, 20, 16, 620, EP_CY);
+      const hClipNeg = clipLineToBox(Xep, Hneg, 20, 16, 620, EP_CY);
+      const vClipNeg = clipLineToBox(Xep, Vneg, 20, EP_CY, 620, 466);
+
+      if (hClipNeg) {
+        svg.appendChild(svgEl('line', {
+          x1: Xep.x, y1: Xep.y, x2: hClipNeg.b.x, y2: hClipNeg.b.y,
+          stroke: c1, 'stroke-width': 1.2, 'stroke-dasharray': '4,5', opacity: 0.45
+        }));
+      }
+      if (vClipNeg) {
+        svg.appendChild(svgEl('line', {
+          x1: Xep.x, y1: Xep.y, x2: vClipNeg.b.x, y2: vClipNeg.b.y,
+          stroke: c2, 'stroke-width': 1.2, 'stroke-dasharray': '4,5', opacity: 0.45
+        }));
+      }
+
+      if (hClipPos) {
+        svg.appendChild(svgEl('line', {
+          x1: Xep.x, y1: Xep.y, x2: hClipPos.b.x, y2: hClipPos.b.y,
+          stroke: c1, 'stroke-width': 2.6, 'stroke-linecap': 'round'
+        }));
+        const tx = Math.max(30, Math.min(585, (Xep.x + hClipPos.b.x) * 0.58 + 8));
+        const ty = Math.max(EP_CY + 18, Math.min(452, (Xep.y + hClipPos.b.y) * 0.58 + 6));
+        svg.appendChild(svgEl('text', {
+          x: tx, y: ty, fill: c1, 'font-family': 'var(--font-label)', 'font-size': 13, 'font-weight': 600
+        }, 'h_' + name));
+      }
+      if (vClipPos) {
+        svg.appendChild(svgEl('line', {
+          x1: Xep.x, y1: Xep.y, x2: vClipPos.b.x, y2: vClipPos.b.y,
+          stroke: c2, 'stroke-width': 2.6, 'stroke-linecap': 'round'
+        }));
+        const tx = Math.max(30, Math.min(585, (Xep.x + vClipPos.b.x) * 0.58 + 8));
+        const ty = Math.max(28, Math.min(EP_CY - 12, (Xep.y + vClipPos.b.y) * 0.58 - 6));
+        svg.appendChild(svgEl('text', {
+          x: tx, y: ty, fill: c2, 'font-family': 'var(--font-label)', 'font-size': 13, 'font-weight': 600
+        }, 'v_' + name));
+      }
+
+      // Punkt X_alpha na osi x12
+      if (Xep.x >= 20 && Xep.x <= 620) {
+        svg.appendChild(svgEl('circle', {
+          cx: Xep.x, cy: Xep.y, r: 4.5,
+          fill: 'var(--on-surface)', stroke: 'var(--background)', 'stroke-width': 1.5
+        }));
+        svg.appendChild(svgEl('text', {
+          x: Xep.x - 16, y: EP_CY - 10, fill: 'var(--on-surface)',
+          'font-family': 'var(--font-label)', 'font-size': 12
+        }, 'X_' + name));
+      }
+    }
+
+    /* ===========================
+       RYSOWANIE PRZESTRZENI 3D
+       =========================== */
+    function draw3DBase(svg, unfoldDeg) {
+      svg.innerHTML = '';
+      // Rzutnia pionowa π2 (stała)
+      const p2Corners = [
+        project3D(-5.2, 0, -3.5),
+        project3D(5.2, 0, -3.5),
+        project3D(5.2, 0, 4.2),
+        project3D(-5.2, 0, 4.2)
+      ];
+      svg.appendChild(svgEl('polygon', {
+        points: p2Corners.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' '),
+        fill: 'var(--plane-p2-fill)',
+        stroke: 'var(--outline)',
+        'stroke-width': 1.2
+      }));
+
+      // Rzutnia pozioma π1 (obracana wokół x12 o unfoldDeg)
+      const rA = rotateOnP1(-5.2, -3.6, unfoldDeg);
+      const rB = rotateOnP1(5.2, -3.6, unfoldDeg);
+      const rC = rotateOnP1(5.2, 4.2, unfoldDeg);
+      const rD = rotateOnP1(-5.2, 4.2, unfoldDeg);
+      const p1Corners = [
+        project3D(rA.X, rA.Y, rA.Z),
+        project3D(rB.X, rB.Y, rB.Z),
+        project3D(rC.X, rC.Y, rC.Z),
+        project3D(rD.X, rD.Y, rD.Z)
+      ];
+      svg.appendChild(svgEl('polygon', {
+        points: p1Corners.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' '),
+        fill: 'var(--plane-p1-fill)',
+        stroke: 'var(--outline)',
+        'stroke-width': 1.2
+      }));
+
+      // Oś x12
+      const axL = project3D(-5.4, 0, 0);
+      const axR = project3D(5.4, 0, 0);
+      svg.appendChild(svgEl('line', {
+        x1: axL.x, y1: axL.y, x2: axR.x, y2: axR.y,
+        stroke: 'var(--on-surface-variant)', 'stroke-width': 2
+      }));
+      svg.appendChild(svgEl('text', {
+        x: axR.x - 16, y: axR.y + 14, fill: 'var(--on-surface-variant)',
+        'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600
+      }, 'x₁₂'));
+
+      // Etykiety π2 i π1 w narożnikach
+      const lbl2 = project3D(-4.7, 0, 3.6);
+      svg.appendChild(svgEl('text', {
+        x: lbl2.x, y: lbl2.y, fill: 'var(--primary)',
+        'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600
+      }, 'π₂'));
+
+      const rLbl1 = rotateOnP1(-4.7, 3.5, unfoldDeg);
+      const lbl1 = project3D(rLbl1.X, rLbl1.Y, rLbl1.Z);
+      svg.appendChild(svgEl('text', {
+        x: lbl1.x, y: lbl1.y, fill: 'var(--tertiary)',
+        'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600
+      }, 'π₁'));
+    }
+
+    function draw3DPoint(svg, x, y, z, name, unfoldDeg, c1, c2) {
+      const col1 = c1 || 'var(--tertiary)';
+      const col2 = c2 || 'var(--primary)';
+      const rP1 = rotateOnP1(x, y, unfoldDeg);
+      const sP1 = project3D(rP1.X, rP1.Y, rP1.Z);
+      const sP2 = project3D(x, 0, z);
+      const sAx = project3D(x, 0, 0);
+
+      // Odnoszące na obu rzutniach
+      svg.appendChild(svgEl('line', {
+        x1: sAx.x, y1: sAx.y, x2: sP1.x, y2: sP1.y,
+        stroke: 'var(--secondary)', 'stroke-width': 1, 'stroke-dasharray': '3,3'
+      }));
+      svg.appendChild(svgEl('line', {
+        x1: sAx.x, y1: sAx.y, x2: sP2.x, y2: sP2.y,
+        stroke: 'var(--secondary)', 'stroke-width': 1, 'stroke-dasharray': '3,3'
+      }));
+
+      // Punkt przestrzenny i promienie rzutujące (widoczne, gdy rzutnia nie jest w pełni rozłożona)
+      const rayOpacity = Math.max(0, 1 - unfoldDeg / 55);
+      if (rayOpacity > 0.02) {
+        const sP = project3D(x, y, z);
+        svg.appendChild(svgEl('line', {
+          x1: sP.x, y1: sP.y, x2: sP1.x, y2: sP1.y,
+          stroke: col1, 'stroke-width': 1.1, 'stroke-dasharray': '2,2', opacity: rayOpacity
+        }));
+        svg.appendChild(svgEl('line', {
+          x1: sP.x, y1: sP.y, x2: sP2.x, y2: sP2.y,
+          stroke: col2, 'stroke-width': 1.1, 'stroke-dasharray': '2,2', opacity: rayOpacity
+        }));
+        svg.appendChild(svgEl('circle', {
+          cx: sP.x, cy: sP.y, r: 4.8,
+          fill: 'var(--on-surface)', stroke: 'var(--background)', 'stroke-width': 1.2, opacity: rayOpacity
+        }));
+        svg.appendChild(svgEl('text', {
+          x: sP.x + 7, y: sP.y - 6, fill: 'var(--on-surface)',
+          'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600, opacity: rayOpacity
+        }, name));
+      }
+
+      svg.appendChild(svgEl('circle', {
+        cx: sP1.x, cy: sP1.y, r: 4, fill: col1, stroke: 'var(--background)', 'stroke-width': 1
+      }));
+      svg.appendChild(svgEl('text', {
+        x: sP1.x + 6, y: sP1.y + 11, fill: col1,
+        'font-family': 'var(--font-label)', 'font-size': 11
+      }, name + '′'));
+
+      svg.appendChild(svgEl('circle', {
+        cx: sP2.x, cy: sP2.y, r: 4, fill: col2, stroke: 'var(--background)', 'stroke-width': 1
+      }));
+      svg.appendChild(svgEl('text', {
+        x: sP2.x + 6, y: sP2.y - 5, fill: col2,
+        'font-family': 'var(--font-label)', 'font-size': 11
+      }, name + '″'));
+    }
+
+    function draw3DLine(svg, A, B, unfoldDeg, c1, c2) {
+      const rA1 = rotateOnP1(A.x, A.y, unfoldDeg);
+      const rB1 = rotateOnP1(B.x, B.y, unfoldDeg);
+      const sA1 = project3D(rA1.X, rA1.Y, rA1.Z);
+      const sB1 = project3D(rB1.X, rB1.Y, rB1.Z);
+      const sA2 = project3D(A.x, 0, A.z);
+      const sB2 = project3D(B.x, 0, B.z);
+
+      svg.appendChild(svgEl('line', {
+        x1: sA1.x, y1: sA1.y, x2: sB1.x, y2: sB1.y,
+        stroke: c1, 'stroke-width': 2.2
+      }));
+      svg.appendChild(svgEl('line', {
+        x1: sA2.x, y1: sA2.y, x2: sB2.x, y2: sB2.y,
+        stroke: c2, 'stroke-width': 2.2
+      }));
+
+      const rayOpacity = Math.max(0, 1 - unfoldDeg / 55);
+      if (rayOpacity > 0.02) {
+        const sA = project3D(A.x, A.y, A.z);
+        const sB = project3D(B.x, B.y, B.z);
+        svg.appendChild(svgEl('line', {
+          x1: sA.x, y1: sA.y, x2: sB.x, y2: sB.y,
+          stroke: 'var(--on-surface)', 'stroke-width': 2.4, opacity: rayOpacity
+        }));
+      }
+    }
+
+    function draw3DPlane(svg, x0, angH, angV, unfoldDeg, fillToken, strokeH, strokeV) {
+      const tr = planeTracesPoints(x0, angH, angV);
+      const pX = project3D(tr.X.x, 0, 0);
+      const Hpt3 = { x: tr.X.x + tr.Hdir.x * 3.4, y: tr.Hdir.y * 3.4, z: 0 };
+      const Vpt3 = { x: tr.X.x + tr.Vdir.x * 3.4, y: 0, z: tr.Vdir.z * 3.4 };
+
+      const rH = rotateOnP1(Hpt3.x, Hpt3.y, unfoldDeg);
+      const sH = project3D(rH.X, rH.Y, rH.Z);
+      const sV = project3D(Vpt3.x, 0, Vpt3.z);
+
+      const spaceOpacity = Math.max(0.15, 1 - unfoldDeg / 95);
+      if (unfoldDeg < 75) {
+        const sHspace = project3D(Hpt3.x, Hpt3.y, 0);
+        svg.appendChild(svgEl('polygon', {
+          points: pX.x + ',' + pX.y + ' ' + sHspace.x + ',' + sHspace.y + ' ' + sV.x + ',' + sV.y,
+          fill: fillToken,
+          opacity: spaceOpacity * 0.9
+        }));
+      }
+      svg.appendChild(svgEl('line', {
+        x1: pX.x, y1: pX.y, x2: sH.x, y2: sH.y,
+        stroke: strokeH, 'stroke-width': 2.2
+      }));
+      svg.appendChild(svgEl('line', {
+        x1: pX.x, y1: pX.y, x2: sV.x, y2: sV.y,
+        stroke: strokeV, 'stroke-width': 2.2
+      }));
+    }
+
+    /* ===========================
+       PRZEŁĄCZANIE TRYBÓW I SUWAKÓW
+       =========================== */
+    function renderControlsPanel() {
+      const box = document.getElementById('dynamic-controls');
+      if (!box) return;
+      const m = appState.mode;
+
+      if (m === 'point') {
+        const p = appState.point;
+        box.innerHTML = `
+          <h3 class="control-group-title">Współrzędne punktu A (w jednostkach j)</h3>
+          <div class="sliders-grid">
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-px">Odcięta x_A (położenie wzdłuż osi x₁₂)</label><span class="slider-val" id="out-px">${fmt(p.x)}</span></div>
+              <input type="range" id="sl-px" min="-5" max="5" step="0.2" value="${p.x}" oninput="updatePointCoord('x', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-py">Głębokość y_A (odległość od π₂)</label><span class="slider-val" id="out-py">${fmt(p.y)}</span></div>
+              <input type="range" id="sl-py" min="-4" max="4" step="0.2" value="${p.y}" oninput="updatePointCoord('y', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-pz">Wysokość z_A (odległość od π₁)</label><span class="slider-val" id="out-pz">${fmt(p.z)}</span></div>
+              <input type="range" id="sl-pz" min="-4" max="4" step="0.2" value="${p.z}" oninput="updatePointCoord('z', this.value)">
+            </div>
+          </div>
+          <div class="preset-row" aria-label="Szybkie przykłady ćwiartek">
+            <button type="button" class="btn-sm" onclick="loadPointPreset(1.8, 2.4, 2.6)">I ćwiartka</button>
+            <button type="button" class="btn-sm" onclick="loadPointPreset(-1.4, -2.2, 3.0)">II ćwiartka</button>
+            <button type="button" class="btn-sm" onclick="loadPointPreset(0.8, -2.6, -2.2)">III ćwiartka</button>
+            <button type="button" class="btn-sm" onclick="loadPointPreset(2.0, 2.8, -1.8)">IV ćwiartka</button>
+          </div>
+        `;
+      } else if (m === 'line') {
+        const l = appState.line;
+        box.innerHTML = `
+          <h3 class="control-group-title">Punkty wyznaczające prostą l(A, B)</h3>
+          <div class="sliders-grid">
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-ax">Punkt A · odcięta x_A</label><span class="slider-val" id="out-ax">${fmt(l.ax)}</span></div>
+              <input type="range" id="sl-ax" min="-5" max="5" step="0.2" value="${l.ax}" oninput="updateLineCoord('ax', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-ay">Punkt A · głębokość y_A</label><span class="slider-val" id="out-ay">${fmt(l.ay)}</span></div>
+              <input type="range" id="sl-ay" min="-3.5" max="4" step="0.2" value="${l.ay}" oninput="updateLineCoord('ay', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-az">Punkt A · wysokość z_A</label><span class="slider-val" id="out-az">${fmt(l.az)}</span></div>
+              <input type="range" id="sl-az" min="-3.5" max="4" step="0.2" value="${l.az}" oninput="updateLineCoord('az', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-bx">Punkt B · odcięta x_B</label><span class="slider-val" id="out-bx">${fmt(l.bx)}</span></div>
+              <input type="range" id="sl-bx" min="-5" max="5" step="0.2" value="${l.bx}" oninput="updateLineCoord('bx', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-by">Punkt B · głębokość y_B</label><span class="slider-val" id="out-by">${fmt(l.by)}</span></div>
+              <input type="range" id="sl-by" min="-3.5" max="4" step="0.2" value="${l.by}" oninput="updateLineCoord('by', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-bz">Punkt B · wysokość z_B</label><span class="slider-val" id="out-bz">${fmt(l.bz)}</span></div>
+              <input type="range" id="sl-bz" min="-3.5" max="4" step="0.2" value="${l.bz}" oninput="updateLineCoord('bz', this.value)">
+            </div>
+          </div>
+          <div class="preset-row" aria-label="Położenia szczególne prostej">
+            <button type="button" class="btn-sm" onclick="loadLinePreset('general')">Dowolna</button>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('horizontal')">Pozioma (∥ π₁)</button>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('frontal')">Czołowa (∥ π₂)</button>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('vertical')">Pionowa (⊥ π₁)</button>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('celowa')">Celowa (⊥ π₂)</button>
+            <button type="button" class="btn-sm" onclick="loadLinePreset('profile')">Profilu (⊥ x₁₂)</button>
+          </div>
+        `;
+      } else if (m === 'plane') {
+        const pl = appState.plane;
+        box.innerHTML = `
+          <h3 class="control-group-title">Parametry śladów płaszczyzny α</h3>
+          <div class="sliders-grid">
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-x0">Punkt przecięcia z osią x₁₂ (X_α)</label><span class="slider-val" id="out-x0">${fmt(pl.x0)}</span></div>
+              <input type="range" id="sl-x0" min="-4.5" max="4.5" step="0.2" value="${pl.x0}" oninput="updatePlaneParam('x0', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-ah">Kąt śladu poziomego h_α</label><span class="slider-val" id="out-ah">${pl.angH}°</span></div>
+              <input type="range" id="sl-ah" min="15" max="165" step="1" value="${pl.angH}" oninput="updatePlaneParam('angH', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-av">Kąt śladu pionowego v_α</label><span class="slider-val" id="out-av">${pl.angV}°</span></div>
+              <input type="range" id="sl-av" min="15" max="165" step="1" value="${pl.angV}" oninput="updatePlaneParam('angV', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-zh">Wysokość prostej poziomej h ∈ α (z_h)</label><span class="slider-val" id="out-zh">${fmt(pl.zH)}</span></div>
+              <input type="range" id="sl-zh" min="0.4" max="3.6" step="0.2" value="${pl.zH}" oninput="updatePlaneParam('zH', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-spos">Położenie punktu P wzdłuż prostej h</label><span class="slider-val" id="out-spos">${fmt(pl.sPos)}</span></div>
+              <input type="range" id="sl-spos" min="0.4" max="4.0" step="0.2" value="${pl.sPos}" oninput="updatePlaneParam('sPos', this.value)">
+            </div>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="btn-sm" onclick="loadPlanePreset('general')">Płaszczyzna dowolna</button>
+            <button type="button" class="btn-sm" onclick="loadPlanePreset('hproj')">Poziomo rzutująca (⊥ π₁)</button>
+            <button type="button" class="btn-sm" onclick="loadPlanePreset('vproj')">Pionowo rzutująca (⊥ π₂)</button>
+          </div>
+        `;
+      } else if (m === 'belong') {
+        const b = appState.belong;
+        box.innerHTML = `
+          <h3 class="control-group-title">Badanie przynależności punktu P</h3>
+          <div class="submode-row">
+            <button type="button" class="btn-sm ${b.submode === 'line' ? 'is-selected' : ''}" onclick="setBelongSubmode('line')">Punkt P do prostej l</button>
+            <button type="button" class="btn-sm ${b.submode === 'plane' ? 'is-selected' : ''}" onclick="setBelongSubmode('plane')">Punkt P do płaszczyzny α</button>
+          </div>
+          <div class="sliders-grid">
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-bpx">Odcięta x_P</label><span class="slider-val" id="out-bpx">${fmt(b.px)}</span></div>
+              <input type="range" id="sl-bpx" min="-4.5" max="4.5" step="0.1" value="${b.px}" oninput="updateBelongCoord('px', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-bpy">Głębokość y_P</label><span class="slider-val" id="out-bpy">${fmt(b.py)}</span></div>
+              <input type="range" id="sl-bpy" min="-2.5" max="4.0" step="0.1" value="${b.py}" oninput="updateBelongCoord('py', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row"><label for="sl-bpz">Wysokość z_P</label><span class="slider-val" id="out-bpz">${fmt(b.pz)}</span></div>
+              <input type="range" id="sl-bpz" min="-2.5" max="4.0" step="0.1" value="${b.pz}" oninput="updateBelongCoord('pz', this.value)">
+            </div>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="btn-action" onclick="snapBelongPoint()">Dopasuj punkt P do elementu</button>
+            <button type="button" class="btn-sm" onclick="shiftBelongPointOff()">Odsuń P poza element</button>
+          </div>
+        `;
+      } else if (m === 'parallel') {
+        const pr = appState.parallel;
+        if (pr.submode === 'lines') {
+          box.innerHTML = `
+            <h3 class="control-group-title">Równoległość dwóch prostych (a i b)</h3>
+            <div class="submode-row">
+              <button type="button" class="btn-sm is-selected" onclick="setParallelSubmode('lines')">Proste a i b</button>
+              <button type="button" class="btn-sm" onclick="setParallelSubmode('planes')">Płaszczyzny α i β (krawędź k)</button>
+            </div>
+            <div class="sliders-grid">
+              <div class="slider-field">
+                <div class="slider-label-row"><label for="sl-ldy">Przesunięcie prostej b w głębokości (Δy)</label><span class="slider-val" id="out-ldy">${fmt(pr.lineDy)}</span></div>
+                <input type="range" id="sl-ldy" min="-2.5" max="2.5" step="0.2" value="${pr.lineDy}" oninput="updateParallelParam('lineDy', this.value)">
+              </div>
+              <div class="slider-field">
+                <div class="slider-label-row"><label for="sl-ldz">Przesunięcie prostej b w wysokości (Δz)</label><span class="slider-val" id="out-ldz">${fmt(pr.lineDz)}</span></div>
+                <input type="range" id="sl-ldz" min="-2.5" max="2.5" step="0.2" value="${pr.lineDz}" oninput="updateParallelParam('lineDz', this.value)">
+              </div>
+              <div class="slider-field">
+                <div class="slider-label-row"><label for="sl-ltilt">Odchylenie kierunkowe prostej b</label><span class="slider-val" id="out-ltilt">${pr.lineTilt}°</span></div>
+                <input type="range" id="sl-ltilt" min="-35" max="35" step="1" value="${pr.lineTilt}" oninput="updateParallelParam('lineTilt', this.value)">
+              </div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="btn-action" onclick="makeLinesParallel()">Ustaw a ∥ b (odchylenie 0°)</button>
+            </div>
+          `;
+        } else {
+          box.innerHTML = `
+            <h3 class="control-group-title">Dwie płaszczyzny α i β (równoległość lub krawędź k)</h3>
+            <div class="submode-row">
+              <button type="button" class="btn-sm" onclick="setParallelSubmode('lines')">Proste a i b</button>
+              <button type="button" class="btn-sm is-selected" onclick="setParallelSubmode('planes')">Płaszczyzny α i β (krawędź k)</button>
+            </div>
+            <div class="sliders-grid">
+              <div class="slider-field">
+                <div class="slider-label-row"><label for="sl-bx0">Punkt X_β na osi x₁₂</label><span class="slider-val" id="out-bx0">${fmt(pr.bx0)}</span></div>
+                <input type="range" id="sl-bx0" min="-4.5" max="4.5" step="0.2" value="${pr.bx0}" oninput="updateParallelParam('bx0', this.value)">
+              </div>
+              <div class="slider-field">
+                <div class="slider-label-row"><label for="sl-bah">Kąt śladu poziomego h_β</label><span class="slider-val" id="out-bah">${pr.bAngH}°</span></div>
+                <input type="range" id="sl-bah" min="15" max="165" step="1" value="${pr.bAngH}" oninput="updateParallelParam('bAngH', this.value)">
+              </div>
+              <div class="slider-field">
+                <div class="slider-label-row"><label for="sl-bav">Kąt śladu pionowego v_β</label><span class="slider-val" id="out-bav">${pr.bAngV}°</span></div>
+                <input type="range" id="sl-bav" min="15" max="165" step="1" value="${pr.bAngV}" oninput="updateParallelParam('bAngV', this.value)">
+              </div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="btn-action" onclick="makePlanesParallel()">Ustaw α ∥ β</button>
+              <button type="button" class="btn-sm" onclick="loadIntersectingPlanes()">Krawędź k = α ∩ β</button>
+              <button type="button" class="btn-sm" onclick="loadHProjIntersect()">Przecięcie z β ⊥ π₁</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /* ===========================
+       GŁÓWNE RENDEROWANIE SCENY
+       =========================== */
+    function renderScene() {
+      const epSvg = document.getElementById('epure-svg');
+      const s3dSvg = document.getElementById('space3d-svg');
+      const telEl = document.getElementById('telemetry-readouts');
+      const diagEl = document.getElementById('lab-diagnosis');
+      if (!epSvg || !s3dSvg || !telEl || !diagEl) return;
+
+      drawEpureGrid(epSvg);
+      draw3DBase(s3dSvg, appState.unfoldDeg);
+
+      const m = appState.mode;
+      let tiles = [];
+      let diagHtml = '';
+
+      if (m === 'point') {
+        const p = appState.point;
+        drawEpurePoint(epSvg, p.x, p.y, p.z, 'A');
+        draw3DPoint(s3dSvg, p.x, p.y, p.z, 'A', appState.unfoldDeg);
+
+        let loc = '';
+        let badgeCls = 'badge';
+        if (Math.abs(p.y) < 1e-4 && Math.abs(p.z) < 1e-4) {
+          loc = `Na osi rzutów x₁₂`;
+          badgeCls = 'badge badge-ok';
+        } else if (Math.abs(p.z) < 1e-4) {
+          loc = `Na rzutni poziomej π₁ (z = 0)`;
+          badgeCls = 'badge badge-ok';
+        } else if (Math.abs(p.y) < 1e-4) {
+          loc = `Na rzutni pionowej π₂ (y = 0)`;
+          badgeCls = 'badge badge-ok';
+        } else if (p.y > 0 && p.z > 0) {
+          loc = `I ćwiartka przestrzeni`;
+          badgeCls = 'badge badge-ok';
+        } else if (p.y < 0 && p.z > 0) {
+          loc = `II ćwiartka przestrzeni`;
+        } else if (p.y < 0 && p.z < 0) {
+          loc = `III ćwiartka przestrzeni`;
+        } else {
+          loc = `IV ćwiartka przestrzeni`;
+        }
+
+        tiles = [
+          { lbl: `Współrzędne A`, val: `(${fmt(p.x)}; ${fmt(p.y)}; ${fmt(p.z)})` },
+          { lbl: `Rzut poziomy A′`, val: p.y > 0 ? `${fmt(p.y)} j pod x₁₂` : (p.y < 0 ? `${fmt(-p.y)} j nad x₁₂` : `na osi x₁₂`) },
+          { lbl: `Rzut pionowy A″`, val: p.z > 0 ? `${fmt(p.z)} j nad x₁₂` : (p.z < 0 ? `${fmt(-p.z)} j pod x₁₂` : `na osi x₁₂`) },
+          { lbl: `Położenie`, val: `<span class="${badgeCls}">${loc}</span>` }
+        ];
+        diagHtml = `<strong>Diagnoza epuru:</strong> Rzuty <strong>A′</strong> i <strong>A″</strong> leżą na wspólnej linii odnoszącej prostopadłej do x₁₂ na odciętej <span class="mono">x = ${fmt(p.x)}</span>. Aktualny obszar: <strong>${loc}</strong>.`;
+      } else if (m === 'line') {
+        const l = appState.line;
+        const A = { x: l.ax, y: l.ay, z: l.az };
+        const B = { x: l.bx, y: l.by, z: l.bz };
+        const dx = B.x - A.x;
+        const dy = B.y - A.y;
+        const dz = B.z - A.z;
+        const len = Math.hypot(dx, dy, dz);
+
+        if (len < 1e-4) {
+          drawEpurePoint(epSvg, A.x, A.y, A.z, 'A=B');
+          draw3DPoint(s3dSvg, A.x, A.y, A.z, 'A', appState.unfoldDeg);
+          tiles = [{ lbl: `Stan prostej`, val: `<span class="badge badge-warn">Punkty A i B się pokrywają</span>` }];
+          diagHtml = `<strong>Uwaga konstrukcyjna:</strong> Punkty A i B mają identyczne współrzędne — dwa różne punkty są niezbędne do wyznaczenia prostej.`;
+        } else {
+          drawEpureLineByPoints(epSvg, A, B, 'l', 'var(--tertiary)', 'var(--primary)', true);
+          drawEpurePoint(epSvg, A.x, A.y, A.z, 'A');
+          drawEpurePoint(epSvg, B.x, B.y, B.z, 'B');
+          draw3DLine(s3dSvg, A, B, appState.unfoldDeg, 'var(--tertiary)', 'var(--primary)');
+          draw3DPoint(s3dSvg, A.x, A.y, A.z, 'A', appState.unfoldDeg);
+          draw3DPoint(s3dSvg, B.x, B.y, B.z, 'B', appState.unfoldDeg);
+
+          let hText = `brak (l ∥ π₁)`;
+          if (Math.abs(dz) > 1e-4) {
+            const tH = -A.z / dz;
+            const H = { x: A.x + tH * dx, y: A.y + tH * dy, z: 0 };
+            hText = `(${fmt(H.x)}; ${fmt(H.y)}; 0)`;
+            if (Math.abs(H.x) <= 6.5 && Math.abs(H.y) <= 5.0) {
+              drawEpurePoint(epSvg, H.x, H.y, 0, 'H', 'var(--data-3)', 'var(--data-3)');
+            }
+          }
+
+          let vText = `brak (l ∥ π₂)`;
+          if (Math.abs(dy) > 1e-4) {
+            const tV = -A.y / dy;
+            const V = { x: A.x + tV * dx, y: 0, z: A.z + tV * dz };
+            vText = `(${fmt(V.x)}; 0; ${fmt(V.z)})`;
+            if (Math.abs(V.x) <= 6.5 && Math.abs(V.z) <= 5.0) {
+              drawEpurePoint(epSvg, V.x, 0, V.z, 'V', 'var(--data-4)', 'var(--data-4)');
+            }
+          }
+
+          const ang1 = Math.asin(Math.abs(dz) / len) * 180 / Math.PI;
+          const ang2 = Math.asin(Math.abs(dy) / len) * 180 / Math.PI;
+
+          let kind = `Prosta dowolna`;
+          if (Math.abs(dx) < 1e-4 && Math.abs(dy) < 1e-4) kind = `Prosta pionowa (⊥ π₁)`;
+          else if (Math.abs(dx) < 1e-4 && Math.abs(dz) < 1e-4) kind = `Prosta celowa (⊥ π₂)`;
+          else if (Math.abs(dx) < 1e-4) kind = `Prosta profilu (⊥ x₁₂)`;
+          else if (Math.abs(dz) < 1e-4) kind = `Prosta pozioma h (∥ π₁)`;
+          else if (Math.abs(dy) < 1e-4) kind = `Prosta czołowa f (∥ π₂)`;
+
+          tiles = [
+            { lbl: `Typ prostej`, val: `<span class="badge">${kind}</span>` },
+            { lbl: `Długość |AB|`, val: `${fmt(len, 2)} j` },
+            { lbl: `Ślad poziomy H`, val: hText },
+            { lbl: `Ślad pionowy V`, val: vText },
+            { lbl: `Kąt z π₁ / z π₂`, val: `${fmt(ang1, 1)}° / ${fmt(ang2, 1)}°` }
+          ];
+          diagHtml = `<strong>Analiza prostej l:</strong> Klasyfikacja: <strong>${kind}</strong>. Ślad poziomy H powstaje na przecięciu rzutu l″ z osią x₁₂ i przeniesieniu na l′, natomiast ślad pionowy V — na przecięciu l′ z x₁₂ i przeniesieniu na l″.`;
+        }
+      } else if (m === 'plane') {
+        const pl = appState.plane;
+        drawPlaneTracesEpure(epSvg, pl.x0, pl.angH, pl.angV, 'α', 'var(--tertiary)', 'var(--primary)');
+        draw3DPlane(s3dSvg, pl.x0, pl.angH, pl.angV, appState.unfoldDeg, 'var(--plane-alpha-fill)', 'var(--tertiary)', 'var(--primary)');
+
+        const coef = planeCoefficients(pl.x0, pl.angH, pl.angV);
+        const tr = planeTracesPoints(pl.x0, pl.angH, pl.angV);
+
+        // Prosta pozioma h ∈ α na wysokości zH
+        if (Math.abs(pl.angV - 90) > 0.5) {
+          const xVh = pl.x0 + (pl.zH / Math.tan(pl.angV * Math.PI / 180));
+          const Vh = { x: xVh, y: 0, z: pl.zH };
+          const P = {
+            x: Vh.x + tr.Hdir.x * pl.sPos,
+            y: tr.Hdir.y * pl.sPos,
+            z: pl.zH
+          };
+          drawEpureLineByPoints(epSvg, Vh, P, 'h', 'var(--data-3)', 'var(--data-3)', true);
+          drawEpurePoint(epSvg, Vh.x, 0, Vh.z, 'V_h', 'var(--data-3)', 'var(--data-3)');
+          drawEpurePoint(epSvg, P.x, P.y, P.z, 'P', 'var(--data-3)', 'var(--data-3)');
+          draw3DLine(s3dSvg, Vh, P, appState.unfoldDeg, 'var(--data-3)', 'var(--data-3)');
+          draw3DPoint(s3dSvg, P.x, P.y, P.z, 'P', appState.unfoldDeg, 'var(--data-3)', 'var(--data-3)');
+        }
+
+        let planeKind = `Płaszczyzna dowolna`;
+        if (pl.angV === 90 && pl.angH === 90) planeKind = `Płaszczyzna profilu (⊥ x₁₂)`;
+        else if (pl.angV === 90) planeKind = `Poziomo rzutująca (α ⊥ π₁)`;
+        else if (pl.angH === 90) planeKind = `Pionowo rzutująca (α ⊥ π₂)`;
+
+        tiles = [
+          { lbl: `Typ płaszczyzny`, val: `<span class="badge">${planeKind}</span>` },
+          { lbl: `Wierzchołek śladów`, val: `X_α = (${fmt(pl.x0)}; 0; 0)` },
+          { lbl: `Ślady h_α / v_α`, val: `${pl.angH}° / ${pl.angV}°` },
+          { lbl: `Równanie normalne`, val: `${fmt(coef.A, 2)}x ${coef.B >= 0 ? '+' : ''}${fmt(coef.B, 2)}y ${coef.C >= 0 ? '+' : ''}${fmt(coef.C, 2)}z = ${fmt(coef.D, 2)}` }
+        ];
+        diagHtml = `<strong>Konstrukcja na płaszczyźnie α:</strong> Wykreślona zielona prosta pozioma <strong>h</strong> (h″ ∥ x₁₂, h′ ∥ h_α) przechodzi przez ślad V_h na śladzie v_α — dlatego każdy punkt <strong>P</strong> leżący na jej rzutach należy do płaszczyzny α.`;
+      } else if (m === 'belong') {
+        const b = appState.belong;
+        if (b.submode === 'line') {
+          const A = { x: -3.2, y: 1.0, z: 2.8 };
+          const B = { x: 3.0, y: 3.2, z: 0.6 };
+          drawEpureLineByPoints(epSvg, A, B, 'l', 'var(--tertiary)', 'var(--primary)', true);
+          draw3DLine(s3dSvg, A, B, appState.unfoldDeg, 'var(--tertiary)', 'var(--primary)');
+
+          const t = (b.px - A.x) / (B.x - A.x);
+          const yExp = A.y + t * (B.y - A.y);
+          const zExp = A.z + t * (B.z - A.z);
+          const dyErr = b.py - yExp;
+          const dzErr = b.pz - zExp;
+          const onLine = Math.abs(dyErr) < 0.08 && Math.abs(dzErr) < 0.08;
+
+          const col = onLine ? 'var(--data-3)' : 'var(--data-4)';
+          drawEpurePoint(epSvg, b.px, b.py, b.pz, 'P', col, col);
+          draw3DPoint(s3dSvg, b.px, b.py, b.pz, 'P', appState.unfoldDeg, col, col);
+
+          tiles = [
+            { lbl: `Warunek P′ ∈ l′`, val: Math.abs(dyErr) < 0.08 ? `<span class="badge badge-ok">Spełniony (Δy ≈ 0)</span>` : `<span class="badge badge-warn">Δy = ${fmt(dyErr, 2)} j</span>` },
+            { lbl: `Warunek P″ ∈ l″`, val: Math.abs(dzErr) < 0.08 ? `<span class="badge badge-ok">Spełniony (Δz ≈ 0)</span>` : `<span class="badge badge-warn">Δz = ${fmt(dzErr, 2)} j</span>` },
+            { lbl: `Werdykt`, val: onLine ? `<span class="badge badge-ok">P ∈ l</span>` : `<span class="badge badge-warn">P ∉ l</span>` }
+          ];
+          diagHtml = onLine
+            ? `<strong>Przynależność potwierdzona (P ∈ l):</strong> Rzut P′ leży na l′, rzut P″ leży na l″, a oba punkty znajdują się na wspólnej linii odnoszącej.`
+            : `<strong>Brak przynależności (P ∉ l):</strong> Odchylenie na rzutniach wynosi Δy = ${fmt(dyErr, 2)} j oraz Δz = ${fmt(dzErr, 2)} j. Użyj przycisku „Dopasuj punkt P”, aby rzutować go dokładnie na prostą l.`;
+        } else {
+          const x0 = -2.6, angH = 48, angV = 44;
+          drawPlaneTracesEpure(epSvg, x0, angH, angV, 'α', 'var(--tertiary)', 'var(--primary)');
+          draw3DPlane(s3dSvg, x0, angH, angV, appState.unfoldDeg, 'var(--plane-alpha-fill)', 'var(--tertiary)', 'var(--primary)');
+
+          const coef = planeCoefficients(x0, angH, angV);
+          const tr = planeTracesPoints(x0, angH, angV);
+
+          // Konstrukcja prostej poziomej h na wysokości z_P
+          const xVh = x0 + b.pz / Math.tan(angV * Math.PI / 180);
+          const Vh = { x: xVh, y: 0, z: b.pz };
+          const Hend = { x: Vh.x + tr.Hdir.x * 3.5, y: tr.Hdir.y * 3.5, z: b.pz };
+          drawEpureLineByPoints(epSvg, Vh, Hend, 'h', 'var(--data-3)', 'var(--data-3)', true);
+          drawEpurePoint(epSvg, Vh.x, 0, Vh.z, 'V_h', 'var(--data-3)', 'var(--data-3)');
+          draw3DLine(s3dSvg, Vh, Hend, appState.unfoldDeg, 'var(--data-3)', 'var(--data-3)');
+
+          const zOnAlpha = (coef.D - coef.A * b.px - coef.B * b.py) / coef.C;
+          const dzErr = b.pz - zOnAlpha;
+          const onPlane = Math.abs(dzErr) < 0.08;
+          const col = onPlane ? 'var(--data-3)' : 'var(--data-4)';
+
+          drawEpurePoint(epSvg, b.px, b.py, b.pz, 'P', col, col);
+          draw3DPoint(s3dSvg, b.px, b.py, b.pz, 'P', appState.unfoldDeg, col, col);
+
+          tiles = [
+            { lbl: `Wysokość z_P`, val: `${fmt(b.pz)} j` },
+            { lbl: `Wysokość α w (x_P, y_P)`, val: `${fmt(zOnAlpha, 2)} j` },
+            { lbl: `Odchylenie pionowe`, val: `${fmt(dzErr, 2)} j` },
+            { lbl: `Werdykt`, val: onPlane ? `<span class="badge badge-ok">P ∈ α</span>` : `<span class="badge badge-warn">P ∉ α</span>` }
+          ];
+          diagHtml = onPlane
+            ? `<strong>Punkt leży na płaszczyźnie (P ∈ α):</strong> Pomocnicza prosta pozioma h przeprowadzona przez P″ przecina v_α w V_h″, a jej pierwszy rzut h′ ∥ h_α przechodzi dokładnie przez P′.`
+            : `<strong>Punkt poza płaszczyzną (P ∉ α):</strong> Na wysokości z_P prosta pozioma h′ płaszczyzny α omija rzut P′. Odległość pionowa punktu P od płaszczyzny α wynosi Δz = ${fmt(dzErr, 2)} j.`;
+        }
+      } else if (m === 'parallel') {
+        const pr = appState.parallel;
+        if (pr.submode === 'lines') {
+          const A1 = { x: -3.4, y: 1.2, z: 2.2 };
+          const B1 = { x: 2.4, y: 3.0, z: 0.6 };
+          const rad = pr.lineTilt * Math.PI / 180;
+          const dirX = (B1.x - A1.x) * Math.cos(rad) - (B1.y - A1.y) * Math.sin(rad);
+          const dirY = (B1.x - A1.x) * Math.sin(rad) + (B1.y - A1.y) * Math.cos(rad);
+          const dirZ = (B1.z - A1.z) * Math.cos(rad * 0.8);
+
+          const A2 = { x: -2.4, y: A1.y + pr.lineDy, z: A1.z + pr.lineDz };
+          const B2 = { x: A2.x + dirX * 0.85, y: A2.y + dirY * 0.85, z: A2.z + dirZ * 0.85 };
+
+          drawEpureLineByPoints(epSvg, A1, B1, 'a', 'var(--tertiary)', 'var(--primary)', true);
+          drawEpureLineByPoints(epSvg, A2, B2, 'b', 'var(--data-4)', 'var(--data-4)', true);
+          draw3DLine(s3dSvg, A1, B1, appState.unfoldDeg, 'var(--tertiary)', 'var(--primary)');
+          draw3DLine(s3dSvg, A2, B2, appState.unfoldDeg, 'var(--data-4)', 'var(--data-4)');
+
+          const isPar = pr.lineTilt === 0;
+          tiles = [
+            { lbl: `Kąt odchylenia`, val: `${pr.lineTilt}°` },
+            { lbl: `Rzut poziomy a′ i b′`, val: isPar ? `<span class="badge badge-ok">a′ ∥ b′</span>` : `<span class="badge badge-warn">Przecinają się</span>` },
+            { lbl: `Rzut pionowy a″ i b″`, val: isPar ? `<span class="badge badge-ok">a″ ∥ b″</span>` : `<span class="badge badge-warn">Nierównoległe</span>` },
+            { lbl: `Relacja w przestrzeni`, val: isPar ? `<span class="badge badge-ok">a ∥ b</span>` : `<span class="badge badge-warn">Proste skośne / przecinające</span>` }
+          ];
+          diagHtml = isPar
+            ? `<strong>Równoległość zachowana (a ∥ b):</strong> Oba jednoimienne rzuty są równoległe (a′ ∥ b′ oraz a″ ∥ b″), niezależnie od przesunięcia przestrzennego Δy i Δz.`
+            : `<strong>Brak równoległości:</strong> Odchylenie rzutów o ${pr.lineTilt}° łamie warunek równoległości jednoimiennych rzutów na epurze.`;
+        } else {
+          const ax0 = -2.6, aH = 48, aV = 44;
+          drawPlaneTracesEpure(epSvg, ax0, aH, aV, 'α', 'var(--tertiary)', 'var(--primary)');
+          drawPlaneTracesEpure(epSvg, pr.bx0, pr.bAngH, pr.bAngV, 'β', 'var(--data-4)', 'var(--data-4)');
+
+          draw3DPlane(s3dSvg, ax0, aH, aV, appState.unfoldDeg, 'var(--plane-alpha-fill)', 'var(--tertiary)', 'var(--primary)');
+          draw3DPlane(s3dSvg, pr.bx0, pr.bAngH, pr.bAngV, appState.unfoldDeg, 'var(--plane-beta-fill)', 'var(--data-4)', 'var(--data-4)');
+
+          const c1 = planeCoefficients(ax0, aH, aV);
+          const c2 = planeCoefficients(pr.bx0, pr.bAngH, pr.bAngV);
+
+          // Iloczyn wektorowy n1 x n2 -> kierunek krawędzi k
+          const dx = c1.B * c2.C - c1.C * c2.B;
+          const dy = c1.C * c2.A - c1.A * c2.C;
+          const dz = c1.A * c2.B - c1.B * c2.A;
+          const normD = Math.hypot(dx, dy, dz);
+
+          if (normD < 1e-4) {
+            const same = Math.abs(c1.D * c2.A - c2.D * c1.A) < 1e-3;
+            tiles = [
+              { lbl: `Ślady h_α i h_β`, val: `<span class="badge badge-ok">Równoległe</span>` },
+              { lbl: `Ślady v_α i v_β`, val: `<span class="badge badge-ok">Równoległe</span>` },
+              { lbl: `Relacja`, val: same ? `<span class="badge">Płaszczyzny pokrywają się</span>` : `<span class="badge badge-ok">α ∥ β (brak krawędzi)</span>` }
+            ];
+            diagHtml = `<strong>Płaszczyzny równoległe (α ∥ β):</strong> Jednoimienne ślady obu płaszczyzn są równoległe (h_α ∥ h_β oraz v_α ∥ v_β), dlatego płaszczyzny nie mają wspólnej krawędzi właściwej.`;
+          } else {
+            // Wyznaczenie punktu P0 na krawędzi k
+            let P0 = { x: 0, y: 0, z: 0 };
+            if (Math.abs(dz) >= Math.abs(dx) && Math.abs(dz) >= Math.abs(dy)) {
+              const det = c1.A * c2.B - c1.B * c2.A;
+              P0.x = (c1.D * c2.B - c1.B * c2.D) / det;
+              P0.y = (c1.A * c2.D - c1.D * c2.A) / det;
+              P0.z = 0;
+            } else if (Math.abs(dy) >= Math.abs(dx)) {
+              const det = c1.A * c2.C - c1.C * c2.A;
+              P0.x = (c1.D * c2.C - c1.C * c2.D) / det;
+              P0.z = (c1.A * c2.D - c1.D * c2.A) / det;
+              P0.y = 0;
+            } else {
+              const det = c1.B * c2.C - c1.C * c2.B;
+              P0.y = (c1.D * c2.C - c1.C * c2.D) / det;
+              P0.z = (c1.B * c2.D - c1.D * c2.B) / det;
+              P0.x = 0;
+            }
+
+            const P1 = { x: P0.x + dx / normD * 3, y: P0.y + dy / normD * 3, z: P0.z + dz / normD * 3 };
+            const P2 = { x: P0.x - dx / normD * 3, y: P0.y - dy / normD * 3, z: P0.z - dz / normD * 3 };
+            drawEpureLineByPoints(epSvg, P1, P2, 'k', 'var(--data-3)', 'var(--data-3)', true);
+            draw3DLine(s3dSvg, P1, P2, appState.unfoldDeg, 'var(--data-3)', 'var(--data-3)');
+
+            let hkTxt = `brak (k ∥ π₁)`;
+            if (Math.abs(dz) > 1e-4) {
+              const tH = -P0.z / dz;
+              const Hk = { x: P0.x + tH * dx, y: P0.y + tH * dy, z: 0 };
+              hkTxt = `(${fmt(Hk.x)}; ${fmt(Hk.y)}; 0)`;
+              if (Math.abs(Hk.x) <= 6.5 && Math.abs(Hk.y) <= 5.0) {
+                drawEpurePoint(epSvg, Hk.x, Hk.y, 0, 'H_k', 'var(--data-3)', 'var(--data-3)');
+              }
+            }
+            let vkTxt = `brak (k ∥ π₂)`;
+            if (Math.abs(dy) > 1e-4) {
+              const tV = -P0.y / dy;
+              const Vk = { x: P0.x + tV * dx, y: 0, z: P0.z + tV * dz };
+              vkTxt = `(${fmt(Vk.x)}; 0; ${fmt(Vk.z)})`;
+              if (Math.abs(Vk.x) <= 6.5 && Math.abs(Vk.z) <= 5.0) {
+                drawEpurePoint(epSvg, Vk.x, 0, Vk.z, 'V_k', 'var(--data-3)', 'var(--data-3)');
+              }
+            }
+
+            tiles = [
+              { lbl: `Element wspólny`, val: `<span class="badge badge-ok">Krawędź k = α ∩ β</span>` },
+              { lbl: `Punkt H_k = h_α ∩ h_β`, val: hkTxt },
+              { lbl: `Punkt V_k = v_α ∩ v_β`, val: vkTxt }
+            ];
+            diagHtml = `<strong>Krawędź dwóch płaszczyzn (k = α ∩ β):</strong> Przecięcie śladów poziomych wyznacza ślad <strong>H_k</strong>, a śladów pionowych — <strong>V_k</strong>. Połączenie jednoimiennych rzutów daje rzuty krawędzi <strong>k′</strong> i <strong>k″</strong> (kolor miętowy).`;
+          }
+        }
+      }
+
+      telEl.innerHTML = tiles.map(function (t) {
+        return `<div class="telemetry-tile"><span class="telemetry-label">${t.lbl}</span><span class="telemetry-value">${t.val}</span></div>`;
+      }).join('');
+      diagEl.innerHTML = diagHtml;
+    }
+
+    /* ===========================
+       HANDLERY INTERAKCJI (HOISTED)
+       =========================== */
+    function setLabMode(mode) {
+      appState.mode = mode;
+      const tabs = ['point', 'line', 'plane', 'belong', 'parallel'];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById('tab-' + t);
+        if (!btn) return;
+        const isActive = t === mode;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function onUnfoldChange(val) {
+      const deg = Number(val);
+      appState.unfoldDeg = deg;
+      const vEl = document.getElementById('val-unfold');
+      const lEl = document.getElementById('label-unfold-state');
+      if (vEl) vEl.textContent = deg + '°';
+      if (lEl) {
+        if (deg === 0) lEl.textContent = `Przestrzeń 3D (90° między rzutniami)`;
+        else if (deg === 90) lEl.textContent = `Płaski epur (rzutnia π₁ rozłożona)`;
+        else lEl.textContent = `Rozkładanie rzutni π₁ (${deg}°)`;
+      }
+      renderScene();
+    }
+
+    function updatePointCoord(axis, val) {
+      const num = Number(val);
+      appState.point[axis] = num;
+      const out = document.getElementById('out-p' + axis);
+      if (out) out.textContent = fmt(num);
+      renderScene();
+    }
+
+    function loadPointPreset(x, y, z) {
+      appState.point.x = x;
+      appState.point.y = y;
+      appState.point.z = z;
+      setLabMode('point');
+      const viz = document.getElementById('wizualizator');
+      if (viz) viz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateLineCoord(key, val) {
+      const num = Number(val);
+      appState.line[key] = num;
+      const out = document.getElementById('out-' + key);
+      if (out) out.textContent = fmt(num);
+      renderScene();
+    }
+
+    function loadLinePreset(preset) {
+      const presets = {
+        general: { ax: -3.4, ay: 1.0, az: 3.0, bx: 3.0, by: 3.4, bz: 0.8 },
+        horizontal: { ax: -3.4, ay: 1.2, az: 2.4, bx: 3.2, by: 3.4, bz: 2.4 },
+        frontal: { ax: -3.4, ay: 2.2, az: 0.8, bx: 3.2, by: 2.2, bz: 3.4 },
+        vertical: { ax: 1.0, ay: 2.4, az: 0.6, bx: 1.0, by: 2.4, bz: 3.6 },
+        celowa: { ax: -1.2, ay: 0.8, az: 2.2, bx: -1.2, by: 3.6, bz: 2.2 },
+        profile: { ax: 0.6, ay: 1.0, az: 3.2, bx: 0.6, by: 3.4, bz: 1.0 }
+      };
+      if (presets[preset]) {
+        appState.line = Object.assign({}, presets[preset]);
+        setLabMode('line');
+        const viz = document.getElementById('wizualizator');
+        if (viz) viz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updatePlaneParam(key, val) {
+      const num = Number(val);
+      appState.plane[key] = num;
+      const mapId = { x0: 'out-x0', angH: 'out-ah', angV: 'out-av', zH: 'out-zh', sPos: 'out-spos' };
+      const out = document.getElementById(mapId[key]);
+      if (out) {
+        out.textContent = (key === 'angH' || key === 'angV') ? num + '°' : fmt(num);
+      }
+      renderScene();
+    }
+
+    function loadPlanePreset(preset) {
+      if (preset === 'general') {
+        appState.plane.x0 = -2.6; appState.plane.angH = 48; appState.plane.angV = 44;
+      } else if (preset === 'hproj') {
+        appState.plane.x0 = -1.2; appState.plane.angH = 52; appState.plane.angV = 90;
+      } else if (preset === 'vproj') {
+        appState.plane.x0 = -1.2; appState.plane.angH = 90; appState.plane.angV = 46;
+      }
+      setLabMode('plane');
+      const viz = document.getElementById('wizualizator');
+      if (viz) viz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setBelongSubmode(sub) {
+      appState.belong.submode = sub;
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function updateBelongCoord(key, val) {
+      const num = Number(val);
+      appState.belong[key] = num;
+      const mapId = { px: 'out-bpx', py: 'out-bpy', pz: 'out-bpz' };
+      const out = document.getElementById(mapId[key]);
+      if (out) out.textContent = fmt(num);
+      renderScene();
+    }
+
+    function snapBelongPoint() {
+      const b = appState.belong;
+      if (b.submode === 'line') {
+        const A = { x: -3.2, y: 1.0, z: 2.8 };
+        const B = { x: 3.0, y: 3.2, z: 0.6 };
+        const t = (b.px - A.x) / (B.x - A.x);
+        b.py = Number((A.y + t * (B.y - A.y)).toFixed(2));
+        b.pz = Number((A.z + t * (B.z - A.z)).toFixed(2));
+      } else {
+        const coef = planeCoefficients(-2.6, 48, 44);
+        const zVal = (coef.D - coef.A * b.px - coef.B * b.py) / coef.C;
+        b.pz = Number(Math.max(-2.5, Math.min(4.0, zVal)).toFixed(2));
+      }
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function shiftBelongPointOff() {
+      appState.belong.pz = Number((appState.belong.pz > 1.5 ? appState.belong.pz - 1.2 : appState.belong.pz + 1.2).toFixed(2));
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function setParallelSubmode(sub) {
+      appState.parallel.submode = sub;
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function updateParallelParam(key, val) {
+      const num = Number(val);
+      appState.parallel[key] = num;
+      const mapId = {
+        lineDy: 'out-ldy', lineDz: 'out-ldz', lineTilt: 'out-ltilt',
+        bx0: 'out-bx0', bAngH: 'out-bah', bAngV: 'out-bav'
+      };
+      const out = document.getElementById(mapId[key]);
+      if (out) {
+        out.textContent = (key === 'lineTilt' || key === 'bAngH' || key === 'bAngV') ? num + '°' : fmt(num);
+      }
+      renderScene();
+    }
+
+    function makeLinesParallel() {
+      appState.parallel.lineTilt = 0;
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function makePlanesParallel() {
+      appState.parallel.bx0 = 0.8;
+      appState.parallel.bAngH = 48;
+      appState.parallel.bAngV = 44;
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function loadIntersectingPlanes() {
+      appState.parallel.bx0 = 1.6;
+      appState.parallel.bAngH = 132;
+      appState.parallel.bAngV = 52;
+      renderControlsPanel();
+      renderScene();
+    }
+
+    function loadHProjIntersect() {
+      appState.parallel.bx0 = -0.2;
+      appState.parallel.bAngH = 126;
+      appState.parallel.bAngV = 90;
+      renderControlsPanel();
+      renderScene();
+    }
+
+    /* ===========================
+       KROKOMIERZ PRZEBICIA P = p ∩ α
+       =========================== */
+    function renderPierceDiagram() {
+      const svg = document.getElementById('pierce-svg');
+      const desc = document.getElementById('pierce-desc');
+      const badge = document.getElementById('pierce-step-badge');
+      const lbl = document.getElementById('pierce-step-label');
+      if (!svg || !desc || !badge || !lbl) return;
+
+      const s = appState.pierceStep;
+      badge.textContent = `Krok ` + s + ` z 4`;
+      lbl.textContent = `Etap ` + s + `/4`;
+
+      svg.innerHTML = '';
+      svg.appendChild(svgEl('line', { x1: 20, y1: 150, x2: 440, y2: 150, stroke: 'var(--on-surface-variant)', 'stroke-width': 1.8 }));
+      svg.appendChild(svgEl('text', { x: 420, y: 142, fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'x₁₂'));
+
+      // α: X(70,150), h_α -> (290, 282), v_α -> (340, 18)
+      svg.appendChild(svgEl('line', { x1: 70, y1: 150, x2: 290, y2: 282, stroke: 'var(--tertiary)', 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('line', { x1: 70, y1: 150, x2: 340, y2: 18, stroke: 'var(--primary)', 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('text', { x: 294, y: 282, fill: 'var(--tertiary)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'h_α'));
+      svg.appendChild(svgEl('text', { x: 344, y: 26, fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'v_α'));
+
+      // Prosta p:
+      // p': (120, 268) -> (320, 142) => przecina x12 w x = 120 + 200*(118/126) = 307.3
+      // h_α(x) = 150 + 0.6*(x-70), p'(x) = 268 - 0.63*(x-120) => przecięcie w x = 197.4, y = 226.4 (H_k')
+      // v_α(x) = 150 - 0.4889*(x-70) => w x = 307.3, y = 33.9 (V_k'')
+      // p'': (120, 36) -> (335, 128) => p''(x) = 36 + 0.4279*(x-120)
+      // k'' przechodzi przez H_k''(197.4, 150) i V_k''(307.3, 33.9) => przecina p'' w x_P ≈ 251.5, y_P'' ≈ 92.3!
+      // Sprawdźmy y na p' przy x_P = 251.5: y_P' = 268 - 0.63*(251.5-120) = 185.1! Idealnie w kadrze!
+      const p1a = { x: 120, y: 268 }, p1b = { x: 325, y: 139 };
+      const p2a = { x: 120, y: 36 }, p2b = { x: 335, y: 128 };
+      const Hk1 = { x: 197.2, y: 226.3 };
+      const Hk2 = { x: 197.2, y: 150 };
+      const Vk1 = { x: 307.5, y: 150 };
+      const Vk2 = { x: 307.5, y: 33.9 };
+      // Przecięcie linii (Hk2 -> Vk2) i (p2a -> p2b):
+      const a1 = (Vk2.y - Hk2.y) / (Vk2.x - Hk2.x);
+      const b1 = Hk2.y - a1 * Hk2.x;
+      const a2 = (p2b.y - p2a.y) / (p2b.x - p2a.x);
+      const b2 = p2a.y - a2 * p2a.x;
+      const Px = (b2 - b1) / (a1 - a2);
+      const Py2 = a1 * Px + b1;
+      const Py1 = p1a.y + (p1b.y - p1a.y) * ((Px - p1a.x) / (p1b.x - p1a.x));
+
+      svg.appendChild(svgEl('line', { x1: p1a.x, y1: p1a.y, x2: p1b.x, y2: p1b.y, stroke: 'var(--data-4)', 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('line', { x1: p2a.x, y1: p2a.y, x2: p2b.x, y2: p2b.y, stroke: 'var(--data-4)', 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('text', { x: 108, y: 278, fill: 'var(--data-4)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'p′'));
+      svg.appendChild(svgEl('text', { x: 108, y: 34, fill: 'var(--data-4)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'p″'));
+
+      if (s >= 2) {
+        svg.appendChild(svgEl('line', {
+          x1: 112, y1: 273, x2: 332, y2: 134,
+          stroke: 'var(--data-3)', 'stroke-width': 1.5, 'stroke-dasharray': '5,4'
+        }));
+        svg.appendChild(svgEl('text', { x: 334, y: 138, fill: 'var(--data-3)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'ε′ = p′'));
+      }
+
+      if (s >= 3) {
+        // Odnoszące do k''
+        svg.appendChild(svgEl('line', { x1: Hk1.x, y1: Hk1.y, x2: Hk2.x, y2: Hk2.y, stroke: 'var(--secondary)', 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('line', { x1: Vk1.x, y1: Vk1.y, x2: Vk2.x, y2: Vk2.y, stroke: 'var(--secondary)', 'stroke-dasharray': '3,3' }));
+        // Krawędź k''
+        svg.appendChild(svgEl('line', { x1: Hk2.x, y1: Hk2.y, x2: Vk2.x, y2: Vk2.y, stroke: 'var(--data-3)', 'stroke-width': 2.2 }));
+        svg.appendChild(svgEl('circle', { cx: Hk1.x, cy: Hk1.y, r: 3.5, fill: 'var(--data-3)' }));
+        svg.appendChild(svgEl('circle', { cx: Hk2.x, cy: Hk2.y, r: 3.5, fill: 'var(--data-3)' }));
+        svg.appendChild(svgEl('circle', { cx: Vk1.x, cy: Vk1.y, r: 3.5, fill: 'var(--data-3)' }));
+        svg.appendChild(svgEl('circle', { cx: Vk2.x, cy: Vk2.y, r: 3.5, fill: 'var(--data-3)' }));
+        svg.appendChild(svgEl('text', { x: Hk1.x - 24, y: Hk1.y + 13, fill: 'var(--data-3)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'H_k′'));
+        svg.appendChild(svgEl('text', { x: Vk2.x + 7, y: Vk2.y + 3, fill: 'var(--data-3)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'V_k″'));
+        svg.appendChild(svgEl('text', { x: 274, y: 80, fill: 'var(--data-3)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'k″'));
+      }
+
+      if (s >= 4) {
+        svg.appendChild(svgEl('line', { x1: Px, y1: Py2, x2: Px, y2: Py1, stroke: 'var(--primary)', 'stroke-width': 1.4, 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('circle', { cx: Px, cy: Py2, r: 5, fill: 'var(--primary)', stroke: 'var(--background)', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('circle', { cx: Px, cy: Py1, r: 5, fill: 'var(--primary)', stroke: 'var(--background)', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('text', { x: Px + 8, y: Py2 - 6, fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, 'P″'));
+        svg.appendChild(svgEl('text', { x: Px + 8, y: Py1 + 14, fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, 'P′'));
+      }
+
+      const descriptions = [
+        `<strong>Krok 1 — Dane początkowe:</strong> Na epurze zadano prostą dowolną p(p′, p″) oraz płaszczyznę α przez jej ślady h_α i v_α. Na podstawie samych rzutów nie da się jeszcze odczytać punktu przebicia.`,
+        `<strong>Krok 2 — Płaszczyzna pomocnicza ε:</strong> Przez prostą p wprowadzamy płaszczyznę poziomo rzutującą ε (ε ⊥ π₁), co zapisujemy na dole jako ε′ = p′ (bez opisu ε″ na górze).`,
+        `<strong>Krok 3 — Krawędź k = α ∩ ε:</strong> Krawędź leży na ε, więc k′ = ε′ = p′. Punkty wspólne ze śladami H_k′ = h_α ∩ ε′ oraz V_k′ = ε′ ∩ x₁₂ przenosimy na oś x₁₂ i ślad v_α, uzyskując na rzutni π₂ rzut krawędzi k″.`,
+        `<strong>Krok 4 — Punkt przebicia P:</strong> Przecięcie rzutów k″ ∩ p″ wyznacza rzut pionowy P″. Linią odnoszącą prostopadłą do x₁₂ przenosimy go na rzut p′, otrzymując szukany rzut poziomy P′.`
+      ];
+      desc.innerHTML = descriptions[s - 1];
+    }
+
+    function stepPierce(delta) {
+      let next = appState.pierceStep + delta;
+      if (next < 1) next = 4;
+      if (next > 4) next = 1;
+      appState.pierceStep = next;
+      renderPierceDiagram();
+    }
+
+    /* ===========================
+       ZADANIA SPRAWDZAJĄCE
+       =========================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = QUIZZES.map(function (q, qi) {
+        const optsHtml = q.options.map(function (opt, oi) {
+          return `<button type="button" class="quiz-opt" id="qopt-${qi}-${oi}" onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+        }).join('');
+        return `
+          <article class="quiz-card">
+            <p class="quiz-q">${qi + 1}. ${q.question}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback" id="qfb-${qi}" aria-live="polite"></div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qi, oi) {
+      const q = QUIZZES[qi];
+      if (!q) return;
+      q.options.forEach(function (_, idx) {
+        const btn = document.getElementById('qopt-' + qi + '-' + idx);
+        if (!btn) return;
+        btn.classList.remove('correct', 'wrong');
+        if (idx === q.correct) btn.classList.add('correct');
+        else if (idx === oi) btn.classList.add('wrong');
+      });
+      const fb = document.getElementById('qfb-' + qi);
+      if (fb) {
+        const prefix = oi === q.correct ? `Odpowiedź prawidłowa. ` : `Nieprawidłowo. `;
+        fb.textContent = prefix + q.explanation;
+      }
+    }
+
+    /* ===========================
+       INICJALIZACJA I OBSERWACJA
+       =========================== */
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderControlsPanel();
+      renderScene();
+      renderPierceDiagram();
+      renderQuiz();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>

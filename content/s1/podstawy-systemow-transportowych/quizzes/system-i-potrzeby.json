@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "System transportowy i potrzeby podróży — quiz kontrolny",
+  "topic": "system-i-potrzeby",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Z czego wynikają potrzeby transportowe człowieka i dlaczego są one w teorii transportu określane jako potrzeby o charakterze wtórnym?",
+      "options": [
+        "Wynikają z potrzeb pierwotnych, takich jak konieczność realizacji pracy, nauki, produkcji czy rekreacji w określonych lokalizacjach.",
+        "Powstają bezpośrednio z faktu posiadania środka transportu i są niezależne od celów życiowych użytkowników.",
+        "Wynikają wyłącznie z nakazów prawnych i organizacyjnych narzucanych przez zarządców sieci transportowej.",
+        "Stanowią samowystarczalny cel działalności gospodarczej, wyprzedzający rozmieszczenie ludności i przemysłu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Potrzeby przemieszczania nie istnieją same dla siebie, lecz powstają w celu zaspokojenia innych, pierwotnych potrzeb społeczno-gospodarczych."
+    },
+    {
+      "id": "q2",
+      "prompt": "Czym różni się praca przewozowa od pracy eksploatacyjnej w systemie transportowym?",
+      "options": [
+        "Praca przewozowa uwzględnia wielkość przewozów (pasażerów lub masę ładunku) i przebyta odległość, podczas gdy praca eksploatacyjna odnosi się do przebiegu samych pojazdów.",
+        "Praca przewozowa odnosi się wyłącznie do przewozu towarów masowych, a eksploatacyjna dotyczy transportu pasażerskiego.",
+        "Praca eksploatacyjna jest mierzona wyłącznie w tonokilometrach, a praca przewozowa w pojazdogodzinach.",
+        "Praca przewozowa określa maksymalną teoretyczną przepustowość drogi, a eksploatacyjna oznacza faktyczne zużycie paliwa."
+      ],
+      "correctIndex": 0,
+      "explanation": "Praca przewozowa mierzy efekt użytkowy dla potoków pasażerów/ładunków (np. pasażerokilometry, tonokilometry), natomiast eksploatacyjna mierzy pracę środka transportu (np. pojazdokilometry)."
+    },
+    {
+      "id": "q3",
+      "prompt": "Która z poniższych cech charakteryzuje podróże o charakterze obligatoryjnym w skali miejskiego systemu transportowego?",
+      "options": [
+        "Cechują się wysoką regularnością i sztywnością czasową, powiązaną z codziennymi obowiązkami, takimi jak praca czy nauka.",
+        "Cechują się pełną swobodą wyboru pory dnia oraz miejsca docelowego przez podróżującego.",
+        "Obejmują wyłącznie sporadyczne wyjazdy turystyczne realizowane poza obszar zamieszkania.",
+        "Są charakteryzowane przez najniższy priorytet realizacji w sytuacji znacznego wzrostu kosztów podróży."
+      ],
+      "correctIndex": 0,
+      "explanation": "Podróże obligatoryjne wynikają z konieczności wykonania rutynowych obowiązków i to one głównie kształtują poranne oraz popołudniowe szczyty przewozowe."
+    },
+    {
+      "id": "q4",
+      "prompt": "W strukturze systemu transportowego wyróżnia się obiekty infrastruktury oraz suprastruktury. Co zalicza się do suprastruktury?",
+      "options": [
+        "Środki transportu drogowego, kolejowego, lotniczego i wodnego.",
+        "Budowle hydrotechniczne, kanały oraz drogi wodne.",
+        "Sieci dróg kołowych, torowiska kolejowe oraz pasy startowe.",
+        "Taryfy, systemy fiskalne oraz przepisy prawa transportowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Suprastruktura transportowa obejmuje tabor i środki transportowe wykorzystujące infrastrukturę do realizacji przemieszczeń."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jak w teorii transportu definiowana jest zdolność przewozowa (transportowa) w relacji do potencjału przewozowego?",
+      "options": [
+        "Jest to ta część potencjału przewozowego, która jest rzeczywiście wykorzystana przy uwzględnieniu realnych uwarunkowań trasowych, prędkości i załadunku.",
+        "Jest to teoretyczna maksymalna praca przewozowa możliwa do wykonania przy całkowitym braku ograniczeń ruchu.",
+        "Jest to wyłącznie suma mas towarów przetransportowanych przez wszystkich przewoźników w ciągu roku.",
+        "Jest to iloczyn liczby zarejestrowanych pojazdów i gęstości dróg na danym obszarze."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zdolność przewozowa odzwierciedla faktycznie wykorzystany potencjał z uwzględnieniem warunków eksploatacyjnych i ograniczeń techniczno-organizacyjnych."
+    },
+    {
+      "id": "q6",
+      "prompt": "Jeżeli przedsiębiorstwo transportowe przewiozło ładunek o masie $50\\text{ ton}$ na odległość $200\\text{ kilometrów}$, to wykonana praca przewozowa wynosi:",
+      "options": [
+        "$10\\,000\\text{ tonokilometrów}$",
+        "$10\\,000\\text{ pojazdokilometrów}$",
+        "$250\\text{ ton na kilometr}$",
+        "$4\\text{ kilometry na tonę}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Praca przewozowa dla ładunków to iloczyn masy ładunku i odległości przewozu: $50\\text{ t} \\times 200\\text{ km} = 10\\,000\\text{ tkm}$."
+    },
+    {
+      "id": "q7",
+      "prompt": "Który z poniższych wskaźników stanowi przykład względnej miary oceny funkcjonowania systemu transportowego?",
+      "options": [
+        "Gęstość linii metra wyrażona w kilometrach na 100 tysięcy mieszkańców.",
+        "Całkowita długość ścieżek rowerowych w mieście wyrażona w kilometrach.",
+        "Łączna liczba autobusów we flocie miejskiego przedsiębiorstwa komunikacyjnego.",
+        "Sumaryczna masa towarów przeładowanych w portach w ciągu roku wyrażona w tonach."
+      ],
+      "correctIndex": 0,
+      "explanation": "Miary względne odnoszą wielkość bezwzględną (długość linii) do innej wielkości odniesienia (np. liczby mieszkańców obszaru)."
+    },
+    {
+      "id": "q8",
+      "prompt": "W analizie sieci transportowej pojęcie „ruch” (flow) jest definiowane jako:",
+      "options": [
+        "Wielkość przepływu osób i towarów w sieci połączeń i węzłów, łącząca popyt z przepustowością infrastruktury.",
+        "Fizyczna przestrzeń zajmowana przez terminale i węzły przesiadkowe w skali przestrzennej.",
+        "Zbiór przepisów i taryf regulujących opłaty za przejazd drogami płatnymi.",
+        "Przestrzenne rozmieszczenie stref wyłącznie o funkcji produkcyjnej i przemysłowej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ruch wyraża dynamiczne urzeczywistnienie popytu na przemieszczenie w ramach dostępnej przepustowości sieci."
+    },
+    {
+      "id": "q9",
+      "prompt": "Do jakościowych miar oceny funkcjonowania systemu transportowego (MOE) zalicza się wskaźniki opisujące:",
+      "options": [
+        "Czas podróży, prędkość przejazdu, poziom bezpieczeństwa oraz komfort pasażerów.",
+        "Wyłącznie sumaryczną masę przewiezionych ładunków wyrażoną w tonach.",
+        "Liczbę pasażerów obsłużonych na danym przystanku w ciągu doby.",
+        "Natężenie ruchu pojazdów na odcinku drogowym wyrażone w pojazdach na godzinę."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mierniki jakościowe odzwierciedlają standard i sprawność obsługi przemieszczeń z punktu widzenia użytkownika lub środowiska."
+    },
+    {
+      "id": "q10",
+      "prompt": "W sytuacji znacznego wzrostu kosztów przemieszczania się, które z wymienionych rodzajów podróży zachowują najwyższy priorytet realizacji?",
+      "options": [
+        "Podróże związane z działaniami ratowniczymi/awaryjnymi oraz dojazdy do pracy i szkoły.",
+        "Podróże turystyczne i długodystansowe wyjazdy wypoczynkowe.",
+        "Podróże okazjonalne nakierowane na udział w wydarzeniach kulturalnych.",
+        "Wyjazdy na zakupy dóbr fakultatywnych i rekreacyjnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "W kryzysie kosztowym priorytet mają bezwzględne przemieszczenia ratunkowe oraz obligatoryjne dojazdy związane z utrzymaniem egzystencji i edukacji."
+    }
+  ]
+}

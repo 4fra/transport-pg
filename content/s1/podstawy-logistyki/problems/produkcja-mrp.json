@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "produkcja-mrp",
+  "title": "Logistyka produkcji: metoda MRP i bilans zapasów",
+  "topic": "produkcja-i-mrp",
+  "problems": [
+    {
+      "id": "mrp-zapotrzebowanie-netto",
+      "difficulty": 1,
+      "statementMd": "W tygodniu 4 zapotrzebowanie brutto na komponent wynosi $B = 180\\,\\text{szt.}$, zapas początkowy dostępny to $Z_0 = 60\\,\\text{szt.}$, a zaplanowane przyjęcie z wcześniejszego zamówienia wynosi $P = 30\\,\\text{szt.}$ Oblicz zapotrzebowanie netto $N$.",
+      "hints": ["$N = \\max(0, B - Z_0 - P)$."],
+      "solutionStepsMd": [
+        "Łącznie dostępne bez nowego zamówienia: $60 + 30 = 90\\,\\text{szt.}$",
+        "Zapotrzebowanie netto: $N = 180 - 90 = 90\\,\\text{szt.}$"
+      ],
+      "answerMd": "$N = 90\\,\\text{szt.}$",
+      "verificationPy": "B, Z0, P = sp.Integer(180), sp.Integer(60), sp.Integer(30)\nassert max(0, B - Z0 - P) == 90"
+    },
+    {
+      "id": "mrp-drzewko-bom",
+      "difficulty": 1,
+      "statementMd": "Do montażu jednego wózka transportowego potrzeba $4$ kółek, a do każdego kółka $2$ łożyska. Ile łożysk wynosi zapotrzebowanie brutto na produkcję $25$ wózków (przy założeniu braku zapasu półwyrobów)?",
+      "hints": ["Mnożymy kolejne poziomy struktury produktu (BOM)."],
+      "solutionStepsMd": [
+        "Liczba kółek: $25 \\cdot 4 = 100\\,\\text{szt.}$",
+        "Liczba łożysk: $100 \\cdot 2 = 200\\,\\text{szt.}$"
+      ],
+      "answerMd": "$200\\,\\text{łożysk}$",
+      "verificationPy": "assert 25 * 4 * 2 == 200"
+    },
+    {
+      "id": "mrp-czas-realizacji",
+      "difficulty": 2,
+      "statementMd": "Zapotrzebowanie netto $N = 120\\,\\text{szt.}$ musi być dostępne na początku tygodnia $t = 7$. Czas realizacji zamówienia (lead time) wynosi $L = 2$ tygodnie. W którym tygodniu należy zwolnić zamówienie oraz ile wyniesie zapas końcowy, jeśli obowiązuje partia wielkości $Q = 150\\,\\text{szt.}$?",
+      "hints": ["Tydzień zwolnienia to $t - L$, a zapas końcowy to $Q - N$."],
+      "solutionStepsMd": [
+        "Zwolnienie zamówienia: $t_{\\text{zwol}} = 7 - 2 = 5$ (tydzień 5).",
+        "Zapas końcowy po pokryciu zapotrzebowania: $150 - 120 = 30\\,\\text{szt.}$"
+      ],
+      "answerMd": "Tydzień $5$, zapas końcowy: $30\\,\\text{szt.}$",
+      "verificationPy": "assert 7 - 2 == 5 and 150 - 120 == 30"
+    },
+    {
+      "id": "mrp-zapas-bezpieczenstwa",
+      "difficulty": 2,
+      "statementMd": "W tygodniu 3 zapotrzebowanie brutto wynosi $210\\,\\text{szt.}$, zapas dostępny na początku to $95\\,\\text{szt.}$, a wymagany zapas bezpieczeństwa wynosi $SS = 25\\,\\text{szt.}$ Oblicz zapotrzebowanie netto.",
+      "hints": ["Do zużycia można wykorzystać tylko zapas ponad $SS$: $Z_{\\text{wolny}} = Z_0 - SS$."],
+      "solutionStepsMd": [
+        "Dostępny zapas ponad poziom bezpieczeństwa: $95 - 25 = 70\\,\\text{szt.}$",
+        "Zapotrzebowanie netto: $N = 210 - 70 = 140\\,\\text{szt.}$"
+      ],
+      "answerMd": "$N = 140\\,\\text{szt.}$",
+      "verificationPy": "assert 210 - (95 - 25) == 140"
+    }
+  ]
+}

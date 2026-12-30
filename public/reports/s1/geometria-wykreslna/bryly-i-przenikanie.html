@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Geometria wykreślna — Wielościany, powierzchnie obrotowe i przenikanie brył</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne midnight surface ladder + requested ground & body ink */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --positive: #52d19c;
+      --warning: #e8b954;
+      --focus: #dfaa5b;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.06);
+      --brass-glow: radial-gradient(circle at 86% 10%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      --display-size: clamp(2.35rem, 1.5rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-md);
+    }
+
+    .lede {
+      margin: var(--space-md) 0 0;
+      max-width: 64ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .notation-strip {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .notation-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+      font-size: 0.92rem;
+    }
+    .notation-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .notation-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+    .notation-val {
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    /* Quick navigation TOC inside flow */
+    .chapter-index {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .index-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .index-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .index-card:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+    }
+    .index-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* Sections */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .chapter h2 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chapter h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .chapter h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Panels & layout splits */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      min-height: 380px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--background);
+    }
+    .canvas-frame canvas {
+      display: block;
+      width: 100%;
+      height: 390px;
+    }
+
+    /* Badges & rules */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    /* Controls */
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .control-val {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    button:hover {
+      background: var(--surface-container-high);
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    button.is-active,
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.is-active:hover,
+    button.btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    input[type="number"],
+    select {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Rule cards & readouts */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rule-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .rule-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .metric-k {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .metric-v {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Net Grid (Siatka Znakow) */
+    .net-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .net-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .callout-note {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .callout-note strong {
+      color: var(--primary);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-solid { background: var(--primary); height: 3px; }
+    .swatch-dashed {
+      background: repeating-linear-gradient(90deg, var(--tertiary) 0 5px, transparent 5px 9px);
+      height: 2px;
+    }
+    .swatch-thin { background: var(--data-context); height: 1px; }
+    .swatch-mint { background: var(--positive); height: 3px; }
+
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container queries for adaptive split panels */
+    .panel-container { container-type: inline-size; }
+    @container (max-width: 720px) {
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: 1fr;
+      }
+      .canvas-frame {
+        min-height: 310px;
+      }
+      .canvas-frame canvas {
+        height: 310px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/geometria-wykreslna" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Geometria wykreślna</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Bryły i przenikanie powierzchni</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <div class="coord-label">Podręcznik akademicki • Geometria wykreślna</div>
+        <h1 class="title">Wielościany, powierzchnie obrotowe i <em>przenikanie</em> brył</h1>
+        <div class="deck-brass">Rzuty Monge’a (π₁, π₂, π₃) • Przekroje stożkowe • Siatka znaków i analiza widoczności</div>
+        <p class="lede">
+          Kompendium konstrukcyjne poświęcone rzutowaniu brył wielościennych oraz powierzchni obrotowych.
+          Zamiast mechanicznego zapamiętywania schematów analizujemy zależność między położeniem przestrzennym w sąsiednich rzutach,
+          powstawaniem przekrojów płaskich i wykreślaniem przestrzennych łamanych przenikania.
+        </p>
+      </div>
+
+      <aside class="notation-strip" aria-label="Konwencja oznaczeń geometrycznych">
+        <div class="coord-label">Konwencja oznaczeń</div>
+        <div class="notation-row">
+          <span class="notation-key">Punkty i wierzchołki</span>
+          <span class="notation-val">Wielkie litery łacińskie lub cyfry rzymskie (<em>A, B, W, I…</em>)</span>
+        </div>
+        <div class="notation-row">
+          <span class="notation-key">Proste i krawędzie</span>
+          <span class="notation-val">Małe litery (<em>a, b, k, m, t</em>)</span>
+        </div>
+        <div class="notation-row">
+          <span class="notation-key">Płaszczyzny</span>
+          <span class="notation-val">Małe litery greckie (<em>α, β, ε</em>)</span>
+        </div>
+        <div class="notation-row">
+          <span class="notation-key">Rzuty elementu</span>
+          <span class="notation-val"><span class="mono">A′</span> na π₁, <span class="mono">A″</span> na π₂, <span class="mono">A‴</span> na π₃</span>
+        </div>
+        <div class="notation-row">
+          <span class="notation-key">Linie graficzne</span>
+          <span class="notation-val">Kontur i widoczne: ciągła gruba; zasłonięte: kreskowa; odnoszące: ciągła cienka</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <nav class="chapter-index" aria-label="Spis rozdziałów">
+      <a class="index-card" href="#rozdzial-1">
+        <span class="index-num">01 / WIDOCZNOŚĆ</span>
+        <span class="index-title">Zasada obserwatora i punkty przebicia</span>
+      </a>
+      <a class="index-card" href="#rozdzial-2">
+        <span class="index-num">02 / WIELOŚCIANY</span>
+        <span class="index-title">Przekrój ostrosłupa, rzut π₃ i kolineacja</span>
+      </a>
+      <a class="index-card" href="#rozdzial-3">
+        <span class="index-num">03 / POWIERZCHNIE OBROTOWE</span>
+        <span class="index-title">Stożek, walec, kula i krzywe stożkowe</span>
+      </a>
+      <a class="index-card" href="#rozdzial-4">
+        <span class="index-num">04 / PRZENIKANIE</span>
+        <span class="index-title">Łamana przenikania i siatka znaków</span>
+      </a>
+    </nav>
+
+    <!-- ROZDZIAŁ 1 -->
+    <section id="rozdzial-1" class="chapter panel-container">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 01 • Zasada rzutu sąsiedniego</div>
+        <h2>Widoczność krawędzi i przebicie wielościanu <em>prostą</em></h2>
+        <p class="prose">
+          W rzutach prostokątnych Monge’a widoczność w danym rzucie ustalamy zawsze na podstawie <strong>rzutu sąsiedniego</strong>,
+          ponieważ to on przechowuje brakującą współrzędną głębokości lub wysokości. Bryłę traktujemy jak pełną,
+          nieprzezroczystą masę: interesuje nas wyłącznie powierzchnia zewnętrzna, bez wykreślania fragmentów ukrytych we wnętrzu bryły.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="rule-card">
+          <span class="badge badge-brass">Reguła 1 • Zarys zewnętrzny</span>
+          <h3>Kontur bryły zawsze widoczny</h3>
+          <p>
+            Wszystkie krawędzie tworzące zewnętrzny obrys (kontur) w danym rzucie rysujemy linią ciągłą grubą — żadna inna część tej samej bryły nie może ich zasłonić.
+          </p>
+        </article>
+        <article class="rule-card">
+          <span class="badge">Reguła 2 • Kierunek dla π₂</span>
+          <h3>Patrzenie od dołu π₁ ku osi x₁₂</h3>
+          <p>
+            Aby ocenić, co widać na górnym rzucie π₂, ustawiamy obserwatora poniżej rzutu poziomego π₁ i patrzymy w górę ku osi x₁₂. Im niżej leży punkt na π₁ (większa głębokość <em>y</em>), tym jest bliżej obserwatora.
+          </p>
+        </article>
+        <article class="rule-card">
+          <span class="badge badge-mint">Reguła 3 • Zmiana na przebiciu</span>
+          <h3>Mijanka i wyjście z tylnej ściany</h3>
+          <p>
+            Gdy prosta <em>m</em> przebija bryłę w punkcie <em>Q</em> (na przedniej ścianie) i <em>P</em> (na tylnej), za punktem <em>P</em> pozostaje niewidoczna aż do przekroczenia zewnętrznej krawędzi obrysu bryły.
+          </p>
+        </article>
+      </div>
+
+      <div class="panel split-grid">
+        <div class="observation-well">
+          <div class="legend-bar">
+            <span class="legend-item"><span class="swatch swatch-solid"></span>Linia ciągła gruba (widoczna)</span>
+            <span class="legend-item"><span class="swatch swatch-dashed"></span>Linia kreskowa (zasłonięta)</span>
+            <span class="legend-item"><span class="swatch swatch-thin"></span>Odnoszące i kierunek patrzenia</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="vis-canvas" aria-label="Interaktywny schemat widoczności prostej przebijającej ukośny graniastosłup"></canvas>
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="control-group">
+            <div class="control-label">
+              <span>Analizowany element i rzut</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-vis-pi2" class="is-active" onclick="setVisMode('pi2')">Widok na π₂ (patrz z π₁)</button>
+              <button type="button" id="btn-vis-pi1" onclick="setVisMode('pi1')">Widok na π₁ (patrz z π₂)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="vis-x-slider">
+              <span>Położenie pionowej prostej m (x)</span>
+              <span class="control-val" id="vis-x-val">54%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="vis-x-slider" min="20" max="80" value="54" oninput="syncVisXFromSlider(this.value)">
+              <input type="number" id="vis-x-num" min="20" max="80" value="54" aria-label="Położenie x prostej m w procentach" oninput="syncVisXFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="vis-flip-btn">
+              <span>Orientacja krawędzi C względem A</span>
+            </label>
+            <div class="btn-row">
+              <button type="button" id="vis-flip-btn" onclick="togglePrismOrientation()">C z przodu (bliżej), A z tyłu</button>
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-tile">
+              <span class="metric-k">Punkt wejścia Q</span>
+              <span class="metric-v" id="vis-q-status">Ściana DC (przednia)</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Punkt wyjścia P</span>
+              <span class="metric-v" id="vis-p-status">Ściana AB (tylna)</span>
+            </div>
+          </div>
+
+          <div class="callout-note" id="vis-explanation">
+            <strong>Dlaczego nad Q″ linia jest ciągła, a pod P″ nadal kreskowa?</strong><br>
+            W rzucie π₁ wierzchołek C′ leży najniżej (najbliżej obserwatora), więc ściana DC jest widoczna od przodu — prosta m″ wbija się w nią w Q″ z zewnątrz. Natomiast ściana AB leży z tyłu za bryłą: po wyjściu przez P″ prosta biegnie za przednią ścianą BC i staje się widoczna dopiero pod najniższą krawędzią obrysu wychodzącą z B″.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2 -->
+    <section id="rozdzial-2" class="chapter panel-container">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 02 • Wielościany</div>
+        <h2>Przekrój ostrosłupa płaszczyzną ogólną i <em>kolineacja</em></h2>
+        <p class="prose">
+          Gdy płaszczyzna tnąca α jest w położeniu ogólnym (skośna do obu rzutni π₁ i π₂), przekrój ostrosłupa wyznaczamy przez
+          wprowadzenie dodatkowej rzutni π₃ prostopadłej do śladu poziomego lub prostej poziomej płaszczyzny α.
+          W rzucie π₃ płaszczyzna α‴ staje się rzutująca (widoczna jako jedna prosta), co bezpośrednio wskazuje punkty przebicia krawędzi bocznych.
+        </p>
+      </div>
+
+      <div class="panel split-grid">
+        <div class="observation-well">
+          <div class="legend-bar">
+            <span class="legend-item"><span class="swatch swatch-solid"></span>Przekrój i bryła ścięta</span>
+            <span class="legend-item"><span class="swatch swatch-dashed"></span>Krawędzie zasłonięte</span>
+            <span class="legend-item"><span class="swatch swatch-mint"></span>Kolineacja i oś t (h′α)</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="poly-canvas" aria-label="Interaktywna konstrukcja przekroju ostrosłupa płaszczyzną i sprawdzenie kolineacji"></canvas>
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="control-group">
+            <div class="control-label"><span>Etap konstrukcji wykreślnej</span></div>
+            <div class="btn-row">
+              <button type="button" id="poly-step-1" onclick="setPolyStep(1)">1. Dane π₁ i π₂</button>
+              <button type="button" id="poly-step-2" onclick="setPolyStep(2)">2. Rzut π₃ (α‴)</button>
+              <button type="button" id="poly-step-3" class="is-active" onclick="setPolyStep(3)">3. Przekrój i widoczność</button>
+              <button type="button" id="poly-step-4" onclick="setPolyStep(4)">4. Test kolineacji</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="poly-tilt-slider">
+              <span>Nachylenie płaszczyzny α‴ względem π₁</span>
+              <span class="control-val" id="poly-tilt-val">26°</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="poly-tilt-slider" min="8" max="44" value="26" oninput="syncPolyTiltFromSlider(this.value)">
+              <input type="number" id="poly-tilt-num" min="8" max="44" value="26" aria-label="Kąt nachylenia płaszczyzny tnącej" oninput="syncPolyTiltFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="poly-height-slider">
+              <span>Wysokość cięcia na osi ostrosłupa</span>
+              <span class="control-val" id="poly-height-val">52%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="poly-height-slider" min="25" max="75" value="52" oninput="syncPolyHeightFromSlider(this.value)">
+              <input type="number" id="poly-height-num" min="25" max="75" value="52" aria-label="Wysokość cięcia na osi ostrosłupa" oninput="syncPolyHeightFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-tile">
+              <span class="metric-k">Środek kolineacji</span>
+              <span class="metric-v">Wierzchołek W</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Oś kolineacji t</span>
+              <span class="metric-v" id="poly-axis-note">Ślad poziomy h′α</span>
+            </div>
+          </div>
+
+          <div class="callout-note" id="poly-step-desc">
+            <strong>Krok 3 — Przekrój i widoczność bryły ściętej:</strong> Odrzucamy górną część ostrosłupa przy wierzchołku W (pozostaje jako cienka linia konstrukcyjna). Na π₁ cały przekrój I′–V′ jest widoczny z góry. Na π₂ widoczne są krawędzie i boki na przednich ścianach (np. E″, A″), a tylne (B″, C″) przechodzą w linię kreskową.
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Etap procedury</th>
+              <th>Działanie geometryczne</th>
+              <th>Warunek poprawności</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1. Transformacja π₃</td>
+              <td>Prowadzimy prostą poziomą <em>h</em> na α, a oś <em>x₁₃</em> ustawiamy prostopadle do rzutu <em>h′</em>. Przenosimy wysokości <em>z</em> wierzchołka <em>W</em> oraz punktów z π₂.</td>
+              <td>Płaszczyzna α‴ redukuje się w trzecim rzucie do pojedynczej prostej.</td>
+            </tr>
+            <tr>
+              <td class="mono">2. Powrót na π₁ i π₂</td>
+              <td>Punkty przecięcia α‴ z krawędziami <em>W‴A‴…W‴E‴</em> przenosimy odnoszącymi prostopadłymi do <em>x₁₃</em> na π₁, a następnie pionowo na π₂.</td>
+              <td>Odległości punktów <em>I″…V″</em> od osi <em>x₁₂</em> muszą być równe ich odległościom od osi <em>x₁₃</em>.</td>
+            </tr>
+            <tr>
+              <td class="mono">3. Kolineacja środkowa</td>
+              <td>Przedłużamy odpowiadające sobie boki podstawy i przekroju (np. <em>A′B′</em> oraz <em>I′II′</em>, <em>B′C′</em> oraz <em>II′III′</em>).</td>
+              <td>Każda para przedłużeń musi przeciąć się dokładnie w jednym punkcie stałym na osi <em>t = h′α</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3 -->
+    <section id="rozdzial-3" class="chapter panel-container">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 03 • Powierzchnie obrotowe</div>
+        <h2>Stożek, walec, kula i klasyfikacja <em>przekrojów stożkowych</em></h2>
+        <p class="prose">
+          Powierzchnie obrotowe powstają przez obrót linii tworzącej (prostej lub okręgu) wokół osi obrotu.
+          Ograniczeniem widzialności powierzchni zakrzywionej w rzucie jest <strong>zarys główny</strong> (tworzące skrajne dla walca i stożka, okrąg wielki dla kuli).
+          Wzdłuż zarysu głównego krzywe przekroju oraz linie przenikania zmieniają swoją widoczność.
+        </p>
+      </div>
+
+      <div class="panel split-grid">
+        <div class="observation-well">
+          <div class="legend-bar">
+            <span class="legend-item"><span class="swatch swatch-solid"></span>Zarys bryły i płaszczyzna α</span>
+            <span class="legend-item"><span class="swatch swatch-mint"></span>Krzywa przekroju w wielkości rzeczywistej</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="conic-canvas" aria-label="Interaktywny symulator przekrojów stożka, walca i kuli"></canvas>
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="control-group">
+            <div class="control-label"><span>Wybór powierzchni obrotowej</span></div>
+            <div class="btn-row">
+              <button type="button" id="surf-cone" class="is-active" onclick="setSurfaceType('cone')">Stożek</button>
+              <button type="button" id="surf-cylinder" onclick="setSurfaceType('cylinder')">Walec</button>
+              <button type="button" id="surf-sphere" onclick="setSurfaceType('sphere')">Kula</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="conic-beta-slider">
+              <span>Kąt pochylenia płaszczyzny tnącej β</span>
+              <span class="control-val" id="conic-beta-val">32°</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="conic-beta-slider" min="0" max="88" value="32" oninput="syncConicBetaFromSlider(this.value)">
+              <input type="number" id="conic-beta-num" min="0" max="88" value="32" aria-label="Kąt pochylenia płaszczyzny tnącej w stopniach" oninput="syncConicBetaFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="conic-shift-slider">
+              <span>Przesunięcie płaszczyzny d</span>
+              <span class="control-val" id="conic-shift-val">0%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="conic-shift-slider" min="-45" max="45" value="0" oninput="syncConicShiftFromSlider(this.value)">
+              <input type="number" id="conic-shift-num" min="-45" max="45" value="0" aria-label="Przesunięcie płaszczyzny tnącej w procentach" oninput="syncConicShiftFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-tile">
+              <span class="metric-k">Krzywa przekroju</span>
+              <span class="metric-v" id="conic-type-readout">Elipsa</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Mimośród e</span>
+              <span class="metric-v" id="conic-ecc-readout">0.70</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Kąt tworzącej φ</span>
+              <span class="metric-v" id="conic-phi-readout">62°</span>
+            </div>
+          </div>
+
+          <div class="callout-note" id="conic-explanation">
+            <strong>Elipsa (0 &lt; β &lt; φ):</strong> Płaszczyzna przecina wszystkie tworzące jednej powłoki stożka. Rzut poziomy krzywej jest również elipsą, a jej punkty skrajne wyznaczamy za pomocą płaszczyzn poziomych (równoleżników kołowych).
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Powierzchnia</th>
+              <th>Płaszczyzna β = 0° (⊥ osi)</th>
+              <th>0° &lt; β &lt; φ</th>
+              <th>β = φ (równoległa do tworzącej)</th>
+              <th>β &gt; φ (lub β = 90°)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">Stożek obrotowy</td>
+              <td>Okrąg (<span class="mono">e = 0</span>)</td>
+              <td>Elipsa (<span class="mono">0 &lt; e &lt; 1</span>)</td>
+              <td>Parabola (<span class="mono">e = 1</span>)</td>
+              <td>Hiperbola (<span class="mono">e &gt; 1</span>)</td>
+            </tr>
+            <tr>
+              <td class="mono">Walec obrotowy</td>
+              <td>Okrąg (<span class="mono">e = 0</span>)</td>
+              <td>Elipsa (<span class="mono">0 &lt; e &lt; 1</span>)</td>
+              <td>Elipsa (oś walca <span class="mono">φ = 90°</span>)</td>
+              <td>Prostokąt / dwie tworzące (<span class="mono">β = 90°</span>)</td>
+            </tr>
+            <tr>
+              <td class="mono">Kula (sfera)</td>
+              <td>Okrąg wielki lub równoleżnik</td>
+              <td>Okrąg w przestrzeni (elipsa w rzucie)</td>
+              <td>Okrąg w przestrzeni</td>
+              <td>Okrąg (punkt przy styczności)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 4 -->
+    <section id="rozdzial-4" class="chapter panel-container">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 04 • Przenikanie wielościanów i siatka znaków</div>
+        <h2>Konstrukcja linii przenikania oraz <em>siatka znaków</em></h2>
+        <p class="prose">
+          Linia przenikania dwóch wielościanów jest zamkniętą łamaną przestrzenną (lub dwiema rozłącznymi pętlami przy całkowitym przebiciu),
+          łączącą punkty przebicia krawędzi jednej bryły ze ścianami drugiej. Gdy wyznaczymy wszystkie punkty przebicia
+          (najpierw „darmowe” na ścianach rzutujących, a następnie pomocniczymi płaszczyznami tnącymi ε), o poprawnym połączeniu
+          i widoczności decyduje <strong>siatka znaków</strong>.
+        </p>
+      </div>
+
+      <div class="panel split-grid-equal">
+        <div class="observation-well">
+          <div class="control-label">
+            <span>Rzuty przenikających się graniastosłupów (ABC i PQR)</span>
+            <span class="control-val" id="inter-proj-tag">Rzut pionowy π₂</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="inter-proj-canvas" aria-label="Interaktywny schemat rzutów dwóch przenikających się graniastosłupów"></canvas>
+          </div>
+          <div class="legend-bar">
+            <span class="legend-item"><span class="swatch swatch-solid"></span>Odcinek (+ / +) widoczny</span>
+            <span class="legend-item"><span class="swatch swatch-dashed"></span>Odcinek z udziałem (−) kreskowy</span>
+          </div>
+        </div>
+
+        <div class="net-box">
+          <div class="control-label">
+            <span>Siatka znaków (rozwinięcie ścian bocznych)</span>
+            <span class="control-val" id="inter-net-tag">Krok 8 / 8</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="inter-net-canvas" aria-label="Interaktywna siatka znaków wyznaczająca kolejność łączenia i widoczność odcinków"></canvas>
+          </div>
+          <div class="net-legend">
+            <span class="badge badge-mint">+ ściana widoczna</span>
+            <span class="badge badge-error">− ściana zasłonięta</span>
+            <span class="badge">Zasada: ruch przez 1 kratkę</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel controls-stack">
+        <div class="split-grid-equal">
+          <div class="control-group">
+            <div class="control-label"><span>Wybór rzutu dla znaków (+ / −)</span></div>
+            <div class="btn-row">
+              <button type="button" id="inter-view-pi2" class="is-active" onclick="setInterView('pi2')">Analiza na π₂</button>
+              <button type="button" id="inter-view-pi1" onclick="setInterView('pi1')">Analiza na π₁</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="inter-step-slider">
+              <span>Postęp łączenia łamanej przenikania</span>
+              <span class="control-val" id="inter-step-val">8 / 8 odcinków</span>
+            </label>
+            <div class="btn-row">
+              <button type="button" onclick="stepInter(-1)">Poprzedni</button>
+              <button type="button" onclick="stepInter(1)">Następny</button>
+              <button type="button" class="btn-primary" onclick="setInterStep(8)">Cała pętla</button>
+            </div>
+            <input type="range" id="inter-step-slider" min="0" max="8" value="8" aria-label="Liczba połączonych odcinków łamanej przenikania" oninput="setInterStep(Number(this.value))">
+          </div>
+        </div>
+
+        <div class="callout-note" id="inter-step-note">
+          <strong>Zasada siatki znaków:</strong> Oba graniastosłupy rozcinamy wzdłuż krawędzi niebiorących udziału w przenikaniu (tutaj krawędź <em>C</em> w ABC oraz <em>P</em> w PQR), zachowując kolejność wierzchołków po obwodzie. Odcinek łączący dwa sąsiednie punkty leży w jednej kratce (wspólnej parze ścian). Jest widoczny (linia ciągła gruba) <strong>wyłącznie wtedy, gdy obie ściany mają znak +</strong>.
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="rule-card">
+          <span class="badge badge-brass">Krok A • Rozcięcie</span>
+          <h3>Krawędź poza przenikaniem</h3>
+          <p>
+            Rozwinięcie bocznicy zaczynamy od krawędzi, w której nie ma punktów przebicia — dzięki temu pętla przenikania zamyka się wewnątrz siatki bez rozrywania.
+          </p>
+        </article>
+        <article class="rule-card">
+          <span class="badge">Krok B • Przynależność</span>
+          <h3>Pozycja punktu w kratce</h3>
+          <p>
+            Punkt leżący na krawędzi bryły pierwszej i ścianie bryły drugiej umieszczamy na odpowiedniej linii pionowej krawędzi wewnątrz przedziału ściany drugiej.
+          </p>
+        </article>
+        <article class="rule-card">
+          <span class="badge badge-mint">Krok C • Powierzchnie obrotowe</span>
+          <h3>Przenikanie walca, stożka i kuli</h3>
+          <p>
+            Dla powierzchni gładkich rolę krawędzi przejmują wybrane tworzące oraz równoleżniki, a zamiast łamanej wielobocznej wykreślamy krzywą przestrzenną z punktami zwrotnymi na zarysach głównych.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Geometria wykreślna • Synteza zasad rzutowania, przekrojów i przenikania brył</span>
+      <span class="mono">Opracowanie interaktywne • Rzuty Monge’a</span>
+    </footer>
+  </main>
+
+  <script>
+    const C_COLORS = {
+      bg: '#0a101d',
+      surface: '#111b2e',
+      grid: '#21304d',
+      axis: '#687a99',
+      text: '#e5e7eb',
+      muted: '#9ba8bf',
+      brass: '#dfaa5b',
+      sky: '#7cc4e8',
+      mint: '#52d19c',
+      coral: '#e07a5f',
+      err: '#f27474'
+    };
+
+    function prepCanvas(canvas) {
+      if (!canvas) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(260, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, width) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const head = 8;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width || 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 7), y2 - head * Math.sin(ang - Math.PI / 7));
+      ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 7), y2 - head * Math.sin(ang + Math.PI / 7));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLineStyled(ctx, x1, y1, x2, y2, color, width, dashed) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dashed ? [7, 5] : []);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPointLabel(ctx, x, y, label, color, dx, dy) {
+      ctx.save();
+      ctx.fillStyle = color || C_COLORS.text;
+      ctx.beginPath();
+      ctx.arc(x, y, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '500 12px "JetBrains Mono", monospace';
+      ctx.fillText(label, x + (dx || 6), y + (dy || -6));
+      ctx.restore();
+    }
+
+    /* ==================== SECTION 1: VISIBILITY SIMULATOR ==================== */
+    const visState = {
+      mode: 'pi2',
+      xPct: 54,
+      cFront: true
+    };
+
+    function setVisMode(mode) {
+      visState.mode = mode;
+      const b2 = document.getElementById('btn-vis-pi2');
+      const b1 = document.getElementById('btn-vis-pi1');
+      if (b2) b2.classList.toggle('is-active', mode === 'pi2');
+      if (b1) b1.classList.toggle('is-active', mode === 'pi1');
+      renderVis();
+    }
+
+    function syncVisXFromSlider(val) {
+      visState.xPct = Number(val);
+      const num = document.getElementById('vis-x-num');
+      if (num) num.value = val;
+      renderVis();
+    }
+
+    function syncVisXFromNumber(val) {
+      const clamped = Math.max(20, Math.min(80, Number(val) || 54));
+      visState.xPct = clamped;
+      const sl = document.getElementById('vis-x-slider');
+      if (sl) sl.value = clamped;
+      renderVis();
+    }
+
+    function togglePrismOrientation() {
+      visState.cFront = !visState.cFront;
+      const btn = document.getElementById('vis-flip-btn');
+      if (btn) {
+        btn.textContent = visState.cFront ? `C z przodu (bliżej), A z tyłu` : `A z przodu (bliżej), C z tyłu`;
+      }
+      renderVis();
+    }
+
+    function renderVis() {
+      const xLabel = document.getElementById('vis-x-val');
+      if (xLabel) xLabel.textContent = `${visState.xPct}%`;
+
+      const canvas = document.getElementById('vis-canvas');
+      const prep = prepCanvas(canvas);
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+
+      const xAxisY = h * 0.50;
+      // Draw x12 axis
+      drawLineStyled(ctx, 28, xAxisY, w - 28, xAxisY, C_COLORS.axis, 1.5, false);
+      ctx.fillStyle = C_COLORS.muted;
+      ctx.font = '500 12px "JetBrains Mono", monospace';
+      ctx.fillText('x₁₂', 14, xAxisY - 7);
+      ctx.fillText('π₂', w - 34, xAxisY - 10);
+      ctx.fillText('π₁', w - 34, xAxisY + 18);
+
+      // Slanted prism projection vertices
+      const xLeft = w * 0.16;
+      const xRight = w * 0.84;
+      const prismTopLeftY = h * 0.25;
+      const prismTopRightY = h * 0.14;
+      const prismBotLeftY = h * 0.43;
+      const prismBotRightY = h * 0.32;
+
+      // Cross section edges A, B, C, D in pi2 (vertical positions)
+      // D is top contour, B is bottom contour, C and A are middle edges
+      const yD_left = prismTopLeftY;
+      const yB_left = prismBotLeftY;
+      const yC_left = prismTopLeftY + (prismBotLeftY - prismTopLeftY) * 0.40;
+      const yA_left = prismTopLeftY + (prismBotLeftY - prismTopLeftY) * 0.62;
+
+      const shiftY = prismTopRightY - prismTopLeftY;
+      const yD_right = yD_left + shiftY;
+      const yB_right = yB_left + shiftY;
+      const yC_right = yC_left + shiftY;
+      const yA_right = yA_left + shiftY;
+
+      // Compute vertical line m x-position
+      const mx = w * (visState.xPct / 100);
+      const t = (mx - xLeft) / (xRight - xLeft);
+
+      const yD_m = yD_left + t * shiftY;
+      const yB_m = yB_left + t * shiftY;
+      const yC_m = yC_left + t * shiftY;
+      const yA_m = yA_left + t * shiftY;
+
+      // In pi1 (depths below axis):
+      const yPi1_A = visState.cFront ? h * 0.60 : h * 0.86;
+      const yPi1_C = visState.cFront ? h * 0.86 : h * 0.60;
+      const yPi1_D = h * 0.68;
+      const yPi1_B = h * 0.78;
+
+      // Draw pi2 prism
+      // Outer contour: D edge (top), B edge (bottom), left & right caps
+      drawLineStyled(ctx, xLeft, yD_left, xRight, yD_right, C_COLORS.text, 2.2, false);
+      drawLineStyled(ctx, xLeft, yB_left, xRight, yB_right, C_COLORS.text, 2.2, false);
+      drawLineStyled(ctx, xLeft, yD_left, xLeft, yB_left, C_COLORS.text, 1.8, false);
+      drawLineStyled(ctx, xRight, yD_right, xRight, yB_right, C_COLORS.text, 1.8, false);
+
+      // Middle edges C and A in pi2
+      drawLineStyled(ctx, xLeft, yC_left, xRight, yC_right, C_COLORS.text, visState.cFront ? 2.0 : 1.5, !visState.cFront);
+      drawLineStyled(ctx, xLeft, yA_left, xRight, yA_right, C_COLORS.text, visState.cFront ? 1.5 : 2.0, visState.cFront);
+
+      // Draw pi1 prism (plan view)
+      const pi1TopEdge = visState.cFront ? yPi1_A : yPi1_C;
+      const pi1BotEdge = visState.cFront ? yPi1_C : yPi1_A;
+      drawLineStyled(ctx, xLeft, pi1TopEdge, xRight, pi1TopEdge, C_COLORS.text, 2.0, false);
+      drawLineStyled(ctx, xLeft, pi1BotEdge, xRight, pi1BotEdge, C_COLORS.text, 2.0, false);
+      drawLineStyled(ctx, xLeft, pi1TopEdge, xLeft, pi1BotEdge, C_COLORS.text, 1.8, false);
+      drawLineStyled(ctx, xRight, pi1TopEdge, xRight, pi1BotEdge, C_COLORS.text, 1.8, false);
+      // Top-visible edge in pi1 is D (higher in pi2!) and B is lower in pi2 (hidden in pi1)
+      drawLineStyled(ctx, xLeft, yPi1_D, xRight, yPi1_D, C_COLORS.text, 2.0, false);
+      drawLineStyled(ctx, xLeft, yPi1_B, xRight, yPi1_B, C_COLORS.text, 1.4, true);
+
+      // Label vertices
+      ctx.fillStyle = C_COLORS.muted;
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillText('D″', xLeft - 22, yD_left + 4);
+      ctx.fillText('C″', xLeft - 22, yC_left + 4);
+      ctx.fillText('A″', xLeft - 22, yA_left + 4);
+      ctx.fillText('B″', xLeft - 22, yB_left + 4);
+
+      ctx.fillText(visState.cFront ? 'A′' : 'C′', xLeft - 20, pi1TopEdge + 4);
+      ctx.fillText('D′', xLeft - 20, yPi1_D + 4);
+      ctx.fillText('B′', xLeft - 20, yPi1_B + 4);
+      ctx.fillText(visState.cFront ? 'C′' : 'A′', xLeft - 20, pi1BotEdge + 4);
+
+      // Compute piercing points Q (on face DC) and P (on face AB) along line m
+      const yQ = (yD_m + yC_m) * 0.52;
+      const yP = (yA_m + yB_m) * 0.50;
+      const yQ_pi1 = (yPi1_D + yPi1_C) * 0.52;
+      const yP_pi1 = (yPi1_A + yPi1_B) * 0.50;
+
+      // Construction line connecting Q''->Q' and P''->P'
+      drawLineStyled(ctx, mx, 18, mx, h - 18, C_COLORS.grid, 1, false);
+
+      // Draw line m in pi2
+      const topY = 22;
+      const botY = xAxisY - 14;
+      if (visState.cFront) {
+        // Q is on front face DC, P is on rear face AB -> visible down to Q, hidden from Q through P down to bottom contour B, then visible
+        drawLineStyled(ctx, mx, topY, mx, yQ, C_COLORS.brass, 2.8, false);
+        drawLineStyled(ctx, mx, yQ, mx, yB_m, C_COLORS.sky, 2.0, true);
+        drawLineStyled(ctx, mx, yB_m, mx, botY, C_COLORS.brass, 2.8, false);
+      } else {
+        // C is rear, A is front: Q on DC is hidden behind D contour until D_m? Actually DC is rear upper face, AB is front lower face!
+        // Above D_m (top contour) m is visible; between D_m and Q (rear face) hidden; inside Q->P hidden; at P on front face AB it exits directly to front -> visible below P!
+        drawLineStyled(ctx, mx, topY, mx, yD_m, C_COLORS.brass, 2.8, false);
+        drawLineStyled(ctx, mx, yD_m, mx, yP, C_COLORS.sky, 2.0, true);
+        drawLineStyled(ctx, mx, yP, mx, botY, C_COLORS.brass, 2.8, false);
+      }
+
+      drawPointLabel(ctx, mx, yQ, 'Q″', C_COLORS.brass, 8, -4);
+      drawPointLabel(ctx, mx, yP, 'P″', C_COLORS.sky, 8, 10);
+      ctx.fillStyle = C_COLORS.brass;
+      ctx.fillText('m″', mx + 8, topY + 12);
+
+      // In pi1, line m is vertical (piercing line seen as a point m'=Q'=P' on top view, or slightly angled if shown as ray)
+      drawPointLabel(ctx, mx, yQ_pi1, 'Q′', C_COLORS.brass, 8, 4);
+      drawPointLabel(ctx, mx, yP_pi1, 'P′', C_COLORS.sky, 8, 4);
+      drawLineStyled(ctx, mx, yQ_pi1, mx, yP_pi1, C_COLORS.mint, 2, true);
+
+      // Observer arrows depending on mode
+      if (visState.mode === 'pi2') {
+        drawArrow(ctx, w * 0.5, h - 10, w * 0.5, h - 38, C_COLORS.mint, 2);
+        ctx.fillStyle = C_COLORS.mint;
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillText('OBSERWATOR (patrzy na π₂)', w * 0.5 + 10, h - 18);
+      } else {
+        drawArrow(ctx, w * 0.5, 10, w * 0.5, 38, C_COLORS.mint, 2);
+        ctx.fillStyle = C_COLORS.mint;
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillText('OBSERWATOR (patrzy z góry na π₁)', w * 0.5 + 10, 24);
+      }
+
+      // Update status readouts
+      const qStatus = document.getElementById('vis-q-status');
+      const pStatus = document.getElementById('vis-p-status');
+      const exp = document.getElementById('vis-explanation');
+
+      if (visState.cFront) {
+        if (qStatus) qStatus.textContent = `Ściana DC (przednia)`;
+        if (pStatus) pStatus.textContent = `Ściana AB (tylna)`;
+        if (exp) {
+          exp.innerHTML = `<strong>Dlaczego nad Q″ linia jest ciągła, a pod P″ nadal kreskowa?</strong><br>
+            Na rzucie π₁ wierzchołek C′ leży najniżej (najbliżej obserwatora), więc ściana DC jest widoczna od przodu — prosta m″ wbija się w Q″ z zewnątrz. Ściana AB leży z tyłu za bryłą: po wyjściu w P″ prosta m″ pozostaje zasłonięta przednią ścianą BC aż do przekroczenia dolnej krawędzi konturu B″.`;
+        }
+      } else {
+        if (qStatus) qStatus.textContent = `Ściana DC (tylna)`;
+        if (pStatus) pStatus.textContent = `Ściana AB (przednia)`;
+        if (exp) {
+          exp.innerHTML = `<strong>Odwrócona orientacja (A z przodu, C z tyłu):</strong><br>
+            Teraz krawędź A′ jest najbliżej obserwatora, więc dolna ściana AB jest z przodu, a górna DC z tyłu. Prosta m″ chowa się za górnym konturem D″ już przed wejściem w Q″ (kreskowa), przebija wnętrze bryły i wychodzi bezpośrednio na przedniej ścianie w P″ — od P″ w dół staje się od razu ciągła gruba.`;
+        }
+      }
+    }
+
+    /* ==================== SECTION 2: POLYHEDRON CROSS-SECTION & COLLINEATION ==================== */
+    const polyState = {
+      step: 3,
+      tiltDeg: 26,
+      heightPct: 52
+    };
+
+    function setPolyStep(step) {
+      polyState.step = step;
+      for (let i = 1; i <= 4; i++) {
+        const b = document.getElementById(`poly-step-${i}`);
+        if (b) b.classList.toggle('is-active', i === step);
+      }
+      renderPoly();
+    }
+
+    function syncPolyTiltFromSlider(val) {
+      polyState.tiltDeg = Number(val);
+      const n = document.getElementById('poly-tilt-num');
+      if (n) n.value = val;
+      renderPoly();
+    }
+    function syncPolyTiltFromNumber(val) {
+      const c = Math.max(8, Math.min(44, Number(val) || 26));
+      polyState.tiltDeg = c;
+      const s = document.getElementById('poly-tilt-slider');
+      if (s) s.value = c;
+      renderPoly();
+    }
+
+    function syncPolyHeightFromSlider(val) {
+      polyState.heightPct = Number(val);
+      const n = document.getElementById('poly-height-num');
+      if (n) n.value = val;
+      renderPoly();
+    }
+    function syncPolyHeightFromNumber(val) {
+      const c = Math.max(25, Math.min(75, Number(val) || 52));
+      polyState.heightPct = c;
+      const s = document.getElementById('poly-height-slider');
+      if (s) s.value = c;
+      renderPoly();
+    }
+
+    function lineIntersect2D(p1, p2, p3, p4) {
+      const den = (p1.x - p2.x) * (p3.y - p4.y) - (p1.y - p2.y) * (p3.x - p4.x);
+      if (Math.abs(den) < 1e-6) return null;
+      const t = ((p1.x - p3.x) * (p3.y - p4.y) - (p1.y - p3.y) * (p3.x - p4.x)) / den;
+      return { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) };
+    }
+
+    function renderPoly() {
+      const tVal = document.getElementById('poly-tilt-val');
+      const hVal = document.getElementById('poly-height-val');
+      if (tVal) tVal.textContent = `${polyState.tiltDeg}°`;
+      if (hVal) hVal.textContent = `${polyState.heightPct}%`;
+
+      const canvas = document.getElementById('poly-canvas');
+      const prep = prepCanvas(canvas);
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+
+      // Layout: x12 horizontal across middle-top, pi1 center-right, pi3 bottom-left
+      const x12Y = h * 0.42;
+      drawLineStyled(ctx, w * 0.28, x12Y, w - 20, x12Y, C_COLORS.axis, 1.4, false);
+      ctx.fillStyle = C_COLORS.muted;
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillText('x₁₂', w - 34, x12Y - 6);
+      ctx.fillText('π₂', w * 0.30, x12Y - 12);
+      ctx.fillText('π₁', w * 0.30, x12Y + 18);
+
+      // Pyramid base 5-gon in pi1 (sitting on z=0)
+      const cx = w * 0.62;
+      const cy = h * 0.71;
+      const r = Math.min(w * 0.14, h * 0.18);
+      const baseAngles = [-145, -70, 5, 65, 130]; // degrees in pi1
+      const labels = ['A', 'B', 'C', 'D', 'E'];
+      const basePi1 = baseAngles.map((deg, idx) => {
+        const rad = deg * Math.PI / 180;
+        const radScale = idx === 2 ? 1.05 : (idx === 4 ? 0.96 : 1.0);
+        return {
+          x: cx + Math.cos(rad) * r * radScale,
+          y: cy + Math.sin(rad) * r * radScale,
+          label: labels[idx]
+        };
+      });
+
+      const W_pi1 = { x: cx + r * 0.08, y: cy - r * 0.08 };
+      const H_pyr = h * 0.30; // height in pi2 above x12
+      const W_pi2 = { x: W_pi1.x, y: x12Y - H_pyr };
+
+      // Base in pi2 lies on x12
+      const basePi2 = basePi1.map(p => ({ x: p.x, y: x12Y, label: p.label }));
+
+      // Cutting plane alpha in 3D: z = z0 + k * (u - cx) where u direction is along x13 axis!
+      // Let x13 axis be tilted to bottom-left: angle = 135 deg? Let's make x13 clean vertical-angled line on the left: angle 122 deg
+      const dirX13 = { x: Math.cos(122 * Math.PI / 180), y: Math.sin(122 * Math.PI / 180) }; // along axis x13
+      const perpX13 = { x: -dirX13.y, y: dirX13.x }; // pointing down-left away from pi1 toward pi3
+      const x13Origin = { x: w * 0.36, y: h * 0.56 };
+
+      // Draw x13 axis in step >= 2
+      if (polyState.step >= 2) {
+        const a1 = { x: x13Origin.x - dirX13.x * 95, y: x13Origin.y - dirX13.y * 95 };
+        const a2 = { x: x13Origin.x + dirX13.x * 165, y: x13Origin.y + dirX13.y * 165 };
+        drawLineStyled(ctx, a1.x, a1.y, a2.x, a2.y, C_COLORS.sky, 1.5, false);
+        ctx.fillStyle = C_COLORS.sky;
+        ctx.fillText('x₁₃', a1.x - 18, a1.y + 4);
+      }
+
+      // Project a pi1 point + height z onto pi3
+      function toPi3(p1, zVal) {
+        const dx = p1.x - x13Origin.x;
+        const dy = p1.y - x13Origin.y;
+        const along = dx * dirX13.x + dy * dirX13.y;
+        const distFromAxis = dx * perpX13.x + dy * perpX13.y;
+        // Wait: point in pi1 is on right side of x13 (distFromAxis < 0), pi3 extends toward +perpX13 (left-down) by zVal
+        const axPt = { x: x13Origin.x + dirX13.x * along, y: x13Origin.y + dirX13.y * along };
+        return {
+          axPt,
+          p3: { x: axPt.x + perpX13.x * zVal, y: axPt.y + perpX13.y * zVal }
+        };
+      }
+
+      const W3Info = toPi3(W_pi1, H_pyr);
+      const base3Info = basePi1.map(p => toPi3(p, 0));
+
+      // Plane alpha in 3D: z(s) = zCenter + tan(tilt) * (s - sW) where s = along x13 axis!
+      const sW = (W_pi1.x - x13Origin.x) * dirX13.x + (W_pi1.y - x13Origin.y) * dirX13.y;
+      const zCenter = H_pyr * (polyState.heightPct / 100);
+      const slope = Math.tan(polyState.tiltDeg * Math.PI / 180);
+
+      // Find parameter t_i on each lateral edge (1 at base -> z=0, 0 at W -> z=H_pyr)
+      // Edge point P(u) = (1 - u)*W + u*Base_i, u in [0, 1]
+      // z(u) = (1-u)*H_pyr; s(u) = sW + u*(sB_i - sW)
+      // Plane condition: (1-u)*H_pyr = zCenter + slope * u * (sB_i - sW)
+      // H_pyr - zCenter = u * (H_pyr + slope * (sB_i - sW))
+      const secPi1 = [];
+      const secPi2 = [];
+      const secPi3 = [];
+      const rom = ['I', 'II', 'III', 'IV', 'V'];
+
+      for (let i = 0; i < 5; i++) {
+        const b1 = basePi1[i];
+        const sB = (b1.x - x13Origin.x) * dirX13.x + (b1.y - x13Origin.y) * dirX13.y;
+        const denom = H_pyr + slope * (sB - sW);
+        let u = (H_pyr - zCenter) / denom;
+        u = Math.max(0.08, Math.min(0.95, u));
+        const p1 = { x: W_pi1.x + u * (b1.x - W_pi1.x), y: W_pi1.y + u * (b1.y - W_pi1.y) };
+        const zP = (1 - u) * H_pyr;
+        const p2 = { x: p1.x, y: x12Y - zP };
+        const p3 = toPi3(p1, zP).p3;
+        secPi1.push(p1);
+        secPi2.push(p2);
+        secPi3.push(p3);
+      }
+
+      // 1. Draw base & lateral edges in pi1 and pi2
+      for (let i = 0; i < 5; i++) {
+        const j = (i + 1) % 5;
+        // pi1 base
+        drawLineStyled(ctx, basePi1[i].x, basePi1[i].y, basePi1[j].x, basePi1[j].y,
+          polyState.step >= 3 ? C_COLORS.text : C_COLORS.muted, polyState.step >= 3 ? 2.0 : 1.4, false);
+        // pi1 lateral
+        if (polyState.step >= 3) {
+          drawLineStyled(ctx, basePi1[i].x, basePi1[i].y, secPi1[i].x, secPi1[i].y, C_COLORS.text, 2.0, false);
+          drawLineStyled(ctx, secPi1[i].x, secPi1[i].y, W_pi1.x, W_pi1.y, C_COLORS.grid, 1.0, false);
+        } else {
+          drawLineStyled(ctx, basePi1[i].x, basePi1[i].y, W_pi1.x, W_pi1.y, C_COLORS.muted, 1.4, false);
+        }
+
+        // pi2 vertical projectors (thin)
+        drawLineStyled(ctx, basePi1[i].x, basePi1[i].y, basePi2[i].x, basePi2[i].y, C_COLORS.grid, 0.9, false);
+
+        // pi2 lateral edges: front vertices in pi1 are lower y (A, E, D? Let's check: E is 130deg -> sin>0, D is 65deg -> sin>0, C is 5deg -> sin>0; A is -145 -> sin<0, B is -70 -> sin<0)
+        // So A and B are BACK (hidden in pi2!), C, D, E are FRONT (visible in pi2, or C/A are extreme left/right contour)
+        const isBackPi2 = (i === 1); // B is clearly inside back in pi2
+        if (polyState.step >= 3) {
+          drawLineStyled(ctx, basePi2[i].x, basePi2[i].y, secPi2[i].x, secPi2[i].y, C_COLORS.text, isBackPi2 ? 1.5 : 2.1, isBackPi2);
+          drawLineStyled(ctx, secPi2[i].x, secPi2[i].y, W_pi2.x, W_pi2.y, C_COLORS.grid, 1.0, false);
+        } else {
+          drawLineStyled(ctx, basePi2[i].x, basePi2[i].y, W_pi2.x, W_pi2.y, C_COLORS.muted, isBackPi2 ? 1.2 : 1.5, isBackPi2);
+        }
+      }
+
+      // pi2 base on x12
+      const minX2 = Math.min(...basePi2.map(p => p.x));
+      const maxX2 = Math.max(...basePi2.map(p => p.x));
+      drawLineStyled(ctx, minX2, x12Y, maxX2, x12Y, C_COLORS.text, 2.2, false);
+
+      // Draw pi3 pyramid & cutting plane alpha''' if step >= 2
+      if (polyState.step >= 2) {
+        for (let i = 0; i < 5; i++) {
+          drawLineStyled(ctx, basePi1[i].x, basePi1[i].y, base3Info[i].axPt.x, base3Info[i].axPt.y, C_COLORS.grid, 0.9, false);
+          const isBackPi3 = (i === 2); // farthest right from x13
+          if (polyState.step >= 3) {
+            drawLineStyled(ctx, base3Info[i].p3.x, base3Info[i].p3.y, secPi3[i].x, secPi3[i].y, C_COLORS.text, isBackPi3 ? 1.4 : 2.0, isBackPi3);
+            drawLineStyled(ctx, secPi3[i].x, secPi3[i].y, W3Info.p3.x, W3Info.p3.y, C_COLORS.grid, 0.9, false);
+          } else {
+            drawLineStyled(ctx, base3Info[i].p3.x, base3Info[i].p3.y, W3Info.p3.x, W3Info.p3.y, C_COLORS.muted, isBackPi3 ? 1.2 : 1.5, isBackPi3);
+          }
+          // Return projectors from secPi3 to secPi1
+          if (polyState.step >= 3) {
+            drawLineStyled(ctx, secPi3[i].x, secPi3[i].y, secPi1[i].x, secPi1[i].y, 'rgba(124,196,232,0.28)', 1, false);
+          }
+        }
+        drawLineStyled(ctx, W_pi1.x, W_pi1.y, W3Info.p3.x, W3Info.p3.y, C_COLORS.grid, 0.9, false);
+
+        // Alpha''' line through secPi3 points
+        // Find s range
+        const pAlphaA = {
+          x: x13Origin.x + dirX13.x * (sW - 110) + perpX13.x * (zCenter - slope * 110),
+          y: x13Origin.y + dirX13.y * (sW - 110) + perpX13.y * (zCenter - slope * 110)
+        };
+        const pAlphaB = {
+          x: x13Origin.x + dirX13.x * (sW + 130) + perpX13.x * (zCenter + slope * 130),
+          y: x13Origin.y + dirX13.y * (sW + 130) + perpX13.y * (zCenter + slope * 130)
+        };
+        drawLineStyled(ctx, pAlphaA.x, pAlphaA.y, pAlphaB.x, pAlphaB.y, C_COLORS.brass, 2.0, false);
+        ctx.fillStyle = C_COLORS.brass;
+        ctx.fillText('α‴', pAlphaA.x - 16, pAlphaA.y + 4);
+      }
+
+      // Draw section polygon in step >= 3
+      if (polyState.step >= 3) {
+        // Fill subtle brass hatch on pi1
+        ctx.save();
+        ctx.fillStyle = 'rgba(223, 170, 91, 0.14)';
+        ctx.beginPath();
+        secPi1.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        for (let i = 0; i < 5; i++) {
+          const j = (i + 1) % 5;
+          drawLineStyled(ctx, secPi1[i].x, secPi1[i].y, secPi1[j].x, secPi1[j].y, C_COLORS.brass, 2.5, false);
+          // pi2 visibility of section sides: side 0-1 (A-B) and 1-2 (B-C) are on back faces -> dashed!
+          const backFace = (i === 0 || i === 1);
+          drawLineStyled(ctx, secPi2[i].x, secPi2[i].y, secPi2[j].x, secPi2[j].y, backFace ? C_COLORS.sky : C_COLORS.brass, backFace ? 1.8 : 2.5, backFace);
+          drawPointLabel(ctx, secPi1[i].x, secPi1[i].y, `${rom[i]}′`, C_COLORS.brass, 5, -5);
+        }
+        // Thick segment on alpha'''
+        drawLineStyled(ctx, secPi3[0].x, secPi3[0].y, secPi3[2].x, secPi3[2].y, C_COLORS.brass, 3.0, false);
+      }
+
+      // Step 4: Collineation axis t (where z=0 on plane alpha -> s_t = sW - zCenter / slope)
+      if (polyState.step === 4) {
+        const sT = sW - zCenter / slope;
+        const tPt1 = {
+          x: x13Origin.x + dirX13.x * sT + perpX13.x * (-135),
+          y: x13Origin.y + dirX13.y * sT + perpX13.y * (-135)
+        };
+        const tPt2 = {
+          x: x13Origin.x + dirX13.x * sT + perpX13.x * (-410),
+          y: x13Origin.y + dirX13.y * sT + perpX13.y * (-410)
+        };
+        drawLineStyled(ctx, tPt1.x, tPt1.y, tPt2.x, tPt2.y, C_COLORS.mint, 2.0, false);
+        ctx.fillStyle = C_COLORS.mint;
+        ctx.fillText('oś kolineacji t (h′α)', tPt2.x + 8, tPt2.y + 12);
+
+        // Intersect pairs of corresponding sides (e.g. A'B' with I'II', D'E' with IV'V')
+        [0, 3].forEach(pairIdx => {
+          const j = (pairIdx + 1) % 5;
+          const hit = lineIntersect2D(basePi1[pairIdx], basePi1[j], secPi1[pairIdx], secPi1[j]);
+          if (hit && hit.x > 10 && hit.x < w - 10 && hit.y > x12Y + 6 && hit.y < h - 6) {
+            drawLineStyled(ctx, basePi1[j].x, basePi1[j].y, hit.x, hit.y, 'rgba(82,209,156,0.55)', 1.2, true);
+            drawLineStyled(ctx, secPi1[j].x, secPi1[j].y, hit.x, hit.y, 'rgba(82,209,156,0.55)', 1.2, true);
+            drawPointLabel(ctx, hit.x, hit.y, `${pairIdx + 1}_t`, C_COLORS.mint, 6, 4);
+          }
+        });
+      }
+
+      // Labels for base and W
+      basePi1.forEach((p, idx) => drawPointLabel(ctx, p.x, p.y, `${p.label}′`, C_COLORS.text, idx === 0 ? -18 : 5, idx > 1 && idx < 4 ? 14 : -5));
+      drawPointLabel(ctx, W_pi1.x, W_pi1.y, 'W′', C_COLORS.muted, 6, -4);
+      drawPointLabel(ctx, W_pi2.x, W_pi2.y, 'W″', C_COLORS.muted, 6, -4);
+
+      const desc = document.getElementById('poly-step-desc');
+      if (desc) {
+        const msgs = {
+          1: `<strong>Krok 1 — Rzuty wyjściowe ostrosłupa:</strong> Podstawa ABCDE leży na rzutni π₁ (jej rzuty A″–E″ leżą bezpośrednio na osi x₁₂). Na π₁ wszystkie krawędzie są widoczne, a na π₂ krawędź tylna B″W″ jest zasłonięta przednią ścianą.`,
+          2: `<strong>Krok 2 — Transformacja na rzutnię π₃:</strong> Oś x₁₃ ustawiamy prostopadle do śladu poziomego płaszczyzny tnącej. Przenosimy wysokości punktów z π₂ — w rzucie π₃ cała płaszczyzna α‴ staje się rzutująca (jedna prosta).`,
+          3: `<strong>Krok 3 — Przekrój i widoczność bryły ściętej:</strong> Punkty przecięcia α‴ z krawędziami wracają odnoszącymi na π₁ i π₂. Odrzucamy czubek z W; w π₁ cały przekrój I′–V′ jest widoczny, a w π₂ boki na tylnych ścianach są kreskowe.`,
+          4: `<strong>Krok 4 — Test kolineacji środkowej:</strong> Podstawa i przekrój są figurami kolinearnymi o środku W i osi kolineacji t = h′α. Przedłużenie dowolnego boku podstawy i odpowiadającego mu boku przekroju spotyka się dokładnie na osi t.`
+        };
+        desc.innerHTML = msgs[polyState.step] || '';
+      }
+    }
+
+    /* ==================== SECTION 3: CONIC SECTIONS & SURFACES OF REVOLUTION ==================== */
+    const conicState = {
+      surface: 'cone',
+      beta: 32,
+      shift: 0
+    };
+
+    function setSurfaceType(type) {
+      conicState.surface = type;
+      ['cone', 'cylinder', 'sphere'].forEach(t => {
+        const btn = document.getElementById(`surf-${t}`);
+        if (btn) btn.classList.toggle('is-active', t === type);
+      });
+      renderConic();
+    }
+
+    function syncConicBetaFromSlider(val) {
+      conicState.beta = Number(val);
+      const n = document.getElementById('conic-beta-num');
+      if (n) n.value = val;
+      renderConic();
+    }
+    function syncConicBetaFromNumber(val) {
+      const c = Math.max(0, Math.min(88, Number(val) || 0));
+      conicState.beta = c;
+      const s = document.getElementById('conic-beta-slider');
+      if (s) s.value = c;
+      renderConic();
+    }
+    function syncConicShiftFromSlider(val) {
+      conicState.shift = Number(val);
+      const n = document.getElementById('conic-shift-num');
+      if (n) n.value = val;
+      renderConic();
+    }
+    function syncConicShiftFromNumber(val) {
+      const c = Math.max(-45, Math.min(45, Number(val) || 0));
+      conicState.shift = c;
+      const s = document.getElementById('conic-shift-slider');
+      if (s) s.value = c;
+      renderConic();
+    }
+
+    function renderConic() {
+      const bVal = document.getElementById('conic-beta-val');
+      const sVal = document.getElementById('conic-shift-val');
+      if (bVal) bVal.textContent = `${conicState.beta}°`;
+      if (sVal) sVal.textContent = `${conicState.shift}%`;
+
+      const canvas = document.getElementById('conic-canvas');
+      const prep = prepCanvas(canvas);
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+
+      // Left half: front elevation (pi2); Right half: true shape (kład przekroju)
+      const leftCx = w * 0.27;
+      const rightCx = w * 0.74;
+      const midY = h * 0.54;
+      const baseHalfW = Math.min(w * 0.16, 105);
+      const H = h * 0.68;
+      const topY = midY - H * 0.5;
+      const botY = midY + H * 0.5;
+
+      // Divider
+      drawLineStyled(ctx, w * 0.50, 20, w * 0.50, h - 20, C_COLORS.grid, 1, true);
+      ctx.fillStyle = C_COLORS.muted;
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillText('RZUT PIONOWY (π₂)', 16, 24);
+      ctx.fillText('KŁAD PRZEKROJU (WIELKOŚĆ RZECZYWISTA)', w * 0.52, 24);
+
+      const betaRad = conicState.beta * Math.PI / 180;
+      const shiftPx = (conicState.shift / 100) * H * 0.65;
+      const planeCenterY = midY - shiftPx;
+
+      // Draw axis of revolution
+      drawLineStyled(ctx, leftCx, topY - 14, leftCx, botY + 14, C_COLORS.axis, 1, true);
+
+      let curveName = '';
+      let eccText = '';
+      let phiText = '';
+      let expText = '';
+
+      if (conicState.surface === 'cone') {
+        const phiRad = Math.atan2(H, baseHalfW); // generatrix angle with horizontal base
+        const phiDeg = Math.round(phiRad * 180 / Math.PI);
+        phiText = `${phiDeg}°`;
+
+        // Draw cone contour
+        drawLineStyled(ctx, leftCx, topY, leftCx - baseHalfW, botY, C_COLORS.text, 2.2, false);
+        drawLineStyled(ctx, leftCx, topY, leftCx + baseHalfW, botY, C_COLORS.text, 2.2, false);
+        drawLineStyled(ctx, leftCx - baseHalfW, botY, leftCx + baseHalfW, botY, C_COLORS.text, 2.2, false);
+
+        // Cutting plane line in pi2: through (leftCx, planeCenterY) with angle -beta
+        const dx = Math.cos(betaRad);
+        const dy = -Math.sin(betaRad);
+        drawLineStyled(ctx, leftCx - baseHalfW * 1.35 * dx, planeCenterY - baseHalfW * 1.35 * dy,
+                             leftCx + baseHalfW * 1.35 * dx, planeCenterY + baseHalfW * 1.35 * dy, C_COLORS.brass, 2.0, false);
+
+        // Eccentricity e = sin(beta) / sin(phi) where beta=0 -> 0, beta=phi -> 1, beta>phi -> >1
+        // Wait: standard cone angle alpha_cone = 90 - phi (half-apex angle). e = sin(beta) / cos(alpha_cone) = sin(beta) / sin(phi)!
+        const e = Math.sin(betaRad) / Math.sin(phiRad);
+        eccText = e.toFixed(2);
+
+        // Draw true section on right half
+        const rPlot = Math.min(w * 0.17, h * 0.30);
+        drawLineStyled(ctx, rightCx - rPlot - 15, midY, rightCx + rPlot + 15, midY, C_COLORS.grid, 1, false);
+        drawLineStyled(ctx, rightCx, midY - rPlot - 15, rightCx, midY + rPlot + 15, C_COLORS.grid, 1, false);
+
+        if (conicState.beta === 0) {
+          curveName = 'Okrąg';
+          const radFrac = Math.max(0.18, Math.min(0.95, (planeCenterY - topY) / H));
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.fillStyle = 'rgba(82, 209, 156, 0.14)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(rightCx, midY, rPlot * radFrac, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          expText = `<strong>Okrąg (β = 0°):</strong> Płaszczyzna prostopadła do osi obrotu przecina stożek wzdłuż równoleżnika. W rzucie π₁ również otrzymujemy okrąg w wielkości rzeczywistej.`;
+        } else if (Math.abs(conicState.beta - phiDeg) <= 1) {
+          curveName = 'Parabola';
+          eccText = '1.00';
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          for (let px = -rPlot * 0.9; px <= rPlot * 0.9; px += 3) {
+            const py = midY + rPlot * 0.72 - (px * px) / (rPlot * 0.62);
+            if (px === -rPlot * 0.9) ctx.moveTo(rightCx + px, py);
+            else ctx.lineTo(rightCx + px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+          expText = `<strong>Parabola (β = φ ≈ ${phiDeg}°):</strong> Płaszczyzna α jest równoległa do jednej tworzącej stożka. Krzywa jest otwarta i sięga aż do podstawy, gdzie zamyka ją cięciwa podstawy.`;
+        } else if (conicState.beta < phiDeg) {
+          curveName = 'Elipsa';
+          const bScale = Math.sqrt(Math.max(0.08, 1 - e * e));
+          const aLen = rPlot * 0.88;
+          const bLen = aLen * bScale;
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.fillStyle = 'rgba(82, 209, 156, 0.14)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.ellipse(rightCx, midY, bLen, aLen, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          expText = `<strong>Elipsa (0° &lt; β &lt; φ):</strong> Płaszczyzna przecina wszystkie tworzące jednej powłoki stożka. Dłuższa oś elipsy leży w płaszczyźnie symetrii prostopadłej do poziomej krawędzi cięcia.`;
+        } else {
+          curveName = 'Hiperbola';
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.lineWidth = 2.6;
+          const aH = rPlot * 0.28;
+          const bH = rPlot * 0.42;
+          // Upper & lower branches (lower is real cone nappe)
+          ctx.beginPath();
+          for (let px = -rPlot * 0.85; px <= rPlot * 0.85; px += 3) {
+            const py = midY + aH * Math.sqrt(1 + (px * px) / (bH * bH)) - aH * 0.4;
+            if (px === -rPlot * 0.85) ctx.moveTo(rightCx + px, py);
+            else ctx.lineTo(rightCx + px, py);
+          }
+          ctx.stroke();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = C_COLORS.sky;
+          ctx.beginPath();
+          for (let px = -rPlot * 0.85; px <= rPlot * 0.85; px += 3) {
+            const py = midY - aH * Math.sqrt(1 + (px * px) / (bH * bH)) - aH * 0.4;
+            if (px === -rPlot * 0.85) ctx.moveTo(rightCx + px, py);
+            else ctx.lineTo(rightCx + px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+          expText = `<strong>Hiperbola (β &gt; φ):</strong> Płaszczyzna przecina obie powłoki stożka (gałąź dolna na naszym stożku, gałąź górna przerywana na jego przedłużeniu). Gdy płaszczyzna przechodzi przez wierzchołek, redukuje się do pary tworzących.`;
+        }
+      } else if (conicState.surface === 'cylinder') {
+        phiText = '90°';
+        drawLineStyled(ctx, leftCx - baseHalfW, topY, leftCx - baseHalfW, botY, C_COLORS.text, 2.2, false);
+        drawLineStyled(ctx, leftCx + baseHalfW, topY, leftCx + baseHalfW, botY, C_COLORS.text, 2.2, false);
+        drawLineStyled(ctx, leftCx - baseHalfW, topY, leftCx + baseHalfW, topY, C_COLORS.text, 2.2, false);
+        drawLineStyled(ctx, leftCx - baseHalfW, botY, leftCx + baseHalfW, botY, C_COLORS.text, 2.2, false);
+
+        const dx = Math.cos(betaRad);
+        const dy = -Math.sin(betaRad);
+        drawLineStyled(ctx, leftCx - baseHalfW * 1.3 * dx, planeCenterY - baseHalfW * 1.3 * dy,
+                             leftCx + baseHalfW * 1.3 * dx, planeCenterY + baseHalfW * 1.3 * dy, C_COLORS.brass, 2.0, false);
+
+        const rPlot = Math.min(w * 0.16, h * 0.28);
+        drawLineStyled(ctx, rightCx - rPlot - 15, midY, rightCx + rPlot + 15, midY, C_COLORS.grid, 1, false);
+        drawLineStyled(ctx, rightCx, midY - rPlot - 15, rightCx, midY + rPlot + 15, C_COLORS.grid, 1, false);
+
+        if (conicState.beta >= 86) {
+          curveName = 'Prostokąt';
+          eccText = '—';
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.fillStyle = 'rgba(82, 209, 156, 0.14)';
+          ctx.lineWidth = 2.6;
+          ctx.fillRect(rightCx - rPlot * 0.55, midY - rPlot * 0.85, rPlot * 1.1, rPlot * 1.7);
+          ctx.strokeRect(rightCx - rPlot * 0.55, midY - rPlot * 0.85, rPlot * 1.1, rPlot * 1.7);
+          ctx.restore();
+          expText = `<strong>Prostokąt (β ≈ 90°):</strong> Płaszczyzna równoległa do tworzących tnie walec wzdłuż dwóch tworzących oraz dwóch cięciw podstaw.`;
+        } else if (conicState.beta === 0) {
+          curveName = 'Okrąg';
+          eccText = '0.00';
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.fillStyle = 'rgba(82, 209, 156, 0.14)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(rightCx, midY, rPlot * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          expText = `<strong>Okrąg (β = 0°):</strong> Przekrój prostopadły do osi walca daje okrąg o promieniu równym promieniowi podstawy.`;
+        } else {
+          curveName = 'Elipsa';
+          const e = Math.sin(betaRad);
+          eccText = e.toFixed(2);
+          const bLen = rPlot * 0.62;
+          const aLen = Math.min(rPlot * 1.05, bLen / Math.max(0.32, Math.cos(betaRad)));
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.fillStyle = 'rgba(82, 209, 156, 0.14)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.ellipse(rightCx, midY, bLen, aLen, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          expText = `<strong>Elipsa na walcu (0° &lt; β &lt; 90°):</strong> Krótsza półoś b równa jest promieniowi walca R, natomiast dłuższa półoś rośnie jak R / cos(β).`;
+        }
+      } else {
+        // Sphere
+        const R = Math.min(baseHalfW * 1.05, H * 0.46);
+        phiText = '—';
+        eccText = '0.00';
+        ctx.save();
+        ctx.strokeStyle = C_COLORS.text;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(leftCx, midY, R, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const dx = Math.cos(betaRad);
+        const dy = -Math.sin(betaRad);
+        drawLineStyled(ctx, leftCx - R * 1.25 * dx, planeCenterY - R * 1.25 * dy,
+                             leftCx + R * 1.25 * dx, planeCenterY + R * 1.25 * dy, C_COLORS.brass, 2.0, false);
+
+        // Distance from sphere center (leftCx, midY) to cutting line
+        const dist = Math.abs(shiftPx * Math.cos(betaRad));
+        const rPlot = Math.min(w * 0.16, h * 0.28);
+        drawLineStyled(ctx, rightCx - rPlot - 15, midY, rightCx + rPlot + 15, midY, C_COLORS.grid, 1, false);
+        drawLineStyled(ctx, rightCx, midY - rPlot - 15, rightCx, midY + rPlot + 15, C_COLORS.grid, 1, false);
+
+        if (dist >= R) {
+          curveName = 'Brak przecięcia';
+          expText = `<strong>Płaszczyzna poza kulą:</strong> Odległość od środka przekracza promień kuli R — brak punktów wspólnych.`;
+        } else {
+          curveName = dist < 4 ? 'Okrąg wielki' : 'Okrąg';
+          const rSec = Math.sqrt(R * R - dist * dist) / R;
+          ctx.save();
+          ctx.strokeStyle = C_COLORS.mint;
+          ctx.fillStyle = 'rgba(82, 209, 156, 0.14)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(rightCx, midY, rPlot * 0.85 * rSec, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          expText = `<strong>Przekrój kuli zawsze okręgiem:</strong> Każda płaszczyzna tnąca kulę daje w wielkości rzeczywistej okrąg o promieniu √(R² − d²), który w rzutach Monge’a widoczny jest na ogół jako elipsa.`;
+        }
+      }
+
+      const typeOut = document.getElementById('conic-type-readout');
+      const eccOut = document.getElementById('conic-ecc-readout');
+      const phiOut = document.getElementById('conic-phi-readout');
+      const expOut = document.getElementById('conic-explanation');
+      if (typeOut) typeOut.textContent = curveName;
+      if (eccOut) eccOut.textContent = eccText;
+      if (phiOut) phiOut.textContent = phiText;
+      if (expOut) expOut.innerHTML = expText;
+    }
+
+    /* ==================== SECTION 4: INTERPENETRATION & SIGN NET ==================== */
+    const interState = {
+      view: 'pi2',
+      step: 8
+    };
+
+    // 8 ordered intersection points forming a closed penetration loop in the sign net
+    // Net axes: Horizontal = Prism 1 (ABC), cut at C -> columns: C - A - B - C (3 faces: CA, AB, BC)
+    // Vertical = Prism 2 (PQR), cut at P -> rows: P - Q - R - P (3 faces: PQ, QR, RP)
+    const NET_POINTS = [
+      { id: 1, col: 0.45, row: 0.0, label: '1', desc: 'Krawędź P na ścianie CA' },
+      { id: 2, col: 1.0,  row: 0.38, label: '2', desc: 'Krawędź A na ścianie PQ' },
+      { id: 3, col: 1.38, row: 1.0, label: '3', desc: 'Krawędź Q na ścianie AB' },
+      { id: 4, col: 2.0,  row: 1.48, label: '4', desc: 'Krawędź B na ścianie QR' },
+      { id: 5, col: 1.65, row: 2.0, label: '5', desc: 'Krawędź R na ścianie AB' },
+      { id: 6, col: 1.0,  row: 2.42, label: '6', desc: 'Krawędź A na ścianie RP' },
+      { id: 7, col: 0.62, row: 2.0, label: '7', desc: 'Krawędź R na ścianie CA' },
+      { id: 8, col: 0.0,  row: 1.45, label: '8', desc: 'Krawędź C? Nie: przesunięty punkt na ścianie CA/RP' }
+    ];
+    // Adjust point 8 so it sits on row=1.0, col=0.58 (Krawedz Q na scianie CA) and does NOT touch cut C (col=0 or 3) or cut P (row=0 or 3)!
+    NET_POINTS[0] = { id: 1, col: 0.55, row: 0.0,  label: '1', desc: 'Krawędź P (ściana CA)' };
+    NET_POINTS[1] = { id: 2, col: 1.0,  row: 0.42, label: '2', desc: 'Krawędź A (ściana PQ)' };
+    NET_POINTS[2] = { id: 3, col: 1.45, row: 1.0,  label: '3', desc: 'Krawędź Q (ściana AB)' };
+    NET_POINTS[3] = { id: 4, col: 2.0,  row: 1.45, label: '4', desc: 'Krawędź B (ściana QR)' };
+    NET_POINTS[4] = { id: 5, col: 1.55, row: 2.0,  label: '5', desc: 'Krawędź R (ściana AB)' };
+    NET_POINTS[5] = { id: 6, col: 1.0,  row: 2.38, label: '6', desc: 'Krawędź A (ściana RP)' };
+    NET_POINTS[6] = { id: 7, col: 0.52, row: 2.0,  label: '7', desc: 'Krawędź R (ściana CA)' };
+    NET_POINTS[7] = { id: 8, col: 0.32, row: 1.0,  label: '8', desc: 'Krawędź Q (ściana CA)' };
+    //Wait: check loop wrap 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 1:
+    // Segment 1->2: col [0.55..1.0], row [0.0..0.42] -> cell (col 0, row 0) = CA x PQ!
+    // Segment 2->3: col [1.0..1.45], row [0.42..1.0] -> cell (col 1, row 0) = AB x PQ!
+    // Segment 3->4: col [1.45..2.0], row [1.0..1.45] -> cell (col 1, row 1) = AB x QR!
+    // Segment 4->5: col [2.0..1.55], row [1.45..2.0] -> cell (col 1, row 1) = AB x QR! (Wait: B is col 2, so segment 4->5 enters cell (col 1, row 1) again, or let's make point 4 on col 2 -> B, then point 5 in col 2 BC x QR! Let's ensure each segment crosses exactly ONE cell cleanly!)
+    NET_POINTS[0] = { id: 1, col: 0.62, row: 0.0,  label: '1' }; // on P? Wait: P is cut edge (row 0 and row 3). If point 1 is on P, it wraps to row=3!
+    // Better: Cut edges are C (col=0/3) and P (row=0/3). Neither C nor P participates!
+    // So active edges are A (col=1), B (col=2), Q (row=1), R (row=2)!
+    // Let's trace a clean 8-point loop strictly inside cols [0..3], rows [0..3] without hitting 0 or 3:
+    // Edge Q (row 1) pierces CA (col 0.45) [pt 1] and AB (col 1.45) [pt 2]? Wait: edges of ABC are A(col 1) and B(col 2).
+    // Let's place:
+    // Pt 1: on Q (row 1), col 0.45 (face CA)
+    // Pt 2: on A (col 1), row 0.55 (face PQ)
+    // Pt 3: on A (col 1), row 1.45 (face QR) -> wait: A goes 0.55 -> 1.45? No, edge A pierces PQ (row 0.55) and QR (row 1.45) or RP!
+    // Let's check: Q(row 1) pierces CA(col 0.45) and AB(col 1.55)? Then from col 0.45, row 1 -> goes to A(col 1) at row 0.55 (cell 0,0: CA x PQ)!
+    // Wait: from (col 0.45, row 1) to (col 1, row 0.55) is inside cell (col 0, row 0) [CA x PQ].
+    // Next from (col 1, row 0.55) to (col 1.55, row 1) is inside cell (col 1, row 0) [AB x PQ]!
+    // Next from (col 1.55, row 1) to (col 2, row 1.45) is inside cell (col 1, row 1) [AB x QR]!
+    // Next from (col 2, row 1.45) to (col 1.65, row 2) is inside cell (col 1, row 1) [AB x QR]? Let's make B pierce QR (row 1.45) and RP (row 2.45):
+    // From (col 2, row 1.45) to (col 2.35, row 2) is inside cell (col 2, row 1) [BC x QR]!
+    // Next from (col 2.35, row 2) to (col 2, row 2.45) is inside cell (col 2, row 2) [BC x RP]!
+    // Next from (col 2, row 2.45) to (col 1.35, row 2) is inside cell (col 1, row 1)? Wait: row 2.45 is row 2 (RP)!
+    // From (col 2, row 2.45) to (col 1.35, row 2) is in cell (col 1, row 2) [AB x RP]!
+    // Next from (col 1.35, row 2) to (col 1, row 1.55) is in cell (col 1, row 1) [AB x QR]!
+    // Next from (col 1, row 1.55) to (col 0.45, row 1) is in cell (col 0, row 1) [CA x QR]!
+    // Check: EVERY segment stays strictly inside ONE cell!
+    // Let's verify all 8 points and their 8 cells:
+    NET_POINTS.splice(0, NET_POINTS.length,
+      { id: 1, col: 0.42, row: 1.0,  label: '1', cell: [0, 0] }, // Q on CA -> seg 1-2 in (0,0) CA x PQ
+      { id: 2, col: 1.0,  row: 0.48, label: '2', cell: [1, 0] }, // A on PQ -> seg 2-3 in (1,0) AB x PQ
+      { id: 3, col: 1.55, row: 1.0,  label: '3', cell: [1, 1] }, // Q on AB -> seg 3-4 in (1,1) AB x QR
+      { id: 4, col: 2.0,  row: 1.48, label: '4', cell: [2, 1] }, // B on QR -> seg 4-5 in (2,1) BC x QR
+      { id: 5, col: 2.42, row: 2.0,  label: '5', cell: [2, 2] }, // R on BC -> seg 5-6 in (2,2) BC x RP
+      { id: 6, col: 2.0,  row: 2.52, label: '6', cell: [1, 2] }, // B on RP -> seg 6-7 in (1,2) AB x RP
+      { id: 7, col: 1.38, row: 2.0,  label: '7', cell: [1, 1] }, // R on AB -> seg 7-8 in (1,1) AB x QR
+      { id: 8, col: 1.0,  row: 1.52, label: '8', cell: [0, 1] }  // A on QR -> seg 8-1 in (0,1) CA x QR
+    );
+
+    // Visibility signs (+ visible, - hidden) per face for pi2 and pi1:
+    // Prism ABC faces (cols): 0=CA, 1=AB, 2=BC
+    // Prism PQR faces (rows): 0=PQ, 1=QR, 2=RP
+    const FACE_SIGNS = {
+      pi2: { abc: ['-', '+', '+'], pqr: ['+', '+', '-'] },
+      pi1: { abc: ['+', '+', '-'], pqr: ['+', '-', '+'] }
+    };
+
+    function setInterView(view) {
+      interState.view = view;
+      const b2 = document.getElementById('inter-view-pi2');
+      const b1 = document.getElementById('inter-view-pi1');
+      if (b2) b2.classList.toggle('is-active', view === 'pi2');
+      if (b1) b1.classList.toggle('is-active', view === 'pi1');
+      renderInter();
+    }
+
+    function stepInter(delta) {
+      setInterStep(Math.max(0, Math.min(8, interState.step + delta)));
+    }
+
+    function setInterStep(val) {
+      interState.step = Math.max(0, Math.min(8, Number(val)));
+      const sl = document.getElementById('inter-step-slider');
+      if (sl) sl.value = interState.step;
+      renderInter();
+    }
+
+    function renderInter() {
+      const pTag = document.getElementById('inter-proj-tag');
+      const nTag = document.getElementById('inter-net-tag');
+      const sVal = document.getElementById('inter-step-val');
+      if (pTag) pTag.textContent = interState.view === 'pi2' ? 'Rzut pionowy π₂' : 'Rzut poziomy π₁';
+      if (nTag) nTag.textContent = `Krok ${interState.step} / 8`;
+      if (sVal) sVal.textContent = `${interState.step} / 8 odcinków`;
+
+      renderInterNet();
+      renderInterProj();
+    }
+
+    function renderInterNet() {
+      const canvas = document.getElementById('inter-net-canvas');
+      const prep = prepCanvas(canvas);
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+
+      const padL = 62;
+      const padT = 48;
+      const gridW = w - padL - 28;
+      const gridH = h - padT - 34;
+      const cw = gridW / 3;
+      const rh = gridH / 3;
+
+      const signs = FACE_SIGNS[interState.view];
+      const abcLabels = ['C', 'A', 'B', 'C'];
+      const pqrLabels = ['P', 'Q', 'R', 'P'];
+
+      // Shade cells by visibility (+/+ mint tint, any - subtle dark slate)
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const vis = signs.abc[c] === '+' && signs.pqr[r] === '+';
+          ctx.fillStyle = vis ? 'rgba(82, 209, 156, 0.11)' : 'rgba(242, 116, 116, 0.05)';
+          ctx.fillRect(padL + c * cw, padT + r * rh, cw, rh);
+        }
+      }
+
+      // Draw grid lines
+      for (let i = 0; i <= 3; i++) {
+        const x = padL + i * cw;
+        const y = padT + i * rh;
+        const isCutX = (i === 0 || i === 3);
+        const isCutY = (i === 0 || i === 3);
+        drawLineStyled(ctx, x, padT, x, padT + gridH, isCutX ? C_COLORS.outline || '#384d73' : C_COLORS.axis, isCutX ? 2 : 1.2, isCutX);
+        drawLineStyled(ctx, padL, y, padL + gridW, y, isCutY ? C_COLORS.outline || '#384d73' : C_COLORS.axis, isCutY ? 2 : 1.2, isCutY);
+
+        ctx.fillStyle = isCutX ? C_COLORS.muted : C_COLORS.text;
+        ctx.font = '600 12px "JetBrains Mono", monospace';
+        ctx.fillText(abcLabels[i], x - 4, padT - 10);
+
+        ctx.fillStyle = isCutY ? C_COLORS.muted : C_COLORS.text;
+        ctx.fillText(pqrLabels[i], padL - 22, y + 4);
+      }
+
+      // Signs + / - along headers
+      for (let i = 0; i < 3; i++) {
+        const sA = signs.abc[i];
+        ctx.fillStyle = sA === '+' ? C_COLORS.mint : C_COLORS.err;
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText(sA, padL + (i + 0.5) * cw - 4, padT - 26);
+
+        const sP = signs.pqr[i];
+        ctx.fillStyle = sP === '+' ? C_COLORS.mint : C_COLORS.err;
+        ctx.fillText(sP, padL - 44, padT + (i + 0.5) * rh + 4);
+      }
+
+      // Draw segments up to interState.step
+      for (let s = 0; s < interState.step; s++) {
+        const pA = NET_POINTS[s];
+        const pB = NET_POINTS[(s + 1) % 8];
+        const cellC = pA.cell[0];
+        const cellR = pA.cell[1];
+        const isVis = signs.abc[cellC] === '+' && signs.pqr[cellR] === '+';
+
+        const x1 = padL + pA.col * cw;
+        const y1 = padT + pA.row * rh;
+        const x2 = padL + pB.col * cw;
+        const y2 = padT + pB.row * rh;
+        drawLineStyled(ctx, x1, y1, x2, y2, isVis ? C_COLORS.brass : C_COLORS.sky, isVis ? 3.0 : 2.2, !isVis);
+      }
+
+      // Draw all 8 points
+      NET_POINTS.forEach((pt, idx) => {
+        const x = padL + pt.col * cw;
+        const y = padT + pt.row * rh;
+        const active = idx <= interState.step || interState.step === 8;
+        drawPointLabel(ctx, x, y, pt.label, active ? C_COLORS.brass : C_COLORS.muted, 6, -5);
+      });
+    }
+
+    function renderInterProj() {
+      const canvas = document.getElementById('inter-proj-canvas');
+      const prep = prepCanvas(canvas);
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+
+      const signs = FACE_SIGNS[interState.view];
+
+      // Draw stylized projection of Prism 1 (ABC: vertical-ish diagonal) and Prism 2 (PQR: horizontal-ish diagonal)
+      const p1Top = { x: w * 0.48, y: h * 0.14 };
+      const p1Bot = { x: w * 0.34, y: h * 0.86 };
+      const spread1 = w * 0.14;
+
+      // Edges C (left contour), A (middle), B (right contour)
+      const eC = [p1Top.x - spread1, p1Top.y, p1Bot.x - spread1, p1Bot.y];
+      const eA = [p1Top.x - spread1 * 0.08, p1Top.y + 8, p1Bot.x - spread1 * 0.08, p1Bot.y + 8];
+      const eB = [p1Top.x + spread1, p1Top.y, p1Bot.x + spread1, p1Bot.y];
+
+      drawLineStyled(ctx, eC[0], eC[1], eC[2], eC[3], C_COLORS.text, 2.0, false);
+      drawLineStyled(ctx, eB[0], eB[1], eB[2], eB[3], C_COLORS.text, 2.0, false);
+      const aVis = signs.abc[0] === '+' && signs.abc[1] === '+';
+      drawLineStyled(ctx, eA[0], eA[1], eA[2], eA[3], C_COLORS.text, aVis ? 1.8 : 1.4, !aVis);
+      drawLineStyled(ctx, eC[0], eC[1], eB[0], eB[1], C_COLORS.text, 2.0, false);
+      drawLineStyled(ctx, eC[2], eC[3], eB[2], eB[3], C_COLORS.text, 2.0, false);
+
+      // Prism 2 (PQR) crossing from bottom-left to top-right
+      const p2L = { x: w * 0.12, y: h * 0.58 };
+      const p2R = { x: w * 0.88, y: h * 0.38 };
+      const spread2 = h * 0.14;
+
+      const eP = [p2L.x, p2L.y - spread2, p2R.x, p2R.y - spread2];
+      const eQ = [p2L.x + 8, p2L.y - spread2 * 0.05, p2R.x + 8, p2R.y - spread2 * 0.05];
+      const eR = [p2L.x, p2L.y + spread2, p2R.x, p2R.y + spread2];
+
+      drawLineStyled(ctx, eP[0], eP[1], eP[2], eP[3], C_COLORS.muted, 1.8, false);
+      drawLineStyled(ctx, eR[0], eR[1], eR[2], eR[3], C_COLORS.muted, 1.8, false);
+      const qVis = signs.pqr[0] === '+' && signs.pqr[1] === '+';
+      drawLineStyled(ctx, eQ[0], eQ[1], eQ[2], eQ[3], C_COLORS.muted, qVis ? 1.8 : 1.4, !qVis);
+      drawLineStyled(ctx, eP[0], eP[1], eR[0], eR[1], C_COLORS.muted, 1.8, false);
+      drawLineStyled(ctx, eP[2], eP[3], eR[2], eR[3], C_COLORS.muted, 1.8, false);
+
+      // Labels
+      ctx.fillStyle = C_COLORS.text;
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.fillText('C', eC[0] - 12, eC[1] - 4);
+      ctx.fillText('A', eA[0] - 4, eA[1] - 10);
+      ctx.fillText('B', eB[0] + 6, eB[1] - 4);
+      ctx.fillStyle = C_COLORS.muted;
+      ctx.fillText('P', eP[0] - 14, eP[1] + 4);
+      ctx.fillText('Q', eQ[0] - 14, eQ[1] + 4);
+      ctx.fillText('R', eR[0] - 14, eR[1] + 4);
+
+      // Map the 8 penetration points geometrically inside the crossing zone
+      const cx = w * 0.43;
+      const cy = h * 0.50;
+      const rx = w * 0.12;
+      const ry = h * 0.14;
+      const projPts = [
+        { x: cx - rx * 0.65, y: cy - ry * 0.18, label: '1' },
+        { x: cx - rx * 0.12, y: cy - ry * 0.82, label: '2' },
+        { x: cx + rx * 0.42, y: cy - ry * 0.35, label: '3' },
+        { x: cx + rx * 0.86, y: cy + ry * 0.05, label: '4' },
+        { x: cx + rx * 0.46, y: cy + ry * 0.78, label: '5' },
+        { x: cx + rx * 0.08, y: cy + ry * 1.02, label: '6' },
+        { x: cx - rx * 0.36, y: cy + ry * 0.62, label: '7' },
+        { x: cx - rx * 0.16, y: cy + ry * 0.12, label: '8' }
+      ];
+
+      for (let s = 0; s < interState.step; s++) {
+        const netSeg = NET_POINTS[s];
+        const cellC = netSeg.cell[0];
+        const cellR = netSeg.cell[1];
+        const isVis = signs.abc[cellC] === '+' && signs.pqr[cellR] === '+';
+        const p1 = projPts[s];
+        const p2 = projPts[(s + 1) % 8];
+        drawLineStyled(ctx, p1.x, p1.y, p2.x, p2.y, isVis ? C_COLORS.brass : C_COLORS.sky, isVis ? 3.2 : 2.2, !isVis);
+      }
+
+      projPts.forEach((p, idx) => {
+        const active = idx <= interState.step || interState.step === 8;
+        drawPointLabel(ctx, p.x, p.y, p.label, active ? C_COLORS.brass : C_COLORS.muted, 5, -5);
+      });
+    }
+
+    /* ==================== INIT & RESIZE ==================== */
+    function renderAll() {
+      renderVis();
+      renderPoly();
+      renderConic();
+      renderInter();
+    }
+
+    window.addEventListener('resize', renderAll);
+    document.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Sieci i infrastruktura transportowa — quiz kontrolny",
+  "topic": "sieci-i-infrastruktura",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jak w teorii sieci transportowych definiuje się węzeł (node)?",
+      "options": [
+        "Punkt wejścia lub wyjścia do systemu transportowego, stanowiący lokalizację dostępu do sieci.",
+        "Element liniowy odpowiadający za przemieszczanie ładunków pomiędzy oddalonymi rejonami.",
+        "Wskaźnik określający dopuszczalne natężenie ruchu na danym odcinku drogowym.",
+        "Wyłącznie powierzchnia wyznaczona pod budowę stacji paliw i MOP przy autostradzie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Węzeł reprezentuje konkretną lokalizację w przestrzeni geograficznej, w której następuje rozpoczęcie, zakończenie lub zmiana przebiegu procesu transportowego."
+    },
+    {
+      "id": "q2",
+      "prompt": "Który z układów geometrycznych sieci transportowej uznawany jest w podejściu teoretycznym za najbardziej efektywny pod względem stosunku obsługiwanej powierzchni do długości sieci?",
+      "options": [
+        "Układ sześciokątny (heksagonalny).",
+        "Układ liniowy.",
+        "Układ drzewiasty (gałęziowy).",
+        "Układ rusztowy (prostokątny)."
+      ],
+      "correctIndex": 0,
+      "explanation": "Geometria oparta na heksagonach zapewnia optymalny stosunek pola powierzchni obszaru obsługiwanego do obwodu i całkowitej długości krawędzi sieci."
+    },
+    {
+      "id": "q3",
+      "prompt": "Czym charakteryzuje się węzeł określany w strukturze sieci jako przejście (gateway)?",
+      "options": [
+        "Pełni rolę węzła łączącego dwa różne podsystemy (gałęzie) transportu, stanowiąc punkt obowiązkowy dla określonych przepływów.",
+        "Jest punktem końcowym sieci, z którego nie ma możliwości kontynuowania ruchu.",
+        "Służy wyłącznie do wymiany ruchu wewnątrzjednostkowego w granicach jednej strefy miejskiej.",
+        "Jest bezkolizyjnym skrzyżowaniem dwóch dróg tej samej klasy technicznej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przejście (gateway) stanowi intermodalny punkt styku pomiędzy odrębnymi sieciami lub gałęziami transportu, np. między transportem morskim i lądowym."
+    },
+    {
+      "id": "q4",
+      "prompt": "Który z wymienionych elementów zalicza się do suprastruktury systemu transportowego?",
+      "options": [
+        "Środki transportu (np. tabor kolejowy, pojazdy drogowe, statki).",
+        "Drogi kołowe i szlaki kolejowe.",
+        "Budowle hydrotechniczne i śluzy.",
+        "Sygnalizatory i sterowniki ruchu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Suprastruktura obejmuje mobilne środki transportu wykorzystujące infrastrukturę do realizacji przewozów."
+    },
+    {
+      "id": "q5",
+      "prompt": "W jakich obszarach organizacji przewozów najczęściej wykorzystuje się sieć o strukturze drzewiastej (gałęziowej)?",
+      "options": [
+        "W sieciach logistycznych dystrybucji towarów z węzła centralnego do ostatecznych odbiorców.",
+        "W ścisłych centrach metropolii o układzie pierścieniowym.",
+        "W szlakach magistralnych łączących bezpośrednio dwa porty oceaniczne.",
+        "W ringu obwodnic metropolitalnych o równej gęstości połączeń."
+      ],
+      "correctIndex": 0,
+      "explanation": "Struktura drzewiasta naturalnie odpowiada procesom rozwozu ładunków z węzła zbiorczego/korytarzowego do rozproszonych punktów docelowych."
+    },
+    {
+      "id": "q6",
+      "prompt": "W ujęciu teorii grafów transportowych podstawowymi atrybutami opisującymi krawędź (link) są:",
+      "options": [
+        "Identyfikator, długość łącznika oraz jego przepustowość lub opór przejazdu.",
+        "Liczba mieszkańców strefy oraz potencjał mieszkaniowy w węźle.",
+        "Wskaźnik atrakcji skorygowanej rejonu docelowego.",
+        "Wyzysk pojemności przestrzennej budynków usługowych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Krawędź reprezentuje fizyczne połączenie między węzłami i jest charakteryzowana przez długość, przepustowość oraz czas/koszt pokonania odcinka."
+    },
+    {
+      "id": "q7",
+      "prompt": "Wskaźnik Beta ($\\beta$) w analizie topologicznej grafu sieci transportowej wyraża relację pomiędzy:",
+      "options": [
+        "Liczbą krawędzi (połączeń) a liczbą wierzchołków (węzłów) w sieci.",
+        "Liczbą rejonów transportowych a łączną powierzchnią analizowanego obszaru.",
+        "Liczbą pojazdów na trasie a średnią prędkością potoku ruchu.",
+        "Pracą przewozową a zużyciem energii przez środki transportu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wskaźnik Beta oblicza się jako stosunek liczby krawędzi $e$ do liczby wierzchołków $v$ ($\\beta = \\frac{e}{v}$), co stanowi podstawową miarę złożoności sieci."
+    },
+    {
+      "id": "q8",
+      "prompt": "Co mierzy wskaźnik Gamma ($\\gamma$) w ocenie stopnia spójności i rozbudowy sieci transportowej?",
+      "options": [
+        "Stosunek liczby istniejących połączeń do maksymalnej możliwej liczby połączeń w danym grafie.",
+        "Stosunek natężenia ruchu do przepustowości maksymalnej odcinka.",
+        "Udział przewozów towarowych w całkowitej pracy przewozowej.",
+        "Średni czas oczekiwania na przesiadkę w węźle integracyjnym."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wskaźnik Gamma określa poziom łączności (connectivity) sieci poprzez przyrównanie liczby istniejących krawędzi do maksymalnej liczby połączeń, jakie mogłyby powstać między daną liczbą węzłów."
+    },
+    {
+      "id": "q9",
+      "prompt": "Jaka jest rola wskaźnika Alfa ($\\alpha$) w analizie struktury sieci transportowej?",
+      "options": [
+        "Określa stopień cykliczności sieci poprzez porównanie liczby istniejących obwodów niezależnych do maksymalnej możliwej liczby obwodów.",
+        "Ocenia prędkość strumienia pojazdów na odcinku krytycznym.",
+        "Mierzy stopień zużycia infrastruktury punktowej.",
+        "Określa udział ruchu tranzytowego w ogólnym potoku samochodów."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wskaźnik Alfa mierzy redundancies (nadmiarowość/alternatywność tras) i obecność zamkniętych pętli w sieci w odniesieniu do wartości maksymalnej."
+    },
+    {
+      "id": "q10",
+      "prompt": "Do obiektów infrastruktury punktowej w systemie transportowym zalicza się:",
+      "options": [
+        "Stacje kolejowe, terminale przeładunkowe oraz przystanki.",
+        "Torowiska magistralne i drogi ekspresowe.",
+        "Korytarze lotnicze i tor wodny na morzu.",
+        "Rurociągi przesyłowe i linie taśmociągów."
+      ],
+      "correctIndex": 0,
+      "explanation": "Infrastruktura punktowa obejmuje obiekty umożliwiające dostęp do sieci, zmianę środka transportu lub obsługę ładunków i pasażerów w wyznaczonym miejscu."
+    },
+    {
+      "id": "q11",
+      "prompt": "Zapotrzebowanie na transport (demand) definiowane jest w strukturze sieci jako:",
+      "options": [
+        "Pochodna funkcja mobilności ludzi, ładunków i informacji wynikająca z aktywności społeczno-ekonomicznych.",
+        "Maksymalna techniczna zdolność przepustowa korytarza transportowego.",
+        "Łączna długość wybudowanych tras drogowych i szynowych.",
+        "Stała wartość przypisana do węzła, niezależna od otoczenia gospodarczego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Potrzeba przemieszczania się nie powstaje sama z siebie, lecz wynika z konieczności realizacji celów bytowych, produkcyjnych i konsumpcyjnych w różnych lokalizacjach."
+    },
+    {
+      "id": "q12",
+      "prompt": "Zgodnie z teoretycznym postulatem najmniejszych obciążeń transportowych przy projektowaniu sieci dąży się do:",
+      "options": [
+        "Jednoczesnej minimalizacji kosztów transportu (eksploatacji) oraz kosztów budowy sieci.",
+        "Maksymalizacji liczby węzłów przesiadkowych bez względu na koszty budowy.",
+        "Prowadzenia wszystkich tras wyłącznie pod kątem prostym w układzie rusztowym.",
+        "Eliminacji wszystkich połączeń obwodowych na rzecz prowadzenia ruchu przez centrum."
+      ],
+      "correctIndex": 0,
+      "explanation": "Optymalizacja sieci w ujęciu teoretycznym szuka kompromisu pomiędzy nakładami inwestycyjnymi na budowę a późniejszymi kosztami przemieszczania."
+    }
+  ]
+}

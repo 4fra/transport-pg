@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Podstawy logistyki i zaopatrzenie — quiz kontrolny",
+  "topic": "zaopatrzenie-i-dystrybucja",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Który z poniższych zestawów wymagań poprawnie definiuje cel działań logistycznych określany mianem zasady „7W” (7R)?",
+      "options": [
+        "Dostarczenie właściwemu klientowi, właściwego produktu, we właściwej ilości, we właściwej jakości, we właściwym czasie, we właściwe miejsce, po właściwych kosztach.",
+        "Dostarczenie właściwemu dostawcy, właściwego surowca, o właściwej masie, we właściwym opakowaniu, właściwym pojazdem, w dowolnym czasie, przy minimalnej cenie.",
+        "Wyznaczenie właściwego kanału dystrybucji, właściwego zapasu bezpieczeństwa, właściwej wielkości zamówienia, właściwej marży, właściwej trasy, właściwego środka transportu, po właściwym kursie.",
+        "Zapewnienie właściwego poziomu produkcji, właściwej wydajności maszyn, właściwego zatrudnienia, właściwego czasu cyklu, właściwego składowania, właściwej kontroli, przy właściwym budżecie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zasada 7W skupia się na optymalnej obsłudze klienta poprzez rygorystyczne dopasowanie produktu, ilości, jakości, czasu, miejsca i kosztu do wymagań odbiorcy."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jak w ujęciu systemowym definiuje się pojęcie logistyki w kontekście zarządzania przepływami w przedsiębiorstwie?",
+      "options": [
+        "Jako proces planowania, realizacji i kontroli sprawnego oraz efektywnego ekonomicznie przepływu surowców, produkcji w toku, wyrobów gotowych i powiązanych informacji od miejsca pochodzenia do miejsca konsumpcji.",
+        "Jako wyłączną realizację przewozów transportowych towarów pomiędzy magazynem producenta a sklepem detalicznym z pominięciem procesów planowania i kontroli.",
+        "Jako techniczne zarządzanie utrzymaniem ruchu maszyn i urządzeń produkcyjnych na hali montażowej.",
+        "Jako ogół działań promocyjnych i reklamowych nastawionych na zwiększenie udziału rynkowego przedsiębiorstwa."
+      ],
+      "correctIndex": 0,
+      "explanation": "Definicja logistyki kładzie nacisk na kompleksowe zarządzanie (planowanie, realizację i kontrolę) fizycznymi przepływami dóbr i towarzyszącymi im informacjami."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaka jest kluczowa różnica pojęciowa i strukturalna pomiędzy łańcuchem dostaw a łańcuchem logistycznym?",
+      "options": [
+        "Łańcuch dostaw jest siecią współpracujących ze sobą podmiotów powiązanych przepływami dóbr, informacji i pieniędzy, natomiast łańcuch logistyczny to fizyczny układ magazynowo-transportowy łączący węzły sieci.",
+        "Łańcuch logistyczny obejmuje przepływy strategiczne i finansowe, a łańcuch dostaw ogranicza się jedynie do przewozów drogowych.",
+        "Łańcuch dostaw dotyczy wyłącznie przepływów realizowanych wewnątrz jednego zakładu produkcyjnego, a łańcuch logistyczny łączy niezależne przedsiębiorstwa.",
+        "Łańcuch logistyczny odnosi się jedynie do dystrybucji wyrobów gotowych do klienta końcowego, podczas gdy łańcuch dostaw skupia się wyłącznie na zaopatrzeniu w surowce."
+      ],
+      "correctIndex": 0,
+      "explanation": "Łańcuch dostaw tworzy strukturę organizacyjno-biznesową i finansową, podczas gdy łańcuch logistyczny stanowi jego techniczno-fizyczną podbudowę."
+    },
+    {
+      "id": "q4",
+      "prompt": "W uproszczonej strukturze łańcucha dostaw wyznacza się tak zwaną górną (upstream) oraz dolną (downstream) część łańcucha. Które podmioty tworzą górną część łańcucha dostaw w odniesieniu do analizowanej firmy produkcyjnej?",
+      "options": [
+        "Dostawcy I oraz II rzędu dostarczający surowce, materiały i komponenty do produkcji.",
+        "Dystrybutorzy oraz pośrednicy handlowi organizujący sprzedaż hurtową wyrobów gotowych.",
+        "Sklepy detaliczne oraz punkty obsługi klienta końcowego.",
+        "Ostateczni nabywcy kupujący produkty na rynku konsumenckim."
+      ],
+      "correctIndex": 0,
+      "explanation": "Górna część łańcucha dostaw (upstream) znajduje się przed przedsiębiorstwem i obejmuje cały ciąg zaopatrzeniowy oraz dostawców kolejnych szczebli."
+    },
+    {
+      "id": "q5",
+      "prompt": "Przedsiębiorstwo realizujące zakupy w logistyce zaopatrzenia może zdefiniować zamówienie poprzez opis według specyfikacji lub opis według charakterystyki wyniku. Na czym polega różnica przy opisie według charakterystyki wyniku?",
+      "options": [
+        "Zamawiający określa pożądany efekt i wymagane właściwości końcowe produktu, pozostawiając wybór materiałów i technologii wykonania dostawcy.",
+        "Zamawiający dokładnie precyzuje rodzaj użytych surowców, szczegółowe wymiary oraz wszystkie etapy procesu produkcyjnego dostawcy.",
+        "Dostawca jest zwolniony z jakiejkolwiek odpowiedzialności za jakość dostarczonego wyrobu.",
+        "Wybór metody dostawy i harmonogramu transportu zostaje w całości przeniesiony na podmiot zewnętrzny, niewzwiązany z zamówieniem."
+      ],
+      "correctIndex": 0,
+      "explanation": "Opis według charakterystyki wyniku skupia się na docelowych parametrach i funkcjonalności, przesuwając odpowiedzialność technologiczną na dostawcę."
+    },
+    {
+      "id": "q6",
+      "prompt": "Od czego zależy stopień złożoności stosowanego w podmiocie gospodarczym systemu identyfikacji i oceny dostawców?",
+      "options": [
+        "Od wartości i złożoności zamawianego produktu lub usługi oraz planowanego charakteru relacji z dostawcą.",
+        "Wyłącznie od liczby środka transportu własnego, jakim dysponuje dostawca w danym momencie.",
+        "Od wybranej przez dział księgowości metody amortyzacji środków trwałych w przedsiębiorstwie odbiorcy.",
+        "Zależy jedynie od wielkości powierzchni całkowitej magazynu dystrybucyjnego zamawiającego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Im wyższa wartość/złożoność przedmiotu zakupu oraz im bardziej długofalowa współpraca jest planowana, tym bardziej rozbudowany i formalny staje się system oceny."
+    },
+    {
+      "id": "q7",
+      "prompt": "Na czym polega funkcja wewnętrznej koordynacji logistycznej w zarządzaniu przepływami wewnątrz podmiotu gospodarczego?",
+      "options": [
+        "Na integracji procesów zaopatrzenia, produkcji i dystrybucji poprzez uzgadnianie planów sprzedaży z planami zakupu materiałów i planami produkcyjnymi.",
+        "Na całkowitym rozdzieleniu decyzyjności działu sprzedaży od planowania harmonogramu dostaw zaopatrzeniowych.",
+        "Na zastąpieniu wszystkich dostaw zewnętrznych własnym wytwarzaniem surowców.",
+        "Na eliminacji konieczności prognozowania popytu na rzecz realizowania wyłącznie zakupu materiałów ad hoc."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wewnętrzna koordynacja wygładza styk poszczególnych obszarów funkcjonalnych, zapobiegając powstawaniu wąskich gardeł i nadmiernych zapasów."
+    },
+    {
+      "id": "q8",
+      "prompt": "Które z poniższych zadań operacyjnych wchodzi bezpośrednio w zakres logistyki zaopatrzenia?",
+      "options": [
+        "Organizacja dostaw surowców oraz utrzymywanie i kontrola zapasów materiałowych.",
+        "Wybór ostatecznych kanałów dystrybucji dla wyrobów gotowych.",
+        "Gromadzenie i selektywne składowanie odpadów poprodukcyjnych w celu utylizacji.",
+        "Planowanie wykorzystania zdolności produkcyjnych maszyn na hali montażowej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Logistyka zaopatrzenia odpowiada za sprawny napływ surowców i zarządzanie ich stanami magazynowymi przed procesem produkcyjnym."
+    },
+    {
+      "id": "q9",
+      "prompt": "Jak w nowoczesnych systemach dystrybucyjnych (np. w branży e-commerce) podejmuje się zagadnienie obsługi zwrotów towarów od klientów?",
+      "options": [
+        "Proces zwrotów planuje się analogicznie do dostaw wychodzących, uwzględniając wybór kanału, węzły sieci, koszty oraz czas oceny i ponownego wprowadzenia towaru do sprzedaży.",
+        "Zwroty są pomijane w planowaniu przestrzennym magazynu i traktowane jako losowe zakłócenie bez przydzielonych zasobów.",
+        "Obsługa zwrotów realizowana jest wyłącznie poprzez bezpłatną utylizację każdego zwróconego produktu bez oceny stanu technicznego.",
+        "Proces zwrotu materiałów dotyczy wyłącznie relacji z dostawcami surowców I rzędu i nie występuje na rynku konsumenckim."
+      ],
+      "correctIndex": 0,
+      "explanation": "Logistyka zwrotna w e-commerce wymaga zorganizowanego planowania infrastruktury i procesów, aby minimalizować straty wartości zwracanych produktów."
+    },
+    {
+      "id": "q10",
+      "prompt": "Jaki jest główny cel logistyki zaopatrzenia w kontekście ciągłości funkcjonowania firmy produkcyjnej?",
+      "options": [
+        "Zapewnienie niezawodnego dopływu odpowiednich materiałów i komponentów o wymaganej jakości, gwarantujące brak przerw w procesie produkcji.",
+        "Maksymalizacja stanu magazynowego surowców, niezależnie od kosztów ich utrzymania i powierzchni składowania.",
+        "Bezpośrednie prowadzenie negocjacji cenowych dotyczących sprzedaży wyrobów gotowych klientom detalicznym.",
+        "Projektowanie parametrów technologicznych i konstrukcyjnych gotowego wyrobu końcowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Głównym zadaniem zaopatrzenia jest zasilanie linii produkcyjnych bez przestojów, które generowałyby wysokie koszty stałe i opóźnienia w realizacjach zamówień."
+    }
+  ]
+}

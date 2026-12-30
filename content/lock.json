@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "acfc7daab1ed3b64d47a41df0b54e755354d042cf5dc39df82ef0f769baba410",
+      "sha256": "1155804eadbdb6bdd561cd42679621f49deb4cf6bde21b2ff6fa7bd7d185efca",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 29915
+      "bytes": 42147
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -73,11 +73,35 @@
       "kind": "media",
       "bytes": 4927
     },
-    "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json": {
-      "sha256": "2a7b29b17d1c5d8e9b2050b3770e4a45ab3f4b5d95993ade65253e45b6a0c3f3",
+    "content/s1/geometria-wykreslna/meta/wzory.csv": {
+      "sha256": "75ba9d18c410330adeb6b76410a9b653783474b616ad2f8fe7fbe9135f9ae529",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 18518
+    },
+    "content/s1/geometria-wykreslna/quizzes/bryly-i-przenikanie.json": {
+      "sha256": "47e04778026e03d41e1735d334d1b740bbce8f64bf70135687a2dd5e824ed87e",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 5832
+      "bytes": 10224
+    },
+    "content/s1/geometria-wykreslna/quizzes/monge-punkty-proste.json": {
+      "sha256": "ca7ba1d6e58d2104a7cd14c7c9f4b3b72a5d6a88224ed3a7bd893a54d664c096",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 10458
+    },
+    "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json": {
+      "sha256": "79eb539b9f3c4e47cf169f47426fd668742fb5e7f8fb9fbf2faf88a4b609ae3d",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8748
+    },
+    "content/s1/geometria-wykreslna/quizzes/rzuty-cechowane.json": {
+      "sha256": "129ab9e65f2f5010e071e210348671879c9a8035d750b05a552fe6b05a29051c",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8397
     },
     "content/s1/matematyka/flashcards/matematyka-s1.json": {
       "sha256": "a4b1492b496955b849e66a8a8f4eccd3ae5362876cff89000bb64edc4850c7c3",
@@ -212,10 +236,10 @@
       "bytes": 2317
     },
     "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json": {
-      "sha256": "408386056efd89a71e6306eebef2077951485fc3bc3896f93a717dac8403f235",
+      "sha256": "78b8d292b720fd1e9799299919e6beee8c74f5e111e7425772255663ba6fa757",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 13857
+      "bytes": 13838
     },
     "content/s1/podstawy-logistyki/meta/mindmap.json": {
       "sha256": "4fb44e02b9742822628c6f5dc33c3c148a1097c8bb2bc230ee5091e13ed65e54",
@@ -247,11 +271,41 @@
       "kind": "quiz",
       "bytes": 6799
     },
+    "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json": {
+      "sha256": "a331a5ca25b066a5a486831435122b1a28736b22cf00deec1234a63f2d2ca6ae",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 10785
+    },
+    "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json": {
+      "sha256": "77062653b9e2229f56cac3cde69718a157ed63380b64a309eef35faa13cd7b20",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 11149
+    },
+    "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json": {
+      "sha256": "bbd9c95d74a5381260f9ff81291e279ae473e4503df1ebeb7f9af80db22385f0",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 9951
+    },
     "content/s1/podstawy-systemow-transportowych/flashcards/model-czterostadiowy-i-sieci.json": {
       "sha256": "578ab021ca94b026000eceab500c170a11043c91cd5d3b5a2801fac313a14452",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
       "bytes": 14483
+    },
+    "content/s1/podstawy-systemow-transportowych/meta/mindmap.json": {
+      "sha256": "61152c7b7f538b686c037935e048a13caa8641e02ca10be83b658c9cdaff621a",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 5299
+    },
+    "content/s1/podstawy-systemow-transportowych/meta/wzory.csv": {
+      "sha256": "85fee8e083563ee0490ad21dc089c9d28160fae2813a031d03bc93cb439f18db",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 13446
     },
     "content/s1/podstawy-systemow-transportowych/problems/model-czterostadiowy.json": {
       "sha256": "1280cac48d47ccb756e86d3486be8a70d584540b67e0874d3743d2aac4869856",
@@ -259,11 +313,29 @@
       "kind": "problem-set",
       "bytes": 2974
     },
-    "content/s1/podstawy-systemow-transportowych/quizzes/model-czterostadiowy-i-sieci.json": {
-      "sha256": "145908cf0f8cfc557d371f65f4e886ce861fd97704c081f47010c3951fd50787",
+    "content/s1/podstawy-systemow-transportowych/quizzes/inzynieria-ruchu-i-ocena.json": {
+      "sha256": "8077f824b7ee8ca2cf6cffa02519246d0cb1a9ae98b557a1697fad74abe995f5",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 7115
+      "bytes": 10807
+    },
+    "content/s1/podstawy-systemow-transportowych/quizzes/model-czterostadiowy-i-sieci.json": {
+      "sha256": "77473453c5a0888fc8b7bacf0e0e8257617f53e80d1e911c300bb3fd58ac5c55",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 9857
+    },
+    "content/s1/podstawy-systemow-transportowych/quizzes/sieci-i-infrastruktura.json": {
+      "sha256": "0124c456b043f2f31bc74eba319b1bacaefc49eb98d7dfaf6fe81ace31d893ca",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8668
+    },
+    "content/s1/podstawy-systemow-transportowych/quizzes/system-i-potrzeby.json": {
+      "sha256": "6c93f5c6be62ae53d28e7966ce0bd3273e389021a5abe460a0e726acd7e5b878",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8121
     },
     "content/s1/srodki-transportu/flashcards/tabor-kolejowy-i-wodny.json": {
       "sha256": "dc9e38f59233f1b9105e32f0a174bcbee65393cb859bb06f8dfd20f16c8665d2",
@@ -313,11 +385,23 @@
       "kind": "report-html",
       "bytes": 129324
     },
-    "public/reports/s1/geometria-wykreslna/przekroje-i-klad.html": {
-      "sha256": "ed225442c67b58700f72edc4de52158ec44e771decc565c5d2ca11f02b9be38a",
+    "public/reports/s1/geometria-wykreslna/bryly-i-przenikanie.html": {
+      "sha256": "dd38709e016d2b60d28c582064bb39ae7c8d116c068971d890aba059f220da1e",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 143784
+      "bytes": 98334
+    },
+    "public/reports/s1/geometria-wykreslna/monge-punkty-proste.html": {
+      "sha256": "80ba2bb024d33cbeeae4d7027b1b1b1028bb09fbecf115463017b667bc3a8b29",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 120981
+    },
+    "public/reports/s1/geometria-wykreslna/przekroje-i-klad.html": {
+      "sha256": "21daa228ad5ddb555d1920fac7ae2bcff83b1cd5c2bbadefce9d570de65a928e",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 102139
     },
     "public/reports/s1/geometria-wykreslna/rzuty-cechowane.html": {
       "sha256": "a2bc83e88b247c75a671a716614b6279813b467a1a85ab0b96fc48c50279b852",
@@ -397,11 +481,29 @@
       "kind": "report-html",
       "bytes": 104138
     },
+    "public/reports/s1/podstawy-systemow-transportowych/inzynieria-ruchu-i-ocena.html": {
+      "sha256": "c23510228836b3b9c3d6be80eda972efd16b00ee6c0f99fad81f5c62d8efb303",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 94389
+    },
     "public/reports/s1/podstawy-systemow-transportowych/model-czterostadiowy-i-sieci.html": {
       "sha256": "ccb6c69ead9e5582d3ec399037e58aee9227015fc541a06d5ff882bb7a0bafe8",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
       "bytes": 143015
+    },
+    "public/reports/s1/podstawy-systemow-transportowych/sieci-i-infrastruktura.html": {
+      "sha256": "56436b39f09222d322025096c6d017042d87d7df1e556b804d2f39dfd7c1ba0e",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 127500
+    },
+    "public/reports/s1/podstawy-systemow-transportowych/system-i-potrzeby.html": {
+      "sha256": "08bfd59943fd05474bbc83fd18176f87855bf462d0f3b79d397b6527b09365b7",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 124194
     },
     "public/reports/s1/srodki-transportu/tabor-kolejowy-i-wodny.html": {
       "sha256": "6eb5901988b57b5c70057954aee464fa9abbf3c4bf94f5be1c02e88bc71df433",

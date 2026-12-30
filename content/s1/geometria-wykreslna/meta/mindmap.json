@@ -1,0 +1,204 @@
+{
+  "name": "Geometria wykreślna i rzuty Monge'a",
+  "children": [
+    {
+      "name": "Przestrzeń euklidesowa i rzutowa",
+      "children": [
+        {
+          "name": "Pojęcia pierwotne geometrii",
+          "children": [
+            {
+              "name": "Punkt: element przestrzeni E3"
+            },
+            {
+              "name": "Prosta: podzbiór punktów w jednej linii"
+            },
+            {
+              "name": "Płaszczyzna: dwuwymiarowy podzbiór przestrzeni"
+            }
+          ]
+        },
+        {
+          "name": "Aksjomaty geometrii",
+          "children": [
+            {
+              "name": "Aksjomaty incydencji: wzajemne położenie"
+            },
+            {
+              "name": "Aksjomaty uporządkowania: leżenie między"
+            },
+            {
+              "name": "Aksjomaty przystawania: izometria"
+            },
+            {
+              "name": "Aksjomat ciągłości"
+            }
+          ]
+        },
+        {
+          "name": "Elementy niewłaściwe",
+          "children": [
+            {
+              "name": "Punkt niewłaściwy w nieskończoności"
+            },
+            {
+              "name": "Prosta niewłaściwa"
+            },
+            {
+              "name": "Płaszczyzna niewłaściwa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rzuty Monge'a i układ rzutni",
+      "children": [
+        {
+          "name": "Metody rzutowania",
+          "children": [
+            {
+              "name": "Rzut równoległy prostokątny"
+            },
+            {
+              "name": "Jedna rzutnia: odwzorowanie niejednoznaczne"
+            },
+            {
+              "name": "Dwie rzutnie: odwzorowanie jednoznaczne"
+            }
+          ]
+        },
+        {
+          "name": "Oznaczenia i parametry",
+          "children": [
+            {
+              "name": "Rzutnia pozioma: pi1"
+            },
+            {
+              "name": "Rzutnia pionowa: pi2"
+            },
+            {
+              "name": "Trzecia rzutnia: pi3"
+            },
+            {
+              "name": "Wysokość punktu: h"
+            },
+            {
+              "name": "Głębokość punktu: g"
+            }
+          ]
+        },
+        {
+          "name": "Ćwiartki przestrzeni",
+          "children": [
+            {
+              "name": "Pierwsza ćwiartka: h>0, g>0"
+            },
+            {
+              "name": "Druga ćwiartka: h>0, g<0"
+            },
+            {
+              "name": "Trzecia ćwiartka: h<0, g<0"
+            },
+            {
+              "name": "Czwarta ćwiartka: h<0, g>0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Położenia szczególne prostych i płaszczyzn",
+      "children": [
+        {
+          "name": "Proste szczególne",
+          "children": [
+            {
+              "name": "Prosta celowa: prostopadła do osi x12"
+            }
+          ]
+        },
+        {
+          "name": "Płaszczyzny szczególne",
+          "children": [
+            {
+              "name": "Płaszczyzna pozioma: równoległa do pi1"
+            },
+            {
+              "name": "Płaszczyzna czołowa: równoległa do pi2"
+            },
+            {
+              "name": "Płaszczyzna poziomorzutująca"
+            },
+            {
+              "name": "Płaszczyzna pionoworzutująca"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Zasady przynależności i równoległości",
+      "children": [
+        {
+          "name": "Zasady przynależności",
+          "children": [
+            {
+              "name": "Punkt do prostej"
+            },
+            {
+              "name": "Punkt do płaszczyzny"
+            },
+            {
+              "name": "Prosta do płaszczyzny"
+            }
+          ]
+        },
+        {
+          "name": "Zasady równoległości",
+          "children": [
+            {
+              "name": "Równoległość prostych"
+            },
+            {
+              "name": "Równoległość prostej do płaszczyzny"
+            },
+            {
+              "name": "Równoległość płaszczyzn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transformacje układu rzutni",
+      "children": [
+        {
+          "name": "Transformacja punktu",
+          "children": [
+            {
+              "name": "Nowa oś x13"
+            },
+            {
+              "name": "Zachowanie głębokości i wysokości"
+            }
+          ]
+        },
+        {
+          "name": "Transformacja wielościanu",
+          "children": [
+            {
+              "name": "Prostopadłościan: cztery rzuty"
+            },
+            {
+              "name": "Ostrosłup: cztery rzuty"
+            },
+            {
+              "name": "Ośmiościan foremny: cztery rzuty"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

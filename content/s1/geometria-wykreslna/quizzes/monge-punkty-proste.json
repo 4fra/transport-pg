@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Rzuty Monge'a — punkty, proste i płaszczyzny — quiz kontrolny",
+  "topic": "monge-punkty-proste",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "W układzie rzutów Monge'a linia łącząca rzut poziomy $A'$ oraz rzut pionowy $A''$ tego samego punktu $A$ nazywana jest odnoszącą. Jaki kąt tworzy ta linia z osią rzutów $x_{12}$?",
+      "options": [
+        "Kąt prosty ($90^\\circ$).",
+        "Kąt $45^\\circ$.",
+        "Kąt uzależniony od odległości punktu od rzutni pionowej.",
+        "Jest zawsze równoległa do osi $x_{12}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Rzutowanie w układzie Monge'a odbywa się prostopadle do wzajemnie prostopadłych rzutni, dlatego linia odnosząca łącząca rzuty jednego punktu jest zawsze prostopadła do osi $x_{12}$."
+    },
+    {
+      "id": "q2",
+      "prompt": "Które ze stwierdzeń prawidłowo opisuje rzuty prostej poziomej (równoległej do rzutni poziomej $\\pi_1$)?",
+      "options": [
+        "Rzut pionowy $l''$ jest równoległy do osi $x_{12}$, a rzut poziomy $l'$ przedstawia rzeczywistą długość odcinka.",
+        "Rzut poziomy $l'$ jest równoległy do osi $x_{12}$, a rzut pionowy $l''$ jest prostopadły do osi $x_{12}$.",
+        "Rzut poziomy $l'$ redukuje się do punktu, a rzut pionowy $l''$ jest prostopadły do osi $x_{12}$.",
+        "Oba rzuty $l'$ i $l''$ są nachylone do osi $x_{12}$ pod kątem $45^\\circ$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Skoro prosta jest równoległa do $\\pi_1$, wszystkie jej punkty leżą na tej samej wysokości (stąd $l'' \\parallel x_{12}$), a jej rzut poziomy nie ulega skrótowi rzutowemu."
+    },
+    {
+      "id": "q3",
+      "prompt": "Prosta czołowa jest prostą równoległą do rzutni pionowej $\\pi_2$. Jak wygląda jej obraz w rzutach Monge'a?",
+      "options": [
+        "Rzut poziomy $l'$ jest równoległy do osi $x_{12}$, zaś na rzutni pionowej ($l''$) widoczna jest rzeczywista długość odcinka.",
+        "Rzut pionowy $l''$ jest równoległy do osi $x_{12}$, zaś rzut poziomy $l'$ przedstawia naturalną wielkość odcinka.",
+        "Rzut pionowy $l''$ sprowadza się do pojedynczego punktu na rzutni $\\pi_2$.",
+        "Oba rzuty są prostopadłe do osi $x_{12}$ i leżą na jednej odnoszącej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Stała głębokość prostej czołowej sprawia, że jej rzut poziomy jest równoległy do osi $x_{12}$, a brak skrótu na rzutni $\\pi_2$ daje naturalną wielkość na rzucie pionowym."
+    },
+    {
+      "id": "q4",
+      "prompt": "Prosta pionowa jest prostopadła do rzutni poziomej $\\pi_1$. Jak odwzorowuje się taka prosta na obu rzutniach?",
+      "options": [
+        "Rzut poziomy jest punktem ($l'=A'$), natomiast rzut pionowy $l''$ jest odcinkiem prostopadłym do osi $x_{12}$.",
+        "Rzut pionowy jest punktem ($l''=A''$), natomiast rzut poziomy $l'$ jest odcinkiem równoległym do osi $x_{12}$.",
+        "Oba rzuty są punktami leżącymi na wspólnej odnoszącej.",
+        "Rzut poziomy jest odcinkiem równoległym do osi $x_{12}$, a rzut pionowy odcinkiem do niej prostopadłym."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ponieważ kierunek prostej pokrywa się z kierunkiem rzutowania na $\\pi_1$, jej obrazem poziomym jest punkt, a na $\\pi_2$ odwzorowuje się w naturalnej długości prostopadle do osi."
+    },
+    {
+      "id": "q5",
+      "prompt": "Prosta celowa jest prostopadła do rzutni pionowej $\\pi_2$. Który zestaw cech charakteryzuje jej rzuty?",
+      "options": [
+        "Rzut pionowy jest punktem ($l'' = A''$), a rzut poziomy jest odcinkiem prostopadłym do osi $x_{12}$.",
+        "Rzut poziomy jest punktem ($l' = A'$), a rzut pionowy jest odcinkiem równoległym do osi $x_{12}$.",
+        "Oba rzuty są odcinkami równoległymi do osi $x_{12}$.",
+        "Rzut pionowy leży na osi $x_{12}$, a rzut poziomy tworzy z osią kąt $45^\\circ$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Patrząc na prostą prostopadłą do rzutni czołowej z przodu, widzimy tylko jeden punkt ($l''$), natomiast z góry widoczny jest odcinek prostopadły do osi $x_{12}$ w naturalnej wielkości."
+    },
+    {
+      "id": "q6",
+      "prompt": "Dlaczego określenie położenia punktu $Z$ leżącego na prostej $l$ prostopadłej do osi $x_{12}$ jest niejednoznaczne przy danych tylko dwóch rzutach tej prostej?",
+      "options": [
+        "Ponieważ rzuty $l'$ i $l''$ leżą na jednej prostopadłej odnoszącej, więc poprowadzenie odnoszącej z rzutu $Z''$ pokrywa się z całym rzutem $l'$ i nie wyznacza jednego punktu.",
+        "Ponieważ prosta prostopadła do osi $x_{12}$ nie posiada rzutu poziomego na rzutni $\\pi_1$.",
+        "Ponieważ rzuty wszystkich punktów takiej prostej redukują się do pojedynczego punktu leżącego bezpośrednio na osi $x_{12}$.",
+        "Ponieważ taka prosta jest równoległa do obu rzutni jednocześnie i nie tworzy rzutów."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy rzuty prostej nakładają się na linię odnoszącą, klasyczna odnosząca punktu nie daje punktu przecięcia z rzutem prostej, co wymaga np. trzeciego rzutu (transformacji)."
+    },
+    {
+      "id": "q7",
+      "prompt": "Jaki jest podstawowy warunek przynależności punktu $Z$ do prostej $l$ w rzutach Monge'a?",
+      "options": [
+        "Rzut poziomy $Z'$ musi leżeć na rzucie poziomym $l'$, a rzut pionowy $Z''$ na rzucie pionowym $l''$, przy czym oba rzuty punktu muszą leżeć na wspólnej odnoszącej.",
+        "Rzut poziomy $Z'$ i rzut pionowy $Z''$ muszą leżeć na osi rzutów $x_{12}$.",
+        "Odległość rzutu $Z'$ od osi $x_{12}$ musi być dokładnie równa odległości rzutu $Z''$ od tej osi.",
+        "Rzuty $Z'$ i $Z''$ muszą pokrywać się w jednym punkcie na rzutni pionowej $\\pi_2$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przynależność punktu do prostej w przestrzeni przekłada się bezpośrednio na przynależność odpowiednich rzutów punktu do jednoimiennych rzutów prostej na wspólnej prostej odnoszącej."
+    },
+    {
+      "id": "q8",
+      "prompt": "Zgodnie z zasadami geometrii wykreślnej, prosta $l$ należy do płaszczyzny $\\alpha$ wtedy i tylko wtedy, gdy:",
+      "options": [
+        "Przechodzi przez co najmniej dwa punkty należące do tej płaszczyzny.",
+        "Jest prostopadła do osi rzutów $x_{12}$ i przecina rzutnię $\\pi_1$.",
+        "Jej rzut poziomy $l'$ pokrywa się z osią rzutów $x_{12}$.",
+        "Tworzy kąt $90^\\circ$ ze wszystkimi prostymi leżącymi na płaszczyźnie $\\alpha$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Jednym z podstawowych pewników geometrii jest to, że prosta łącząca dwa punkty płaszczyzny leży w całości na tej płaszczyźnie."
+    },
+    {
+      "id": "q9",
+      "prompt": "Aby wyznaczyć brakujący rzut pionowy $C''$ punktu $C$, wiedząc, że rzut poziomy $C'$ oraz płaszczyzna $\\alpha$ (określona dwiema prostymi przecinającymi się $p$ i $q$) są dane, należy:",
+      "options": [
+        "Poprowadzić przez $C'$ rzut pomocniczej prostej $l'$ należącej do $\\alpha$, wyznaczyć jej rzut $l''$ dzięki punktom przecięcia z $p$ i $q$, po czym znaleźć $C''$ na odnoszącej.",
+        "Odmierzyć odległość punktu $C'$ od osi $x_{12}$ i odłożyć ją symetrycznie nad osią na prostej odnoszącej.",
+        "Połączyć rzut $C'$ z punktem przecięcia $p'$ i $q'$ i wystawić odcinek prostopadły do prostej $p''$.",
+        "Zrzutować punkt $C'$ bezpośrednio na rzut $p''$ z pominięciem punktów przecięcia z drugą prostą."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wykorzystuje się zasadę: punkt należy do płaszczyzny, jeśli leży na prostej należącej do tej płaszczyzny; pomocnicza prosta przechodząca przez znany rzut punktu pozwala przenieść konstrukcję na drugi rzut."
+    },
+    {
+      "id": "q10",
+      "prompt": "Płaszczyzna $\\alpha$ jest płaszczyzną poziomo rzutującą (prostopadłą do rzutni poziomej $\\pi_1$). Jak reprezentowana jest taka płaszczyzna w rzutach Monge'a?",
+      "options": [
+        "Jej rzut poziomy $\\alpha'$ sprowadza się do jednej prostej, natomiast nad osią $x_{12}$ nie rysuje się linii rzutu $\\alpha''$, gdyż rzutem jest cała rzutnia $\\pi_2$.",
+        "Jej rzuty $\\alpha'$ i $\\alpha''$ są dwiema prostymi równoległymi do osi $x_{12}$.",
+        "Jej rzut pionowy $\\alpha''$ jest linią prostą prostopadłą do osi $x_{12}$, a rzut poziomy jest punktem.",
+        "Płaszczyzna ta jest reprezentowana wyłącznie przez jeden punkt znajdujący się na osi rzutów $x_{12}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Płaszczyzna ustawiona pionowo jest widoczna z góry jako pojedyncza linia $\\alpha'$, a z przodu zasłania/przykrywa całą rzutnię pionową $\\pi_2$."
+    },
+    {
+      "id": "q11",
+      "prompt": "Jeżeli dwie proste $a$ i $b$ są w przestrzeni wzajemnie równoległe, to jak zachowują się ich rzuty w układzie rzutów Monge'a?",
+      "options": [
+        "Rzuty jednoimienne prostych są do siebie równoległe ($a' \\parallel b'$ oraz $a'' \\parallel b''$).",
+        "Rzuty poziome są równoległe ($a' \\parallel b'$), ale rzuty pionowe muszą się przecinać.",
+        "Rzuty jednoimienne prostych są zawsze do siebie prostopadłe ($a' \\perp b'$ oraz $a'' \\perp b''$).",
+        "Ich rzuty muszą pokrywać się na osi rzutów $x_{12}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Rzutowanie równoległe zachowuje relację równoległości prostych na wszystkich rzutniach."
+    },
+    {
+      "id": "q12",
+      "prompt": "Konstruując prostą czołową $c$ należącą do danej płaszczyzny, jaki warunek musi spełniać jej rzut poziomy $c'$?",
+      "options": [
+        "Rzut poziomy $c'$ musi być równoległy do osi rzutów $x_{12}$.",
+        "Rzut poziomy $c'$ musi być prostopadły do osi rzutów $x_{12}$.",
+        "Rzut poziomy $c'$ musi być nachylony do osi $x_{12}$ pod kątem $45^\\circ$.",
+        "Rzut poziomy $c'$ musi pokrywać się z rzutem pionowym prostej $c''$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Każda prosta czołowa (niezależnie od płaszczyzny, do której należy) ma z definicji rzut poziomy równoległy do osi $x_{12}$, co wynika ze stałej głębokości jej punktów."
+    }
+  ]
+}

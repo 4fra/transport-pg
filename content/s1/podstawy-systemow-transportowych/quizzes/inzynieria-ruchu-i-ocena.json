@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Inżynieria ruchu i ocena systemu — quiz kontrolny",
+  "topic": "inzynieria-ruchu-i-ocena",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Co opisuje diagram fundamentalny ruchu drogowego w kontekście relacji pomiędzy natężeniem ($q$), prędkością ($v$) oraz gęstością ($k$)?",
+      "options": [
+        "Zależność $q = v \\cdot k$, w której wzrost gęstości powyżej progu przepustowości prowadzi do spadku prędkości i załamania płynności ruchu.",
+        "Zależność liniową, w której prędkość ruchu rośnie proporcjonalnie do wzrostu gęstości pojazdów na danym odcinku drogi.",
+        "Stałą wartość natężenia ruchu niezależnie od zmian gęstości i prędkości pojazdów na trasie.",
+        "Zależność, w której natężenie ruchu osiąga maksimum przy zerowej gęstości ruchu i maksymalnej prędkości swobodnej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Iloczyn prędkości i gęstości określa natężenie ruchu, a przekroczenie gęstości krytycznej wywołuje spadek prędkości i powstawanie zatorów."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jaka jest przybliżona przepustowość jednego pasa ruchu w warunkach miejskich ze skrzyżowaniami jednopoziomowymi i sygnalizacją świetlną w porównaniu do pasa na autostradzie?",
+      "options": [
+        "700–1000 pojazdów/h na pas w mieście wobec 2000–2200 pojazdów/h na pas na autostradzie.",
+        "2000–2200 pojazdów/h na pas w mieście wobec 700–1000 pojazdów/h na pas na autostradzie.",
+        "1500–1800 pojazdów/h w obu przypadkach ze względu na identyczne wymogi odstępów między pojazdami.",
+        "300–500 pojazdów/h na pas w mieście wobec 5000 pojazdów/h na pas na autostradzie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Obecność skrzyżowań i sygnalizacji ogranicza dostępny czas zielnego światła, redukując przepustowość w mieście w porównaniu z ciągłym ruchem na autostradzie."
+    },
+    {
+      "id": "q3",
+      "prompt": "O ile procent szacunkowo skrzyżowanie dwupoziomowe (węzeł bezkolizyjny) redukuje liczbę wypadków drogowych w porównaniu do skrzyżowania tradycyjnego, a o ile redukuje je sygnalizacja świetlna?",
+      "options": [
+        "Węzeł bezkolizyjny redukuje wypadki o około 89–90%, a sygnalizacja świetlna o około 40%.",
+        "Węzeł bezkolizyjny redukuje wypadki o około 40%, a sygnalizacja świetlna o około 89–90%.",
+        "Oba rozwiązania redukują wypadki w jednakowym stopniu, wynoszącym dokładnie 50%.",
+        "Sygnalizacja świetlna całkowicie eliminuje wypadki (100%), natomiast węzeł bezkolizyjny redukuje je o 10%."
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozdzielenie przestrzenne potoków ruchu całkowicie eliminuje najgroźniejsze punkty kolizyjne, podczas gdy rozdzielenie czasowe redukuje je w mniejszym stopniu."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jak w teorii transportu definiuje się pojęcie transportochłonności?",
+      "options": [
+        "Jako stosunek nakładów ponoszonych na działalność transportową do efektów osiąganych przez inne działy gospodarki lub społeczeństwa.",
+        "Jako bezwzględną sumę pasażerokilometrów wykonanych przez wszystkie środki transportu publicznego w ciągu roku.",
+        "Jako maksymalną przepustowość odcinka drogowego mierzoną w liczbie pojazdów na godzinę.",
+        "Jako udział wydatków indywidualnych gospodarstw domowych na zakup paliwa w ogólnej wartości PKB."
+      ],
+      "correctIndex": 0,
+      "explanation": "Transportochłonność mierzy stopień zaangażowania i kosztów sektora transportowego w wytwarzanie efektów gospodarczych i społecznych."
+    },
+    {
+      "id": "q5",
+      "prompt": "W metodzie grawitacyjnej rozkładu przestrzennego podróży, jak odległość (lub czas przejazdu) między rejonem źródłowym $i$ a docelowym $j$ wpływa na wielkość interakcji ruchowej $P_{ij}$?",
+      "options": [
+        "Wielkość podróży jest odwrotnie proporcjonalna do kwadratu odległości (lub oporu) między rejonami.",
+        "Wielkość podróży rośnie liniowo wraz ze wzrostem odległości między rejonami.",
+        "Odległość nie wpływa na rozkład podróży, gdyż zależy on wyłącznie od liczby mieszkańców w rejonie źródłowym.",
+        "Wielkość podróży jest wprost proporcjonalna do kwadratu odległości między rejonami."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zgodnie z fizyczną analogią prawa grawitacji opór przestrzenny rośnie z kwadratem odległości, zmniejszając wymianę ruchu."
+    },
+    {
+      "id": "q6",
+      "prompt": "Co to jest zjawisko „cofającej się fali” (wstecznej fali gęstości) w inżynierii ruchu drogowego?",
+      "options": [
+        "Zaburzenie płynności ruchu powstałe w wyniku gwałtownego przehamowania jednego pojazdu, które przenosi się wstecz potoku ruchu i może doprowadzić do zatoru.",
+        "Ruch pojazdów wycofujących się ze skrzyżowania z powodu awarii sygnalizacji świetlnej.",
+        "Zjawisko powracania potoku pojazdów z dróg alternatywnych na drogę główną po zakończeniu robót drogowych.",
+        "Przyrost prędkości pojazdów poruszających się na końcu kolumny w stosunku do pojazdu prowadzącego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Reakcja łańcuchowa hamowania kolejnych kierowców powoduje wsteczne przemieszczanie się fali zagęszczenia i spowolnienia ruchu."
+    },
+    {
+      "id": "q7",
+      "prompt": "Jakie ryzyko eksploatacyjne wiąże się ze stosowaniem jednopoziomowych rond na węzłach zjazdowych z dróg szybkiego ruchu (np. autostrad)?",
+      "options": [
+        "Mogą powodować powstawanie zatorów sięgających pasa wyłączenia i jezdni głównej, stwarzając ryzyko najechania na tył przy dużej prędkości.",
+        "Zwiększają drastycznie liczbę zderzeń czołowych na jezdni głównej autostrady.",
+        "Uniemożliwiają całkowicie ruch pojazdów ciężarowych ze względu na zbyt małą przepustowość geometryczną pasów.",
+        "Wymagają instalacji pełnej automatycznej sieci trakcyjnej dla pojazdów osobowych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Niewystarczająca przepustowość ronda w godzinach szczytu powoduje kolejkowanie pojazdów na pasie awaryjnym i jezdni głównej autostrady."
+    },
+    {
+      "id": "q8",
+      "prompt": "Czym różni się transportochłonność jednostkowa od ogólnej transportochłonności gospodarki?",
+      "options": [
+        "Transportochłonność jednostkowa jest mierzona wartością nakładów transportowych ponoszonych na wytworzenie jednostki dochodu narodowego.",
+        "Transportochłonność jednostkowa mierzy wyłącznie zużycie paliwa przypadające na jeden samochód osobowy.",
+        "Transportochłonność jednostkowa odnosi się tylko do transportu lotniczego i morskiego, z wyłączeniem drogowego.",
+        "Transportochłonność jednostkowa to stosunek liczby pasażerów do całkowitej długości sieci kolejowej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Miernik jednostkowy precyzyjnie odnosi nakłady sektora transportu do wygenerowania określonej wartości PKB (np. 1 mln zł)."
+    },
+    {
+      "id": "q9",
+      "prompt": "W kontekście oceny jakości funkcjonowania systemu transportowego, do której grupy miar zalicza się punktualność, częstotliwość oraz gęstość sieci drogowej?",
+      "options": [
+        "Gęstość sieci należy do miar odległości przestrzennej, natomiast punktualność i częstotliwość – do miar czasu przewozu.",
+        "Wszystkie te wskaźniki należą wyłącznie do ogólnych ekonomicznych miar majątkochłonności.",
+        "Gęstość sieci i punktualność należą do miar przedmiotu przewozu, a częstotliwość do ocen finansowych.",
+        "Częstotliwość i gęstość sieci są miarami pracochłonności, a punktualność jest miarą kapitałochłonności."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gęstość infrastruktury opisuje dostępność przestrzenną, a kryteria czasowe określają sprawność funkcjonowania w domenie czasu."
+    },
+    {
+      "id": "q10",
+      "prompt": "Jakie elementy zalicza się do podstawowej struktury sieci transportowej w ujęciu systemowym?",
+      "options": [
+        "Zapotrzebowanie (popyt), węzły, połączenia (sieć), lokalizacje, ruch (przepływ) oraz infrastrukturę.",
+        "Wyłącznie środki transportu indywidualnego oraz stacje paliw.",
+        "Wyłącznie strefy płatnego parkowania i systemy automatycznego poboru opłat.",
+        "Zysk przedsiębiorstwa przewozowego, podatki drogowe oraz ubezpieczenia komunikacyjne."
+      ],
+      "correctIndex": 0,
+      "explanation": "Te sześć elementów wspólnie definiuje relacje funkcjonalne, przestrzenne i techniczne systemu transportowego."
+    },
+    {
+      "id": "q11",
+      "prompt": "Dlaczego w procesie bilansowania macierzy podróży metodą grawitacyjną wykonuje się wielokrotne iteracje?",
+      "options": [
+        "Aby dopasować obliczone sumy wierszy i kolumn macierzy do wyznaczonych surowych wartości generacji i atrakcji rejonów.",
+        "Aby wyeliminować wpływ klas technicznych dróg na czas przejazdu pojazdów.",
+        "Aby automatycznie przeliczyć podróże pasażerskie na przewozy ładunków masowych.",
+        "Aby sztucznie skrócić odległości geometryczne pomiędzy skrzyżowaniami w sieci."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wstępny rozkład grawitacyjny nie spełnia jednocześnie warunków sumy generacji i absorpcji, co wymaga iteracyjnego korektora bilansującego."
+    },
+    {
+      "id": "q12",
+      "prompt": "Jak prędkość projektowa drogi wpływa na jej parametry geometryczne i techniczne (np. na autostradzie w porównaniu z drogą lokalną)?",
+      "options": [
+        "Wyższa prędkość projektowa wymaga zastosowania większych promieni łuków poziomych, mniejszych pochyleń podłużnych oraz rzadszego rozmieszczenia węzłów.",
+        "Wyższa prędkość projektowa wymaga mniejszych promieni łuków poziomych i zwiększenia liczby skrzyżowań jednopoziomowych.",
+        "Prędkość projektowa wpływa wyłącznie na kolor oznakowania pionowego i nie ma związku z geometrią korpusu drogi.",
+        "Wyższa prędkość projektowa wymaga stosowania węższych pasów ruchu i większych pochyleń podłużnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zapewnienie bezpiecznego przejazdu z wysoką prędkością wymusza łagodniejszą geometrię drogi oraz ograniczenie punktów włączania się do ruchu."
+    }
+  ]
+}
