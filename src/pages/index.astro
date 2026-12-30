@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import NextDeadlineBar from "../components/NextDeadlineBar.astro";
 import SurvivalRadar from "../components/SurvivalRadar.astro";
 import SubjectTable from "../components/SubjectTable.astro";
 import { getRecentModules, loadCatalog } from "../lib/catalog.js";
@@ -14,6 +15,8 @@ const recent = getRecentModules(catalog, 5);
   title="Transport PG: Kurs, zadania i Terminarz"
   description="Minimalistyczny hub edukacyjny kierunku Transport PG: roadmapy przedmiotów, interaktywne raporty, zadania krok po kroku zweryfikowane w SymPy oraz Terminarz."
 >
+  <NextDeadlineBar events={radar.events} semesterSlug={activeSemester.slug} />
+
   <div class="hub-grid">
     <div>
       <SubjectTable semester={activeSemester} />

@@ -16,6 +16,7 @@ const {
 const siteOrigin = (Astro.site ?? "https://transport.404fra.pl").toString().replace(/\/$/, "");
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://transport.404fra.pl").href;
 const ogImageUrl = `${siteOrigin}/og-default.png`;
+const issueUrl = `https://github.com/4fra/transport-pg/issues/new?title=${encodeURIComponent(`[Błąd] ${Astro.url.pathname}`)}&body=${encodeURIComponent(`Strona: ${canonicalUrl}\nOpis błędu:\n`)}`;
 const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   timeZone: "Europe/Warsaw",
   day: "2-digit",
@@ -82,9 +83,10 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
           <span class="mono">transport.404fra.pl</span>
           <span class="mono" style="opacity:0.85;">Aktualizacja: {buildStamp}</span>
         </div>
-        <nav aria-label="Stopka" style="display:flex;gap:12px;">
+        <nav aria-label="Stopka" style="display:flex;gap:12px;flex-wrap:wrap;">
           <a href="/radar">terminarz</a>
           <a href="/radar.ics">.ics</a>
+          <a href={issueUrl} target="_blank" rel="noopener" data-umami-event="error_report_click">zgłoś błąd</a>
           <a href="https://github.com/4fra/transport-pg" target="_blank" rel="noopener">github</a>
         </nav>
       </div>
