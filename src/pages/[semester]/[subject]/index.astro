@@ -2,6 +2,8 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AudioPlayer from "../../../components/AudioPlayer.astro";
 import FlashcardDeck from "../../../components/FlashcardDeck.astro";
+import LogistykaContrast from "../../../components/LogistykaContrast.astro";
+import LogistykaStory from "../../../components/LogistykaStory.astro";
 import MindMapTree from "../../../components/MindMapTree.astro";
 import DataTableView from "../../../components/DataTableView.astro";
 import SubjectDrill, { type RawDrillQuestion } from "../../../components/SubjectDrill.astro";
@@ -35,8 +37,8 @@ const tableRows = loadDataTableCsv(subject.dataTablePath);
 
 const flashcardPaths = [
   ...new Set([
-    ...sorted.map((m) => m.flashcardsPath).filter((p): p is string => Boolean(p)),
     ...(subject.extraFlashcardsPaths ?? []),
+    ...sorted.map((m) => m.flashcardsPath).filter((p): p is string => Boolean(p)),
   ]),
 ];
 const subjectDecks = flashcardPaths
@@ -132,6 +134,8 @@ const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(m
     </section>
   ) : (
     <>
+      {subject.slug === "podstawy-logistyki" && <LogistykaStory />}
+
       <SubjectDrill
         subjectKey={`${semester.slug}/${subject.slug}`}
         subjectTitle={subject.title}
@@ -172,8 +176,14 @@ const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(m
             </details>
           ))}
 
+          {subject.slug === "podstawy-logistyki" && <LogistykaContrast />}
           {mindMap && <MindMapTree root={mindMap} />}
-          {tableRows && <DataTableView rows={tableRows} title="Tabela porównawcza / wzory" />}
+          {tableRows && (
+            <DataTableView
+              rows={tableRows}
+              title={subject.slug === "podstawy-logistyki" ? "Słownik pojęć i różnic" : "Ściąga wzorów"}
+            />
+          )}
         </section>
       )}
     </>

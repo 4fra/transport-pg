@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "title": "Pytania słowne: dystrybucja, cross-docking i zwroty",
+  "topic": "transport-i-logistyka-zwrotna",
+  "questions": [
+    {
+      "id": "sl-dz-1",
+      "prompt": "Producent artykułów spożywczych codziennego użytku planuje wprowadzić na rynek nowy batonik energetyczny. Zależy mu, aby produkt był natychmiast dostępny w jak największej liczbie miejsc w Polsce, w tym w sieciach sklepów takich jak Żabka, na stacjach benzynowych, w supermarketach oraz w lokalnych kioskach. Jaką strategię dystrybucji powinien zastosować ten producent?",
+      "options": [
+        "Dystrybucję intensywną",
+        "Dystrybucję selektywną",
+        "Dystrybucję wyłączną",
+        "Dystrybucję bezpośrednią D2C"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wyjaśnienie: Dystrybucja intensywna polega na wprowadzaniu towaru do możliwie największej liczby punktów sprzedaży, co jest kluczowe przy tanich dobrach szybkozbywalnych kupowanych impulsowo. Pułapka: Sugerowanie się tym, że szeroki zasięg zwiększa koszty transportu i wybór dystrybucji selektywnej, co w tym przypadku drastycznie ograniczyłoby sprzedaż."
+    },
+    {
+      "id": "sl-dz-2",
+      "prompt": "W dużym węźle przeładunkowym dostawy od setek dostawców są przyjmowane na rampach wjazdowych, natychmiast sortowane i bez składowania na regałach magazynowych przepakowywane na pojazdy wyjazdowe, które zaopatrują konkretne sklepy osiedlowe Żabka. Jak nazywa się ta operacja logistyczna?",
+      "options": [
+        "Cross-docking (przeładunek kompletacyjny)",
+        "Składowanie w centralnym magazynie buforowym",
+        "Dropshipping bezpośredni",
+        "Obsługa zwrotów w logistyce odwrotnej"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wyjaśnienie: Cross-docking polega na natychmiastowym przeładunku i sortowaniu towarów bez ich długotrwałego magazynowania i składowania na regałach. Pułapka: Pomylenie szybkiego przeładunku z tradycyjnym magazynowaniem zapasów zbiorczych."
+    },
+    {
+      "id": "sl-dz-5",
+      "prompt": "Marka odzieżowa decyduje się na zamknięcie tradycyjnych sklepów w galeriach i przechodzi na sprzedaż wyłącznie przez własny sklep internetowy z dostawą przez automaty paczkowe InPost. Jakie są główne zalety i wyzwania takiego bezpośredniego kanału dystrybucji?",
+      "options": [
+        "Wyższa marża i bezpośrednia relacja z klientem, ale pełna odpowiedzialność za koszty logistyki i obsługę zwrotów.",
+        "Brak jakichkolwiek kosztów transportowych przy jednoczesnym braku kontroli nad cenami produktów.",
+        "Natychmiastowe osiągnięcie najwyższego możliwego zasięgu rynkowego bez konieczności inwestowania w marketing.",
+        "Całkowite wyeliminowanie ryzyka braku towaru w magazynie dzięki automatyzacji dostaw."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wyjaśnienie: Rezygnacja z pośredników pozwala zachować całą marżę i dane o klientach, jednak nakłada na firmę cały ciężar budowy procesów pakowania, wysyłki i zwrotów. Pułapka: Przekonanie, że eliminacja pośrednika automatycznie usuwa koszty dystrybucji."
+    },
+    {
+      "id": "sl-dz-7",
+      "prompt": "Przedsiębiorstwo odzieżowe zbiera używane ubrania od klientów. Część z nich przetwarza na ekskluzywne, unikalne torby i akcesoria o wartości rynkowej wyższej niż wyjściowe materiały, a z pozostałych skrawków dzianiny produkuje niskojaśnieniowe czyściwo przemysłowe do maszyn. Jakie dwa procesy zaszły odpowiednio w odniesieniu do torebek oraz czyściwa?",
+      "options": [
+        "Upcycling w odniesieniu do torebek oraz downcycling w odniesieniu do czyściwa.",
+        "Downcycling w odniesieniu do torebek oraz upcycling w odniesieniu do czyściwa.",
+        "Recykling zamknięty w obu przypadkach.",
+        "Utylizacja termiczna oraz depozyt obiegowy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wyjaśnienie: Upcycling podnosi wartość użytkową i estetyczną przetworzonego materiału, podczas gdy downcycling przetwarza surowiec w produkt o niższej jakości i niższym przeznaczeniu technologicznym. Pułapka: Uznanie obu procesów za zwykły recykling bez uwzględnienia zmiany wartości wyrobu."
+    },
+    {
+      "id": "sl-dz-8",
+      "prompt": "Dlaczego dostarczanie przesyłek e-commerce do automatów paczkowych InPost lub punktów PUDO w sklepach Żabka generuje niższe koszty i jest bardziej efektywne dla firmy logistycznej niż dostawa bezpośrednia pod drzwi konsumenta (Home Delivery)?",
+      "options": [
+        "Umożliwia konsolidację wielu paczek w jednym miejscu doręczenia oraz drastycznie ogranicza problem nieudanych prób doręczenia.",
+        "Przenosi pełną odpowiedzialność za uszkodzenie przesyłki na właściciela punktu odbioru.",
+        "Całkowicie eliminuje potrzebę sortowania przesyłek w centralnych sortowniach.",
+        "Zmusza klienta do zapłaty podwójnej opłaty za usługę magazynowania przesyłki."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wyjaśnienie: Kurier może zostawić kilkadziesiąt paczek przy jednym zatrzymaniu pojazdu, nie marnując czasu na czekanie na odbiorcę pod drzwiami. Pułapka: Przekonanie, że koszt automatyzacji przewyższa oszczędności na paliwie i czasie pracy kuriera."
+    }
+  ]
+}

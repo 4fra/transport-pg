@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "title": "Scenariusze z życia i różnice (X vs Y)",
+  "topic": "scenariusze-i-roznice",
+  "cards": [
+    {
+      "front": "Czym się różni łańcuch dostaw od łańcucha logistycznego?",
+      "back": "Łańcuch dostaw to cała sieć współpracujących firm od surowca po klienta. Łańcuch logistyczny to fizyczny układ magazynów i dróg transportowych łączący te punkty."
+    },
+    {
+      "front": "Czym się różni dolna część łańcucha dostaw od górnej?",
+      "back": "Górna część obejmuje dostawców surowców i komponentów. Dolna część prowadzi od producenta przez dystrybutorów i detalistów do ostatecznego klienta."
+    },
+    {
+      "front": "Czym różni się grupa A od grupy C w analizie ABC?",
+      "back": "Grupa A to kluczowe towary generujące około 80% wartości sprzedaży. Grupa C to drobne towary o bardzo małym udziale w obrotach."
+    },
+    {
+      "front": "Czym różni się grupa X od grupy Z w analizie XYZ?",
+      "back": "Grupa X to produkty o stabilnej i łatwej do przewidzenia sprzedaży. Grupa Z to produkty o sprzedaży skokowej i trudnej do zaplanowania."
+    },
+    {
+      "front": "Czym różni się klasa AX od klasy CZ w zarządzaniu magazynem?",
+      "back": "Klasa AX to najcenniejsze produkty o stałym popycie, wymagające niskiego zapasu. Klasa CZ to towary o małej wartości i nieprzewidywalnej sprzedaży."
+    },
+    {
+      "front": "Sklep internetowy wysyła buty bezpośrednio z magazynu producenta do klienta. Jak nazywa się ten model dystrybucji?",
+      "back": "To jest dropshipping. Sklep nie utrzymuje własnego zapasu, a całą wysyłką zajmuje się producent."
+    },
+    {
+      "front": "Czym różni się tradycyjny magazyn od centrum cross-docking?",
+      "back": "Tradycyjny magazyn przechowuje towary przez dłuższy czas. Cross-docking polega na szybkim przeładunku i sortowaniu przesyłek bez ich składowania."
+    },
+    {
+      "front": "Czym się różni system produkcji Push od systemu Pull?",
+      "back": "System Push produkuje towary na zapas na podstawie prognoz. System Pull uruchamia produkcję dopiero w momencie pojawienia się realnego zamówienia od klienta."
+    },
+    {
+      "front": "Czym różni się zapas cykliczny od zapasu bezpieczeństwa?",
+      "back": "Zapas cykliczny zaspokaja przewidywane, bieżące zużycie między dostawami. Zapas bezpieczeństwa chroni przed niespodziewanymi opóźnieniami dostaw lub nagłym wzrostem popytu."
+    },
+    {
+      "front": "Czym różni się popyt zależny od popytu niezależnego?",
+      "back": "Popyt niezależny wynika bezpośrednio z rynku i dotyczy wyrobów gotowych. Popyt zależny dotyczy części i komponentów potrzebnych do wyprodukowania tych wyrobów."
+    },
+    {
+      "front": "Czym różni się recykling od upcyclingu?",
+      "back": "Recykling odzyskuje sam surowiec do ponownego przetworzenia. Upcycling przetwarza zużyty przedmiot tak, aby nadać mu nową, wyższą wartość użytkową."
+    },
+    {
+      "front": "Stara łopata turbiny wiatrowej została zamieniona w kładkę dla pieszych. Czy to recykling czy upcycling?",
+      "back": "To jest upcycling. Element zachował swój kształt i zyskał nową, wartościową funkcję bez przetapiania."
+    },
+    {
+      "front": "Czym różni się upcycling od downcyclingu?",
+      "back": "Upcycling podnosi wartość przetwarzanego materiału. Downcycling przekształca odpad w materiał o niższej jakości lub wartości."
+    },
+    {
+      "front": "Fabryka rowerów potrzebuje kierownic i pedałów na podstawie zamówień na gotowe rowery. Jaki to rodzaj popytu?",
+      "back": "Jest to popyt zależny. Zapotrzebowanie na części wynika bezpośrednio z planu produkcji gotowych rowerów."
+    },
+    {
+      "front": "Klient kupuje rower w sklepie stacjonarnym. Jaki rodzaj popytu reprezentuje ten zakup?",
+      "back": "Jest to popyt niezależny. Wynika on bezpośrednio z decyzji konsumentów na rynku i jest prognozowany przez sklep."
+    },
+    {
+      "front": "Czym się różni wynagrodzenie brutto od wynagrodzenia netto?",
+      "back": "Wynagrodzenie brutto to kwota całkowita przed odliczeniem podatków i składek. Wynagrodzenie netto to kwota, którą pracownik faktycznie dostaje na rękę."
+    },
+    {
+      "front": "InPost dostarcza paczkę do automatów paczkowych zamiast kurierem pod drzwi. Jaka jest główna zaleta tego rozwiązania?",
+      "back": "Obniża to koszty ostatniej mili i eliminuje nieudane próby doręczenia. Klient odbiera przesyłkę w dogodnym dla siebie momencie."
+    },
+    {
+      "front": "Klient odsyła nietrafiony rozmiar ubrań do sklepu internetowego. Jak nazywa się ten przepływ w logistyce?",
+      "back": "Jest to logistyka zwrotna, czyli przepływ wstecz. Odejmuje transport, ocenę stanu towaru i ponowne wprowadzenie go do sprzedaży."
+    },
+    {
+      "front": "Czym się różni przepływ w przód od przepływu wstecz w logistyce?",
+      "back": "Przepływ w przód dostarcza nowe towary od producenta do klienta. Przepływ wstecz obsługuje zwroty, reklamacje, opakowania oraz utylizację odpadów."
+    },
+    {
+      "front": "Żabka uruchomiła małe magazyny w miastach do szybkich dostaw zakupy w 15 minut. Jak nazywa się taki obiekt?",
+      "back": "Jest to dark store lub mikrohub. Służy do błyskawicznej kompletacji zamówień e-grocery położonych blisko klienta."
+    },
+    {
+      "front": "Czym się różni punkt PUDO od automatycznej maszyny paczkowej?",
+      "back": "Punkt PUDO to stacjonarny sklep lub punkt usługowy obsługiwany przez człowieka. Maszyna paczkowa działa samoobsługowo przez całą dobę."
+    },
+    {
+      "front": "Firma decyduje, czy produkować części we własnym zakładzie, czy kupować od dostawcy. Jak nazywa się ten problem decyzyjny?",
+      "back": "Jest to dylemat Make vs Buy. Polega na porównaniu kosztów własnej produkcji z ceną i ryzykiem zakupu na rynku."
+    },
+    {
+      "front": "Allegro przekazuje obsługę magazynowania i wysyłki towarów zewnętrznej firmie Arvato. Jak nazywa się taka usługa?",
+      "back": "Jest to e-fulfillment realizowany przez operatora 3PL. Zewnętrzna firma przejmuje całą fizyczną obsługę logistyczną."
+    },
+    {
+      "front": "Czym się różni system jednokartowy Kanban od tradycyjnego zlecania produkcji?",
+      "back": "System Kanban używa pojemników lub kart jako fizycznego sygnału do produkcji. Tradycyjne sterowanie opiera się na odgórnym harmonogramie."
+    },
+    {
+      "front": "Pizzeria uzupełnia składniki dopiero po złożeniu zamówienia przez klienta. Jaka to zasada działania?",
+      "back": "To jest zasada Just in Time oraz system Pull. Zapobiega marnowaniu żywności i eliminuje produkcję na zapas."
+    },
+    {
+      "front": "Czym różni się czas realizacji zamówienia w dostawie z magazynu od dostawy na zamówienie?",
+      "back": "Dostawa z magazynu daje natychmiastową dostępność towaru. Dostawa na zamówienie wymaga oczekiwania na wyprodukowanie towaru, ale daje opcję personalizacji."
+    },
+    {
+      "front": "Sklep wprowadza opłatę za zwroty kurierskie, pozostawiając darmowy zwrot w sklepie. Co chce osiągnąć?",
+      "back": "Dąży do ograniczenia kosztownych zwrotów indywidualnych. Darmowy zwrot w sklepie obniża koszty transportu zbiorczego."
+    },
+    {
+      "front": "Czym różni się transport lotniczy od transportu drogowego przy przewozie drogich podzespołów?",
+      "back": "Transport lotniczy jest znacznie szybszy i obniża koszty zamrożonego kapitału. Transport drogowy jest tańszy, ale trwa dłużej."
+    },
+    {
+      "front": "Co oznacza punkt obojętności kosztów przy wyborze systemu logistycznego?",
+      "back": "To poziom wielkości produkcji, przy którym całkowite koszty dwóch analizowanych systemów są sobie równe. Pomaga wybrać tańszy system przy danej skali działania."
+    },
+    {
+      "front": "Piekarnia piecze chleb w nocy na podstawie prognozy i układa go na półkach. Jaki to system sterowania?",
+      "back": "Jest to system Push. Produkcja odbywa się przed pojawieniem się konkretnego klienta w sklepie."
+    },
+    {
+      "front": "Czym się różni odzysk energii od recyklingu w gospodarce odpadami?",
+      "back": "Odzysk energii polega na spalaniu odpadów w celu wytworzenia ciepła lub prądu. Recykling odzyskuje surowiec do ponownego wykonania produktów."
+    },
+    {
+      "front": "Czym różni się zapas bezpieczeństwa od zapasu asekuracyjnego?",
+      "back": "Zapas bezpieczeństwa chroni przed typowymi wahaniami popytu. Zapas asekuracyjny zabezpiecza przed nadzwyczajnymi, rzadkimi zdarzeniami lub kryzysami."
+    },
+    {
+      "front": "Klient kupuje zestaw mebli, którego części jadą z różnych magazynów i łączą się tuż przed dostawą. Jak nazywa się ten proces?",
+      "back": "Jest to konsolidacja w drodze, czyli merge-in-transit. Części zamówienia są łączone w jeden transport przed dostarczeniem do klienta."
+    },
+    {
+      "front": "Czym różni się kanał dystrybucji bezpośredni od pośredniego?",
+      "back": "Kanał bezpośredni łączy producenta z klientem bez udziału pośredników. Kanał pośredni wykorzystuje dystrybutorów, hurtowników i detalistów."
+    },
+    {
+      "front": "Dlaczego ostatnia mila jest uważana za najdroższy etap dostawy w e-commerce?",
+      "back": "Wymaga doręczania wielu małych paczek pod setki indywidualnych adresów. Generuje trudności parkowania, korki oraz ryzyko nieudanych doręczeń."
+    },
+    {
+      "front": "Magazynier otrzymuje skaner, który prowadzi go najkrótszą drogą między regałami. Jaki jest cel tego rozwiązania?",
+      "back": "Skraca czas kompletacji zamówienia i eliminuje pomyłki przy pobieraniu towaru. Pozwala na optymalizację ścieżek ruchowych w magazynie."
+    },
+    {
+      "front": "Czym różni się metoda MRP od tradycyjnego zamawiania zapasów?",
+      "back": "MRP planuje wstecz na podstawie harmonogramu produkcji wyrobu gotowego. Tradycyjne metody bazują na stałych prognozach i odnawianiu zapasu po jego spadku."
+    },
+    {
+      "front": "Co to jest lista materiałowa w systemie MRP?",
+      "back": "To wykaz wszystkich części i podzespołów potrzebnych do zmontowania jednego wyrobu końcowego. Pokazuje również strukturę i hierarchię ich montażu."
+    },
+    {
+      "front": "Firma spożywcza przekazuje żywność z krótkim terminem ważności do banku żywności. Jaka korzyść z tego wynika?",
+      "back": "Unika kosztów utylizacji i ogranicza marnowanie jedzenia. Jest to korzystne rozwiązanie dla obu stron."
+    },
+    {
+      "front": "Czym się różni koszt utrzymania zapasów od kosztu zamawiania?",
+      "back": "Koszt utrzymania rośnie wraz ze wzrostem ilości magazynowanych towarów. Koszt zamawiania rośnie wraz z liczbą składanych zamówień."
+    },
+    {
+      "front": "Na czym polega koncepcja Ekonomicznej Wielkości Zamówienia?",
+      "back": "Wyznacza wielkość dostawy, przy której suma kosztów utrzymania zapasu i kosztów zamawiania jest najniższa. Balansuje zbyt częste i zbyt duże dostawy."
+    },
+    {
+      "front": "Klient zamawia rower na stronie internetowej, wybierając własny kolor ramy i osprzęt. Gdzie znajduje się punkt indywidualizacji?",
+      "back": "Punkt indywidualizacji znajduje się na etapie produkcji lub montażu. Rower jest składany pod specyficzne życzenie konkretnego klienta."
+    },
+    {
+      "front": "Czym różni się produkcja na magazyn od produkcji na zamówienie?",
+      "back": "Produkcja na magazyn tworzy standardowe wyroby gotowe przed poznaniem klienta. Produkcja na zamówienie rusza dopiero po otrzymaniu specyfikacji od kupującego."
+    },
+    {
+      "front": "Co oznacza rozszerzona odpowiedzialność producenta w logistyce zwrotnej?",
+      "back": "Nakłada na producenta obowiązek sfinansowania i organizacji zagospodarowania odpadów po jego produktach. Zachęca do projektowania łatwiejszych w renowacji wyrobów."
+    },
+    {
+      "front": "Czym różni się zaopatrzenie od dystrybucji w przedsiębiorstwie?",
+      "back": "Zaopatrzenie odpowiada za sprowadzanie surowców i materiałów do firmy. Dystrybucja zajmuje się dostarczaniem gotowych produktów do klientów."
+    },
+    {
+      "front": "Dlaczego sklepy internetowe podają informację towar dostępny w 3 dni zamiast brak towaru?",
+      "back": "Pozwala to sterować popytem i zyskać czas na uzupełnienie magazynu. Firma może zebrać więcej zamówień i uzyskać rabat u dostawcy."
+    },
+    {
+      "front": "Czym różni się transport multimodalny od jednogałęziowego?",
+      "back": "Transport multimodalny wykorzystuje co najmniej dwa różne środki transportu w jednej umowie. Transport jednogałęziowy korzysta tylko z jednego typu pojazdu."
+    },
+    {
+      "front": "W e-commerce odzieżowym wraca co trzecia sprzedana rzecz. Jakie działanie zmniejsza ten koszt?",
+      "back": "Szybka ocena stanu towaru i sprawne przywrócenie go do ponownej sprzedaży. Najtańszy jest jednak zwrot, któremu udało się zapobiec."
+    },
+    {
+      "front": "Czym się różni magazyn centralny od mikrohuba miejskiego?",
+      "back": "Magazyn centralny gromadzi główny zapas i kompletuje duże dostawy. Mikrohub mieści mały zapas blisko klientów do błyskawicznych wydań."
+    },
+    {
+      "front": "Sprzedawca w aptece wydaje zamówienie internetowe tańsze niż cena na półce. Dlaczego aptece się to opłaca?",
+      "back": "Zamówienie internetowe obniża koszty obsługi i gwarantuje pewną sprzedaż. Sklep oszczędza na promowaniu towarów leżących na półce."
+    },
+    {
+      "front": "Czym różni się cel zarządzania łańcuchem dostaw od celów pojedynczych działów firmy?",
+      "back": "Zarządzanie łańcuchem dostaw dąży do maksymalizacji wartości dla klienta końcowego. Pojedyncze działy często skupiają się tylko na własnych kosztach."
+    },
+    {
+      "front": "Producent samochodów kupuje gotowe silniki od zewnętrznego dostawcy. Jaki to przykład decyzji strategicznej?",
+      "back": "Jest to decyzja typu Buy, czyli outsourcing komponentu. Pozwala skupić się na montażu końcowym i ograniczyć koszty projektowania."
+    },
+    {
+      "front": "Czym różni się logistyka wewnątrzmagazynowa od logistyki transportu zewnętrznego?",
+      "back": "Logistyka wewnątrzmagazynowa odpowiada za przemieszczanie towarów w obiekcie. Transport zewnętrzny przewozi ładunki między różnymi węzłami w sieci."
+    },
+    {
+      "front": "Korzystając z poniższego schematu sieci dystrybucji:\n[image: null]\nKtóry obiekt znajduje się bezpośrednio przed punktem odbioru?",
+      "back": "Jest to mikrohub lub dark store. Odpowiada za przechowywanie małego zapasu blisko klienta końcowego."
+    },
+    {
+      "front": "Jaka jest rola integracji informacyjnej w funkcjonowaniu łańcucha dostaw?",
+      "back": "Łączy uczestników łańcucha i pozwala na wspólne planowanie dostaw. Dzięki temu cały łańcuch dostaw działa jak jedna sprawna organizacja."
+    }
+  ]
+}

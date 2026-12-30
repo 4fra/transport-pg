@@ -1,0 +1,73 @@
+---
+const steps = [
+  {
+    num: "01",
+    tag: "Allegro",
+    title: "Klient klika Kup",
+    desc: "Cała logistyka ma dostarczyć właściwą rzecz, do właściwej osoby, w dobrej ilości, jakości, czasie, miejscu i koszcie. To jest zasada 7W.",
+    href: "/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja",
+  },
+  {
+    num: "02",
+    tag: "Fabryka rowerów",
+    title: "Skąd wziąć ramy i przerzutki",
+    desc: "Dział zaopatrzenia decyduje: produkować samemu (insourcing) czy kupić u dostawcy (outsourcing), a potem ocenia dostawców według ceny, jakości i terminowości.",
+    href: "/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja",
+  },
+  {
+    num: "03",
+    tag: "Fabryka + Żabka",
+    title: "Ile trzymać na półce",
+    desc: "ABC mówi, co jest najcenniejsze w obrocie (nie to, co najczęściej się sprzedaje). XYZ mówi, jak przewidywalny jest popyt. Zapas bezpieczeństwa ratuje, gdy dostawca się spóźni.",
+    href: "/s1/podstawy-logistyki/podstawy-i-zapasy",
+  },
+  {
+    num: "04",
+    tag: "Fabryka rowerów",
+    title: "Jak złożyć rower na piątek",
+    desc: "BOM to przepis z listą części. MRP liczy wstecz od daty gotowości, kiedy zamówić każdy element. Push produkuje pod prognozę, Pull (Kanban, JIT) dopiero na sygnał zużycia.",
+    href: "/s1/podstawy-logistyki/produkcja-i-mrp",
+  },
+  {
+    num: "05",
+    tag: "Allegro + InPost",
+    title: "Jak dowieźć paczkę do klienta",
+    desc: "Dystrybucja bezpośrednia idzie prosto z zakładu, pośrednia przez magazyny. W cross-dockingu paczka tylko przeskakuje z auta do auta i nie leżakuje na regale.",
+    href: "/s1/podstawy-logistyki/transport-i-logistyka-zwrotna",
+  },
+  {
+    num: "06",
+    tag: "Allegro + InPost",
+    title: "Klient odsyła zły rozmiar",
+    desc: "Logistyka zwrotna prowadzi towar w drugą stronę: przyjęcie, ocena stanu, naprawa, ponowna sprzedaż, recykling (ten sam surowiec) albo upcycling (wyższa wartość).",
+    href: "/s1/podstawy-logistyki/transport-i-logistyka-zwrotna",
+  },
+];
+---
+<section class="card" id="historia-paczki">
+  <div class="section-head">
+    <h2>Historia jednej paczki: cały przedmiot w 2 minuty</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="btn small primary" href="/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html">Logistyka po ludzku ↗</a>
+      <a class="btn small" href="#nie-myl-na-kole">14 par X vs Y</a>
+    </div>
+  </div>
+  <p class="muted" style="margin:0 0 12px;">
+    Zamiast kuć definicje na pamięć, prześledź jedną drogę od zamówienia do zwrotu. Każdy krok odpowiada jednemu działowi z zaliczenia.
+  </p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;">
+    {steps.map((s) => (
+      <a
+        href={s.href}
+        style="display:block;padding:10px;border:1px solid var(--line);background:var(--soft);text-decoration:none;"
+      >
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+          <span class="mono" style="font-size:0.78rem;font-weight:700;color:var(--accent);">KROK {s.num}</span>
+          <span class="badge mono">{s.tag}</span>
+        </div>
+        <strong style="display:block;margin-bottom:4px;">{s.title}</strong>
+        <span class="muted" style="font-size:0.84rem;display:block;line-height:1.45;">{s.desc}</span>
+      </a>
+    ))}
+  </div>
+</section>

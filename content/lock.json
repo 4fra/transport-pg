@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "7ceac97adbb0f35d4b50c90c41d8d5d29d89e4f04396a03136940fd339f28103",
+      "sha256": "c33c9af4f5318d5c5bfe7ded2affc625c3ca1b12778a0ab71c1eb99d9c683991",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 54926
+      "bytes": 55453
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -20,10 +20,10 @@
       "bytes": 1851
     },
     "content/s1/fizyka/meta/wzory.csv": {
-      "sha256": "0c4d714ebcba6afd0d3030c9453e12589108f5b7377145ac73b0c85ce59be681",
+      "sha256": "76d70217c1dcc77278a2f7d9415e055c6c9cc829eaff1f793f21bdd96e212173",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 28979
+      "bytes": 4619
     },
     "content/s1/fizyka/problems/bryla-sztywna.json": {
       "sha256": "4500234752cd64876d328f43fda3a04e462360899a8584f22a6b9ce036903487",
@@ -92,10 +92,10 @@
       "bytes": 4927
     },
     "content/s1/geometria-wykreslna/meta/wzory.csv": {
-      "sha256": "597c3c15e05f11b65e0744fde4937792351a2e1e162f0a794da742f5787acb9d",
+      "sha256": "2f633139209c123b2b775c6192eecb487eaf018d9d472b7d161448315576867e",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 18484
+      "bytes": 2283
     },
     "content/s1/geometria-wykreslna/problems/rzuty-cechowane.json": {
       "sha256": "6386d94d8c6e4b519d917afa324f2b3f807c862fc2806238dbe70365f9c444cb",
@@ -140,10 +140,10 @@
       "bytes": 7115
     },
     "content/s1/matematyka/meta/wzory.csv": {
-      "sha256": "d168282a8815112ad865492332b7eee4eaf30db754de70d7d966bfe0fa3447b8",
+      "sha256": "0a4ba402d5371bffacb8351d1ec340d8a984107bb9b80c62a06411d3430f9800",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 19946
+      "bytes": 6791
     },
     "content/s1/matematyka/problems/funkcje-elementarne.json": {
       "sha256": "78c9d3eebccfcd42becfeb08993a451d7017c9e6a7bce6ff3f38089cf42c4ec3",
@@ -230,10 +230,10 @@
       "bytes": 12670
     },
     "content/s1/nauka-o-materialach/meta/wzory.csv": {
-      "sha256": "87838090afd522db2c3ac4b11866d282ca9367d82df1ed23c1e585f91c4419b3",
+      "sha256": "fb367e310c9a0b8d5acccf78b61addbc20bcd81edc992e8b1e45d3c9b9cba7fe",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 11061
+      "bytes": 2813
     },
     "content/s1/nauka-o-materialach/problems/badania-mechaniczne.json": {
       "sha256": "d01ef4c308ff66f7956c320cf3c3fdde95746016ed4b4b28398430558ba71b9f",
@@ -284,10 +284,10 @@
       "bytes": 7821
     },
     "content/s1/podstawy-budownictwa/meta/wzory.csv": {
-      "sha256": "416cac8796c1c7360fe59608e345ac9075d5f9e679cc7687e6ad201ef55d374b",
+      "sha256": "b802a23df7af375100a7a3012dd3b6b5e6da589b7953a04bb529ec6f9e9ff2c0",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 12775
+      "bytes": 3090
     },
     "content/s1/podstawy-budownictwa/problems/fundamenty-i-naciski.json": {
       "sha256": "960f02032afcbf5e672b838615405c55b29dde04d7898d28aef063c91154bbbf",
@@ -343,6 +343,12 @@
       "kind": "flashcards",
       "bytes": 11694
     },
+    "content/s1/podstawy-logistyki/flashcards/scenariusze-i-roznice.json": {
+      "sha256": "c79c6fc85b4ec728df60915bd19b84753fa2a4f5a8cc6fd0e67e223c3b9b35b4",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 15231
+    },
     "content/s1/podstawy-logistyki/flashcards/zaopatrzenie-i-7w.json": {
       "sha256": "079888f3737c4dad06615ab8ff9b8058ad90e1cbeefe30b62098f3d9302f9809",
       "normalizerVersion": "1.0.0",
@@ -356,10 +362,10 @@
       "bytes": 6099
     },
     "content/s1/podstawy-logistyki/meta/wzory.csv": {
-      "sha256": "69965e8e60f520be15eaa9abf43bc99ad943434bf8a8bebf91ae02bbe00176a0",
+      "sha256": "bfcca1d6eaf3990c612b3ed0052d403eb9b4c811e1843a0be02124008ae42371",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 11713
+      "bytes": 3865
     },
     "content/s1/podstawy-logistyki/problems/dystrybucja-i-magazyn.json": {
       "sha256": "f2cec80e8ebb437845a4724d8c60fc64de3b61e03b3f984271ed047a8c4bbda9",
@@ -386,28 +392,46 @@
       "bytes": 4238
     },
     "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-1.json": {
-      "sha256": "7da8a6be5be52fa0581417c7fa0ce291f773b76cd5f553ad8a3d31a62664b4e5",
+      "sha256": "6710acb1b08941a6ce981e7e0df011adaf181cc6888ceceaad1957a3bd28b6b9",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 8628
+      "bytes": 5421
     },
     "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-2.json": {
-      "sha256": "93b1e1a501149ab09b3c01e1fd159ecb8befca7ea0ea34145223fb368a5f9959",
+      "sha256": "307b28093c84f2898db2cc3c04f2505005190e9bc56efc5abf145117265f812e",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 9770
+      "bytes": 7354
     },
     "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json": {
-      "sha256": "ae44824be31125596eb9970987d48e152fb44fae88138d4cc7f3485da5e697ca",
+      "sha256": "c44adfc09ba1bfc157c37ff9a438c14492113ab714f7206993f433ecd650cda3",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 6797
+      "bytes": 4855
     },
     "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json": {
-      "sha256": "992d44a6a8c8746cb1f7705df2304400942245a41896c89068105456f2f499d9",
+      "sha256": "a322c1e2d646a061c5cab5417f8b8e7797a046fc6093f9426e1dae6c4dc02756",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 10783
+      "bytes": 10109
+    },
+    "content/s1/podstawy-logistyki/quizzes/slowne-dystrybucja-i-zwrotna.json": {
+      "sha256": "f3711c6aef8de02ad810248283ad36fb2a7e09709fee1a48225d12941c3fa472",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 5389
+    },
+    "content/s1/podstawy-logistyki/quizzes/slowne-fundamenty-i-zaopatrzenie.json": {
+      "sha256": "107148f372043d5e3adfe3c258723d111b59ddaa4da043645411600ab5144e61",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 5667
+    },
+    "content/s1/podstawy-logistyki/quizzes/slowne-zapasy-i-produkcja.json": {
+      "sha256": "0cebfb53e06519a0160fb3a5beea981ee0f7b6289bdd042cdbc89d6bce8dc453",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 6040
     },
     "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json": {
       "sha256": "2df65cc6e955b687d15f10d6bff67906e86c46e24573576b537c182f57b91c27",
@@ -434,10 +458,10 @@
       "bytes": 5299
     },
     "content/s1/podstawy-systemow-transportowych/meta/wzory.csv": {
-      "sha256": "a3d5d05809780e73291fa8ffabf9f4ddf043f9ef2f2faa1b33bc9e096df21cd3",
+      "sha256": "14e9e258f875ce49d6d65c2e00c2158affa286ae3e0406f7b22e32022d8e22ca",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 13438
+      "bytes": 2664
     },
     "content/s1/podstawy-systemow-transportowych/problems/model-czterostadiowy.json": {
       "sha256": "1280cac48d47ccb756e86d3486be8a70d584540b67e0874d3743d2aac4869856",
@@ -482,10 +506,10 @@
       "bytes": 7715
     },
     "content/s1/srodki-transportu/meta/wzory.csv": {
-      "sha256": "ae1465aba5f2f8a6edd4c27ab0ee5ec9a3e6305283b6a39dc7f7b27b4a8587f9",
+      "sha256": "6398f14f16718c1ba56fa2ced6216de66127904ed5c25fb2e65f47621eae7d6f",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 7517
+      "bytes": 2557
     },
     "content/s1/srodki-transportu/problems/parametry-statku.json": {
       "sha256": "9a61995708d3ca92dfbaf46404ec6816cd2efea2c95a87ea051dd5ae0303c465",
@@ -648,6 +672,12 @@
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
       "bytes": 112475
+    },
+    "public/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html": {
+      "sha256": "af15199dfe350085f08916c82eefa65331ca0d8c78d200f98956af173d7afc99",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 80086
     },
     "public/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html": {
       "sha256": "33fffe550782e35c0eadec7f52048b90aa6ea799ee208f282e6a813e4ec8f070",

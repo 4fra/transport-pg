@@ -4,18 +4,6 @@
   "topic": "podstawy-i-zapasy",
   "questions": [
     {
-      "id": "q2",
-      "prompt": "Przedsiębiorstwo analizuje wybrane 4 towary pod kątem rocznej wartości sprzedaży. Towar T1 charakteryzuje cena $50\\text{ zł}$ i sprzedaż $100\\text{ szt.}$, T2: cena $10\\text{ zł}$ i sprzedaż $5000\\text{ szt.}$, T3: cena $200\\text{ zł}$ i sprzedaż $200\\text{ szt.}$, natomiast T4: cena $5\\text{ zł}$ i sprzedaż $2000\\text{ szt.}$ Jaki jest skumulowany udział procentowy wartości sprzedaży dla dwóch najważniejszych towarów po posortowaniu malejąco?",
-      "options": [
-        "$85{,}71\\%$",
-        "$47{,}62\\%$",
-        "$76{,}19\\%$",
-        "$95{,}24\\%$"
-      ],
-      "correctIndex": 0,
-      "explanation": "Wartości sprzedaży wynoszą odpowiednio: T2 ($50\\,000\\text{ zł}$), T3 ($40\\,000\\text{ zł}$), T4 ($10\\,000\\text{ zł}$) i T1 ($5\\,000\\text{ zł}$), co daje sumę $105\\,000\\text{ zł}$. Dwie pierwsze pozycje generują łącznie $90\\,000\\text{ zł}$, co stanowi $\\frac{90\\,000}{105\\,000} \\approx 85{,}71\\%$ obrotu."
-    },
-    {
       "id": "q3",
       "prompt": "W ramach dynamicznej analizy stanu zapasów metodą XYZ, które z poniższych zachowań popytu kwalifikuje dany artykuł do grupy Z?",
       "options": [
@@ -74,18 +62,6 @@
       ],
       "correctIndex": 0,
       "explanation": "Zapas w drodze obejmuje towary, za które przedsiębiorstwo ponosi odpowiedzialność finansową/prawną, lecz które znajdują się w trakcie przemieszczania transportowego."
-    },
-    {
-      "id": "q10",
-      "prompt": "Firma rozważa zmianę wariantu systemu logistycznego. System 1 charakteryzuje koszt stały $13\\,000\\text{ zł}$ oraz koszt zmienny $0{,}80\\text{ zł/szt.}$ System 2 wymaga kosztu stałego $16\\,000\\text{ zł}$, ale jednostkowy koszt zmienny wynosi $0{,}57\\text{ zł/szt.}$ Dla jakiej wielkości produkcji (w zaokrągleniu w górę do liczby całkowitej) koszty całkowite obu systemów będą jednakowe (punkt obojętności)?",
-      "options": [
-        "$13\\,044\\text{ szt.}$",
-        "$10\\,000\\text{ szt.}$",
-        "$14\\,500\\text{ szt.}$",
-        "$12\\,609\\text{ szt.}$"
-      ],
-      "correctIndex": 0,
-      "explanation": "Przyrównując koszty całkowite: $13\\,000 + 0{,}80 x = 16\\,000 + 0{,}57 x \\implies 0{,}23 x = 3\\,000 \\implies x \\approx 13\\,043{,}48\\text{ szt.}$, co po zaokrągleniu w górę daje $13\\,044\\text{ szt.}$"
     },
     {
       "id": "q12",

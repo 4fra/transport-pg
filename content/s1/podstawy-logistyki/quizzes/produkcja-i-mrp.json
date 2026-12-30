@@ -28,18 +28,6 @@
       "explanation": "Zapotrzebowanie brutto na elementy niższego poziomu wynika bezpośrednio z zapotrzebowania brutto na nadrzędne elementy z wyższego poziomu oraz ich przelicznika ilościowego."
     },
     {
-      "id": "q3",
-      "prompt": "W procedurze MRP zapotrzebowanie netto ($ZN_t$) w danym tygodniu $t$ oblicza się, aby ustalić potrzebę złożenia nowych zamówień. Które z poniższych równań prawidłowo przedstawia tę zależność?",
-      "options": [
-        "$ZN_t = ZB_t - EI_{t-1} - SR_t$",
-        "$ZN_t = ZB_t + EI_{t-1} + SR_t$",
-        "$ZN_t = ZB_t - EI_{t-1} + SR_t$",
-        "$ZN_t = EI_{t-1} - ZB_t - SR_t$"
-      ],
-      "correctIndex": 0,
-      "explanation": "Zapotrzebowanie netto to zapotrzebowanie brutto pomniejszone o zapas końcowy z poprzedniego okresu ($EI_{t-1}$) oraz uzgodnione dostawy w bieżącym okresie ($SR_t$)."
-    },
-    {
       "id": "q4",
       "prompt": "Co oznacza w praktyce produkcyjnej sytuacja, w której wyliczone zapotrzebowanie netto ($ZN_t$) dla danego komponentu wynosi 0 lub przyjmuje wartość ujemną?",
       "options": [

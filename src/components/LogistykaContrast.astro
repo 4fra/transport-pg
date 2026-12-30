@@ -1,0 +1,44 @@
+---
+const pairs = [
+  ["Łańcuch dostaw vs łańcuch logistyczny", "Cała sieć współpracujących firm (organizacja, finanse, relacje).", "Fizyczny i informacyjny przepływ towarów między ogniwami."],
+  ["Popyt niezależny vs zależny", "Popyt na gotowy rower z rynku (trzeba go prognozować).", "Popyt na opony i śruby wynikający z liczby rowerów (wylicza się go z BOM)."],
+  ["Grupa A vs grupa X", "ABC patrzy na wartość zużycia w roku (A to największy udział w złotówkach).", "XYZ patrzy na stabilność popytu (X to stałe, przewidywalne zużycie)."],
+  ["Insourcing vs outsourcing", "Robisz proces lub część samemu wewnątrz firmy (Make).", "Kupujesz usługę lub element od firmy zewnętrznej (Buy)."],
+  ["Push (MRP) vs Pull (Kanban, JIT)", "Planujesz i pchasz produkcję na podstawie prognozy sprzedaży.", "Uzupełniasz i produkujesz dopiero, gdy kolejny etap zgłosi zużycie."],
+  ["Cross-docking vs klasyczny magazyn", "Towar od razu trafia z dostawy na rampę wyjazdową bez składowania.", "Towar trafia na regał i czeka w buforze na przyszłe zamówienia."],
+  ["Dystrybucja intensywna vs wyłączna", "Produkt dostępny w każdym możliwym sklepie (jak napój w Żabce).", "Jeden wybrany sprzedawca na danym terenie (jak auta luksusowe)."],
+  ["Dystrybucja selektywna vs intensywna", "Wybrana grupa sklepów spełniająca standardy jakości i obsługi.", "Maksymalnie szeroka sieć bez ostrzejszej selekcji punktów sprzedaży."],
+  ["Recykling vs upcycling", "Odzysk surowca o podobnej lub niższej wartości (np. przetopienie szkła).", "Przetworzenie odpadu w produkt o wyższej wartości lub nowej funkcji."],
+  ["Recykling vs downcycling", "Utrzymanie zbliżonego poziomu jakości odzyskanego materiału.", "Stopniowa utrata jakości materiału (np. papier biurowy na karton)."],
+  ["Logistyka zwrotna vs gospodarka odpadami", "Obejmuje też zwroty handlowe, reklamacje, opakowania wielokrotne i naprawę.", "Skupia się wyłącznie na odpadach, których nikt już nie użyje jako towaru."],
+  ["Zapas cykliczny vs bezpieczeństwa", "Obsługuje normalną sprzedaż między kolejnymi dostawami.", "Chroni przed brakiem towaru przy nagłym skoku popytu lub opóźnieniu."],
+  ["Zapotrzebowanie brutto vs netto", "Wszystko, co potrzebne na dany okres bez patrzenia na magazyn.", "Brakująca reszta po odjęciu tego, co już leży w magazynie i jest w drodze."],
+  ["Planowanie vs realizacja vs kontrola", "Ustalenie celu, prognoz i harmonogramu zanim ruszy ciężarówka.", "Faktyczne wykonanie przepływu oraz porównanie wyniku z planem."],
+];
+---
+<details class="fold" id="nie-myl-na-kole" open>
+  <summary>Nie myl na zaliczeniu: {pairs.length} par (X vs Y)</summary>
+  <p class="muted" style="margin:8px 0;">
+    Na pytaniach słownych najłatwiej stracić punkt na zamianie dwóch podobnych terminów. Ta lista zamyka większość pułapek.
+  </p>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);">Para pojęć</th>
+          <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);">Pierwsze (X)</th>
+          <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);">Drugie (Y)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {pairs.map(([pair, x, y]) => (
+          <tr>
+            <td style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;font-weight:650;min-width:170px;">{pair}</td>
+            <td style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;min-width:190px;">{x}</td>
+            <td style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;min-width:190px;">{y}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</details>

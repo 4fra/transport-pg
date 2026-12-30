@@ -4,30 +4,6 @@
   "topic": "produkcja-i-mrp",
   "questions": [
     {
-      "id": "q1",
-      "prompt": "W ramach procedury MRP obliczane jest zapotrzebowanie netto na część B w tygodniu 3. Zapotrzebowanie brutto wynosi 300 sztuk, stan końcowy zapasów z tygodnia 2 wynosi 50 sztuk, a uzgodnione dostawy w tygodniu 3 wynoszą 100 sztuk. Ile wynosi zapotrzebowanie netto ($ZN_3$) w tym okresie?",
-      "options": [
-        "150 sztuk",
-        "250 sztuk",
-        "200 sztuk",
-        "300 sztuk"
-      ],
-      "correctIndex": 0,
-      "explanation": "Zapotrzebowanie netto wyznacza się odejmując od zapotrzebowania brutto zapas końcowy z poprzedniego okresu oraz uzgodnione dostawy w danym okresie ($300 - 50 - 100 = 150$)."
-    },
-    {
-      "id": "q2",
-      "prompt": "Wyrób finalny A montowany jest z podzespołu B, do którego wyprodukowania potrzebna jest część C. Czas montażu wyrobu A wynosi 1 tydzień, czas realizacji podzespołu B to 1 tydzień, a czas realizacji części C wynosi 3 tygodnie. Jeśli gotowy wyrób A ma być dostępny na początku tygodnia 6, w którym tygodniu należy najpóźniej złożyć planowane zamówienie na część C?",
-      "options": [
-        "Tydzień 1",
-        "Tydzień 2",
-        "Tydzień 3",
-        "Tydzień 4"
-      ],
-      "correctIndex": 0,
-      "explanation": "Cofając się w czasie od tygodnia 6: montaż A wymaga rozpoczęcia w tygodniu 5, produkcja B w tygodniu 4, a złożenie zamówienia na C z wyprzedzeniem 3 tygodni przypada na początek tygodnia 1."
-    },
-    {
       "id": "q3",
       "prompt": "Jaka jest główna różnica w sposobie wyznaczania zapotrzebowania ilościowego pomiędzy systemem MRP (Material Requirement Planning) a DRP (Distribution Requirements Planning)?",
       "options": [
@@ -38,18 +14,6 @@
       ],
       "correctIndex": 0,
       "explanation": "MRP bazuje na wyliczeniach zapotrzebowania zależnego na podstawie listy materiałowej wyrobu, podczas gdy DRP bilansuje i kumuluje zapotrzebowanie niezależne od końcowych punktów sieci."
-    },
-    {
-      "id": "q4",
-      "prompt": "W klasycznym modelu Ekonomicznej Wielkości Zamówienia (EOQ / EWZ), wielkość zamówienia $Q$ wyznaczana jest w punkcie optymalnym. Która z poniższych relacji kosztowych opisuje ten punkt?",
-      "options": [
-        "Roczny koszt utrzymania zapasów jest równy rocznemu kosztowi zamawiania.",
-        "Roczny koszt utrzymania zapasów osiąga wartość maksymalną, równoważąc koszty stałe przedsiębiorstwa.",
-        "Koszt jednostkowy składowania towaru jest równy kosztowi transportu pojedynczej palety.",
-        "Roczne zapotrzebowanie $D$ staje się równe wartości połowy optymalnej partii zamówienia $Q/2$."
-      ],
-      "correctIndex": 0,
-      "explanation": "Punkt minimalnego całkowitego kosztu zapasów zachodzi w miejscu przecięcia krzywych, gdzie roczny koszt utrzymania $(Q/2) \\cdot H$ zrównuje się z rocznym kosztem zamawiania $(D/Q) \\cdot S$."
     },
     {
       "id": "q5",

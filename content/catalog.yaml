@@ -462,9 +462,17 @@ semesters:
           - path: "/media/audio/s1/podstawy-logistyki-quiz-show.opus"
             title: "Quiz Show (10 pytań z zaliczenia)"
             durationMin: 6
+          - path: "/media/audio/s1/podstawy-logistyki-pulapki.opus"
+            title: "10 pułapek w definicjach (bez wzorów)"
+            durationMin: 6
         extraQuizPaths:
+          - "content/s1/podstawy-logistyki/quizzes/slowne-fundamenty-i-zaopatrzenie.json"
+          - "content/s1/podstawy-logistyki/quizzes/slowne-zapasy-i-produkcja.json"
+          - "content/s1/podstawy-logistyki/quizzes/slowne-dystrybucja-i-zwrotna.json"
           - "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-1.json"
           - "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-2.json"
+        extraFlashcardsPaths:
+          - "content/s1/podstawy-logistyki/flashcards/scenariusze-i-roznice.json"
         modules:
           - slug: zaopatrzenie-i-dystrybucja
             title: "Zasada 7W, łańcuch dostaw i logistyka zaopatrzenia"

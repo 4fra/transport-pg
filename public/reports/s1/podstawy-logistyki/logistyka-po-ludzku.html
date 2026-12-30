@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Podstawy logistyki po ludzku (w 5 minut)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: requested #0f1115 dark canvas with mineral-slate steps */
+      --background: #0f1115;
+      --surface-container-low: #14171d;
+      --surface-container: #181c24;
+      --surface-container-high: #202631;
+
+      /* Text: requested #e6edf3 crisp light text */
+      --on-surface: #e6edf3;
+      --on-surface-variant: #9ba6b5;
+
+      /* Borders */
+      --outline: #3c4657;
+      --outline-variant: #252b36;
+
+      /* Accents (Aurora mineral palette) */
+      --primary: #63c7d6;
+      --on-primary: #0a1014;
+      --primary-container: #15313a;
+      --on-primary-container: #c7f0f7;
+      --secondary: #68768a;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #475366;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #191e26 0%, #13161c 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--warning) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Progress bar at top (non-sticky minimal indicator inside hero or subtle line) */
+    .reading-progress-wrap {
+      width: 100%;
+      height: 3px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.16;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+    .story-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .story-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .story-pill:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .story-pill-num {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .act-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+    }
+    .act-section:last-of-type {
+      border-bottom: none;
+    }
+    .act-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .act-summary {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Panels & Wells (Aurora treatments) */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .well {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Interactive buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn.is-active, .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn.is-active:hover, .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      padding: var(--space-2xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: fit-content;
+    }
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .chip-amber {
+      background: var(--amber-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .chip-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Split layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Act 1: 7W grid */
+    .w7-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .w7-btn {
+      display: grid;
+      gap: var(--space-2xs);
+      text-align: left;
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .w7-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .w7-btn[data-broken="false"] {
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .w7-btn[data-broken="true"] {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+    }
+    .w7-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .w7-btn[data-broken="true"] .w7-tag {
+      color: var(--error);
+    }
+    .w7-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    /* Act 2: BOM & MRP backward timeline */
+    .mrp-tree {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mrp-level {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .mrp-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mrp-day-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Push vs Pull visual */
+    .flow-diagram-box {
+      min-height: 220px;
+      display: grid;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .flow-lane {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .flow-node {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stock-blocks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+      min-height: 26px;
+      align-items: center;
+    }
+    .stock-block {
+      width: 12px;
+      height: 18px;
+      border-radius: 2px;
+      background-color: var(--primary);
+    }
+    .stock-block.excess {
+      background-color: var(--warning);
+    }
+    .stock-block.pull {
+      background-color: var(--tertiary);
+    }
+
+    /* Act 3: ABC / XYZ 3x3 Matrix */
+    .matrix-wrap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 70px repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .matrix-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-xs);
+    }
+    .matrix-cell {
+      min-height: 78px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--hairline);
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-2xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-cell:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .matrix-cell.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .matrix-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+    .matrix-item {
+      font-size: 0.82rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    /* Safety Stock SVG container */
+    .chart-well {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 260px;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-well svg {
+      width: 100%;
+      height: 210px;
+      display: block;
+    }
+
+    /* Act 4: Cross-docking SVG container */
+    .dock-well {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 210px;
+    }
+    .dock-well svg {
+      width: 100%;
+      height: 185px;
+      display: block;
+    }
+
+    /* Act 6: Nie myl X z Y cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-card-wrap {
+      container-type: inline-size;
+    }
+    .compare-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      height: 100%;
+      align-content: space-between;
+    }
+    .compare-pair {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    @container (min-width: 420px) {
+      .compare-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+    @container (max-width: 419px) {
+      .compare-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+    .compare-side {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-2xs);
+      align-content: start;
+    }
+    .compare-side-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .compare-trap {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    .compare-trap.is-open {
+      display: block;
+    }
+
+    /* Quick quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-option.is-correct {
+      background-color: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .quiz-option.is-wrong {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .callout-note {
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .flow-lane {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .matrix-grid {
+        grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+      }
+      .matrix-cell {
+        padding: var(--space-xs);
+        min-height: 70px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & STORY MAP -->
+    <header class="hero">
+      <div class="reading-progress-wrap" aria-hidden="true">
+        <div class="reading-progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="data-label">Przewodnik techniką Feynmana • 5 minut czytania</span>
+      <h1>Podstawy logistyki po ludzku</h1>
+      <p class="hero-lede">
+        Zamiast wkuwać suche definicje na pamięć, prześledź jedną spójną historię: rower złożony w polskiej fabryce, sprzedany na Allegro, nadany przez paczkomat InPost, zestawiony z półką w Żabce i na koniec odesłany w paczce zwrotnej.
+      </p>
+      <nav class="story-nav" aria-label="Etapy historii">
+        <a class="story-pill" href="#akt-1"><span class="story-pill-num">01</span> Brama fabryki i 7W</a>
+        <a class="story-pill" href="#akt-2"><span class="story-pill-num">02</span> Fabryka, BOM, MRP i Pull</a>
+        <a class="story-pill" href="#akt-3"><span class="story-pill-num">03</span> Allegro, ABC/XYZ i Zapas</a>
+        <a class="story-pill" href="#akt-4"><span class="story-pill-num">04</span> InPost, Żabka i Dystrybucja</a>
+        <a class="story-pill" href="#akt-5"><span class="story-pill-num">05</span> Zwrot paczki i Odzysk</a>
+        <a class="story-pill" href="#nie-myl"><span class="story-pill-num">06</span> Nie myl X z Y</a>
+      </nav>
+    </header>
+
+    <!-- AKT 1 -->
+    <section class="act-section" id="akt-1">
+      <div class="act-header">
+        <span class="data-label">Akt 1 • Start naszej historii</span>
+        <h2>Zanim rower ruszy z fabryki: skala problemu i zasada 7W</h2>
+        <p class="act-summary">
+          Większość ludzi myśli, że logistyka to tylko ciężarówka jadąca autostradą. W rzeczywistości transport to zaledwie jeden klocek większej układanki.
+        </p>
+      </div>
+
+      <div class="cards-3">
+        <article class="panel">
+          <span class="status-chip chip-cyan">Skala 1: Transfer dóbr</span>
+          <h3>Zwykłe przewiezienie kartonu</h3>
+          <p>Kurier zabiera gotowy rower z rampy i zawozi go pod wskazany adres. Liczy się tu prosta fizyczna zmiana miejsca z punktu A do punktu B. Zero planowania zakupów czy stanów na półce.</p>
+        </article>
+        <article class="panel">
+          <span class="status-chip chip-sage">Skala 2: Logistyka w jednej firmie</span>
+          <h3>Orkiestra pod jednym dachem</h3>
+          <p>Nasza fabryka rowerów spina zakupy części, halę montażu, magazyn gotowych sztuk i wysyłkę do kupujących na Allegro. Plan sprzedaży rozmawia tu bezpośrednio z planem zakupów.</p>
+        </article>
+        <article class="panel">
+          <span class="status-chip chip-amber">Skala 3: Łańcuch dostaw</span>
+          <h3>Współpraca wielu niezależnych firm</h3>
+          <p>Huta aluminium, fabryka opon, nasza montownia, sortownia InPost i platforma Allegro. Różni właściciele, ale klient końcowy ocenia wszystkich razem jak jeden organizm.</p>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="mrp-row">
+          <div>
+            <span class="data-label">Interaktywny test zasady 7W</span>
+            <h3>Kliknij dowolny warunek, żeby zobaczyć, co rozwala zamówienie z Allegro</h3>
+          </div>
+          <button type="button" class="btn" id="btn-reset-7w" onclick="reset7W()">Napraw wszystkie 7W</button>
+        </div>
+        <p class="muted">Cel logistyki streszcza zasada 7W: dostarczyć właściwą rzecz dokładnie tak, jak oczekuje klient, bez przepalania budżetu. Zepsuj choć jeden element poniżej.</p>
+
+        <div class="w7-buttons" id="w7-grid">
+          <button type="button" class="w7-btn" data-w="0" data-broken="false" onclick="toggle7W(0)">
+            <span class="w7-tag">1. Produkt</span>
+            <span class="w7-name">Rower miejski M</span>
+          </button>
+          <button type="button" class="w7-btn" data-w="1" data-broken="false" onclick="toggle7W(1)">
+            <span class="w7-tag">2. Ilość</span>
+            <span class="w7-name">1 sztuka + dzwonek</span>
+          </button>
+          <button type="button" class="w7-btn" data-w="2" data-broken="false" onclick="toggle7W(2)">
+            <span class="w7-tag">3. Jakość / Stan</span>
+            <span class="w7-name">Bez rys i wgnieceń</span>
+          </button>
+          <button type="button" class="w7-btn" data-w="3" data-broken="false" onclick="toggle7W(3)">
+            <span class="w7-tag">4. Miejsce</span>
+            <span class="w7-name">Paczkomat WAW14M</span>
+          </button>
+          <button type="button" class="w7-btn" data-w="4" data-broken="false" onclick="toggle7W(4)">
+            <span class="w7-tag">5. Czas</span>
+            <span class="w7-name">Do piątku 16:00</span>
+          </button>
+          <button type="button" class="w7-btn" data-w="5" data-broken="false" onclick="toggle7W(5)">
+            <span class="w7-tag">6. Klient</span>
+            <span class="w7-name">Pani Anna z Allegro</span>
+          </button>
+          <button type="button" class="w7-btn" data-w="6" data-broken="false" onclick="toggle7W(6)">
+            <span class="w7-tag">7. Koszt</span>
+            <span class="w7-name">Rozsądna cena wysyłki</span>
+          </button>
+        </div>
+
+        <div class="well" id="w7-output" aria-live="polite">
+          <span class="status-chip chip-sage">Zamówienie doskonałe (bezbłędne)</span>
+          <p style="margin-top: var(--space-sm);">Pani Anna odbiera idealny, kompletny rower w piątek po południu blisko domu. Firma zarabia i dostaje 5 gwiazdek na Allegro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AKT 2 -->
+    <section class="act-section" id="akt-2">
+      <div class="act-header">
+        <span class="data-label">Akt 2 • Wewnątrz fabryki rowerów</span>
+        <h2>Co robimy sami, kiedy zamawiamy części i jak płynie montaż</h2>
+        <p class="act-summary">
+          Nikt nie produkuje roweru od zera, nawet od wydobycia rudy żelaza. Zanim cokolwiek skręcimy, musimy zdecydować, co kupujemy gotowe, a potem ułożyć zegarek dostaw.
+        </p>
+      </div>
+
+      <div class="cards-2">
+        <article class="panel">
+          <span class="status-chip chip-cyan">Decyzja zarządu: Make or Buy</span>
+          <h3>Spawać samemu czy kupić z rynku?</h3>
+          <p><strong>Make (insourcing):</strong> własny projekt i lakierowanie ramy, bo kolor i geometria wyróżniają naszą markę na tle konkurencji.</p>
+          <p><strong>Buy (outsourcing):</strong> opony, łańcuchy i przerzutki kupujemy od gigantów branżowych. Mają lepsze maszyny i zrobią to taniej oraz pewniej niż my od zera.</p>
+        </article>
+        <article class="panel">
+          <span class="status-chip chip-amber">Codzienna praca: Zaopatrzenie</span>
+          <h3>Od znalezienia dostawcy po rytmiczność</h3>
+          <p>Zaopatrzenie szuka sprawdzonych firm, negocjuje umowy i pilnuje trzech typów zakupów: <strong>rutynowych</strong> (co tydzień te same dętki), <strong>modyfikowanych</strong> (zmiana koloru siodełka) oraz <strong>nowych</strong> (pierwszy raz kupujemy baterię do e-bike).</p>
+          <p class="muted">Uwaga na dwa słowa: <strong>rytmiczność</strong> to zdolność dostawcy do dowożenia partii równo co piątek, a <strong>terminowość</strong> to fakt, czy naprawdę przyjechał w ten piątek na czas.</p>
+        </article>
+      </div>
+
+      <!-- BOM + MRP wstecz -->
+      <div class="panel">
+        <div class="mrp-row">
+          <div>
+            <span class="data-label">BOM (Lista Materiałowa) + Planowanie Wsteczne MRP</span>
+            <h3>Jak cofnąć zegar, żeby rower zdążył na wysyłkę</h3>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn is-active" id="mrp-btn-classic" onclick="setMrpMode('classic')">Rower klasyczny</button>
+            <button type="button" class="btn" id="mrp-btn-ebike" onclick="setMrpMode('ebike')">Rower elektryczny</button>
+          </div>
+        </div>
+
+        <div class="well">
+          <div class="mrp-row" style="margin-bottom: var(--space-sm);">
+            <label for="mrp-day-slider" class="data-label">Obiecany dzień wysyłki z fabryki (Dzień X)</label>
+            <span class="mrp-day-badge" id="mrp-day-label">Dzień 14</span>
+          </div>
+          <input type="range" id="mrp-day-slider" min="10" max="24" value="14" oninput="updateMrpFromSlider(this.value)" style="width: 100%; accent-color: var(--primary); cursor: pointer;">
+          <p class="muted" style="margin-top: var(--space-xs); font-size: 0.9rem;">
+            BOM działa jak przepis kucharski rozpisany na piętra (poziomy). MRP bierze ten przepis i liczy <strong>wstecz</strong> od daty odbioru, żeby części nie leżały miesiąc w magazynie, ale też nie przyjechały za późno.
+          </p>
+        </div>
+
+        <div class="mrp-tree" id="mrp-tree-output" aria-live="polite"></div>
+      </div>
+
+      <!-- Push vs Pull -->
+      <div class="panel">
+        <div class="mrp-row">
+          <div>
+            <span class="data-label">Sterowanie halą produkcyjną</span>
+            <h3>Push (pchanie na magazyn) vs Pull (ssanie pod zamówienie: Kanban i JIT)</h3>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn is-active" id="btn-push" onclick="setFlowMode('push')">Tryb PUSH (na prognozę)</button>
+            <button type="button" class="btn" id="btn-pull" onclick="setFlowMode('pull')">Tryb PULL (Kanban + JIT)</button>
+          </div>
+        </div>
+
+        <div class="well flow-diagram-box" id="flow-viz" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- AKT 3 -->
+    <section class="act-section" id="akt-3">
+      <div class="act-header">
+        <span class="data-label">Akt 3 • Sklep i magazyn pod sprzedaż na Allegro</span>
+        <h2>Które części pilnować jak oka w głowie i po co nam poduszka zapasów</h2>
+        <p class="act-summary">
+          W magazynie leży czasem tysiąc różnych pozycji: od drogich ram po groszowe śrubki. Nie ma sensu traktować ich wszystkich tak samo.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <div>
+            <span class="data-label">Interaktywna macierz ABC / XYZ</span>
+            <h3>Kliknij dowolną kratkę, aby poznać strategię</h3>
+            <p class="muted" style="margin-top: var(--space-xs);"><strong>ABC</strong> patrzy na pieniądze (grupa A robi większość obrotu, C to tania drobnica). <strong>XYZ</strong> patrzy na kalendarz (X schodzi równo, Y sezonowo, Z skokowo).</p>
+          </div>
+
+          <div class="matrix-wrap">
+            <div class="matrix-grid" role="grid" aria-label="Macierz ABC i XYZ">
+              <div class="matrix-head"></div>
+              <div class="matrix-head">X: Równy popyt</div>
+              <div class="matrix-head">Y: Sezonowy</div>
+              <div class="matrix-head">Z: Loteria</div>
+
+              <div class="matrix-head">A: Duża kasa</div>
+              <button type="button" class="matrix-cell is-selected" data-cell="AX" onclick="selectMatrix('AX')">
+                <span class="matrix-code">AX</span>
+                <span class="matrix-item">Rower miejski bestseller</span>
+              </button>
+              <button type="button" class="matrix-cell" data-cell="AY" onclick="selectMatrix('AY')">
+                <span class="matrix-code">AY</span>
+                <span class="matrix-item">Rower trekkingowy wiosną</span>
+              </button>
+              <button type="button" class="matrix-cell" data-cell="AZ" onclick="selectMatrix('AZ')">
+                <span class="matrix-code">AZ</span>
+                <span class="matrix-item">Limitowany e-bike pro</span>
+              </button>
+
+              <div class="matrix-head">B: Średnia</div>
+              <button type="button" class="matrix-cell" data-cell="BX" onclick="selectMatrix('BX')">
+                <span class="matrix-code">BX</span>
+                <span class="matrix-item">Standardowe siodełka</span>
+              </button>
+              <button type="button" class="matrix-cell" data-cell="BY" onclick="selectMatrix('BY')">
+                <span class="matrix-code">BY</span>
+                <span class="matrix-item">Kaski i lampki rowerowe</span>
+              </button>
+              <button type="button" class="matrix-cell" data-cell="BZ" onclick="selectMatrix('BZ')">
+                <span class="matrix-code">BZ</span>
+                <span class="matrix-item">Kolorowa rama retro</span>
+              </button>
+
+              <div class="matrix-head">C: Drobnica</div>
+              <button type="button" class="matrix-cell" data-cell="CX" onclick="selectMatrix('CX')">
+                <span class="matrix-code">CX</span>
+                <span class="matrix-item">Śrubki M5 i dętki</span>
+              </button>
+              <button type="button" class="matrix-cell" data-cell="CY" onclick="selectMatrix('CY')">
+                <span class="matrix-code">CY</span>
+                <span class="matrix-item">Bidony i błotniki</span>
+              </button>
+              <button type="button" class="matrix-cell" data-cell="CZ" onclick="selectMatrix('CZ')">
+                <span class="matrix-code">CZ</span>
+                <span class="matrix-item">Niszowy hak przerzutki</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="well" id="matrix-detail" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <div>
+            <span class="data-label">Symulacja zapasu bezpieczeństwa</span>
+            <h3>Co się dzieje, gdy sprzedaż skacze, a kurier utknie w korku</h3>
+            <p class="muted" style="margin-top: var(--space-xs);"><strong>Zapas cykliczny</strong> pokrywa normalne zamówienia. <strong>Zapas bezpieczeństwa</strong> to poduszka na typowe zawirowania. <strong>Zapas asekuracyjny</strong> trzyma się na rzadkie, ekstremalne kryzysy.</p>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn is-active" id="ss-toggle-btn" onclick="toggleSafetyBuffer()">Poduszka bezpieczeństwa: WŁĄCZONA</button>
+            <button type="button" class="btn" id="ss-shock-btn" onclick="toggleDemandShock()">Testuj skok popytu + spóźnienie</button>
+          </div>
+
+          <div class="chart-well">
+            <svg id="safety-svg" viewBox="0 0 520 200" aria-label="Wykres stanu zapasów w czasie"></svg>
+            <div id="safety-caption" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AKT 4 -->
+    <section class="act-section" id="akt-4">
+      <div class="act-header">
+        <span class="data-label">Akt 4 • Sortownia InPost i półka w Żabce</span>
+        <h2>Cross-docking oraz dlaczego nie wszystko sprzedaje się w każdym sklepie</h2>
+        <p class="act-summary">
+          Gdy klient klika „Kup teraz” na Allegro, paczka nie może krążyć tygodniami po półkach. Zobacz, jak działa przeładunek bez leżakowania i dlaczego dętki mają inną drogę niż rower premium.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="mrp-row">
+          <div>
+            <span class="data-label">Przepływ przez węzeł transportowy (sortownia InPost)</span>
+            <h3>Klasyczny magazyn kontra Cross-docking</h3>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" id="dock-btn-classic" onclick="setDockMode('classic')">Klasyczny magazyn</button>
+            <button type="button" class="btn is-active" id="dock-btn-cross" onclick="setDockMode('cross')">Cross-docking (InPost)</button>
+          </div>
+        </div>
+
+        <div class="dock-well">
+          <svg id="dock-svg" viewBox="0 0 760 180" aria-label="Schemat klasycznego magazynu i cross-dockingu"></svg>
+        </div>
+        <div id="dock-desc" class="callout-note" aria-live="polite"></div>
+      </div>
+
+      <div class="panel">
+        <div class="mrp-row">
+          <div>
+            <span class="data-label">Strategia kanałów: półka w Żabce vs salon rowerowy</span>
+            <h3>Wybierz rodzaj dystrybucji i zobacz logikę miejsca</h3>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn is-active" id="dist-btn-int" onclick="setDistMode('intensive')">Intensywna (Żabka)</button>
+            <button type="button" class="btn" id="dist-btn-sel" onclick="setDistMode('selective')">Selektywna (Allegro / Sklepy)</button>
+            <button type="button" class="btn" id="dist-btn-exc" onclick="setDistMode('exclusive')">Wyłączna (Butik Pro)</button>
+          </div>
+        </div>
+
+        <div class="well" id="dist-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- AKT 5 -->
+    <section class="act-section" id="akt-5">
+      <div class="act-header">
+        <span class="data-label">Akt 5 • Finał podróży: zwrot paczki</span>
+        <h2>Logistyka zwrotna: co wraca do paczkomatu i jak dostaje drugie życie</h2>
+        <p class="act-summary">
+          W handlu internetowym wraca nawet co trzecia przesyłka. Zwrot to nie wypadek przy pracy, tylko zaplanowany kanał w drugą stronę: klient nadaje paczkę w InPoście, centrum zwrotów ją ocenia i kieruje na jedną z czterech dróg.
+        </p>
+      </div>
+
+      <div class="panel">
+        <span class="data-label">Ścieżka zwrotu krok po kroku</span>
+        <div class="flow-lane">
+          <div class="flow-node">
+            <span class="data-label">Krok 1</span>
+            <strong>Klient na Allegro</strong>
+            <span class="muted" style="font-size: 0.88rem;">Zły rozmiar ramy albo rezygnacja po przymiarce.</span>
+          </div>
+          <div class="flow-node">
+            <span class="data-label">Krok 2</span>
+            <strong>Paczkomat / Sklep</strong>
+            <span class="muted" style="font-size: 0.88rem;">Tani punkt zbiórki zbiorczej zamiast drogiego pojedynczego kuriera.</span>
+          </div>
+          <div class="flow-node">
+            <span class="data-label">Krok 3</span>
+            <strong>Centrum oceny</strong>
+            <span class="muted" style="font-size: 0.88rem;">Szybkie otwarcie kartonu: czy towar jest nowy, zarysowany, czy zepsuty?</span>
+          </div>
+          <div class="flow-node">
+            <span class="data-label">Krok 4</span>
+            <strong>4 decyzje</strong>
+            <span class="muted" style="font-size: 0.88rem;">Ponowna sprzedaż, outlet z rabatem, naprawa albo odzysk surowca.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="mrp-row">
+          <div>
+            <span class="data-label">Gdy część lub karton nie wracają już na półkę</span>
+            <h3>Recykling vs Upcycling vs Downcycling na przykładach</h3>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn is-active" id="eco-btn-rec" onclick="setEcoMode('recycling')">Recykling (równy poziom)</button>
+            <button type="button" class="btn" id="eco-btn-up" onclick="setEcoMode('upcycling')">Upcycling (w górę)</button>
+            <button type="button" class="btn" id="eco-btn-down" onclick="setEcoMode('downcycling')">Downcycling (w dół)</button>
+          </div>
+        </div>
+        <div class="well" id="eco-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- NIE MYL X Z Y + QUICK CHECK -->
+    <section class="act-section" id="nie-myl">
+      <div class="act-header">
+        <span class="data-label">Ściąga do błyskawicznego zapamiętania</span>
+        <h2>Nie myl X z Y: 9 par pojęć, które najczęściej się plączą</h2>
+        <p class="act-summary">
+          Filtruj po obszarze albo kliknij „Pokaż najczęstszą pułapkę” na wybranym kafelku, aby utrwalić różnicę w pięć sekund.
+        </p>
+      </div>
+
+      <div class="btn-group" role="group" aria-label="Filtr kategorii kafelków">
+        <button type="button" class="btn is-active" id="filter-all" onclick="filterPairs('all')">Wszystkie (9)</button>
+        <button type="button" class="btn" id="filter-base" onclick="filterPairs('base')">Podstawy i Zaopatrzenie</button>
+        <button type="button" class="btn" id="filter-stock" onclick="filterPairs('stock')">Zapasy i Produkcja</button>
+        <button type="button" class="btn" id="filter-dist" onclick="filterPairs('dist')">Dystrybucja i Zwroty</button>
+      </div>
+
+      <div class="compare-grid" id="compare-grid"></div>
+
+      <!-- Mini Quiz -->
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <div class="mrp-row">
+          <div>
+            <span class="data-label">Szybki test intuicji</span>
+            <h3>Sprawdź w 5 pytaniach, czy czujesz już logistykę</h3>
+          </div>
+          <span class="status-chip chip-cyan" id="quiz-score-chip">Wynik: 0 / 5</span>
+        </div>
+        <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* 1. Scroll progress bar */
+    function updateScrollProgress() {
+      const bar = document.getElementById('progress-bar');
+      if (!bar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    /* 2. 7W interactive simulator */
+    const w7Data = [
+      { label: `Produkt`, consequence: `Pani Anna zamówiła lekki rower miejski M, ale w paczce znalazła ciężki rower górski XL. Zamiast przejażdżki od razu klika zwrot.` },
+      { label: `Ilość`, consequence: `W kartonie zabrakło przedniego koła i obiecanego dzwonka. Rower nie pojedzie, a firma musi wysyłać drugą paczkę na własny koszt.` },
+      { label: `Jakość / Stan`, consequence: `Rama porysowała się w transporcie, bo karton był za cienki. Towar wraca jako reklamacja i trafia do przecenionego outletu.` },
+      { label: `Miejsce`, consequence: `Paczka pojechała do paczkomatu po drugiej stronie miasta zamiast pod blok pani Anny. Klientka jest zirytowana i nie odbiera przesyłki.` },
+      { label: `Czas`, consequence: `Rower miał być na piątkowy wyjazd, a przyjechał w poniedziałek po weekendzie. Zaufanie do sklepu spada do zera.` },
+      { label: `Klient`, consequence: `Pomylono etykiety w magazynie: rower pojechał do pana Marka w Gdańsku, a pani Anna dostała koszyk na zakupy.` },
+      { label: `Koszt`, consequence: `Wszystko dojechało idealnie, ale firma wynajęła ekspresowego kuriera za pół wartości roweru i na całej transakcji dopłaciła do interesu.` }
+    ];
+    const w7State = [false, false, false, false, false, false, false];
+
+    function render7W() {
+      const out = document.getElementById('w7-output');
+      const buttons = document.querySelectorAll('.w7-btn');
+      buttons.forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-w'));
+        btn.setAttribute('data-broken', w7State[idx] ? 'true' : 'false');
+      });
+      if (!out) return;
+      const brokenList = [];
+      for (let i = 0; i < w7State.length; i++) {
+        if (w7State[i]) brokenList.push(w7Data[i]);
+      }
+      if (brokenList.length === 0) {
+        out.innerHTML = `<span class="status-chip chip-sage">Zamówienie doskonałe (bezbłędne)</span><p style="margin-top: var(--space-sm);">Pani Anna odbiera idealny, kompletny rower w piątek po południu blisko domu. Firma zarabia i dostaje 5 gwiazdek na Allegro.</p>`;
+      } else {
+        const details = brokenList.map((item) => `<li><strong>Zepsute W (${item.label}):</strong> ${item.consequence}</li>`).join('');
+        out.innerHTML = `<span class="status-chip chip-error">Przerwany łańcuch: ${brokenList.length} ${brokenList.length === 1 ? 'błąd' : 'błędy'} w 7W</span><ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs);">${details}</ul>`;
+      }
+    }
+
+    function toggle7W(idx) {
+      w7State[idx] = !w7State[idx];
+      render7W();
+    }
+
+    function reset7W() {
+      for (let i = 0; i < w7State.length; i++) w7State[i] = false;
+      render7W();
+    }
+
+    /* 3. BOM & Backward MRP */
+    let currentMrpMode = 'classic';
+    let currentMrpDay = 14;
+
+    function setMrpMode(mode) {
+      currentMrpMode = mode;
+      const btnClassic = document.getElementById('mrp-btn-classic');
+      const btnEbike = document.getElementById('mrp-btn-ebike');
+      if (btnClassic) btnClassic.classList.toggle('is-active', mode === 'classic');
+      if (btnEbike) btnEbike.classList.toggle('is-active', mode === 'ebike');
+      renderMrpTree();
+    }
+
+    function updateMrpFromSlider(val) {
+      currentMrpDay = Number(val);
+      renderMrpTree();
+    }
+
+    function renderMrpTree() {
+      const label = document.getElementById('mrp-day-label');
+      const container = document.getElementById('mrp-tree-output');
+      if (label) label.textContent = `Dzień ${currentMrpDay}`;
+      if (!container) return;
+
+      const finishDay = currentMrpDay;
+      const packDay = finishDay - 1;
+      const assemblyStart = currentMrpMode === 'ebike' ? finishDay - 3 : finishDay - 2;
+      const frameOrder = assemblyStart - 4;
+      const wheelStart = assemblyStart - 2;
+      const partsOrder = wheelStart - 3;
+      const batteryOrder = assemblyStart - 6;
+
+      const extraLevel1 = currentMrpMode === 'ebike'
+        ? `<div class="well" style="flex: 1 1 200px;"><strong>Zestaw napędowy e-bike (1 szt.)</strong><div class="muted" style="font-size:0.88rem;">Silnik i bateria (czas dostawy: 6 dni). Zamów najpóźniej: <strong>Dzień ${batteryOrder}</strong></div></div>`
+        : ``;
+
+      container.innerHTML = `
+        <div class="mrp-level">
+          <div class="mrp-row">
+            <span class="data-label">Poziom 0 • Wyrób gotowy</span>
+            <span class="mrp-day-badge">Wysyłka do InPost: Dzień ${finishDay}</span>
+          </div>
+          <p><strong>1× ${currentMrpMode === 'ebike' ? 'Rower elektryczny City-E' : 'Rower miejski Classic'}</strong> spakowany w karton dnia ${packDay}, gotowy na kuriera dnia ${finishDay}.</p>
+        </div>
+
+        <div class="mrp-level">
+          <div class="mrp-row">
+            <span class="data-label">Poziom 1 • Główne podzespoły</span>
+            <span class="mrp-day-badge">Start montażu roweru: Dzień ${assemblyStart}</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <div class="well" style="flex: 1 1 200px;">
+              <strong>Rama lakierowana (1 szt.)</strong>
+              <div class="muted" style="font-size:0.88rem;">Spawanie i lakier trwają 4 dni. Start spawania: <strong>Dzień ${frameOrder}</strong></div>
+            </div>
+            <div class="well" style="flex: 1 1 200px;">
+              <strong>Gotowe koła (2 szt.)</strong>
+              <div class="muted" style="font-size:0.88rem;">Zaplatanie kół trwa 2 dni. Start zaplatania: <strong>Dzień ${wheelStart}</strong></div>
+            </div>
+            ${extraLevel1}
+          </div>
+        </div>
+
+        <div class="mrp-level">
+          <div class="mrp-row">
+            <span class="data-label">Poziom 2 • Drobne elementy od dostawców</span>
+            <span class="mrp-day-badge">Pierwsze zamówienie: Dzień ${Math.min(frameOrder, partsOrder, currentMrpMode === 'ebike' ? batteryOrder : partsOrder)}</span>
+          </div>
+          <p><strong>2× obręcz, 2× opona, 64× szprycha</strong> potrzebne przed dniem ${wheelStart}. Przy 3 dniach dostawy z hurtowni zamawiamy je już w <strong>Dzień ${partsOrder}</strong>. Gdybyśmy zamówili wszystko w Dzień 1, hala utonęłaby w kartonach.</p>
+        </div>
+      `;
+    }
+
+    /* 4. Push vs Pull */
+    function setFlowMode(mode) {
+      const btnPush = document.getElementById('btn-push');
+      const btnPull = document.getElementById('btn-pull');
+      const viz = document.getElementById('flow-viz');
+      if (btnPush) btnPush.classList.toggle('is-active', mode === 'push');
+      if (btnPull) btnPull.classList.toggle('is-active', mode === 'pull');
+      if (!viz) return;
+
+      if (mode === 'push') {
+        viz.innerHTML = `
+          <div class="mrp-row">
+            <span class="status-chip chip-amber">PUSH: Produkcja „na zapas” według prognoz</span>
+            <span class="data-label">Efekt: pełne regały i zamrożone pieniądze</span>
+          </div>
+          <div class="flow-lane">
+            <div class="flow-node">
+              <span class="data-label">1. Dostawca opon</span>
+              <div class="stock-blocks">
+                <span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Pcha duże palety, bo taniej wyszło w hurcie.</span>
+            </div>
+            <div class="flow-node">
+              <span class="data-label">2. Spawalnia ram</span>
+              <div class="stock-blocks">
+                <span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Spawa serię 500 ram bez pytania, czy zejdą.</span>
+            </div>
+            <div class="flow-node">
+              <span class="data-label">3. Magazyn fabryki</span>
+              <div class="stock-blocks">
+                <span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span><span class="stock-block excess"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Gotowe rowery czekają tygodniami na kliknięcie.</span>
+            </div>
+            <div class="flow-node">
+              <span class="data-label">4. Klient Allegro</span>
+              <span class="stock-blocks">
+                <span class="stock-block"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Kupił inny kolor, więc reszta leży i traci wartość.</span>
+            </div>
+          </div>
+          <p class="muted">W systemie Push stanowiska pracują pod plan z góry, nie pod realnego klienta. Łatwo o górę niesprzedanego towaru i ciasnotę w magazynie.</p>
+        `;
+      } else {
+        viz.innerHTML = `
+          <div class="mrp-row">
+            <span class="status-chip chip-sage">PULL: Klient uruchamia linię (Kanban + Just-in-Time)</span>
+            <span class="data-label">Efekt: małe partie i zero kurzu</span>
+          </div>
+          <div class="flow-lane">
+            <div class="flow-node">
+              <span class="data-label">1. Dostawca (JIT)</span>
+              <div class="stock-blocks">
+                <span class="stock-block pull"></span><span class="stock-block pull"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Dowozi małe partie dokładnie przed montażem.</span>
+            </div>
+            <div class="flow-node">
+              <span class="data-label">2. Karta Kanban</span>
+              <div class="stock-blocks">
+                <span class="stock-block pull"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Pusty pojemnik z montażu wysyła sygnał: dołóż 10 kół!</span>
+            </div>
+            <div class="flow-node">
+              <span class="data-label">3. Montaż końcowy</span>
+              <div class="stock-blocks">
+                <span class="stock-block pull"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Składa dokładnie ten kolor, który zszedł z półki.</span>
+            </div>
+            <div class="flow-node">
+              <span class="data-label">4. Klient Allegro</span>
+              <div class="stock-blocks">
+                <span class="stock-block pull"></span>
+              </div>
+              <span class="muted" style="font-size:0.85rem;">Zamówienie pociąga cały łańcuch od końca.</span>
+            </div>
+          </div>
+          <p class="muted"><strong>Just-in-Time</strong> to filozofia dostaw dokładnie na czas bez wielkich magazynów. <strong>Kanban</strong> to proste narzędzie sterujące (karta albo pusty pojemnik), które bez skomplikowanych programów mówi stanowisku obok: „teraz produkuj kolejną porcję”.</p>
+        `;
+      }
+    }
+
+    /* 5. ABC / XYZ Matrix */
+    const matrixDetails = {
+      AX: { title: `AX: Rower miejski bestseller (Duża kasa + Stały popyt)`, badge: `chip-sage`, text: `Najlepszy przyjaciel logistyka. Robi główny zysk na Allegro i sprzedaje się równo co tydzień. Pilnuj jakości danych, zamawiaj regularnie w małych partiach (nawet w JIT) i utrzymuj niewielki, precyzyjny zapas bezpieczeństwa.` },
+      AY: { title: `AY: Rower trekkingowy wiosną (Duża kasa + Sezonowość)`, badge: `chip-amber`, text: `W kwietniu i maju schodzi jak świeże bułki, w listopadzie stoi. Nie trzymaj go na magazynie całą zimę. Zbuduj zapas tuż przed sezonem i zwijaj zamówienia pod koniec lata.` },
+      AZ: { title: `AZ: Limitowany e-bike pro (Duża kasa + Popyt skokowy)`, badge: `chip-error`, text: `Bardzo drogi i trudny do przewidzenia. Jeśli zalegnie na magazynie, zamrozi mnóstwo gotówki. Najlepiej sprzedawać go na konkretne zamówienie klienta lub trzymać u producenta.` },
+      BX: { title: `BX: Standardowe siodełka (Średnia wartość + Stały popyt)`, badge: `chip-cyan`, text: `Stabilny średniak. Świetnie sprawdza się tu automatyczne domawianie co stały okres albo po zejściu poniżej ustalonego progu.` },
+      BY: { title: `BY: Kaski i lampki rowerowe (Średnia wartość + Sezon)`, badge: `chip-amber`, text: `Sprzedaż rośnie przed wakacjami i jesienią, gdy szybko robi się ciemno. Uwzględnij kalendarz i dostawiaj większe partie przed szczytem.` },
+      BZ: { title: `BZ: Kolorowa rama retro (Średnia wartość + Skokowy)`, badge: `chip-amber`, text: `Moda potrafi wybuchnąć po jednym filmiku w sieci, a potem zniknąć. Zamawiaj ostrożnie małymi partiami i szybko sprawdzaj odzew rynku.` },
+      CX: { title: `CX: Śrubki M5 i dętki (Mała wartość + Stały popyt)`, badge: `chip-sage`, text: `Groszowe sprawy, ale brak jednej śrubki zatrzyma montaż roweru za kilka tysięcy. Kup większy zapas raz na kwartał i nie trać czasu na codzienne liczenie każdej sztuki.` },
+      CY: { title: `CY: Bidony i błotniki (Mała wartość + Sezon)`, badge: `chip-cyan`, text: `Tanie dodatki sezonowe. Zamawiaj prosto z prostym zapasem przed wiosną lub jesienią, by nie blokować miejsca w alejkach.` },
+      CZ: { title: `CZ: Niszowy hak przerzutki (Mała wartość + Loteria)`, badge: `chip-error`, text: `Ktoś pyta o to raz na pół roku. Nie blokuj na tym regału. Kupuj od ręki dopiero wtedy, gdy klient złoży zamówienie lub miej umowę z szybką hurtownią.` }
+    };
+
+    function selectMatrix(code) {
+      const cells = document.querySelectorAll('.matrix-cell');
+      cells.forEach((c) => {
+        c.classList.toggle('is-selected', c.getAttribute('data-cell') === code);
+      });
+      const detail = document.getElementById('matrix-detail');
+      const info = matrixDetails[code];
+      if (!detail || !info) return;
+      detail.innerHTML = `<span class="status-chip ${info.badge}">Klasa ${code}</span><h4 style="margin-top: var(--space-sm);">${info.title}</h4><p style="margin-top: var(--space-xs);">${info.text}</p>`;
+    }
+
+    /* 6. Safety Stock SVG Simulation */
+    let hasSafetyBuffer = true;
+    let hasDemandShock = false;
+
+    function toggleSafetyBuffer() {
+      hasSafetyBuffer = !hasSafetyBuffer;
+      const btn = document.getElementById('ss-toggle-btn');
+      if (btn) {
+        btn.textContent = hasSafetyBuffer ? `Poduszka bezpieczeństwa: WŁĄCZONA` : `Poduszka bezpieczeństwa: WYŁĄCZONA`;
+        btn.classList.toggle('is-active', hasSafetyBuffer);
+      }
+      renderSafetyChart();
+    }
+
+    function toggleDemandShock() {
+      hasDemandShock = !hasDemandShock;
+      const btn = document.getElementById('ss-shock-btn');
+      if (btn) {
+        btn.textContent = hasDemandShock ? `Scenariusz: Skok popytu + spóźnienie` : `Testuj skok popytu + spóźnienie`;
+        btn.classList.toggle('is-active', hasDemandShock);
+      }
+      renderSafetyChart();
+    }
+
+    function renderSafetyChart() {
+      const svg = document.getElementById('safety-svg');
+      const cap = document.getElementById('safety-caption');
+      if (!svg) return;
+
+      const baselineY = 170;
+      const safetyLevelY = hasSafetyBuffer ? 132 : 170;
+      const topY = 30;
+      const midDropY = hasDemandShock ? (hasSafetyBuffer ? 148 : 170) : safetyLevelY;
+      const stockout = !hasSafetyBuffer && hasDemandShock;
+
+      let pathPoints = '';
+      if (!hasDemandShock) {
+        pathPoints = `40,${topY} 170,${safetyLevelY} 170,${topY} 310,${safetyLevelY} 310,${topY} 470,${safetyLevelY}`;
+      } else if (hasSafetyBuffer) {
+        pathPoints = `40,${topY} 170,${safetyLevelY} 170,${topY} 345,156 345,${topY} 470,${safetyLevelY}`;
+      } else {
+        pathPoints = `40,${topY} 170,170 170,${topY} 290,170 345,170 345,${topY} 470,170`;
+      }
+
+      const safetyBand = hasSafetyBuffer
+        ? `<rect x="40" y="132" width="450" height="38" fill="var(--sage-tint)" />
+           <line x1="40" y1="132" x2="490" y2="132" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="5 4" />
+           <text x="48" y="155" fill="var(--tertiary)" font-size="11" font-family="var(--font-label)">PODUSZKA BEZPIECZEŃSTWA (SS)</text>`
+        : ``;
+
+      const stockoutMarker = stockout
+        ? `<rect x="290" y="160" width="55" height="16" rx="4" fill="var(--error-tint)" stroke="var(--error)" />
+           <text x="296" y="150" fill="var(--error)" font-size="11" font-family="var(--font-label)">PUSTA PÓŁKA!</text>`
+        : ``;
+
+      const lineColor = stockout ? `var(--error)` : `var(--primary)`;
+
+      svg.innerHTML = `
+        <line x1="40" y1="20" x2="40" y2="175" stroke="var(--outline)" stroke-width="1.5" />
+        <line x1="35" y1="170" x2="495" y2="170" stroke="var(--outline)" stroke-width="1.5" />
+        ${safetyBand}
+        <polyline fill="none" stroke="${lineColor}" stroke-width="2.5" points="${pathPoints}" />
+        ${stockoutMarker}
+        <text x="12" y="34" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">MAX</text>
+        <text x="24" y="174" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">0</text>
+        <text x="455" y="190" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">CZAS</text>
+      `;
+
+      if (!cap) return;
+      if (!hasDemandShock) {
+        cap.innerHTML = `<span class="status-chip chip-cyan">Spokojny tydzień</span><p style="margin-top: var(--space-xs); font-size:0.9rem;">Zapas cykliczny spada równym krokiem „piły”, a nowa dostawa uzupełnia półkę dokładnie w wyznaczonym momencie.</p>`;
+      } else if (hasSafetyBuffer) {
+        cap.innerHTML = `<span class="status-chip chip-sage">Poduszka uratowała sprzedaż</span><p style="margin-top: var(--space-xs); font-size:0.9rem;">Popyt na Allegro skoczył i kurier spóźnił się o 2 dni, ale weszliśmy tylko lekko w zapas bezpieczeństwa. Klient dostał rower bez opóźnień.</p>`;
+      } else {
+        cap.innerHTML = `<span class="status-chip chip-error">Brak towaru! Stracone zamówienia</span><p style="margin-top: var(--space-xs); font-size:0.9rem;">Bez poduszki bezpieczeństwa licznik spadł do zera na 2 dni. Trzeba było zamknąć oferty na Allegro i stracić klientów.</p>`;
+      }
+    }
+
+    /* 7. Cross-docking vs Classic Warehouse */
+    function setDockMode(mode) {
+      const btnClassic = document.getElementById('dock-btn-classic');
+      const btnCross = document.getElementById('dock-btn-cross');
+      const svg = document.getElementById('dock-svg');
+      const desc = document.getElementById('dock-desc');
+      if (btnClassic) btnClassic.classList.toggle('is-active', mode === 'classic');
+      if (btnCross) btnCross.classList.toggle('is-active', mode === 'cross');
+      if (!svg || !desc) return;
+
+      if (mode === 'classic') {
+        svg.innerHTML = `
+          <rect x="20" y="55" width="140" height="70" rx="8" fill="var(--surface-container)" stroke="var(--outline)" />
+          <text x="42" y="88" fill="var(--on-surface)" font-size="13" font-family="var(--font-body)">Dostawa z fabryk</text>
+          <text x="42" y="106" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">Rampa przyjęcia</text>
+
+          <line x1="160" y1="90" x2="245" y2="90" stroke="var(--warning)" stroke-width="2" />
+
+          <rect x="245" y="20" width="260" height="140" rx="10" fill="var(--amber-tint)" stroke="var(--warning)" />
+          <text x="275" y="52" fill="var(--warning)" font-size="13" font-family="var(--font-headline)">Wysokie regały składowe</text>
+          <rect x="275" y="68" width="55" height="24" rx="4" fill="var(--background)" stroke="var(--warning)" />
+          <rect x="345" y="68" width="55" height="24" rx="4" fill="var(--background)" stroke="var(--warning)" />
+          <rect x="415" y="68" width="55" height="24" rx="4" fill="var(--background)" stroke="var(--warning)" />
+          <text x="275" y="122" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">Towar leży dni lub tygodnie</text>
+          <text x="275" y="140" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">Rozładunek + składowanie + kompletacja</text>
+
+          <line x1="505" y1="90" x2="590" y2="90" stroke="var(--warning)" stroke-width="2" />
+
+          <rect x="590" y="55" width="150" height="70" rx="8" fill="var(--surface-container)" stroke="var(--outline)" />
+          <text x="615" y="88" fill="var(--on-surface)" font-size="13" font-family="var(--font-body)">Wysyłka później</text>
+          <text x="615" y="106" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">Po zamówieniu klienta</text>
+        `;
+        desc.innerHTML = `<strong>Klasyczny magazyn:</strong> paczki są przyjmowane, wkładane wózkiem widłowym na regał i czekają, aż ktoś je kupi. Dobry do trzymania zapasu, ale generuje koszty czynszu, wózków i podwójnej pracy.`;
+      } else {
+        svg.innerHTML = `
+          <rect x="20" y="25" width="145" height="54" rx="8" fill="var(--surface-container)" stroke="var(--primary)" />
+          <text x="35" y="56" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">Ciężarówka A (Rowery)</text>
+          <rect x="20" y="102" width="145" height="54" rx="8" fill="var(--surface-container)" stroke="var(--tertiary)" />
+          <text x="35" y="133" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">Ciężarówka B (Kaski)</text>
+
+          <line x1="165" y1="52" x2="265" y2="85" stroke="var(--primary)" stroke-width="2.5" />
+          <line x1="165" y1="129" x2="265" y2="95" stroke="var(--tertiary)" stroke-width="2.5" />
+
+          <rect x="265" y="40" width="220" height="100" rx="10" fill="var(--cyan-tint)" stroke="var(--primary)" />
+          <text x="292" y="75" fill="var(--primary)" font-size="13" font-family="var(--font-headline)">Strefa Cross-docking</text>
+          <text x="292" y="98" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">Szybkie sortowanie na taśmie</text>
+          <text x="292" y="118" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">ZERO REGAŁÓW • KILKA GODZIN</text>
+
+          <line x1="485" y1="85" x2="585" y2="52" stroke="var(--primary)" stroke-width="2.5" />
+          <line x1="485" y1="95" x2="585" y2="129" stroke="var(--tertiary)" stroke-width="2.5" />
+
+          <rect x="585" y="25" width="155" height="54" rx="8" fill="var(--surface-container)" stroke="var(--primary)" />
+          <text x="602" y="56" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">Bus InPost: Gdańsk</text>
+          <rect x="585" y="102" width="155" height="54" rx="8" fill="var(--surface-container)" stroke="var(--tertiary)" />
+          <text x="602" y="133" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">Bus InPost: Kraków</text>
+        `;
+        desc.innerHTML = `<strong>Cross-docking (przeładunek kompletacyjny):</strong> paczka z fabryki rowerów wpada pod rampę wjazdową w sortowni InPost, taśma kieruje ją prosto pod wyjazdową rampę na Kraków lub Gdańsk. Towar w ogóle nie dotyka półki magazynowej.`;
+      }
+    }
+
+    /* 8. Distribution modes */
+    const distData = {
+      intensive: {
+        badge: `chip-sage`,
+        title: `Dystrybucja intensywna: „Bądź pod ręką na każdym rogu”`,
+        story: `Tak jak zimny napój czy batonik na półce w każdej Żabce, markecie i na stacji benzynowej. W świecie rowerowym to podstawowe łatki, dętki i pompki.`,
+        rule: `Klient kupuje pod wpływem chwili i nie zamierza jechać na drugi koniec miasta. Produkt ma być wszędzie, kosztem mniejszej kontroli nad tym, jak wygląda półka.`
+      },
+      selective: {
+        badge: `chip-cyan`,
+        title: `Dystrybucja selektywna: „Tylko sprawdzone punkty i dobre oferty”`,
+        story: `Nasz uniwersalny rower miejski dostępny na Allegro u zweryfikowanych sprzedawców oraz w wybranych dobrych sklepach rowerowych z serwisem.`,
+        rule: `Równowaga między dostępnością a jakością obsługi. Sprzedawca musi umieć wyregulować hamulce i doradzić rozmiar ramy, więc nie oddajemy roweru do przypadkowego dyskontu.`
+      },
+      exclusive: {
+        badge: `chip-amber`,
+        title: `Dystrybucja wyłączna: „Jeden wyjątkowy salon na region”`,
+        story: `Ręcznie składany, wyczynowy rower karbonowy dostępny tylko w jednym prestiżowym salonie w mieście, z indywidualnym doborem pozycji.`,
+        rule: `Maksymalna kontrola wizerunku, ceny i serwisu. Klient jest gotów przejechać pół województwa specjalnie po ten produkt.`
+      }
+    };
+
+    function setDistMode(mode) {
+      const buttons = {
+        intensive: document.getElementById('dist-btn-int'),
+        selective: document.getElementById('dist-btn-sel'),
+        exclusive: document.getElementById('dist-btn-exc')
+      };
+      Object.keys(buttons).forEach((k) => {
+        if (buttons[k]) buttons[k].classList.toggle('is-active', k === mode);
+      });
+      const out = document.getElementById('dist-output');
+      const item = distData[mode];
+      if (!out || !item) return;
+      out.innerHTML = `<span class="status-chip ${item.badge}">${item.title}</span><p style="margin-top: var(--space-sm);"><strong>Przykład z naszej historii:</strong> ${item.story}</p><p class="muted" style="margin-top: var(--space-xs);">${item.rule}</p>`;
+    }
+
+    /* 9. Reverse logistics eco modes */
+    const ecoData = {
+      recycling: {
+        badge: `chip-cyan`,
+        title: `Recykling: ten sam poziom jakości materiału`,
+        example: `Pęknięta w transporcie aluminiowa rama wraca do huty, gdzie po przetopieniu powstaje z niej nowy profil aluminiowy albo nowa puszka. Czysty karton po paczce InPost staje się nowym kartonem o podobnej wytrzymałości.`,
+        key: `Zapamiętaj hasło: „Na tym samym poziomie”. Odzyskujemy surowiec, aby zastąpić surowiec pierwotny.`
+      },
+      upcycling: {
+        badge: `chip-sage`,
+        title: `Upcycling: wartość idzie w górę`,
+        example: `Zużyta opona rowerowa albo stary łańcuch nie lądują w piecu. Pracownia rzemieślnicza robi z nich wytrzymały, designerski pasek do spodni, wodoodporną torbę kurierską albo lampę do loftu.`,
+        key: `Zapamiętaj hasło: „Wartość w górę”. Produkt końcowy jest droższy i bardziej pożądany niż zużyta część, z której powstał.`
+      },
+      downcycling: {
+        badge: `chip-amber`,
+        title: `Downcycling: materiał schodzi poziom niżej`,
+        example: `Stare opony rowerowe zostają zmielone na gumowy granulat pod miękką nawierzchnię placu zabaw. Pomięty karton z kilkukrotnych zwrotów przerabia się na gorszy, szary papier pakowy lub wytłoczki do jajek.`,
+        key: `Zapamiętaj hasło: „Wartość w dół”. Surowiec dalej pracuje zamiast trafić na wysypisko, ale traci swoje pierwotne, szlachetne właściwości.`
+      }
+    };
+
+    function setEcoMode(mode) {
+      const buttons = {
+        recycling: document.getElementById('eco-btn-rec'),
+        upcycling: document.getElementById('eco-btn-up'),
+        downcycling: document.getElementById('eco-btn-down')
+      };
+      Object.keys(buttons).forEach((k) => {
+        if (buttons[k]) buttons[k].classList.toggle('is-active', k === mode);
+      });
+      const out = document.getElementById('eco-output');
+      const item = ecoData[mode];
+      if (!out || !item) return;
+      out.innerHTML = `<span class="status-chip ${item.badge}">${item.title}</span><p style="margin-top: var(--space-sm);">${item.example}</p><p class="muted" style="margin-top: var(--space-xs);">${item.key}</p>`;
+    }
+
+    /* 10. Nie myl X z Y cards */
+    const comparePairs = [
+      {
+        cat: `base`,
+        title: `Transfer dóbr vs Łańcuch dostaw`,
+        leftName: `Transfer dóbr`,
+        leftDesc: `Samo fizyczne przewiezienie paczki z A do B (np. kurier wiezie rower).`,
+        rightName: `Łańcuch dostaw`,
+        rightDesc: `Cała sieć niezależnych firm (huta, fabryka, InPost, Allegro) działająca wspólnie dla klienta.`,
+        trap: `Pułapka: nazywanie firmy transportowej „łańcuchem dostaw”. Transport to tylko mięśnie; łańcuch dostaw to cały organizm z planowaniem i współpracą.`
+      },
+      {
+        cat: `base`,
+        title: `Make or Buy vs Zaopatrzenie`,
+        leftName: `Make or Buy`,
+        leftDesc: `Strategiczna decyzja zarządu: czy robimy część sami (insourcing), czy kupujemy od obcych (outsourcing).`,
+        rightName: `Zaopatrzenie`,
+        rightDesc: `Operacyjne wykonanie po decyzji „Buy”: szukanie dostawcy, negocjacje, kontrola jakości i zamówienia.`,
+        trap: `Pułapka: mylenie wyboru „kto to wyprodukuje” z samym procesem kupowania i podpisywania umów z dostawcą.`
+      },
+      {
+        cat: `base`,
+        title: `Terminowość vs Rytmiczność`,
+        leftName: `Terminowość`,
+        leftDesc: `Czy dostawa przyjechała punktualnie w umówiony dzień i godzinę (np. w ten piątek o 8:00).`,
+        rightName: `Rytmiczność`,
+        leftAlso: ``,
+        rightDesc: `Czy dostawca jest w stanie regularnie, w stałych odstępach czasu (np. co tydzień) dowozić ustaloną porcję.`,
+        trap: `Pułapka: dostawca może być terminowy przy jednym pilnym kursie, ale brakuje mu mocy przerobowych na rytmiczne dostawy co tydzień.`
+      },
+      {
+        cat: `stock`,
+        title: `Analiza ABC vs Analiza XYZ`,
+        leftName: `ABC (Statyczna)`,
+        leftDesc: `Dzieli towary według wartości obrotu (zasada Pareto: grupa A daje najwięcej pieniędzy).`,
+        rightName: `XYZ (Dynamiczna)`,
+        rightDesc: `Dzieli towary według regularności popytu w czasie (X równo, Y sezonowo, Z skokowo).`,
+        trap: `Pułapka: myślenie, że produkt z grupy C (tania śrubka) zawsze jest nieistotny albo że drogi produkt A zawsze sprzedaje się równo.`
+      },
+      {
+        cat: `stock`,
+        title: `Zapas cykliczny vs Bezpieczeństwa`,
+        leftName: `Zapas cykliczny`,
+        leftDesc: `Normalna ilość towaru zużywana pomiędzy jedną a drugą planowaną dostawą.`,
+        rightName: `Zapas bezpieczeństwa`,
+        rightDesc: `Poduszka na typowe niespodzianki (lekki skok popytu lub krótkie opóźnienie dostawy).`,
+        trap: `Pułapka: mieszanie zapasu bezpieczeństwa (na codzienne wahania) z zapasem asekuracyjnym (na rzadkie, wielkie kataklizmy).`
+      },
+      {
+        cat: `stock`,
+        title: `System Push vs System Pull`,
+        leftName: `Push (Pchanie)`,
+        leftDesc: `Produkujemy według prognoz i wypychamy gotowe rowery do magazynów z nadzieją, że się sprzedadzą.`,
+        rightName: `Pull (Ssanie: Kanban / JIT)`,
+        rightDesc: `Dopiero realne zamówienie z dołu uruchamia produkcję i dostawę małej partii dokładnie na czas.`,
+        trap: `Pułapka: w systemie Push magazyny puchną od niesprzedanych serii; w Pull głównym sygnałem jest realny popyt (np. karta Kanban).`
+      },
+      {
+        cat: `dist`,
+        title: `Magazyn klasyczny vs Cross-docking`,
+        leftName: `Magazyn klasyczny`,
+        leftDesc: `Towar wjeżdża na regał, leży tam i czeka na przyszłe zamówienia klientów.`,
+        rightName: `Cross-docking`,
+        rightDesc: `Towar przejeżdża przez sortownię prosto z ciężarówki przywożącej do auta wywożącego w kilka godzin.`,
+        trap: `Pułapka: traktowanie hali cross-dockingowej jak miejsca do przechowywania zapasów. Tam w ogóle nie ma regałów składowych.`
+      },
+      {
+        cat: `dist`,
+        title: `Dystrybucja intensywna vs wyłączna`,
+        leftName: `Intensywna (np. Żabka)`,
+        leftDesc: `Towar ma być dosłownie wszędzie, na każdym rogu (dętki, napoje, przekąski).`,
+        rightName: `Wyłączna (Butik Pro)`,
+        rightDesc: `Jeden wybrany salon na miasto albo region dla produktów luksusowych i specjalistycznych.`,
+        trap: `Pułapka: zapominanie o środku, czyli dystrybucji selektywnej (wybrane dobre sklepy i zaufani partnerzy na Allegro).`
+      },
+      {
+        cat: `dist`,
+        title: `Recykling vs Upcycling vs Downcycling`,
+        leftName: `Upcycling (w górę)`,
+        leftDesc: `Ze starej opony lub dętki powstaje modna torba o wyższej wartości niż oryginał.`,
+        rightName: `Downcycling (w dół)`,
+        rightDesc: `Stara opona zmielona na granulat pod plac zabaw, a recykling to przetopienie ramy w nowy metal tej samej klasy.`,
+        trap: `Pułapka: wrzucanie wszystkiego do jednego worka „recykling”. Przy przeróbce w dół surowiec traci pierwotną jakość.`
+      }
+    ];
+
+    let activePairFilter = 'all';
+
+    function filterPairs(cat) {
+      activePairFilter = cat;
+      const filterBtns = {
+        all: document.getElementById('filter-all'),
+        base: document.getElementById('filter-base'),
+        stock: document.getElementById('filter-stock'),
+        dist: document.getElementById('filter-dist')
+      };
+      Object.keys(filterBtns).forEach((k) => {
+        if (filterBtns[k]) filterBtns[k].classList.toggle('is-active', k === cat);
+      });
+      renderCompareCards();
+    }
+
+    function toggleTrap(idx) {
+      const trap = document.getElementById(`trap-${idx}`);
+      const btn = document.getElementById(`trap-btn-${idx}`);
+      if (!trap || !btn) return;
+      const isOpen = trap.classList.toggle('is-open');
+      btn.textContent = isOpen ? `Ukryj pułapkę` : `Pokaż najczęstszą pułapkę`;
+    }
+
+    function renderCompareCards() {
+      const grid = document.getElementById('compare-grid');
+      if (!grid) return;
+      const items = comparePairs
+        .map((p, idx) => ({ ...p, idx }))
+        .filter((p) => activePairFilter === 'all' || p.cat === activePairFilter);
+
+      grid.innerHTML = items.map((p) => `
+        <div class="compare-card-wrap">
+          <article class="compare-card">
+            <div class="compare-pair">
+              <h3>${p.title}</h3>
+              <div class="compare-cols">
+                <div class="compare-side">
+                  <span class="compare-side-title">${p.leftName}</span>
+                  <span style="font-size:0.9rem;">${p.leftDesc}</span>
+                </div>
+                <div class="compare-side">
+                  <span class="compare-side-title" style="color:var(--tertiary);">${p.rightName}</span>
+                  <span style="font-size:0.9rem;">${p.rightDesc}</span>
+                </div>
+              </div>
+              <div class="compare-trap" id="trap-${p.idx}">${p.trap}</div>
+            </div>
+            <button type="button" class="btn" id="trap-btn-${p.idx}" onclick="toggleTrap(${p.idx})">Pokaż najczęstszą pułapkę</button>
+          </article>
+        </div>
+      `).join('');
+    }
+
+    /* 11. Mini Quiz */
+    const quizData = [
+      {
+        q: `1. Fabryka rowerów decyduje, że lakieruje ramy u siebie, ale gotowe przerzutki zamawia z zewnątrz. Jak nazywa się ten wybór?`,
+        options: [`Cross-docking`, `Decyzja Make or Buy (insourcing i outsourcing)`, `System Push`],
+        correct: 1,
+        why: `Dokładnie! Wybór między własną produkcją (Make / insourcing) a zakupem z rynku (Buy / outsourcing) to decyzja Make or Buy.`
+      },
+      {
+        q: `2. Towar przyjeżdża z fabryki pod rampę sortowni InPost i bez odkładania na regał wyjeżdża po 2 godzinach busem do Gdańska. Co to jest?`,
+        options: [`Cross-docking`, `Zapas bezpieczeństwa`, `Dystrybucja wyłączna`],
+        correct: 0,
+        why: `Brawo! Brak składowania i bezpośrednie przejście z rampy przyjęcia na rampę wydania to klasyczny cross-docking.`
+      },
+      {
+        q: `3. Śrubki M5 kosztują grosze, ale są potrzebne codziennie w równej liczbie (klasa CX). Jak nimi zarządzać?`,
+        options: [`Sprowadzać na indywidualne zamówienie po jednej sztuce`, `Kupować w większej partii raz na czas i nie tracić czasu na codzienne liczenie`, `Wprowadzić dystrybucję wyłączną`],
+        correct: 1,
+        why: `Słusznie! Tania drobnica o stałym popycie (CX) nie powinna zajmować uwagi menedżera każdego dnia.`
+      },
+      {
+        q: `4. Która strategia pasuje do zimnych napojów w każdej Żabce albo uniwersalnych dętek na stacjach benzynowych?`,
+        options: [`Dystrybucja intensywna`, `Dystrybucja wyłączna`, `Planowanie wsteczne MRP`],
+        correct: 0,
+        why: `Tak! Dystrybucja intensywna stawia towar wszędzie tam, gdzie klient może go potrzebować od ręki.`
+      },
+      {
+        q: `5. Ze zużytej opony rowerowej rzemieślnik robi designerski, drogi pasek do spodni. Jaki to rodzaj odzysku?`,
+        options: [`Downcycling`, `Upcycling`, `Recykling na tym samym poziomie`],
+        correct: 1,
+        why: `Idealnie! Podniesienie wartości produktu ze zużytego odpadu to upcycling.`
+      }
+    ];
+
+    const quizAnswers = new Array(quizData.length).fill(null);
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scoreChip = document.getElementById('quiz-score-chip');
+      if (!container) return;
+
+      let score = 0;
+      for (let i = 0; i < quizData.length; i++) {
+        if (quizAnswers[i] === quizData[i].correct) score++;
+      }
+      if (scoreChip) scoreChip.textContent = `Wynik: ${score} / ${quizData.length}`;
+
+      container.innerHTML = quizData.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const optsHtml = item.options.map((optText, oIdx) => {
+          let extraClass = '';
+          if (chosen !== null) {
+            if (oIdx === item.correct) extraClass = 'is-correct';
+            else if (oIdx === chosen) extraClass = 'is-wrong';
+          }
+          return `<button type="button" class="btn quiz-option ${extraClass}" ${chosen !== null ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+        }).join('');
+
+        const feedback = chosen !== null
+          ? `<p class="muted" style="margin-top: var(--space-xs); font-size:0.92rem; color:${chosen === item.correct ? 'var(--tertiary)' : 'var(--error)'};">${chosen === item.correct ? item.why : `Nie tym razem. ${item.why}`}</p>`
+          : ``;
+
+        return `
+          <div class="well" style="display:grid; gap:var(--space-sm);">
+            <strong>${item.q}</strong>
+            <div style="display:grid; gap:var(--space-xs);">${optsHtml}</div>
+            ${feedback}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Initial boot */
+    render7W();
+    renderMrpTree();
+    setFlowMode('push');
+    selectMatrix('AX');
+    renderSafetyChart();
+    setDockMode('cross');
+    setDistMode('intensive');
+    setEcoMode('recycling');
+    renderCompareCards();
+    renderQuiz();
+    updateScrollProgress();
+  </script>
+</body>
+</html>
