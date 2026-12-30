@@ -33,6 +33,7 @@ describe("sympyVerifier", () => {
           id: "p1",
           difficulty: 1,
           statementMd: "Oblicz pochodną $x^2$.",
+          formulasMd: [],
           hints: [],
           solutionStepsMd: ["$\\frac{d}{dx} x^2 = 2x$"],
           answerMd: "$2x$",

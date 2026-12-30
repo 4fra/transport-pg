@@ -1,0 +1,153 @@
+---
+import { renderRichText } from "../lib/katex.js";
+
+export interface RawArenaProblem {
+  pid: string;
+  moduleSlug: string;
+  moduleTitle: string;
+  difficulty: 1 | 2 | 3;
+  statementMd: string;
+  formulasMd: string[];
+  strategyPrompt?: {
+    options: string[];
+    correctIndex: number;
+    why: string;
+  };
+  hints: string[];
+  solutionStepsMd: string[];
+  answerMd: string;
+}
+
+interface ModuleRow {
+  slug: string;
+  title: string;
+  order: number;
+  tier: string;
+  href: string;
+  reportHref?: string;
+  pCount: number;
+}
+
+interface Props {
+  subjectKey: string;
+  subjectTitle: string;
+  deadlineLabel?: string;
+  deadlineBadge?: string;
+  problems: RawArenaProblem[];
+  modules: ModuleRow[];
+}
+
+const { subjectKey, subjectTitle, deadlineLabel, deadlineBadge, problems, modules } = Astro.props;
+const rendered = problems.map((p) => ({
+  pid: p.pid,
+  moduleSlug: p.moduleSlug,
+  moduleTitle: p.moduleTitle,
+  difficulty: p.difficulty,
+  statementHtml: renderRichText(p.statementMd),
+  formulasHtml: p.formulasMd.map((f) => renderRichText(f)),
+  strategy: p.strategyPrompt
+    ? {
+        optionsHtml: p.strategyPrompt.options.map((o) => renderRichText(o)),
+        correctIndex: p.strategyPrompt.correctIndex,
+        whyHtml: renderRichText(p.strategyPrompt.why),
+      }
+    : null,
+  hintsHtml: p.hints.map((h) => renderRichText(h)),
+  stepsHtml: p.solutionStepsMd.map((s) => renderRichText(s)),
+  answerHtml: renderRichText(p.answerMd),
+}));
+---
+<section class="card" id="arena-root" data-subject-key={subjectKey} data-problems={JSON.stringify(rendered)}>
+  <div class="section-head" style="gap:10px;align-items:flex-start;">
+    <div>
+      <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h1>
+      {deadlineLabel && (
+        <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          {deadlineBadge && <span class={`badge badge-${deadlineBadge.toLowerCase()}`}>{deadlineBadge}</span>}
+          <span class="row-meta mono">{deadlineLabel}</span>
+        </div>
+      )}
+    </div>
+    <button class="btn small" type="button" id="arena-sound-btn">Dźwięk: WŁ</button>
+  </div>
+
+  <div id="arena-dashboard">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0;">
+      <div style="padding:10px;border:1px solid var(--line);background:var(--soft);">
+        <div class="row-meta mono">OPANOWANE</div>
+        <strong class="mono" id="arena-mastered" style="font-size:1.15rem;">0 / {rendered.length}</strong>
+        <div style="height:5px;background:var(--bg);border:1px solid var(--line-strong);margin-top:5px;">
+          <div id="arena-mastered-bar" style="height:100%;width:0%;background:var(--ok);transition:width 220ms ease;"></div>
+        </div>
+      </div>
+      <div style="padding:10px;border:1px solid var(--line);background:var(--soft);">
+        <div class="row-meta mono">OSTATNIE 7 DNI</div>
+        <strong class="mono" id="arena-active7" style="font-size:1.15rem;">0 / 7 dni</strong>
+        <div class="row-meta" style="margin-top:3px;">Bez resetu za gorszy dzień</div>
+      </div>
+      <div style="padding:10px;border:1px solid var(--line);background:var(--soft);">
+        <div class="row-meta mono">DZISIEJSZY ZESTAW</div>
+        <strong class="mono" id="arena-today" style="font-size:1.15rem;">0 / 3</strong>
+        <div class="row-meta" style="margin-top:3px;">Rozgrzewka + Standard + Boss</div>
+      </div>
+    </div>
+
+    <div style="padding:12px;border:1px solid var(--line-strong);background:var(--soft);margin-bottom:14px;">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2>Dzisiejszy zestaw (3 zadania)</h2>
+        <span class="row-meta mono" id="arena-daily-date"></span>
+      </div>
+      <div id="arena-daily-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn primary" type="button" id="arena-start-daily">Start zestawu dnia →</button>
+        <button class="btn" type="button" id="arena-random-warmup">Szybka rozgrzewka (90s)</button>
+        <button class="btn" type="button" id="arena-retry-failed" hidden>Tylko błędne (0)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="arena-session" hidden style="border-top:1px solid var(--line);padding-top:14px;margin-top:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge mono" id="as-diff">ROZGRZEWKA</span>
+        <span class="row-meta mono" id="as-module"></span>
+        <span class="mono" id="as-pos" style="font-size:0.86rem;font-weight:700;">1 / 3</span>
+      </div>
+      <button class="btn small" type="button" id="as-quit">Wróć do Areny</button>
+    </div>
+    <div id="as-body"></div>
+  </div>
+
+  <div id="arena-modules" style="margin-top:8px;">
+    <div class="section-head" style="margin-bottom:6px;">
+      <h2>Zbiór zadań według działu</h2>
+    </div>
+    <ul class="row-list" id="arena-mod-list">
+      {modules.map((mod) => (
+        <li data-amod-slug={mod.slug}>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <a href={mod.href} style="text-decoration:none;"><strong>{mod.order}. {mod.title}</strong></a>
+              <span class={`badge badge-tier-${mod.tier.toLowerCase()}`}>TIER {mod.tier}</span>
+              <span class="badge mono" data-amod-stat>0 / {mod.pCount}</span>
+            </div>
+            <div style="height:4px;max-width:220px;background:var(--bg);border:1px solid var(--line);margin-top:5px;">
+              <div data-amod-bar style="height:100%;width:0%;background:var(--ok);"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn small primary" type="button" data-arena-mod={mod.slug}>Rozwiązuj</button>
+            <a class="btn small" href={mod.href}>Ściąga</a>
+            {mod.reportHref && <a class="btn small" href={mod.reportHref}>Wizualizacja ↗</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { mountProblemArena } from "../lib/arenaClient.js";
+  const el = document.getElementById("arena-root");
+  if (el) mountProblemArena(el);
+</script>

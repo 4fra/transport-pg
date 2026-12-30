@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import {
+  computeArenaStats,
+  countActiveLast7Days,
+  emptyArenaState,
+  pickDailySet,
+  recordArenaAttempt,
+  type ArenaProblemRef,
+} from "./arenaEngine.js";
+
+const SAMPLE: ArenaProblemRef[] = [
+  { pid: "m1-1", moduleSlug: "m1", difficulty: 1 },
+  { pid: "m1-2", moduleSlug: "m1", difficulty: 2 },
+  { pid: "m1-3", moduleSlug: "m1", difficulty: 3 },
+  { pid: "m2-1", moduleSlug: "m2", difficulty: 1 },
+  { pid: "m2-2", moduleSlug: "m2", difficulty: 2 },
+  { pid: "m2-3", moduleSlug: "m2", difficulty: 3 },
+  { pid: "m3-1", moduleSlug: "m3", difficulty: 1 },
+  { pid: "m3-2", moduleSlug: "m3", difficulty: 2 },
+  { pid: "m3-3", moduleSlug: "m3", difficulty: 3 },
+];
+
+describe("arenaEngine (zero-shame cumulative mastery + daily set)", () => {
+  it("picks 3 interleaved problems (1 warmup, 1 standard, 1 boss) across distinct modules", () => {
+    const daily = pickDailySet(SAMPLE, emptyArenaState(), "2026-12-30");
+    expect(daily.length).toBe(3);
+    expect(daily.map((p) => p.difficulty)).toEqual([1, 2, 3]);
+    expect(new Set(daily.map((p) => p.moduleSlug)).size).toBe(3);
+    // Deterministic for the same day
+    expect(pickDailySet(SAMPLE, emptyArenaState(), "2026-12-30").map((p) => p.pid)).toEqual(
+      daily.map((p) => p.pid),
+    );
+  });
+
+  it("tracks cumulative mastery and rolling 7-day consistency without resetting after missed days", () => {
+    let s = emptyArenaState();
+    s = recordArenaAttempt(s, "m1-1", "solo", "2026-12-26");
+    s = recordArenaAttempt(s, "m2-2", "hint", "2026-12-28");
+    s = recordArenaAttempt(s, "m3-3", "fail", "2026-12-30");
+    s = recordArenaAttempt(s, "m1-2", "solo", "2026-12-30");
+
+    // 3 distinct active days within last 7 (26, 28, 30) despite skipped 27 and 29
+    expect(countActiveLast7Days(s, "2026-12-30")).toBe(3);
+    const st = computeArenaStats(SAMPLE, s, "2026-12-30");
+    expect(st.mastered).toBe(2);
+    expect(st.failedCount).toBe(1);
+    expect(st.todayCount).toBe(1);
+    expect(st.active7).toBe(3);
+    // Previously mastered stays mastered if re-done with hint later
+    const afterHint = recordArenaAttempt(s, "m1-1", "hint", "2026-12-30");
+    expect(afterHint.records["m1-1"]?.status).toBe("mastered");
+  });
+});

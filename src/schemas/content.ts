@@ -79,10 +79,18 @@ export const catalogSchema = z.object({
   essentials: z.array(hubLinkSchema).default([]),
 });
 
+export const strategyPromptSchema = z.object({
+  options: z.array(z.string().min(1)).min(2).max(4),
+  correctIndex: z.number().int().nonnegative(),
+  why: z.string().min(1),
+});
+
 export const problemItemSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   statementMd: z.string().min(1),
+  formulasMd: z.array(z.string().min(1)).default([]),
+  strategyPrompt: strategyPromptSchema.optional(),
   hints: z.array(z.string().min(1)).default([]),
   solutionStepsMd: z.array(z.string().min(1)).min(1),
   answerMd: z.string().min(1),
