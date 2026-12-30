@@ -61,20 +61,20 @@ const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).l
   </div>
 
   <div id="arena-dashboard">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0;">
-      <div style="padding:10px;border:1px solid var(--line);background:var(--soft);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 18px;margin:12px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+      <div>
         <div class="row-meta mono">OPANOWANE</div>
         <strong class="mono" id="arena-mastered" style="font-size:1.15rem;">0 / {problemRefs.length}</strong>
-        <div style="height:5px;background:var(--bg);border:1px solid var(--line-strong);margin-top:5px;">
+        <div style="height:5px;background:var(--soft);border:1px solid var(--line-strong);margin-top:5px;">
           <div id="arena-mastered-bar" style="height:100%;width:0%;background:var(--ok);transition:width 220ms ease;"></div>
         </div>
       </div>
-      <div style="padding:10px;border:1px solid var(--line);background:var(--soft);">
+      <div>
         <div class="row-meta mono">OSTATNIE 7 DNI</div>
         <strong class="mono" id="arena-active7" style="font-size:1.15rem;">0 / 7 dni</strong>
         <div class="row-meta" style="margin-top:3px;">Bez resetu za gorszy dzień</div>
       </div>
-      <div style="padding:10px;border:1px solid var(--line);background:var(--soft);">
+      <div>
         <div class="row-meta mono">DZIŚ ZROBIONE</div>
         <strong class="mono" id="arena-today" style="font-size:1.15rem;">0 zad.</strong>
         <div class="row-meta" style="margin-top:3px;">Cel dnia: 3 do 5 zadań</div>
