@@ -34,12 +34,16 @@ export function todayWarsaw(): string {
   }).format(new Date());
 }
 
-export function readArenaState(key: string): ArenaState {
+export function readArenaState(key: string, defaultMuted: string[] = []): ArenaState {
+  const fallback = (): ArenaState => ({ ...emptyArenaState(), mutedModules: [...defaultMuted] });
   try {
     const raw = localStorage.getItem(key);
-    return raw ? { ...emptyArenaState(), ...(JSON.parse(raw) as Partial<ArenaState>) } : emptyArenaState();
+    if (!raw) return fallback();
+    const parsed = JSON.parse(raw) as Partial<ArenaState>;
+    const mutedModules = Array.isArray(parsed.mutedModules) ? parsed.mutedModules : [...defaultMuted];
+    return { ...emptyArenaState(), ...parsed, mutedModules };
   } catch {
-    return emptyArenaState();
+    return fallback();
   }
 }
 

@@ -4,7 +4,9 @@ import { renderArenaProblem } from "./_arenaSession.js";
 
 export function mountProblemArena(root: HTMLElement): void {
   const problems = JSON.parse(root.dataset.problems || "[]") as ClientProblem[];
+  const defaultMuted = JSON.parse(root.dataset.defaultMuted || "[]") as string[];
   const storageKey = `tpg:arena:${root.dataset.subjectKey || "s1/default"}`;
+  const readState = () => readArenaState(storageKey, defaultMuted);
   const today = todayWarsaw();
   const audio = createArenaTone();
 
@@ -38,7 +40,7 @@ export function mountProblemArena(root: HTMLElement): void {
     st === "mastered" ? "✓ OPANOWANE" : st === "learning" ? "◐ Z PODPOWIEDZIĄ" : st === "failed" ? "✗ DO POPRAWY" : "NOWE";
 
   function renderDashboard(): void {
-    const state = readArenaState(storageKey);
+    const state = readState();
     const st = computeArenaStats(problems, state, today);
     const setText = (id: string, txt: string) => { const el = byId(id); if (el) el.textContent = txt; };
     setText("arena-mastered", `${st.mastered} / ${st.total}`);
@@ -87,7 +89,7 @@ export function mountProblemArena(root: HTMLElement): void {
     const listEl = byId("ap-list");
     const titleEl = byId("ap-title");
     if (!pool.length || !listEl || !picker) return;
-    const state = readArenaState(storageKey);
+    const state = readState();
     if (titleEl) titleEl.textContent = `${pool[0]!.moduleTitle} (${pool.length} zadań)`;
     listEl.innerHTML = pool
       .map((p, i) => `<button class="btn" type="button" data-pick-idx="${i}" style="justify-content:space-between;width:100%;min-height:44px;gap:8px;"><span><span class="badge ${DIFF_CLASS[p.difficulty]} mono">${DIFF_LABEL[p.difficulty]}</span> <span style="margin-left:6px;">Zadanie ${i + 1}</span></span><span class="row-meta mono">${statusTag(state.records[p.pid]?.status)}</span></button>`)
@@ -139,7 +141,7 @@ export function mountProblemArena(root: HTMLElement): void {
     else showHome();
   });
   byId("ap-close")?.addEventListener("click", showHome);
-  byId("arena-start-daily")?.addEventListener("click", () => startQueue(pickDailySet(problems, readArenaState(storageKey), today, { count: genCount, salt }), 0));
+  byId("arena-start-daily")?.addEventListener("click", () => startQueue(pickDailySet(problems, readState(), today, { count: genCount, salt }), 0));
   byId("arena-reroll")?.addEventListener("click", () => { salt += 1; renderDashboard(); });
   for (const cb of countBtns) {
     cb.addEventListener("click", () => { genCount = Number(cb.dataset.genCount) === 5 ? 5 : 3; renderDashboard(); });
@@ -147,7 +149,7 @@ export function mountProblemArena(root: HTMLElement): void {
   for (const chip of scopeChips) {
     chip.addEventListener("click", () => {
       const slug = chip.dataset.scopeMod || "";
-      const state = readArenaState(storageKey);
+      const state = readState();
       const next = new Set(state.mutedModules ?? []);
       if (next.has(slug)) next.delete(slug);
       else if (allModSlugs.length - next.size > 1) next.add(slug);
@@ -156,12 +158,12 @@ export function mountProblemArena(root: HTMLElement): void {
     });
   }
   byId("arena-scope-all")?.addEventListener("click", () => {
-    const state = readArenaState(storageKey);
+    const state = readState();
     saveArenaState(storageKey, { ...state, mutedModules: [] });
     renderDashboard();
   });
   retryBtn?.addEventListener("click", () => {
-    const state = readArenaState(storageKey);
+    const state = readState();
     const failed = problems.filter((p) => state.records[p.pid]?.status === "failed");
     if (failed.length) { returnToPickerSlug = null; startQueue(failed, 0); }
   });

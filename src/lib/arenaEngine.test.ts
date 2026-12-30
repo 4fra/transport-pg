@@ -67,5 +67,11 @@ describe("arenaEngine (zero-shame cumulative mastery + daily set)", () => {
 
     const reroll = pickDailySet(SAMPLE, emptyArenaState(), "2026-12-30", { count: 3, salt: 7 });
     expect(reroll.length).toBe(3);
+
+    // Preserves mutedModules (including explicit empty array) across attempts
+    const afterMutedAttempt = recordArenaAttempt(muted, "m2-1", "solo", "2026-12-30");
+    expect(afterMutedAttempt.mutedModules).toEqual(["m1"]);
+    const afterUnmutedAttempt = recordArenaAttempt({ ...emptyArenaState(), mutedModules: [] }, "m1-1", "solo", "2026-12-30");
+    expect(afterUnmutedAttempt.mutedModules).toEqual([]);
   });
 });

@@ -52,8 +52,11 @@ const rendered = problems.map((p) => ({
   stepsHtml: p.solutionStepsMd.map((s) => renderRichText(s)),
   answerHtml: renderRichText(p.answerMd),
 }));
+const defaultMuted = subjectKey === "s1/matematyka" ? ["macierze-i-uklady"] : [];
+const defaultMutedSet = new Set(defaultMuted);
+const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).length;
 ---
-<section class="card" id="arena-root" data-mode={mode} data-subject-key={subjectKey} data-problems={JSON.stringify(rendered)}>
+<section class="card" id="arena-root" data-mode={mode} data-subject-key={subjectKey} data-default-muted={JSON.stringify(defaultMuted)} data-problems={JSON.stringify(rendered)}>
   <div class="section-head" style="gap:10px;align-items:flex-start;">
     <div>
       <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">
@@ -103,11 +106,11 @@ const rendered = problems.map((p) => ({
       <div style="padding:12px;border:1px solid var(--line-strong);background:var(--soft);margin-bottom:14px;">
         <div class="section-head" style="margin-bottom:8px;">
           <h2>1. Zaznacz działy</h2>
-          <span class="row-meta mono" id="arena-scope-summary">{modules.length}/{modules.length}</span>
+          <span class="row-meta mono" id="arena-scope-summary">{initialActiveCount}/{modules.length}</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="arena-scope-chips">
           {modules.map((mod) => (
-            <button class="btn small active" type="button" data-scope-mod={mod.slug}>{mod.order}. {mod.title.split(",")[0]}</button>
+            <button class={`btn small${defaultMutedSet.has(mod.slug) ? "" : " active"}`} type="button" data-scope-mod={mod.slug}>{mod.order}. {mod.title.split(",")[0]}</button>
           ))}
           <button class="btn small" type="button" id="arena-scope-all">Wszystkie</button>
         </div>

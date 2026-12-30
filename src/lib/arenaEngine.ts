@@ -71,6 +71,7 @@ export function recordArenaAttempt(
     },
     activeDates,
     dailyDone: { ...state.dailyDone, [dateStr]: todayList },
+    ...(state.mutedModules !== undefined ? { mutedModules: state.mutedModules } : {}),
   };
 }
 
