@@ -67,3 +67,20 @@ export function renderRichText(input: string): string {
 
   return blocks.join("").replace(/\n/g, "<br>");
 }
+
+const RAW_LATEX_RE =
+  /\\(?:frac|sqrt|left|right|vec|text|Delta|alpha|beta|gamma|omega|varphi|lambda|mu|pi|sin|cos|tan|cdot|pm|le|ge|neq|approx|infty|sum|lim)|_\{|\^\{/;
+
+export function renderTableCell(cell: string, isFormulaCol: boolean): string {
+  const trimmed = cell.trim();
+  if (!trimmed) return "";
+  if (trimmed.includes("$")) return renderRichText(trimmed);
+  if (isFormulaCol && RAW_LATEX_RE.test(trimmed)) {
+    return katex.renderToString(trimmed, {
+      displayMode: false,
+      throwOnError: false,
+      strict: false,
+    });
+  }
+  return renderRichText(trimmed);
+}

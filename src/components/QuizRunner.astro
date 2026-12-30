@@ -4,9 +4,11 @@ import { renderRichText } from "../lib/katex.js";
 
 interface Props {
   quiz: Quiz;
+  storageKey?: string;
 }
 
-const { quiz } = Astro.props;
+const { quiz, storageKey } = Astro.props;
+const persistKey = storageKey ?? quiz.topic;
 const rendered = quiz.questions.map((q) => ({
   id: q.id,
   promptHtml: renderRichText(q.prompt),
@@ -15,12 +17,16 @@ const rendered = quiz.questions.map((q) => ({
   explanationHtml: renderRichText(q.explanation),
 }));
 ---
-<div class="card" id="quiz-runner" data-quiz={JSON.stringify(rendered)}>
+<div class="card" id="quiz-runner" data-quiz={JSON.stringify(rendered)} data-key={persistKey}>
   <div class="section-head">
     <h3 style="margin:0;">{quiz.title}</h3>
-    <span class="badge mono" id="quiz-score">0 / {rendered.length}</span>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <span class="badge mono" id="quiz-best" hidden></span>
+      <span class="badge mono" id="quiz-score">0 / {rendered.length}</span>
+    </div>
   </div>
   <div id="quiz-body"></div>
+  <p class="row-meta mono" style="margin:10px 0 0;">Skróty: 1–4 wybór odpowiedzi · Enter następne pytanie</p>
 </div>
 
 <script is:inline>
@@ -28,42 +34,92 @@ const rendered = quiz.questions.map((q) => ({
     const root = document.getElementById("quiz-runner");
     const body = document.getElementById("quiz-body");
     const scoreEl = document.getElementById("quiz-score");
+    const bestEl = document.getElementById("quiz-best");
     if (!root || !body || !scoreEl) return;
-    const questions = JSON.parse(root.dataset.quiz || "[]");
+    const allQuestions = JSON.parse(root.dataset.quiz || "[]");
+    const key = root.dataset.key || "default";
+    const readBest = () => { try { return JSON.parse(localStorage.getItem("tpg:quizBest") || "{}"); } catch { return {}; } };
+    const saveBest = (v) => { try { localStorage.setItem("tpg:quizBest", JSON.stringify(v)); } catch {} };
+
+    let pool = [...allQuestions];
     let idx = 0;
     let score = 0;
+    let missed = [];
+    let answered = false;
+
+    function paintBest() {
+      if (!bestEl) return;
+      const b = readBest()[key];
+      if (typeof b === "number") {
+        bestEl.hidden = false;
+        bestEl.textContent = `Najlepszy: ${b} / ${allQuestions.length}`;
+      }
+    }
+
+    function pick(optIdx) {
+      if (answered || idx >= pool.length) return;
+      const btn = body.querySelector(`[data-opt="${optIdx}"]`);
+      if (!btn) return;
+      answered = true;
+      const q = pool[idx];
+      const ok = optIdx === q.correctIndex;
+      if (ok) score += 1;
+      else missed.push(q);
+      body.querySelectorAll("[data-opt]").forEach((b) => { b.disabled = true; });
+      const fb = document.getElementById("quiz-feedback");
+      if (fb) {
+        fb.innerHTML = `<div style="padding:10px;border:1px solid ${ok ? "var(--ok)" : "var(--danger)"};margin-bottom:10px;"><strong>${ok ? "Dobrze ✓" : "Nie tym razem ✗"}</strong><div style="margin-top:4px;">${q.explanationHtml}</div></div><button class="btn primary" id="q-next" type="button">${idx + 1 < pool.length ? "Następne pytanie →" : "Zobacz wynik →"}</button>`;
+        document.getElementById("q-next")?.addEventListener("click", () => { idx += 1; render(); });
+      }
+      scoreEl.textContent = `${score} / ${pool.length}`;
+    }
 
     function render() {
-      scoreEl.textContent = `${score} / ${questions.length}`;
-      if (idx >= questions.length) {
-        body.innerHTML = `<p><strong>Wynik końcowy: ${score} / ${questions.length}</strong></p><button class="btn primary" id="q-restart" type="button">Powtórz quiz</button>`;
-        document.getElementById("q-restart")?.addEventListener("click", () => { idx = 0; score = 0; render(); });
+      answered = false;
+      paintBest();
+      scoreEl.textContent = `${score} / ${pool.length}`;
+      if (idx >= pool.length) {
+        if (pool.length === allQuestions.length) {
+          const map = readBest();
+          if (typeof map[key] !== "number" || score > map[key]) {
+            map[key] = score;
+            saveBest(map);
+          }
+          paintBest();
+        }
+        const retryMissed = missed.length > 0
+          ? `<button class="btn primary" id="q-retry-missed" type="button">Powtórz tylko błędne (${missed.length})</button>`
+          : "";
+        body.innerHTML = `<p><strong>Wynik końcowy: ${score} / ${pool.length}</strong></p><div style="display:flex;gap:8px;flex-wrap:wrap;">${retryMissed}<button class="btn" id="q-restart" type="button">Powtórz cały quiz</button></div>`;
+        document.getElementById("q-restart")?.addEventListener("click", () => { pool = [...allQuestions]; idx = 0; score = 0; missed = []; render(); });
+        document.getElementById("q-retry-missed")?.addEventListener("click", () => { pool = [...missed]; idx = 0; score = 0; missed = []; render(); });
         return;
       }
-      const q = questions[idx];
+      const q = pool[idx];
       body.innerHTML = `
-        <p class="muted">Pytanie ${idx + 1} / ${questions.length}</p>
+        <p class="muted">Pytanie ${idx + 1} / ${pool.length}</p>
         <div style="margin-bottom:12px;font-weight:600;">${q.promptHtml}</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          ${q.optionsHtml.map((o, i) => `<button class="btn" style="justify-content:flex-start;text-align:left;" data-opt="${i}" type="button">${o}</button>`).join("")}
+          ${q.optionsHtml.map((o, i) => `<button class="btn" style="justify-content:flex-start;text-align:left;gap:8px;" data-opt="${i}" type="button"><span class="mono muted">[${i + 1}]</span><span>${o}</span></button>`).join("")}
         </div>
         <div id="quiz-feedback" style="margin-top:12px;"></div>
       `;
       body.querySelectorAll("[data-opt]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const picked = Number(btn.dataset.opt);
-          const ok = picked === q.correctIndex;
-          if (ok) score += 1;
-          body.querySelectorAll("[data-opt]").forEach((b) => { b.disabled = true; });
-          const fb = document.getElementById("quiz-feedback");
-          if (fb) {
-            fb.innerHTML = `<div style="padding:10px;border:1px solid ${ok ? "var(--ok)" : "var(--danger)"};margin-bottom:10px;"><strong>${ok ? "Dobrze ✓" : "Nie tym razem ✗"}</strong><div style="margin-top:4px;">${q.explanationHtml}</div></div><button class="btn primary" id="q-next" type="button">${idx + 1 < questions.length ? "Następne pytanie →" : "Zobacz wynik →"}</button>`;
-            document.getElementById("q-next")?.addEventListener("click", () => { idx += 1; render(); });
-          }
-          scoreEl.textContent = `${score} / ${questions.length}`;
-        });
+        btn.addEventListener("click", () => pick(Number(btn.dataset.opt)));
       });
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) return;
+      if (root.offsetParent === null) return;
+      if (["1", "2", "3", "4"].includes(e.key) && !answered) {
+        pick(Number(e.key) - 1);
+      } else if (e.key === "Enter" && answered) {
+        e.preventDefault();
+        document.getElementById("q-next")?.click();
+      }
+    });
+
     render();
   })();
 </script>

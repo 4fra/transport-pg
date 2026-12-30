@@ -95,7 +95,7 @@ const hasCheck = Boolean(quiz || flashcards);
 
   {hasCheck && (
     <section data-pane="check" hidden={Boolean(mod.cheatSheet || hasPractice)}>
-      {quiz && <QuizRunner quiz={quiz} />}
+      {quiz && <QuizRunner quiz={quiz} storageKey={doneKey} />}
       {flashcards && <FlashcardDeck deck={flashcards} />}
     </section>
   )}

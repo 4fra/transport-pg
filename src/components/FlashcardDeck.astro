@@ -24,41 +24,86 @@ const rendered = deck.cards.map((c) => ({
     style="width:100%;min-height:130px;padding:18px;border:1px solid var(--line-strong);background:var(--soft);color:var(--fg);font:inherit;text-align:left;cursor:pointer;"
   ></button>
 
-  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;">
+  <div id="fc-done" hidden style="padding:18px;border:1px solid var(--ok);background:var(--soft);text-align:center;">
+    <p style="margin:0 0 10px;"><strong>Wszystkie fiszki opanowane!</strong></p>
+    <button class="btn primary small" id="fc-reset" type="button">Resetuj talię</button>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;" id="fc-controls">
     <button class="btn small" id="fc-prev" type="button">← Poprzednia</button>
-    <button class="btn small" id="fc-flip" type="button">Odwróć (Spacja)</button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn small" id="fc-shuffle" type="button">Tasuj</button>
+      <button class="btn small" id="fc-flip" type="button">Odwróć</button>
+      <button class="btn small" id="fc-know" type="button">✓ Umiem (ukryj)</button>
+    </div>
     <button class="btn small primary" id="fc-next" type="button">Następna →</button>
   </div>
+  <p class="row-meta mono" style="margin:8px 0 0;">Spacja: obróć · ←/→: nawigacja · K: umiem</p>
 </div>
 
 <script is:inline>
   (() => {
     const root = document.getElementById("flashcard-deck");
     const cardBtn = document.getElementById("fc-card");
+    const doneBox = document.getElementById("fc-done");
+    const controls = document.getElementById("fc-controls");
     const counter = document.getElementById("fc-counter");
-    if (!root || !cardBtn || !counter) return;
-    const cards = JSON.parse(root.dataset.cards || "[]");
+    if (!root || !cardBtn || !counter || !doneBox || !controls) return;
+    const allCards = JSON.parse(root.dataset.cards || "[]");
+    let deck = [...allCards];
     let idx = 0;
     let showBack = false;
 
     function render() {
-      if (!cards.length) return;
-      counter.textContent = `${idx + 1} / ${cards.length}`;
-      const c = cards[idx];
+      const empty = deck.length === 0;
+      cardBtn.hidden = empty;
+      controls.style.display = empty ? "none" : "flex";
+      doneBox.hidden = !empty;
+      if (empty) {
+        counter.textContent = `0 / ${allCards.length}`;
+        return;
+      }
+      if (idx >= deck.length) idx = 0;
+      counter.textContent = `${idx + 1} / ${deck.length}`;
+      const c = deck[idx];
       cardBtn.innerHTML = `<div class="muted" style="margin-bottom:6px;">${showBack ? "ODPOWIEDŹ" : "PYTANIE"}</div><div>${showBack ? c.backHtml : c.frontHtml}</div>`;
     }
 
-    const flip = () => { showBack = !showBack; render(); };
-    const next = () => { idx = (idx + 1) % cards.length; showBack = false; render(); };
-    const prev = () => { idx = (idx - 1 + cards.length) % cards.length; showBack = false; render(); };
+    const flip = () => { if (!deck.length) return; showBack = !showBack; render(); };
+    const next = () => { if (!deck.length) return; idx = (idx + 1) % deck.length; showBack = false; render(); };
+    const prev = () => { if (!deck.length) return; idx = (idx - 1 + deck.length) % deck.length; showBack = false; render(); };
+    const markKnown = () => {
+      if (!deck.length) return;
+      deck.splice(idx, 1);
+      showBack = false;
+      render();
+    };
+    const shuffle = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      showBack = false;
+      render();
+    };
+    const reset = () => { deck = [...allCards]; idx = 0; showBack = false; render(); };
 
     cardBtn.addEventListener("click", flip);
     document.getElementById("fc-flip")?.addEventListener("click", flip);
     document.getElementById("fc-next")?.addEventListener("click", next);
     document.getElementById("fc-prev")?.addEventListener("click", prev);
+    document.getElementById("fc-know")?.addEventListener("click", markKnown);
+    document.getElementById("fc-shuffle")?.addEventListener("click", shuffle);
+    document.getElementById("fc-reset")?.addEventListener("click", reset);
+
     document.addEventListener("keydown", (e) => {
-      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName || "")) return;
-      if (e.key === " " && !root.hidden && root.offsetParent !== null) { e.preventDefault(); flip(); }
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) return;
+      if (root.offsetParent === null) return;
+      if (e.key === " ") { e.preventDefault(); flip(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+      else if (e.key.toLowerCase() === "k") { markKnown(); }
     });
     render();
   })();

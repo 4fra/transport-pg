@@ -1,4 +1,6 @@
 ---
+import { renderTableCell } from "../lib/katex.js";
+
 interface Props {
   rows: string[][];
   title?: string;
@@ -6,11 +8,24 @@ interface Props {
 
 const { rows, title = "Tabela porównawcza / wzory" } = Astro.props;
 const [header = [], ...body] = rows;
+const FORMULA_COL_RE = /wz[óo]r|r[óo]wnani|zale[żz]no[śs][ćc]/i;
+const formulaFlags = header.map((h) => FORMULA_COL_RE.test(h));
+const uid = `dt-${Math.random().toString(36).slice(2, 9)}`;
 ---
 {rows.length > 0 && (
-  <details class="fold">
+  <details class="fold" id={uid}>
     <summary>{title} ({body.length})</summary>
-    <div style="overflow-x:auto;margin-top:8px;">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 8px;">
+      <input
+        type="search"
+        data-dt-search
+        placeholder="Filtruj wiersze (np. Steiner, Taylor, EOQ)..."
+        aria-label="Filtruj wiersze tabeli"
+        style="flex:1;min-width:200px;padding:6px 8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--fg);font:inherit;font-size:0.86rem;"
+      />
+      <span class="row-meta mono" data-dt-count>Widoczne: {body.length} / {body.length}</span>
+    </div>
+    <div style="overflow-x:auto;">
       <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
         <thead>
           <tr>
@@ -19,11 +34,14 @@ const [header = [], ...body] = rows;
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody data-dt-body>
           {body.map((row) => (
-            <tr>
-              {row.map((cell) => (
-                <td style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;">{cell}</td>
+            <tr data-dt-row={row.join(" ").toLowerCase()}>
+              {row.map((cell, ci) => (
+                <td
+                  style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;"
+                  set:html={renderTableCell(cell, Boolean(formulaFlags[ci]))}
+                />
               ))}
             </tr>
           ))}
@@ -32,3 +50,23 @@ const [header = [], ...body] = rows;
     </div>
   </details>
 )}
+
+<script is:inline define:vars={{ uid }}>
+  (() => {
+    const root = document.getElementById(uid);
+    const input = root?.querySelector("[data-dt-search]");
+    const countEl = root?.querySelector("[data-dt-count]");
+    const trs = Array.from(root?.querySelectorAll("[data-dt-row]") || []);
+    if (!input || !countEl || !trs.length) return;
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const tr of trs) {
+        const hit = !q || (tr.dataset.dtRow || "").includes(q);
+        tr.hidden = !hit;
+        if (hit) shown += 1;
+      }
+      countEl.textContent = `Widoczne: ${shown} / ${trs.length}`;
+    });
+  })();
+</script>
