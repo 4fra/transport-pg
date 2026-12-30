@@ -40,7 +40,12 @@ const doneKey = `${semester.slug}/${subject.slug}/${mod.slug}`;
 const hasPractice = Boolean(problemSet);
 const hasQuiz = Boolean(quiz);
 const hasFlashcards = Boolean(flashcards);
-const hasCheck = hasQuiz || hasFlashcards;
+let stepNum = 0;
+const cheatNum = mod.cheatSheet ? ++stepNum : 0;
+const reportNum = mod.interactiveReportPath ? ++stepNum : 0;
+const practiceNum = hasPractice ? ++stepNum : 0;
+const quizNum = hasQuiz ? ++stepNum : 0;
+const flashNum = hasFlashcards ? ++stepNum : 0;
 ---
 <BaseLayout
   title={`${mod.title} — ${subject.title} | Transport PG`}
@@ -58,13 +63,13 @@ const hasCheck = hasQuiz || hasFlashcards;
   </div>
 
   <nav style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;" aria-label="Etapy nauki">
-    {mod.cheatSheet && <button class="btn small active" type="button" data-tab="cheat">1. Ściąga 90s</button>}
+    {mod.cheatSheet && <button class="btn small active" type="button" data-tab="cheat">{cheatNum}. Ściąga 90s</button>}
     {mod.interactiveReportPath && (
-      <a class="btn small" href={mod.interactiveReportPath}>2. Wizualizacja HTML ↗</a>
+      <a class="btn small" href={mod.interactiveReportPath}>{reportNum}. Wizualizacja ↗</a>
     )}
-    {hasPractice && <button class="btn small" type="button" data-tab="practice">3. Zadania ({problemSet!.problems.length})</button>}
-    {hasQuiz && <button class="btn small" type="button" data-tab="quiz">4. Quiz ({quiz!.questions.length})</button>}
-    {hasFlashcards && <button class="btn small" type="button" data-tab="flashcards">{hasQuiz ? "5" : "4"}. Fiszki ({flashcards!.cards.length})</button>}
+    {hasPractice && <button class="btn small" type="button" data-tab="practice">{practiceNum}. Zadania ({problemSet!.problems.length})</button>}
+    {hasQuiz && <button class="btn small" type="button" data-tab="quiz">{quizNum}. Quiz ({quiz!.questions.length})</button>}
+    {hasFlashcards && <button class="btn small" type="button" data-tab="flashcards">{flashNum}. Fiszki ({flashcards!.cards.length})</button>}
   </nav>
 
   {mod.cheatSheet && (

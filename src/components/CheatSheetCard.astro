@@ -13,12 +13,12 @@ const { coreFormulas, algorithmSteps, pitfalls } = Astro.props;
   <h3 style="margin-top:0;">Wzory-matki</h3>
   <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
     {coreFormulas.map((f) => (
-      <div style="padding:8px 12px;border:1px solid var(--line);background:var(--soft);" set:html={renderRichText(f)} />
+      <div class="formula-box" set:html={renderRichText(f)} />
     ))}
   </div>
 
   <h3>Algorytm krok po kroku</h3>
-  <ol style="padding-left:20px;margin:8px 0 16px;">
+  <ol style="padding-left:20px;margin:8px 0 16px;overflow-x:auto;max-width:100%;">
     {algorithmSteps.map((step) => (
       <li style="margin-bottom:6px;" set:html={renderRichText(step)} />
     ))}
@@ -27,7 +27,7 @@ const { coreFormulas, algorithmSteps, pitfalls } = Astro.props;
   {pitfalls.length > 0 && (
     <>
       <h3>Najczęstsze pułapki</h3>
-      <ul style="padding-left:20px;margin:8px 0 0;">
+      <ul style="padding-left:20px;margin:8px 0 0;overflow-x:auto;max-width:100%;">
         {pitfalls.map((p) => (
           <li style="margin-bottom:6px;" set:html={renderRichText(p)} />
         ))}
