@@ -1,0 +1,86 @@
+---
+import type { ProblemSet } from "../schemas/content.js";
+import { renderRichText } from "../lib/katex.js";
+
+interface Props {
+  problemSet: ProblemSet;
+  storagePrefix: string;
+}
+
+const { problemSet, storagePrefix } = Astro.props;
+const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: "Zaawansowane" };
+---
+<div class="card" id="problem-viewer" data-prefix={storagePrefix}>
+  <div class="section-head">
+    <h3 style="margin:0;">{problemSet.title}</h3>
+    <span class="badge">Zweryfikowane w SymPy ✓</span>
+  </div>
+
+  {problemSet.problems.map((p, idx) => (
+    <article
+      style="border-top:1px solid var(--line);padding:14px 0;"
+      data-problem-id={`${storagePrefix}:${p.id}`}
+    >
+      <div class="section-head" style="margin-bottom:6px;">
+        <strong>Zadanie {idx + 1} / {problemSet.problems.length} · <span class="muted">{diffLabels[p.difficulty]}</span></strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn small" type="button" data-mark="known">Umiem ✓</button>
+          <button class="btn small" type="button" data-mark="review">Powtórz ↻</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;" set:html={renderRichText(p.statementMd)} />
+
+      {p.hints.length > 0 && (
+        <details class="fold">
+          <summary>Pokaż wskazówki ({p.hints.length})</summary>
+          <ol style="padding-left:20px;margin:8px 0 0;">
+            {p.hints.map((h) => <li set:html={renderRichText(h)} />)}
+          </ol>
+        </details>
+      )}
+
+      <details class="fold">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <ol style="padding-left:20px;margin:8px 0 0;">
+          {p.solutionStepsMd.map((s) => <li style="margin-bottom:6px;" set:html={renderRichText(s)} />)}
+        </ol>
+      </details>
+
+      <details class="fold">
+        <summary>Pokaż końcowy wynik</summary>
+        <div style="margin-top:8px;font-weight:650;" set:html={renderRichText(p.answerMd)} />
+      </details>
+    </article>
+  ))}
+</div>
+
+<script is:inline>
+  (() => {
+    const key = "tpg:review";
+    const read = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; } };
+    const save = (v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
+
+    function paint(article, state) {
+      const kBtn = article.querySelector('[data-mark="known"]');
+      const rBtn = article.querySelector('[data-mark="review"]');
+      kBtn?.classList.toggle("active", state === "known");
+      rBtn?.classList.toggle("active", state === "review");
+    }
+
+    const store = read();
+    for (const article of document.querySelectorAll("[data-problem-id]")) {
+      const id = article.dataset.problemId;
+      paint(article, store[id]);
+      article.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mark]");
+        if (!btn) return;
+        const mark = btn.dataset.mark;
+        const next = read();
+        next[id] = next[id] === mark ? null : mark;
+        save(next);
+        paint(article, next[id]);
+      });
+    }
+  })();
+</script>

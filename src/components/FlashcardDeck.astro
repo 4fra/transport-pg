@@ -1,0 +1,65 @@
+---
+import type { Flashcards } from "../schemas/content.js";
+import { renderRichText } from "../lib/katex.js";
+
+interface Props {
+  deck: Flashcards;
+}
+
+const { deck } = Astro.props;
+const rendered = deck.cards.map((c) => ({
+  frontHtml: renderRichText(c.front),
+  backHtml: renderRichText(c.back),
+}));
+---
+<div class="card" id="flashcard-deck" data-cards={JSON.stringify(rendered)}>
+  <div class="section-head">
+    <h3 style="margin:0;">{deck.title}</h3>
+    <span class="badge mono" id="fc-counter">1 / {rendered.length}</span>
+  </div>
+
+  <button
+    id="fc-card"
+    type="button"
+    style="width:100%;min-height:130px;padding:18px;border:1px solid var(--line-strong);border-radius:10px;background:var(--soft);color:var(--fg);font:inherit;text-align:left;cursor:pointer;"
+  ></button>
+
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;">
+    <button class="btn small" id="fc-prev" type="button">← Poprzednia</button>
+    <button class="btn small" id="fc-flip" type="button">Odwróć (Spacja)</button>
+    <button class="btn small primary" id="fc-next" type="button">Następna →</button>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById("flashcard-deck");
+    const cardBtn = document.getElementById("fc-card");
+    const counter = document.getElementById("fc-counter");
+    if (!root || !cardBtn || !counter) return;
+    const cards = JSON.parse(root.dataset.cards || "[]");
+    let idx = 0;
+    let showBack = false;
+
+    function render() {
+      if (!cards.length) return;
+      counter.textContent = `${idx + 1} / ${cards.length}`;
+      const c = cards[idx];
+      cardBtn.innerHTML = `<div class="muted" style="margin-bottom:6px;">${showBack ? "ODPOWIEDŹ" : "PYTANIE"}</div><div>${showBack ? c.backHtml : c.frontHtml}</div>`;
+    }
+
+    const flip = () => { showBack = !showBack; render(); };
+    const next = () => { idx = (idx + 1) % cards.length; showBack = false; render(); };
+    const prev = () => { idx = (idx - 1 + cards.length) % cards.length; showBack = false; render(); };
+
+    cardBtn.addEventListener("click", flip);
+    document.getElementById("fc-flip")?.addEventListener("click", flip);
+    document.getElementById("fc-next")?.addEventListener("click", next);
+    document.getElementById("fc-prev")?.addEventListener("click", prev);
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName || "")) return;
+      if (e.key === " " && !root.hidden && root.offsetParent !== null) { e.preventDefault(); flip(); }
+    });
+    render();
+  })();
+</script>

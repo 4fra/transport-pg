@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://transport.404fra.pl/sitemap.xml

@@ -1,0 +1,56 @@
+---
+import type { Catalog } from "../schemas/content.js";
+import { countSubjectArtifacts } from "../lib/catalog.js";
+
+interface Props {
+  semester: Catalog["semesters"][number];
+}
+
+const { semester } = Astro.props;
+---
+<section class="card">
+  <div class="section-head">
+    <h2>Przedmioty — {semester.title}</h2>
+  </div>
+  <ul class="row-list">
+    {semester.subjects.map((subj) => {
+      const stats = countSubjectArtifacts(subj);
+      const parts = [
+        stats.modules ? `${stats.modules} ${stats.modules === 1 ? "dział" : "działów"}` : "w przygotowaniu",
+        stats.problems ? `${stats.problems} zadań` : "",
+        stats.quizzes ? `${stats.quizzes} pyt.` : "",
+        stats.flashcards ? `${stats.flashcards} fiszek` : "",
+      ].filter(Boolean);
+      return (
+        <li data-subject-row={`${semester.slug}/${subj.slug}`} data-total={stats.modules}>
+          <div>
+            <strong><a href={`/${semester.slug}/${subj.slug}`} style="text-decoration:none;">{subj.title}</a></strong>
+            <div class="row-meta">
+              <span data-progress-bar>{stats.modules > 0 ? `0/${stats.modules} ukończ.` : ""}</span>
+              {stats.modules > 0 ? " · " : ""}{parts.join(" · ")}
+            </div>
+          </div>
+          <a class="btn small" href={`/${semester.slug}/${subj.slug}`}>
+            {stats.modules > 0 ? "Otwórz →" : "Podgląd"}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<script is:inline>
+  (() => {
+    try {
+      const done = JSON.parse(localStorage.getItem("tpg:done") || "{}");
+      for (const row of document.querySelectorAll("[data-subject-row]")) {
+        const key = row.dataset.subjectRow;
+        const total = Number(row.dataset.total || 0);
+        if (!total) continue;
+        const count = Object.keys(done).filter((k) => k.startsWith(key + "/") && done[k]).length;
+        const el = row.querySelector("[data-progress-bar]");
+        if (el) el.textContent = `${Math.min(count, total)}/${total} ukończ.`;
+      }
+    } catch {}
+  })();
+</script>

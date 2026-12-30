@@ -1,0 +1,113 @@
+---
+import "../styles/xoss.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = "Transport PG — minimalistyczny kurs, ściągi, zadania krok po kroku i Radar Sesji.",
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://transport.404fra.pl").href;
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow"} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <link rel="stylesheet" href="/katex/katex.min.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/">TRANSPORT PG<small>Semestr 1</small></a>
+      <div class="search-box" role="search">
+        <input
+          id="pf-input"
+          class="search-input"
+          type="search"
+          placeholder="/ Szukaj tematu lub wzoru…"
+          aria-label="Szukaj w portalu"
+          autocomplete="off"
+        />
+        <div id="pf-results" class="search-results" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" data-pagefind-body>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      transport.404fra.pl · Lekki hub edukacyjny kierunku Transport PG · Postęp zapisuje się lokalnie w Twojej przeglądarce.
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById("pf-input");
+      const results = document.getElementById("pf-results");
+      if (!input || !results) return;
+      let pf = null;
+
+      async function ensurePagefind() {
+        if (pf) return pf;
+        try {
+          pf = await import("/pagefind/pagefind.js");
+          await pf.init();
+        } catch {
+          return null;
+        }
+        return pf;
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== input && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName || "")) {
+          e.preventDefault();
+          input.focus();
+        } else if (e.key === "Escape") {
+          results.hidden = true;
+          input.blur();
+        }
+      });
+
+      input.addEventListener("input", async () => {
+        const q = input.value.trim();
+        if (q.length < 2) { results.hidden = true; return; }
+        const api = await ensurePagefind();
+        if (!api) { results.hidden = true; return; }
+        const search = await api.search(q);
+        const top = await Promise.all(search.results.slice(0, 6).map((r) => r.data()));
+        if (!top.length) {
+          results.innerHTML = '<div style="padding:10px 12px;font-size:.86rem;opacity:.7">Brak wyników</div>';
+          results.hidden = false;
+          return;
+        }
+        results.innerHTML = top
+          .map((item) => `<a href="${item.url}"><strong>${item.meta?.title || item.url}</strong><small>${item.excerpt || ""}</small></a>`)
+          .join("");
+        results.hidden = false;
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-box")) results.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

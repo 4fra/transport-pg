@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SurvivalRadar from "../components/SurvivalRadar.astro";
+import SubjectTable from "../components/SubjectTable.astro";
+import { getRecentModules, loadCatalog } from "../lib/catalog.js";
+import { GCAL_SUBSCRIBE_URL, loadRadarSeed } from "../lib/radarSeed.js";
+
+const catalog = loadCatalog();
+const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semesters[0]!;
+const radar = loadRadarSeed();
+const recent = getRecentModules(catalog, 5);
+---
+<BaseLayout
+  title="Transport PG — Kurs, zadania i Radar Sesji"
+  description="Minimalistyczny hub edukacyjny kierunku Transport PG: roadmapy przedmiotów, interaktywne raporty, zadania krok po kroku zweryfikowane w SymPy oraz Radar Sesji."
+>
+  <SurvivalRadar
+    events={radar.events}
+    semesterSlug={activeSemester.slug}
+    gcalSubscribeUrl={GCAL_SUBSCRIBE_URL}
+  />
+
+  <SubjectTable semester={activeSemester} />
+
+  <section class="card">
+    <details class="fold" style="border-top:0;padding-top:0;">
+      <summary>Ostatnio dodane ({recent.length})</summary>
+      <ul class="row-list" style="margin-top:8px;">
+        {recent.map((item) => (
+          <li>
+            <div>
+              <span class={`badge badge-tier-${item.tier.toLowerCase()}`}>TIER {item.tier}</span>{" "}
+              <a href={`/${item.semesterSlug}/${item.subjectSlug}/${item.moduleSlug}`} style="text-decoration:none;">
+                <strong>{item.moduleTitle}</strong>
+              </a>
+              <div class="row-meta">{item.subjectTitle} · {item.updatedAt}</div>
+            </div>
+            <a class="btn small" href={`/${item.semesterSlug}/${item.subjectSlug}/${item.moduleSlug}`}>Start →</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+
+    {catalog.essentials.length > 0 && (
+      <details class="fold">
+        <summary>Niezbędnik PG ({catalog.essentials.length})</summary>
+        <ul class="row-list" style="margin-top:8px;">
+          {catalog.essentials.map((link) => (
+            <li>
+              <div>
+                <strong><a href={link.url} target="_blank" rel="noopener">{link.title}</a></strong>
+                {link.description && <div class="row-meta">{link.description}</div>}
+              </div>
+              <a class="btn small" href={link.url} target="_blank" rel="noopener">↗</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </section>
+</BaseLayout>

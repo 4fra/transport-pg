@@ -7,8 +7,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist",
+    "dev": "node scripts/copy-katex.mjs && node scripts/bake-radar.mjs && astro dev",
+    "build": "node scripts/copy-katex.mjs && node scripts/bake-radar.mjs && astro build && pagefind --site dist",
+    "start": "node server/index.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "sync:discover": "tsx tools/sync/cli.ts discover",

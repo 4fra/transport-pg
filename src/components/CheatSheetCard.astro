@@ -1,0 +1,37 @@
+---
+import { renderRichText } from "../lib/katex.js";
+
+interface Props {
+  coreFormulas: string[];
+  algorithmSteps: string[];
+  pitfalls: string[];
+}
+
+const { coreFormulas, algorithmSteps, pitfalls } = Astro.props;
+---
+<div class="card">
+  <h3 style="margin-top:0;">Wzory-matki</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+    {coreFormulas.map((f) => (
+      <div style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);" set:html={renderRichText(f)} />
+    ))}
+  </div>
+
+  <h3>Algorytm krok po kroku</h3>
+  <ol style="padding-left:20px;margin:8px 0 16px;">
+    {algorithmSteps.map((step) => (
+      <li style="margin-bottom:6px;" set:html={renderRichText(step)} />
+    ))}
+  </ol>
+
+  {pitfalls.length > 0 && (
+    <>
+      <h3>Najczęstsze pułapki</h3>
+      <ul style="padding-left:20px;margin:8px 0 0;">
+        {pitfalls.map((p) => (
+          <li style="margin-bottom:6px;" set:html={renderRichText(p)} />
+        ))}
+      </ul>
+    </>
+  )}
+</div>

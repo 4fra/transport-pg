@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import CheatSheetCard from "../../../../components/CheatSheetCard.astro";
+import ProblemSetViewer from "../../../../components/ProblemSetViewer.astro";
+import QuizRunner from "../../../../components/QuizRunner.astro";
+import FlashcardDeck from "../../../../components/FlashcardDeck.astro";
+import { loadCatalog, loadFlashcards, loadProblemSet, loadQuiz } from "../../../../lib/catalog.js";
+import type { Catalog } from "../../../../schemas/content.js";
+
+export function getStaticPaths() {
+  const catalog = loadCatalog();
+  const paths = [];
+  for (const sem of catalog.semesters) {
+    for (const subj of sem.subjects) {
+      const sorted = [...subj.modules].sort((a, b) => a.order - b.order);
+      sorted.forEach((mod, i) => {
+        paths.push({
+          params: { semester: sem.slug, subject: subj.slug, topic: mod.slug },
+          props: { semester: sem, subject: subj, module: mod, total: sorted.length, nextModule: sorted[i + 1] ?? null },
+        });
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  semester: Catalog["semesters"][number];
+  subject: Catalog["semesters"][number]["subjects"][number];
+  module: Catalog["semesters"][number]["subjects"][number]["modules"][number];
+  total: number;
+  nextModule: Catalog["semesters"][number]["subjects"][number]["modules"][number] | null;
+}
+
+const { semester, subject, module: mod, total, nextModule } = Astro.props;
+const problemSet = loadProblemSet(mod.problemSetPath);
+const quiz = loadQuiz(mod.quizPath);
+const flashcards = loadFlashcards(mod.flashcardsPath);
+const doneKey = `${semester.slug}/${subject.slug}/${mod.slug}`;
+const hasPractice = Boolean(problemSet);
+const hasCheck = Boolean(quiz || flashcards);
+---
+<BaseLayout
+  title={`${mod.title} — ${subject.title} | Transport PG`}
+  description={mod.summary ?? `${mod.title} — ściąga, wizualizacja, zadania i quiz z przedmiotu ${subject.title}.`}
+>
+  <p style="margin-top:0;">
+    <a href={`/${semester.slug}/${subject.slug}`} class="muted">← {subject.title} · Krok {mod.order}/{total}</a>
+  </p>
+
+  <div class="section-head" style="margin-bottom:12px;">
+    <h1 style="font-size:1.25rem;text-transform:none;opacity:1;">
+      {mod.title} <span class={`badge badge-tier-${mod.tier.toLowerCase()}`}>TIER {mod.tier}</span>
+    </h1>
+    <span class="muted">~{mod.estMinutes} min</span>
+  </div>
+
+  <nav style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;" aria-label="Etapy nauki">
+    {mod.cheatSheet && <button class="btn small active" type="button" data-tab="cheat">1. Ściąga 90s</button>}
+    {mod.interactiveReportPath && (
+      <a class="btn small" href={mod.interactiveReportPath}>2. Wizualizacja HTML ↗</a>
+    )}
+    {hasPractice && <button class="btn small" type="button" data-tab="practice">3. Zadania ({problemSet!.problems.length})</button>}
+    {hasCheck && <button class="btn small" type="button" data-tab="check">4. Sprawdź się</button>}
+  </nav>
+
+  {mod.cheatSheet && (
+    <section data-pane="cheat">
+      <CheatSheetCard
+        coreFormulas={mod.cheatSheet.coreFormulas}
+        algorithmSteps={mod.cheatSheet.algorithmSteps}
+        pitfalls={mod.cheatSheet.pitfalls}
+      />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        {mod.interactiveReportPath && (
+          <a class="btn primary" href={mod.interactiveReportPath}>Otwórz interaktywną wizualizację →</a>
+        )}
+        {hasPractice && (
+          <button class="btn" type="button" data-go-tab="practice">Przejdź do zadań →</button>
+        )}
+      </div>
+    </section>
+  )}
+
+  {hasPractice && (
+    <section data-pane="practice" hidden={Boolean(mod.cheatSheet)}>
+      <ProblemSetViewer problemSet={problemSet!} storagePrefix={doneKey} />
+      {hasCheck && (
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn primary" type="button" data-go-tab="check">Sprawdź się (quiz / fiszki) →</button>
+        </div>
+      )}
+    </section>
+  )}
+
+  {hasCheck && (
+    <section data-pane="check" hidden={Boolean(mod.cheatSheet || hasPractice)}>
+      {quiz && <QuizRunner quiz={quiz} />}
+      {flashcards && <FlashcardDeck deck={flashcards} />}
+    </section>
+  )}
+
+  <div class="card" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+    <button id="mark-done-btn" class="btn" type="button" data-done-key={doneKey}>Oznacz dział jako ukończony</button>
+    {nextModule ? (
+      <a class="btn primary" href={`/${semester.slug}/${subject.slug}/${nextModule.slug}`} id="next-module-btn" data-done-key={doneKey}>
+        ✓ Dalej: {nextModule.title} →
+      </a>
+    ) : (
+      <a class="btn primary" href={`/${semester.slug}/${subject.slug}`}>Wróć do roadmapy →</a>
+    )}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const tabBtns = Array.from(document.querySelectorAll("[data-tab]"));
+    const panes = Array.from(document.querySelectorAll("[data-pane]"));
+    function show(name) {
+      for (const b of tabBtns) b.classList.toggle("active", b.dataset.tab === name);
+      for (const p of panes) p.hidden = p.dataset.pane !== name;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    tabBtns.forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
+    document.querySelectorAll("[data-go-tab]").forEach((b) => b.addEventListener("click", () => show(b.dataset.goTab)));
+
+    const doneBtn = document.getElementById("mark-done-btn");
+    const nextBtn = document.getElementById("next-module-btn");
+    const readDone = () => { try { return JSON.parse(localStorage.getItem("tpg:done") || "{}"); } catch { return {}; } };
+    const saveDone = (v) => { try { localStorage.setItem("tpg:done", JSON.stringify(v)); } catch {} };
+
+    function paintDone() {
+      if (!doneBtn) return;
+      const done = readDone();
+      const on = Boolean(done[doneBtn.dataset.doneKey]);
+      doneBtn.textContent = on ? "Ukończone ✓ (cofnij)" : "Oznacz dział jako ukończony";
+      doneBtn.classList.toggle("active", on);
+    }
+
+    doneBtn?.addEventListener("click", () => {
+      const done = readDone();
+      const k = doneBtn.dataset.doneKey;
+      done[k] = !done[k];
+      saveDone(done);
+      paintDone();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      const done = readDone();
+      done[nextBtn.dataset.doneKey] = true;
+      saveDone(done);
+    });
+
+    paintDone();
+  })();
+</script>

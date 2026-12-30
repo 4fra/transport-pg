@@ -1,0 +1,98 @@
+import fs from "node:fs";
+import path from "node:path";
+import { parse as parseYaml } from "yaml";
+import {
+  catalogSchema,
+  flashcardsSchema,
+  problemSetSchema,
+  quizSchema,
+  type Catalog,
+  type Flashcards,
+  type ProblemSet,
+  type Quiz,
+} from "../schemas/content.js";
+
+const ROOT = process.cwd();
+
+let cachedCatalog: Catalog | null = null;
+
+export function loadCatalog(): Catalog {
+  if (cachedCatalog) return cachedCatalog;
+  const raw = fs.readFileSync(path.join(ROOT, "content/catalog.yaml"), "utf8");
+  cachedCatalog = catalogSchema.parse(parseYaml(raw));
+  return cachedCatalog;
+}
+
+function readJsonFile(relPath: string | undefined): unknown | null {
+  if (!relPath) return null;
+  const abs = path.join(ROOT, relPath);
+  if (!fs.existsSync(abs)) return null;
+  return JSON.parse(fs.readFileSync(abs, "utf8"));
+}
+
+export function loadProblemSet(relPath: string | undefined): ProblemSet | null {
+  const data = readJsonFile(relPath);
+  return data ? problemSetSchema.parse(data) : null;
+}
+
+export function loadQuiz(relPath: string | undefined): Quiz | null {
+  const data = readJsonFile(relPath);
+  return data ? quizSchema.parse(data) : null;
+}
+
+export function loadFlashcards(relPath: string | undefined): Flashcards | null {
+  const data = readJsonFile(relPath);
+  return data ? flashcardsSchema.parse(data) : null;
+}
+
+export interface RecentItem {
+  semesterSlug: string;
+  subjectSlug: string;
+  subjectTitle: string;
+  moduleSlug: string;
+  moduleTitle: string;
+  tier: string;
+  updatedAt: string;
+}
+
+export function getRecentModules(catalog: Catalog, limit = 5): RecentItem[] {
+  const items: RecentItem[] = [];
+  for (const sem of catalog.semesters) {
+    for (const subj of sem.subjects) {
+      for (const mod of subj.modules) {
+        items.push({
+          semesterSlug: sem.slug,
+          subjectSlug: subj.slug,
+          subjectTitle: subj.title,
+          moduleSlug: mod.slug,
+          moduleTitle: mod.title,
+          tier: mod.tier,
+          updatedAt: mod.updatedAt,
+        });
+      }
+    }
+  }
+  return items
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.moduleTitle.localeCompare(b.moduleTitle))
+    .slice(0, limit);
+}
+
+export function countSubjectArtifacts(subj: Catalog["semesters"][number]["subjects"][number]): {
+  modules: number;
+  problems: number;
+  quizzes: number;
+  flashcards: number;
+} {
+  let problems = 0;
+  let quizzes = 0;
+  let flashcards = 0;
+  for (const mod of subj.modules) {
+    const ps = loadProblemSet(mod.problemSetPath);
+    if (ps) problems += ps.problems.length;
+    const q = loadQuiz(mod.quizPath);
+    if (q) quizzes += q.questions.length;
+    const fc = loadFlashcards(mod.flashcardsPath);
+    if (fc) flashcards += fc.cards.length;
+  }
+  return { modules: subj.modules.length, problems, quizzes, flashcards };
+}
