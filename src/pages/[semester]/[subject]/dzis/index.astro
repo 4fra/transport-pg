@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import ProblemArena from "../../../../components/ProblemArena.astro";
+import { loadArenaData } from "../../../../lib/_arenaData.js";
+import { loadCatalog } from "../../../../lib/catalog.js";
+import type { Catalog } from "../../../../schemas/content.js";
+
+export function getStaticPaths() {
+  const catalog = loadCatalog();
+  const paths = [];
+  for (const sem of catalog.semesters) {
+    for (const subj of sem.subjects) {
+      if (subj.slug === "matematyka" || subj.slug === "fizyka") {
+        paths.push({
+          params: { semester: sem.slug, subject: subj.slug },
+          props: { semester: sem, subject: subj },
+        });
+      }
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  semester: Catalog["semesters"][number];
+  subject: Catalog["semesters"][number]["subjects"][number];
+}
+
+const { semester, subject } = Astro.props;
+const { arenaProblems, arenaModRows } = loadArenaData(semester.slug, subject);
+---
+<BaseLayout
+  title={`Generator zestawów dziennych | ${subject.title} | Transport PG`}
+  description={`Generator zestawów dziennych z wybranych działów dla przedmiotu ${subject.title}.`}
+>
+  <p style="margin-top:0;">
+    <a href={`/${semester.slug}/${subject.slug}`} class="muted">← Wróć do: {subject.title}</a>
+  </p>
+
+  <ProblemArena
+    subjectKey={`${semester.slug}/${subject.slug}`}
+    subjectTitle={subject.title}
+    mode="daily"
+    problems={arenaProblems}
+    modules={arenaModRows}
+  />
+</BaseLayout>

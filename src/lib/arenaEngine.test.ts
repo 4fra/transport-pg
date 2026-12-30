@@ -57,8 +57,15 @@ describe("arenaEngine (zero-shame cumulative mastery + daily set)", () => {
     expect(globalPick.length).toBe(3);
     expect(globalPick.some((p) => p.moduleSlug === "m1")).toBe(false);
 
-    const modPick = pickDailySet(SAMPLE, muted, "2026-12-30", "m1");
+    const modPick = pickDailySet(SAMPLE, muted, "2026-12-30", { moduleSlug: "m1" });
     expect(modPick.map((p) => p.difficulty)).toEqual([1, 2, 3]);
     expect(modPick.every((p) => p.moduleSlug === "m1")).toBe(true);
+
+    const fivePick = pickDailySet(SAMPLE, emptyArenaState(), "2026-12-30", { count: 5 });
+    expect(fivePick.length).toBe(5);
+    expect(fivePick.map((p) => p.difficulty)).toEqual([1, 1, 2, 2, 3]);
+
+    const reroll = pickDailySet(SAMPLE, emptyArenaState(), "2026-12-30", { count: 3, salt: 7 });
+    expect(reroll.length).toBe(3);
   });
 });

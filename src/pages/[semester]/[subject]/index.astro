@@ -5,10 +5,11 @@ import FlashcardDeck from "../../../components/FlashcardDeck.astro";
 import LogistykaContrast from "../../../components/LogistykaContrast.astro";
 import LogistykaStory from "../../../components/LogistykaStory.astro";
 import MindMapTree from "../../../components/MindMapTree.astro";
-import ProblemArena, { type RawArenaProblem } from "../../../components/ProblemArena.astro";
+import ProblemArena from "../../../components/ProblemArena.astro";
 import DataTableView from "../../../components/DataTableView.astro";
 import SubjectDrill, { type RawDrillQuestion } from "../../../components/SubjectDrill.astro";
-import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap, loadProblemSet, loadQuiz } from "../../../lib/catalog.js";
+import { loadArenaData } from "../../../lib/_arenaData.js";
+import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap, loadQuiz } from "../../../lib/catalog.js";
 import { loadRadarSeed } from "../../../lib/radarSeed.js";
 import type { Catalog } from "../../../schemas/content.js";
 
@@ -93,44 +94,7 @@ const modRows = sorted.map((mod) => {
 });
 
 const isArenaSubject = subject.slug === "matematyka" || subject.slug === "fizyka";
-const arenaProblems: RawArenaProblem[] = [];
-const seenProblemIds = new Set<string>();
-let problemCount = 0;
-for (const m of sorted) {
-  const ps = loadProblemSet(m.problemSetPath);
-  if (ps) {
-    problemCount += ps.problems.length;
-    for (const p of ps.problems) {
-      const pid = `${m.slug}:${p.id}`;
-      if (seenProblemIds.has(pid)) continue;
-      seenProblemIds.add(pid);
-      arenaProblems.push({
-        pid,
-        moduleSlug: m.slug,
-        moduleTitle: m.title,
-        difficulty: p.difficulty,
-        statementMd: p.statementMd,
-        formulasMd: p.formulasMd ?? [],
-        strategyPrompt: p.strategyPrompt,
-        hints: p.hints ?? [],
-        solutionStepsMd: p.solutionStepsMd,
-        answerMd: p.answerMd,
-      });
-    }
-  }
-}
-const arenaModRows = sorted.map((mod) => {
-  const ps = loadProblemSet(mod.problemSetPath);
-  return {
-    slug: mod.slug,
-    title: mod.title,
-    order: mod.order,
-    tier: mod.tier,
-    href: `/${semester.slug}/${subject.slug}/${mod.slug}`,
-    reportHref: mod.interactiveReportPath,
-    pCount: ps ? ps.problems.length : 0,
-  };
-});
+const { arenaProblems, arenaModRows, problemCount } = loadArenaData(semester.slug, subject);
 
 const radar = loadRadarSeed();
 const now = Date.now();
@@ -173,6 +137,8 @@ const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(m
         <ProblemArena
           subjectKey={`${semester.slug}/${subject.slug}`}
           subjectTitle={subject.title}
+          mode="hub"
+          dailyHref={`/${semester.slug}/${subject.slug}/dzis`}
           deadlineLabel={deadlineLabel}
           deadlineBadge={nextEvent?.badge}
           problems={arenaProblems}

@@ -125,31 +125,34 @@ export function pickDailySet<T extends ArenaProblemRef>(
   problems: readonly T[],
   state: ArenaState,
   dateStr: string,
-  moduleSlug?: string,
+  opts: { moduleSlug?: string; count?: 3 | 5; salt?: number } = {},
 ): T[] {
+  const { moduleSlug, count = 3, salt = 0 } = opts;
   const muted = new Set(state.mutedModules ?? []);
   const scoped = moduleSlug
     ? problems.filter((p) => p.moduleSlug === moduleSlug)
     : problems.filter((p) => !muted.has(p.moduleSlug));
   if (scoped.length === 0) return [];
-  const seed = hashSeed(moduleSlug ? `${dateStr}:${moduleSlug}` : dateStr);
-  const rank = (p: T, salt: number): number => {
+  const seed = hashSeed(`${dateStr}:${moduleSlug ?? "all"}:${salt}`);
+  const rank = (p: T, slot: number): number => {
     const rec = state.records[p.pid];
     const prio =
-      rec?.status === "failed" ? 0 : !rec ? 1 : rec.status === "learning" && rec.nextDueDate <= dateStr ? 2 : 3;
-    return prio * 1_000_000 + (hashSeed(`${p.pid}:${seed}:${salt}`) % 999_999);
+      salt > 0 ? 0 : rec?.status === "failed" ? 0 : !rec ? 1 : rec.status === "learning" && rec.nextDueDate <= dateStr ? 2 : 3;
+    return prio * 1_000_000 + (hashSeed(`${p.pid}:${seed}:${slot}`) % 999_999);
   };
 
+  const targets: (1 | 2 | 3)[] = count === 5 ? [1, 1, 2, 2, 3] : [1, 2, 3];
   const chosen: T[] = [];
   const usedIds = new Set<string>();
   const usedMods = new Set<string>();
 
-  for (const targetDiff of [1, 2, 3] as const) {
+  for (let slot = 0; slot < targets.length; slot += 1) {
+    const targetDiff = targets[slot]!;
     const candidates = scoped.filter((p) => p.difficulty === targetDiff && !usedIds.has(p.pid));
     if (candidates.length === 0) continue;
     const diffMod = moduleSlug ? candidates : candidates.filter((p) => !usedMods.has(p.moduleSlug));
     const pool = diffMod.length > 0 ? diffMod : candidates;
-    pool.sort((a, b) => rank(a, targetDiff) - rank(b, targetDiff));
+    pool.sort((a, b) => rank(a, slot) - rank(b, slot));
     const pick = pool[0]!;
     chosen.push(pick);
     usedIds.add(pick.pid);
