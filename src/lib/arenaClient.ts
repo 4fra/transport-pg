@@ -114,22 +114,18 @@ export function mountProblemArena(root: HTMLElement): void {
     if (posEl) posEl.textContent = `${idx + 1} / ${queue.length}`;
     if (!body) return;
 
-    let hintIdx = 0;
     let stepIdx = 0;
     const strat = renderStrategyHtml(p);
 
     body.innerHTML = `
       <div class="formula-box" style="margin-bottom:10px;font-size:1rem;">${p.statementHtml}</div>
       ${strat.html}
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">
-        ${p.formulasHtml.length ? `<button class="btn small" type="button" id="as-btn-form">Wzory (${p.formulasHtml.length})</button>` : ""}
-        ${p.hintsHtml.length ? `<button class="btn small" type="button" id="as-btn-hint">Podpowiedź (0/${p.hintsHtml.length})</button>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+        ${p.formulasHtml.length || p.hintsHtml.length ? `<button class="btn small" type="button" id="as-btn-help">Wzory i podpowiedź</button>` : ""}
         <button class="btn small" type="button" id="as-btn-step">Krok 1 z ${p.stepsHtml.length}</button>
-        <button class="btn small" type="button" id="as-btn-all">Całe rozwiązanie</button>
-        <button class="btn small" type="button" id="as-btn-ans">Sama odpowiedź</button>
+        <button class="btn small" type="button" id="as-btn-ans">Odpowiedź</button>
       </div>
-      <div id="as-box-form" hidden style="margin:8px 0;padding:10px;border:1px solid var(--line);background:var(--soft);"></div>
-      <div id="as-box-hint" hidden style="margin:8px 0;padding:10px;border:1px solid var(--warn);"></div>
+      <div id="as-box-help" hidden style="margin:8px 0;padding:10px;border:1px solid var(--warn);background:var(--soft);"></div>
       <div id="as-box-steps" hidden style="margin:8px 0;padding:10px;border:1px solid var(--line);"></div>
       <div id="as-box-ans" hidden style="margin:8px 0;padding:10px;border:1px solid var(--ok);background:var(--soft);"></div>
       <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px;">
@@ -171,27 +167,27 @@ export function mountProblemArena(root: HTMLElement): void {
       const sb = byId("as-btn-step");
       if (!box) return;
       box.hidden = false;
-      box.innerHTML = `<div class="row-meta mono" style="margin-bottom:4px;">ROZWIĄZANIE (${stepIdx}/${p.stepsHtml.length})</div><ol style="margin:4px 0 0 18px;padding:0;">${p.stepsHtml.slice(0, stepIdx).map((s) => `<li style="margin:6px 0;overflow-x:auto;">${s}</li>`).join("")}</ol>`;
-      if (sb) sb.textContent = stepIdx < p.stepsHtml.length ? `Krok ${stepIdx + 1} z ${p.stepsHtml.length}` : "Wszystkie kroki odsłonięte";
+      const showAll = stepIdx < p.stepsHtml.length
+        ? `<button class="btn small" type="button" id="as-btn-all" style="margin-top:8px;">Pokaż wszystkie kroki</button>`
+        : "";
+      box.innerHTML = `<div class="row-meta mono" style="margin-bottom:4px;">ROZWIĄZANIE (${stepIdx}/${p.stepsHtml.length})</div><ol style="margin:4px 0 0 18px;padding:0;">${p.stepsHtml.slice(0, stepIdx).map((s) => `<li style="margin:6px 0;overflow-x:auto;">${s}</li>`).join("")}</ol>${showAll}`;
+      byId("as-btn-all")?.addEventListener("click", () => { stepIdx = p.stepsHtml.length; paintSteps(); showAns(false); });
+      if (sb) sb.textContent = stepIdx < p.stepsHtml.length ? `Krok ${stepIdx + 1} z ${p.stepsHtml.length}` : "Gotowe (wszystkie kroki)";
     };
 
-    byId("as-btn-form")?.addEventListener("click", () => {
-      const box = byId("as-box-form");
+    byId("as-btn-help")?.addEventListener("click", () => {
+      const box = byId("as-box-help");
       if (!box) return;
       box.hidden = !box.hidden;
-      box.innerHTML = `<div class="row-meta mono" style="margin-bottom:4px;">WZORY DO TEGO ZADANIA</div>${p.formulasHtml.map((f) => `<div class="formula-box" style="margin:4px 0;">${f}</div>`).join("")}`;
-    });
-    byId("as-btn-hint")?.addEventListener("click", () => {
-      const box = byId("as-box-hint");
-      const hb = byId("as-btn-hint");
-      if (!box || hintIdx >= p.hintsHtml.length) return;
-      hintIdx += 1;
-      box.hidden = false;
-      box.innerHTML = `<div class="row-meta mono" style="margin-bottom:4px;color:var(--warn);">PODPOWIEDŹ</div>${p.hintsHtml.slice(0, hintIdx).map((h) => `<div style="margin:4px 0;">${h}</div>`).join("")}`;
-      if (hb) hb.textContent = hintIdx < p.hintsHtml.length ? `Podpowiedź (${hintIdx}/${p.hintsHtml.length})` : `Wszystkie podpowiedzi (${hintIdx})`;
+      const formPart = p.formulasHtml.length
+        ? `<div class="row-meta mono" style="margin-bottom:4px;">WZORY</div>${p.formulasHtml.map((f) => `<div class="formula-box" style="margin:4px 0;">${f}</div>`).join("")}`
+        : "";
+      const hintPart = p.hintsHtml.length
+        ? `<div class="row-meta mono" style="margin:${formPart ? "8px" : "0"} 0 4px;color:var(--warn);">PODPOWIEDŹ</div>${p.hintsHtml.map((h) => `<div style="margin:4px 0;">${h}</div>`).join("")}`
+        : "";
+      box.innerHTML = `${formPart}${hintPart}`;
     });
     byId("as-btn-step")?.addEventListener("click", () => { if (stepIdx < p.stepsHtml.length) { stepIdx += 1; paintSteps(); } });
-    byId("as-btn-all")?.addEventListener("click", () => { stepIdx = p.stepsHtml.length; paintSteps(); showAns(false); });
     byId("as-btn-ans")?.addEventListener("click", () => showAns(true));
 
     body.querySelectorAll<HTMLButtonElement>("[data-rate]").forEach((btn) => {
