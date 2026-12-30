@@ -153,6 +153,12 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
       document.addEventListener("click", (e) => {
         if (!e.target.closest(".search-box")) results.hidden = true;
       });
+
+      if ("serviceWorker" in navigator && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
