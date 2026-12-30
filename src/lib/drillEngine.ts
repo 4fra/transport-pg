@@ -142,3 +142,19 @@ export function requeueWrong<T>(queue: readonly T[], currentIndex: number, offse
   next.splice(insertAt, 0, item);
   return next;
 }
+
+export function shuffleOptions<T>(
+  options: readonly T[],
+  correctIndex: number,
+  rng: () => number = Math.random,
+): { options: T[]; correctIndex: number } {
+  const order = options.map((value, idx) => ({ value, isCorrect: idx === correctIndex }));
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  return {
+    options: order.map((entry) => entry.value),
+    correctIndex: order.findIndex((entry) => entry.isCorrect),
+  };
+}

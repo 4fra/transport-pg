@@ -4,6 +4,7 @@ import {
   computeSubjectReadiness,
   requeueWrong,
   selectDrillBatch,
+  shuffleOptions,
   type MasteryMap,
 } from "./drillEngine.js";
 
@@ -119,11 +120,16 @@ export function mountSubjectDrill(root: HTMLElement): void {
     refreshStats();
   }
 
+  function prepareQ(q: ClientQuestion, retried = false): ClientQuestion {
+    const shuffled = shuffleOptions(q.optionsHtml, q.correctIndex);
+    return { ...q, optionsHtml: shuffled.options, correctIndex: shuffled.correctIndex, _retried: retried };
+  }
+
   function startSession(nextMode: "drill" | "exam", modSlug?: string, custom?: ClientQuestion[]) {
     const mastery = readJson<MasteryMap>("tpg:mastery", {});
-    if (custom?.length) queue = custom.map((q) => ({ ...q, _retried: false }));
-    else if (nextMode === "exam") queue = [...questions].sort(() => Math.random() - 0.5).slice(0, Math.min(10, questions.length)).map((q) => ({ ...q, _retried: false }));
-    else queue = selectDrillBatch(questions, mastery, Date.now(), 8, modSlug).map((q) => ({ ...q, _retried: false }));
+    if (custom?.length) queue = custom.map((q) => prepareQ(q));
+    else if (nextMode === "exam") queue = shuffleOptions(questions, 0).options.slice(0, Math.min(10, questions.length)).map((q) => prepareQ(q));
+    else queue = selectDrillBatch(questions, mastery, Date.now(), 8, modSlug).map((q) => prepareQ(q));
     if (!queue.length) return;
     mode = nextMode; idx = 0; answered = false; streak = 0; correctFirst = 0;
     initialTotal = queue.length; wrongMods = {}; wrongQs = [];
@@ -186,7 +192,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
       if (!wrongQs.some((w) => w.qid === q.qid)) wrongQs.push(q);
       if (mode === "drill" && !q._retried) {
         queue = requeueWrong(queue, idx, 3);
-        queue[Math.min(queue.length - 1, idx + 4)] = { ...q, _retried: true };
+        queue[Math.min(queue.length - 1, idx + 4)] = prepareQ(q, true);
       }
       audio.play(175, 0.18, "sawtooth", 0.06);
       try { navigator.vibrate?.([30, 20, 30]); } catch { /* noop */ }
@@ -218,7 +224,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
     if (progEl) progEl.textContent = `${idx + 1} / ${queue.length}`;
     if (barEl) barEl.style.width = `${Math.round((idx / queue.length) * 100)}%`;
     if (!body) return;
-    body.innerHTML = `<div class="row-meta mono" style="margin-bottom:6px;">${q.moduleTitle}${q._retried ? " (POWTÓRKA BŁĘDU)" : ""}</div><div style="margin-bottom:12px;font-weight:650;font-size:1.02rem;overflow-x:auto;">${q.promptHtml}</div><div style="display:flex;flex-direction:column;gap:8px;">${q.optionsHtml.map((o, i) => `<button class="btn" style="justify-content:flex-start;text-align:left;gap:10px;min-height:46px;" data-opt="${i}" type="button"><span class="mono muted">[${i + 1}]</span><span style="overflow-x:auto;">${o}</span></button>`).join("")}</div><div id="ds-fb" style="margin-top:12px;"></div>`;
+    body.innerHTML = `<div class="row-meta mono" style="margin-bottom:6px;">${q.moduleTitle}${q._retried ? " (POWTÓRKA BŁĘDU)" : ""}</div><div style="margin-bottom:12px;font-weight:650;font-size:1.02rem;overflow-x:auto;">${q.promptHtml}</div><div style="display:flex;flex-direction:column;gap:8px;">${q.optionsHtml.map((o, i) => `<button class="btn" style="justify-content:flex-start;align-items:flex-start;text-align:left;gap:10px;min-height:46px;" data-opt="${i}" type="button"><span class="mono muted" style="flex-shrink:0;white-space:nowrap;">[${i + 1}]</span><span style="min-width:0;flex:1;overflow-x:auto;">${o}</span></button>`).join("")}</div><div id="ds-fb" style="margin-top:12px;"></div>`;
     body.querySelectorAll<HTMLButtonElement>("[data-opt]").forEach((btn) => btn.addEventListener("click", () => pick(Number(btn.dataset.opt))));
   }
 

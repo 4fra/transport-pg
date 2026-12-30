@@ -41,7 +41,16 @@ const rendered = quiz.questions.map((q) => ({
     const readBest = () => { try { return JSON.parse(localStorage.getItem("tpg:quizBest") || "{}"); } catch { return {}; } };
     const saveBest = (v) => { try { localStorage.setItem("tpg:quizBest", JSON.stringify(v)); } catch {} };
 
-    let pool = [...allQuestions];
+    const shuffleQ = (q) => {
+      const order = q.optionsHtml.map((text, i) => ({ text, isCorrect: i === q.correctIndex }));
+      for (let i = order.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      return { ...q, optionsHtml: order.map((o) => o.text), correctIndex: order.findIndex((o) => o.isCorrect) };
+    };
+
+    let pool = allQuestions.map(shuffleQ);
     let idx = 0;
     let score = 0;
     let missed = [];
@@ -91,8 +100,8 @@ const rendered = quiz.questions.map((q) => ({
           ? `<button class="btn primary" id="q-retry-missed" type="button">Powtórz tylko błędne (${missed.length})</button>`
           : "";
         body.innerHTML = `<p><strong>Wynik końcowy: ${score} / ${pool.length}</strong></p><div style="display:flex;gap:8px;flex-wrap:wrap;">${retryMissed}<button class="btn" id="q-restart" type="button">Powtórz cały quiz</button></div>`;
-        document.getElementById("q-restart")?.addEventListener("click", () => { pool = [...allQuestions]; idx = 0; score = 0; missed = []; render(); });
-        document.getElementById("q-retry-missed")?.addEventListener("click", () => { pool = [...missed]; idx = 0; score = 0; missed = []; render(); });
+        document.getElementById("q-restart")?.addEventListener("click", () => { pool = allQuestions.map(shuffleQ); idx = 0; score = 0; missed = []; render(); });
+        document.getElementById("q-retry-missed")?.addEventListener("click", () => { pool = missed.map(shuffleQ); idx = 0; score = 0; missed = []; render(); });
         return;
       }
       const q = pool[idx];
@@ -100,7 +109,7 @@ const rendered = quiz.questions.map((q) => ({
         <p class="muted">Pytanie ${idx + 1} / ${pool.length}</p>
         <div style="margin-bottom:12px;font-weight:600;">${q.promptHtml}</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          ${q.optionsHtml.map((o, i) => `<button class="btn" style="justify-content:flex-start;text-align:left;gap:8px;" data-opt="${i}" type="button"><span class="mono muted">[${i + 1}]</span><span>${o}</span></button>`).join("")}
+          ${q.optionsHtml.map((o, i) => `<button class="btn" style="justify-content:flex-start;align-items:flex-start;text-align:left;gap:8px;" data-opt="${i}" type="button"><span class="mono muted" style="flex-shrink:0;white-space:nowrap;">[${i + 1}]</span><span style="min-width:0;flex:1;overflow-x:auto;">${o}</span></button>`).join("")}
         </div>
         <div id="quiz-feedback" style="margin-top:12px;"></div>
       `;

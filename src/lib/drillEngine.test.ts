@@ -6,6 +6,7 @@ import {
   intervalDaysForBox,
   requeueWrong,
   selectDrillBatch,
+  shuffleOptions,
 } from "./drillEngine.js";
 
 describe("drillEngine", () => {
@@ -47,5 +48,16 @@ describe("drillEngine", () => {
 
     const requeued = requeueWrong(["q1", "q2", "q3", "q4", "q5"], 0, 3);
     expect(requeued).toEqual(["q1", "q2", "q3", "q4", "q1", "q5"]);
+  });
+
+  it("shuffles answer options while preserving the exact correct answer", () => {
+    const original = ["Poprawna", "Bledna 1", "Bledna 2", "Bledna 3"];
+    // Deterministic RNG returning 0 forces every element to rotate to a new position
+    const res = shuffleOptions(original, 0, () => 0);
+    expect(res.options).toHaveLength(4);
+    expect(res.options[res.correctIndex]).toBe("Poprawna");
+    expect(res.correctIndex).not.toBe(0);
+    expect(new Set(res.options)).toEqual(new Set(original));
+    expect(original[0]).toBe("Poprawna");
   });
 });
