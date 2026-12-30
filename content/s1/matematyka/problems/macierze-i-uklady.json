@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "macierze-i-uklady",
+  "title": "Macierze, wyznaczniki i układy równań",
+  "topic": "macierze-i-uklady",
+  "problems": [
+    {
+      "id": "wyznacznik-3x3",
+      "difficulty": 1,
+      "statementMd": "Oblicz wyznacznik macierzy $$A = \\begin{pmatrix} 2 & 1 & 3 \\\\ 0 & -1 & 4 \\\\ 1 & 2 & 0 \\end{pmatrix}.$$",
+      "hints": [
+        "Użyj reguły Sarrusa lub rozwinięcia Laplace'a względem pierwszej kolumny (ma zero!)."
+      ],
+      "solutionStepsMd": [
+        "Rozwinięcie Laplace'a względem pierwszej kolumny: $$\\det A = 2\\begin{vmatrix} -1 & 4 \\\\ 2 & 0 \\end{vmatrix} - 0 + 1\\begin{vmatrix} 1 & 3 \\\\ -1 & 4 \\end{vmatrix}.$$",
+        "Obliczamy minory: $2(0 - 8) + 1(4 - (-3)) = -16 + 7 = -9$."
+      ],
+      "answerMd": "$\\det A = -9$",
+      "verificationPy": "A = sp.Matrix([[2, 1, 3], [0, -1, 4], [1, 2, 0]])\nassert A.det() == -9"
+    },
+    {
+      "id": "macierz-odwrotna-2x2",
+      "difficulty": 1,
+      "statementMd": "Wyznacz macierz odwrotną $A^{-1}$ dla $$A = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}.$$",
+      "hints": [
+        "Dla macierzy $2\\times 2$: $A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$."
+      ],
+      "solutionStepsMd": [
+        "Wyznacznik: $\\det A = 3\\cdot 2 - 1\\cdot 5 = 6 - 5 = 1 \\neq 0$, więc $A^{-1}$ istnieje.",
+        "Stosujemy wzór na macierz odwrotną: $$A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}.$$"
+      ],
+      "answerMd": "$A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$",
+      "verificationPy": "A = sp.Matrix([[3, 1], [5, 2]])\nassert A.inv() == sp.Matrix([[2, -1], [-5, 3]])"
+    },
+    {
+      "id": "rownanie-macierzowe-ax-b",
+      "difficulty": 2,
+      "statementMd": "Rozwiąż równanie macierzowe $AX = B$, gdzie $$A = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 4 \\\\ 7 \\end{pmatrix}.$$",
+      "hints": [
+        "Pomnóż obie strony równania z lewej strony przez $A^{-1}$: $X = A^{-1}B$."
+      ],
+      "solutionStepsMd": [
+        "Korzystamy z wyznaczonej macierzy odwrotnej $A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$.",
+        "Obliczamy iloczyn (z zachowaniem kolejności!): $$X = A^{-1}B = \\begin{pmatrix} 2\\cdot 4 - 1\\cdot 7 \\\\ -5\\cdot 4 + 3\\cdot 7 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}.$$"
+      ],
+      "answerMd": "$X = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$",
+      "verificationPy": "A = sp.Matrix([[3, 1], [5, 2]])\nB = sp.Matrix([[4], [7]])\nassert A.inv() * B == sp.Matrix([[1], [1]])"
+    },
+    {
+      "id": "uklad-rownan-3x3",
+      "difficulty": 2,
+      "statementMd": "Rozwiąż układ równań liniowych: $$\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases}$$",
+      "hints": [
+        "Dodaj pierwsze i trzecie równanie, aby od razu wyeliminować $z$."
+      ],
+      "solutionStepsMd": [
+        "Dodajemy równania (1) + (3): $2x + 3y = 8$.",
+        "Dodajemy równania (2) + (3): $3x + y = 5 \\implies y = 5 - 3x$.",
+        "Podstawiamy: $2x + 3(5 - 3x) = 8 \\implies -7x = -7 \\implies x = 1$.",
+        "Wracając: $y = 2$, $z = 6 - 1 - 2 = 3$."
+      ],
+      "answerMd": "$x = 1,\\ y = 2,\\ z = 3$",
+      "verificationPy": "x, y, z = sp.symbols('x y z')\nsol = sp.solve([x+y+z-6, 2*x-y+z-3, x+2*y-z-2], [x, y, z])\nassert sol == {x: 1, y: 2, z: 3}"
+    },
+    {
+      "id": "parametr-nieosobliwosc",
+      "difficulty": 2,
+      "statementMd": "Wyznacz wszystkie wartości parametru $m \\in \\mathbb{R}$, dla których macierz $$A = \\begin{pmatrix} m & 2 \\\\ 3 & m - 1 \\end{pmatrix}$$ jest osobliwa (nieodwracalna).",
+      "hints": [
+        "Macierz kwadratowa jest osobliwa wtedy i tylko wtedy, gdy $\\det A = 0$."
+      ],
+      "solutionStepsMd": [
+        "Obliczamy wyznacznik: $\\det A = m(m - 1) - 6 = m^2 - m - 6$.",
+        "Rozkładamy trójmian: $(m - 3)(m + 2) = 0$.",
+        "Rozwiązania: $m = -2$ lub $m = 3$."
+      ],
+      "answerMd": "$m \\in \\{-2, 3\\}$",
+      "verificationPy": "m = sp.Symbol('m')\nA = sp.Matrix([[m, 2], [3, m - 1]])\nassert sorted(sp.solve(A.det(), m)) == [-2, 3]"
+    }
+  ]
+}

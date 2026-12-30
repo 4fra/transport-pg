@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "zapasy-eoq-abc",
+  "title": "Zarządzanie zapasami: EOQ, ROP i analiza ABC",
+  "topic": "podstawy-i-zapasy",
+  "problems": [
+    {
+      "id": "eoq-wilson-podstawowe",
+      "difficulty": 1,
+      "statementMd": "Roczne zapotrzebowanie na element montażowy wynosi $D = 1200\\,\\text{szt./rok}$. Koszt złożenia jednego zamówienia to $K = 75\\,\\text{zł}$, a roczny koszt utrzymania jednej sztuki zapasu wynosi $H = 2\\,\\text{zł/(szt.\\cdot rok)}$. Wyznacz optymalną wielkość zamówienia $EOQ$ według modelu Wilsona.",
+      "hints": [
+        "Zastosuj wzór Wilsona: $EOQ = \\sqrt{\\frac{2DK}{H}}$.",
+        "Upewnij się, że $D$ i $H$ odnoszą się do tego samego okresu (tu: roku)."
+      ],
+      "solutionStepsMd": [
+        "Podstawiamy dane do wzoru Wilsona: $$EOQ = \\sqrt{\\frac{2 \\cdot 1200 \\cdot 75}{2}}.$$",
+        "Upraszczamy czynnik $2$: $$EOQ = \\sqrt{1200 \\cdot 75} = \\sqrt{90\\,000} = 300\\,\\text{szt.}$$"
+      ],
+      "answerMd": "$EOQ = 300\\,\\text{szt.}$",
+      "verificationPy": "D, K, H = sp.Integer(1200), sp.Integer(75), sp.Integer(2)\neoq = sp.sqrt(2 * D * K / H)\nassert eoq == 300"
+    },
+    {
+      "id": "eoq-liczba-zamowien-cykl",
+      "difficulty": 1,
+      "statementMd": "Dla parametrów z poprzedniego zadania ($D = 1200\\,\\text{szt./rok}$, $EOQ = 300\\,\\text{szt.}$) oraz przy założeniu $360$ dni roboczych w roku wyznacz optymalną liczbę zamówień w roku $N$ oraz średni czas cyklu uzupełnienia zapasu $T_c$ (w dniach).",
+      "hints": [
+        "Liczba zamówień to $N = \\frac{D}{EOQ}$.",
+        "Czas cyklu to $T_c = \\frac{360}{N}$."
+      ],
+      "solutionStepsMd": [
+        "Obliczamy liczbę zamówień w ciągu roku: $$N = \\frac{1200}{300} = 4\\,\\text{zamówienia/rok}.$$",
+        "Długość jednego cyklu: $$T_c = \\frac{360}{4} = 90\\,\\text{dni}.$$"
+      ],
+      "answerMd": "$N = 4\\,\\text{zamówienia/rok}$, $T_c = 90\\,\\text{dni}$",
+      "verificationPy": "D, eoq, days = sp.Integer(1200), sp.Integer(300), sp.Integer(360)\nN = D / eoq\nTc = days / N\nassert N == 4 and Tc == 90"
+    },
+    {
+      "id": "rop-zapas-bezpieczenstwa",
+      "difficulty": 2,
+      "statementMd": "Średnie dzienne zużycie komponentu wynosi $d = 25\\,\\text{szt./dzień}$, czas realizacji dostawy to $L = 6\\,\\text{dni}$, a przyjęty zapas bezpieczeństwa wynosi $SS = 40\\,\\text{szt.}$ Wyznacz punkt ponownego zamówienia $ROP$.",
+      "hints": [
+        "W punkcie $ROP$ zapas musi pokryć popyt w czasie realizacji dostawy plus zapas bezpieczeństwa."
+      ],
+      "solutionStepsMd": [
+        "Popyt w czasie realizacji dostawy: $d \\cdot L = 25 \\cdot 6 = 150\\,\\text{szt.}$",
+        "Dodajemy zapas bezpieczeństwa: $$ROP = d \\cdot L + SS = 150 + 40 = 190\\,\\text{szt.}$$"
+      ],
+      "answerMd": "$ROP = 190\\,\\text{szt.}$",
+      "verificationPy": "d, L, SS = sp.Integer(25), sp.Integer(6), sp.Integer(40)\nassert d * L + SS == 190"
+    },
+    {
+      "id": "abc-udzial-wartosci",
+      "difficulty": 2,
+      "statementMd": "W magazynie znajdują się trzy indeksy towarowe o rocznych wartościach zużycia: $P_1 = 160\\,000\\,\\text{zł}$, $P_2 = 30\\,000\\,\\text{zł}$ oraz $P_3 = 10\\,000\\,\\text{zł}$. Oblicz udział procentowy każdego indeksu w łącznej wartości zużycia i sklasyfikuj je do grup A, B, C (progi orientacyjne: A $\\approx 80\\%$, B $\\approx 15\\%$, C $\\approx 5\\%$).",
+      "hints": [
+        "Oblicz sumę całkowitą $S = P_1 + P_2 + P_3$, a następnie iloraz $\\frac{P_i}{S} \\cdot 100\\%$."
+      ],
+      "solutionStepsMd": [
+        "Całkowita wartość zużycia: $$S = 160\\,000 + 30\\,000 + 10\\,000 = 200\\,000\\,\\text{zł}.$$",
+        "Udziały procentowe: $P_1 \\to \\frac{160\\,000}{200\\,000} = 80\\%$ (grupa **A**), $P_2 \\to \\frac{30\\,000}{200\\,000} = 15\\%$ (grupa **B**), $P_3 \\to \\frac{10\\,000}{200\\,000} = 5\\%$ (grupa **C**)."
+      ],
+      "answerMd": "$P_1$: $80\\%$ (A), $P_2$: $15\\%$ (B), $P_3$: $5\\%$ (C)",
+      "verificationPy": "p1, p2, p3 = sp.Integer(160000), sp.Integer(30000), sp.Integer(10000)\nS = p1 + p2 + p3\nassert p1/S == sp.Rational(80, 100) and p2/S == sp.Rational(15, 100) and p3/S == sp.Rational(5, 100)"
+    }
+  ]
+}
