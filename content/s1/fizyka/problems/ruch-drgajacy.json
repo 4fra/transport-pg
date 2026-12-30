@@ -1,65 +1,233 @@
 {
   "schemaVersion": 1,
-  "id": "ruch-drgajacy",
+  "id": "fiz-ruch-drgajacy",
   "title": "Ruch drgający i tłumienie - zadania",
   "topic": "ruch-drgajacy",
   "problems": [
     {
       "id": "okres-oscylatora",
       "difficulty": 1,
-      "statementMd": "Ciało o masie $m = 0{,}5\\text{ kg}$ zawieszono na sprężynie o współczynniku sprężystości $k = 200\\text{ N/m}$. Oblicz częstość własną $\\omega_0$ oraz okres drgań $T$.",
+      "statementMd": "Ciało $m = 0{,}5\\text{ kg}$ wisi na sprężynie $k = 50\\text{ N/m}$. Oblicz $\\omega_0$ i okres $T$.",
+      "formulasMd": [
+        "$\\omega_0 = \\sqrt{\\frac{k}{m}},\\; T = \\frac{2\\pi}{\\omega_0}$"
+      ],
       "hints": [
-        "Użyj wzorów $\\omega_0 = \\sqrt{k/m}$ oraz $T = 2\\pi / \\omega_0$."
+        "Najpierw $\\omega_0 = \\sqrt{100} = 10\\text{ rad/s}$."
       ],
       "solutionStepsMd": [
-        "Obliczamy częstość własną: $\\omega_0 = \\sqrt{\\frac{200}{0{,}5}} = \\sqrt{400} = 20\\text{ rad/s}$.",
-        "Wyznaczamy okres: $T = \\frac{2\\pi}{20} = \\frac{\\pi}{10}\\text{ s} \\approx 0{,}314\\text{ s}$."
+        "$\\omega_0 = 10\\text{ rad/s}$, $T = \\frac{\\pi}{5} \\approx 0{,}628\\text{ s}$."
       ],
-      "answerMd": "$\\omega_0 = 20\\text{ rad/s}, \\quad T = \\frac{\\pi}{10}\\text{ s}$",
-      "verificationPy": "m, k = sp.Rational(1, 2), sp.Rational(200)\nw0 = sp.sqrt(k / m)\nT = 2 * sp.pi / w0\nassert sp.simplify(w0 - 20) == 0\nassert sp.simplify(T - sp.pi / 10) == 0"
+      "answerMd": "$\\omega_0 = 10\\text{ rad/s},\\; T = \\frac{\\pi}{5}\\text{ s}$",
+      "verificationPy": "import sympy as sp\nw0 = sp.sqrt(50/sp.Rational(1,2))\nassert w0 == 10 and 2*sp.pi/w0 == sp.pi/5"
+    },
+    {
+      "id": "zmiana-masy-okres",
+      "difficulty": 1,
+      "statementMd": "Jak zmieni się okres drgań masy na sprężynie, gdy masę zwiększymy $4$ razy (przy stałym $k$)?",
+      "formulasMd": [
+        "$T = 2\\pi\\sqrt{\\frac{m}{k}}$"
+      ],
+      "hints": [
+        "$T$ rośnie proporcjonalnie do $\\sqrt{m}$."
+      ],
+      "solutionStepsMd": [
+        "$\\frac{T_2}{T_1} = \\sqrt{4} = 2$ (okres wzrośnie dwukrotnie)."
+      ],
+      "answerMd": "Wzrośnie $2$ razy",
+      "verificationPy": "import math\nassert math.sqrt(4) == 2"
     },
     {
       "id": "vmax-amax-energia",
-      "difficulty": 2,
-      "statementMd": "Oscylator harmoniczny drga z amplitudą $A = 0{,}1\\text{ m}$ i częstością kołową $\\omega_0 = 10\\text{ rad/s}$. Oblicz maksymalną prędkość $v_{\\max}$ oraz maksymalne przyspieszenie $a_{\\max}$.",
+      "difficulty": 1,
+      "statementMd": "Oscylator drga z $A = 0{,}1\\text{ m}$ i $\\omega_0 = 10\\text{ rad/s}$. Oblicz $v_{\\max}$ oraz $a_{\\max}$.",
+      "formulasMd": [
+        "$v_{\\max} = A\\omega_0,\\; a_{\\max} = A\\omega_0^2$"
+      ],
       "hints": [
-        "Maksimum prędkości osiągane jest w położeniu równowagi ($x = 0$), a przyspieszenia w skrajnym wychyleniu ($|x| = A$)."
+        "Podstaw wprost $A$ i $\\omega_0$."
       ],
       "solutionStepsMd": [
-        "$v_{\\max} = A\\omega_0 = 0{,}1 \\cdot 10 = 1\\text{ m/s}$.",
-        "$a_{\\max} = A\\omega_0^2 = 0{,}1 \\cdot 10^2 = 10\\text{ m/s}^2$."
+        "$v_{\\max} = 1\\text{ m/s}$, $a_{\\max} = 10\\text{ m/s}^2$."
       ],
-      "answerMd": "$v_{\\max} = 1\\text{ m/s}, \\quad a_{\\max} = 10\\text{ m/s}^2$",
-      "verificationPy": "A, w0 = sp.Rational(1, 10), sp.Rational(10)\nassert sp.simplify(A * w0 - 1) == 0\nassert sp.simplify(A * w0**2 - 10) == 0"
+      "answerMd": "$v_{\\max} = 1\\text{ m/s},\\; a_{\\max} = 10\\text{ m/s}^2$",
+      "verificationPy": "assert round(0.1*10, 6) == 1 and round(0.1*100, 6) == 10"
     },
     {
       "id": "wahadlo-matematyczne",
       "difficulty": 2,
-      "statementMd": "Jaką długość $l$ powinno mieć wahadło matematyczne, aby jego okres drgań małych wynosił $T = 2\\text{ s}$? Przyjmij $\\pi^2 \\approx 10$ oraz $g = 10\\text{ m/s}^2$.",
+      "statementMd": "Jaką długość $l$ powinno mieć wahadło matematyczne, aby miało okres $T = 2\\text{ s}$ ($g = \\pi^2\\text{ m/s}^2$)?",
+      "formulasMd": [
+        "$T = 2\\pi\\sqrt{\\frac{l}{g}}$"
+      ],
       "hints": [
-        "Przekształć wzór $T = 2\\pi\\sqrt{l/g}$ względem długości $l$."
+        "Wstaw $g = \\pi^2$, aby $\\pi$ się skróciło."
       ],
       "solutionStepsMd": [
-        "Podnosimy do kwadratu: $T^2 = 4\\pi^2 \\frac{l}{g} \\implies l = \\frac{g T^2}{4\\pi^2}$.",
-        "Wstawiamy $g = 10$, $T = 2$, $\\pi^2 = 10$: $l = \\frac{10 \\cdot 4}{4 \\cdot 10} = 1\\text{ m}$."
+        "$2 = 2\\pi\\frac{\\sqrt{l}}{\\pi} = 2\\sqrt{l} \\implies l = 1\\text{ m}$."
       ],
       "answerMd": "$l = 1\\text{ m}$",
-      "verificationPy": "g, T, pi2 = sp.Rational(10), sp.Rational(2), sp.Rational(10)\nl = g * T**2 / (4 * pi2)\nassert sp.simplify(l - 1) == 0"
+      "verificationPy": "import sympy as sp\nl = sp.Symbol('l', positive=True)\nassert sp.solve(2*sp.pi*sp.sqrt(l/sp.pi**2) - 2, l) == [1]",
+      "strategyPrompt": {
+        "options": [
+          "Podnieść wzór na okres wahadła do kwadratu",
+          "Użyć wzoru na sprężynę",
+          "Tw. Steinera"
+        ],
+        "correctIndex": 0,
+        "why": "Długość sekundowego wahadła to klasyczne $l \\approx 1\\text{ m}$."
+      }
+    },
+    {
+      "id": "energia-ek-ep-rowne",
+      "difficulty": 2,
+      "statementMd": "W jakim wychyleniu $x$ energia kinetyczna oscylatora harmonicznego jest równa jego energii potencjalnej?",
+      "formulasMd": [
+        "$\\frac{1}{2}kx^2 = \\frac{1}{2}\\left(\\frac{1}{2}kA^2\\right)$"
+      ],
+      "hints": [
+        "Wstaw $E_p = E_k \\implies 2 \\cdot \\frac{1}{2}kx^2 = \\frac{1}{2}kA^2$."
+      ],
+      "solutionStepsMd": [
+        "$x^2 = \\frac{A^2}{2} \\implies x = \\pm \\frac{A}{\\sqrt{2}}$."
+      ],
+      "answerMd": "$x = \\pm \\frac{A}{\\sqrt{2}}$",
+      "verificationPy": "import sympy as sp\nA, x = sp.symbols('A x', positive=True)\nassert sp.solve(2*x**2 - A**2, x) == [A/sp.sqrt(2)]",
+      "strategyPrompt": {
+        "options": [
+          "Zrównać $E_p = \\frac{1}{2}E_{\\text{całk}}$",
+          "Przyjąć $x = A/2$",
+          "Policzyć pochodną"
+        ],
+        "correctIndex": 0,
+        "why": "Energia zależy od $x^2$, więc połowa energii to $A/\\sqrt{2}$, nie $A/2$!"
+      }
+    },
+    {
+      "id": "dekrement-amplituda",
+      "difficulty": 2,
+      "statementMd": "W drganiach tłumionych stosunek dwóch kolejnych amplitud wynosi $\\frac{A_1}{A_2} = e^{0{,}5}$, a okres $T = 2\\text{ s}$. Oblicz dekrement $\\Lambda$ i współczynnik tłumienia $\\beta$.",
+      "formulasMd": [
+        "$\\Lambda = \\ln\\frac{A_n}{A_{n+1}} = \\beta T$"
+      ],
+      "hints": [
+        "$\\Lambda = \\ln(e^{0{,}5}) = 0{,}5$."
+      ],
+      "solutionStepsMd": [
+        "$\\Lambda = 0{,}5$, $\\beta = \\frac{\\Lambda}{T} = \\frac{0{,}5}{2} = 0{,}25\\text{ s}^{-1}$."
+      ],
+      "answerMd": "$\\Lambda = 0{,}5,\\; \\beta = 0{,}25\\text{ s}^{-1}$",
+      "verificationPy": "import math\nL = math.log(math.exp(0.5)); assert round(L, 6) == 0.5 and round(L/2, 6) == 0.25",
+      "strategyPrompt": {
+        "options": [
+          "Obliczyć logarytm naturalny stosunku amplitud i podzielić przez $T$",
+          "Policzyć $\\sqrt{k/m}$",
+          "Zastosować efekt Dopplera"
+        ],
+        "correctIndex": 0,
+        "why": "Dekrement $\\Lambda = \\beta T$ wprost łączy logarytm amplitud z czasem okresu."
+      }
+    },
+    {
+      "id": "czas-relaksacji-energia",
+      "difficulty": 2,
+      "statementMd": "Dla drgań tłumionych współczynnik $\\beta = 0{,}2\\text{ s}^{-1}$. Po jakim czasie amplituda zmaleje $e$ razy, a po jakim energia zmaleje $e$ razy?",
+      "formulasMd": [
+        "$A(t) = A_0 e^{-\\beta t},\\; E(t) = E_0 e^{-2\\beta t}$"
+      ],
+      "hints": [
+        "Czas relaksacji dla amplitudy to $\\tau = 1/\\beta$."
+      ],
+      "solutionStepsMd": [
+        "Amplituda: $t_A = \\frac{1}{0{,}2} = 5\\text{ s}$.",
+        "Energia: $t_E = \\frac{1}{2 \\cdot 0{,}2} = 2{,}5\\text{ s}$."
+      ],
+      "answerMd": "$t_A = 5\\text{ s},\\; t_E = 2{,}5\\text{ s}$",
+      "verificationPy": "b = 0.2; assert round(1/b, 6) == 5 and round(1/(2*b), 6) == 2.5",
+      "strategyPrompt": {
+        "options": [
+          "Porównać wykładniki $-\\beta t = -1$ oraz $-2\\beta t = -1$",
+          "Użyć wzoru na okres",
+          "Policzyć poziom w dB"
+        ],
+        "correctIndex": 0,
+        "why": "Energia zależy od kwadratu amplitudy, więc zanika dwa razy szybciej!"
+      }
     },
     {
       "id": "drgania-tlumione-beta",
-      "difficulty": 3,
-      "statementMd": "Układ o masie $m = 2\\text{ kg}$ i sztywności $k = 50\\text{ N/m}$ poddano tłumieniu o współczynniku oporu $b = 12\\text{ kg/s}$. Oblicz współczynnik tłumienia $\\beta = \\frac{b}{2m}$ oraz częstość drgań tłumionych $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$.",
+      "difficulty": 2,
+      "statementMd": "Układ $m = 2\\text{ kg}$, $k = 50\\text{ N/m}$ poddano tłumieniu $b = 12\\text{ kg/s}$. Oblicz $\\beta$ i częstość drgań tłumionych $\\omega$.",
+      "formulasMd": [
+        "$\\beta = \\frac{b}{2m},\\; \\omega_0 = \\sqrt{\\frac{k}{m}},\\; \\omega = \\sqrt{\\omega_0^2 - \\beta^2}$"
+      ],
       "hints": [
-        "Najpierw policz $\\omega_0 = \\sqrt{k/m}$, a potem $\\beta = b/(2m)$."
+        "$\\beta = 3\\text{ s}^{-1}$, $\\omega_0 = 5\\text{ rad/s}$."
       ],
       "solutionStepsMd": [
-        "Częstość własna: $\\omega_0 = \\sqrt{\\frac{50}{2}} = 5\\text{ rad/s}$.",
-        "Współczynnik tłumienia: $\\beta = \\frac{12}{2 \\cdot 2} = 3\\text{ s}^{-1}$.",
-        "Częstość drgań tłumionych: $\\omega = \\sqrt{5^2 - 3^2} = \\sqrt{16} = 4\\text{ rad/s}$."
+        "$\\omega = \\sqrt{25 - 9} = 4\\text{ rad/s}$."
       ],
-      "answerMd": "$\\beta = 3\\text{ s}^{-1}, \\quad \\omega = 4\\text{ rad/s}$",
-      "verificationPy": "m, k, b = sp.Rational(2), sp.Rational(50), sp.Rational(12)\nw0_sq = k / m\nbeta = b / (2 * m)\nw = sp.sqrt(w0_sq - beta**2)\nassert sp.simplify(beta - 3) == 0\nassert sp.simplify(w - 4) == 0"
+      "answerMd": "$\\beta = 3\\text{ s}^{-1},\\; \\omega = 4\\text{ rad/s}$",
+      "verificationPy": "import math\nassert math.sqrt(50/2 - (12/4)**2) == 4",
+      "strategyPrompt": {
+        "options": [
+          "Policzyć osobno $\\omega_0$ i $\\beta$, potem $\\sqrt{\\omega_0^2 - \\beta^2}$",
+          "Odjąć $\\omega_0 - \\beta$",
+          "Zasada zachowania energii"
+        ],
+        "correctIndex": 0,
+        "why": "To klasyczna trójka pitagorejska $3, 4, 5$!"
+      }
+    },
+    {
+      "id": "duze-tlumienie-dekrement",
+      "difficulty": 3,
+      "statementMd": "Drgania tłumione mają dekrement $\\Lambda = 2\\pi$ i okres $T = 2\\text{ s}$. Wyznacz współczynnik $\\beta$ oraz częstość własną nietłumioną $\\omega_0$.",
+      "formulasMd": [
+        "$\\beta = \\frac{\\Lambda}{T},\\; \\omega = \\frac{2\\pi}{T},\\; \\omega_0 = \\sqrt{\\omega^2 + \\beta^2}$"
+      ],
+      "hints": [
+        "$\\beta = \\pi\\text{ s}^{-1}$ i $\\omega = \\pi\\text{ rad/s}$."
+      ],
+      "solutionStepsMd": [
+        "$\\omega_0 = \\sqrt{\\pi^2 + \\pi^2} = \\pi\\sqrt{2}\\text{ rad/s}$."
+      ],
+      "answerMd": "$\\beta = \\pi\\text{ s}^{-1},\\; \\omega_0 = \\pi\\sqrt{2}\\text{ rad/s}$",
+      "verificationPy": "import sympy as sp\nb = 2*sp.pi/2; w = 2*sp.pi/2\nassert sp.simplify(sp.sqrt(w**2 + b**2) - sp.pi*sp.sqrt(2)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Z $\\Lambda$ i $T$ policzyć $\\beta$ i $\\omega$, a potem $\\omega_0 = \\sqrt{\\omega^2 + \\beta^2}$",
+          "Przyjąć $\\omega_0 = \\omega$",
+          "Zastosować tw. Steinera"
+        ],
+        "correctIndex": 0,
+        "why": "Przy dużym tłumieniu $\\omega_0$ jest istotnie większe niż $\\omega$!"
+      }
+    },
+    {
+      "id": "spadek-energii-10-okresow",
+      "difficulty": 3,
+      "statementMd": "Amplituda oscylatora tłumionego spadła z $10\\text{ cm}$ do $5\\text{ cm}$ w czasie $t = 4\\text{ s}$. Ile razy spadnie energia w tym samym czasie i jaka będzie amplituda po kolejnych $4\\text{ s}$?",
+      "formulasMd": [
+        "$A(t) = A_0 e^{-\\beta t},\\; E \\propto A^2$"
+      ],
+      "hints": [
+        "Po $4\\text{ s}$ amplituda maleje $2$ razy, więc po $8\\text{ s}$ zmaleje $4$ razy."
+      ],
+      "solutionStepsMd": [
+        "Energia maleje $2^2 = 4$ razy.",
+        "Amplituda po kolejnych $4\\text{ s}$: $5 / 2 = 2{,}5\\text{ cm}$."
+      ],
+      "answerMd": "Energia maleje $4$ razy; $A(8) = 2{,}5\\text{ cm}$",
+      "verificationPy": "assert (10/5)**2 == 4 and 5/2 == 2.5",
+      "strategyPrompt": {
+        "options": [
+          "Skorzystać z proporcjonalności $E \\propto A^2$ i wykładniczego zaniku",
+          "Odjąć liniowo $5\\text{ cm}$",
+          "Policzyć siłę tarcia"
+        ],
+        "correctIndex": 0,
+        "why": "Zanik wykładniczy mnoży amplitudę przez ten sam ułamek w równych odstępach czasu!"
+      }
     }
   ]
 }

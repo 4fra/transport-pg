@@ -1,54 +1,241 @@
 {
   "schemaVersion": 1,
-  "id": "pochodne-i-ekstrema",
-  "title": "Pochodne, de l'Hospital i ekstrema lokalne",
+  "id": "mat-pochodne-i-ekstrema",
+  "title": "Pochodne, de l'Hospital, Taylor i ekstrema",
   "topic": "pochodne-i-ekstrema",
   "problems": [
     {
       "id": "pochodna-zlozona",
       "difficulty": 1,
       "statementMd": "Wyznacz pochodną funkcji $f(x) = e^{2x} \\sin(x)$.",
-      "hints": ["Użyj reguły iloczynu $(uv)' = u'v + uv'$ oraz pochodnej funkcji złożonej."],
+      "formulasMd": [
+        "$(uv)' = u'v + uv',\\; (e^{kx})' = ke^{kx}$"
+      ],
+      "hints": [
+        "Zastosuj wzór na pochodną iloczynu oraz regułę łańcuchową dla $e^{2x}$."
+      ],
       "solutionStepsMd": [
+        "$(e^{2x})' = 2e^{2x}$ oraz $(\\sin x)' = \\cos x$.",
         "$f'(x) = 2e^{2x}\\sin x + e^{2x}\\cos x = e^{2x}(2\\sin x + \\cos x)$."
       ],
       "answerMd": "$f'(x) = e^{2x}(2\\sin x + \\cos x)$",
-      "verificationPy": "x = sp.Symbol('x')\nf = sp.exp(2*x)*sp.sin(x)\nassert sp.simplify(sp.diff(f, x) - sp.exp(2*x)*(2*sp.sin(x) + sp.cos(x))) == 0"
-    },
-    {
-      "id": "granica-lhospital",
-      "difficulty": 2,
-      "statementMd": "Oblicz granicę stosując regułę de l'Hospitala: $$\\lim_{x \\to 0} \\frac{\\sin(3x) - 3x}{x^3}.$$",
-      "hints": ["Różniczkuj osobno licznik i mianownik dla symbolu $\\frac{0}{0}$."],
-      "solutionStepsMd": [
-        "Po trzech krokach: $\\lim_{x \\to 0} \\frac{-27\\cos(3x)}{6} = -\\frac{9}{2}$."
-      ],
-      "answerMd": "$-\\frac{9}{2}$",
-      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit((sp.sin(3*x) - 3*x)/x**3, x, 0) == sp.Rational(-9, 2)"
-    },
-    {
-      "id": "ekstrema-lokalne",
-      "difficulty": 2,
-      "statementMd": "Wyznacz ekstrema lokalne funkcji $f(x) = x^3 - 3x^2 - 9x + 5$.",
-      "hints": ["Rozwiąż $f'(x) = 0$ i sprawdź znak drugiej pochodnej $f''(x)$."],
-      "solutionStepsMd": [
-        "$f'(x) = 3(x - 3)(x + 1) = 0 \\implies x_1 = -1,\\ x_2 = 3$.",
-        "$f''(-1) = -12 < 0$ (maksimum $10$), $f''(3) = 12 > 0$ (minimum $-22$)."
-      ],
-      "answerMd": "$\\max$: $f(-1) = 10$; $\\min$: $f(3) = -22$",
-      "verificationPy": "x = sp.Symbol('x')\nf = x**3 - 3*x**2 - 9*x + 5\ncrit = sorted(sp.solve(sp.diff(f, x), x))\nassert crit == [-1, 3] and f.subs(x, -1) == 10 and f.subs(x, 3) == -22"
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nassert sp.simplify(sp.diff(sp.exp(2*x)*sp.sin(x), x) - sp.exp(2*x)*(2*sp.sin(x) + sp.cos(x))) == 0"
     },
     {
       "id": "styczna-do-wykresu",
       "difficulty": 1,
       "statementMd": "Wyznacz równanie stycznej do wykresu funkcji $f(x) = x^2 + 1$ w punkcie $x_0 = 2$.",
-      "hints": ["Równanie stycznej to $y = f(x_0) + f'(x_0)(x - x_0)$."],
+      "formulasMd": [
+        "$y - f(x_0) = f'(x_0)(x - x_0)$"
+      ],
+      "hints": [
+        "Policz $f(2)$ oraz $f'(2)$."
+      ],
       "solutionStepsMd": [
         "$f(2) = 5$, $f'(x) = 2x \\implies f'(2) = 4$.",
-        "Styczna: $y = 5 + 4(x - 2) = 4x - 3$."
+        "$y - 5 = 4(x - 2) \\implies y = 4x - 3$."
       ],
       "answerMd": "$y = 4x - 3$",
-      "verificationPy": "x = sp.Symbol('x')\nf = x**2 + 1\ntan = f.subs(x, 2) + sp.diff(f, x).subs(x, 2)*(x - 2)\nassert sp.simplify(tan - (4*x - 3)) == 0"
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nf = x**2 + 1\ntan = f.subs(x, 2) + sp.diff(f, x).subs(x, 2)*(x - 2)\nassert sp.simplify(tan - (4*x - 3)) == 0"
+    },
+    {
+      "id": "pochodna-ln-arctg",
+      "difficulty": 1,
+      "statementMd": "Wyznacz pochodną funkcji $f(x) = \\ln(x^2 + 1) + \\operatorname{arctg}(x)$.",
+      "formulasMd": [
+        "$(\\ln u)' = \\frac{u'}{u},\\; (\\operatorname{arctg} x)' = \\frac{1}{1 + x^2}$"
+      ],
+      "hints": [
+        "Zwróć uwagę na wspólny mianownik $x^2 + 1$."
+      ],
+      "solutionStepsMd": [
+        "$(\\ln(x^2 + 1))' = \\frac{2x}{x^2 + 1}$ oraz $(\\operatorname{arctg} x)' = \\frac{1}{1 + x^2}$.",
+        "Po zsumowaniu: $f'(x) = \\frac{2x + 1}{x^2 + 1}$."
+      ],
+      "answerMd": "$f'(x) = \\frac{2x + 1}{x^2 + 1}$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nf = sp.log(x**2 + 1) + sp.atan(x)\nassert sp.simplify(sp.diff(f, x) - (2*x + 1)/(x**2 + 1)) == 0"
+    },
+    {
+      "id": "granica-lhospital",
+      "difficulty": 2,
+      "statementMd": "Oblicz granicę stosując regułę de l'Hospitala: $$\\lim_{x \\to 0} \\frac{\\sin(3x) - 3x}{x^3}.$$",
+      "formulasMd": [
+        "$\\lim \\frac{f}{g} = \\lim \\frac{f'}{g'}$ dla $\\frac{0}{0}$ lub $\\frac{\\infty}{\\infty}$"
+      ],
+      "hints": [
+        "Zastosuj regułę de l'Hospitala trzykrotnie (za każdym razem sprawdzając symbol $\\frac{0}{0}$)."
+      ],
+      "solutionStepsMd": [
+        "1. $\\frac{3\\cos(3x) - 3}{3x^2} = \\frac{\\cos(3x) - 1}{x^2}$ ($\\frac{0}{0}$).",
+        "2. $\\frac{-3\\sin(3x)}{2x}$ ($\\frac{0}{0}$). 3. $\\frac{-9\\cos(3x)}{2} \\to -\\frac{9}{2}$."
+      ],
+      "answerMd": "$-\\frac{9}{2}$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nassert sp.limit((sp.sin(3*x) - 3*x)/x**3, x, 0) == sp.Rational(-9, 2)",
+      "strategyPrompt": {
+        "options": [
+          "Sprawdzać symbol $\\frac{0}{0}$ i różniczkować licznik i mianownik osobno",
+          "Użyć wzoru na iloraz pochodnych",
+          "Zastosować tw. Bézouta"
+        ],
+        "correctIndex": 0,
+        "why": "W regule de l'Hospitala nigdy nie używasz wzoru na pochodną ilorazu!"
+      }
+    },
+    {
+      "id": "ekstrema-lokalne",
+      "difficulty": 2,
+      "statementMd": "Wyznacz ekstrema lokalne funkcji $f(x) = x^3 - 3x^2 - 9x + 5$.",
+      "formulasMd": [
+        "$f'(x_0) = 0 \\land f''(x_0) < 0 \\implies \\max,\\; > 0 \\implies \\min$"
+      ],
+      "hints": [
+        "Oblicz $f'(x) = 3(x^2 - 2x - 3) = 3(x - 3)(x + 1)$."
+      ],
+      "solutionStepsMd": [
+        "Punkty podejrzane: $x = -1$ oraz $x = 3$.",
+        "$f''(x) = 6x - 6$: $f''(-1) = -12 < 0$ (maks. $f(-1) = 10$); $f''(3) = 12 > 0$ (min. $f(3) = -22$)."
+      ],
+      "answerMd": "Maks. lok. $f(-1) = 10$; min. lok. $f(3) = -22$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nf = x**3 - 3*x**2 - 9*x + 5\nassert set(sp.solve(sp.diff(f, x), x)) == {-1, 3}\nassert f.subs(x, -1) == 10 and f.subs(x, 3) == -22",
+      "strategyPrompt": {
+        "options": [
+          "Policzyć $f'(x)$, znaleźć miejsca zerowe i zbadać znak $f'$ lub $f''$",
+          "Policzyć asymptoty ukośne",
+          "Rozłożyć na ułamki proste"
+        ],
+        "correctIndex": 0,
+        "why": "Ekstremum wymaga zmiany znaku pierwszej pochodnej."
+      }
+    },
+    {
+      "id": "punkt-przegiecia",
+      "difficulty": 2,
+      "statementMd": "Wyznacz przedziały wklęsłości, wypukłości i punkt przegięcia funkcji $f(x) = x^3 - 6x^2 + 2$.",
+      "formulasMd": [
+        "$f'' > 0$ (wypukła), $f'' < 0$ (wklęsła)"
+      ],
+      "hints": [
+        "Policz $f'(x) = 3x^2 - 12x$ i $f''(x) = 6x - 12$."
+      ],
+      "solutionStepsMd": [
+        "$f''(x) = 0 \\iff x = 2$. Dla $x < 2$: $f'' < 0$ (wklęsła); dla $x > 2$: $f'' > 0$ (wypukła).",
+        "Punkt przegięcia: $(2, f(2)) = (2, -14)$."
+      ],
+      "answerMd": "Wklęsła $(-\\infty, 2)$, wypukła $(2, +\\infty)$, przegięcie $(2, -14)$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nf = x**3 - 6*x**2 + 2\nassert sp.solve(sp.diff(f, x, 2), x) == [2] and f.subs(x, 2) == -14",
+      "strategyPrompt": {
+        "options": [
+          "Obliczyć drugą pochodną $f''(x)$ i zbadać zmianę jej znaku",
+          "Zrównać $f'(x) = 0$",
+          "Policzyć granicę w nieskończoności"
+        ],
+        "correctIndex": 0,
+        "why": "Wypukłość i przegięcie zależą od drugiej pochodnej."
+      }
+    },
+    {
+      "id": "wzor-maclaurina",
+      "difficulty": 2,
+      "statementMd": "Zapisz rozwinięcie Maclaurina rzędu $3$ dla funkcji $f(x) = e^{2x}$.",
+      "formulasMd": [
+        "$T_3(x) = f(0) + f'(0)x + \\frac{f''(0)}{2!}x^2 + \\frac{f'''(0)}{3!}x^3$"
+      ],
+      "hints": [
+        "Oblicz $f(0), f'(0), f''(0), f'''(0)$."
+      ],
+      "solutionStepsMd": [
+        "$f^{(k)}(x) = 2^k e^{2x} \\implies f^{(k)}(0) = 2^k$.",
+        "$T_3(x) = 1 + 2x + \\frac{4}{2}x^2 + \\frac{8}{6}x^3 = 1 + 2x + 2x^2 + \\frac{4}{3}x^3$."
+      ],
+      "answerMd": "$T_3(x) = 1 + 2x + 2x^2 + \\frac{4}{3}x^3$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nser = sp.series(sp.exp(2*x), x, 0, 4).removeO()\nassert sp.simplify(ser - (1 + 2*x + 2*x**2 + sp.Rational(4,3)*x**3)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Policzyć kolejne pochodne w $x_0 = 0$ i wstawić do wzoru Maclaurina",
+          "Podstawić $x = 2$ do stycznej",
+          "Zastosować regułę de l'Hospitala"
+        ],
+        "correctIndex": 0,
+        "why": "Maclaurin to szczególny przypadek Taylora w punkcie $x_0 = 0$."
+      }
+    },
+    {
+      "id": "lhospital-zero-razy-inf",
+      "difficulty": 3,
+      "statementMd": "Oblicz granicę prawostronną: $$\\lim_{x \\to 0^+} x \\ln x.$$",
+      "formulasMd": [
+        "Zamień $0 \\cdot \\infty$ na $\\frac{\\infty}{\\infty}$: $x\\ln x = \\frac{\\ln x}{1/x}$"
+      ],
+      "hints": [
+        "Zapisz $x \\ln x = \\frac{\\ln x}{x^{-1}}$ i zróżniczkuj górę i dół."
+      ],
+      "solutionStepsMd": [
+        "Symbol $\\frac{-\\infty}{+\\infty}$. Po zróżniczkowaniu: $\\frac{1/x}{-1/x^2} = -x$.",
+        "$\\lim_{x \\to 0^+} (-x) = 0$."
+      ],
+      "answerMd": "$0$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x', positive=True)\nassert sp.limit(x*sp.log(x), x, 0, '+') == 0",
+      "strategyPrompt": {
+        "options": [
+          "Przepisać jako iloraz $\\frac{\\ln x}{1/x}$ i zastosować de l'Hospitala",
+          "Podstawić od razu $x = 0$",
+          "Pomnożyć przez sprzężenie"
+        ],
+        "correctIndex": 0,
+        "why": "Reguła de l'Hospitala wymaga postaci $\\frac{0}{0}$ lub $\\frac{\\infty}{\\infty}$!"
+      }
+    },
+    {
+      "id": "optymalizacja-prostokat",
+      "difficulty": 3,
+      "statementMd": "Drut o długości $40\\text{ m}$ zagięto w kształt prostokąta. Jakie wymiary dadzą największe pole?",
+      "formulasMd": [
+        "Obwód: $2a + 2b = 40$, Pole: $P(a) = a(20 - a)$"
+      ],
+      "hints": [
+        "Zapisz $b = 20 - a$, więc $P(a) = 20a - a^2$ na $(0, 20)$."
+      ],
+      "solutionStepsMd": [
+        "$P'(a) = 20 - 2a = 0 \\implies a = 10\\text{ m}$.",
+        "$P''(a) = -2 < 0$ (maksimum), $b = 10\\text{ m}$, pole $P_{\\max} = 100\\text{ m}^2$."
+      ],
+      "answerMd": "$a = 10\\text{ m},\\; b = 10\\text{ m}$ ($P_{\\max} = 100\\text{ m}^2$)",
+      "verificationPy": "import sympy as sp\na = sp.Symbol('a')\nP = a*(20 - a)\nopt = sp.solve(sp.diff(P, a), a)[0]\nassert opt == 10 and P.subs(a, opt) == 100",
+      "strategyPrompt": {
+        "options": [
+          "Wyrazić pole jako funkcję jednej zmiennej i wyznaczyć maksimum przez $P'(a) = 0$",
+          "Policzyć asymptotę poziomą",
+          "Rozwiązać układ $3\\times 3$"
+        ],
+        "correctIndex": 0,
+        "why": "Najpierw zmniejsz liczbę zmiennych z obwodu, potem szukaj maksimum pochodną."
+      }
+    },
+    {
+      "id": "taylor-w-jedynce",
+      "difficulty": 3,
+      "statementMd": "Zapisz wielomian Taylora rzędu $2$ dla funkcji $f(x) = \\ln x$ w punkcie $x_0 = 1$.",
+      "formulasMd": [
+        "$T_2(x) = f(1) + f'(1)(x - 1) + \\frac{f''(1)}{2!}(x - 1)^2$"
+      ],
+      "hints": [
+        "$f'(x) = \\frac{1}{x}$, $f''(x) = -\\frac{1}{x^2}$."
+      ],
+      "solutionStepsMd": [
+        "$f(1) = 0$, $f'(1) = 1$, $f''(1) = -1$.",
+        "$T_2(x) = (x - 1) - \\frac{1}{2}(x - 1)^2$."
+      ],
+      "answerMd": "$T_2(x) = (x - 1) - \\frac{1}{2}(x - 1)^2$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nser = sp.series(sp.log(x), x, 1, 3).removeO()\nassert sp.simplify(ser - ((x - 1) - sp.Rational(1, 2)*(x - 1)**2)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Obliczyć $f(1), f'(1), f''(1)$ i rozwinąć względem $(x - 1)$",
+          "Rozwinąć w $x_0 = 0$",
+          "Zastosować tw. Bézouta"
+        ],
+        "correctIndex": 0,
+        "why": "Funkcja $\\ln x$ nie istnieje w $0$, więc rozwijamy ją w $x_0 = 1$!"
+      }
     }
   ]
 }

@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "a34c4b6d567f536ab4596b77c11c7ed4ab91d78f00de132a646a84d31e42e76a",
+      "sha256": "9ecfe8e40fedbdb1d46e7feefee9abce227509cead6ff8ba7136a6715dd1367f",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 55528
+      "bytes": 55508
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -26,28 +26,34 @@
       "bytes": 4619
     },
     "content/s1/fizyka/problems/bryla-sztywna.json": {
-      "sha256": "4500234752cd64876d328f43fda3a04e462360899a8584f22a6b9ce036903487",
+      "sha256": "93cc5bedf6fe4405a1f04ac295ec37c823a590e2e1e1e302ea6f774ccf2af32e",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 4305
+      "bytes": 10176
+    },
+    "content/s1/fizyka/problems/dynamika.json": {
+      "sha256": "5b60521d15089412603f8da857114882067cb19e9e85cd87f0d941a580fa8dd5",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 10455
     },
     "content/s1/fizyka/problems/fale-mechaniczne.json": {
-      "sha256": "5986fa12e310b6f0b10c8f3f600a72203d1bec5ad0df7be491f6913b0efb2390",
+      "sha256": "6bac524adf13446c81ce7f7344c0384820afcbd63e0d68dccc546febf18c0ede",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 4016
+      "bytes": 9031
     },
-    "content/s1/fizyka/problems/kinematyka-dynamika.json": {
-      "sha256": "4d810130f1c55b074b58e6c20aa1695a80f5b20bae2d0b08a8f26bec7a35a10e",
+    "content/s1/fizyka/problems/kinematyka.json": {
+      "sha256": "0414dfd6ddc16dd130c460242ce1969503d154c6f5bceffe861e4c5d3e3a6d30",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 7192
+      "bytes": 10171
     },
     "content/s1/fizyka/problems/ruch-drgajacy.json": {
-      "sha256": "9dd9e307c5bcc87b6c7a7ef727a8decf1f423a4e4eb03c823cfeb50bd8bca043",
+      "sha256": "feb9af331735f14d8182988d243ef0b3752985fd67a6ce3387bfa66a27fd48ee",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 3848
+      "bytes": 9819
     },
     "content/s1/fizyka/quizzes/bryla-sztywna.json": {
       "sha256": "4594b7e1071c66e3b828a9a48657c49a16c55dd8c4672d88481a570cc68eea68",
@@ -146,40 +152,40 @@
       "bytes": 6791
     },
     "content/s1/matematyka/problems/funkcje-elementarne.json": {
-      "sha256": "78c9d3eebccfcd42becfeb08993a451d7017c9e6a7bce6ff3f38089cf42c4ec3",
+      "sha256": "997d8dfb36cc78cda26a7ba1b8be75b20a92bc157f3182d1b786a3daa3bf5da1",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 2920
+      "bytes": 8774
     },
     "content/s1/matematyka/problems/granice-funkcji.json": {
-      "sha256": "ff00f67e6b3b861c923a37dfceeba132365443dc741ca3df5721b4dee24dd5bc",
+      "sha256": "b2be02c818a437168e8ce91921bdf7b84de2ba7b018b1e7450fcd251dda4ae89",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 2397
+      "bytes": 10236
     },
     "content/s1/matematyka/problems/logika-i-zbiory.json": {
-      "sha256": "dcd034043f9eb9bf2613a0f3fa39ff46513ce3c54415038322a4bf37774f3245",
+      "sha256": "c9f1c0ab1dfabd49b01dd67881fde9e9ec10b14ee863941a96fb180e3446e144",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 2918
+      "bytes": 9101
     },
     "content/s1/matematyka/problems/macierze-i-uklady.json": {
-      "sha256": "b4de36e26d02702aca2acc4755908ce3070d7856011a6a376d4686292dd08425",
+      "sha256": "7bc297df19ab50a9a73b716f5e9f3980290f9c066c4a817df523033784677057",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 4192
+      "bytes": 11734
     },
     "content/s1/matematyka/problems/pochodne-i-ekstrema.json": {
-      "sha256": "2a8d79a477bc97809e4a29bfbb59df0bb449239f7fae7d284b08379fead102b5",
+      "sha256": "9d20bcb1d0438182b3b4780f5593bf7abc7710e249e4624f9a678bfc3502f50f",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 2566
+      "bytes": 10464
     },
     "content/s1/matematyka/problems/wielomiany-i-wymierne.json": {
-      "sha256": "b71dbd63273b0e4455b10faa34036806f8e902b6bc004e05a5771013a012e712",
+      "sha256": "653e2957b718ea80d0fb5fc38af9c0a88b8d7192d49e5c3d2e120866147ccb52",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 2851
+      "bytes": 8846
     },
     "content/s1/matematyka/quizzes/funkcje-elementarne.json": {
       "sha256": "deae9f80c0658149095e999251cb47ba8c00559c5b8060b6622f1ea982498d88",

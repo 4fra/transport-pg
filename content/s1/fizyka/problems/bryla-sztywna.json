@@ -1,68 +1,235 @@
 {
   "schemaVersion": 1,
-  "id": "bryla-sztywna",
-  "title": "Bryła sztywna i ruch obrotowy - zadania",
+  "id": "fiz-bryla-sztywna",
+  "title": "Bryła sztywna, toczenie i statyka - zadania",
   "topic": "bryla-sztywna",
   "problems": [
     {
       "id": "moment-steinera-pret",
       "difficulty": 1,
-      "statementMd": "Jednorodny pręt o masie $m = 3\\text{ kg}$ i długości $L = 2\\text{ m}$ obraca się wokół osi prostopadłej do pręta przechodzącej przez jego koniec. Oblicz moment bezwładności pręta $I$ (dla osi przez środek masy $I_0 = \\frac{1}{12}mL^2$).",
+      "statementMd": "Jednorodny pręt ($m = 3\\text{ kg}$, $L = 2\\text{ m}$) obraca się wokół osi prostopadłej przechodzącej przez jego koniec. Oblicz $I$.",
+      "formulasMd": [
+        "$I = I_0 + md^2,\\; I_0 = \\frac{1}{12}mL^2$"
+      ],
       "hints": [
-        "Odległość osi obrotu od środka masy wynosi $d = L/2$.",
-        "Zastosuj twierdzenie Steinera: $I = I_0 + md^2$."
+        "Przesunięcie osi wynosi $d = L/2$."
       ],
       "solutionStepsMd": [
-        "Obliczamy moment względem środka masy: $I_0 = \\frac{1}{12} \\cdot 3 \\cdot 2^2 = 1\\text{ kg}\\cdot\\text{m}^2$.",
-        "Dodajemy składnik Steinera dla $d = 1\\text{ m}$: $md^2 = 3 \\cdot 1^2 = 3\\text{ kg}\\cdot\\text{m}^2$.",
-        "Sumujemy: $I = 1 + 3 = 4\\text{ kg}\\cdot\\text{m}^2 = \\frac{1}{3}mL^2$."
+        "$I = \\frac{1}{12}mL^2 + m\\frac{L^2}{4} = \\frac{1}{3}mL^2 = \\frac{1}{3}\\cdot 3 \\cdot 4 = 4\\text{ kg}\\cdot\\text{m}^2$."
       ],
       "answerMd": "$I = 4\\text{ kg}\\cdot\\text{m}^2$",
-      "verificationPy": "m, L = sp.Rational(3), sp.Rational(2)\nI0 = m * L**2 / 12\nI = I0 + m * (L / 2)**2\nassert sp.simplify(I - 4) == 0\nassert sp.simplify(I - m * L**2 / 3) == 0"
+      "verificationPy": "m, L = 3, 2; assert m*L**2/12 + m*(L/2)**2 == 4"
     },
     {
-      "id": "walec-rownia",
-      "difficulty": 2,
-      "statementMd": "Jednorodny walec pełny ($I_0 = \\frac{1}{2}mR^2$) stacza się bez poślizgu z równi pochyłej o kącie nachylenia $\\alpha = 30^\\circ$. Przyjmij $g = 10\\text{ m/s}^2$. Oblicz przyspieszenie środka masy walca $a$.",
+      "id": "kolo-zamachowe-moment",
+      "difficulty": 1,
+      "statementMd": "Koło zamachowe ($I = 5\\text{ kg}\\cdot\\text{m}^2$) rozpędza stały moment $M = 10\\text{ N}\\cdot\\text{m}$. Oblicz $\\varepsilon$ i $\\omega$ po $t = 4\\text{ s}$.",
+      "formulasMd": [
+        "$M = I\\varepsilon,\\; \\omega = \\varepsilon t$"
+      ],
       "hints": [
-        "Połącz równania $ma = mg\\sin\\alpha - T$ i $I_0 \\varepsilon = T R$ z więzem $a = \\varepsilon R$."
+        "Wyznacz $\\varepsilon = M/I$ i pomnóż przez $t$."
       ],
       "solutionStepsMd": [
-        "Z równania obrotowego: $T = \\frac{I_0 a}{R^2} = \\frac{1}{2}ma$.",
-        "Podstawiamy do ruchu postępowego: $ma = mg\\sin\\alpha - \\frac{1}{2}ma \\implies \\frac{3}{2}ma = mg\\sin\\alpha$.",
-        "Otrzymujemy $a = \\frac{2}{3}g\\sin 30^\\circ = \\frac{2}{3} \\cdot 10 \\cdot \\frac{1}{2} = \\frac{10}{3}\\text{ m/s}^2 \\approx 3{,}33\\text{ m/s}^2$."
+        "$\\varepsilon = 2\\text{ rad/s}^2$, $\\omega = 8\\text{ rad/s}$."
       ],
-      "answerMd": "$a = \\frac{10}{3}\\text{ m/s}^2 \\approx 3{,}33\\text{ m/s}^2$",
-      "verificationPy": "g = sp.Rational(10)\na = sp.Rational(2, 3) * g * sp.Rational(1, 2)\nassert sp.simplify(a - sp.Rational(10, 3)) == 0"
+      "answerMd": "$\\varepsilon = 2\\text{ rad/s}^2,\\; \\omega = 8\\text{ rad/s}$",
+      "verificationPy": "assert 10/5 == 2 and 2*4 == 8"
     },
     {
       "id": "energia-toczenia-walca",
-      "difficulty": 2,
-      "statementMd": "Walec pełny o masie $m = 4\\text{ kg}$ toczy się bez poślizgu po poziomej powierzchni z prędkością środka masy $v = 2\\text{ m/s}$. Oblicz całkowitą energię kinetyczną walca $E_k$.",
+      "difficulty": 1,
+      "statementMd": "Walec pełny ($m = 4\\text{ kg}$) toczy się bez poślizgu z prędkością $v = 3\\text{ m/s}$. Oblicz jego całkowitą energię kinetyczną.",
+      "formulasMd": [
+        "$E_k = \\frac{1}{2}mv^2 + \\frac{1}{2}I_0\\omega^2,\\; I_0 = \\frac{1}{2}mR^2$"
+      ],
       "hints": [
-        "Całkowita energia kinetyczna to suma energii ruchu postępowego i obrotowego: $E_k = \\frac{1}{2}mv^2 + \\frac{1}{2}I_0\\omega^2$."
+        "Dla walca pełnego $E_k = \\frac{3}{4}mv^2$."
       ],
       "solutionStepsMd": [
-        "Dla walca pełnego bez poślizgu $\\omega = v/R$, więc $\\frac{1}{2}I_0\\omega^2 = \\frac{1}{2}\\left(\\frac{1}{2}mR^2\\right)\\frac{v^2}{R^2} = \\frac{1}{4}mv^2$.",
-        "Sumujemy: $E_k = \\frac{1}{2}mv^2 + \\frac{1}{4}mv^2 = \\frac{3}{4}mv^2$.",
-        "Podstawiamy dane: $E_k = \\frac{3}{4} \\cdot 4 \\cdot 2^2 = 12\\text{ J}$."
+        "$E_k = \\frac{3}{4} \\cdot 4 \\cdot 9 = 27\\text{ J}$."
       ],
-      "answerMd": "$E_k = 12\\text{ J}$",
-      "verificationPy": "m, v = sp.Rational(4), sp.Rational(2)\nEk = sp.Rational(3, 4) * m * v**2\nassert sp.simplify(Ek - 12) == 0"
+      "answerMd": "$E_k = 27\\text{ J}$",
+      "verificationPy": "assert 0.75*4*9 == 27"
+    },
+    {
+      "id": "ciezarek-na-walcu",
+      "difficulty": 2,
+      "statementMd": "Ciężarek $m = 2\\text{ kg}$ opada na nici nawiniętej na walec ($M = 4\\text{ kg}$, $R = 0{,}2\\text{ m}$, $I = \\frac{1}{2}MR^2$, $g = 10\\text{ m/s}^2$). Oblicz przyspieszenie $a$.",
+      "formulasMd": [
+        "$mg - N = ma,\\; NR = I\\varepsilon,\\; a = \\varepsilon R$"
+      ],
+      "hints": [
+        "Wstaw $N = \\frac{I}{R^2}a = \\frac{1}{2}Ma$ do pierwszego równania."
+      ],
+      "solutionStepsMd": [
+        "$a = \\frac{mg}{m + M/2} = \\frac{20}{2 + 2} = 5\\text{ m/s}^2$."
+      ],
+      "answerMd": "$a = 5\\text{ m/s}^2$",
+      "verificationPy": "m, M, g = 2, 4, 10; assert m*g/(m + M/2) == 5",
+      "strategyPrompt": {
+        "options": [
+          "Układ równań ruchu postępowego dla $m$ i obrotowego dla walca",
+          "Wyłącznie zasada zachowania pędu",
+          "Prawo Hooke'a"
+        ],
+        "correctIndex": 0,
+        "why": "Masa walca działa jak dodatkowa bezwładność $\\frac{1}{2}M$!"
+      }
     },
     {
       "id": "moment-pedu-karuzela",
-      "difficulty": 3,
-      "statementMd": "Układ obrotowy ma początkowy moment bezwładności $I_1 = 6\\text{ kg}\\cdot\\text{m}^2$ i obraca się z prędkością kątową $\\omega_1 = 4\\text{ rad/s}$. Bez udziału zewnętrznych momentów sił jego moment bezwładności zmalał do $I_2 = 2\\text{ kg}\\cdot\\text{m}^2$. Oblicz nową prędkość kątową $\\omega_2$.",
+      "difficulty": 2,
+      "statementMd": "Układ ma $I_1 = 6\\text{ kg}\\cdot\\text{m}^2$ i $\\omega_1 = 2\\text{ rad/s}$. Po ściągnięciu ramion $I_2 = 2\\text{ kg}\\cdot\\text{m}^2$. Oblicz $\\omega_2$.",
+      "formulasMd": [
+        "$I_1\\omega_1 = I_2\\omega_2$"
+      ],
       "hints": [
-        "Zastosuj zasadę zachowania momentu pędu: $I_1 \\omega_1 = I_2 \\omega_2$."
+        "Oblicz $\\omega_2 = \\frac{I_1 \\omega_1}{I_2}$."
       ],
       "solutionStepsMd": [
-        "Brak zewnętrznego momentu sił oznacza $L = I\\omega = \\text{const}$.",
-        "Wyznaczamy $\\omega_2 = \\frac{I_1 \\omega_1}{I_2} = \\frac{6 \\cdot 4}{2} = 12\\text{ rad/s}$."
+        "$\\omega_2 = \\frac{6 \\cdot 2}{2} = 6\\text{ rad/s}$."
       ],
-      "answerMd": "$\\omega_2 = 12\\text{ rad/s}$",
-      "verificationPy": "I1, w1, I2 = sp.Rational(6), sp.Rational(4), sp.Rational(2)\nw2 = I1 * w1 / I2\nassert sp.simplify(w2 - 12) == 0"
+      "answerMd": "$\\omega_2 = 6\\text{ rad/s}$",
+      "verificationPy": "assert (6*2)/2 == 6",
+      "strategyPrompt": {
+        "options": [
+          "Zasada zachowania momentu pędu",
+          "II zasada dynamiki dla tarcia",
+          "Zasada zachowania energii"
+        ],
+        "correctIndex": 0,
+        "why": "Brak zewnętrznego momentu sił zachowuje $L = I\\omega$ (energia rośnie!)."
+      }
+    },
+    {
+      "id": "statyka-drabina",
+      "difficulty": 2,
+      "statementMd": "Jednorodna drabina ($m = 10\\text{ kg}$, $g = 10\\text{ m/s}^2$) stoi pod kątem $\\alpha = 45^\\circ$ przy gładkiej ścianie i szorstkiej podłodze. Oblicz minimalne $\\mu_s$, aby nie zsunęła się.",
+      "formulasMd": [
+        "$\\sum F_x = 0,\\; \\sum F_y = 0,\\; \\sum M = 0$"
+      ],
+      "hints": [
+        "Na podłodze $N = mg$, tarcie $T = R_s$. Moment względem stopy: $R_s L\\sin\\alpha = mg\\frac{L}{2}\\cos\\alpha$."
+      ],
+      "solutionStepsMd": [
+        "$R_s = \\frac{mg}{2\\operatorname{tg} 45^\\circ} = 50\\text{ N}$.",
+        "$\\mu_s = \\frac{R_s}{mg} = \\frac{50}{100} = 0{,}5$."
+      ],
+      "answerMd": "$\\mu_s = 0{,}5$",
+      "verificationPy": "import sympy as sp\nassert sp.Rational(1,2)/sp.tan(sp.pi/4) == sp.Rational(1,2)",
+      "strategyPrompt": {
+        "options": [
+          "Zapisać równowagę sił i momentów względem oparcia na podłodze",
+          "Zasada zachowania energii",
+          "Zasada zachowania pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Dla kąta $\\alpha$ moment względem podłogi od razu daje $R_s = \\frac{mg}{2\\operatorname{tg}\\alpha}$."
+      }
+    },
+    {
+      "id": "pocisk-w-tarczy",
+      "difficulty": 2,
+      "statementMd": "Kulka $m = 0{,}5\\text{ kg}$ ($v = 10\\text{ m/s}$) trafia stycznie w brzeg nieruchomej tarczy ($M = 2\\text{ kg}$, $R = 0{,}5\\text{ m}$, $I_0 = \\frac{1}{2}MR^2$) i wbija się w nią. Oblicz $\\omega$.",
+      "formulasMd": [
+        "$mvR = (I_0 + mR^2)\\omega$"
+      ],
+      "hints": [
+        "Policz $I_0 = 0{,}25$, $mR^2 = 0{,}125$, $L = mvR = 2{,}5$."
+      ],
+      "solutionStepsMd": [
+        "$I_{\\text{całk}} = 0{,}375\\text{ kg}\\cdot\\text{m}^2$.",
+        "$\\omega = \\frac{2{,}5}{0{,}375} = \\frac{20}{3} \\approx 6{,}67\\text{ rad/s}$."
+      ],
+      "answerMd": "$\\omega = \\frac{20}{3}\\text{ rad/s}$",
+      "verificationPy": "import sympy as sp\nm, v, M, R = sp.Rational(1,2), 10, 2, sp.Rational(1,2)\nassert (m*v*R)/(sp.Rational(1,2)*M*R**2 + m*R**2) == sp.Rational(20, 3)",
+      "strategyPrompt": {
+        "options": [
+          "Zasada zachowania momentu pędu względem osi tarczy",
+          "Zasada zachowania energii",
+          "Statyka"
+        ],
+        "correctIndex": 0,
+        "why": "Zderzenie niesprężyste: pęd kątowy jest zachowany!"
+      }
+    },
+    {
+      "id": "walec-rownia",
+      "difficulty": 3,
+      "statementMd": "Jednorodny walec pełny stacza się bez poślizgu z równi o kącie $\\alpha = 30^\\circ$ ($g = 10\\text{ m/s}^2$). Oblicz przyspieszenie środka masy $a$.",
+      "formulasMd": [
+        "$a = \\frac{g\\sin\\alpha}{1 + I_0/(mR^2)}$"
+      ],
+      "hints": [
+        "Dla walca pełnego $I_0/(mR^2) = \\frac{1}{2}$."
+      ],
+      "solutionStepsMd": [
+        "$a = \\frac{2}{3} \\cdot 10 \\cdot 0{,}5 = \\frac{10}{3} \\approx 3{,}33\\text{ m/s}^2$."
+      ],
+      "answerMd": "$a = \\frac{10}{3}\\text{ m/s}^2$",
+      "verificationPy": "import sympy as sp\nassert sp.Rational(2,3)*10*sp.Rational(1,2) == sp.Rational(10,3)",
+      "strategyPrompt": {
+        "options": [
+          "Równania ruchu postępowego i obrotowego z więzem $a = \\varepsilon R$",
+          "Zastosować tylko $a = g\\sin\\alpha$",
+          "Zasada zachowania pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Część energii idzie w obrót, więc $a = \\frac{2}{3}g\\sin\\alpha$."
+      }
+    },
+    {
+      "id": "wyscig-kula-walec",
+      "difficulty": 3,
+      "statementMd": "Kula pełna ($I_0 = \\frac{2}{5}mR^2$) i walec pełny ($I_0 = \\frac{1}{2}mR^2$) staczają się bez poślizgu z wysokości $h = 7\\text{ m}$ ($g = 10\\text{ m/s}^2$). Oblicz prędkość kuli na dole i porównaj z walcem.",
+      "formulasMd": [
+        "$mgh = \\frac{1}{2}mv^2\\left(1 + \\frac{I_0}{mR^2}\\right)$"
+      ],
+      "hints": [
+        "Dla kuli $1 + \\frac{2}{5} = \\frac{7}{5}$; dla walca $\\frac{3}{2}$."
+      ],
+      "solutionStepsMd": [
+        "Kula: $v_k = \\sqrt{\\frac{10}{7}gh} = \\sqrt{100} = 10\\text{ m/s}$.",
+        "Walec: $v_w = \\sqrt{\\frac{4}{3}gh} \\approx 9{,}66\\text{ m/s} < v_k$."
+      ],
+      "answerMd": "Kula $v_k = 10\\text{ m/s}$ (szybsza niż walec $\\approx 9{,}66\\text{ m/s}$)",
+      "verificationPy": "import math\nassert math.sqrt(10/7*10*7) == 10 and 10 > math.sqrt(4/3*10*7)",
+      "strategyPrompt": {
+        "options": [
+          "Zasada zachowania energii z częścią obrotową",
+          "II zasada Newtona bez obrotu",
+          "Zasada pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Mniejszy współczynnik $\\frac{I_0}{mR^2}$ daje większą prędkość, więc kula wygrywa!"
+      }
+    },
+    {
+      "id": "wozek-4-kola",
+      "difficulty": 3,
+      "statementMd": "Wózek o masie korpusu $M = 8\\text{ kg}$ na $4$ pełnych kołach (walce po $m = 1\\text{ kg}$) stacza się bez poślizgu z $h = 3{,}5\\text{ m}$ ($g = 10\\text{ m/s}^2$). Oblicz prędkość na dole.",
+      "formulasMd": [
+        "$(M + 4m)gh = \\frac{1}{2}(M + 4m)v^2 + 4 \\cdot \\frac{1}{2}\\left(\\frac{1}{2}mR^2\\right)\\frac{v^2}{R^2}$"
+      ],
+      "hints": [
+        "Zsumuj energię postępową masy $12\\text{ kg}$ i obrotową $4$ kół."
+      ],
+      "solutionStepsMd": [
+        "$(8 + 4) \\cdot 10 \\cdot 3{,}5 = 420\\text{ J}$.",
+        "$\\frac{1}{2}(8 + 4 + 2)v^2 = 7v^2 = 420 \\implies v^2 = 60 \\implies v = 2\\sqrt{15}\\text{ m/s}$."
+      ],
+      "answerMd": "$v = 2\\sqrt{15}\\text{ m/s}$",
+      "verificationPy": "import sympy as sp\nE = (8 + 4)*10*sp.Rational(7,2); v = sp.sqrt(2*E/14)\nassert sp.simplify(v - 2*sp.sqrt(15)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Zasada zachowania energii (postępowa wszystkiego + obrotowa 4 kół)",
+          "Traktować koła jak ślizgające się",
+          "Zasada zachowania pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Masa efektywna to $M + 4m + 2m = 14\\text{ kg}$!"
+      }
     }
   ]
 }

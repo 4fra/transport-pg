@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "macierze-i-uklady",
+  "id": "mat-macierze-i-uklady",
   "title": "Macierze, wyznaczniki i układy równań",
   "topic": "macierze-i-uklady",
   "problems": [
@@ -8,74 +8,234 @@
       "id": "wyznacznik-3x3",
       "difficulty": 1,
       "statementMd": "Oblicz wyznacznik macierzy $$A = \\begin{pmatrix} 2 & 1 & 3 \\\\ 0 & -1 & 4 \\\\ 1 & 2 & 0 \\end{pmatrix}.$$",
+      "formulasMd": [
+        "Reguła Sarrusa lub rozwinięcie Laplace'a względem wiersza z zerem"
+      ],
       "hints": [
-        "Użyj reguły Sarrusa lub rozwinięcia Laplace'a względem pierwszej kolumny (ma zero!)."
+        "Rozwiń względem pierwszej kolumny (ma zero w środku)."
       ],
       "solutionStepsMd": [
-        "Rozwinięcie Laplace'a względem pierwszej kolumny: $$\\det A = 2\\begin{vmatrix} -1 & 4 \\\\ 2 & 0 \\end{vmatrix} - 0 + 1\\begin{vmatrix} 1 & 3 \\\\ -1 & 4 \\end{vmatrix}.$$",
-        "Obliczamy minory: $2(0 - 8) + 1(4 - (-3)) = -16 + 7 = -9$."
+        "$2 \\cdot ((-1)\\cdot 0 - 4\\cdot 2) + 1 \\cdot (1\\cdot 4 - 3\\cdot(-1)) = 2(-8) + 7 = -9$."
       ],
       "answerMd": "$\\det A = -9$",
-      "verificationPy": "A = sp.Matrix([[2, 1, 3], [0, -1, 4], [1, 2, 0]])\nassert A.det() == -9"
+      "verificationPy": "import sympy as sp\nA = sp.Matrix([[2,1,3],[0,-1,4],[1,2,0]])\nassert A.det() == -9"
     },
     {
       "id": "macierz-odwrotna-2x2",
       "difficulty": 1,
       "statementMd": "Wyznacz macierz odwrotną $A^{-1}$ dla $$A = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}.$$",
+      "formulasMd": [
+        "$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$"
+      ],
       "hints": [
-        "Dla macierzy $2\\times 2$: $A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$."
+        "Oblicz $\\det A = 6 - 5 = 1$, zamień przekątną główną i zmień znaki poza nią."
       ],
       "solutionStepsMd": [
-        "Wyznacznik: $\\det A = 3\\cdot 2 - 1\\cdot 5 = 6 - 5 = 1 \\neq 0$, więc $A^{-1}$ istnieje.",
-        "Stosujemy wzór na macierz odwrotną: $$A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}.$$"
+        "$\\det A = 1$, więc $A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$."
       ],
       "answerMd": "$A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$",
-      "verificationPy": "A = sp.Matrix([[3, 1], [5, 2]])\nassert A.inv() == sp.Matrix([[2, -1], [-5, 3]])"
+      "verificationPy": "import sympy as sp\nA = sp.Matrix([[3,1],[5,2]])\nassert A.inv() == sp.Matrix([[2,-1],[-5,3]])"
+    },
+    {
+      "id": "mnozenie-macierzy-nieprzemienne",
+      "difficulty": 1,
+      "statementMd": "Dane są $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ i $B = \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$. Oblicz $AB$ oraz $BA$.",
+      "formulasMd": [
+        "$(AB)_{ij} = \\sum_k a_{ik} b_{kj}$"
+      ],
+      "hints": [
+        "Pomnóż wiersz pierwszej macierzy przez kolumnę drugiej; kolejność ma znaczenie."
+      ],
+      "solutionStepsMd": [
+        "$AB = \\begin{pmatrix} 7 & 2 \\\\ 3 & 1 \\end{pmatrix}$, $BA = \\begin{pmatrix} 1 & 2 \\\\ 3 & 7 \\end{pmatrix}$ ($AB \\neq BA$)."
+      ],
+      "answerMd": "$AB = \\begin{pmatrix} 7 & 2 \\\\ 3 & 1 \\end{pmatrix}$, $BA = \\begin{pmatrix} 1 & 2 \\\\ 3 & 7 \\end{pmatrix}$",
+      "verificationPy": "import sympy as sp\nA = sp.Matrix([[1,2],[0,1]]); B = sp.Matrix([[1,0],[3,1]])\nassert A*B == sp.Matrix([[7,2],[3,1]]) and B*A == sp.Matrix([[1,2],[3,7]])"
     },
     {
       "id": "rownanie-macierzowe-ax-b",
       "difficulty": 2,
-      "statementMd": "Rozwiąż równanie macierzowe $AX = B$, gdzie $$A = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 4 \\\\ 7 \\end{pmatrix}.$$",
+      "statementMd": "Rozwiąż równanie macierzowe $AX = B$, gdzie $A = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$ oraz $B = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}$.",
+      "formulasMd": [
+        "$AX = B \\implies X = A^{-1}B$ (mnożenie z LEWEJ!)"
+      ],
       "hints": [
-        "Pomnóż obie strony równania z lewej strony przez $A^{-1}$: $X = A^{-1}B$."
+        "Wyznacz $A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$ i oblicz $A^{-1}B$."
       ],
       "solutionStepsMd": [
-        "Korzystamy z wyznaczonej macierzy odwrotnej $A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$.",
-        "Obliczamy iloczyn (z zachowaniem kolejności!): $$X = A^{-1}B = \\begin{pmatrix} 2\\cdot 4 - 1\\cdot 7 \\\\ -5\\cdot 4 + 3\\cdot 7 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}.$$"
+        "$X = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & -1 \\\\ 1 & 3 \\end{pmatrix}$."
       ],
-      "answerMd": "$X = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$",
-      "verificationPy": "A = sp.Matrix([[3, 1], [5, 2]])\nB = sp.Matrix([[4], [7]])\nassert A.inv() * B == sp.Matrix([[1], [1]])"
+      "answerMd": "$X = \\begin{pmatrix} 0 & -1 \\\\ 1 & 3 \\end{pmatrix}$",
+      "verificationPy": "import sympy as sp\nA = sp.Matrix([[3,1],[5,2]]); B = sp.Matrix([[1,0],[2,1]])\nassert A.inv()*B == sp.Matrix([[0,-1],[1,3]])",
+      "strategyPrompt": {
+        "options": [
+          "Pomnożyć obie strony z lewej strony przez $A^{-1}$",
+          "Pomnożyć $B$ z prawej strony przez $A^{-1}$",
+          "Policz wyznacznik $B$"
+        ],
+        "correctIndex": 0,
+        "why": "Mnożenie macierzy nie jest przemienne: $A^{-1}B \\neq BA^{-1}$."
+      }
     },
     {
       "id": "uklad-rownan-3x3",
       "difficulty": 2,
       "statementMd": "Rozwiąż układ równań liniowych: $$\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases}$$",
+      "formulasMd": [
+        "Eliminacja Gaussa lub wzory Cramera $x_i = \\frac{\\det A_i}{\\det A}$"
+      ],
       "hints": [
-        "Dodaj pierwsze i trzecie równanie, aby od razu wyeliminować $z$."
+        "Dodaj równanie 1 i 3, żeby od razu wyeliminować $z$."
       ],
       "solutionStepsMd": [
-        "Dodajemy równania (1) + (3): $2x + 3y = 8$.",
-        "Dodajemy równania (2) + (3): $3x + y = 5 \\implies y = 5 - 3x$.",
-        "Podstawiamy: $2x + 3(5 - 3x) = 8 \\implies -7x = -7 \\implies x = 1$.",
-        "Wracając: $y = 2$, $z = 6 - 1 - 2 = 3$."
+        "R1 + R3: $2x + 3y = 8$; R2 + R3: $3x + y = 5$.",
+        "Stąd $x = 1, y = 2$, a z R1: $z = 3$."
       ],
-      "answerMd": "$x = 1,\\ y = 2,\\ z = 3$",
-      "verificationPy": "x, y, z = sp.symbols('x y z')\nsol = sp.solve([x+y+z-6, 2*x-y+z-3, x+2*y-z-2], [x, y, z])\nassert sol == {x: 1, y: 2, z: 3}"
+      "answerMd": "$x = 1,\\; y = 2,\\; z = 3$",
+      "verificationPy": "import sympy as sp\nx,y,z = sp.symbols('x y z')\nassert sp.solve([x+y+z-6, 2*x-y+z-3, x+2*y-z-2], [x,y,z]) == {x:1, y:2, z:3}",
+      "strategyPrompt": {
+        "options": [
+          "Zastosować eliminację Gaussa na macierzy rozszerzonej",
+          "Rozwinąć w szereg Taylora",
+          "Użyć reguły de l'Hospitala"
+        ],
+        "correctIndex": 0,
+        "why": "Eliminacja Gaussa jest najszybsza i najmniej podatna na błędy znaków."
+      }
     },
     {
       "id": "parametr-nieosobliwosc",
       "difficulty": 2,
-      "statementMd": "Wyznacz wszystkie wartości parametru $m \\in \\mathbb{R}$, dla których macierz $$A = \\begin{pmatrix} m & 2 \\\\ 3 & m - 1 \\end{pmatrix}$$ jest osobliwa (nieodwracalna).",
+      "statementMd": "Wyznacz wszystkie wartości parametru $m \\in \\mathbb{R}$, dla których macierz $A = \\begin{pmatrix} 1 & m & 2 \\\\ 0 & m - 1 & 3 \\\\ 2 & 2m & 4 + m \\end{pmatrix}$ jest nieosobliwa.",
+      "formulasMd": [
+        "Nieosobliwa $\\iff \\det A \\neq 0$"
+      ],
       "hints": [
-        "Macierz kwadratowa jest osobliwa wtedy i tylko wtedy, gdy $\\det A = 0$."
+        "Odejmij $2 \\cdot W_1$ od $W_3$ (dostaniesz macierz górnotrójkątną!)."
       ],
       "solutionStepsMd": [
-        "Obliczamy wyznacznik: $\\det A = m(m - 1) - 6 = m^2 - m - 6$.",
-        "Rozkładamy trójmian: $(m - 3)(m + 2) = 0$.",
-        "Rozwiązania: $m = -2$ lub $m = 3$."
+        "Po $W_3 \\leftarrow W_3 - 2W_1$: $\\det A = 1 \\cdot (m - 1) \\cdot m = m(m - 1)$.",
+        "Warunek $\\det A \\neq 0$ daje $m \\in \\mathbb{R} \\setminus \\{0, 1\\}$."
       ],
-      "answerMd": "$m \\in \\{-2, 3\\}$",
-      "verificationPy": "m = sp.Symbol('m')\nA = sp.Matrix([[m, 2], [3, m - 1]])\nassert sorted(sp.solve(A.det(), m)) == [-2, 3]"
+      "answerMd": "$m \\in \\mathbb{R} \\setminus \\{0, 1\\}$",
+      "verificationPy": "import sympy as sp\nm = sp.Symbol('m')\nA = sp.Matrix([[1,m,2],[0,m-1,3],[2,2*m,4+m]])\nassert set(sp.solve(A.det(), m)) == {0, 1}",
+      "strategyPrompt": {
+        "options": [
+          "Obliczyć $\\det A$ (najlepiej zerując pierwszą kolumnę) i nałożyć $\\det A \\neq 0$",
+          "Policzyć $A^T$",
+          "Znaleźć ekstrema funkcji"
+        ],
+        "correctIndex": 0,
+        "why": "Macierz ma odwrotną wtedy i tylko wtedy, gdy jej wyznacznik jest różny od zera."
+      }
+    },
+    {
+      "id": "laplace-4x4",
+      "difficulty": 2,
+      "statementMd": "Oblicz wyznacznik macierzy $4 \\times 4$ metodą Laplace'a: $$A = \\begin{pmatrix} 2 & 0 & 1 & 0 \\\\ 1 & 3 & 0 & 0 \\\\ 0 & 0 & 4 & 1 \\\\ 0 & 0 & 2 & 3 \\end{pmatrix}.$$",
+      "formulasMd": [
+        "$\\det A = \\sum_j (-1)^{i+j} a_{ij} \\det A_{ij}$",
+        "Macierz blokowo trójkątna: $\\det = \\det B_1 \\cdot \\det B_2$"
+      ],
+      "hints": [
+        "Podziel macierz na dwa bloki $2 \\times 2$ na przekątnej."
+      ],
+      "solutionStepsMd": [
+        "Lewy górny blok: $\\det\\begin{pmatrix}2&0\\\\1&3\\end{pmatrix} = 6$.",
+        "Prawy dolny blok: $\\det\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix} = 10$.",
+        "Iloczyn: $\\det A = 6 \\cdot 10 = 60$."
+      ],
+      "answerMd": "$\\det A = 60$",
+      "verificationPy": "import sympy as sp\nA = sp.Matrix([[2,0,1,0],[1,3,0,0],[0,0,4,1],[0,0,2,3]])\nassert A.det() == 60",
+      "strategyPrompt": {
+        "options": [
+          "Zauważyć strukturę blokową $2 \\times 2$ i pomnożyć dwa małe wyznaczniki",
+          "Rozwijać bez patrzenia po pierwszym wierszu",
+          "Liczyć rząd macierzy"
+        ],
+        "correctIndex": 0,
+        "why": "Dwa bloki $2\\times 2$ z zerem pod spodem upraszczają cały rachunek do 10 sekund!"
+      }
+    },
+    {
+      "id": "kronecker-capelli-parametr",
+      "difficulty": 3,
+      "statementMd": "Przeprowadź dyskusję liczby rozwiązań układu w zależności od parametru $p$: $$\\begin{cases} x + y = 2 \\\\ 2x + py = 4 \\end{cases}$$",
+      "formulasMd": [
+        "$\\operatorname{rz}(A) = \\operatorname{rz}(U) = n$: 1 rozw.",
+        "$\\operatorname{rz}(A) = \\operatorname{rz}(U) < n$: $\\infty$ rozw.",
+        "$\\operatorname{rz}(A) < \\operatorname{rz}(U)$: sprzeczny"
+      ],
+      "hints": [
+        "Policz $\\det A = p - 2$, potem sprawdź osobno $p = 2$."
+      ],
+      "solutionStepsMd": [
+        "Dla $p \\neq 2$: $\\det A \\neq 0$, więc dokładnie $1$ rozwiązanie ($x = 2, y = 0$).",
+        "Dla $p = 2$: drugie równanie to $2(x + y) = 4$, identyczne z pierwszym: $\\operatorname{rz}(A) = \\operatorname{rz}(U) = 1 < 2$, nieskończenie wiele rozwiązań."
+      ],
+      "answerMd": "$p \\neq 2$: 1 rozw. $(2,0)$; $p = 2$: nieskończenie wiele rozw.",
+      "verificationPy": "import sympy as sp\np = sp.Symbol('p')\nassert sp.Matrix([[1,1],[2,p]]).det() == p - 2\nassert sp.Matrix([[1,1,2],[2,2,4]]).rank() == 1",
+      "strategyPrompt": {
+        "options": [
+          "Policzyć $\\det A$ i porównać $\\operatorname{rz}(A)$ z $\\operatorname{rz}(U)$ (Kronecker-Capelli)",
+          "Użyć wzoru Maclaurina",
+          "Podnieść równania do kwadratu"
+        ],
+        "correctIndex": 0,
+        "why": "Wyznacznik od razu wydziela krytyczną wartość $p = 2$!"
+      }
+    },
+    {
+      "id": "rzad-macierzy-parametr",
+      "difficulty": 3,
+      "statementMd": "Wyznacz rząd macierzy $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 1 & 2 & k \\end{pmatrix}$ w zależności od parametru $k \\in \\mathbb{R}$.",
+      "formulasMd": [
+        "Rząd = największy wymiar niezerowego minora"
+      ],
+      "hints": [
+        "Odejmij $2W_1$ od $W_2$ oraz $W_1$ od $W_3$."
+      ],
+      "solutionStepsMd": [
+        "Po redukcji: $\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & k - 3 \\end{pmatrix}$.",
+        "Dla $k = 3$ zostaje jeden niezerowy wiersz ($\\operatorname{rz} A = 1$); dla $k \\neq 3$ dwa ($\\operatorname{rz} A = 2$)."
+      ],
+      "answerMd": "$\\operatorname{rz} A = 1$ dla $k = 3$; $\\operatorname{rz} A = 2$ dla $k \\neq 3$",
+      "verificationPy": "import sympy as sp\nassert sp.Matrix([[1,2,3],[2,4,6],[1,2,3]]).rank() == 1\nassert sp.Matrix([[1,2,3],[2,4,6],[1,2,5]]).rank() == 2",
+      "strategyPrompt": {
+        "options": [
+          "Zredukować wiersze eliminacją Gaussa i sprawdzić, kiedy zeruje się ostatni wiersz",
+          "Policzyć $A^{-1}$",
+          "Rozwinąć w szereg"
+        ],
+        "correctIndex": 0,
+        "why": "Dwie pierwsze kolumny są proporcjonalne, więc od razu widać maks. rząd $2$."
+      }
+    },
+    {
+      "id": "rownanie-axc-b",
+      "difficulty": 3,
+      "statementMd": "Rozwiąż równanie macierzowe $XA = B$ dla $A = \\begin{pmatrix} 1 & 2 \\\\ 1 & 3 \\end{pmatrix}$ oraz $B = \\begin{pmatrix} 2 & 5 \\\\ 0 & 1 \\end{pmatrix}$.",
+      "formulasMd": [
+        "$XA = B \\implies X = BA^{-1}$ (mnożenie z PRAWEJ!)"
+      ],
+      "hints": [
+        "Wyznacz $A^{-1} = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix}$ i oblicz $BA^{-1}$."
+      ],
+      "solutionStepsMd": [
+        "$\\det A = 3 - 2 = 1 \\implies A^{-1} = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix}$.",
+        "$X = BA^{-1} = \\begin{pmatrix} 2 & 5 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$."
+      ],
+      "answerMd": "$X = \\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$",
+      "verificationPy": "import sympy as sp\nA = sp.Matrix([[1,2],[1,3]]); B = sp.Matrix([[2,5],[0,1]])\nassert B*A.inv() == sp.Matrix([[1,1],[-1,1]])",
+      "strategyPrompt": {
+        "options": [
+          "Pomnożyć obie strony z PRAWEJ strony przez $A^{-1}$",
+          "Pomnożyć $A^{-1}$ z lewej strony przez $B$",
+          "Policzyć ślad macierzy"
+        ],
+        "correctIndex": 0,
+        "why": "W $XA = B$ macierz $A$ stoi z prawej strony $X$, więc kasujemy ją z prawej!"
+      }
     }
   ]
 }

@@ -1,67 +1,231 @@
 {
   "schemaVersion": 1,
-  "id": "fale-mechaniczne",
+  "id": "fiz-fale-mechaniczne",
   "title": "Fale mechaniczne i akustyka - zadania",
   "topic": "fale-mechaniczne",
   "problems": [
     {
       "id": "predkosc-fazowa-fali",
       "difficulty": 1,
-      "statementMd": "Równanie fali harmonicznej ma postać $y(x,t) = 0{,}05\\sin(20\\pi t - 4\\pi x)\\text{ m}$. Wyznacz okres $T$, długość fali $\\lambda$ oraz prędkość fazową $v$.",
+      "statementMd": "Równanie fali ma postać $y(x,t) = 0{,}05\\sin(20\\pi t - 4\\pi x)\\text{ m}$. Oblicz $f$, $\\lambda$ oraz prędkość fazową $v$.",
+      "formulasMd": [
+        "$\\omega = 2\\pi f,\\; k = \\frac{2\\pi}{\\lambda},\\; v = \\frac{\\omega}{k}$"
+      ],
       "hints": [
-        "Porównaj z postacią $y(x,t) = A\\sin(\\omega t - kx)$.",
-        "Użyj $T = 2\\pi/\\omega$, $\\lambda = 2\\pi/k$ oraz $v = \\omega/k$."
+        "Odczytaj $\\omega = 20\\pi$ i $k = 4\\pi$."
       ],
       "solutionStepsMd": [
-        "Odczytujemy $\\omega = 20\\pi\\text{ rad/s}$ oraz $k = 4\\pi\\text{ m}^{-1}$.",
-        "Okres: $T = \\frac{2\\pi}{20\\pi} = 0{,}1\\text{ s}$. Długość fali: $\\lambda = \\frac{2\\pi}{4\\pi} = 0{,}5\\text{ m}$.",
-        "Prędkość fazowa: $v = \\frac{\\omega}{k} = \\frac{20\\pi}{4\\pi} = 5\\text{ m/s}$."
+        "$f = 10\\text{ Hz}$, $\\lambda = 0{,}5\\text{ m}$, $v = 5\\text{ m/s}$."
       ],
-      "answerMd": "$T = 0{,}1\\text{ s}, \\quad \\lambda = 0{,}5\\text{ m}, \\quad v = 5\\text{ m/s}$",
-      "verificationPy": "w = 20 * sp.pi\nk = 4 * sp.pi\nassert sp.simplify(2*sp.pi/w - sp.Rational(1, 10)) == 0\nassert sp.simplify(2*sp.pi/k - sp.Rational(1, 2)) == 0\nassert sp.simplify(w/k - 5) == 0"
+      "answerMd": "$f = 10\\text{ Hz},\\; \\lambda = 0{,}5\\text{ m},\\; v = 5\\text{ m/s}$",
+      "verificationPy": "assert 20/2 == 10 and 2/4 == 0.5 and 20/4 == 5"
+    },
+    {
+      "id": "wezly-fala-stojaca",
+      "difficulty": 1,
+      "statementMd": "W fali stojącej odległość między sąsiednimi węzłami wynosi $0{,}25\\text{ m}$. Oblicz długość fali $\\lambda$ i odległość węzła od sąsiedniej strzałki.",
+      "formulasMd": [
+        "$d_{ww} = \\frac{\\lambda}{2},\\; d_{ws} = \\frac{\\lambda}{4}$"
+      ],
+      "hints": [
+        "Między sąsiednimi węzłami mieści się pół długości fali."
+      ],
+      "solutionStepsMd": [
+        "$\\lambda = 2 \\cdot 0{,}25 = 0{,}5\\text{ m}$, $d_{ws} = 0{,}125\\text{ m}$."
+      ],
+      "answerMd": "$\\lambda = 0{,}5\\text{ m},\\; d_{ws} = 0{,}125\\text{ m}$",
+      "verificationPy": "assert 2*0.25 == 0.5 and 0.5/4 == 0.125"
+    },
+    {
+      "id": "predkosc-dzwieku-dlugosc",
+      "difficulty": 1,
+      "statementMd": "Fala dźwiękowa ($v = 340\\text{ m/s}$) ma częstotliwość $f = 680\\text{ Hz}$. Oblicz jej długość $\\lambda$ i okres $T$.",
+      "formulasMd": [
+        "$v = \\lambda f,\\; T = \\frac{1}{f}$"
+      ],
+      "hints": [
+        "Podziel $v$ przez $f$."
+      ],
+      "solutionStepsMd": [
+        "$\\lambda = 0{,}5\\text{ m}$, $T = \\frac{1}{680}\\text{ s}$."
+      ],
+      "answerMd": "$\\lambda = 0{,}5\\text{ m},\\; T = \\frac{1}{680}\\text{ s}$",
+      "verificationPy": "assert 340/680 == 0.5"
     },
     {
       "id": "fala-stojaca-struna",
       "difficulty": 2,
-      "statementMd": "Struna o długości $L = 1{,}0\\text{ m}$ i gęstości liniowej masy $\\mu = 0{,}01\\text{ kg/m}$ jest napięta siłą $F_n = 100\\text{ N}$. Oblicz prędkość rozchodzenia się fali $v$ oraz częstotliwość podstawową $f_1$ fali stojącej.",
+      "statementMd": "Struna ($L = 1\\text{ m}$, $\\mu = 0{,}01\\text{ kg/m}$) jest napięta siłą $F_n = 100\\text{ N}$. Oblicz $v$ oraz częstotliwość podstawową $f_1$ i drugą harmoniczną $f_2$.",
+      "formulasMd": [
+        "$v = \\sqrt{\\frac{F_n}{\\mu}},\\; f_n = \\frac{nv}{2L}$"
+      ],
       "hints": [
-        "Wzór na prędkość na strunie: $v = \\sqrt{F_n / \\mu}$.",
-        "Dla tonu podstawowego ($n = 1$) długość struny spełnia $L = \\lambda_1 / 2$."
+        "$v = \\sqrt{100 / 0{,}01} = 100\\text{ m/s}$."
       ],
       "solutionStepsMd": [
-        "Obliczamy prędkość: $v = \\sqrt{\\frac{100}{0{,}01}} = \\sqrt{10000} = 100\\text{ m/s}$.",
-        "Częstotliwość podstawowa: $f_1 = \\frac{v}{2L} = \\frac{100}{2 \\cdot 1} = 50\\text{ Hz}$."
+        "$f_1 = \\frac{100}{2} = 50\\text{ Hz}$, $f_2 = 100\\text{ Hz}$."
       ],
-      "answerMd": "$v = 100\\text{ m/s}, \\quad f_1 = 50\\text{ Hz}$",
-      "verificationPy": "Fn, mu, L = sp.Rational(100), sp.Rational(1, 100), sp.Rational(1)\nv = sp.sqrt(Fn / mu)\nf1 = v / (2 * L)\nassert sp.simplify(v - 100) == 0\nassert sp.simplify(f1 - 50) == 0"
+      "answerMd": "$v = 100\\text{ m/s},\\; f_1 = 50\\text{ Hz},\\; f_2 = 100\\text{ Hz}$",
+      "verificationPy": "import math\nv = math.sqrt(100/0.01); assert v == 100 and v/2 == 50 and v == 100",
+      "strategyPrompt": {
+        "options": [
+          "Policzyć prędkość fali na strunie, potem harmoniczne $f_n$",
+          "Zastosować efekt Dopplera",
+          "Policzyć poziom dB"
+        ],
+        "correctIndex": 0,
+        "why": "Napięcie i masa na metr decydują o prędkości fali na strunie."
+      }
     },
     {
       "id": "efekt-dopplera-zblizanie",
       "difficulty": 2,
-      "statementMd": "Pojazd uprzywilejowany jedzie z prędkością $v_Z = 34\\text{ m/s}$ w stronę nieruchomego obserwatora i emituje dźwięk o częstotliwości $f = 900\\text{ Hz}$. Przyjmij prędkość dźwięku $v = 340\\text{ m/s}$. Oblicz częstotliwość odbieraną $f'$.",
+      "statementMd": "Pojazd jedzie z $v_Z = 34\\text{ m/s}$ w stronę nieruchomego obserwatora i trąbi ($f = 900\\text{ Hz}$, $v = 340\\text{ m/s}$). Oblicz słyszaną częstotliwość.",
+      "formulasMd": [
+        "$f' = f\\frac{v}{v - v_Z}$"
+      ],
       "hints": [
-        "Gdy źródło zbliża się do obserwatora, częstotliwość rośnie: $f' = f \\cdot \\frac{v}{v - v_Z}$."
+        "Wstaw $v - v_Z = 306\\text{ m/s}$."
       ],
       "solutionStepsMd": [
-        "Podstawiamy wartości: $f' = 900 \\cdot \\frac{340}{340 - 34} = 900 \\cdot \\frac{340}{306}$.",
-        "Po skróceniu $\\frac{340}{306} = \\frac{10}{9}$ otrzymujemy $f' = 900 \\cdot \\frac{10}{9} = 1000\\text{ Hz}$."
+        "$f' = 900 \\cdot \\frac{340}{306} = 1000\\text{ Hz}$."
       ],
       "answerMd": "$f' = 1000\\text{ Hz}$",
-      "verificationPy": "f, v, vZ = sp.Rational(900), sp.Rational(340), sp.Rational(34)\nfp = f * v / (v - vZ)\nassert sp.simplify(fp - 1000) == 0"
+      "verificationPy": "assert 900*340/(340 - 34) == 1000",
+      "strategyPrompt": {
+        "options": [
+          "Zbliżanie źródła daje minus w mianowniku (wyższe $f'$)",
+          "Plus w mianowniku",
+          "Zasada zachowania pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Zawsze sprawdź sens: zbliżanie podnosi ton!"
+      }
+    },
+    {
+      "id": "efekt-dopplera-oddalanie",
+      "difficulty": 2,
+      "statementMd": "Ten sam pojazd ($f = 900\\text{ Hz}$, $v_Z = 20\\text{ m/s}$, $v = 340\\text{ m/s}$) oddala się od nieruchomego obserwatora. Oblicz słyszaną częstotliwość.",
+      "formulasMd": [
+        "$f' = f\\frac{v}{v + v_Z}$"
+      ],
+      "hints": [
+        "Wstaw $v + v_Z = 360\\text{ m/s}$."
+      ],
+      "solutionStepsMd": [
+        "$f' = 900 \\cdot \\frac{340}{360} = 850\\text{ Hz}$."
+      ],
+      "answerMd": "$f' = 850\\text{ Hz}$",
+      "verificationPy": "assert 900*340/(340 + 20) == 850",
+      "strategyPrompt": {
+        "options": [
+          "Oddalanie źródła daje plus w mianowniku (niższe $f'$)",
+          "Minus w mianowniku",
+          "Policzyć dekrement tłumienia"
+        ],
+        "correctIndex": 0,
+        "why": "Oddalanie rozciąga fale, więc ton spada!"
+      }
     },
     {
       "id": "poziom-natezenia-dzwieku",
-      "difficulty": 3,
-      "statementMd": "Natężenie dźwięku wynosi $I = 10^{-5}\\text{ W/m}^2$. Przy progu słyszalności $I_0 = 10^{-12}\\text{ W/m}^2$ oblicz poziom natężenia dźwięku $L$ w decybelach.",
+      "difficulty": 2,
+      "statementMd": "Natężenie dźwięku wynosi $I = 10^{-5}\\text{ W/m}^2$ ($I_0 = 10^{-12}\\text{ W/m}^2$). Oblicz poziom natężenia $\\beta$ w dB.",
+      "formulasMd": [
+        "$\\beta = 10\\log_{10}\\frac{I}{I_0}$"
+      ],
       "hints": [
-        "Użyj wzoru logarytmicznego $L = 10\\log_{10}\\left(\\frac{I}{I_0}\\right)$."
+        "$I/I_0 = 10^7$."
       ],
       "solutionStepsMd": [
-        "Obliczamy iloraz: $\\frac{I}{I_0} = \\frac{10^{-5}}{10^{-12}} = 10^7$.",
-        "Stąd $L = 10 \\cdot \\log_{10}(10^7) = 10 \\cdot 7 = 70\\text{ dB}$."
+        "$\\beta = 10 \\cdot 7 = 70\\text{ dB}$."
       ],
-      "answerMd": "$L = 70\\text{ dB}$",
-      "verificationPy": "I, I0 = sp.Rational(1, 10**5), sp.Rational(1, 10**12)\nL = 10 * sp.log(I / I0, 10)\nassert sp.simplify(L - 70) == 0"
+      "answerMd": "$\\beta = 70\\text{ dB}$",
+      "verificationPy": "import math\nassert round(10*math.log10(1e-5/1e-12), 6) == 70",
+      "strategyPrompt": {
+        "options": [
+          "Policzyć logarytm dziesiętny stosunku $I/I_0$ i pomnożyć przez $10$",
+          "Użyć logarytmu naturalnego",
+          "Pomnożyć $I \\cdot I_0$"
+        ],
+        "correctIndex": 0,
+        "why": "Każdy rząd wielkości to dokładnie $+10\\text{ dB}$!"
+      }
+    },
+    {
+      "id": "natezenie-od-odleglosci",
+      "difficulty": 2,
+      "statementMd": "Źródło izotropowe emituje moc $P = 4\\pi \\cdot 10^{-3}\\text{ W}$. Oblicz natężenie dźwięku $I$ w odległości $r = 10\\text{ m}$.",
+      "formulasMd": [
+        "$I = \\frac{P}{4\\pi r^2}$"
+      ],
+      "hints": [
+        "Wstaw $4\\pi r^2 = 400\\pi$."
+      ],
+      "solutionStepsMd": [
+        "$I = \\frac{4\\pi \\cdot 10^{-3}}{400\\pi} = 10^{-5}\\text{ W/m}^2$."
+      ],
+      "answerMd": "$I = 10^{-5}\\text{ W/m}^2$",
+      "verificationPy": "import sympy as sp\nassert sp.simplify((4*sp.pi*sp.Rational(1,1000))/(4*sp.pi*100) - sp.Rational(1,100000)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Podzielić moc przez pole sfery $4\\pi r^2$",
+          "Podzielić przez $r$",
+          "Użyć wzoru na falę stojącą"
+        ],
+        "correctIndex": 0,
+        "why": "Moc rozchodzi się na sferę, więc $I$ maleje z kwadratem odległości."
+      }
+    },
+    {
+      "id": "doppler-oba-ruchome",
+      "difficulty": 3,
+      "statementMd": "Pociąg ($f = 600\\text{ Hz}$, $v_Z = 40\\text{ m/s}$) jedzie w stronę samochodu jadącego naprzeciw z $v_O = 20\\text{ m/s}$ ($v = 340\\text{ m/s}$). Oblicz słyszaną częstotliwość.",
+      "formulasMd": [
+        "$f' = f\\frac{v + v_O}{v - v_Z}$"
+      ],
+      "hints": [
+        "Wstaw $340 + 20 = 360$ oraz $340 - 40 = 300$."
+      ],
+      "solutionStepsMd": [
+        "$f' = 600 \\cdot \\frac{360}{300} = 720\\text{ Hz}$."
+      ],
+      "answerMd": "$f' = 720\\text{ Hz}$",
+      "verificationPy": "assert 600*(340 + 20)/(340 - 40) == 720",
+      "strategyPrompt": {
+        "options": [
+          "Oba ciała zbliżają się: góra $+v_O$, dół $-v_Z$",
+          "Oba znaki plus",
+          "Oba znaki minus"
+        ],
+        "correctIndex": 0,
+        "why": "Każde zbliżanie podnosi ton: większy licznik, mniejszy mianownik!"
+      }
+    },
+    {
+      "id": "poziom-db-10-zrodel",
+      "difficulty": 3,
+      "statementMd": "Jedna maszyna generuje poziom głośności $\\beta_1 = 60\\text{ dB}$. Ile wynosi poziom głośności $\\beta_{10}$ dla $10$ identycznych maszyn pracujących naraz?",
+      "formulasMd": [
+        "$\\Delta\\beta = 10\\log_{10}\\frac{I_2}{I_1}$"
+      ],
+      "hints": [
+        "$I_{10} = 10 I_1$, więc $\\beta_{10} = \\beta_1 + 10\\log_{10}(10)$."
+      ],
+      "solutionStepsMd": [
+        "$\\beta_{10} = 60 + 10 = 70\\text{ dB}$."
+      ],
+      "answerMd": "$\\beta_{10} = 70\\text{ dB}$",
+      "verificationPy": "import math\nassert round(60 + 10*math.log10(10), 6) == 70",
+      "strategyPrompt": {
+        "options": [
+          "Dodać $10\\log_{10}(10) = 10\\text{ dB}$ do $\\beta_1$",
+          "Pomnożyć $60\\text{ dB}$ przez $10$",
+          "Dodać $3\\text{ dB}$"
+        ],
+        "correctIndex": 0,
+        "why": "Decybele są skalą logarytmiczną: $10\\times$ większe natężenie to $+10\\text{ dB}$, nie $600\\text{ dB}$!"
+      }
     }
   ]
 }

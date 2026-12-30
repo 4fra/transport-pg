@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "fiz-kinematyka",
+  "title": "Kinematyka i rzuty 2D - zadania",
+  "topic": "kinematyka",
+  "problems": [
+    {
+      "id": "hamowanie-pociagu",
+      "difficulty": 1,
+      "statementMd": "Pociąg jedzie z prędkością $v_0 = 20\\text{ m/s}$ i hamuje z opóźnieniem $a = 2\\text{ m/s}^2$. Oblicz czas i drogę hamowania.",
+      "formulasMd": [
+        "$v = v_0 - at$",
+        "$s = \\frac{v_0^2}{2a}$"
+      ],
+      "hints": [
+        "Na końcu hamowania $v = 0$."
+      ],
+      "solutionStepsMd": [
+        "$t = \\frac{v_0}{a} = 10\\text{ s}$.",
+        "$s = \\frac{20^2}{2 \\cdot 2} = 100\\text{ m}$."
+      ],
+      "answerMd": "$t = 10\\text{ s},\\; s = 100\\text{ m}$",
+      "verificationPy": "v0, a = 20, 2\nassert v0/a == 10 and v0**2/(2*a) == 100"
+    },
+    {
+      "id": "pochodna-polozenia",
+      "difficulty": 1,
+      "statementMd": "Położenie punktu opisuje $x(t) = t^3 - 6t^2 + 9t$ $[\\text{m}]$. Oblicz prędkość i przyspieszenie w chwili $t = 2\\text{ s}$.",
+      "formulasMd": [
+        "$v(t) = \\frac{dx}{dt},\\; a(t) = \\frac{dv}{dt}$"
+      ],
+      "hints": [
+        "Zróżniczkuj $x(t)$ raz (prędkość) i drugi raz (przyspieszenie)."
+      ],
+      "solutionStepsMd": [
+        "$v(t) = 3t^2 - 12t + 9 \\implies v(2) = -3\\text{ m/s}$.",
+        "$a(t) = 6t - 12 \\implies a(2) = 0\\text{ m/s}^2$."
+      ],
+      "answerMd": "$v(2) = -3\\text{ m/s},\\; a(2) = 0\\text{ m/s}^2$",
+      "verificationPy": "import sympy as sp\nt = sp.Symbol('t'); x = t**3 - 6*t**2 + 9*t\nassert sp.diff(x, t).subs(t, 2) == -3 and sp.diff(x, t, 2).subs(t, 2) == 0"
+    },
+    {
+      "id": "spadek-swobodny",
+      "difficulty": 1,
+      "statementMd": "Z wysokości $H = 45\\text{ m}$ upuszczono kulkę ($g = 10\\text{ m/s}^2$). Oblicz czas spadania i prędkość końcową.",
+      "formulasMd": [
+        "$H = \\frac{1}{2}gt^2,\\; v = gt$"
+      ],
+      "hints": [
+        "Wyznacz czas z $H = \\frac{1}{2}gt^2$."
+      ],
+      "solutionStepsMd": [
+        "$t = \\sqrt{\\frac{90}{10}} = 3\\text{ s}$.",
+        "$v = 10 \\cdot 3 = 30\\text{ m/s}$."
+      ],
+      "answerMd": "$t = 3\\text{ s},\\; v = 30\\text{ m/s}$",
+      "verificationPy": "import sympy as sp\nH, g = 45, 10; t = sp.sqrt(sp.Rational(2*H, g))\nassert t == 3 and g*t == 30"
+    },
+    {
+      "id": "rzut-ukosny-zasieg",
+      "difficulty": 1,
+      "statementMd": "Ciało wyrzucono z prędkością $v_0 = 20\\text{ m/s}$ pod kątem $\\alpha = 30^\\circ$ ($g = 10\\text{ m/s}^2$). Oblicz maksymalną wysokość i zasięg.",
+      "formulasMd": [
+        "$h_{\\max} = \\frac{v_0^2\\sin^2\\alpha}{2g},\\; Z = \\frac{v_0^2\\sin 2\\alpha}{g}$"
+      ],
+      "hints": [
+        "Pamiętaj $\\sin 30^\\circ = \\frac{1}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$."
+      ],
+      "solutionStepsMd": [
+        "$h_{\\max} = \\frac{400 \\cdot 1/4}{20} = 5\\text{ m}$.",
+        "$Z = \\frac{400 \\cdot \\sqrt{3}/2}{10} = 20\\sqrt{3}\\text{ m}$."
+      ],
+      "answerMd": "$h_{\\max} = 5\\text{ m},\\; Z = 20\\sqrt{3}\\text{ m}$",
+      "verificationPy": "import sympy as sp\nv0, g = 20, 10; a = sp.pi/6\nassert v0**2*sp.sin(a)**2/(2*g) == 5 and sp.simplify(v0**2*sp.sin(2*a)/g - 20*sp.sqrt(3)) == 0"
+    },
+    {
+      "id": "rzut-pionowy-polowa-v",
+      "difficulty": 2,
+      "statementMd": "Ciało spada swobodnie z wysokości $H = 80\\text{ m}$ ($g = 10\\text{ m/s}^2$). Na jakiej wysokości jego prędkość jest równa połowie prędkości uderzenia?",
+      "formulasMd": [
+        "$v^2 = 2g(H - h)$"
+      ],
+      "hints": [
+        "Gdy prędkość maleje $2$ razy, przebyta droga spada $4$ razy."
+      ],
+      "solutionStepsMd": [
+        "Droga do połowy prędkości: $s = \\frac{H}{4} = 20\\text{ m}$.",
+        "Wysokość nad ziemią: $h = 80 - 20 = 60\\text{ m}$."
+      ],
+      "answerMd": "$h = 60\\text{ m}$",
+      "verificationPy": "H = 80; assert H - H/4 == 60",
+      "strategyPrompt": {
+        "options": [
+          "Zależność bez czasu $v^2 = 2gs$",
+          "Rzut ukośny z zasięgiem",
+          "Zasada pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Energia/wzór bez czasu natychmiast daje $(v_k/2)^2 = v_k^2/4$."
+      }
+    },
+    {
+      "id": "rzut-poziomy-wieza",
+      "difficulty": 2,
+      "statementMd": "Z wieży $H = 20\\text{ m}$ rzucono ciało poziomo z prędkością $v_0 = 15\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Oblicz zasięg i wartość prędkości przy uderzeniu.",
+      "formulasMd": [
+        "$H = \\frac{1}{2}gt^2,\\; Z = v_0 t,\\; v = \\sqrt{v_0^2 + (gt)^2}$"
+      ],
+      "hints": [
+        "Policz czas lotu $t = 2\\text{ s}$, potem $Z$ i $v_y = gt$."
+      ],
+      "solutionStepsMd": [
+        "$t = \\sqrt{40/10} = 2\\text{ s}$, $Z = 15 \\cdot 2 = 30\\text{ m}$.",
+        "$v_y = 20\\text{ m/s}$, $v = \\sqrt{15^2 + 20^2} = 25\\text{ m/s}$."
+      ],
+      "answerMd": "$Z = 30\\text{ m},\\; v = 25\\text{ m/s}$",
+      "verificationPy": "import math\nH, v0, g = 20, 15, 10; t = math.sqrt(2*H/g)\nassert t == 2 and v0*t == 30 and math.hypot(v0, g*t) == 25",
+      "strategyPrompt": {
+        "options": [
+          "Rozdzielić ruch na poziomy ($v_0$) i pionowy ($gt$)",
+          "Tw. Steinera",
+          "Zasada zachowania momentu pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Składowe $x$ i $y$ są od siebie całkowicie niezależne."
+      }
+    },
+    {
+      "id": "przyspieszenie-okrag",
+      "difficulty": 2,
+      "statementMd": "Punkt rusza ze spoczynku po okręgu o promieniu $R = 4\\text{ m}$ z przyspieszeniem stycznym $a_s = 2\\text{ m/s}^2$. Oblicz przyspieszenie całkowite po $t = 2\\text{ s}$.",
+      "formulasMd": [
+        "$v = a_s t,\\; a_n = \\frac{v^2}{R},\\; a = \\sqrt{a_s^2 + a_n^2}$"
+      ],
+      "hints": [
+        "Najpierw prędkość $v(2) = 4\\text{ m/s}$, potem $a_n = v^2/R$."
+      ],
+      "solutionStepsMd": [
+        "$v = 2 \\cdot 2 = 4\\text{ m/s}$, $a_n = \\frac{16}{4} = 4\\text{ m/s}^2$.",
+        "$a = \\sqrt{2^2 + 4^2} = 2\\sqrt{5}\\text{ m/s}^2$."
+      ],
+      "answerMd": "$a = 2\\sqrt{5}\\text{ m/s}^2$",
+      "verificationPy": "import sympy as sp\nas_, R, t = 2, 4, 2; v = as_*t; an = sp.Rational(v**2, R)\nassert sp.simplify(sp.sqrt(as_**2 + an**2) - 2*sp.sqrt(5)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Policzyć $a_s$ i $a_n$ osobno i złożyć z Pitagorasa",
+          "Dodać algebraicznie $a_s + a_n$",
+          "Użyć wzoru Dopplera"
+        ],
+        "correctIndex": 0,
+        "why": "Składowa styczna i normalna są do siebie prostopadłe!"
+      }
+    },
+    {
+      "id": "rzut-ukosny-polozenie",
+      "difficulty": 2,
+      "statementMd": "Ciało wyrzucono pod kątem $\\alpha = 45^\\circ$ z prędkością $v_0 = 20\\sqrt{2}\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Wyznacz $(x, y)$ po czasie $t = 1\\text{ s}$.",
+      "formulasMd": [
+        "$x(t) = v_0\\cos\\alpha \\cdot t$",
+        "$y(t) = v_0\\sin\\alpha \\cdot t - \\frac{1}{2}gt^2$"
+      ],
+      "hints": [
+        "Wstaw $v_{0x} = v_{0y} = 20\\text{ m/s}$ i $t = 1\\text{ s}$."
+      ],
+      "solutionStepsMd": [
+        "$x(1) = 20 \\cdot 1 = 20\\text{ m}$.",
+        "$y(1) = 20 \\cdot 1 - 5 \\cdot 1 = 15\\text{ m}$."
+      ],
+      "answerMd": "$x = 20\\text{ m},\\; y = 15\\text{ m}$",
+      "verificationPy": "vx, vy, g, t = 20, 20, 10, 1\nassert vx*t == 20 and vy*t - 0.5*g*t**2 == 15",
+      "strategyPrompt": {
+        "options": [
+          "Rozpisać składowe $v_{0x} = v_{0y} = 20\\text{ m/s}$",
+          "Użyć wzoru na zasięg",
+          "Zasada zachowania pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Dla $45^\\circ$ obie składowe prędkości początkowej są równe $20\\text{ m/s}$."
+      }
+    },
+    {
+      "id": "zderzenie-w-powietrzu",
+      "difficulty": 3,
+      "statementMd": "Z wieży $H = 45\\text{ m}$ rzucono ciało poziomo z $v_1 = 10\\text{ m/s}$. Z ziemi w odległości $x_0 = 20\\text{ m}$ jednocześnie wyrzucono pionowo drugie ciało. Jaką prędkość $v_2$ musi mieć drugie ciało, aby się spotkały ($g = 10\\text{ m/s}^2$)?",
+      "formulasMd": [
+        "$x_1(t) = x_2(t) \\land y_1(t) = y_2(t)$"
+      ],
+      "hints": [
+        "Z osi $x$: $v_1 t = x_0 \\implies t = 2\\text{ s}$. Następnie zrównaj $y_1(t) = y_2(t)$."
+      ],
+      "solutionStepsMd": [
+        "$t = \\frac{20}{10} = 2\\text{ s}$.",
+        "$H - \\frac{1}{2}gt^2 = v_2 t - \\frac{1}{2}gt^2 \\implies v_2 = \\frac{H}{t} = 22{,}5\\text{ m/s}$."
+      ],
+      "answerMd": "$v_2 = 22{,}5\\text{ m/s}$ (spotkanie po $t = 2\\text{ s}$)",
+      "verificationPy": "H, v1, x0 = 45, 10, 20; t = x0/v1; v2 = H/t\nassert t == 2 and v2 == 22.5 and (H - 5*t**2) > 0",
+      "strategyPrompt": {
+        "options": [
+          "Zrównać współrzędne $(x_1, y_1)$ i $(x_2, y_2)$ w tym samym czasie $t$",
+          "Zasada zachowania pędu",
+          "Tw. Steinera"
+        ],
+        "correctIndex": 0,
+        "why": "Warunek spotkania daje najpierw czas $t$ z osi $x$, potem $v_2$ z osi $y$."
+      }
+    },
+    {
+      "id": "dwa-ciala-opoznienie",
+      "difficulty": 3,
+      "statementMd": "Z wysokiej wieży upuszczono kulkę A, a po czasie $\\Delta t = 1\\text{ s}$ kulkę B ($g = 10\\text{ m/s}^2$). Jaka będzie odległość między nimi w chwili $t = 3\\text{ s}$ od puszczenia A?",
+      "formulasMd": [
+        "$s_A(t) = \\frac{1}{2}gt^2,\\; s_B(t) = \\frac{1}{2}g(t - \\Delta t)^2$"
+      ],
+      "hints": [
+        "$s_A = \\frac{1}{2}g \\cdot 3^2$, $s_B = \\frac{1}{2}g \\cdot 2^2$."
+      ],
+      "solutionStepsMd": [
+        "$s_A = 45\\text{ m}$, $s_B = 20\\text{ m}$.",
+        "Odległość $\\Delta s = 45 - 20 = 25\\text{ m}$."
+      ],
+      "answerMd": "$\\Delta s = 25\\text{ m}$",
+      "verificationPy": "g = 10; assert 0.5*g*3**2 - 0.5*g*2**2 == 25",
+      "strategyPrompt": {
+        "options": [
+          "Policz osobno drogi $s_A(3)$ i $s_B(2)$ i odejmij",
+          "Użyć wzoru na prędkość średnią",
+          "Zastosować efekt Dopplera"
+        ],
+        "correctIndex": 0,
+        "why": "Kulka B spada krócej o $\\Delta t = 1\\text{ s}$, więc ma $t_B = 2\\text{ s}$."
+      }
+    }
+  ]
+}

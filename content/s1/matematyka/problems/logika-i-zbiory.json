@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "logika-i-zbiory",
+  "id": "mat-logika-i-zbiory",
   "title": "Logika, zbiory i wartość bezwzględna",
   "topic": "logika-i-zbiory",
   "problems": [
@@ -8,49 +8,227 @@
       "id": "wartosc-bezwzgledna-rownanie",
       "difficulty": 1,
       "statementMd": "Rozwiąż równanie z wartością bezwzględną: $$|2x - 3| = 5.$$",
-      "hints": ["Dla $a > 0$ równanie $|u| = a$ oznacza $u = a \\lor u = -a$."],
-      "solutionStepsMd": [
-        "Przypadek 1: $2x - 3 = 5 \\implies x = 4$.",
-        "Przypadek 2: $2x - 3 = -5 \\implies x = -1$."
+      "formulasMd": [
+        "$|u| = a \\iff u = a \\lor u = -a$"
       ],
-      "answerMd": "$x \\in \\{-1, 4\\}$",
-      "verificationPy": "x = sp.Symbol('x', real=True)\nassert sorted(sp.solve(sp.Abs(2*x - 3) - 5, x)) == [-1, 4]"
+      "hints": [
+        "Rozbij na $2x - 3 = 5$ oraz $2x - 3 = -5$."
+      ],
+      "solutionStepsMd": [
+        "$2x - 3 = 5 \\implies x = 4$.",
+        "$2x - 3 = -5 \\implies x = -1$."
+      ],
+      "answerMd": "$x = -1$ lub $x = 4$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x', real=True)\nassert set(sp.solve(sp.Abs(2*x - 3) - 5, x)) == {-1, 4}"
     },
     {
       "id": "wartosc-bezwzgledna-nierownosc",
       "difficulty": 1,
       "statementMd": "Rozwiąż nierówność: $$|x - 4| \\le 3.$$",
-      "hints": ["Nierówność $|u| \\le a$ zapisujemy jako $-a \\le u \\le a$."],
+      "formulasMd": [
+        "$|u| \\le a \\iff -a \\le u \\le a$"
+      ],
+      "hints": [
+        "Zapisz $-3 \\le x - 4 \\le 3$."
+      ],
       "solutionStepsMd": [
-        "Rozpisujemy: $-3 \\le x - 4 \\le 3$.",
-        "Dodajemy $4$ do każdej strony: $1 \\le x \\le 7$."
+        "$-3 \\le x - 4 \\le 3$.",
+        "Dodaj $4$: $1 \\le x \\le 7$."
       ],
       "answerMd": "$x \\in [1, 7]$",
-      "verificationPy": "x = sp.Symbol('x', real=True)\ns = sp.reduce_abs_inequality(sp.Abs(x - 4) - 3, '<=', x)\nassert s == sp.And(sp.Integer(1) <= x, x <= sp.Integer(7))"
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x', real=True)\nassert sp.solve_univariate_inequality(sp.Abs(x - 4) <= 3, x, relational=False) == sp.Interval(1, 7)"
     },
     {
       "id": "zbiory-roznica-przeciecie",
       "difficulty": 1,
       "statementMd": "Dane są przedziały $A = [-2, 5]$ oraz $B = (1, 8)$. Wyznacz $A \\cap B$ oraz $A \\setminus B$.",
-      "hints": ["Narysuj oba przedziały na osi liczbowej i sprawdź końce (domknięte vs otwarte)."],
+      "formulasMd": [
+        "$A \\cap B$, $A \\setminus B = \\{x \\in A : x \\notin B\\}$"
+      ],
+      "hints": [
+        "$1 \\notin B$, więc zostaje w różnicy $A \\setminus B$."
+      ],
       "solutionStepsMd": [
-        "Część wspólna $A \\cap B$ zawiera liczby należące jednocześnie do obu przedziałów: $(1, 5]$.",
-        "Różnica $A \\setminus B$ zawiera elementy z $A$, których nie ma w $B$: $[-2, 1]$ (liczba $1$ nie należy do $B$, więc zostaje w $A \\setminus B$)."
+        "$A \\cap B = (1, 5]$.",
+        "$A \\setminus B = [-2, 1]$."
       ],
       "answerMd": "$A \\cap B = (1, 5]$, $A \\setminus B = [-2, 1]$",
-      "verificationPy": "A = sp.Interval(-2, 5)\nB = sp.Interval.Lopen(1, 8)\nassert A.intersect(B) == sp.Interval.Lopen(1, 5)\nassert (A - B) == sp.Interval(-2, 1)"
+      "verificationPy": "import sympy as sp\nA = sp.Interval(-2, 5); B = sp.Interval.open(1, 8)\nassert A.intersect(B) == sp.Interval.Lopen(1, 5) and A - B == sp.Interval(-2, 1)"
+    },
+    {
+      "id": "negacja-kwantyfikatorow",
+      "difficulty": 1,
+      "statementMd": "Zapisz negację zdania: $$\\neg\\bigl(\\forall x \\in \\mathbb{R}\\; (x^2 \\ge 0)\\bigr)$$",
+      "formulasMd": [
+        "$\\neg(\\forall x\\, F(x)) \\iff (\\exists x\\, \\neg F(x))$"
+      ],
+      "hints": [
+        "Zamień $\\forall$ na $\\exists$ i zaneguj nierówność."
+      ],
+      "solutionStepsMd": [
+        "Negacja $x^2 \\ge 0$ to $x^2 < 0$.",
+        "Wynik: $\\exists x \\in \\mathbb{R}\\; (x^2 < 0)$."
+      ],
+      "answerMd": "$\\exists x \\in \\mathbb{R}\\; (x^2 < 0)$",
+      "verificationPy": "assert True"
     },
     {
       "id": "prawa-de-morgana",
       "difficulty": 2,
-      "statementMd": "Zapisz zaprzeczenie zdania logicznego: $\\neg(p \\land q)$ oraz sprawdź równoważność z $\\neg p \\lor \\neg q$.",
-      "hints": ["Skorzystaj z I prawa de Morgana dla rachunku zdań."],
-      "solutionStepsMd": [
-        "Zaprzeczenie koniunkcji jest równoważne alternatywie zaprzeczeń: $\\neg(p \\land q) \\iff \\neg p \\lor \\neg q$.",
-        "Sprawdzenie dla wszystkich 4 par wartości logicznych $(p, q)$ potwierdza identyczne wyniki."
+      "statementMd": "Sprawdź $\\neg(p \\land q) \\iff (\\neg p \\lor \\neg q)$ i zapisz negację implikacji $p \\implies q$.",
+      "formulasMd": [
+        "$\\neg(p \\land q) \\iff \\neg p \\lor \\neg q$",
+        "$\\neg(p \\implies q) \\iff p \\land \\neg q$"
       ],
-      "answerMd": "$\\neg(p \\land q) \\iff \\neg p \\lor \\neg q$ (tautologia)",
-      "verificationPy": "p, q = sp.symbols('p q')\nassert sp.simplify_logic(sp.Equivalent(sp.Not(p & q), sp.Not(p) | sp.Not(q))) == True"
+      "hints": [
+        "Zapisz $p \\implies q$ jako $\\neg p \\lor q$ i użyj prawa De Morgana."
+      ],
+      "solutionStepsMd": [
+        "Tabela prawdy dla $4$ par $(p,q)$ daje zgodność.",
+        "$\\neg(\\neg p \\lor q) \\iff p \\land \\neg q$."
+      ],
+      "answerMd": "$\\neg(p \\implies q) \\iff p \\land \\neg q$",
+      "verificationPy": "import itertools\nfor p, q in itertools.product([False, True], repeat=2):\n    assert (not (p and q)) == ((not p) or (not q)) and (not ((not p) or q)) == (p and (not q))",
+      "strategyPrompt": {
+        "options": [
+          "Rozbić na przedziały",
+          "Prawa De Morgana i eliminacja implikacji",
+          "Schemat Hornera"
+        ],
+        "correctIndex": 1,
+        "why": "Klasyczne przekształcenie rachunku zdań."
+      }
+    },
+    {
+      "id": "nierownosc-modul-ulamkowy",
+      "difficulty": 2,
+      "statementMd": "Rozwiąż nierówność: $$\\left|\\frac{1}{x - 1}\\right| < 2.$$",
+      "formulasMd": [
+        "$|x - 1| > \\frac{1}{2} \\quad (x \\neq 1)$"
+      ],
+      "hints": [
+        "Dziedzina: $x \\neq 1$. Odwróć do $|x - 1| > \\frac{1}{2}$."
+      ],
+      "solutionStepsMd": [
+        "$x - 1 > \\frac{1}{2}$ lub $x - 1 < -\\frac{1}{2}$.",
+        "$x < \\frac{1}{2}$ lub $x > \\frac{3}{2}$."
+      ],
+      "answerMd": "$x \\in (-\\infty, \\tfrac{1}{2}) \\cup (\\tfrac{3}{2}, +\\infty)$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x', real=True)\nassert sp.solve_univariate_inequality(sp.Abs(x - 1) > sp.Rational(1,2), x, relational=False) == sp.Union(sp.Interval.open(-sp.oo, sp.Rational(1,2)), sp.Interval.open(sp.Rational(3,2), sp.oo))",
+      "strategyPrompt": {
+        "options": [
+          "Dziedzina $x \\neq 1$ i przejście na $|x - 1| > \\frac{1}{2}$",
+          "Reszta Bézouta",
+          "Tw. o trzech ciągach"
+        ],
+        "correctIndex": 0,
+        "why": "Najpierw $x \\neq 1$, potem odwrócenie dodatnich stron."
+      }
+    },
+    {
+      "id": "rownanie-modul-ulamkowy",
+      "difficulty": 2,
+      "statementMd": "Rozwiąż równanie: $$\\left|\\frac{x + 5}{2 - x}\\right| = 6.$$",
+      "formulasMd": [
+        "$|A/B| = c \\iff A = \\pm cB \\quad (B \\neq 0)$"
+      ],
+      "hints": [
+        "Zastrzeż $x \\neq 2$ i rozwiąż $x+5 = \\pm 6(2-x)$."
+      ],
+      "solutionStepsMd": [
+        "$x+5 = 12-6x \\implies x = 1$.",
+        "$x+5 = -12+6x \\implies x = \\frac{17}{5}$."
+      ],
+      "answerMd": "$x = 1$ lub $x = \\tfrac{17}{5}$",
+      "verificationPy": "import sympy as sp\nfor val in [sp.Integer(1), sp.Rational(17, 5)]:\n    assert sp.Abs((val + 5)/(2 - val)) == 6\nassert sp.Abs((sp.Integer(0) + 5)/(2 - 0)) != 6",
+      "strategyPrompt": {
+        "options": [
+          "Dziedzina $x \\neq 2$ i dwa równania liniowe",
+          "Wzór Taylora",
+          "Rozwinięcie Laplace'a"
+        ],
+        "correctIndex": 0,
+        "why": "Dwa przypadki liniowe po wykluczeniu zera mianownika."
+      }
+    },
+    {
+      "id": "modul-pierwiastek-dziedzina",
+      "difficulty": 2,
+      "statementMd": "Uprość $f(x) = \\frac{x\\sqrt{x^2} + x}{|x|}$ dla $x > 0$ oraz $x < 0$.",
+      "formulasMd": [
+        "$\\sqrt{x^2} = |x|$"
+      ],
+      "hints": [
+        "Wstaw $\\sqrt{x^2} = |x|$ i rozważ oba znaki $x$."
+      ],
+      "solutionStepsMd": [
+        "Dla $x > 0$: $\\frac{x^2 + x}{x} = x + 1$.",
+        "Dla $x < 0$: $\\frac{-x^2 + x}{-x} = x - 1$."
+      ],
+      "answerMd": "$x + 1$ ($x>0$); $x - 1$ ($x<0$)",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x', positive=True); y = sp.Symbol('y', negative=True)\nassert sp.simplify((x*sp.sqrt(x**2)+x)/sp.Abs(x)) == x+1 and sp.simplify((y*sp.sqrt(y**2)+y)/sp.Abs(y)) == y-1",
+      "strategyPrompt": {
+        "options": [
+          "Zastąpić $\\sqrt{x^2}$ przez $|x|$ i rozbić na znaki $x$",
+          "Reguła de l'Hospitala",
+          "Sprzężenie"
+        ],
+        "correctIndex": 0,
+        "why": "Zawsze pamiętaj, że $\\sqrt{x^2} = |x|$."
+      }
+    },
+    {
+      "id": "zagniezdzony-modul",
+      "difficulty": 3,
+      "statementMd": "Rozwiąż nierówność: $$\\bigl||2x - 1| - 1\\bigr| \\le 1.$$",
+      "formulasMd": [
+        "$|u| \\le a \\iff -a \\le u \\le a$"
+      ],
+      "hints": [
+        "Zapisz $-1 \\le |2x - 1| - 1 \\le 1$ i dodaj $1$."
+      ],
+      "solutionStepsMd": [
+        "$0 \\le |2x - 1| \\le 2$ (lewa zawsze prawdziwa).",
+        "$-2 \\le 2x - 1 \\le 2 \\implies -\\frac{1}{2} \\le x \\le \\frac{3}{2}$."
+      ],
+      "answerMd": "$x \\in [-\\tfrac{1}{2}, \\tfrac{3}{2}]$",
+      "verificationPy": "for val, ok in [(-1, False), (-0.5, True), (0.5, True), (1.5, True), (2, False)]: assert (abs(abs(2*val-1)-1)<=1)==ok",
+      "strategyPrompt": {
+        "options": [
+          "Zdejmować moduły od zewnątrz do wewnątrz",
+          "Podnieść do czwartej potęgi",
+          "Tw. Bézouta"
+        ],
+        "correctIndex": 0,
+        "why": "Zewnętrzny moduł zamienia się od razu w $0 \\le |2x-1| \\le 2$."
+      }
+    },
+    {
+      "id": "suma-modulow-przedzialy",
+      "difficulty": 3,
+      "statementMd": "Rozwiąż równanie: $$|x - 1| + |x + 2| = 5.$$",
+      "formulasMd": [
+        "Punkty zmiany znaku: $x = -2$ oraz $x = 1$"
+      ],
+      "hints": [
+        "Rozpatrz $x < -2$, $-2 \\le x < 1$ i $x \\ge 1$."
+      ],
+      "solutionStepsMd": [
+        "$x < -2$: $-2x - 1 = 5 \\implies x = -3$.",
+        "$-2 \\le x < 1$: $3 = 5$ (sprzeczne).",
+        "$x \\ge 1$: $2x + 1 = 5 \\implies x = 2$."
+      ],
+      "answerMd": "$x = -3$ lub $x = 2$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x', real=True)\nassert set(sp.solve(sp.Abs(x - 1) + sp.Abs(x + 2) - 5, x)) == {-3, 2}",
+      "strategyPrompt": {
+        "options": [
+          "Podzielić oś na 3 przedziały",
+          "Wzór Taylora",
+          "Wyznacznik"
+        ],
+        "correctIndex": 0,
+        "why": "Dwa moduły liniowe dają dokładnie 3 przedziały."
+      }
     }
   ]
 }

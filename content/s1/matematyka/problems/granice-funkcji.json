@@ -1,54 +1,242 @@
 {
   "schemaVersion": 1,
-  "id": "granice-funkcji",
-  "title": "Granice ciągów i funkcji oraz ciągłość",
+  "id": "mat-granice-funkcji",
+  "title": "Granice funkcji, ciągłość i asymptoty",
   "topic": "granice-funkcji",
   "problems": [
     {
       "id": "granica-zero-przez-zero",
       "difficulty": 1,
       "statementMd": "Oblicz granicę funkcji: $$\\lim_{x \\to 2} \\frac{x^2 - 4}{x^2 - 5x + 6}.$$",
-      "hints": ["Rozłóż licznik i mianownik na czynniki i skróć $(x - 2)$."],
+      "formulasMd": [
+        "$a^2 - b^2 = (a - b)(a + b)$"
+      ],
+      "hints": [
+        "Rozłóż licznik i mianownik na czynniki liniowe i skróć $(x - 2)$."
+      ],
       "solutionStepsMd": [
-        "Rozkładamy: $\\frac{(x - 2)(x + 2)}{(x - 2)(x - 3)} = \\frac{x + 2}{x - 3}$.",
-        "Podstawiamy $x = 2$: $\\frac{4}{-1} = -4$."
+        "Symbol nieoznaczony $\\frac{0}{0}$.",
+        "$\\frac{(x - 2)(x + 2)}{(x - 2)(x - 3)} = \\frac{x + 2}{x - 3} \\to \\frac{4}{-1} = -4$."
       ],
       "answerMd": "$-4$",
-      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit((x**2 - 4)/(x**2 - 5*x + 6), x, 2) == -4"
-    },
-    {
-      "id": "granica-z-e",
-      "difficulty": 2,
-      "statementMd": "Oblicz granicę ciągu: $$\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^{2n}.$$",
-      "hints": ["Wyodrębnij $\\left(1 + \\frac{3}{n}\\right)^{n/3} \\to e$."],
-      "solutionStepsMd": [
-        "Zapisujemy: $\\left[\\left(1 + \\frac{3}{n}\\right)^{n/3}\\right]^6 \\to e^6$."
-      ],
-      "answerMd": "$e^6$",
-      "verificationPy": "n = sp.Symbol('n', positive=True)\nassert sp.simplify(sp.limit((1 + 3/n)**(2*n), n, sp.oo) - sp.E**6) == 0"
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nassert sp.limit((x**2 - 4)/(x**2 - 5*x + 6), x, 2) == -4"
     },
     {
       "id": "granica-sinus",
       "difficulty": 1,
       "statementMd": "Oblicz granicę specjalną: $$\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}.$$",
-      "hints": ["Skorzystaj ze wzoru $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$."],
+      "formulasMd": [
+        "$\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$"
+      ],
+      "hints": [
+        "Doprowadź mianownik do $5x$, mnożąc i dzieląc przez $5$."
+      ],
       "solutionStepsMd": [
-        "Mnożymy i dzielimy przez $5$: $\\frac{5}{2} \\lim_{x \\to 0} \\frac{\\sin(5x)}{5x} = \\frac{5}{2}$."
+        "$\\frac{\\sin(5x)}{2x} = \\frac{5}{2} \\cdot \\frac{\\sin(5x)}{5x} \\to \\frac{5}{2} \\cdot 1 = \\frac{5}{2}$."
       ],
       "answerMd": "$\\frac{5}{2}$",
-      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit(sp.sin(5*x)/(2*x), x, 0) == sp.Rational(5, 2)"
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nassert sp.limit(sp.sin(5*x)/(2*x), x, 0) == sp.Rational(5, 2)"
+    },
+    {
+      "id": "granica-z-e-prosta",
+      "difficulty": 1,
+      "statementMd": "Oblicz granicę ciągu: $$\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^{2n}.$$",
+      "formulasMd": [
+        "$\\lim_{u \\to \\infty} \\left(1 + \\frac{1}{u}\\right)^u = e$"
+      ],
+      "hints": [
+        "Zapisz wykładnik jako $\\frac{n}{3} \\cdot 6$."
+      ],
+      "solutionStepsMd": [
+        "$\\left[\\left(1 + \\frac{3}{n}\\right)^{n/3}\\right]^6 \\to e^6$."
+      ],
+      "answerMd": "$e^6$",
+      "verificationPy": "import sympy as sp\nn = sp.Symbol('n', positive=True)\nassert sp.limit((1 + 3/n)**(2*n), n, sp.oo) == sp.exp(6)"
     },
     {
       "id": "granica-sprzezenie",
       "difficulty": 2,
       "statementMd": "Oblicz granicę stosując mnożenie przez sprzężenie: $$\\lim_{x \\to 0} \\frac{\\sqrt{x + 9} - 3}{x}.$$",
-      "hints": ["Pomnóż licznik i mianownik przez $\\sqrt{x + 9} + 3$."],
+      "formulasMd": [
+        "$(a - b)(a + b) = a^2 - b^2$"
+      ],
+      "hints": [
+        "Pomnóż górę i dół przez $(\\sqrt{x + 9} + 3)$."
+      ],
       "solutionStepsMd": [
-        "Licznik: $(x + 9) - 9 = x$.",
-        "Po skróceniu $x$: $\\lim_{x \\to 0} \\frac{1}{\\sqrt{x + 9} + 3} = \\frac{1}{6}$."
+        "$\\frac{(x + 9) - 9}{x(\\sqrt{x + 9} + 3)} = \\frac{1}{\\sqrt{x + 9} + 3} \\to \\frac{1}{6}$."
       ],
       "answerMd": "$\\frac{1}{6}$",
-      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit((sp.sqrt(x + 9) - 3)/x, x, 0) == sp.Rational(1, 6)"
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nassert sp.limit((sp.sqrt(x + 9) - 3)/x, x, 0) == sp.Rational(1, 6)",
+      "strategyPrompt": {
+        "options": [
+          "Pomnożyć licznik i mianownik przez sprzężenie $\\sqrt{x+9} + 3$",
+          "Tw. o trzech ciągach",
+          "Rozłożyć na ułamki proste"
+        ],
+        "correctIndex": 0,
+        "why": "Sprzężenie natychmiast usuwa pierwiastek i ujawnia czynnik $x$ do skrócenia."
+      }
+    },
+    {
+      "id": "granica-trzy-ciagi",
+      "difficulty": 2,
+      "statementMd": "Korzystając z twierdzenia o trzech ciągach, oblicz: $$\\lim_{n \\to \\infty} \\sqrt[n]{2^n + 3^n + 5^n}.$$",
+      "formulasMd": [
+        "$\\sqrt[n]{a} \\to 1 \\quad (a > 0)$",
+        "$a_n \\le b_n \\le c_n$"
+      ],
+      "hints": [
+        "Zapisz $5^n \\le 2^n + 3^n + 5^n \\le 3 \\cdot 5^n$ i spierwiastkuj."
+      ],
+      "solutionStepsMd": [
+        "$5 \\le \\sqrt[n]{2^n + 3^n + 5^n} \\le 5\\sqrt[n]{3}$.",
+        "Ponieważ $\\sqrt[n]{3} \\to 1$, oba końce dążą do $5$."
+      ],
+      "answerMd": "$5$",
+      "verificationPy": "import sympy as sp\nn = sp.Symbol('n', positive=True)\nassert sp.limit((2**n + 3**n + 5**n)**(1/n), n, sp.oo) == 5",
+      "strategyPrompt": {
+        "options": [
+          "Oszacować sumę przez największy wyraz $5^n$ i $3 \\cdot 5^n$",
+          "Mnożyć przez sprzężenie",
+          "Wyznaczyć asymptotę ukośną"
+        ],
+        "correctIndex": 0,
+        "why": "Pod pierwiastkiem $n$-tego stopnia rządzi zawsze największa podstawa."
+      }
+    },
+    {
+      "id": "ciaglosc-parametr",
+      "difficulty": 2,
+      "statementMd": "Wyznacz wartość parametru $a$, dla której funkcja $f(x) = \\begin{cases} \\frac{x^2 - 1}{x - 1}, & x \\neq 1 \\\\ a, & x = 1 \\end{cases}$ jest ciągła w $x_0 = 1$.",
+      "formulasMd": [
+        "$\\lim_{x \\to x_0} f(x) = f(x_0)$"
+      ],
+      "hints": [
+        "Oblicz $\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}$ i przyrównaj do $a$."
+      ],
+      "solutionStepsMd": [
+        "$\\lim_{x \\to 1} \\frac{(x - 1)(x + 1)}{x - 1} = \\lim_{x \\to 1} (x + 1) = 2$.",
+        "Zatem $a = 2$."
+      ],
+      "answerMd": "$a = 2$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nassert sp.limit((x**2 - 1)/(x - 1), x, 1) == 2",
+      "strategyPrompt": {
+        "options": [
+          "Zrównać granicę przy $x \\to 1$ z wartością $f(1) = a$",
+          "Policzyć drugą pochodną",
+          "Wyznaczyć funkcję odwrotną"
+        ],
+        "correctIndex": 0,
+        "why": "Ciągłość wymaga równości granicy z wartością w punkcie."
+      }
+    },
+    {
+      "id": "asymptoty-pion-poz",
+      "difficulty": 2,
+      "statementMd": "Wyznacz asymptotę pionową i poziomą wykresu funkcji: $$f(x) = \\frac{3x - 1}{x - 2}.$$",
+      "formulasMd": [
+        "Pionowa: $\\lim_{x \\to x_0^\\pm} f(x) = \\pm\\infty$",
+        "Pozioma: $y = \\lim_{x \\to \\pm\\infty} f(x)$"
+      ],
+      "hints": [
+        "Dziedzina: $x \\neq 2$. Policz granice przy $x \\to 2$ i $x \\to \\pm\\infty$."
+      ],
+      "solutionStepsMd": [
+        "$\\lim_{x \\to 2^+} f(x) = +\\infty$, więc asymptota pionowa to $x = 2$.",
+        "$\\lim_{x \\to \\pm\\infty} \\frac{3x - 1}{x - 2} = 3$, więc asymptota pozioma to $y = 3$."
+      ],
+      "answerMd": "Pionowa: $x = 2$; pozioma: $y = 3$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nf = (3*x - 1)/(x - 2)\nassert sp.limit(f, x, sp.oo) == 3\nassert sp.limit(f, x, 2, '+') == sp.oo",
+      "strategyPrompt": {
+        "options": [
+          "Sprawdzić punkt wyrzucony z dziedziny oraz granice w $\\pm\\infty$",
+          "Zastosować tw. Bézouta",
+          "Policzyć $f''(x)$"
+        ],
+        "correctIndex": 0,
+        "why": "Pionową szukasz w zerze mianownika, poziomą na krańcach dziedziny."
+      }
+    },
+    {
+      "id": "asymptota-ukosna",
+      "difficulty": 3,
+      "statementMd": "Wyznacz asymptotę ukośną funkcji $f(x) = \\frac{x^2 + 3x + 1}{x + 1}$ w $+\\infty$.",
+      "formulasMd": [
+        "$a = \\lim_{x \\to \\infty} \\frac{f(x)}{x},\\; b = \\lim_{x \\to \\infty} (f(x) - ax)$"
+      ],
+      "hints": [
+        "Oblicz $a = \\lim \\frac{f(x)}{x}$, potem $b = \\lim (f(x) - ax)$."
+      ],
+      "solutionStepsMd": [
+        "$a = \\lim_{x \\to +\\infty} \\frac{x^2 + 3x + 1}{x^2 + x} = 1$.",
+        "$b = \\lim_{x \\to +\\infty} \\left(\\frac{x^2 + 3x + 1}{x + 1} - x\\right) = \\lim_{x \\to +\\infty} \\frac{2x + 1}{x + 1} = 2$.",
+        "Asymptota ukośna: $y = x + 2$."
+      ],
+      "answerMd": "$y = x + 2$",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nf = (x**2 + 3*x + 1)/(x + 1)\na = sp.limit(f/x, x, sp.oo)\nb = sp.limit(f - a*x, x, sp.oo)\nassert (a, b) == (1, 2)",
+      "strategyPrompt": {
+        "options": [
+          "Obliczyć współczynniki $a$ i $b$ albo podzielić wielomiany z resztą",
+          "Rozwiązać równanie macierzowe",
+          "Sprawdzić parzystość"
+        ],
+        "correctIndex": 0,
+        "why": "Reszta $\\to 0$, więc część wielomianowa z dzielenia to wprost asymptota!"
+      }
+    },
+    {
+      "id": "granica-1-do-nieskonczonosci",
+      "difficulty": 3,
+      "statementMd": "Oblicz granicę: $$\\lim_{n \\to \\infty} \\left(\\frac{n + 4}{n + 1}\\right)^{2n}.$$",
+      "formulasMd": [
+        "$\\frac{n + 4}{n + 1} = 1 + \\frac{3}{n + 1}$"
+      ],
+      "hints": [
+        "Zapisz ułamek jako $1 + \\frac{3}{n + 1}$ i dopasuj wykładnik $\\frac{n + 1}{3}$."
+      ],
+      "solutionStepsMd": [
+        "$\\left(1 + \\frac{3}{n + 1}\\right)^{2n} = \\left[\\left(1 + \\frac{3}{n + 1}\\right)^{\\frac{n+1}{3}}\\right]^{\\frac{6n}{n+1}}$.",
+        "Podstawa dąży do $e$, wykładnik $\\frac{6n}{n+1} \\to 6$, więc wynik to $e^6$."
+      ],
+      "answerMd": "$e^6$",
+      "verificationPy": "import sympy as sp\nn = sp.Symbol('n', positive=True)\nassert sp.limit(((n + 4)/(n + 1))**(2*n), n, sp.oo) == sp.exp(6)",
+      "strategyPrompt": {
+        "options": [
+          "Przekształcić ułamek do postaci $1 + \\frac{k}{n + 1}$ pod liczbę $e$",
+          "Wystawić $n$ przed nawias",
+          "Pomnożyć przez sprzężenie"
+        ],
+        "correctIndex": 0,
+        "why": "To symbol $1^\\infty$, więc zawsze sprowadzasz do definicji liczby $e$."
+      }
+    },
+    {
+      "id": "granice-jednostronne-modul",
+      "difficulty": 3,
+      "statementMd": "Oblicz granice jednostronne i oceń, czy istnieje granica $\\lim_{x \\to 3} \\frac{|x - 3|}{x - 3}$.",
+      "formulasMd": [
+        "$|x - 3| = x - 3 \\;(x>3),\\; -(x - 3) \\;(x<3)$"
+      ],
+      "hints": [
+        "Sprawdź znak $(x - 3)$ po prawej i po lewej stronie punktu $3$."
+      ],
+      "solutionStepsMd": [
+        "Dla $x \\to 3^+$: $\\frac{x - 3}{x - 3} = 1$.",
+        "Dla $x \\to 3^-$: $\\frac{-(x - 3)}{x - 3} = -1$.",
+        "Ponieważ $1 \\neq -1$, granica w $x = 3$ nie istnieje."
+      ],
+      "answerMd": "Granica lewostronna $-1$, prawostronna $1$; granica nie istnieje",
+      "verificationPy": "import sympy as sp\nx = sp.Symbol('x')\nf = sp.Abs(x - 3)/(x - 3)\nassert sp.limit(f, x, 3, '+') == 1 and sp.limit(f, x, 3, '-') == -1",
+      "strategyPrompt": {
+        "options": [
+          "Rozbić moduł osobno dla $x \\to 3^+$ i $x \\to 3^-$",
+          "Zastosować regułę de l'Hospitala",
+          "Podstawić $x = 3$"
+        ],
+        "correctIndex": 0,
+        "why": "Gdy granice jednostronne są różne, granica dwustronna nie istnieje."
+      }
     }
   ]
 }
