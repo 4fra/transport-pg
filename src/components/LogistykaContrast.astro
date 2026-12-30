@@ -14,6 +14,10 @@ const duels = [
   { scenario: "Biały papier biurowy zostaje przerobiony na szary, słabszy jakościowo karton.", x: "Recykling", ax: "ZBLIŻONA JAKOŚĆ", y: "Downcycling", ay: "NIŻSZA JAKOŚĆ", ans: 1 },
   { scenario: "Klient odsyła za dużą bluzę z Allegro z powrotem do sklepu w stanie nowym.", x: "Logistyka zwrotna", ax: "ODZYSK WARTOŚCI", y: "Gospodarka odpadami", ay: "TYLKO ŚMIECI", ans: 0 },
   { scenario: "Rezerwa mleka na zapleczu Żabki chroni półkę, gdy dostawca utknie w korku.", x: "Zapas cykliczny", ax: "NORMALNA SPRZEDAŻ", y: "Zapas bezpieczeństwa", ay: "BUFOR NA OPÓŹNIENIE", ans: 1 },
+  { scenario: "Wynajęta ciężarówka tylko przewozi paletę z punktu A do B bez integracji działów.", x: "Transfer dóbr", ax: "SAM PRZEWÓZ", y: "Łańcuch dostaw", ay: "CAŁA SIEĆ FIRM", ans: 0 },
+  { scenario: "Każdy most powstaje według unikalnego projektu tworzonego od zera pod dane miejsce.", x: "PWM (na magazyn)", ax: "GOTOWE Z PÓŁKI", y: "PPZ (projekt)", ay: "PROJEKT OD ZERA", ans: 1 },
+  { scenario: "Szklana butelka wraca do rozlewni i ponownie trafia na półkę jako taka sama butelka.", x: "Pętla zamknięta", ax: "TEN SAM PRODUKT", y: "Pętla otwarta", ay: "INNA BRANŻA", ans: 0 },
+  { scenario: "Firma zamyka 4 małe magazyny regionalne i trzyma cały bufor w jednym obiekcie centralnym.", x: "Centralizacja zapasów", ax: "MNIEJ BUFORA", y: "Decentralizacja", ay: "BLIŻEJ KLIENTA", ans: 0 },
 ];
 const uid = "pulapki-duel";
 ---

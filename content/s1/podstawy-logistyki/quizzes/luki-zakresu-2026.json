@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Domknięcie zakresu 2026/2027 (słownie)",
+  "topic": "podstawy-i-zapasy",
+  "questions": [
+    {
+      "id": "lk-1",
+      "prompt": "Firma wysyła gotowy ładunek wynajętą ciężarówką z punktu A do punktu B bez planowania zakupów i zapasów u partnerów. Jakie pojęcie najlepiej opisuje tę sytuację?",
+      "options": [
+        "Zintegrowany łańcuch dostaw obejmujący współpracę dostawców, magazynów i sieci sprzedaży.",
+        "Prosty transfer dóbr ograniczony do fizycznego przemieszczenia towaru na jednym odcinku.",
+        "Pełna organizacja przepływów wewnętrznych łącząca wszystkie działy jednego przedsiębiorstwa.",
+        "Sterowanie produkcją w trybie ssącym oparte na ciągłym sygnale zużycia stanowisk."
+      ],
+      "correctIndex": 1,
+      "explanation": "Prosty transfer dóbr to najwęższy poziom (tylko przewóz). Pułapka to mylenie go z organizacją przepływów w całej firmie albo z pełnym łańcuchem dostaw obejmującym wiele podmiotów."
+    },
+    {
+      "id": "lk-2",
+      "prompt": "Producent zabawek buduje duży zapas towaru już we wrześniu, aby spokojnie obsłużyć pewny szczyt sprzedaży przed świętami w grudniu. Jaki to rodzaj zapasu?",
+      "options": [
+        "Zapas w drodze znajdujący się w trakcie fizycznego przewozu między zakładami.",
+        "Zapas cykliczny wynikający wyłącznie z rytmu standardowych dostaw w całym roku.",
+        "Zapas antycypacyjny tworzony z wyprzedzeniem pod przewidywaną sezonowość popytu.",
+        "Zapas asekuracyjny utrzymywany na wypadek nagłej awarii linii lub strajku."
+      ],
+      "correctIndex": 2,
+      "explanation": "Zapas antycypacyjny zabezpiecza przewidywalny wzrost popytu (np. sezonowy lub promocyjny). Pułapka to mylenie go z zapasem asekuracyjnym (nieprzewidywalne zakłócenia)."
+    },
+    {
+      "id": "lk-3",
+      "prompt": "Które zjawisko bezpośrednio opisuje koszt braku zapasów w handlu detalicznym takim jak sieć Żabka?",
+      "options": [
+        "Opłata za wynajem dodatkowej powierzchni magazynowej i ogrzewanie regałów.",
+        "Utracona marża, spadek zaufania klienta oraz ryzyko przejścia do konkurencji.",
+        "Koszt kapitału zamrożonego w niesprzedanych produktach zalegających na zapleczu.",
+        "Opłata administracyjna związana z wystawieniem i rozliczeniem kolejnego zamówienia."
+      ],
+      "correctIndex": 1,
+      "explanation": "Koszt braku zapasu to strata sprzedaży, kary umowne i utrata lojalności klienta. Pozostałe odpowiedzi opisują koszt utrzymania zapasu albo koszt złożenia zamówienia."
+    },
+    {
+      "id": "lk-4",
+      "prompt": "Kierownik magazynu podnosi docelowy poziom obsługi klienta z 95% na 99% przy niezmiennej zmienności popytu. Co dzieje się w praktyce z zapasem bezpieczeństwa i kosztem?",
+      "options": [
+        "Zapas bezpieczeństwa i koszt jego utrzymania rosną nieproporcjonalnie szybko wraz z wymogiem niezawodności.",
+        "Zapas bezpieczeństwa maleje, ponieważ częstsze zamówienia automatycznie eliminują wahania popytu.",
+        "Zapas bezpieczeństwa pozostaje stały, a zmienia się wyłącznie stawka za przewóz palet.",
+        "Zapas bezpieczeństwa spada do zera, gdyż wysoki poziom obsługi dotyczy tylko dystrybucji."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przejście z 95% na 99% (a tym bardziej 99,9%) wymaga znacznie większego współczynnika bezpieczeństwa Z i bardzo silnie podnosi bufor oraz zamrożony kapitał."
+    },
+    {
+      "id": "lk-5",
+      "prompt": "W modelu ekonomicznej wielkości zamówienia przedsiębiorstwo decyduje się zamawiać znacznie rzadziej, ale w dużo większych partiach jednorazowych. Jaki jest bezpośredni skutek tej decyzji?",
+      "options": [
+        "Rośnie roczny koszt składania zamówień, natomiast maleje koszt utrzymania zapasu w magazynie.",
+        "Maleją jednocześnie roczny koszt składania zamówień oraz koszt utrzymania zapasu magazynowego.",
+        "Maleje roczny koszt składania zamówień, natomiast rośnie koszt utrzymania zapasu w magazynie.",
+        "Oba główne składniki kosztu pozostają niezmienne, ponieważ łączny popyt roczny się nie zmienia."
+      ],
+      "correctIndex": 2,
+      "explanation": "Większa partia oznacza mniej zamówień w roku (niższy koszt zamawiania), ale wyższy średni stan magazynowy (wyższy koszt utrzymania). Optimum leży w punkcie równowagi tych dwóch kosztów."
+    },
+    {
+      "id": "lk-6",
+      "prompt": "Fabryka mebli trzyma w magazynie standardowe nogi i blaty, a krzesło skręca i tapiceruje dopiero po wyborze tkaniny przez klienta. Jak nazywa się ten model indywidualizacji?",
+      "options": [
+        "PWM (produkty wytwarzane do magazynu z pełnym wyrobem gotowym na półce).",
+        "PPZ (produkty projektowane od zera na indywidualne zlecenie klienta końcowego).",
+        "PMZ (produkty montowane lub wykańczane dopiero po wpływie zamówienia klienta).",
+        "PWZ (produkty wytwarzane w całości od surowców dopiero po otrzymaniu zlecenia)."
+      ],
+      "correctIndex": 2,
+      "explanation": "PMZ (montaż/wykończenie na zamówienie) łączy szybki czas dostawy modułów magazynowych z możliwością personalizacji. Pułapka to mylenie go z PWM (zero zmian po zamówieniu) i PPZ (projekt od zera)."
+    },
+    {
+      "id": "lk-7",
+      "prompt": "Most kolejowy powstaje wyłącznie według unikalnego projektu technicznego tworzonego pod konkretną lokalizację i warunki gruntowe. Który model produkcji opisuje ten przypadek?",
+      "options": [
+        "PPZ (produkty projektowane i wykonywane pod konkretne, jednorazowe zamówienie).",
+        "PWM (produkty wytwarzane seryjnie do magazynu na podstawie ogólnej prognozy).",
+        "PMZ (produkty montowane z gotowych modułów dobranych dopiero przy sprzedaży).",
+        "Zapas cykliczny utrzymywany w sieci punktów dystrybucji pod codzienną sprzedaż."
+      ],
+      "correctIndex": 0,
+      "explanation": "PPZ oznacza najdłuższy czas realizacji i największe zaangażowanie klienta, bo punkt indywidualizacji leży już na etapie projektowania."
+    },
+    {
+      "id": "lk-8",
+      "prompt": "Który zestaw zjawisk w całości należy do 8 klasycznych źródeł marnotrawstwa w koncepcji Just in Time?",
+      "options": [
+        "Prognozowanie sprzedaży, planowanie potrzeb, ocena dostawców i analiza ABC.",
+        "Nadprodukcja, oczekiwanie, niepotrzebny transport, nadmierne zapasy oraz defekty.",
+        "Standaryzacja opakowań, cross-docking, centralizacja zapasów i obsługa zwrotów.",
+        "Insourcing produkcji, audyt jakości, harmonogramowanie i integracja informacyjna."
+      ],
+      "correctIndex": 1,
+      "explanation": "8 marnotrawstw w JiT to: nadprodukcja, oczekiwanie, zbędny transport, niewłaściwy proces, zbędne zapasy, zbędne ruchy, defekty oraz niewykorzystany potencjał pracowników."
+    },
+    {
+      "id": "lk-9",
+      "prompt": "Sieć handlowa sprzedaje te same buty przez stronę internetową, aplikację mobilną i sklep stacjonarny ze wspólnym stanem magazynowym i możliwością zwrotu w dowolnym kanale. Jak nazywa się takie podejście?",
+      "options": [
+        "Dystrybucja wyłączna polegająca na ograniczeniu oferty do jednego partnera handlowego.",
+        "Model liniowy obejmujący wyłącznie jednokierunkowy przepływ towaru od fabryki.",
+        "Sprzedaż omnichannel integrująca wszystkie kanały zakupu, zapasów i zwrotów klienta.",
+        "Metoda stałej wielkości zamówienia z ciągłą kontrolą zapasu w hurtowni centralnej."
+      ],
+      "correctIndex": 2,
+      "explanation": "Omnichannel łączy kanały online i offline w jeden spójny system dla klienta (np. kup online, odbierz lub oddaj w sklepie). Pułapka to mylenie go ze zwykłą obecnością w wielu osobnych kanałach."
+    },
+    {
+      "id": "lk-10",
+      "prompt": "Sklep internetowy likwiduje cztery małe magazyny regionalne i przenosi cały zapas bezpieczeństwa do jednego magazynu centralnego. Jaki jest główny efekt takiej centralizacji?",
+      "options": [
+        "Spada łączny poziom zapasów bezpieczeństwa, ale wydłuża się droga ostatniej mili.",
+        "Rośnie łączny poziom zapasów bezpieczeństwa i maleje przejrzystość stanów towarów.",
+        "Skraca się maksymalnie czas dostawy do klienta końcowego w każdym małym mieście.",
+        "Całkowicie znika potrzeba utrzymywania zapasu cyklicznego i planowania w sieci DRP."
+      ],
+      "correctIndex": 0,
+      "explanation": "Centralizacja konsoliduje wahania popytu i obniża łączny zapas (reguła pierwiastka kwadratowego), ale kosztem dłuższych i droższych dostaw końcowych do klientów."
+    },
+    {
+      "id": "lk-11",
+      "prompt": "Która kolejność poprawnie oddaje 5-stopniową hierarchię postępowania z odpadami od najbardziej do najmniej pożądanego działania?",
+      "options": [
+        "Recykling, składowanie, ponowne użycie, odzysk energii i zapobieganie powstawaniu.",
+        "Zapobieganie, ponowne użycie, recykling, inny odzysk oraz unieszkodliwianie.",
+        "Ponowne użycie, zapobieganie, unieszkodliwianie, recykling i inny odzysk surowca.",
+        "Unieszkodliwianie, inny odzysk energii, recykling, ponowne użycie i zapobieganie."
+      ],
+      "correctIndex": 1,
+      "explanation": "Najpierw najlepiej w ogóle nie wytwarzać odpadu (zapobieganie), potem użyć go ponownie, dalej recykling, inny odzysk (np. energii), a na samym końcu unieszkodliwianie."
+    },
+    {
+      "id": "lk-12",
+      "prompt": "W którym przypadku mamy do czynienia z zamkniętą pętlą obiegu materiałów w logistyce zwrotnej?",
+      "options": [
+        "Zużyte plastikowe butelki zostają przerobione na włókna polarowe dla branży odzieżowej.",
+        "Stare opony samochodowe trafiają do spalarni jako paliwo do produkcji energii cieplnej.",
+        "Szklana butelka wraca do producenta napojów i staje się ponownie identyczną butelką.",
+        "Karton po przesyłce trafia bezpośrednio na składowisko odpadów komunalnych bez sortowania."
+      ],
+      "correctIndex": 2,
+      "explanation": "Pętla zamknięta zwraca materiał do tego samego produktu lub procesu. Gdy surowiec trafia do innej branży (butelka PET na polar), mówimy o pętli otwartej."
+    }
+  ]
+}

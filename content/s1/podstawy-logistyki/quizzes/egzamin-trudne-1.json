@@ -7,10 +7,10 @@
       "id": "q4",
       "prompt": "W dwukryteriowej analizie zapasów połączenie metod ABC i XYZ pozwala na precyzyjny podział asortymentu. Na jakich parametrach opierają się odpowiednio klasyfikacja ABC oraz klasyfikacja XYZ?",
       "options": [
-        "Klasyfikacja ABC bazuje na skumulowanej wartości sprzedaży/zużycia, natomiast XYZ opisuje dynamikę oraz regularność zużycia towaru.",
-        "Klasyfikacja ABC mierzy wyłącznie fizyczną masę produktów, podczas gdy XYZ określa marżę jednostkową.",
-        "Klasyfikacja ABC dotyczy czasu dostawy, a XYZ opiera się na liczbie dostawców.",
-        "Klasyfikacja ABC służy ocenie dostawców, a XYZ określa koszt transportu."
+        "Automatyzację uzupełniania, niski bufor i ścisłą kontrolę stanów.",
+        "Zaniechanie kontroli zapasów i bardzo rzadkie zamówienia w dużych partiach buforowych.",
+        "Całkowitą likwidację magazynu i zakupy wyłącznie w trybie awaryjnym po wystąpieniu braku.",
+        "Zamawianie maksymalnej ilości towaru na zapas bez analizy zamrożonego kapitału."
       ],
       "correctIndex": 0,
       "explanation": "Metoda ABC dzieli asortyment według kryterium wartościowego (np. udziału w wartości sprzedaży), a metoda XYZ według dynamiki zużycia i dokładności prognozowania."
@@ -31,10 +31,10 @@
       "id": "q6",
       "prompt": "Zarządzanie logistyczne ewoluowało od prostego transferu dóbr do zintegrowanych łańcuchów dostaw. Co stanowi kluczową cechę odróżniającą logistykę w obrębie jednego przedsiębiorstwa od zarządzania łańcuchem dostaw (SCM)?",
       "options": [
-        "Logistyka wewnątrzfirmowa koncentruje się na koordynacji zaopatrzenia, produkcji i dystrybucji w granicach jednego podmiotu, podczas gdy łańcuch dostaw integruje przepływy między wieloma niezależnymi partnerami rynkowymi.",
-        "Logistyka wewnątrzfirmowa dotyczy wyłącznie transportu międzynarodowego, podczas gdy łańcuch dostaw ogranicza się do pracy magazynu lokalnego.",
-        "Łańcuch dostaw obejmuje wyłącznie relacje z dostawcami surowców, nie uwzględniając klientów końcowych.",
-        "Logistyka wewnątrzfirmowa eliminuje potrzebę prognozowania popytu i planowania dystrybucji."
+        "Firma koordynuje swoje działy, a łańcuch łączy niezależne podmioty.",
+        "Logistyka wewnątrzfirmowa dotyczy wyłącznie transportu międzynarodowego, a łańcuch jednego magazynu.",
+        "Łańcuch dostaw obejmuje wyłącznie relacje z dostawcami surowców bez uwzględniania klientów końcowych.",
+        "Logistyka wewnątrzfirmowa eliminuje potrzebę prognozowania popytu i planowania całej dystrybucji."
       ],
       "correctIndex": 0,
       "explanation": "Łańcuch dostaw rozszerza zakres integracji poza wewnętrzne struktury firmy, obejmując koordynację procesów od dostawców surowców po ostatecznych konsumentów."
@@ -55,9 +55,9 @@
       "id": "q8",
       "prompt": "Sieć handlowa z sektora e-commerce wprowadziła opłatę za zwroty realizowane za pośrednictwem kuriera, pozostawiając opcję bezpłatnego zwrotu w sklepach stacjonarnych. Jaki jest główny cel logistyczny takiego działania?",
       "options": [
-        "Skierowanie strumienia zwrotów do własnych węzłów stacjonarnych w celu obniżenia kosztów transportu i przyspieszenia ponownego wprowadzenia towaru do sprzedaży.",
+        "Kierowanie zwrotów do własnych punktów, by ciąć koszt i czas odsprzedaży.",
         "Całkowite wyeliminowanie możliwości dokonywania zwrotów przez klientów detalicznych.",
-        "Zwiększenie liczby odrzuconych zwrotów ze względów formalnych.",
+        "Zwiększenie liczby odrzuconych zwrotów konsumenckich ze względów czysto formalnych.",
         "Rezygnacja z konieczności dokonywania oceny stanu technicznego zwracanego towaru."
       ],
       "correctIndex": 0,

@@ -29,7 +29,7 @@
     },
     {
       "id": "q6",
-      "prompt": "W klasycznym modelu Ekonomicznej Wielkości Zamówienia ($EWZ$), w punkcie optymalnej wielkości partii ($Q^*$), następuje zrównanie dwóch kluczowych kategorii kosztowych. Jakie to koszty?",
+      "prompt": "W klasycznym modelu Ekonomicznej Wielkości Zamówienia (EWZ), w punkcie optymalnej wielkości partii (Q*), następuje zrównanie dwóch kluczowych kategorii kosztowych. Jakie to koszty?",
       "options": [
         "Roczne koszty utrzymania zapasów oraz roczne koszty zamawiania.",
         "Koszty zakupu surowców oraz koszty transportu zewnętrznego.",
@@ -67,10 +67,10 @@
       "id": "q12",
       "prompt": "Jaka jest podstawowa funkcja systemu DRP (Distribution Requirements Planning) w zarządzaniu siecią dystrybucji?",
       "options": [
-        "Przekładanie popytu ze szczebla detalicznego na zsynchronizowane plany zapotrzebowania i dostaw w węzłach sieci (magazynach centralnych i regionalnych).",
-        "Automatyczne wyliczanie optymalnych stawek frachtowych dla przewoźników drogowych.",
-        "Całkowite wyeliminowanie zapasów bezpieczeństwa we wszystkich punktach sieci handlowej.",
-        "Ustalanie szczegółowego harmonogramu przezbrojeń maszyn na liniach produkcyjnych."
+        "Przekłada popyt sklepów na plan dostaw w sieci magazynów.",
+        "Automatycznie wylicza optymalne stawki frachtowe dla przewoźników drogowych.",
+        "Całkowicie eliminuje zapasy bezpieczeństwa we wszystkich punktach sieci handlowej.",
+        "Ustala szczegółowy harmonogram przezbrojeń maszyn na liniach produkcyjnych."
       ],
       "correctIndex": 0,
       "explanation": "DRP przenosi logikę MRP na sieć dystrybucyjną, umożliwiając wsteczne planowanie uzupełniania zapasów w magazynach na podstawie zapotrzebowania rynku."

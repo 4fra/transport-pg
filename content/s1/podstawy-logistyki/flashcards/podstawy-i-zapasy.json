@@ -5,11 +5,11 @@
   "cards": [
     {
       "front": "Czym jest logistyka w kontekście zarządzania przedsiębiorstwem?",
-      "back": "Logistyka to proces planowania, realizacji i kontrolowania sprawnego oraz efektywnego przepływu surowców, produkcji w toku, wyrobów gotowych oraz powiązanych informacji od punktu pochodzenia do punktu konsumpcji w celu zaspokojenia wymagań klientów."
+      "back": "Planowanie, realizacja i kontrola przepływu towarów oraz informacji od źródła do klienta."
     },
     {
       "front": "Na czym polega zasada 7W (lub 7R) stanowiąca fundament logistyki?",
-      "back": "Zasada 7W wymaga dostarczenia: właściwego produktu, we właściwej ilości, we właściwym stanie, we właściwe miejsce, we właściwym czasie, właściwemu klientowi oraz po właściwym (odpowiednim) koszcie."
+      "back": "Właściwy klient, produkt, ilość, jakość, czas, miejsce i koszt (7 warunków skutecznej dostawy)."
     },
     {
       "front": "Jakie trzy podstawowe strumienie przepływają pomiędzy uczestnikami łańcucha dostaw?",
@@ -17,11 +17,11 @@
     },
     {
       "front": "Czym jest łańcuch dostaw (Supply Chain)?",
-      "back": "Sieć producentów i usługodawców współpracujących ze sobą w celu przetwarzania i przemieszczania dóbr od fazy pozyskania surowca aż do dostarczenia produktu końcowego do ostatecznego nabywcy."
+      "back": "Sieć firm współpracujących przy przetwarzaniu i dostarczaniu towaru od surowca do klienta."
     },
     {
       "front": "Czym różni się górna część łańcucha dostaw od dolnej części?",
-      "back": "Górna część obejmuje relacje z dostawcami (dostawcy I i II rzędu), natomiast dolna część obejmuje relacje nakierowane na rynek i klienta (dystrybutorzy, detaliści oraz ostateczny nabywca)."
+      "back": "Górna część to dostawcy (surowce), a dolna to dystrybutorzy, sklepy i klient końcowy."
     },
     {
       "front": "Jaka jest relacja pomiędzy łańcuchem dostaw a łańcuchem logistycznym?",
@@ -97,7 +97,7 @@
     },
     {
       "front": "Co oznacza skrót EWZ (ang. EOQ) w zarządzaniu zapasami?",
-      "back": "Ekonomiczna Wielkość Zamówienia (Economic Order Quantity) – optymalna wielkość pojedynczej dostawy, przy której całkowity roczny koszt utrzymania i zamawiania zapasów jest najniższy."
+      "back": "Optymalna wielkość pojedynczej dostawy minimalizująca roczny koszt utrzymania i zamawiania."
     },
     {
       "front": "Jakie dwie przeciwstawne kategorie kosztów bilansuje model Ekonomicznej Wielkości Zamówienia (EWZ)?",
@@ -105,7 +105,7 @@
     },
     {
       "front": "Jak brzmi wzór na całkowity roczny koszt utrzymania zapasów i zamawiania?",
-      "back": "$K_c = \\left(\\frac{Q}{2}\\right)H + \\left(\\frac{D}{Q}\\right)S$\ngdzie $Q$ to wielkość zamówienia, $H$ to roczny koszt utrzymania jednostki zapasu, $D$ to roczny popyt, a $S$ to koszt stały zamawiania."
+      "back": "$K_c = \\frac{Q}{2}H + \\frac{D}{Q}S$ ($Q$ partia, $H$ koszt utrzymania, $D$ popyt, $S$ koszt zamówienia)."
     },
     {
       "front": "Jakie warunki kosztowe zachodzą dokłanie w punkcie wyznaczającym Ekonomiczną Wielkość Zamówienia (EWZ)?",
@@ -149,7 +149,7 @@
     },
     {
       "front": "Na czym polega zasada planowania wstecznego (backward scheduling) w systemie MRP?",
-      "back": "Polega na cofaniu się w czasie od planowanej daty ukończenia wyrobu gotowego o czasy realizacji zamówień (lead time) poszczególnych komponentów, co wyznacza najpóźniejsze terminy ich zamówienia."
+      "back": "Cofanie się od daty gotowości wyrobu o czas realizacji każdej części, aby wyznaczyć start zamówień."
     },
     {
       "front": "Czym jest lista materiałowa (BOM – Bill of Materials)?",
@@ -173,11 +173,11 @@
     },
     {
       "front": "Czym jest logistyka zwrotna (Reverse Logistics)?",
-      "back": "Proces planowania, wdrażania i kontrolowania przepływu surowców i wyrobów od miejsca konsumpcji do miejsca origin w celu odzyskania wartości lub właściwego zagospodarowania/recyklingu."
+      "back": "Planowanie i kontrola przepływu towarów od klienta wstecz w celu odzysku wartości lub utylizacji."
     },
     {
       "front": "Dlaczego obsługa zwrotów w handlu elektronicznym (e-commerce) wymaga dedykowanego planowania logistycznego?",
-      "back": "Ze względu na wysoką skalę zwrotów (sięgającą nawet 30% sprzedaży w branży odzieżowej), co wymaga określenia węzłów sieci, oceny jakościowej towaru i dróg ponownego wprowadzenia do sprzedaży."
+      "back": "Skala zwrotów (nawet 30% w odzieży) wymaga sprawnej selekcji, oceny jakości i szybkiej odsprzedaży."
     },
     {
       "front": "Jaki jest nadrzędny cel logistyki produkcji?",
@@ -185,11 +185,11 @@
     },
     {
       "front": "Czym jest punkt rozdzielający w łańcuchu wartości?",
-      "back": "Punkt w procesie produkcyjno-logistycznym, w którym następuje przejście od produkcji opartej na prognozach (na zapas) do produkcji opartej na bezpośrednim zamówieniu klienta (indywidualizacja)."
+      "back": "Moment w procesie, w którym produkcja na prognozę przechodzi w realizację pod konkretne zamówienie."
     },
     {
       "front": "Czym różni się strategia wytwarzania na zapas (MTS) od strategii wytwarzania na zamówienie (MTO)?",
-      "back": "W strategii MTS produkcja realizowana jest przed pojawieniem się zamówienia (na podstawie prognoz), natomiast w MTO proces wytwarzania rozpoczyna się dopiero po złożeniu zamówienia przez klienta."
+      "back": "MTS produkuje z góry na magazyn pod prognozę; MTO startuje dopiero po zamówieniu klienta."
     },
     {
       "front": "Jakie funkcje Excela pozwalają na wyznaczenie wartości w tabeli podsumowującej macierz ABC-XYZ bez używania tabel przestawnych?",

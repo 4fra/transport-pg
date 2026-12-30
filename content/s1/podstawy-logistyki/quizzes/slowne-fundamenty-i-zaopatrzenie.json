@@ -17,15 +17,15 @@
     },
     {
       "id": "sl-fz-2",
-      "prompt": "Jaka jest kluczowa różnica pojęciowa pomiędzy łańcuchem dostaw a łańcuchem logistycznym na przykładzie dostawy paczki z platformy Allegro przez paczkomat InPost?",
+      "prompt": "Jaka jest różnica pomiędzy prostą organizacją przepływów w jednej firmie a zarządzaniem całym łańcuchem dostaw?",
       "options": [
-        "Łańcuch dostaw to cała sieć współpracujących podmiotów powiązanych przepływem dóbr, informacji i pieniędzy, natomiast łańcuch logistyczny to konkretny, fizyczny układ transportowo-magazynowy.",
-        "Łańcuch logistyczny obejmuje strategie marketingowe i przepływy finansowe, a łańcuch dostaw sprowadza się wyłącznie do przewozu drogowego.",
-        "Łańcuch dostaw dotyczy wyłącznie procesów wewnątrz jednego przedsiębiorstwa, zaś łańcuch logistyczny łączy wielu niezależnych producentów.",
-        "Oba pojęcia są synonimami i odnoszą się wyłącznie do umów handlowych bez wymiaru fizycznego."
+        "W łańcuchu dostaw koordynuje się też niezależnych dostawców, partnerów i klientów.",
+        "W jednej firmie koordynuje się niezależnych dostawców, a łańcuch to tylko jeden magazyn.",
+        "Oba pojęcia opisują wyłącznie fizyczny przewóz towaru jedną ciężarówką na trasie.",
+        "Organizacja w jednej firmie dotyczy wyłącznie zwrotów, a łańcuch tylko księgowości."
       ],
       "correctIndex": 0,
-      "explanation": "Ta odpowiedź poprawnie wskazuje, że łańcuch dostaw stanowi szerszą strukturę organizacyjno-biznesową, podczas gdy łańcuch logistyczny jest jego technicznym i fizycznym fundamentem. Pułapka w pozostałych opcjach polega na zamianie tych pojęć miejscami lub błędnym ograniczeniu ich zasięgu."
+      "explanation": "Łańcuch dostaw wykracza poza mury jednego przedsiębiorstwa i integruje partnerów zewnętrznych. Pułapka to zawężanie łańcucha dostaw do samego transportu."
     },
     {
       "id": "sl-fz-4",

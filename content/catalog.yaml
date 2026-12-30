@@ -466,6 +466,7 @@ semesters:
             title: "10 pułapek w definicjach (bez wzorów)"
             durationMin: 6
         extraQuizPaths:
+          - "content/s1/podstawy-logistyki/quizzes/luki-zakresu-2026.json"
           - "content/s1/podstawy-logistyki/quizzes/slowne-fundamenty-i-zaopatrzenie.json"
           - "content/s1/podstawy-logistyki/quizzes/slowne-zapasy-i-produkcja.json"
           - "content/s1/podstawy-logistyki/quizzes/slowne-dystrybucja-i-zwrotna.json"

@@ -5,12 +5,12 @@
   "questions": [
     {
       "id": "q1",
-      "prompt": "Czym charakteryzuje się logistyka zwrotna (reverse logistics) w kontekście zarządzania przepływami materiałowymi i informacyjnymi?",
+      "prompt": "Czym charakteryzuje się logistyka zwrotna w kontekście zarządzania przepływami materiałowymi i informacyjnymi?",
       "options": [
-        "Planowaniem, realizacją i kontrolą sprawnego przepływu dóbr od miejsca konsumpcji do miejsca pochodzenia w celu odzyskania wartości lub właściwego unieszkodliwienia.",
-        "Wyłącznie organizowaniem darmowego transportu kurierskiego dla klientów indywidualnych zwracających towar w sklepie internetowym.",
-        "Procesem likwidacji zbędnych magazynów regionalnych i przekazywaniem niesprzedanych zapasów do punktów utylizacji odpadów.",
-        "Zautomatyzowanym systemem obsługi reklamacji ukierunkowanym wyłącznie na natychmiastowy zwrot środków finansowych klientowi."
+        "Przepływ dóbr i informacji od klienta wstecz po odzysk wartości.",
+        "Przepływ wyrobów gotowych wyłącznie w kierunku od fabryki do kolejnych punktów sprzedaży detalicznej.",
+        "Prowadzenie działań marketingowych zachęcających do częstszej wymiany sprawnego sprzętu na nowy.",
+        "Zastępowanie wszystkich magazynów dystrybucyjnych wyłącznie jednorazowymi środkami transportu."
       ],
       "correctIndex": 0,
       "explanation": "Definicja logistyki zwrotnej kładzie nacisk na odwrócony kierunek przepływu – od konsumenta do źródła – w celach ponownego wykorzystania wartości lub bezpiecznej utylizacji."
@@ -29,7 +29,7 @@
     },
     {
       "id": "q3",
-      "prompt": "W klasycznych modelach zarządzania zapasami Ekonomiczna Wielkość Zamówienia ($EWZ$) wyznacza punkt, w którym:",
+      "prompt": "W klasycznych modelach zarządzania zapasami Ekonomiczna Wielkość Zamówienia (EWZ) wyznacza punkt, w którym:",
       "options": [
         "Roczny koszt utrzymania zapasów zrównuje się z rocznym kosztem zamawiania, minimalizując łączny koszt obu tych elementów.",
         "Koszt zamawiania spada do zera, a roczny koszt utrzymania zapasów odpowiada wartości całkowitego rocznego popytu.",
@@ -43,10 +43,10 @@
       "id": "q4",
       "prompt": "Na jakiej podstawowej zasadzie opiera się metoda planowania potrzeb w sieci dystrybucji (DRP – Distribution Requirements Planning)?",
       "options": [
-        "Zasadzie „pull”, w której prognozowane potrzeby punktów końcowych są kumulowane w górę sieci, wymuszając uzupełnianie zapasów na wyższych poziomach.",
-        "Zasadzie „push”, w której zakład produkcyjny narzuca wielkość dostaw do punktów dystrybucyjnych bez uwzględniania lokalnego popytu.",
-        "Zasadzie wyłącznego planowania czasowego zapotrzebowania na materiały bezpośrednio na linii produkcyjnej.",
-        "Zasadzie całkowitego wyeliminowania zapasów bezpieczeństwa we wszystkich punktach sieci dystrybucyjnej."
+        "Kumuluje potrzeby sklepów w górę sieci do magazynu centralnego.",
+        "Ustala wysokość wynagrodzeń kierowców na podstawie liczby przejechanych kilometrów miesięcznie.",
+        "Całkowicie usuwa konieczność prognozowania sprzedaży na poziomie poszczególnych punktów detalicznych.",
+        "Służy wyłącznie do planowania harmonogramu przeglądów technicznych taboru samochodowego."
       ],
       "correctIndex": 0,
       "explanation": "DRP zbiera zapotrzebowanie z najniższych węzłów sieci dystrybucji (np. sklepów) i przekazuje je hierarchicznie w górę aż do poziomu produkcji."
@@ -67,10 +67,10 @@
       "id": "q6",
       "prompt": "Dlaczego etap „ostatniej mili” w dystrybucji e-commerce generuje wysokie koszty i stwarza znaczne trudności operacyjne?",
       "options": [
-        "Charakteryzuje się rozproszeniem adresów dostaw, małymi przesyłkami jednostkowymi, kongestią miejską oraz ryzykiem nieudanych doręczeń.",
-        "Wymaga stosowania wyłącznie transportu lotniczego i ciężkiego sprzętu przeładunkowego na terenach zurbanizowanych.",
-        "Wynika z braku możliwości zastosowania jakichkolwiek rozwiązań konsolidacyjnych lub punktów odbioru typu PUDO.",
-        "Jej koszty wynikają wyłącznie z konieczności opłacania celnych deklaracji eksportowych dla każdej przesyłki miejskiej."
+        "Małe partie, rozproszeni klienci, korki i wąskie okna czasowe.",
+        "Przewozy realizowane są wyłącznie na długich trasach międzykontynentalnych pełnymi kontenerami.",
+        "Brak jakichkolwiek kosztów magazynowania oraz sortowania paczek na terenie całego kraju.",
+        "Klienci indywidualni zawsze odbierają duże partie towarów bezpośrednio spod rampy fabrycznej."
       ],
       "correctIndex": 0,
       "explanation": "Dostarczenie jednostkowych paczek do wielu indywidualnych odbiorców w warunkach miejskich ogranicza efektywność skali i wydłuża czas transportu."
@@ -91,10 +91,10 @@
       "id": "q8",
       "prompt": "Jaka relacja występuje pomiędzy doborem środka transportu a poziomem utrzymywanych zapasów w systemie logistycznym?",
       "options": [
-        "Wybór szybszego i bardziej niezawodnego transportu pozwala zmniejszyć poziom zapasów (np. zapasu bezpieczeństwa), wpływając na optymalizację całego systemu.",
-        "Rodzaj środka transportu wpływa wyłącznie na koszty paliwa i nie wykazuje żadnego związku z poziomem magazynowanych produktów.",
-        "Wybór transportu wolniejszego zawsze obniża całkowity koszt logistyczny, ponieważ eliminowane są koszty utrzymania zapasów w drodze.",
-        "Szybszy środek transportu wymusza liniowy wzrost zapasu bezpieczeństwa w punktach końcowych sieci."
+        "Wolniejszy środek i duże partie wymuszają wyższy zapas w sieci.",
+        "Dobór środka transportu nie ma żadnego wpływu na poziom zapasów ani koszty ich utrzymania.",
+        "Szybszy transport lotniczy zawsze podnosi poziom zapasów magazynowych u odbiorcy końcowego.",
+        "Mniejsze partie przewozowe automatycznie podwajają zapas cykliczny w magazynie centralnym."
       ],
       "correctIndex": 0,
       "explanation": "Krótszy czas dostawy i większa terminowość obniżają zapotrzebowanie na bufory w postaci zapasów w magazynach."
@@ -139,10 +139,10 @@
       "id": "q12",
       "prompt": "W ramach operacji opakowaniowych w logistyce, działania ukierunkowane na zapewnienie **jakości** wykonania obejmują:",
       "options": [
-        "Zabezpieczenie produktów przed uszkodzeniem poprzez dobór właściwego opakowania oraz właściwą obsługę podczas operacji magazynowych.",
-        "Zapewnienie kompetentnych osób sterujących operacjami oraz podział miejsc wydawania dyspozycji.",
-        "Dobór właściwego oprogramowania i wyposażenia wykonawczego do sterowania magazynem.",
-        "Wybór kanału dystrybucji oraz negocjowanie cen dostaw z przewoźnikami zewnętrznymi."
+        "Ochrona towaru, łatwy załadunek i sprawne zabezpieczenie w trasie.",
+        "Wyłącznie nadruk logo producenta bez uwzględnienia wytrzymałości na ściskanie i wilgoć.",
+        "Zwiększenie masy całkowitej przesyłki w celu poprawy stabilności na regałach wysokich.",
+        "Stosowanie różnych, niekompatybilnych wymiarów palet dla każdego kolejnego klienta."
       ],
       "correctIndex": 0,
       "explanation": "Jakość wykonania pakowania odnosi się bezpośrednio do ochrony fizycznej produktu i zachowania jego właściwości w procesach magazynowych."

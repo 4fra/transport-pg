@@ -19,10 +19,10 @@
       "id": "q2",
       "prompt": "Jak w ujęciu systemowym definiuje się pojęcie logistyki w kontekście zarządzania przepływami w przedsiębiorstwie?",
       "options": [
-        "Jako proces planowania, realizacji i kontroli sprawnego oraz efektywnego ekonomicznie przepływu surowców, produkcji w toku, wyrobów gotowych i powiązanych informacji od miejsca pochodzenia do miejsca konsumpcji.",
-        "Jako wyłączną realizację przewozów transportowych towarów pomiędzy magazynem producenta a sklepem detalicznym z pominięciem procesów planowania i kontroli.",
-        "Jako techniczne zarządzanie utrzymaniem ruchu maszyn i urządzeń produkcyjnych na hali montażowej.",
-        "Jako ogół działań promocyjnych i reklamowych nastawionych na zwiększenie udziału rynkowego przedsiębiorstwa."
+        "Planowanie, realizacja i kontrola przepływu dóbr i informacji.",
+        "Wyłączna realizacja przewozów towarów pomiędzy magazynem producenta a sklepem detalicznym.",
+        "Techniczne zarządzanie utrzymaniem ruchu maszyn i urządzeń produkcyjnych na hali montażowej.",
+        "Ogół działań promocyjnych i reklamowych nastawionych na zwiększenie udziału rynkowego firmy."
       ],
       "correctIndex": 0,
       "explanation": "Definicja logistyki kładzie nacisk na kompleksowe zarządzanie (planowanie, realizację i kontrolę) fizycznymi przepływami dóbr i towarzyszącymi im informacjami."
@@ -31,10 +31,10 @@
       "id": "q3",
       "prompt": "Jaka jest kluczowa różnica pojęciowa i strukturalna pomiędzy łańcuchem dostaw a łańcuchem logistycznym?",
       "options": [
-        "Łańcuch dostaw jest siecią współpracujących ze sobą podmiotów powiązanych przepływami dóbr, informacji i pieniędzy, natomiast łańcuch logistyczny to fizyczny układ magazynowo-transportowy łączący węzły sieci.",
-        "Łańcuch logistyczny obejmuje przepływy strategiczne i finansowe, a łańcuch dostaw ogranicza się jedynie do przewozów drogowych.",
-        "Łańcuch dostaw dotyczy wyłącznie przepływów realizowanych wewnątrz jednego zakładu produkcyjnego, a łańcuch logistyczny łączy niezależne przedsiębiorstwa.",
-        "Łańcuch logistyczny odnosi się jedynie do dystrybucji wyrobów gotowych do klienta końcowego, podczas gdy łańcuch dostaw skupia się wyłącznie na zaopatrzeniu w surowce."
+        "Dostaw to sieć firm i relacji; logistyczny to fizyczny przepływ.",
+        "Łańcuch logistyczny obejmuje przepływy strategiczne i finansowe, a dostaw tylko przewozy drogowe.",
+        "Łańcuch dostaw dotyczy wyłącznie jednego zakładu, a logistyczny łączy niezależne przedsiębiorstwa.",
+        "Łańcuch logistyczny dotyczy tylko dystrybucji wyrobów, a dostaw wyłącznie zakupu surowców."
       ],
       "correctIndex": 0,
       "explanation": "Łańcuch dostaw tworzy strukturę organizacyjno-biznesową i finansową, podczas gdy łańcuch logistyczny stanowi jego techniczno-fizyczną podbudowę."
@@ -79,10 +79,10 @@
       "id": "q7",
       "prompt": "Na czym polega funkcja wewnętrznej koordynacji logistycznej w zarządzaniu przepływami wewnątrz podmiotu gospodarczego?",
       "options": [
-        "Na integracji procesów zaopatrzenia, produkcji i dystrybucji poprzez uzgadnianie planów sprzedaży z planami zakupu materiałów i planami produkcyjnymi.",
-        "Na całkowitym rozdzieleniu decyzyjności działu sprzedaży od planowania harmonogramu dostaw zaopatrzeniowych.",
-        "Na zastąpieniu wszystkich dostaw zewnętrznych własnym wytwarzaniem surowców.",
-        "Na eliminacji konieczności prognozowania popytu na rzecz realizowania wyłącznie zakupu materiałów ad hoc."
+        "Łączenie planów sprzedaży z zakupami i harmonogramem produkcji.",
+        "Całkowite rozdzielenie decyzji działu sprzedaży od planowania harmonogramu dostaw surowców.",
+        "Zastąpienie wszystkich dostaw zewnętrznych własnym wytwarzaniem każdego potrzebnego surowca.",
+        "Eliminacja prognozowania popytu na rzecz realizowania wyłącznie zakupów interwencyjnych."
       ],
       "correctIndex": 0,
       "explanation": "Wewnętrzna koordynacja wygładza styk poszczególnych obszarów funkcjonalnych, zapobiegając powstawaniu wąskich gardeł i nadmiernych zapasów."
@@ -103,10 +103,10 @@
       "id": "q9",
       "prompt": "Jak w nowoczesnych systemach dystrybucyjnych (np. w branży e-commerce) podejmuje się zagadnienie obsługi zwrotów towarów od klientów?",
       "options": [
-        "Proces zwrotów planuje się analogicznie do dostaw wychodzących, uwzględniając wybór kanału, węzły sieci, koszty oraz czas oceny i ponownego wprowadzenia towaru do sprzedaży.",
-        "Zwroty są pomijane w planowaniu przestrzennym magazynu i traktowane jako losowe zakłócenie bez przydzielonych zasobów.",
-        "Obsługa zwrotów realizowana jest wyłącznie poprzez bezpłatną utylizację każdego zwróconego produktu bez oceny stanu technicznego.",
-        "Proces zwrotu materiałów dotyczy wyłącznie relacji z dostawcami surowców I rzędu i nie występuje na rynku konsumenckim."
+        "Planuje się jak dostawy: kanał, węzły, koszt i czas odsprzedaży.",
+        "Pomija się w planowaniu magazynu jako losowe zakłócenie bez przydzielonych zasobów ludzkich.",
+        "Realizuje się wyłącznie przez utylizację każdego zwrotu bez oceny jego stanu technicznego.",
+        "Dotyczy wyłącznie relacji z dostawcami surowców i nie występuje na rynku konsumenckim."
       ],
       "correctIndex": 0,
       "explanation": "Logistyka zwrotna w e-commerce wymaga zorganizowanego planowania infrastruktury i procesów, aby minimalizować straty wartości zwracanych produktów."
@@ -115,9 +115,9 @@
       "id": "q10",
       "prompt": "Jaki jest główny cel logistyki zaopatrzenia w kontekście ciągłości funkcjonowania firmy produkcyjnej?",
       "options": [
-        "Zapewnienie niezawodnego dopływu odpowiednich materiałów i komponentów o wymaganej jakości, gwarantujące brak przerw w procesie produkcji.",
-        "Maksymalizacja stanu magazynowego surowców, niezależnie od kosztów ich utrzymania i powierzchni składowania.",
-        "Bezpośrednie prowadzenie negocjacji cenowych dotyczących sprzedaży wyrobów gotowych klientom detalicznym.",
+        "Niezawodny dopływ materiałów odpowiedniej jakości bez przerw.",
+        "Maksymalizacja stanu magazynowego surowców niezależnie od kosztów ich składowania.",
+        "Bezpośrednie prowadzenie negocjacji cenowych dotyczących sprzedaży wyrobów gotowych.",
         "Projektowanie parametrów technologicznych i konstrukcyjnych gotowego wyrobu końcowego."
       ],
       "correctIndex": 0,
