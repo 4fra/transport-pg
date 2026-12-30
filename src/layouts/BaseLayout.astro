@@ -5,12 +5,14 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description = "Transport PG: minimalistyczny kurs, ściągi, zadania krok po kroku i Terminarz.",
   noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const siteOrigin = (Astro.site ?? "https://transport.404fra.pl").toString().replace(/\/$/, "");
@@ -39,18 +41,30 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow"} />
   <link rel="canonical" href={canonicalUrl} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta property="og:site_name" content="Transport PG" />
+  <meta property="og:locale" content="pl_PL" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:secure_url" content={ogImageUrl} />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Transport PG: kurs, ściągi, zadania SymPy i Terminarz" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageUrl} />
+  <meta name="twitter:image:alt" content="Transport PG: kurs, ściągi, zadania SymPy i Terminarz" />
+  {jsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  )}
   <link rel="stylesheet" href="/katex/katex.min.css" />
   {umamiEnabled && (
     <script defer src={`${umamiUrl}/script.js`} data-website-id={umamiWebsiteId}></script>

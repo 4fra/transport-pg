@@ -11,10 +11,20 @@ const catalog = loadCatalog();
 const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semesters[0]!;
 const radar = loadRadarSeed();
 const recent = getRecentModules(catalog, 5);
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Transport PG",
+  url: "https://transport.404fra.pl/",
+  inLanguage: "pl",
+  description:
+    "Minimalistyczny hub edukacyjny kierunku Transport PG: 8 przedmiotów, 34 działy, zadania SymPy, ściągi, fiszki i Terminarz.",
+};
 ---
 <BaseLayout
   title="Transport PG: Kurs, zadania i Terminarz"
   description="Minimalistyczny hub edukacyjny kierunku Transport PG: roadmapy przedmiotów, interaktywne raporty, zadania krok po kroku zweryfikowane w SymPy oraz Terminarz."
+  jsonLd={siteJsonLd}
 >
   <NextDeadlineBar events={radar.events} semesterSlug={activeSemester.slug} />
 

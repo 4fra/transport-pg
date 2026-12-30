@@ -46,10 +46,20 @@ const reportNum = mod.interactiveReportPath ? ++stepNum : 0;
 const practiceNum = hasPractice ? ++stepNum : 0;
 const quizNum = hasQuiz ? ++stepNum : 0;
 const flashNum = hasFlashcards ? ++stepNum : 0;
+const topicJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Transport PG", item: "https://transport.404fra.pl/" },
+    { "@type": "ListItem", position: 2, name: subject.title, item: `https://transport.404fra.pl/${semester.slug}/${subject.slug}` },
+    { "@type": "ListItem", position: 3, name: mod.title, item: `https://transport.404fra.pl/${semester.slug}/${subject.slug}/${mod.slug}` },
+  ],
+};
 ---
 <BaseLayout
   title={`${mod.title} | ${subject.title} | Transport PG`}
-  description={mod.summary ?? `${mod.title}: ściąga, wizualizacja, zadania i quiz z przedmiotu ${subject.title}.`}
+  description={mod.summary ?? `${mod.title}: ściąga 90s, wizualizacja, zadania i quiz z przedmiotu ${subject.title}.`}
+  jsonLd={topicJsonLd}
 >
   <p style="margin-top:0;">
     <a href={`/${semester.slug}/${subject.slug}`} class="muted">← {subject.title} / Krok {mod.order}/{total}</a>

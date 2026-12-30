@@ -119,10 +119,29 @@ const audioItems = [
   ...(subject.extraAudio ?? []),
 ];
 const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(mindMap) || Boolean(tableRows) || Boolean(subject.infographicPath) || problemCount > 0;
+const cardTotal = subjectDecks.reduce((acc, d) => acc + d.deck.cards.length, 0);
+const subjParts = [
+  `${sorted.length} działów`,
+  problemCount > 0 ? `${problemCount} zadań SymPy` : "",
+  drillQuestions.length > 0 ? `${drillQuestions.length} pytań` : "",
+  cardTotal > 0 ? `${cardTotal} fiszek` : "",
+  audioItems.length > 0 ? `${audioItems.length} podcastów` : "",
+].filter(Boolean);
+const subjDescription = `${subject.title} (Transport PG): ${subjParts.join(", ")}. Ściągi 90s, wizualizacje i materiały do zaliczenia.`;
+const subjJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: subject.title,
+  description: subjDescription,
+  inLanguage: "pl",
+  url: `https://transport.404fra.pl/${semester.slug}/${subject.slug}`,
+  provider: { "@type": "Organization", name: "Transport PG", url: "https://transport.404fra.pl/" },
+};
 ---
 <BaseLayout
   title={`${subject.title} | Transport PG`}
-  description={`Trening pytań, próbne zaliczenie, fiszki, zadania SymPy i materiały do przedmiotu ${subject.title} (Transport PG).`}
+  description={subjDescription}
+  jsonLd={subjJsonLd}
 >
   <p style="margin-top:0;"><a href="/" class="muted">← Transport PG / {semester.title}</a></p>
 

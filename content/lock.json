@@ -548,214 +548,214 @@
       "bytes": 9278
     },
     "public/reports/s1/fizyka/bryla-sztywna.html": {
-      "sha256": "6f965521bb56ef2a8d0a3baab946ce445a77b015d9499cd0b0fbbd8a8e6ee199",
+      "sha256": "1443b6e6827f208e86716c277fa31ad1ae919e7332e53290d3a5af077e18334b",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 124969
+      "bytes": 126882
     },
     "public/reports/s1/fizyka/dynamika.html": {
-      "sha256": "4032f853eff27f9b54664f5620ea4c79c01f015bc9db13875d92d781d80cbd6a",
+      "sha256": "4570f5fb463e81a070f18fea5fe7c028c3abc257882ed163c29c1300d48b8466",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 142669
+      "bytes": 144686
     },
     "public/reports/s1/fizyka/fale-mechaniczne.html": {
-      "sha256": "f30acf20adff77fd6e1e456de4f87073228345dfb70ea976ad378373fd095ec9",
+      "sha256": "3a21c93b659bd8bdf7780f67e0224367e78c4f18657805fcf9409078dac74b77",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 114431
+      "bytes": 116338
     },
     "public/reports/s1/fizyka/kinematyka.html": {
-      "sha256": "3be00abe6649076168325cfecd0c3bf1e6dd1ced96042b5f9eae44575699bbf6",
+      "sha256": "40936b801d8490634c97cbca1846f98c0024ab1c64196c1c3d0afb97ba252073",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 135092
+      "bytes": 137113
     },
     "public/reports/s1/fizyka/ruch-drgajacy.html": {
-      "sha256": "6323b2fa90e07fd12b24fc19662c9da0085fb1855997649e82f7716b8b664d25",
+      "sha256": "a5915dce700b2c8e6d745e53f2d26f6826192d84c733505fc1e87ce537ddc859",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 129324
+      "bytes": 131285
     },
     "public/reports/s1/geometria-wykreslna/bryly-i-przenikanie.html": {
-      "sha256": "dd38709e016d2b60d28c582064bb39ae7c8d116c068971d890aba059f220da1e",
+      "sha256": "3d79fd2af70ef35c3af9bfbabed346773f719307f7509c7b591506f58a6817e7",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 98334
+      "bytes": 100411
     },
     "public/reports/s1/geometria-wykreslna/monge-punkty-proste.html": {
-      "sha256": "80ba2bb024d33cbeeae4d7027b1b1b1028bb09fbecf115463017b667bc3a8b29",
+      "sha256": "e4828c02fd380a96a0088740e175e12477f8bab85cde1be7a63164714f894293",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 120981
+      "bytes": 123046
     },
     "public/reports/s1/geometria-wykreslna/przekroje-i-klad.html": {
-      "sha256": "21daa228ad5ddb555d1920fac7ae2bcff83b1cd5c2bbadefce9d570de65a928e",
+      "sha256": "aec5c20c27bfc4f7b3adbc518694bc6d1db39e883d94eaacb4b955a76da4c0e8",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 102139
+      "bytes": 104168
     },
     "public/reports/s1/geometria-wykreslna/rzuty-cechowane.html": {
-      "sha256": "a2bc83e88b247c75a671a716614b6279813b467a1a85ab0b96fc48c50279b852",
+      "sha256": "e56a1a1ca65d038173698ab69a6483a73fb9f9da127207491a8a79279d6caea9",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 103385
+      "bytes": 105436
     },
     "public/reports/s1/matematyka/funkcje-elementarne.html": {
-      "sha256": "56e51ed07c89c8affca9287b4ec6110a6a6df4bf06bc748dec4d4a8607b03cd4",
+      "sha256": "bef02dd205fcd3ad72212f95ad2c852c95467aff492d653857cab5c768f72b71",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 109582
+      "bytes": 111527
     },
     "public/reports/s1/matematyka/granice-funkcji.html": {
-      "sha256": "b0492001a56f64ad7c6d073dc56fa220d0dc52e92dc24d68d93f97efd8b003d0",
+      "sha256": "0749ad21bc13bf1a3c3d63eb69132540a575dd8c2febee20cf4242b0d9b01929",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 113156
+      "bytes": 115099
     },
     "public/reports/s1/matematyka/logika-i-zbiory.html": {
-      "sha256": "896211fc36e7de5921ea99d34003cb766261d749dc55ef308b60b5f0a52d357a",
+      "sha256": "afd1b5c3c897ffc566484cf7f637699943af4225d22bb108362c9fbda3f651ac",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 136644
+      "bytes": 138683
     },
     "public/reports/s1/matematyka/macierze-i-uklady.html": {
-      "sha256": "f28d4111981416ff7a263ae0c2b4d2fcccb130d82cdf4eaad14f1d0b0c32257b",
+      "sha256": "6a1223a2b04aa4965c5f03d4f25e35f2e11357a82d9a46233750edee73336ee5",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 132245
+      "bytes": 134288
     },
     "public/reports/s1/matematyka/pochodne-i-ekstrema.html": {
-      "sha256": "6c6347c66cc3444e1e0b20fdc04253a2f944ec0f95ed0c10e97136a2fe301953",
+      "sha256": "375d9bed80ecd80ab199cf5d856784fff6d3ae2df6acd819b858941d4c9aa8dc",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 145452
+      "bytes": 147541
     },
     "public/reports/s1/matematyka/wielomiany-i-wymierne.html": {
-      "sha256": "cb0594162adda00e7adb507668b7643402a6e9027aae9aa5e68da4f0fec692f4",
+      "sha256": "a35d5c1d06c3704e4226a33409fd2db755e3fd6b77c5873e2a7c6d53aed3b0bb",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 106464
+      "bytes": 108473
     },
     "public/reports/s1/nauka-o-materialach/badania-mechaniczne-hb-kcv.html": {
-      "sha256": "a0824d942818a6c8f3a236a0c23d216b418afafe2afed80fae421a9a758c1030",
+      "sha256": "ba0f5c6ce5ca39117a459fc8bdc9f5c85dab51c084bca38f612615b92a4bd640",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 143037
+      "bytes": 145182
     },
     "public/reports/s1/nauka-o-materialach/krzywe-chlodzenia-i-wykresy.html": {
-      "sha256": "dd13f8f5cee64332fac7726c2bea16cdd905ae05f4469c9f353bd0e5ec3b90ff",
+      "sha256": "6fdf09b75e36494ca2719ca16b6e9108a24dd2a1ca21b750d64346e45239f6ca",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 132733
+      "bytes": 134874
     },
     "public/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html": {
-      "sha256": "b0de5fe1e19fee6c8341ed7a044b96ce5c15811a537b14d3d597c3f2dafafe11",
+      "sha256": "d14d2815756fc4e62d1b0d3242deae82c6476dfcc5d7df9560046e0ca0ff4447",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 112031
+      "bytes": 114182
     },
     "public/reports/s1/nauka-o-materialach/zeliwa-grafityzacja-znakowanie.html": {
-      "sha256": "4e52ff9124ba790680e2b1e29155fd32b2b21be6d3ecf2271fb3163a969344c6",
+      "sha256": "a5611b9165915b40ed6ce54b97f239a3a2ef668b255b6852c581ecc4beb3aa63",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 125333
+      "bytes": 127390
     },
     "public/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html": {
-      "sha256": "8c93bce533b816193dd3f00d1a331cc775d9bcf4c3d06d3b8786ba16e0642c1c",
+      "sha256": "e8389db56274514a5c4c045ab5763808721427c2693954eb4434855b680d6b08",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 105589
+      "bytes": 107686
     },
     "public/reports/s1/podstawy-budownictwa/grunty-i-eurokod-7.html": {
-      "sha256": "521872e6f23290770f233fa71dbe974e7a77cb4bb68b7030c5873a20a07ab28a",
+      "sha256": "1a9a3261c3a6c60e5fdd42f17a085ad3f1ee6547291b77173d3c8e4d14ce4793",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 108664
+      "bytes": 110759
     },
     "public/reports/s1/podstawy-budownictwa/prawo-i-konstrukcje.html": {
-      "sha256": "712400b8006527a46fbc0476fbc8b487cf2cb8dba3a5d4a8c6416efedb0e5789",
+      "sha256": "97f4ed2d30f9d53b335bbb40fbc65fe9b0a4c187d54970b16f1d0844cb24a208",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 110514
+      "bytes": 112623
     },
     "public/reports/s1/podstawy-budownictwa/sciany-oporowe-i-mosty.html": {
-      "sha256": "a7a3bdcd9308fc32a6832667f2d9e1699823d729e82fbe70c942f79d3d27da29",
+      "sha256": "8a218fd29a602e301d64da7fdc815284030ada754c59954ec5d7055bd7e265d7",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 112475
+      "bytes": 114458
     },
     "public/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html": {
-      "sha256": "e35ca61a110210cf217a1bc2acc4e321fb704a111f208a9e08925bcac1c6083a",
+      "sha256": "d980bd90769bd8d2114821ef01fae184f968b0fcb0fec1121b747256f4f45952",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 80683
+      "bytes": 82530
     },
     "public/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html": {
-      "sha256": "db5c13916ac5ab79f56f143b0971a5747fbb12b25cde55bc1f4b1d92be357081",
+      "sha256": "675a105f017ce6a49a9c494533627d23e03f531ed61c10769fe45f04cd1fb01d",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 120738
+      "bytes": 122677
     },
     "public/reports/s1/podstawy-logistyki/produkcja-i-mrp.html": {
-      "sha256": "52e680f54d862e031274583c37f9f17157a24cf393c414ff8277244865c2bab5",
+      "sha256": "51cffce614512c697942faf225239993d3346388b0cdf69c90237f13b1dea56b",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 117413
+      "bytes": 119432
     },
     "public/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html": {
-      "sha256": "e867e7ab9b222645bf5dff7e1b20b41c88b7f533b43eef7439e6e7f67d4aa778",
+      "sha256": "bbc46293429a19859a36b80e22c4c6b3611aaff4f155b32c421960ffba74f2eb",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 95917
+      "bytes": 98066
     },
     "public/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html": {
-      "sha256": "5005cf19cad0e2e8bd988bd50ff3423016b15950c9b868847496b605a15d5ba5",
+      "sha256": "fdad21c80aeb3508cff619c56471db99276ff158970153a21d1c90cc57fccbae",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 104111
+      "bytes": 106062
     },
     "public/reports/s1/podstawy-systemow-transportowych/inzynieria-ruchu-i-ocena.html": {
-      "sha256": "c23510228836b3b9c3d6be80eda972efd16b00ee6c0f99fad81f5c62d8efb303",
+      "sha256": "16c71f65067f548512b1982ca319079fdffa6e2af9cf5df30ab6027f76403aa4",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 94389
+      "bytes": 96496
     },
     "public/reports/s1/podstawy-systemow-transportowych/model-czterostadiowy-i-sieci.html": {
-      "sha256": "ccb6c69ead9e5582d3ec399037e58aee9227015fc541a06d5ff882bb7a0bafe8",
+      "sha256": "e0981544db8f58e0c25f6f6aeecb07dc6234c5a34e4c1a4c6af124420b631b80",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 143015
+      "bytes": 145016
     },
     "public/reports/s1/podstawy-systemow-transportowych/sieci-i-infrastruktura.html": {
-      "sha256": "56436b39f09222d322025096c6d017042d87d7df1e556b804d2f39dfd7c1ba0e",
+      "sha256": "0c3a1f1b6a679191eb2d4b0466ed75a846260530d06a700e79b8ca032be3c5e4",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 127500
+      "bytes": 129519
     },
     "public/reports/s1/podstawy-systemow-transportowych/system-i-potrzeby.html": {
-      "sha256": "08bfd59943fd05474bbc83fd18176f87855bf462d0f3b79d397b6527b09365b7",
+      "sha256": "ab10a9eee34848f14d67291df943e5ad461d2792d44db7e09f962ecbffc7fe10",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 124194
+      "bytes": 126215
     },
     "public/reports/s1/srodki-transportu/tabor-kolejowy-i-wodny.html": {
-      "sha256": "6eb5901988b57b5c70057954aee464fa9abbf3c4bf94f5be1c02e88bc71df433",
+      "sha256": "1a895739606d662c8dc026c849bf892800fcf58fcb46605d11a477a125e428a5",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 147123
+      "bytes": 149112
     },
     "public/reports/s1/srodki-transportu/transport-drogowy-i-lotniczy.html": {
-      "sha256": "e648a54438635c7c26cbd0f2dcca67a128ddd0b20587baccce4bf9bf3afabefa",
+      "sha256": "c1832fa75732c0e6912490b212416699cd51968318b1a9431ad04c63a38590f4",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 133326
+      "bytes": 135357
     },
     "public/reports/s1/srodki-transportu/transport-wodny-i-statki.html": {
-      "sha256": "d6bfe15811fb481e0bd7447a441785fc0ca533ee01d5382e43b285b699862ffa",
+      "sha256": "0d832f57bec2e889a65df15e67294d6b1e1f3e578395dd8401b02bc663beae36",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 108124
+      "bytes": 110219
     }
   }
 }
