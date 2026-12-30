@@ -33,6 +33,7 @@ const uid = "pulapki-duel";
     </div>
   </div>
   <div id={`${uid}-body`}></div>
+  <p class="row-meta mono" style="margin:8px 0 0;">Skróty: <kbd>1-2</kbd> wybór <kbd>Enter</kbd> następny</p>
 
   <details class="fold" style="margin-top:12px;">
     <summary>Pokaż całą ściągę kotwic ({duels.length} sytuacji)</summary>
@@ -74,9 +75,10 @@ const uid = "pulapki-duel";
       return a;
     };
     let pool = shuffle(all);
-    let idx = 0, hits = 0, done = 0, missed = [];
+    let idx = 0, hits = 0, done = 0, missed = [], duelLocked = false;
 
     const render = () => {
+      duelLocked = false;
       scoreEl.textContent = `${hits} / ${done}`;
       if (idx >= pool.length) {
         meta.textContent = "Runda ukończona";
@@ -97,40 +99,53 @@ const uid = "pulapki-duel";
       body.innerHTML = `
         <p style="font-size:1rem;font-weight:650;margin:6px 0 12px;">${d.scenario}</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;">
-          ${btns.map((b, i) => `<button class="btn" data-dopt="${i}" type="button" style="min-height:48px;justify-content:center;text-align:center;">${b.label}</button>`).join("")}
+          ${btns.map((b, i) => `<button class="btn" data-dopt="${i}" type="button" style="min-height:48px;justify-content:center;text-align:center;"><span class="mono muted">[${i + 1}]</span> ${b.label}</button>`).join("")}
         </div>
-        <div id="${uid}-fb" style="margin-top:10px;"></div>`;
-      let locked = false;
-      body.querySelectorAll("[data-dopt]").forEach((el) => {
-        el.addEventListener("click", () => {
-          if (locked) return;
-          locked = true;
-          const pick = btns[Number(el.dataset.dopt)];
-          const ok = pick.orig === d.ans;
-          done += 1;
-          if (ok) hits += 1; else missed.push(d);
-          scoreEl.textContent = `${hits} / ${done}`;
-          body.querySelectorAll("[data-dopt]").forEach((b, bi) => {
-            b.disabled = true;
-            if (btns[bi].orig === d.ans) b.style.borderColor = "var(--ok)";
-            else if (bi === Number(el.dataset.dopt)) b.style.borderColor = "var(--danger)";
-          });
-          const fb = document.getElementById(`${uid}-fb`);
-          if (fb) {
-            fb.innerHTML = `
-              <div style="padding:10px;border:1px solid ${ok ? "var(--ok)" : "var(--danger)"};margin-bottom:8px;">
-                <strong>${ok ? "Trafione ✓" : "Pułapka ✗"}</strong>
-                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;" class="mono">
-                  <span><strong>${d.x}</strong> = ${d.ax}</span>
-                  <span><strong>${d.y}</strong> = ${d.ay}</span>
-                </div>
-              </div>
-              <button class="btn primary" id="${uid}-next" type="button" style="width:100%;min-height:44px;justify-content:center;">${idx + 1 < pool.length ? "Następny pojedynek →" : "Zobacz wynik →"}</button>`;
-            document.getElementById(`${uid}-next`)?.addEventListener("click", () => { idx += 1; render(); });
-          }
+        <div id="${uid}-fb" aria-live="polite" style="margin-top:10px;"></div>`;
+      const choose = (pickIdx) => {
+        if (duelLocked) return;
+        const el = body.querySelector(`[data-dopt="${pickIdx}"]`);
+        if (!el) return;
+        duelLocked = true;
+        const pick = btns[pickIdx];
+        const ok = pick.orig === d.ans;
+        done += 1;
+        if (ok) hits += 1; else missed.push(d);
+        scoreEl.textContent = `${hits} / ${done}`;
+        body.querySelectorAll("[data-dopt]").forEach((b, bi) => {
+          b.disabled = true;
+          if (btns[bi].orig === d.ans) b.style.borderColor = "var(--ok)";
+          else if (bi === pickIdx) b.style.borderColor = "var(--danger)";
         });
+        const fb = document.getElementById(`${uid}-fb`);
+        if (fb) {
+          fb.innerHTML = `
+            <div style="padding:10px;border:1px solid ${ok ? "var(--ok)" : "var(--danger)"};margin-bottom:8px;">
+              <strong>${ok ? "Trafione ✓" : "Pułapka ✗"}</strong>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;" class="mono">
+                <span><strong>${d.x}</strong> = ${d.ax}</span>
+                <span><strong>${d.y}</strong> = ${d.ay}</span>
+              </div>
+            </div>
+            <button class="btn primary" id="${uid}-next" type="button" style="width:100%;min-height:44px;justify-content:center;">${idx + 1 < pool.length ? "Następny pojedynek →" : "Zobacz wynik →"}</button>`;
+          document.getElementById(`${uid}-next`)?.addEventListener("click", () => { idx += 1; render(); });
+        }
+      };
+      body.querySelectorAll("[data-dopt]").forEach((el) => {
+        el.addEventListener("click", () => choose(Number(el.dataset.dopt)));
       });
     };
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) return;
+      if (root.offsetParent === null || idx >= pool.length) return;
+      if ((e.key === "1" || e.key === "2") && !duelLocked) {
+        const btn = body.querySelector(`[data-dopt="${Number(e.key) - 1}"]`);
+        btn?.click();
+      } else if (e.key === "Enter" && duelLocked) {
+        const nextBtn = document.getElementById(`${uid}-next`);
+        if (nextBtn) { e.preventDefault(); nextBtn.click(); }
+      }
+    });
     render();
   })();
 </script>

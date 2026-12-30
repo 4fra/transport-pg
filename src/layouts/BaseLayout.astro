@@ -39,6 +39,7 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   <link rel="stylesheet" href="/katex/katex.min.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
   <header class="site-header">
     <div class="container header-row">
       <a class="brand" href="/">TRANSPORT PG<small>Semestr 1</small></a>
@@ -56,7 +57,7 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
     </div>
   </header>
 
-  <main class="container" data-pagefind-body>
+  <main class="container" id="main-content" tabindex="-1" data-pagefind-body>
     <slot />
   </main>
 
@@ -119,8 +120,12 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
           results.hidden = false;
           return;
         }
+        const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         results.innerHTML = top
-          .map((item) => `<a href="${item.url}"><strong>${item.meta?.title || item.url}</strong><small>${item.excerpt || ""}</small></a>`)
+          .map((item) => {
+            const href = typeof item.url === "string" && item.url.startsWith("/") ? item.url : "/";
+            return `<a href="${esc(href)}"><strong>${esc(item.meta?.title || href)}</strong><small>${item.excerpt || ""}</small></a>`;
+          })
           .join("");
         results.hidden = false;
       });

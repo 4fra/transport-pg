@@ -43,7 +43,7 @@ const rendered = deck.cards.map((c, idx) => ({
 
     <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:12px;" data-fc-nav>
       <button class="btn" data-fc-prev type="button" aria-label="Poprzednia fiszka" style="min-height:52px;justify-content:center;text-align:center;font-size:1.15rem;">←</button>
-      <span class="mono" data-fc-counter style="font-size:0.9rem;font-weight:700;padding:0 6px;">1 / {rendered.length}</span>
+      <span class="mono" data-fc-counter aria-live="polite" style="font-size:0.9rem;font-weight:700;padding:0 6px;">1 / {rendered.length}</span>
       <button class="btn primary" data-fc-next type="button" aria-label="Następna fiszka" style="min-height:52px;justify-content:center;text-align:center;font-size:1.15rem;">→</button>
     </div>
 
@@ -116,6 +116,7 @@ const rendered = deck.cards.map((c, idx) => ({
       if (barEl) barEl.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
       const isHard = Boolean(hard[c.id]);
       starBtn.textContent = isHard ? "★ Trudna" : "☆ Trudna";
+      starBtn.setAttribute("aria-pressed", String(isHard));
       starBtn.classList.toggle("active", isHard);
       cardBtn.style.borderColor = showBack ? "var(--accent)" : "var(--line-strong)";
       cardBtn.style.background = showBack ? "color-mix(in srgb, var(--accent) 10%, var(--bg))" : "var(--soft)";
@@ -164,10 +165,14 @@ const rendered = deck.cards.map((c, idx) => ({
         cardBtn.style.transform = `translateX(${Math.max(-90, Math.min(90, dx * 0.55))}px)`;
       }
     }, { passive: true });
-    cardBtn.addEventListener("touchend", (e) => {
+    const resetDrag = () => {
       dragging = false;
       cardBtn.style.transition = "transform 120ms ease,border-color 120ms ease";
       cardBtn.style.transform = "translateX(0)";
+    };
+    cardBtn.addEventListener("touchcancel", resetDrag);
+    cardBtn.addEventListener("touchend", (e) => {
+      resetDrag();
       const dx = e.changedTouches[0].clientX - tx;
       const dy = e.changedTouches[0].clientY - ty;
       if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
@@ -176,6 +181,9 @@ const rendered = deck.cards.map((c, idx) => ({
       }
     });
 
+    const markActive = () => { window.__tpgActiveDeckUid = uid; };
+    root.addEventListener("pointerdown", markActive, { passive: true });
+    root.addEventListener("focusin", markActive);
     cardBtn.addEventListener("click", flip);
     root.querySelector("[data-fc-next]")?.addEventListener("click", next);
     root.querySelector("[data-fc-prev]")?.addEventListener("click", prev);
@@ -188,6 +196,8 @@ const rendered = deck.cards.map((c, idx) => ({
     document.addEventListener("keydown", (e) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) return;
       if (root.offsetParent === null) return;
+      const openDecks = Array.from(document.querySelectorAll("[data-fc-card]")).filter((el) => el.offsetParent !== null);
+      if (openDecks.length > 1 && !root.contains(document.activeElement) && window.__tpgActiveDeckUid !== uid) return;
       if (e.key === " ") { e.preventDefault(); flip(); }
       else if (e.key === "ArrowRight") { e.preventDefault(); next(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }

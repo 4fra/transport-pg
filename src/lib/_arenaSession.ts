@@ -14,7 +14,7 @@ function buildStrategyBlock(p: ClientProblem): { html: string; order: { html: st
     const j = Math.floor(Math.random() * (i + 1));
     [order[i], order[j]] = [order[j]!, order[i]!];
   }
-  const html = `<div style="margin:12px 0;padding:10px;border:1px solid var(--accent);background:var(--soft);"><div class="row-meta mono" style="margin-bottom:6px;color:var(--accent);font-weight:700;">RUCH 0: JAKĄ METODĄ TO RUSZYĆ?</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${order.map((o, i) => `<button class="btn small" type="button" data-strat="${i}">${o.html}</button>`).join("")}</div><div id="as-strat-fb" style="margin-top:8px;"></div></div>`;
+  const html = `<div style="margin:12px 0;padding:10px;border:1px solid var(--accent);background:var(--soft);"><div class="row-meta mono" style="margin-bottom:6px;color:var(--accent);font-weight:700;">RUCH 0: JAKĄ METODĄ TO RUSZYĆ?</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${order.map((o, i) => `<button class="btn small" type="button" data-strat="${i}">${o.html}</button>`).join("")}</div><div id="as-strat-fb" aria-live="polite" style="margin-top:8px;"></div></div>`;
   return { html, order };
 }
 

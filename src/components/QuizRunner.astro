@@ -111,7 +111,7 @@ const rendered = quiz.questions.map((q) => ({
         <div style="display:flex;flex-direction:column;gap:8px;">
           ${q.optionsHtml.map((o, i) => `<button class="btn" style="justify-content:flex-start;align-items:flex-start;text-align:left;gap:8px;" data-opt="${i}" type="button"><span class="mono muted" style="flex-shrink:0;white-space:nowrap;">[${i + 1}]</span><span style="min-width:0;flex:1;overflow-x:auto;">${o}</span></button>`).join("")}
         </div>
-        <div id="quiz-feedback" style="margin-top:12px;"></div>
+        <div id="quiz-feedback" aria-live="polite" style="margin-top:12px;"></div>
       `;
       body.querySelectorAll("[data-opt]").forEach((btn) => {
         btn.addEventListener("click", () => pick(Number(btn.dataset.opt)));
