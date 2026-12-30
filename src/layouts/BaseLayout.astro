@@ -13,7 +13,9 @@ const {
   noindex = false,
 } = Astro.props;
 
+const siteOrigin = (Astro.site ?? "https://transport.404fra.pl").toString().replace(/\/$/, "");
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://transport.404fra.pl").href;
+const ogImageUrl = `${siteOrigin}/og-default.png`;
 const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   timeZone: "Europe/Warsaw",
   day: "2-digit",
@@ -32,10 +34,19 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   <meta name="description" content={description} />
   <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow"} />
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={ogImageUrl} />
   <link rel="stylesheet" href="/katex/katex.min.css" />
 </head>
 <body>

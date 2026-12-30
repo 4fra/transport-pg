@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="404: Nie znaleziono strony | Transport PG"
+  description="Podany adres nie istnieje. Wróć do spisu przedmiotów lub terminarza Transport PG."
+  noindex={true}
+>
+  <section class="card" style="max-width:680px;margin:28px auto;padding:24px;">
+    <p class="row-meta mono" style="margin:0 0 6px;color:var(--danger);">BŁĄD 404</p>
+    <h1 style="margin:0 0 10px;font-size:1.5rem;">Nie znaleziono tej strony</h1>
+    <p class="muted" style="margin:0 0 18px;">
+      Link może być nieaktualny albo zawierać literówkę. Skorzystaj z wyszukiwarki u góry (klawisz <kbd>/</kbd>) albo przejdź do jednego z głównych widoków.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn primary" href="/">← Wróć do przedmiotów</a>
+      <a class="btn" href="/radar">Otwórz Terminarz</a>
+    </div>
+  </section>
+</BaseLayout>

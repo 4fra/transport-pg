@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#121212"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#58a6ff" stroke-width="4"/>
+  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-weight="800" font-size="22" fill="#f5f5f5" letter-spacing="1">TPG</text>
+</svg>

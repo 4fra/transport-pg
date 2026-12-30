@@ -9,6 +9,9 @@ export const GET: APIRoute = ({ site }) => {
   for (const sem of catalog.semesters) {
     for (const subj of sem.subjects) {
       urls.add(`${base}/${sem.slug}/${subj.slug}`);
+      if (subj.slug === "matematyka" || subj.slug === "fizyka") {
+        urls.add(`${base}/${sem.slug}/${subj.slug}/dzis`);
+      }
       for (const mod of subj.modules) {
         urls.add(`${base}/${sem.slug}/${subj.slug}/${mod.slug}`);
         if (mod.interactiveReportPath) {
@@ -17,6 +20,7 @@ export const GET: APIRoute = ({ site }) => {
       }
     }
   }
+  urls.add(`${base}/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html`);
 
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',

@@ -21,6 +21,7 @@ const MIME = {
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
@@ -138,8 +139,25 @@ const server = http.createServer((req, res) => {
   }
 
   const filePath = resolveStaticPath(url.pathname);
+  const securityHeaders = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  };
   if (!filePath) {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    const notFoundHtml = path.join(DIST_DIR, "404.html");
+    if (fs.existsSync(notFoundHtml) && fs.statSync(notFoundHtml).isFile()) {
+      res.writeHead(404, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        ...securityHeaders,
+      });
+      if (method === "HEAD") { res.end(); return; }
+      fs.createReadStream(notFoundHtml).pipe(res);
+      return;
+    }
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", ...securityHeaders });
     res.end("Not Found");
     return;
   }
@@ -155,7 +173,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, {
     "Content-Type": mime,
     "Cache-Control": cacheControl,
-    "X-Content-Type-Options": "nosniff",
+    ...securityHeaders,
   });
   if (method === "HEAD") {
     res.end();
