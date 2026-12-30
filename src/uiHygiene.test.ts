@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { loadCatalog } from "./lib/catalog.js";
 
 const ROOT = process.cwd();
 const SRC_EXTS = new Set([".astro", ".ts", ".js", ".mjs", ".css"]);
@@ -40,5 +41,23 @@ describe("UI & Content Anti-Slop Hygiene", () => {
       if (txt.includes("\u2014")) violations.push(`${rel}: contains em-dash`);
     }
     expect(violations).toEqual([]);
+  });
+
+  it("keeps podstawy-logistyki 90s cheat sheets verbal-only with zero LaTeX formulas", () => {
+    const catalog = loadCatalog();
+    const log = catalog.semesters
+      .flatMap((s) => s.subjects)
+      .find((subj) => subj.slug === "podstawy-logistyki");
+    expect(log).toBeDefined();
+    expect(log!.modules.length).toBe(4);
+    for (const mod of log!.modules) {
+      expect(mod.cheatSheet?.mode).toBe("theory");
+      const text = [
+        ...(mod.cheatSheet?.coreFormulas ?? []),
+        ...(mod.cheatSheet?.algorithmSteps ?? []),
+        ...(mod.cheatSheet?.pitfalls ?? []),
+      ].join("\n");
+      expect(text, `${mod.slug} must not contain LaTeX`).not.toMatch(/\$|\\frac|\\sqrt|\\sum|\\text/);
+    }
   });
 });

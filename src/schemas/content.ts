@@ -4,6 +4,7 @@ export const tierSchema = z.enum(["S", "A", "B", "C"]);
 export type Tier = z.infer<typeof tierSchema>;
 
 export const cheatSheetSchema = z.object({
+  mode: z.enum(["formulas", "theory"]).default("formulas"),
   coreFormulas: z.array(z.string().min(1)).min(1),
   algorithmSteps: z.array(z.string().min(1)).min(1),
   pitfalls: z.array(z.string().min(1)).default([]),

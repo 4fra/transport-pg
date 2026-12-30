@@ -75,6 +75,7 @@ const flashNum = hasFlashcards ? ++stepNum : 0;
   {mod.cheatSheet && (
     <section data-pane="cheat">
       <CheatSheetCard
+        mode={mod.cheatSheet.mode}
         coreFormulas={mod.cheatSheet.coreFormulas}
         algorithmSteps={mod.cheatSheet.algorithmSteps}
         pitfalls={mod.cheatSheet.pitfalls}

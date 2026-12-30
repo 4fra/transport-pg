@@ -482,16 +482,21 @@ semesters:
             estMinutes: 25
             summary: "Definicja logistyki, zasada 7W, łańcuch dostaw, wybór i ocena dostawców."
             cheatSheet:
+              mode: "theory"
               coreFormulas:
-                - "$\\text{7W: właściwy klient, produkt, ilość, jakość, czas, miejsce, koszt}$"
-                - "$\\text{Ocena dostawcy: } S = \\sum_i w_i \\cdot p_i, \\quad \\sum_i w_i = 1$"
+                - "**Logistyka i 7W:** planowanie, realizacja i kontrola sprawnego oraz ekonomicznego przepływu dóbr i informacji. Cel **7W**: właściwy klient, produkt, ilość, jakość, czas, miejsce i koszt (obejmuje m.in. transport, magazynowanie, pakowanie, prognozowanie, obsługę zamówień i klienta)."
+                - "**Skala działania (3 poziomy):** transfer dóbr (sam techniczny przewóz), przepływy w jednej firmie (wewnętrzna koordynacja), łańcuch dostaw (sieć wielu firm z przepływami dóbr, informacji i pieniędzy)."
+                - "**Pozyskiwanie vs zaopatrzenie:** pozyskiwanie to decyzja na wysokim szczeblu (zrobić samemu czy kupić), a zaopatrzenie to działania wykonawcze (potrzeby, wybór dostawcy, negocjacje, kontrola)."
+                - "**3 rodzaje popytu w zaopatrzeniu:** **pierwotny** (gotowe wyroby dla klienta), **wtórny** (materiały podstawowe wynikające z produkcji wyrobu), **uzupełniający** (materiały pomocnicze)."
               algorithmSteps:
-                - "Zidentyfikuj przepływy rzeczowe, informacyjne i finansowe w łańcuchu dostaw."
-                - "Dobierz kryteria oceny dostawców (cena, terminowość, jakość, elastyczność) i przypisz wagi."
-                - "Oblicz ważoną sumę punktów i porównaj warianty."
+                - "**5 decyzji zaopatrzenia:** co, ile, gdzie, kiedy i jak kupić (ocena dostawców: cena, transport, jakość, niezawodność, warunki zakupu i reklamacje)."
+                - "**4 sposoby opisu zamówienia:** według normy branżowej lub gatunku, marki, szczegółowej specyfikacji albo charakterystyki wyniku."
+                - "**Make or Buy:** insourcing (większa kontrola, wyższe inwestycje, mniejsza elastyczność) vs outsourcing (elastyczność i dostęp do ekspertów, ryzyko utraty kontroli)."
+                - "**Hierarchia systemów z MRP:** planowanie sprzedaży i operacji -> plan nadrzędny (MPS: kiedy gotowy wyrób) -> **MRP** (ile części i kiedy zamówić na bazie BOM) -> sterowanie produkcją (JiT, Kanban)."
               pitfalls:
-                - "Wybór najtańszego dostawcy bez uwzględnienia kosztów jakości i opóźnień podnosi koszt całkowity."
-                - "Wagi kryteriów w analizie punktowej muszą sumować się do $1$ ($100\\%$)."
+                - "**Łańcuch dostaw vs łańcuch logistyczny:** dostaw to cała sieć firm, informacji i pieniędzy; logistyczny to tylko fizyczna sieć magazynów i dróg przewozu."
+                - "**Popyt pierwotny/wtórny/uzupełniający (zaopatrzenie):** nie myl z samym podziałem niezależny/zależny (zapasy i produkcja)."
+                - "**Najtańszy dostawca** potrafi podnieść koszt całkowity przez opóźnienia, reklamacje i przestoje."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/zaopatrzenie-ocena-dostawcow.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json"
@@ -504,17 +509,20 @@ semesters:
             estMinutes: 35
             summary: "Analiza ABC-XYZ, optymalna wielkość zamówienia Wilsona (EOQ), punkt ROP i zapas bezpieczeństwa."
             cheatSheet:
+              mode: "theory"
               coreFormulas:
-                - "$EOQ = \\sqrt{\\frac{2DK}{H}}, \\quad N = \\frac{D}{EOQ}$"
-                - "$ROP = d \\cdot L + SS$"
-                - "$\\text{ABC (wartość: A}\\approx 80\\%,\\text{ B}\\approx 15\\%,\\text{ C}\\approx 5\\%) \\times \\text{XYZ (stabilność popytu)}$"
+                - "**Cele i 3 grupy kosztów zapasów:** cel główny to wysoki poziom obsługi przy niskich kosztach (ochrona przed wahaniami, korzyści skali, osłona cen/walut). Koszty: **utrzymania** (magazyn, kapitał, ubezpieczenie, ubytki), **zamawiania** (obsługa, transport, rozładunek), **braku** (utracona marża, klienci, przestoje, zakupy awaryjne)."
+                - "**5 rodzajów zapasów:** **cykliczny** (bieżąca sprzedaż), **bezpieczeństwa** (codzienne wahania popytu i dostaw), **antycypacyjny** (znany sezon), **asekuracyjny** (rzadkie kryzysy: strajk, klęska, wojna), **w drodze** (towar w transporcie zamrażający kapitał)."
+                - "**ABC i XYZ (reguła Pareto):** **ABC** jest statyczne i dzieli po **wartości sprzedaży** (mała część pozycji daje większość obrotu); **XYZ** jest dynamiczne i dzieli po **regularności popytu** (X stały, Z skokowy)."
+                - "**2 metody zamawiania + EOQ, ROP i poziom obsługi:** **stałego okresu** (stałe odstępy czasu do progu uzupełnienia) vs **stałej wielkości** (ciągła kontrola i stała partia po osiągnięciu ROP). **EOQ** odpowiada *ile* zamówić (najniższy łączny koszt utrzymania i zamawiania), **ROP** odpowiada *kiedy* (żeby towar zdążył dojechać). **Poziom obsługi** to szansa, że nie zabraknie towaru."
               algorithmSteps:
-                - "Ujednolić jednostki czasu (rok/dzień) we wzorze Wilsona $EOQ$ i punkcie $ROP$."
-                - "W analizie ABC sortuj pozycje malejąco po rocznej wartości zużycia, potem licz udział skumulowany."
-                - "Policz zapas bezpieczeństwa $SS$ i wyznacz punkt ponownego zamówienia $ROP$."
+                - "Wyjaśnij, dlaczego najpierw robimy klasyfikację (ABC-XYZ), a dopiero potem dobieramy metodę zarządzania zapasem."
+                - "Opisz równowagę kosztów: większa partia zwiększa koszt utrzymania, ale zmniejsza roczny koszt zamawiania."
+                - "Wskaż, czemu podniesienie poziomu obsługi z 95% do 99% mocno podnosi potrzebny zapas bezpieczeństwa."
               pitfalls:
-                - "Łączenie dziennego popytu $D$ z rocznym kosztem utrzymania $H$."
-                - "Mylenie grupy A (wartość zużycia) z grupą X (regularność popytu)."
+                - "**Zapas bezpieczeństwa vs asekuracyjny:** pierwszy chroni przed zwykłymi wahaniami, drugi przed rzadkimi kryzysami strategicznymi."
+                - "**Grupa A vs grupa X:** A to duże pieniądze (nie musi schodzić równo), X to stabilny popyt (nie musi być drogi)."
+                - "**OTIF** to miernik z **dystrybucji** (na czas i w pełnej ilości), a w zapasach kluczową miarą jest **poziom obsługi klienta**."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json"
@@ -527,16 +535,20 @@ semesters:
             estMinutes: 30
             summary: "Planowanie produkcji, drzewa BOM, harmonogram MPS, MRP, systemy pchające i ssące (Kanban, JIT)."
             cheatSheet:
+              mode: "theory"
               coreFormulas:
-                - "$N_{\\text{netto}}(t) = \\max\\bigl(0,\\; B_{\\text{brutto}}(t) - Z_{\\text{dost}}(t-1)\\bigr)$"
-                - "$t_{\\text{zwolnienia}} = t_{\\text{potrzeby}} - L$"
+                - "**Cel logistyki produkcji i przepływy:** główny cel to **ciągłość produkcji** (przestoje są bardzo drogie). Przepływy w przód (materiały, półprodukty, wyroby, części zamienne) i wstecz (odpady, opakowania zwrotne, zwroty materiałów). Wspiera to infrastruktura (magazyn, linia, hala, ludzie, transport wewnętrzny)."
+                - "**BOM, MPS, MRP (logika wstecz):** **BOM** to drzewiasty przepis części na wyrób; **MPS** to harmonogram wyrobów gotowych; **MRP** cofa się od daty gotowości o czas produkcji i dostawy, zamieniając zapotrzebowanie **brutto** (z przepisu) na **netto** (po odjęciu magazynu i dostaw w drodze)."
+                - "**4 poziomy indywidualizacji (PWM -> PMZ -> PWZ -> PPZ):** **PWM** (na magazyn, bez klienta), **PMZ** (montaż detali na końcu), **PWZ** (standardowe części, wczesna konfiguracja pod klienta), **PPZ** (projekt od zera). **Punkt indywidualizacji** rozdziela górny bieg (stabilny, bez wpływu klienta) od dolnego (pod zamówienie)."
+                - "**Just in Time i Kanban:** **JiT** dostarcza dokładnie na czas przy minimalnych zapasach i wysokiej jakości. **Kanban** to wizualne sterowanie (karta, pusty pojemnik), które uruchamia kolejną partię dopiero po zużyciu poprzedniej."
               algorithmSteps:
-                - "Rozpisz drzewo struktury produktu (BOM) z poziomami i krotnościami komponentów."
-                - "Przenieś zapotrzebowanie brutto z harmonogramu MPS i uzupełnij zaplanowane dostawy."
-                - "Wylicz zapotrzebowanie netto i przesuń zwolnienia zamówień w lewo o czas realizacji $L$."
+                - "Wyjaśnij, jak przesunięcie punktu indywidualizacji w stronę klienta (PWZ/PPZ zamiast PWM/PMZ) wydłuża czas realizacji i podnosi koszt, ale zwiększa elastyczność."
+                - "Wymień **8 źródeł marnotrawstwa (JiT)**: nadprodukcja, oczekiwanie, zbędny transport, zły proces, zbędne zapasy, zbędne ruchy ludzi, defekty oraz niewykorzystany potencjał pracowników."
+                - "Wskaż miejsce MRP w hierarchii przedsiębiorstwa (między MPS a operacyjną kontrolą produkcji)."
               pitfalls:
-                - "Zapominanie o przesunięciu o czas realizacji (lead time) $L$ przy planowaniu zamówień komponentów."
-                - "Mnożenie przez złą liczbę sztuk komponentu na niższym poziomie BOM."
+                - "**MRP (planowanie) vs Kanban/JiT (sterowanie):** MRP planuje z wyprzedzeniem na bazie prognozy/MPS (push), a Kanban/JiT steruje powtarzalną produkcją na sygnał zużycia (pull)."
+                - "**Brutto vs netto:** pełny zapas w magazynie albo dostawa w drodze zeruje potrzebę netto."
+                - "**PMZ vs PWZ:** w PMZ klient wpływa dopiero na końcowy montaż i wykończenie; w PWZ personalizacja zaczyna się wcześniej."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/produkcja-i-mrp.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/produkcja-mrp.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json"
@@ -549,16 +561,20 @@ semesters:
             estMinutes: 25
             summary: "Sieci dystrybucji, planowanie DRP, magazynowanie, przewozy i logistyka zwrotna (recykling, zwroty)."
             cheatSheet:
+              mode: "theory"
               coreFormulas:
-                - "$\\text{Kanał dystrybucji: bezpośredni vs pośredni (centra dystrybucji, cross-docking)}$"
-                - "$\\text{Reverse Logistics: zwrot} \\to \\text{selekcja} \\to \\text{regeneracja / recykling / utylizacja}$"
+                - "**Kanały dystrybucji (długość i szerokość):** bezpośredni (D2C) vs pośredni (uczestnicy z prawem własności i pośrednicy bez własności, np. brokerzy). Szerokość: **intensywna** (wszędzie), **selektywna** (wybrane punkty), **wyłączna** (jeden partner). Miernik jakości: **OTIF** (na czas i w pełnej ilości)."
+                - "**Węzły sieci, centralizacja i ostatnia mila:** węzły to **centrum dystrybucyjne** (zapas i kompletacja), **cross-dock / sortownia** (przeładunek bez składowania), **mikrohub / dark store** (blisko klienta) i **punkty odbioru / PUDO**. Więcej magazynów skraca ostatnią milę (tańszy dowóz), ale mocno zwiększa łączny zapas i koszty obiektów."
+                - "**DRP:** planowanie potrzeb w sieci dystrybucji, które zbiera prognozy z punktów sprzedaży w górę do magazynu centralnego (logika **pull**)."
+                - "**Logistyka zwrotna (źródła i 5 kroków):** przepływ od konsumpcji do pochodzenia dla **odzysku wartości** lub bezpiecznego usunięcia (źródła: produkcja, dystrybucja, klient). Etapy: 1) zgłoszenie, 2) sortowanie na **klasy A, B, C, D**, 3) szybka decyzja (utrzymanie ruchu), 4) naprawa, 5) recykling albo utylizacja."
               algorithmSteps:
-                - "Porównaj koszty transportu z kosztami utrzymania zapasów przy wyborze liczby magazynów."
-                - "W DRP agreguj zapotrzebowanie punktów dystrybucji na magazyn centralny."
-                - "W logistyce zwrotnej określ ścieżkę odzysku wartości i wpływ na środowisko."
+                - "Wymień pełny koszt zwrotu: nie tylko przesyłka powrotna i kontrola, ale też **pierwsza dostawa** (mimo braku sprzedaży) i **utrata wartości** (przecena, koniec sezonu). Model **hybrydowy**: sklep wstępnie selekcjonuje klasę A na półkę, a B i C jadą do centrum."
+                - "Wyjaśnij, dlaczego ostatnia mila jest najdroższa (małe przesyłki, rozproszenie, korki, nieudane doręczenia) i jak ją usprawniają PUDO, automaty i mikrohuby."
+                - "Ułóż **hierarchię odpadów (dyrektywa 2008/98/WE)**: zapobieganie -> ponowne użycie -> recykling -> inny odzysk -> unieszkodliwianie."
               pitfalls:
-                - "Zbyt duża liczba magazynów obniża koszt dostawy końcowej, ale gwałtownie podnosi zapas bezpieczeństwa."
-                - "Cross-docking sprawdza się tylko dla szybkich, zsynchronizowanych potoków - nie dla buforowania sezonowego."
+                - "**Multi-channel vs cross-channel vs omnichannel:** osobne kanały i zapasy vs częściowe powiązanie (click and collect) vs **pełna integracja** (jedna pula zapasów, klient i historia)."
+                - "**DRP vs MRP:** DRP idzie z sieci sprzedaży w górę (popyt pull), MRP cofa się w produkcji od MPS."
+                - "**Recykling vs downcycling vs upcycling (+ pętla):** zbliżona jakość vs niższa jakość vs wyższa wartość; pętla zamknięta wraca do tego samego produktu, otwarta do innej branży."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/dystrybucja-i-magazyn.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json"

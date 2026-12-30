@@ -2,22 +2,31 @@
 import { renderRichText } from "../lib/katex.js";
 
 interface Props {
+  mode?: "formulas" | "theory";
   coreFormulas: string[];
   algorithmSteps: string[];
   pitfalls: string[];
 }
 
-const { coreFormulas, algorithmSteps, pitfalls } = Astro.props;
+const { mode = "formulas", coreFormulas, algorithmSteps, pitfalls } = Astro.props;
+const isTheory = mode === "theory";
+const h1 = isTheory ? "Kluczowe pojęcia (90 sekund, zero wzorów)" : "Wzory-matki";
+const h2 = isTheory ? "Co musisz wyjaśnić swoimi słowami" : "Algorytm krok po kroku";
+const h3 = isTheory ? "Pułapki na zaliczeniu (X vs Y)" : "Najczęstsze pułapki";
 ---
 <div class="card">
-  <h3 style="margin-top:0;">Wzory-matki</h3>
+  <h3 style="margin-top:0;">{h1}</h3>
   <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
     {coreFormulas.map((f) => (
-      <div class="formula-box" set:html={renderRichText(f)} />
+      <div
+        class={isTheory ? undefined : "formula-box"}
+        style={isTheory ? "padding:10px 12px;border:1px solid var(--line);background:var(--soft);line-height:1.5;overflow-wrap:break-word;" : undefined}
+        set:html={renderRichText(f)}
+      />
     ))}
   </div>
 
-  <h3>Algorytm krok po kroku</h3>
+  <h3>{h2}</h3>
   <ol style="padding-left:20px;margin:8px 0 16px;overflow-x:auto;max-width:100%;">
     {algorithmSteps.map((step) => (
       <li style="margin-bottom:6px;" set:html={renderRichText(step)} />
@@ -26,7 +35,7 @@ const { coreFormulas, algorithmSteps, pitfalls } = Astro.props;
 
   {pitfalls.length > 0 && (
     <>
-      <h3>Najczęstsze pułapki</h3>
+      <h3>{h3}</h3>
       <ul style="padding-left:20px;margin:8px 0 0;overflow-x:auto;max-width:100%;">
         {pitfalls.map((p) => (
           <li style="margin-bottom:6px;" set:html={renderRichText(p)} />
