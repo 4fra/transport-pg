@@ -50,12 +50,12 @@ semesters:
               algorithmSteps:
                 - "Narysuj wszystkie siły działające na każde ciało osobno (ciężkość, reakcja, tarcie, naciąg)."
                 - "Wybierz oś $x$ wzdłuż przewidywanego ruchu i zapisz $\\sum F_x = ma$, $\\sum F_y = 0$."
-                - "Gdy pojawiają się wysokości, sprężyny lub prędkości przed/po — najpierw sprawdź zasadę zachowania energii."
+                - "Gdy pojawiają się wysokości, sprężyny lub prędkości przed/po - najpierw sprawdź zasadę zachowania energii."
                 - "W zderzeniach zawsze zacznij od zasady zachowania pędu; energię kinetyczną zachowują tylko zderzenia sprężyste."
               pitfalls:
                 - "Siły akcji i reakcji (III zasada Newtona) działają na dwa różne ciała i nigdy się nie znoszą."
                 - "Siła nacisku na równi pochyłej wynosi $N = mg\\cos\\alpha$, a nie $mg$."
-                - "Tarcie statyczne spełnia $T_s \\le \\mu_s N$ — równość zachodzi dopiero na granicy ruszenia."
+                - "Tarcie statyczne spełnia $T_s \\le \\mu_s N$ - równość zachodzi dopiero na granicy ruszenia."
             interactiveReportPath: "/reports/s1/fizyka/dynamika.html"
             problemSetPath: "content/s1/fizyka/problems/kinematyka-dynamika.json"
             quizPath: "content/s1/fizyka/quizzes/dynamika.json"
@@ -217,8 +217,8 @@ semesters:
                 - "Dla wyrażeń $1^\\infty$ przekształć do postaci $\\left(1 + \\frac{1}{u}\\right)^u \\to e$."
                 - "Przy asymptotach pionowych badaj granice jednostronne w punktach wyrzuconych z dziedziny."
               pitfalls:
-                - "Asymptota ukośna może być inna w $+\\infty$ i w $-\\infty$ — sprawdzaj obie strony osobno."
-                - "Obecność funkcji $f(x_0)$ nie gwarantuje ciągłości — musi zachodzić $\\lim_{x\\to x_0^-} f = \\lim_{x\\to x_0^+} f = f(x_0)$."
+                - "Asymptota ukośna może być inna w $+\\infty$ i w $-\\infty$ - sprawdzaj obie strony osobno."
+                - "Obecność funkcji $f(x_0)$ nie gwarantuje ciągłości - musi zachodzić $\\lim_{x\\to x_0^-} f = \\lim_{x\\to x_0^+} f = f(x_0)$."
             interactiveReportPath: "/reports/s1/matematyka/granice-funkcji.html"
             problemSetPath: "content/s1/matematyka/problems/granice-funkcji.json"
             quizPath: "content/s1/matematyka/quizzes/granice-funkcji.json"
@@ -328,7 +328,7 @@ semesters:
                 - "$\\text{Kąty stożka: } \\alpha < \\beta \\text{ (elipsa)},\\; \\alpha = \\beta \\text{ (parabola)},\\; \\alpha > \\beta \\text{ (hiperbola)}$"
               algorithmSteps:
                 - "Wybierz rodzinę płaszczyzn pomocniczych dających najprostsze przekroje obu brył (trójkąty, prostokąty lub okręgi)."
-                - "Wyznacz punkty przecięcia otrzymanych przekrojów — leżą one na linii przenikania."
+                - "Wyznacz punkty przecięcia otrzymanych przekrojów - leżą one na linii przenikania."
                 - "Połącz punkty w kolejności występowania na powierzchni i oceń widoczność każdego odcinka."
               pitfalls:
                 - "Nie łącz punktów przenikania należących do niewspólnych płaszczyzn lub ścian."
@@ -351,7 +351,7 @@ semesters:
                 - "Połącz punkty o tych samych kotach wysokościowych, aby otrzymać warstwice."
                 - "Krawędź przecięcia dwóch płaszczyzn poprowadź przez przecięcia odpowiednich warstwic."
               pitfalls:
-                - "Mylenie spadku $p$ z jego odwrotnością — interwałem $i$."
+                - "Mylenie spadku $p$ z jego odwrotnością - interwałem $i$."
                 - "Niezachowanie prostopadłości linii spadu do warstwic."
             interactiveReportPath: "/reports/s1/geometria-wykreslna/rzuty-cechowane.html"
             problemSetPath: "content/s1/geometria-wykreslna/problems/rzuty-cechowane.json"
@@ -373,7 +373,7 @@ semesters:
                 - "$q_{1,2} = \\frac{V}{B\\cdot L}\\left(1 \\pm \\frac{6e_B}{B}\\right)$"
                 - "$K_a = \\tan^2\\left(45^\\circ - \\frac{\\varphi}{2}\\right)$"
               algorithmSteps:
-                - "Sprawdź jednostki wszystkich sił ($\\text{kN}$) i wymiarów ($\\text{m}$) — naprężenia podawaj w $\\text{kPa}$."
+                - "Sprawdź jednostki wszystkich sił ($\\text{kN}$) i wymiarów ($\\text{m}$) - naprężenia podawaj w $\\text{kPa}$."
                 - "Zsumuj siły pionowe $V$ i zredukuj momenty do środka podstawy fundamentu."
                 - "Oblicz mimośród $e_B = M/V$ i sprawdź warunek rdzenia $B/6$ przed użyciem wzoru trapezowego."
               pitfalls:
@@ -388,7 +388,7 @@ semesters:
         mindMapPath: "content/s1/podstawy-logistyki/meta/mindmap.json"
         dataTablePath: "content/s1/podstawy-logistyki/meta/wzory.csv"
         audioPath: "/media/audio/s1/podstawy-logistyki.opus"
-        audioTitle: "Przegląd semestru — Podstawy logistyki"
+        audioTitle: "Przegląd semestru - Podstawy logistyki"
         audioDurationMin: 6
         modules:
           - slug: zaopatrzenie-i-dystrybucja
@@ -471,7 +471,7 @@ semesters:
                 - "W logistyce zwrotnej określ ścieżkę odzysku wartości i wpływ na środowisko."
               pitfalls:
                 - "Zbyt duża liczba magazynów obniża koszt dostawy końcowej, ale gwałtownie podnosi zapas bezpieczeństwa."
-                - "Cross-docking sprawdza się tylko dla szybkich, zsynchronizowanych potoków — nie dla buforowania sezonowego."
+                - "Cross-docking sprawdza się tylko dla szybkich, zsynchronizowanych potoków - nie dla buforowania sezonowego."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html"
             quizPath: "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json"
             updatedAt: "2026-12-30"
@@ -481,7 +481,7 @@ semesters:
         mindMapPath: "content/s1/podstawy-systemow-transportowych/meta/mindmap.json"
         dataTablePath: "content/s1/podstawy-systemow-transportowych/meta/wzory.csv"
         audioPath: "/media/audio/s1/podstawy-systemow-transportowych.opus"
-        audioTitle: "Przegląd semestru — Podstawy systemów transportowych"
+        audioTitle: "Przegląd semestru - Podstawy systemów transportowych"
         audioDurationMin: 6
         modules:
           - slug: system-i-potrzeby
@@ -499,7 +499,7 @@ semesters:
                 - "Sklasyfikuj podróże jako obligatoryjne (praca, szkoła) lub fakultatywne (rekreacja, zakupy)."
                 - "Policz pracę przewozową w odpowiednich jednostkach (tkm lub pkm)."
               pitfalls:
-                - "Praca przewozowa to nie sama masa ani sama odległość — zawsze iloczyn obu wielkości."
+                - "Praca przewozowa to nie sama masa ani sama odległość - zawsze iloczyn obu wielkości."
                 - "Nie myl ruchu (pojazdy) z potokiem pasażerów lub ładunków."
             interactiveReportPath: "/reports/s1/podstawy-systemow-transportowych/system-i-potrzeby.html"
             quizPath: "content/s1/podstawy-systemow-transportowych/quizzes/system-i-potrzeby.json"

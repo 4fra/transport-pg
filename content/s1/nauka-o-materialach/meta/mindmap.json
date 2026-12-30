@@ -1,0 +1,140 @@
+{
+  "name": "Wymiary defektów i ich wpływ na zachowanie metali",
+  "children": [
+    {
+      "name": "Defekty zerowymiarowe (0D / punktowe)",
+      "children": [
+        {
+          "name": "Rodzaje defektów punktowych",
+          "children": [
+            {
+              "name": "Wakans: puste miejsce w sieci"
+            },
+            {
+              "name": "Atom międzywęzłowy: atom w pozycji międzywęzłowej"
+            },
+            {
+              "name": "Atom substytucyjny: obcy atom w sieci"
+            },
+            {
+              "name": "Pary defektów Frenkla i Schottky'ego"
+            }
+          ]
+        },
+        {
+          "name": "Wpływ na właściwości i procesy",
+          "children": [
+            {
+              "name": "Wzrost stężenia termicznego ze temperaturą"
+            },
+            {
+              "name": "Przyspieszanie procesów dyfuzji"
+            },
+            {
+              "name": "Wpływ mechaniczny w niskich temperaturach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Defekty jednowymiarowe (1D / liniowe)",
+      "children": [
+        {
+          "name": "Rodzaje dyslokacji",
+          "children": [
+            {
+              "name": "Dyslokacja krawędziowa: dodatkowa półpłaszczyzna"
+            },
+            {
+              "name": "Dyslokacja śrubowa: przesunięcie wokół osi"
+            },
+            {
+              "name": "Dyslokacja mieszana: cechy obu typów"
+            }
+          ]
+        },
+        {
+          "name": "Wpływ na zachowanie metali",
+          "children": [
+            {
+              "name": "Umożliwianie poślizgu i odkształcenia plastycznego"
+            },
+            {
+              "name": "Gęstość dyslokacji: suma linii w objętości"
+            },
+            {
+              "name": "Celowe generowanie do umacniania metali"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Defekty dwuwymiarowe (2D / powierzchniowe)",
+      "children": [
+        {
+          "name": "Rodzaje powierzchni i granic",
+          "children": [
+            {
+              "name": "Granice ziaren: styk obszarów o różnej orientacji"
+            },
+            {
+              "name": "Bliźniaki: lustrzane odbicie struktury"
+            },
+            {
+              "name": "Błędy ułożenia płaszczyzn krystalograficznych"
+            }
+          ]
+        },
+        {
+          "name": "Wpływ na pękanie i strukturę",
+          "children": [
+            {
+              "name": "Przełom kruchy: pękanie wzdłuż wiązań"
+            },
+            {
+              "name": "Linie zmęczeniowe: przełom muszlowy"
+            },
+            {
+              "name": "Drogi łatwej dyfuzji w materiale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Defekty trójwymiarowe (3D / objętościowe)",
+      "children": [
+        {
+          "name": "Rodzaje defektów objętościowych",
+          "children": [
+            {
+              "name": "Pory: puste przestrzenie z gazem"
+            },
+            {
+              "name": "Wtrącenia obcych faz i cząstek"
+            },
+            {
+              "name": "Makroskopowe szczeliny i pęknięcia"
+            }
+          ]
+        },
+        {
+          "name": "Wpływ na zastosowanie i modyfikację",
+          "children": [
+            {
+              "name": "Widoczność defektów gołym okiem"
+            },
+            {
+              "name": "Stopy umacniane wydzieleniowo"
+            },
+            {
+              "name": "Osłabienie właściwości przy braku kontroli"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

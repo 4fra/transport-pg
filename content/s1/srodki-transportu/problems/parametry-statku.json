@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "parametry-statku",
+  "title": "Parametry eksploatacyjne i geometryczne statku",
+  "topic": "transport-morski-i-srodladowy",
+  "problems": [
+    {
+      "id": "wypornosc-dwt-ldt",
+      "difficulty": 1,
+      "statementMd": "Statek towarowy ma nośność całkowitą $DWT = 35\\,000\\,\\text{t}$ oraz masę statku pustego $LDT = 10\\,500\\,\\text{t}$. Oblicz jego wyporność $D$.",
+      "hints": ["$D = DWT + LDT$."],
+      "solutionStepsMd": [
+        "Wyporność: $D = 35\\,000 + 10\\,500 = 45\\,500\\,\\text{t}$."
+      ],
+      "answerMd": "$D = 45\\,500\\,\\text{t}$",
+      "verificationPy": "assert 35000 + 10500 == 45500"
+    },
+    {
+      "id": "objetosc-podwodzia-cb",
+      "difficulty": 2,
+      "statementMd": "Statek o długości między pionami $L = 100\\,\\text{m}$, szerokości $B = 20\\,\\text{m}$ i zanurzeniu $T = 8\\,\\text{m}$ ma współczynnik pełnotliwości podwodzia $C_B = 0{,}75$. Wyznacz objętość podwodzia $\\nabla$.",
+      "hints": ["$\\nabla = C_B \\cdot L \\cdot B \\cdot T$."],
+      "solutionStepsMd": [
+        "$\\nabla = 0{,}75 \\cdot 100 \\cdot 20 \\cdot 8 = 12\\,000\\,\\text{m}^3$."
+      ],
+      "answerMd": "$\\nabla = 12\\,000\\,\\text{m}^3$",
+      "verificationPy": "assert sp.Rational(3, 4) * 100 * 20 * 8 == 12000"
+    },
+    {
+      "id": "przeliczenie-wezlow",
+      "difficulty": 1,
+      "statementMd": "Kontenerowiec płynie z prędkością $v = 20\\,\\text{węzłów}$ ($1\\,\\text{węzeł} = 1{,}852\\,\\text{km/h}$). Przelicz tę prędkość na $\\text{km/h}$ oraz $\\text{m/s}$ (zaokrąglij $\\text{m/s}$ do dwóch miejsc po przecinku).",
+      "hints": ["Mnożymy przez $1{,}852$, a wynik w $\\text{km/h}$ dzielimy przez $3{,}6$."],
+      "solutionStepsMd": [
+        "W $\\text{km/h}$: $20 \\cdot 1{,}852 = 37{,}04\\,\\text{km/h}$.",
+        "W $\\text{m/s}$: $37{,}04 / 3{,}6 \\approx 10{,}29\\,\\text{m/s}$."
+      ],
+      "answerMd": "$37{,}04\\,\\text{km/h} \\approx 10{,}29\\,\\text{m/s}$",
+      "verificationPy": "kmh = sp.Integer(20) * sp.Rational(1852, 1000)\nms = kmh / sp.Rational(36, 10)\nassert kmh == sp.Rational(3704, 100) and abs(float(ms) - 10.29) < 0.01"
+    }
+  ]
+}

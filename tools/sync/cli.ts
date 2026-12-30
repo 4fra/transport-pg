@@ -60,7 +60,8 @@ async function cmdVerifySanitize(semantic: boolean): Promise<number> {
   for (const rel of files) {
     const raw = fs.readFileSync(path.join(ROOT, rel), "utf8");
     const checkMath = rel.endsWith(".json") || rel.endsWith(".md");
-    findings.push(...scanText(rel, raw, { checkMath }));
+    const checkSlop = rel.startsWith("content/");
+    findings.push(...scanText(rel, raw, { checkMath, checkSlop }));
     findings.push(...checkPolishLanguage(rel, raw));
     if (rel.includes("/problems/") && rel.endsWith(".json")) {
       const ps = problemSetSchema.parse(JSON.parse(raw));

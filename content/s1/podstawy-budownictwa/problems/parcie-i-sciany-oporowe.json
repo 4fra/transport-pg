@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "parcie-i-sciany-oporowe",
+  "title": "Parcie gruntu i naprężenia w podłożu",
+  "topic": "parcie-i-sciany-oporowe",
+  "problems": [
+    {
+      "id": "wspolczynnik-parcia-ka",
+      "difficulty": 1,
+      "statementMd": "Dla gruntu niespoistego o kącie tarcia wewnętrznego $\\varphi = 30^\\circ$ oblicz współczynnik parcia czynnego $K_a$ (wzór Rankine'a).",
+      "hints": ["$K_a = \\tan^2\\left(45^\\circ - \\frac{\\varphi}{2}\\right)$."],
+      "solutionStepsMd": [
+        "$K_a = \\tan^2(45^\\circ - 15^\\circ) = \\tan^2(30^\\circ) = \\left(\\frac{1}{\\sqrt{3}}\\right)^2 = \\frac{1}{3} \\approx 0{,}333$."
+      ],
+      "answerMd": "$K_a = \\frac{1}{3} \\approx 0{,}333$",
+      "verificationPy": "Ka = sp.tan(sp.pi/4 - sp.pi/12)**2\nassert sp.simplify(Ka - sp.Rational(1, 3)) == 0"
+    },
+    {
+      "id": "naprezenie-parcia-ea",
+      "difficulty": 1,
+      "statementMd": "Oblicz naprężenie parcia czynnego $e_a$ na głębokości $z = 6\\,\\text{m}$ w suchym piasku o ciężarze objętościowym $\\gamma = 18\\,\\text{kN/m}^3$ i współczynniku $K_a = \\frac{1}{3}$.",
+      "hints": ["$e_a = \\gamma \\cdot z \\cdot K_a$."],
+      "solutionStepsMd": [
+        "$e_a = 18 \\cdot 6 \\cdot \\frac{1}{3} = 36\\,\\text{kPa}$."
+      ],
+      "answerMd": "$e_a = 36\\,\\text{kPa}$",
+      "verificationPy": "assert sp.Integer(18) * 6 * sp.Rational(1, 3) == 36"
+    },
+    {
+      "id": "naprezenie-efektywne-woda",
+      "difficulty": 2,
+      "statementMd": "Zwierciadło wody gruntowej leży na głębokości $z_w = 2\\,\\text{m}$. Powyżej wody $\\gamma = 18\\,\\text{kN/m}^3$, poniżej $\\gamma_{\\text{sat}} = 20\\,\\text{kN/m}^3$, $\\gamma_w = 10\\,\\text{kN/m}^3$. Oblicz naprężenie efektywne $\\sigma'_z$ na głębokości $z = 5\\,\\text{m}$.",
+      "hints": ["$\\sigma'_z = \\sigma_z - u$, gdzie $u = \\gamma_w (z - z_w)$."],
+      "solutionStepsMd": [
+        "Naprężenie całkowite: $\\sigma_z = 18\\cdot 2 + 20\\cdot 3 = 36 + 60 = 96\\,\\text{kPa}$.",
+        "Ciśnienie wody porowej: $u = 10\\cdot 3 = 30\\,\\text{kPa}$.",
+        "Naprężenie efektywne: $\\sigma'_z = 96 - 30 = 66\\,\\text{kPa}$."
+      ],
+      "answerMd": "$\\sigma'_z = 66\\,\\text{kPa}$",
+      "verificationPy": "sig = 18*2 + 20*3\nu = 10*3\nassert sig - u == 66"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "fundamenty-i-naciski",
+  "title": "Fundamenty bezpośrednie: mimośród i naciski krawędziowe",
+  "topic": "fundamenty-i-naciski",
+  "problems": [
+    {
+      "id": "mimosrod-i-rdzen",
+      "difficulty": 1,
+      "statementMd": "Na stopę fundamentową o szerokości $B = 2{,}4\\,\\text{m}$ działa obciążenie pionowe $V = 600\\,\\text{kN}$ oraz moment zginający $M = 180\\,\\text{kNm}$. Oblicz mimośród $e_B$ i sprawdź, czy wypadkowa mieści się w rdzeniu podstawy ($|e_B| \\le B/6$).",
+      "hints": ["$e_B = \\frac{M}{V}$, a połowa rdzenia to $\\frac{B}{6}$."],
+      "solutionStepsMd": [
+        "Mimośród: $e_B = \\frac{180}{600} = 0{,}30\\,\\text{m}$.",
+        "Granica rdzenia: $\\frac{B}{6} = \\frac{2{,}4}{6} = 0{,}40\\,\\text{m}$.",
+        "Ponieważ $0{,}30 \\le 0{,}40$, cała podstawa jest ściskana (rozkład trapezowy)."
+      ],
+      "answerMd": "$e_B = 0{,}30\\,\\text{m} \\le 0{,}40\\,\\text{m}$ (w rdzeniu)",
+      "verificationPy": "B, V, M = sp.Rational(24,10), sp.Integer(600), sp.Integer(180)\neB = M / V\nassert eB == sp.Rational(3, 10) and eB <= B / 6"
+    },
+    {
+      "id": "naciski-trapezowe-q1-q2",
+      "difficulty": 2,
+      "statementMd": "Dla stopy o wymiarach $B = 2{,}0\\,\\text{m}$, $L = 3{,}0\\,\\text{m}$ poddanej działaniu $V = 600\\,\\text{kN}$ i $M = 120\\,\\text{kNm}$ (w płaszczyźnie równoległej do boku $B$) wyznacz skrajne naciski $q_1$ i $q_2$ w $\\text{kPa}$.",
+      "hints": ["Sprawdź $|e_B| \\le B/6$, następnie użyj $q_{1,2} = \\frac{V}{BL}\\left(1 \\pm \\frac{6e_B}{B}\\right)$."],
+      "solutionStepsMd": [
+        "Mimośród: $e_B = \\frac{120}{600} = 0{,}20\\,\\text{m} \\le \\frac{2}{6} \\approx 0{,}33\\,\\text{m}$.",
+        "Nacisk średni: $\\frac{V}{BL} = \\frac{600}{6} = 100\\,\\text{kPa}$.",
+        "Skrajne naciski: $q_{1,2} = 100(1 \\pm 0{,}6) \\implies q_1 = 160\\,\\text{kPa},\\ q_2 = 40\\,\\text{kPa}$."
+      ],
+      "answerMd": "$q_1 = 160\\,\\text{kPa}$, $q_2 = 40\\,\\text{kPa}$",
+      "verificationPy": "B, L, V, M = sp.Integer(2), sp.Integer(3), sp.Integer(600), sp.Integer(120)\neB = M / V\nq1 = (V/(B*L))*(1 + 6*eB/B)\nq2 = (V/(B*L))*(1 - 6*eB/B)\nassert q1 == 160 and q2 == 40"
+    },
+    {
+      "id": "stopa-a-lawa-kryterium",
+      "difficulty": 1,
+      "statementMd": "Oceń, czy fundament o wymiarach $B = 1{,}5\\,\\text{m}$ i $L = 7{,}5\\,\\text{m}$ jest stopą czy ławą fundamentową według typowego kryterium geometrycznego ($L/B \\ge 4$).",
+      "hints": ["Oblicz iloraz $L / B$."],
+      "solutionStepsMd": [
+        "Iloraz długości do szerokości: $\\frac{L}{B} = \\frac{7{,}5}{1{,}5} = 5 \\ge 4$, więc jest to **ława fundamentowa**."
+      ],
+      "answerMd": "$L/B = 5$ - ława fundamentowa",
+      "verificationPy": "assert sp.Rational(75, 10) / sp.Rational(15, 10) == 5"
+    }
+  ]
+}

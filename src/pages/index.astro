@@ -11,7 +11,7 @@ const radar = loadRadarSeed();
 const recent = getRecentModules(catalog, 5);
 ---
 <BaseLayout
-  title="Transport PG — Kurs, zadania i Terminarz"
+  title="Transport PG: Kurs, zadania i Terminarz"
   description="Minimalistyczny hub edukacyjny kierunku Transport PG: roadmapy przedmiotów, interaktywne raporty, zadania krok po kroku zweryfikowane w SymPy oraz Terminarz."
 >
   <div class="hub-grid">
@@ -37,7 +37,7 @@ const recent = getRecentModules(catalog, 5);
                   <a href={`/${item.semesterSlug}/${item.subjectSlug}/${item.moduleSlug}`} style="text-decoration:none;">
                     <strong>{item.moduleTitle}</strong>
                   </a>
-                  <div class="row-meta">{item.subjectTitle} · {item.updatedAt}</div>
+                  <div class="row-meta">{item.subjectTitle} / {item.updatedAt}</div>
                 </div>
                 <a class="btn small" href={`/${item.semesterSlug}/${item.subjectSlug}/${item.moduleSlug}`}>Start →</a>
               </li>

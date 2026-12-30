@@ -22,7 +22,7 @@ const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: 
       data-problem-id={`${storagePrefix}:${p.id}`}
     >
       <div class="section-head" style="margin-bottom:6px;">
-        <strong>Zadanie {idx + 1} / {problemSet.problems.length} · <span class="muted">{diffLabels[p.difficulty]}</span></strong>
+        <strong>Zadanie {idx + 1} / {problemSet.problems.length} <span class="badge">{diffLabels[p.difficulty]}</span></strong>
         <div style="display:flex;gap:6px;">
           <button class="btn small" type="button" data-mark="known">Umiem ✓</button>
           <button class="btn small" type="button" data-mark="review">Powtórz ↻</button>

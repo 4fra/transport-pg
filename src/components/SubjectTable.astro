@@ -10,7 +10,7 @@ const { semester } = Astro.props;
 ---
 <section class="card">
   <div class="section-head">
-    <h2>Przedmioty — {semester.title}</h2>
+    <h2>Przedmioty: {semester.title}</h2>
   </div>
   <ul class="row-list">
     {semester.subjects.map((subj) => {
@@ -27,7 +27,7 @@ const { semester } = Astro.props;
             <strong><a href={`/${semester.slug}/${subj.slug}`} style="text-decoration:none;">{subj.title}</a></strong>
             <div class="row-meta">
               <span data-progress-bar>{stats.modules > 0 ? `0/${stats.modules} ukończ.` : ""}</span>
-              {stats.modules > 0 ? " · " : ""}{parts.join(" · ")}
+              {stats.modules > 0 ? "  " : ""}{parts.join("  ")}
             </div>
           </div>
           <a class="btn small" href={`/${semester.slug}/${subj.slug}`}>

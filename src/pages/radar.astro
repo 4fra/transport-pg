@@ -30,14 +30,14 @@ const upcoming = radar.events.filter((e) => {
 const past = radar.events.filter((e) => !upcoming.includes(e)).reverse();
 ---
 <BaseLayout
-  title="Terminarz — Transport PG"
+  title="Terminarz | Transport PG"
   description="Pełna oś czasu ważnych terminów, kolokwiów, zaliczeń i egzaminów kierunku Transport PG."
 >
   <p style="margin-top:0;"><a href="/" class="muted">← Transport PG</a></p>
 
   <section class="card">
     <div class="section-head">
-      <h1 style="font-size:1.15rem;text-transform:none;opacity:1;">Terminarz — {radar.calendarName}</h1>
+      <h1 style="font-size:1.15rem;text-transform:none;opacity:1;">Terminarz: {radar.calendarName}</h1>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn small primary" href={GCAL_SUBSCRIBE_URL} target="_blank" rel="noopener">+ Google Calendar</a>
         <a class="btn small" href="/radar.ics">Subskrybuj .ics</a>
@@ -50,7 +50,7 @@ const past = radar.events.filter((e) => !upcoming.includes(e)).reverse();
           <div>
             <span class={`badge badge-${ev.badge.toLowerCase()}`}>{ev.badge}</span>{" "}
             <strong>{ev.summary}</strong>
-            <div class="row-meta">{fmtDate(ev.allDay, ev.startIso)}{ev.location ? ` · ${ev.location}` : ""}</div>
+            <div class="row-meta">{fmtDate(ev.allDay, ev.startIso)}{ev.location ? `, ${ev.location}` : ""}</div>
             {ev.description && <div class="muted" style="margin-top:4px;white-space:pre-line;">{ev.description}</div>}
           </div>
           {ev.subjectSlug && (
@@ -69,7 +69,7 @@ const past = radar.events.filter((e) => !upcoming.includes(e)).reverse();
               <div>
                 <span class={`badge badge-${ev.badge.toLowerCase()}`}>{ev.badge}</span>{" "}
                 <strong>{ev.summary}</strong>
-                <div class="row-meta">{fmtDate(ev.allDay, ev.startIso)}{ev.location ? ` · ${ev.location}` : ""}</div>
+                <div class="row-meta">{fmtDate(ev.allDay, ev.startIso)}{ev.location ? `, ${ev.location}` : ""}</div>
               </div>
             </li>
           ))}

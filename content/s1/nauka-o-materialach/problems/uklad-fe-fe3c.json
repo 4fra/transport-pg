@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "uklad-fe-fe3c",
+  "title": "Układ Fe–Fe₃C: reguła dźwigni i udziały fazowe",
+  "topic": "uklad-fe-fe3c-i-stopy",
+  "problems": [
+    {
+      "id": "stal-podeutektoidalna-dzwignia",
+      "difficulty": 2,
+      "statementMd": "Stal węglowa zawiera $0{,}4\\%\\,\\text{C}$. Stosując regułę dźwigni dla temperatury nieco poniżej $727^\\circ\\text{C}$ (ferryt $\\approx 0{,}02\\%\\,\\text{C}$, perlit $\\approx 0{,}77\\%\\,\\text{C}$), wyznacz udział masowy ferrytu przedperlitycznego i perlitu.",
+      "hints": ["Udział perlitu to $\\frac{C - 0{,}02}{0{,}77 - 0{,}02} \\cdot 100\\%$."],
+      "solutionStepsMd": [
+        "Rozpiętość obszaru: $0{,}77 - 0{,}02 = 0{,}75\\%$.",
+        "Udział perlitu: $\\frac{0{,}40 - 0{,}02}{0{,}75} = \\frac{0{,}38}{0{,}75} \\approx 50{,}67\\%$.",
+        "Udział ferrytu: $\\frac{0{,}77 - 0{,}40}{0{,}75} = \\frac{0{,}37}{0{,}75} \\approx 49{,}33\\%$."
+      ],
+      "answerMd": "Perlit $\\approx 50{,}7\\%$, ferryt $\\approx 49{,}3\\%$",
+      "verificationPy": "P = sp.Rational(38, 75)\nF = sp.Rational(37, 75)\nassert P + F == 1 and abs(float(P) - 0.5067) < 0.001"
+    },
+    {
+      "id": "cementyt-w-perlicie",
+      "difficulty": 2,
+      "statementMd": "Oblicz udział masowy cementytu ($6{,}67\\%\\,\\text{C}$) i ferrytu ($0{,}02\\%\\,\\text{C}$) w perlicie o zawartości węgla $0{,}77\\%\\,\\text{C}$.",
+      "hints": ["Udział cementytu to $\\frac{0{,}77 - 0{,}02}{6{,}67 - 0{,}02}$."],
+      "solutionStepsMd": [
+        "Udział cementytu: $\\frac{0{,}75}{6{,}65} \\approx 11{,}28\\%$.",
+        "Udział ferrytu: $100\\% - 11{,}28\\% \\approx 88{,}72\\%$."
+      ],
+      "answerMd": "Cementyt $\\approx 11{,}3\\%$, ferryt $\\approx 88{,}7\\%$",
+      "verificationPy": "cem = sp.Rational(75, 665)\nassert abs(float(cem) - 0.1128) < 0.001"
+    },
+    {
+      "id": "klasyfikacja-stopu-wegiel",
+      "difficulty": 1,
+      "statementMd": "Stop $\\text{Fe–C}$ zawiera $1{,}2\\%\\,\\text{C}$. Określ czy jest to stal podeutektoidalna, nadeutektoidalna czy żeliwo (granice: $0{,}77\\%\\,\\text{C}$ oraz $2{,}11\\%\\,\\text{C}$).",
+      "hints": ["Porównaj $1{,}2\\%$ z $0{,}77\\%$ i $2{,}11\\%$."],
+      "solutionStepsMd": [
+        "Ponieważ $0{,}77\\% < 1{,}2\\% \\le 2{,}11\\%$, jest to **stal nadeutektoidalna**."
+      ],
+      "answerMd": "Stal nadeutektoidalna",
+      "verificationPy": "c = sp.Rational(12, 10)\nassert sp.Rational(77, 100) < c <= sp.Rational(211, 100)"
+    }
+  ]
+}

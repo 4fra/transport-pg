@@ -34,7 +34,7 @@ const flashcardPaths = [...new Set(sorted.map((m) => m.flashcardsPath).filter((p
 const subjectDecks = flashcardPaths.map((p) => loadFlashcards(p)).filter((d): d is NonNullable<typeof d> => Boolean(d));
 ---
 <BaseLayout
-  title={`${subject.title} — Roadmapa | Transport PG`}
+  title={`${subject.title} | Transport PG`}
   description={`Roadmapa nauki, priorytety Tier S/A/B i materiały do przedmiotu ${subject.title} (Transport PG).`}
 >
   <p style="margin-top:0;"><a href="/" class="muted">← Transport PG / {semester.title}</a></p>
@@ -57,7 +57,7 @@ const subjectDecks = flashcardPaths.map((p) => loadFlashcards(p)).filter((d): d 
 
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" role="tablist" aria-label="Filtr roadmapy">
           <button class="btn small active" type="button" data-filter="all">Pełny kurs ({sorted.length})</button>
-          <button class="btn small" type="button" data-filter="S">Tylko Tier S — minimum ({sorted.filter((m) => m.tier === "S").length})</button>
+          <button class="btn small" type="button" data-filter="S">Tylko Tier S (minimum) ({sorted.filter((m) => m.tier === "S").length})</button>
           <button class="btn small" type="button" data-filter="review" id="review-filter-btn">Do powtórki (0)</button>
         </div>
 
@@ -81,7 +81,7 @@ const subjectDecks = flashcardPaths.map((p) => loadFlashcards(p)).filter((d): d 
                     <strong>{mod.order}. {mod.title}</strong>
                   </a>{" "}
                   <span class={`badge badge-tier-${mod.tier.toLowerCase()}`}>TIER {mod.tier}</span>
-                  <div class="row-meta">~{mod.estMinutes} min{mod.summary ? ` · ${mod.summary}` : ""}</div>
+                  <div class="row-meta">~{mod.estMinutes} min{mod.summary ? `  ${mod.summary}` : ""}</div>
                 </div>
               </div>
               <a class="btn small" href={`/${semester.slug}/${subject.slug}/${mod.slug}`}>Otwórz →</a>
@@ -94,13 +94,13 @@ const subjectDecks = flashcardPaths.map((p) => loadFlashcards(p)).filter((d): d 
             {subject.audioPath && (
               <AudioPlayer
                 src={subject.audioPath}
-                title={subject.audioTitle ?? `Powtórka — ${subject.title}`}
+                title={subject.audioTitle ?? `Powtórka: ${subject.title}`}
                 durationMin={subject.audioDurationMin}
               />
             )}
             {subjectDecks.map((deck) => (
               <details class="fold">
-                <summary>Fiszki — {deck.title} ({deck.cards.length})</summary>
+                <summary>Fiszki: {deck.title} ({deck.cards.length})</summary>
                 <div style="margin-top:8px;">
                   <FlashcardDeck deck={deck} />
                 </div>

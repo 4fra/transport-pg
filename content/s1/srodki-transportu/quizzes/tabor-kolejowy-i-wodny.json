@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "title": "Środki transportu — quiz kontrolny",
+  "title": "Środki transportu - quiz kontrolny",
   "topic": "tabor-kolejowy-i-wodny",
   "questions": [
     {
@@ -77,7 +77,7 @@
     },
     {
       "id": "q10",
-      "prompt": "What is the primary operational purpose of maintaining a minimum under-keel clearance (zapas wody pod stępką)—typically specified as at least $0.5\\text{ mm}$ (or $0.5\\text{ m}$) in regional navigation guidelines—when operating vessels in shallow or inland waterways?",
+      "prompt": "What is the primary operational purpose of maintaining a minimum under-keel clearance (zapas wody pod stępką)-typically specified as at least $0.5\\text{ mm}$ (or $0.5\\text{ m}$) in regional navigation guidelines-when operating vessels in shallow or inland waterways?",
       "options": [
         "To prevent the vessel's hull from grounding or striking the riverbed due to dynamic squat effect, water level changes, or bed irregularities.",
         "To ensure sufficient water flow to cool the main diesel engine radiators through side hull intakes.",

@@ -48,11 +48,11 @@ const quizNum = hasQuiz ? ++stepNum : 0;
 const flashNum = hasFlashcards ? ++stepNum : 0;
 ---
 <BaseLayout
-  title={`${mod.title} — ${subject.title} | Transport PG`}
-  description={mod.summary ?? `${mod.title} — ściąga, wizualizacja, zadania i quiz z przedmiotu ${subject.title}.`}
+  title={`${mod.title} | ${subject.title} | Transport PG`}
+  description={mod.summary ?? `${mod.title}: ściąga, wizualizacja, zadania i quiz z przedmiotu ${subject.title}.`}
 >
   <p style="margin-top:0;">
-    <a href={`/${semester.slug}/${subject.slug}`} class="muted">← {subject.title} · Krok {mod.order}/{total}</a>
+    <a href={`/${semester.slug}/${subject.slug}`} class="muted">← {subject.title} / Krok {mod.order}/{total}</a>
   </p>
 
   <div class="section-head" style="margin-bottom:12px;">

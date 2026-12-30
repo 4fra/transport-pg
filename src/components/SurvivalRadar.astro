@@ -57,7 +57,7 @@ function fmtDate(ev: RadarEvent): string {
           <span class={`badge badge-${ev.badge.toLowerCase()}`}>{ev.badge}</span>{" "}
           <strong>{ev.summary}</strong>
           <div class="row-meta">
-            {daysLabel(ev)} · {fmtDate(ev)}{ev.location ? ` · ${ev.location}` : ""}
+            {daysLabel(ev)}  {fmtDate(ev)}{ev.location ? `, ${ev.location}` : ""}
           </div>
         </div>
         {ev.subjectSlug && (
@@ -97,9 +97,9 @@ function fmtDate(ev: RadarEvent): string {
           const dateTxt = ev.allDay
             ? ev.startIso.slice(5).split("-").reverse().join(".")
             : new Intl.DateTimeFormat("pl-PL", { timeZone: "Europe/Warsaw", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(ev.startIso));
-          const loc = ev.location ? ` · ${esc(ev.location)}` : "";
+          const loc = ev.location ? `, ${esc(ev.location)}` : "";
           const cta = ev.subjectSlug ? `<a class="btn small" href="/${sem}/${esc(ev.subjectSlug)}">Ucz się →</a>` : "";
-          return `<li><div><span class="badge badge-${esc(ev.badge.toLowerCase())}">${esc(ev.badge)}</span> <strong>${esc(ev.summary)}</strong><div class="row-meta">${lbl} · ${dateTxt}${loc}</div></div>${cta}</li>`;
+          return `<li><div><span class="badge badge-${esc(ev.badge.toLowerCase())}">${esc(ev.badge)}</span> <strong>${esc(ev.summary)}</strong><div class="row-meta">${lbl}  ${dateTxt}${loc}</div></div>${cta}</li>`;
         }).join("");
       })
       .catch(() => {});

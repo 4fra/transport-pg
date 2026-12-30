@@ -63,7 +63,7 @@ const rendered = deck.cards.map((c) => ({
   </div>
 
   <p class="row-meta mono" style="margin:10px 0 0;text-align:center;" data-fc-hint>
-    Dotknij karty: obróć · Przesuń ← powtórz · → umiem
+    Dotknij karty: obróć   Przesuń: ← poprzednia   → następna
   </p>
 </div>
 
@@ -89,7 +89,7 @@ const rendered = deck.cards.map((c) => ({
     let history = [];
 
     if (hintEl && window.matchMedia("(pointer: fine)").matches) {
-      hintEl.textContent = "Spacja: obróć · 1 / ←: powtórz · 2 / → / K: umiem · Z: cofnij";
+      hintEl.textContent = "Spacja: obróć   ← / →: zmień kartę";
     }
 
     function snapshot() {
@@ -110,8 +110,8 @@ const rendered = deck.cards.map((c) => ({
 
       const c = queue[0];
       cardBtn.style.borderColor = showBack ? "var(--accent)" : "var(--line-strong)";
-      const label = showBack ? `ODPOWIEDŹ · zostało ${queue.length}` : `PYTANIE · zostało ${queue.length}`;
-      const foot = showBack ? "Przesuń ← powtórz · → umiem" : "Dotknij, aby zobaczyć odpowiedź";
+      const label = showBack ? `ODPOWIEDŹ (${queue.length})` : `PYTANIE (${queue.length})`;
+      const foot = showBack ? "Przesuń: ← poprzednia   → następna" : "Dotknij, aby zobaczyć odpowiedź";
       cardBtn.innerHTML = `<div class="row-meta mono">${label}</div><div style="font-size:1.05rem;line-height:1.5;overflow-x:auto;max-width:100%;">${showBack ? c.backHtml : c.frontHtml}</div><div class="muted" style="font-size:0.78rem;">${foot}</div>`;
       revealBtn.hidden = showBack;
       rateRow.hidden = !showBack;

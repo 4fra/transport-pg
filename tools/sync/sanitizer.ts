@@ -89,7 +89,7 @@ export function checkKatexDelimiters(text: string): string | null {
 export function scanText(
   file: string,
   text: string,
-  options: { checkMath?: boolean; extraDenylist?: string[] } = {},
+  options: { checkMath?: boolean; checkSlop?: boolean; extraDenylist?: string[] } = {},
 ): SanitizerFinding[] {
   const findings: SanitizerFinding[] = [];
   for (const rule of FORBIDDEN_RULES) {
@@ -108,6 +108,9 @@ export function scanText(
   if (options.checkMath) {
     const mathErr = checkKatexDelimiters(text);
     if (mathErr) findings.push({ file, rule: "katex-balance", excerpt: mathErr });
+  }
+  if (options.checkSlop && /\u2014/.test(text)) {
+    findings.push({ file, rule: "em-dash-slop", excerpt: "forbidden em-dash (—)" });
   }
   return findings;
 }
