@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Wielomiany, wyrażenia wymierne i niewymierne — Przewodnik akademicki</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight surfaces */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* KaTeX dark theme harmony */
+    .katex {
+      color: var(--on-surface);
+      font-size: 1.04em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+    .italic-brass {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Quick Chapter Index */
+    .chapter-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .index-num {
+      color: var(--primary);
+      margin-right: var(--space-sm);
+    }
+
+    /* Section Architecture */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .chapter:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Panels and Observation Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    /* Asymmetric Narrative Grids */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 760px) {
+      .lab-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Badges & Callouts */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    .theorem-box {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .warning-box {
+      border-left: 3px solid var(--error);
+      background: var(--error-tint);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Collapsible Proofs */
+    details.proof-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.proof-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    details.proof-drawer summary::-webkit-details-marker { display: none; }
+    details.proof-drawer[open] summary {
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-xs);
+    }
+    .proof-body {
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Interactive Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .btn-preset {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+    .btn-preset:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-preset.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Step Display & Tables */
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .step-item.current {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .step-item.muted {
+      opacity: 0.45;
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Division Grid */
+    .div-work {
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .div-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .div-line.active-step {
+      background: var(--brass-tint);
+      box-shadow: inset 2px 0 0 var(--primary);
+    }
+    .div-line.sub-step {
+      color: var(--tertiary);
+      border-bottom: var(--hairline-strong);
+    }
+    .div-line.rem-step {
+      color: var(--positive);
+    }
+
+    /* Horner Table */
+    table.horner-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.horner-table th,
+    table.horner-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      border-bottom: var(--hairline);
+    }
+    table.horner-table th {
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    table.horner-table td.pivot-cell {
+      text-align: center;
+      color: var(--primary);
+      border-right: var(--hairline-strong);
+      font-weight: 600;
+    }
+    table.horner-table td.active-cell {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    table.horner-table td.remainder-cell {
+      color: var(--positive);
+      font-weight: 600;
+      border-left: var(--hairline-strong);
+    }
+    table.horner-table td.remainder-nonzero {
+      color: var(--data-4);
+    }
+
+    /* Data & Reference Tables */
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    table.ref-table th,
+    table.ref-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.ref-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    /* SVG Plot Container */
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+    }
+    .svg-well svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Readout strip */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .readout-value {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Interval Pills for Abs Lab */
+    .interval-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .theory-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .interval-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+      .controls-row {
+        align-items: stretch;
+      }
+    }
+
+    /* Subtle reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/matematyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Matematyka</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Wielomiany, wymierne i niewymierne</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">ALGEBRA ELEMENTARNA · ANALIZA WSTĘPNA</div>
+      <h1 class="title">Wielomiany, wyrażenia wymierne i <span class="italic-brass">niewymierne</span></h1>
+      <div class="deck-brass">INTERAKTYWNY PRZEWODNIK AKADEMICKI · WIZUALIZACJE KROK PO KROKU</div>
+      <p class="hero-lede">
+        Kompletny kurs przekształceń algebraicznych: od definicji wielomianu i dzielenia z resztą, przez twierdzenie Bézouta, schemat Hornera i metodę siatki znaków, aż po kontrolę dziedziny w równaniach i nierównościach wymiernych oraz usuwanie niewymierności i przedziałowe rozwiązywanie modułów.
+      </p>
+      <nav class="chapter-index" aria-label="Spis rozdziałów">
+        <a class="index-link" href="#rozdzial-1"><span class="index-num">01</span>Wielomiany i dzielenie</a>
+        <a class="index-link" href="#rozdzial-2"><span class="index-num">02</span>Twierdzenie Bézouta</a>
+        <a class="index-link" href="#rozdzial-3"><span class="index-num">03</span>Schemat Hornera</a>
+        <a class="index-link" href="#rozdzial-4"><span class="index-num">04</span>Rozkład i „wężyk”</a>
+        <a class="index-link" href="#rozdzial-5"><span class="index-num">05</span>Wyrażenia wymierne</a>
+        <a class="index-link" href="#rozdzial-6"><span class="index-num">06</span>Niewymierności i moduły</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ==================== ROZDZIAŁ 1 ==================== -->
+    <section id="rozdzial-1" class="chapter reveal-item">
+      <div class="chapter-head">
+        <span class="coord-label">ROZDZIAŁ I · STRUKTURA I DZIELENIE</span>
+        <h2 class="chapter-title">Wielomiany, równość i algorytm dzielenia z resztą</h2>
+      </div>
+
+      <div class="theory-grid">
+        <div class="panel">
+          <h3 class="subhead">Definicja i szczególne przypadki wielomianu</h3>
+          <p>
+            Wielomianem stopnia $n$ nazywamy funkcję $W : \mathbb{R} \to \mathbb{R}$ określoną wzorem
+            $$W(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0,$$
+            gdzie $n \in \mathbb{N} \cup \{0\}$, współczynniki $a_0, a_1, \dots, a_n \in \mathbb{R}$ oraz <strong>$a_n \neq 0$</strong>. Liczbę $a_0$ nazywamy wyrazem wolnym, a $n = \operatorname{st.} W(x)$ — stopniem wielomianu.
+          </p>
+          <p>
+            Warto rozróżniać przypadki brzegowe: funkcja stała $W(x) = a_0$ ($a_0 \neq 0$) ma stopień $0$, natomiast dla wielomianu zerowego $W(x) \equiv 0$ przyjmujemy umownie stopień $0$ (lub nie określamy go wcale przy dzieleniu). Nazwa <em>trójmian</em> oznacza sumę dowolnych trzech jednomianów różnych stopni — na przykład $2x^5 + 10x^7 + 18x^{11}$ również jest trójmianem, nie tylko funkcja kwadratowa.
+          </p>
+          <div class="theorem-box">
+            <span class="badge badge-brass">Twierdzenie o dzieleniu wielomianów</span>
+            <div>
+              Niech $W(x)$ i $Q(x)$ będą wielomianami takimi, że $\operatorname{st.} W(x) \ge \operatorname{st.} Q(x)$ oraz $Q(x) \not\equiv 0$. Istnieją wówczas dokładnie dwa wielomiany $P(x)$ (iloraz) oraz $R(x)$ (reszta) spełniające równość:
+              $$W(x) = P(x) \cdot Q(x) + R(x), \qquad \operatorname{st.} R(x) < \operatorname{st.} Q(x) \text{ lub } R(x) \equiv 0.$$
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-low">
+          <h3 class="subhead">Zasady równoważności i podzielności</h3>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Pojęcie</th>
+                <th>Warunek formalny</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Równość wielomianów</strong></td>
+                <td>Identyczne stopnie oraz równość współczynników przy tych samych potęgach $x$ (każdy wielomian ma dziedzinę $\mathbb{R}$).</td>
+              </tr>
+              <tr>
+                <td><strong>Podzielność</strong></td>
+                <td>$W(x)$ dzieli się przez $Q(x)$ wtedy i tylko wtedy, gdy reszta z dzielenia jest tożsamościowo zerowa: $R(x) \equiv 0$.</td>
+              </tr>
+              <tr>
+                <td><strong>Postać ilorazowa</strong></td>
+                <td>Dla $Q(x) \neq 0$ zapisujemy równoważnie: $\dfrac{W(x)}{Q(x)} = P(x) + \dfrac{R(x)}{Q(x)}$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LAB 1: Dzielenie pisemne -->
+      <div class="panel lab-wrapper">
+        <div class="controls-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">LABORATORIUM 01 · ALGORYTM DZIELENIA</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Dzielenie pisemne wielomianów krok po kroku</h3>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn-preset active" id="div-preset-0" onclick="selectDivisionPreset(0)">(x⁴+3x³+6x²+5x+3) : (x²+x+1)</button>
+            <button type="button" class="btn-preset" id="div-preset-1" onclick="selectDivisionPreset(1)">(x⁴+x³−9x²+x+10) : (x²−x−2)</button>
+            <button type="button" class="btn-preset" id="div-preset-2" onclick="selectDivisionPreset(2)">(2x³−3x²+5) : (2x−1)</button>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="observation-well" style="min-height: 300px;">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">ZAPIS RACHUNKOWY (KROK PO KROKU)</div>
+            <div id="div-canvas" class="div-work"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="panel-low" style="padding: var(--space-md);">
+              <div class="coord-label" id="div-step-badge">KROK 0 / 3</div>
+              <div id="div-explanation" style="margin-top: var(--space-xs); color: var(--on-surface);"></div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="field-label">Iloraz P(x)</span>
+                <div class="readout-value" id="div-quotient">?</div>
+              </div>
+              <div class="readout-tile">
+                <span class="field-label">Reszta R(x)</span>
+                <div class="readout-value" id="div-remainder">?</div>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="btn-secondary" id="div-prev" onclick="stepDivision(-1)">← Poprzedni</button>
+              <button type="button" class="btn-primary" id="div-next" onclick="stepDivision(1)">Następny krok →</button>
+              <button type="button" class="btn-secondary" onclick="showAllDivision()">Pokaż całość</button>
+              <button type="button" class="btn-secondary" onclick="resetDivision()">Resetuj</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 2 ==================== -->
+    <section id="rozdzial-2" class="chapter reveal-item">
+      <div class="chapter-head">
+        <span class="coord-label">ROZDZIAŁ II · PIERWIASTKI I PODZIELNOŚĆ</span>
+        <h2 class="chapter-title">Twierdzenie Bézouta, krotność pierwiastka i pierwiastki wymierne</h2>
+      </div>
+
+      <div class="theory-grid">
+        <div class="panel">
+          <div class="theorem-box" style="margin-bottom: var(--space-md);">
+            <span class="badge badge-brass">Twierdzenie Bézouta</span>
+            <div>
+              Liczba $x_0 \in \mathbb{R}$ jest pierwiastkiem wielomianu $W(x)$ (tzn. $W(x_0) = 0$) wtedy i tylko wtedy, gdy wielomian $W(x)$ jest podzielny przez dwumian $(x - x_0)$.
+            </div>
+          </div>
+          <p>
+            Z twierdzenia o dzieleniu wielomianów wynika natychmiastowy <strong>lemat o reszcie</strong>: przy dzieleniu wielomianu $W(x)$ stopnia co najmniej $1$ przez dwumian liniowy $Q(x) = x - x_0$ stopień reszty musi być mniejszy niż $1$, więc reszta jest stałą liczbą $r \in \mathbb{R}$. Podstawiając $x = x_0$ do tożsamości $W(x) = (x - x_0)P(x) + r$, dostajemy $W(x_0) = 0 \cdot P(x_0) + r = r$.
+          </p>
+          <p>
+            Liczbę $x_0$ nazywamy <strong>pierwiastkiem $k$-krotnym</strong> wielomianu $W(x)$, gdy $W(x)$ dzieli się przez $(x - x_0)^k$, ale nie dzieli się już przez $(x - x_0)^{k+1}$, co jest równoważne istnieniu wielomianu $P(x)$ takiego, że $W(x) = (x - x_0)^k P(x)$ przy $P(x_0) \neq 0$.
+          </p>
+
+          <details class="proof-drawer">
+            <summary>
+              <span>Przykład bez dzielenia: reszta z $(x^2 - x - 1)^{2007}$ przez $x^2 - x$</span>
+              <span>Rozwiń dowód ↓</span>
+            </summary>
+            <div class="proof-body">
+              <p>Niech $W(x) = (x^2 - x - 1)^{2007}$ oraz $Q(x) = x^2 - x = x(x - 1)$. Ponieważ $\operatorname{st.} Q(x) = 2$, reszta $R(x)$ ma stopień co najwyżej $1$, czyli postać $R(x) = ax + b$.</p>
+              <p>Zapisujemy tożsamość dzielenia: $(x^2 - x - 1)^{2007} = P(x) \cdot x(x - 1) + ax + b$.</p>
+              <p>Podstawiając kolejno miejsca zerowe dzielnika ($x = 0$ oraz $x = 1$), pozbywamy się nieznanego ilorazu $P(x)$:</p>
+              <ul>
+                <li>Dla $x = 0$: $(0 - 0 - 1)^{2007} = 0 + b \implies b = -1$ (wykładnik nieparzysty).</li>
+                <li>Dla $x = 1$: $(1 - 1 - 1)^{2007} = 0 + a\cdot 1 + b \implies -1 = a - 1 \implies a = 0$.</li>
+              </ul>
+              <p>Zatem szukana reszta wynosi po prostu $R(x) = -1$.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel-low">
+          <h3 class="subhead">Poszukiwanie pierwiastków całkowitych i wymiernych</h3>
+          <p>
+            Niezerowy wielomian stopnia $n$ ma co najwyżej $n$ pierwiastków. Gdy wszystkie jego współczynniki $a_0, a_1, \dots, a_n$ są <strong>liczbami całkowitymi</strong>, z pomocą przychodzą dwa twierdzenia o podzielności:
+          </p>
+          <div class="observation-well" style="margin-top: var(--space-sm);">
+            <div style="color: var(--primary); margin-bottom: var(--space-xs);">1. Pierwiastki całkowite</div>
+            Jeśli $x_0 \in \mathbb{Z}$ jest pierwiastkiem $W(x)$, to $x_0$ jest dzielnikiem wyrazu wolnego $a_0$.
+            <div style="color: var(--tertiary); margin-top: var(--space-md); margin-bottom: var(--space-xs);">2. Pierwiastki wymierne</div>
+            Jeśli nieskracalny ułamek $\dfrac{p}{q} \in \mathbb{Q}$ ($q \neq 0$) jest pierwiastkiem $W(x)$, to:
+            $$p \mid a_0 \qquad \text{oraz} \qquad q \mid a_n.$$
+          </div>
+          <p style="margin-top: var(--space-md); font-size: 0.95rem; color: var(--on-surface-variant);">
+            Wniosek praktyczny: przy wielomianie unormowanym ($a_n = 1$) o współczynnikach całkowitych każdy pierwiastek wymierny musi być liczbą całkowitą.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LAB 2: Badacz Bézouta i wykresu -->
+      <div class="panel lab-wrapper">
+        <div class="controls-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">LABORATORIUM 02 · INTERPRETACJA GEOMETRYCZNA</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Związek wartości $W(x_0)$, reszty z dzielenia i krotności pierwiastka</h3>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn-preset active" id="bez-preset-0" onclick="selectBezoutPreset(0)">(x−1)²(x²+3)</button>
+            <button type="button" class="btn-preset" id="bez-preset-1" onclick="selectBezoutPreset(1)">(x+1)(x−2)(x−3)</button>
+            <button type="button" class="btn-preset" id="bez-preset-2" onclick="selectBezoutPreset(2)">(x−1)³</button>
+            <button type="button" class="btn-preset" id="bez-preset-3" onclick="selectBezoutPreset(3)">(x−1)(x−2)²</button>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="svg-well" id="bez-svg-box">
+            <svg id="bez-svg" viewBox="0 0 560 320" aria-label="Wykres wielomianu i reszty z dzielenia"></svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="controls-row">
+              <div class="field-group" style="flex: 1 1 180px;">
+                <label class="field-label" for="bez-slider">Testowany punkt x₀ (suwak)</label>
+                <input type="range" id="bez-slider" min="-2" max="4" step="0.25" value="1" oninput="syncBezoutFromSlider(this.value)">
+              </div>
+              <div class="field-group" style="width: 120px;">
+                <label class="field-label" for="bez-number">Wartość x₀</label>
+                <input type="number" id="bez-number" min="-2" max="4" step="0.25" value="1" oninput="syncBezoutFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="field-label">Reszta r = W(x₀)</span>
+                <div class="readout-value" id="bez-rem-val">0</div>
+              </div>
+              <div class="readout-tile">
+                <span class="field-label">Status podzielności</span>
+                <div class="readout-value" id="bez-status">—</div>
+              </div>
+            </div>
+
+            <div class="observation-well" id="bez-decomp"></div>
+
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Zwróć uwagę na geometrię w pierwiastkach: dla krotności nieparzystej ($k=1, 3$) wykres <strong>przecina</strong> oś $OX$, zmieniając znak; dla krotności parzystej ($k=2$) wykres jest <strong>styczny</strong> do osi $OX$ i odbija się bez zmiany znaku.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 3 ==================== -->
+    <section id="rozdzial-3" class="chapter reveal-item">
+      <div class="chapter-head">
+        <span class="coord-label">ROZDZIAŁ III · OPTYMALNY ALGORYTM DZIELENIA</span>
+        <h2 class="chapter-title">Schemat Hornera krok po kroku</h2>
+      </div>
+
+      <p>
+        Gdy dzielnikiem wielomianu $W(x)$ jest dwumian liniowy postaci $(x - x_0)$, pisemne dzielenie można zastąpić dwuwierszową tabelą nazywaną <strong>schematem Hornera</strong>. Daje on jednocześnie wszystkie współczynniki ilorazu $P(x)$ oraz resztę równą $W(x_0)$.
+      </p>
+
+      <div class="warning-box">
+        <span class="badge badge-error" style="justify-self: start;">Pułapka brakującej potęgi</span>
+        <div>
+          W górnym wierszu tabeli umieszczamy współczynniki od najwyższej potęgi do wyrazu wolnego. Jeśli w wielomianie brakuje którejś potęgi zmiennej $x$ (np. $x^2$ w $x^3 - x + 6$), w odpowiedniej kolumnie <strong>koniecznie wpisujemy $0$</strong>. Pominięcie zera natychmiast psuje wynik całego algorytmu.
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LAB 3: Symulator Schematu Hornera -->
+      <div class="panel lab-wrapper">
+        <div class="controls-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">LABORATORIUM 03 · TABELA HORNERA</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Interaktywny kalkulator i symulator krok po kroku</h3>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn-preset active" id="hor-preset-0" onclick="selectHornerPreset(0)">x⁴−2x³+4x²−6x+3, x₀=1</button>
+            <button type="button" class="btn-preset" id="hor-preset-1" onclick="selectHornerPreset(1)">x⁴−8x³+14x²+8x−15, x₀=3</button>
+            <button type="button" class="btn-preset" id="hor-preset-2" onclick="selectHornerPreset(2)">x³+0x²−x+6, x₀=−2</button>
+            <button type="button" class="btn-preset" id="hor-preset-3" onclick="selectHornerPreset(3)">2x³+x²+x−1, x₀=4</button>
+          </div>
+        </div>
+
+        <div class="controls-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group" style="width: 92px;">
+            <label class="field-label" for="hor-a4">a₄ (x⁴)</label>
+            <input type="number" id="hor-a4" value="1" oninput="updateHornerFromInputs()">
+          </div>
+          <div class="field-group" style="width: 92px;">
+            <label class="field-label" for="hor-a3">a₃ (x³)</label>
+            <input type="number" id="hor-a3" value="-2" oninput="updateHornerFromInputs()">
+          </div>
+          <div class="field-group" style="width: 92px;">
+            <label class="field-label" for="hor-a2">a₂ (x²)</label>
+            <input type="number" id="hor-a2" value="4" oninput="updateHornerFromInputs()">
+          </div>
+          <div class="field-group" style="width: 92px;">
+            <label class="field-label" for="hor-a1">a₁ (x)</label>
+            <input type="number" id="hor-a1" value="-6" oninput="updateHornerFromInputs()">
+          </div>
+          <div class="field-group" style="width: 92px;">
+            <label class="field-label" for="hor-a0">a₀ (wolny)</label>
+            <input type="number" id="hor-a0" value="3" oninput="updateHornerFromInputs()">
+          </div>
+          <div class="field-group" style="width: 110px;">
+            <label class="field-label" for="hor-x0">Dzielnik x₀</label>
+            <input type="number" id="hor-x0" value="1" step="0.5" oninput="updateHornerFromInputs()">
+          </div>
+        </div>
+
+        <div class="observation-well" style="margin-bottom: var(--space-md);">
+          <table class="horner-table" id="hor-table" aria-label="Tabela schematu Hornera"></table>
+        </div>
+
+        <div class="lab-split">
+          <div class="panel-low" style="padding: var(--space-md);">
+            <div class="coord-label" id="hor-step-label">KROK 1 / 5</div>
+            <div id="hor-step-desc" style="margin-top: var(--space-xs);"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="observation-well" id="hor-identity"></div>
+            <div class="controls-row">
+              <button type="button" class="btn-secondary" id="hor-prev" onclick="stepHorner(-1)">← Poprzedni</button>
+              <button type="button" class="btn-primary" id="hor-next" onclick="stepHorner(1)">Następny krok →</button>
+              <button type="button" class="btn-secondary" onclick="showAllHorner()">Wypełnij całą tabelę</button>
+              <button type="button" class="btn-secondary" onclick="resetHorner()">Resetuj</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 4 ==================== -->
+    <section id="rozdzial-4" class="chapter reveal-item">
+      <div class="chapter-head">
+        <span class="coord-label">ROZDZIAŁ IV · ROZKŁAD I SIATKA ZNAKÓW</span>
+        <h2 class="chapter-title">Rozkład na czynniki, podstawienia oraz metoda „wężyka”</h2>
+      </div>
+
+      <div class="theory-grid">
+        <div class="panel">
+          <h3 class="subhead">Strategia rozkładu i podstawienie symetryczne</h3>
+          <p>
+            Aby rozwiązać równanie lub nierówność wielomianową, dążymy do postaci iloczynowej: każdy wielomian o współczynnikach rzeczywistych daje się rozłożyć na iloczyn czynników liniowych oraz nierozkładalnych trójmianów kwadratowych ($\Delta < 0$).
+          </p>
+          <p>
+            Gdy bezpośrednie grupowanie ani szukanie dzielników wyrazu wolnego nie działa od razu, warto sprawdzić, czy iloczyn czterech czynników liniowych ma wspólną sumę wyrazów wolnych w parach — wówczas podstawienie środka symetrii sprowadza równanie stopnia $4$ do wzoru skróconego mnożenia $(t - b)(t + b) = t^2 - b^2$.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <div class="coord-label">PRZYKŁAD KROK PO KROKU · PODSTAWIENIE</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Równanie $(x+2)(x+4)(x+6)(x+8) = 81$</h3>
+          <div id="sub-steps" class="step-list"></div>
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn-secondary" id="sub-prev" onclick="stepSym(-1)">← Poprzedni</button>
+            <button type="button" class="btn-primary" id="sub-next" onclick="stepSym(1)">Następny krok →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LAB 4: Metoda wężyka -->
+      <div class="panel lab-wrapper">
+        <div class="controls-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">LABORATORIUM 04 · NIERÓWNOŚCI WIELOMIANOWE</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Wizualizator metody „wężyka” (krotność pierwiastków i znak wiodący)</h3>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn-preset active" id="wez-preset-0" onclick="selectWezykPreset(0)">(x²+3)(x−1)³(3−2x)(x−4)² &lt; 0</button>
+            <button type="button" class="btn-preset" id="wez-preset-1" onclick="selectWezykPreset(1)">−3(x+2)(x+1)(x−2) ≥ 0</button>
+            <button type="button" class="btn-preset" id="wez-preset-2" onclick="selectWezykPreset(2)">(x+2)(x−1)²(x−3) ≤ 0</button>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="svg-well">
+            <svg id="wez-svg" viewBox="0 0 580 270" aria-label="Wykres przybliżony metodą wężyka"></svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="panel-low" style="padding: var(--space-md);">
+              <div class="coord-label" id="wez-step-badge">ETAP 1 / 4</div>
+              <div id="wez-step-text" style="margin-top: var(--space-xs);"></div>
+            </div>
+
+            <div class="observation-well" id="wez-solution"></div>
+
+            <div class="controls-row">
+              <button type="button" class="btn-secondary" id="wez-prev" onclick="stepWezyk(-1)">← Poprzedni</button>
+              <button type="button" class="btn-primary" id="wez-next" onclick="stepWezyk(1)">Następny etap →</button>
+              <button type="button" class="btn-secondary" onclick="showAllWezyk()">Cały wężyk</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 5 ==================== -->
+    <section id="rozdzial-5" class="chapter reveal-item">
+      <div class="chapter-head">
+        <span class="coord-label">ROZDZIAŁ V · DZIEDZINA I ZNAK MIANOWNIKA</span>
+        <h2 class="chapter-title">Równania i nierówności wymierne</h2>
+      </div>
+
+      <div class="theory-grid">
+        <div class="panel">
+          <h3 class="subhead">Równanie a nierówność — fundamentalna różnica</h3>
+          <p>
+            Każde zadanie wymierne rozpoczynamy od wyznaczenia <strong>dziedziny $D$</strong>, czyli odrzucenia ze zbioru $\mathbb{R}$ wszystkich liczb zerujących którykolwiek mianownik.
+          </p>
+          <p>
+            W <strong>równaniu wymiernym</strong> (np. $\frac{x+3}{x+2} - \frac{x-3}{x-2} = \frac{2x^2-4}{x^2-4}$ dla $D = \mathbb{R}\setminus\{-2,2\}$) po ustaleniu $D$ możemy pomnożyć obie strony przez wspólny mianownik — zachowujemy równość, a na końcu weryfikujemy, czy otrzymane rozwiązania należą do $D$.
+          </p>
+          <div class="warning-box" style="margin-top: var(--space-md);">
+            <span class="badge badge-error" style="justify-self: start;">Zakaz mnożenia w nierówności</span>
+            <div>
+              W <strong>nierówności wymiernej</strong> nie wolno mnożyć stronami przez mianownik o nieznanym znaku, ponieważ znak wyrażenia zmienia zwrot nierówności dla ujemnych $x$. Zamiast tego przenosimy wszystko na jedną stronę, sprowadzamy do wspólnego mianownika i korzystamy z równoważności znaku ilorazu oraz iloczynu:
+              $$\frac{L(x)}{M(x)} \gtrless 0 \iff L(x) \cdot M(x) \gtrless 0 \quad \text{oraz} \quad M(x) \neq 0.$$
+              Wyjątek stanowi sytuacja, gdy mianownik ma <strong>stały, dodatni znak</strong> w całej dziedzinie (np. $x^2+2 > 0$ lub $(x+3)^2 > 0$ dla $x \neq -3$) — wtedy mnożenie jest bezpieczne, lecz ograniczenie $x \in D$ pozostaje w mocy!
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-low">
+          <h3 class="subhead">Zestawienie procedury dla nierówności</h3>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Krok</th>
+                <th>Działanie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge">1</span></td>
+                <td>Wyznacz dziedzinę $D$ ($M(x) \neq 0$).</td>
+              </tr>
+              <tr>
+                <td><span class="badge">2</span></td>
+                <td>Przenieś wszystkie wyrazy na lewą stronę; po prawej zostaw $0$.</td>
+              </tr>
+              <tr>
+                <td><span class="badge">3</span></td>
+                <td>Sprowadź do wspólnego mianownika i rozłóż licznik $L(x)$ oraz mianownik $M(x)$ na czynniki.</td>
+              </tr>
+              <tr>
+                <td><span class="badge">4</span></td>
+                <td>Zamień $\frac{L(x)}{M(x)} \gtrless 0$ na $L(x)\cdot M(x) \gtrless 0$ (lub pomnóż przez kwadrat mianownika o stałym znaku) i nanieś wykluczenia z $D$ jako kółka otwarte.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LAB 5: Laboratorium nierówności wymiernych -->
+      <div class="panel lab-wrapper">
+        <div class="controls-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">LABORATORIUM 05 · KONTROLA DZIEDZINY</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Rozwiązywanie nierówności wymiernych na osi liczbowej</h3>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn-preset active" id="rat-preset-0" onclick="selectRationalPreset(0)">(x−2)/(x+3) ≤ 1/(x+3)²</button>
+            <button type="button" class="btn-preset" id="rat-preset-1" onclick="selectRationalPreset(1)">(3x+3)/(4−x²) ≥ 0</button>
+            <button type="button" class="btn-preset" id="rat-preset-2" onclick="selectRationalPreset(2)">|1/(x−1)| &lt; 2</button>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-well" style="min-height: 220px;">
+              <svg id="rat-svg" viewBox="0 0 580 200" aria-label="Oś liczbowa z wykluczeniami dziedziny i zbiorem rozwiązań"></svg>
+            </div>
+            <div class="observation-well" id="rat-final"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div id="rat-steps" class="step-list"></div>
+            <div class="controls-row">
+              <button type="button" class="btn-secondary" id="rat-prev" onclick="stepRational(-1)">← Poprzedni</button>
+              <button type="button" class="btn-primary" id="rat-next" onclick="stepRational(1)">Następny krok →</button>
+              <button type="button" class="btn-secondary" onclick="showAllRational()">Pokaż wszystkie</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 6 ==================== -->
+    <section id="rozdzial-6" class="chapter reveal-item">
+      <div class="chapter-head">
+        <span class="coord-label">ROZDZIAŁ VI · PIERWIASTKI I WARTOŚĆ BEZWZGLĘDNA</span>
+        <h2 class="chapter-title">Wyrażenia niewymierne, wartość bezwzględna i eliminacja pierwiastków</h2>
+      </div>
+
+      <div class="theory-grid">
+        <div class="panel">
+          <h3 class="subhead">Tożsamość $\sqrt{x^2} = |x|$ oraz pierwiastki obce</h3>
+          <p>
+            Podstawowym łącznikiem między wyrażeniami niewymiernymi a modułem jest własność $\sqrt{x^2} = |x|$. Gdy rozwiązujemy równanie pierwiastkowe $\sqrt{A(x)} = B(x)$, samo założenie $A(x) \ge 0$ nie wystarczy: ponieważ pierwiastek arytmetyczny jest nieujemny, musi zachodzić także $B(x) \ge 0$. Podniesienie obu stron do kwadratu bez tego warunku może wygenerować <strong>pierwiastki obce</strong>.
+          </p>
+          <p>
+            Z kolei przy równaniach i nierównościach zawierających kilka wartości bezwzględnych (np. $|x-3| + |x-4| = 6$ lub $|x-4| - |x+7| > 0$) oś rzeczywistą dzielimy na przedziały wyznaczone przez miejsca zerowe wyrażeń pod modułami, rozwiązujemy zadanie osobno w każdym przedziale i wyznaczamy <strong>część wspólną</strong> wyniku z rozpatrywanym przedziałem.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <div class="coord-label">TECHNIKA SPRZĘŻEŃ · WIELOMIAN CAŁKOWITY</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Wielomian o współczynnikach całkowitych dla liczby niewymiernej</h3>
+          <div class="controls-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn-preset active" id="irr-preset-0" onclick="selectIrrationalPoly(0)">x₀ = √(11 − √3)</button>
+            <button type="button" class="btn-preset" id="irr-preset-1" onclick="selectIrrationalPoly(1)">x₀ = 1 − √2</button>
+          </div>
+          <div id="irr-steps" class="step-list"></div>
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn-secondary" id="irr-prev" onclick="stepIrr(-1)">← Poprzedni</button>
+            <button type="button" class="btn-primary" id="irr-next" onclick="stepIrr(1)">Następny krok →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LAB 6: Przedziały dla modułów i pierwiastków -->
+      <div class="panel lab-wrapper">
+        <div class="controls-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">LABORATORIUM 06 · PRZEDZIAŁY I WERYFIKACJA</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Rozwiązywanie przedziałowe wyrażeń z modułem i pierwiastkiem</h3>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn-preset active" id="abs-preset-0" onclick="selectAbsPreset(0)">|x−3| + |x−4| = 6</button>
+            <button type="button" class="btn-preset" id="abs-preset-1" onclick="selectAbsPreset(1)">|x−4| − |x+7| &gt; 0</button>
+            <button type="button" class="btn-preset" id="abs-preset-2" onclick="selectAbsPreset(2)">√(x+3) = x + 1</button>
+          </div>
+        </div>
+
+        <div class="svg-well" style="min-height: 140px; margin-bottom: var(--space-md);">
+          <svg id="abs-svg" viewBox="0 0 680 120" aria-label="Podział osi na przedziały"></svg>
+        </div>
+
+        <div class="interval-grid" id="abs-intervals"></div>
+
+        <div class="observation-well" id="abs-summary" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PODSUMOWANIE ==================== -->
+    <section class="chapter reveal-item">
+      <div class="chapter-head">
+        <span class="coord-label">SYNTEZA METOD · KARTA KONTROLNA</span>
+        <h2 class="chapter-title">Porównanie reguł poprawności algebraicznej</h2>
+      </div>
+      <div class="panel">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Typ zagadnienia</th>
+              <th>Pierwszy krok (Dziedzina)</th>
+              <th>Dozwolone przekształcenie</th>
+              <th>Krytyczna kontrola końcowa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wielomiany</strong></td>
+              <td>$D = \mathbb{R}$</td>
+              <td>Schemat Hornera, dzielenie z resztą, podstawienie symetryczne, metoda „wężyka”.</td>
+              <td>Uwzględnienie krotności parzystych (odbicie) i nieostrza $\le, \ge$ przy pojedynczych zerach.</td>
+            </tr>
+            <tr>
+              <td><strong>Równania wymierne</strong></td>
+              <td>$M(x) \neq 0$</td>
+              <td>Mnożenie stronami przez wspólny mianownik po wyznaczeniu $D$.</td>
+              <td>Odrzucenie rozwiązań wypadających poza dziedzinę $D$.</td>
+            </tr>
+            <tr>
+              <td><strong>Nierówności wymierne</strong></td>
+              <td>$M(x) \neq 0$</td>
+              <td>Jedna strona, wspólny mianownik, zamiana ilorazu na iloczyn $L(x)\cdot M(x)\gtrless 0$.</td>
+              <td>Wykluczenie miejsc zerowych mianownika z końców przedziałów domkniętych.</td>
+            </tr>
+            <tr>
+              <td><strong>Niewymierne i moduły</strong></td>
+              <td>Pod pierwiastkiem $\ge 0$; prawa strona $\ge 0$ przed kwadratem</td>
+              <td>Rozbicie na przedziały w miejscach zerowych modułów; sprzężenie $(a-b)(a+b)=a^2-b^2$.</td>
+              <td>Przecięcie wyniku z badanym przedziałem oraz eliminacja pierwiastków obcych.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ---------- KaTeX Helper & Safe Math Renderer ----------
+    function renderMathIn(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          // Graceful no-op if KaTeX fails
+        }
+      }
+    }
+
+    function renderTexString(tex, displayMode) {
+      if (typeof katex !== 'undefined' && typeof katex.renderToString === 'function') {
+        try {
+          return katex.renderToString(tex, { displayMode: !!displayMode, throwOnError: false });
+        } catch (e) {
+          return tex;
+        }
+      }
+      return tex;
+    }
+
+    function setMathHTML(el, html) {
+      if (!el) return;
+      el.innerHTML = html;
+      renderMathIn(el);
+    }
+
+    // ---------- LAB 1: Dzielenie pisemne wielomianów ----------
+    const divisionPresets = [
+      {
+        dividend: `x⁴ + 3x³ + 6x² + 5x + 3`,
+        divisor: `x² + x + 1`,
+        quotient: `x² + 2x + 3`,
+        remainder: `0`,
+        steps: [
+          {
+            badge: `KROK 1 / 3 · WYZNACZENIE x²`,
+            desc: `Dzielimy najwyższą potęgę dzielnej przez najwyższą potęgę dzielnika: $x^4 : x^2 = x^2$. Mnożymy $x^2(x^2+x+1)$ i zmieniamy znaki przy odejmowaniu.`,
+            lines: [
+              { text: `Wynik cząstkowy: x²`, cls: `active-step` },
+              { text: `  x⁴ + 3x³ + 6x² + 5x + 3  :  (x² + x + 1)`, cls: `` },
+              { text: `− x⁴ −  x³ −  x²`, cls: `sub-step` },
+              { text: `───────────────────────`, cls: `` },
+              { text: `     2x³ + 5x² + 5x + 3`, cls: `active-step` }
+            ]
+          },
+          {
+            badge: `KROK 2 / 3 · WYZNACZENIE +2x`,
+            desc: `Kolejny wyraz wiodący to $2x^3$. Dzielimy: $2x^3 : x^2 = 2x$. Mnożymy $2x(x^2+x+1) = 2x^3+2x^2+2x$ i odejmujemy ze zmianą znaków.`,
+            lines: [
+              { text: `Wynik cząstkowy: x² + 2x`, cls: `active-step` },
+              { text: `     2x³ + 5x² + 5x + 3`, cls: `` },
+              { text: `   − 2x³ − 2x² − 2x`, cls: `sub-step` },
+              { text: `   ───────────────────`, cls: `` },
+              { text: `           3x² + 3x + 3`, cls: `active-step` }
+            ]
+          },
+          {
+            badge: `KROK 3 / 3 · WYZNACZENIE +3 I RESZTA 0`,
+            desc: `Ostatni wyraz wiodący $3x^2 : x^2 = 3$. Po odjęciu $3(x^2+x+1) = 3x^2+3x+3$ wszystkie wyrazy się redukują. Reszta $R(x) = 0$ — wielomiany są podzielne.`,
+            lines: [
+              { text: `Iloraz końcowy: x² + 2x + 3`, cls: `active-step` },
+              { text: `           3x² + 3x + 3`, cls: `` },
+              { text: `         − 3x² − 3x − 3`, cls: `sub-step` },
+              { text: `         ──────────────`, cls: `` },
+              { text: `                      0  (reszta R(x) = 0)`, cls: `rem-step` }
+            ]
+          }
+        ]
+      },
+      {
+        dividend: `x⁴ + x³ − 9x² + x + 10`,
+        divisor: `x² − x − 2`,
+        quotient: `x² + 2x − 5`,
+        remainder: `0`,
+        steps: [
+          {
+            badge: `KROK 1 / 3 · WYZNACZENIE x²`,
+            desc: `$x^4 : x^2 = x^2$. Mnożymy $x^2(x^2 - x - 2) = x^4 - x^3 - 2x^2$, po zmianie znaków dodajemy $- x^4 + x^3 + 2x^2$.`,
+            lines: [
+              { text: `Wynik cząstkowy: x²`, cls: `active-step` },
+              { text: `  x⁴ +  x³ − 9x² + x + 10  :  (x² − x − 2)`, cls: `` },
+              { text: `− x⁴ +  x³ + 2x²`, cls: `sub-step` },
+              { text: `────────────────────────`, cls: `` },
+              { text: `       2x³ − 7x² + x + 10`, cls: `active-step` }
+            ]
+          },
+          {
+            badge: `KROK 2 / 3 · WYZNACZENIE +2x`,
+            desc: `$2x^3 : x^2 = 2x$. Mnożymy $2x(x^2 - x - 2) = 2x^3 - 2x^2 - 4x$ i odwracamy znaki: $-2x^3 + 2x^2 + 4x$.`,
+            lines: [
+              { text: `Wynik cząstkowy: x² + 2x`, cls: `active-step` },
+              { text: `       2x³ − 7x² +  x + 10`, cls: `` },
+              { text: `     − 2x³ + 2x² + 4x`, cls: `sub-step` },
+              { text: `     ───────────────────`, cls: `` },
+              { text: `           − 5x² + 5x + 10`, cls: `active-step` }
+            ]
+          },
+          {
+            badge: `KROK 3 / 3 · WYZNACZENIE −5 I RESZTA 0`,
+            desc: `$-5x^2 : x^2 = -5$. Po odjęciu $-5(x^2-x-2)$ dodajemy $5x^2 - 5x - 10$, otrzymując dokładnie $0$.`,
+            lines: [
+              { text: `Iloraz końcowy: x² + 2x − 5`, cls: `active-step` },
+              { text: `           − 5x² + 5x + 10`, cls: `` },
+              { text: `           + 5x² − 5x − 10`, cls: `sub-step` },
+              { text: `           ───────────────`, cls: `` },
+              { text: `                         0  (reszta R(x) = 0)`, cls: `rem-step` }
+            ]
+          }
+        ]
+      },
+      {
+        dividend: `2x³ − 3x² + 0x + 5`,
+        divisor: `2x − 1`,
+        quotient: `x² − x − 1/2`,
+        remainder: `9/2`,
+        steps: [
+          {
+            badge: `KROK 1 / 3 · WYZNACZENIE x²`,
+            desc: `Uwzględniamy brakujący wyraz $0x$. Dzielimy $2x^3 : 2x = x^2$. Odejmujemy $x^2(2x - 1) = 2x^3 - x^2$.`,
+            lines: [
+              { text: `Wynik cząstkowy: x²`, cls: `active-step` },
+              { text: `  2x³ − 3x² + 0x + 5  :  (2x − 1)`, cls: `` },
+              { text: `− 2x³ +  x²`, cls: `sub-step` },
+              { text: `────────────────────`, cls: `` },
+              { text: `      − 2x² + 0x + 5`, cls: `active-step` }
+            ]
+          },
+          {
+            badge: `KROK 2 / 3 · WYZNACZENIE −x`,
+            desc: `Dzielimy $-2x^2 : 2x = -x$. Mnożymy $-x(2x - 1) = -2x^2 + x$, po zmianie znaków dodajemy $+2x^2 - x$.`,
+            lines: [
+              { text: `Wynik cząstkowy: x² − x`, cls: `active-step` },
+              { text: `      − 2x² + 0x + 5`, cls: `` },
+              { text: `      + 2x² −  x`, cls: `sub-step` },
+              { text: `      ──────────────`, cls: `` },
+              { text: `            −  x + 5`, cls: `active-step` }
+            ]
+          },
+          {
+            badge: `KROK 3 / 3 · WYZNACZENIE −1/2 I RESZTA 9/2`,
+            desc: `Dzielimy $-x : 2x = -\\frac{1}{2}$. Dodajemy $+x - \\frac{1}{2}$, co daje resztę $R(x) = \\frac{9}{2}$ (stopień $0 < 1$).`,
+            lines: [
+              { text: `Iloraz końcowy: x² − x − 1/2`, cls: `active-step` },
+              { text: `            −  x + 5`, cls: `` },
+              { text: `            +  x − 1/2`, cls: `sub-step` },
+              { text: `            ──────────`, cls: `` },
+              { text: `                   9/2  (reszta R(x) = 9/2)`, cls: `rem-step` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let divState = { preset: 0, step: 0 };
+
+    function renderDivision() {
+      const p = divisionPresets[divState.preset];
+      const s = p.steps[divState.step];
+      const canvas = document.getElementById('div-canvas');
+      const badge = document.getElementById('div-step-badge');
+      const desc = document.getElementById('div-explanation');
+      const qEl = document.getElementById('div-quotient');
+      const rEl = document.getElementById('div-remainder');
+      const prevBtn = document.getElementById('div-prev');
+      const nextBtn = document.getElementById('div-next');
+
+      if (canvas) {
+        canvas.innerHTML = s.lines.map(function (l) {
+          return `<div class="div-line ${l.cls}">${l.text}</div>`;
+        }).join('');
+      }
+      if (badge) badge.textContent = s.badge;
+      setMathHTML(desc, s.desc);
+
+      const isFinal = divState.step === p.steps.length - 1;
+      if (qEl) qEl.textContent = isFinal ? p.quotient : `w trakcie…`;
+      if (rEl) {
+        rEl.textContent = isFinal ? p.remainder : `w trakcie…`;
+        rEl.style.color = isFinal ? (p.remainder === `0` ? `var(--positive)` : `var(--data-4)`) : `var(--on-surface-variant)`;
+      }
+      if (prevBtn) prevBtn.disabled = divState.step === 0;
+      if (nextBtn) nextBtn.disabled = divState.step === p.steps.length - 1;
+    }
+
+    function selectDivisionPreset(idx) {
+      divState.preset = idx;
+      divState.step = 0;
+      for (let i = 0; i < divisionPresets.length; i++) {
+        const b = document.getElementById('div-preset-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderDivision();
+    }
+
+    function stepDivision(delta) {
+      const max = divisionPresets[divState.preset].steps.length - 1;
+      divState.step = Math.max(0, Math.min(max, divState.step + delta));
+      renderDivision();
+    }
+
+    function showAllDivision() {
+      divState.step = divisionPresets[divState.preset].steps.length - 1;
+      renderDivision();
+    }
+
+    function resetDivision() {
+      divState.step = 0;
+      renderDivision();
+    }
+
+    // ---------- LAB 2: Twierdzenie Bézouta i krotność ----------
+    const bezoutPresets = [
+      {
+        label: `(x-1)^2(x^2+3)`,
+        coeffs: [1, -2, 4, -6, 3], // x^4 - 2x^3 + 4x^2 - 6x + 3
+        roots: [{ x: 1, mult: 2 }]
+      },
+      {
+        label: `(x+1)(x-2)(x-3)`,
+        coeffs: [1, -4, 1, 6], // x^3 - 4x^2 + x + 6
+        roots: [{ x: -1, mult: 1 }, { x: 2, mult: 1 }, { x: 3, mult: 1 }]
+      },
+      {
+        label: `(x-1)^3`,
+        coeffs: [1, -3, 3, -1],
+        roots: [{ x: 1, mult: 3 }]
+      },
+      {
+        label: `(x-1)(x-2)^2`,
+        coeffs: [1, -5, 8, -4],
+        roots: [{ x: 1, mult: 1 }, { x: 2, mult: 2 }]
+      }
+    ];
+
+    let bezState = { preset: 0, x0: 1 };
+
+    function evalPoly(coeffs, x) {
+      let res = 0;
+      for (let i = 0; i < coeffs.length; i++) {
+        res = res * x + coeffs[i];
+      }
+      return res;
+    }
+
+    function hornerDivide(coeffs, x0) {
+      const out = [coeffs[0]];
+      for (let i = 1; i < coeffs.length; i++) {
+        out.push(out[i - 1] * x0 + coeffs[i]);
+      }
+      return {
+        quotient: out.slice(0, -1),
+        remainder: out[out.length - 1]
+      };
+    }
+
+    function formatNum(v) {
+      const rounded = Math.round(v * 1000) / 1000;
+      return String(rounded).replace('.', ',');
+    }
+
+    function formatPolyTeX(coeffs) {
+      const deg = coeffs.length - 1;
+      const parts = [];
+      for (let i = 0; i < coeffs.length; i++) {
+        const c = Math.round(coeffs[i] * 1000) / 1000;
+        const p = deg - i;
+        if (Math.abs(c) < 1e-9) continue;
+        const sign = c < 0 ? '-' : (parts.length > 0 ? '+' : '');
+        const absC = Math.abs(c);
+        const coeffStr = (absC === 1 && p > 0) ? '' : String(absC);
+        const xStr = p === 0 ? '' : (p === 1 ? 'x' : `x^{${p}}`);
+        parts.push(sign + coeffStr + xStr);
+      }
+      return parts.length > 0 ? parts.join(' ') : '0';
+    }
+
+    function renderBezout() {
+      const p = bezoutPresets[bezState.preset];
+      const x0 = bezState.x0;
+      const res = hornerDivide(p.coeffs, x0);
+      const rem = Math.round(res.remainder * 1000) / 1000;
+      const isRoot = Math.abs(rem) < 1e-6;
+
+      const remEl = document.getElementById('bez-rem-val');
+      const statusEl = document.getElementById('bez-status');
+      const decompEl = document.getElementById('bez-decomp');
+
+      if (remEl) {
+        remEl.textContent = formatNum(rem);
+        remEl.style.color = isRoot ? 'var(--positive)' : 'var(--data-4)';
+      }
+      if (statusEl) {
+        const matched = p.roots.find(function (r) { return Math.abs(r.x - x0) < 1e-6; });
+        if (isRoot && matched) {
+          statusEl.textContent = `Pierwiastek (k = ${matched.mult})`;
+          statusEl.style.color = 'var(--positive)';
+        } else if (isRoot) {
+          statusEl.textContent = `Pierwiastek (R = 0)`;
+          statusEl.style.color = 'var(--positive)';
+        } else {
+          statusEl.textContent = `Nie dzieli (R ≠ 0)`;
+          statusEl.style.color = 'var(--data-4)';
+        }
+      }
+
+      if (decompEl) {
+        const factor = x0 === 0 ? 'x' : (x0 > 0 ? `(x - ${x0})` : `(x + ${Math.abs(x0)})`);
+        const qTex = formatPolyTeX(res.quotient);
+        const remTex = rem === 0 ? '' : (rem > 0 ? ` + ${rem}` : ` - ${Math.abs(rem)}`);
+        setMathHTML(decompEl, `$$W(x) = ${factor}\\left(${qTex}\\right)${remTex}$$`);
+      }
+
+      // Draw SVG plot
+      const svg = document.getElementById('bez-svg');
+      if (!svg) return;
+      const W = 560, H = 320;
+      const xMin = -2.4, xMax = 4.4;
+      const yMin = -8, yMax = 14;
+
+      function mapX(x) { return 42 + ((x - xMin) / (xMax - xMin)) * (W - 64); }
+      function mapY(y) { return H - 28 - ((y - yMin) / (yMax - yMin)) * (H - 48); }
+
+      let pathD = '';
+      const samples = 140;
+      let started = false;
+      for (let i = 0; i <= samples; i++) {
+        const x = xMin + (i / samples) * (xMax - xMin);
+        const y = evalPoly(p.coeffs, x);
+        if (y >= yMin - 4 && y <= yMax + 4) {
+          const clampedY = Math.max(yMin - 1, Math.min(yMax + 1, y));
+          const sx = mapX(x).toFixed(1);
+          const sy = mapY(clampedY).toFixed(1);
+          pathD += (started ? ` L ${sx} ${sy}` : `M ${sx} ${sy}`);
+          started = true;
+        } else {
+          started = false;
+        }
+      }
+
+      const ox = mapX(0);
+      const oy = mapY(0);
+      const px0 = mapX(x0);
+      const py0 = mapY(Math.max(yMin - 0.5, Math.min(yMax + 0.5, rem)));
+
+      let gridLines = '';
+      for (let gx = -2; gx <= 4; gx++) {
+        const sx = mapX(gx);
+        gridLines += `<line x1="${sx}" y1="16" x2="${sx}" y2="${H - 24}" stroke="var(--outline-variant)" stroke-dasharray="3 4" stroke-width="1" />`;
+        gridLines += `<text x="${sx}" y="${oy + 16}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" text-anchor="middle">${gx}</text>`;
+      }
+      for (let gy = -6; gy <= 12; gy += 3) {
+        if (gy === 0) continue;
+        const sy = mapY(gy);
+        gridLines += `<line x1="34" y1="${sy}" x2="${W - 16}" y2="${sy}" stroke="var(--outline-variant)" stroke-dasharray="3 4" stroke-width="1" />`;
+        gridLines += `<text x="${ox - 8}" y="${sy + 4}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" text-anchor="end">${gy}</text>`;
+      }
+
+      const rootMarkers = p.roots.map(function (r) {
+        const rx = mapX(r.x);
+        return `<circle cx="${rx}" cy="${oy}" r="5" fill="var(--background)" stroke="var(--positive)" stroke-width="2" />
+                <text x="${rx}" y="${oy - 10}" fill="var(--positive)" font-family="var(--font-label)" font-size="10" text-anchor="middle">k=${r.mult}</text>`;
+      }).join('');
+
+      const remBar = !isRoot
+        ? `<line x1="${px0}" y1="${oy}" x2="${px0}" y2="${py0}" stroke="var(--data-4)" stroke-width="2.5" />`
+        : ``;
+
+      const labelY = rem >= 0 ? py0 - 12 : py0 + 18;
+      svg.innerHTML = `
+        ${gridLines}
+        <line x1="34" y1="${oy}" x2="${W - 16}" y2="${oy}" stroke="var(--outline)" stroke-width="1.5" />
+        <line x1="${ox}" y1="16" x2="${ox}" y2="${H - 24}" stroke="var(--outline)" stroke-width="1.5" />
+        <path d="${pathD}" fill="none" stroke="var(--data-1)" stroke-width="2.2" />
+        ${rootMarkers}
+        ${remBar}
+        <circle cx="${px0}" cy="${py0}" r="6" fill="${isRoot ? 'var(--positive)' : 'var(--data-2)'}" stroke="var(--background)" stroke-width="2" />
+        <text x="${Math.min(W - 85, Math.max(60, px0))}" y="${Math.max(26, Math.min(H - 14, labelY))}" fill="${isRoot ? 'var(--positive)' : 'var(--data-2)'}" font-family="var(--font-label)" font-size="11" text-anchor="middle">W(${formatNum(x0)}) = ${formatNum(rem)}</text>
+      `;
+    }
+
+    function selectBezoutPreset(idx) {
+      bezState.preset = idx;
+      bezState.x0 = bezoutPresets[idx].roots[0].x;
+      const sl = document.getElementById('bez-slider');
+      const num = document.getElementById('bez-number');
+      if (sl) sl.value = bezState.x0;
+      if (num) num.value = bezState.x0;
+      for (let i = 0; i < bezoutPresets.length; i++) {
+        const b = document.getElementById('bez-preset-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderBezout();
+    }
+
+    function syncBezoutFromSlider(val) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return;
+      bezState.x0 = n;
+      const num = document.getElementById('bez-number');
+      if (num) num.value = val;
+      renderBezout();
+    }
+
+    function syncBezoutFromNumber(val) {
+      let n = parseFloat(val);
+      if (isNaN(n)) return;
+      n = Math.max(-2, Math.min(4, n));
+      bezState.x0 = n;
+      const sl = document.getElementById('bez-slider');
+      if (sl) sl.value = n;
+      renderBezout();
+    }
+
+    // ---------- LAB 3: Schemat Hornera ----------
+    const hornerPresets = [
+      { coeffs: [1, -2, 4, -6, 3], x0: 1 },
+      { coeffs: [1, -8, 14, 8, -15], x0: 3 },
+      { coeffs: [0, 1, 0, -1, 6], x0: -2 },
+      { coeffs: [0, 2, 1, 1, -1], x0: 4 }
+    ];
+    let horState = { coeffs: [1, -2, 4, -6, 3], x0: 1, step: 0 };
+
+    function getActiveHornerCoeffs() {
+      // Strip leading zeros down to at least degree 1
+      let idx = 0;
+      while (idx < horState.coeffs.length - 2 && horState.coeffs[idx] === 0) idx++;
+      return horState.coeffs.slice(idx);
+    }
+
+    function renderHorner() {
+      const c = getActiveHornerCoeffs();
+      const x0 = horState.x0;
+      const n = c.length;
+      if (horState.step >= n) horState.step = n - 1;
+
+      const results = [c[0]];
+      for (let i = 1; i < n; i++) {
+        results.push(results[i - 1] * x0 + c[i]);
+      }
+
+      const table = document.getElementById('hor-table');
+      if (table) {
+        const headers = [];
+        for (let i = 0; i < n; i++) {
+          const deg = n - 1 - i;
+          headers.push(deg === 0 ? `wyraz wolny` : (deg === 1 ? `x¹` : `x^${deg}`));
+        }
+        let html = `<thead><tr><th>Dzielnik x₀</th>${headers.map(function (h) { return `<th>${h}</th>`; }).join('')}</tr></thead><tbody>`;
+        html += `<tr><td class="pivot-cell">—</td>${c.map(function (v) { return `<td>${formatNum(v)}</td>`; }).join('')}</tr>`;
+        html += `<tr><td class="pivot-cell">x₀ = ${formatNum(x0)}</td>`;
+        for (let i = 0; i < n; i++) {
+          const revealed = i <= horState.step;
+          const isActive = i === horState.step;
+          const isRem = i === n - 1;
+          let cls = '';
+          if (isActive) cls += ' active-cell';
+          if (revealed && isRem) {
+            cls += Math.abs(results[i]) < 1e-9 ? ' remainder-cell' : ' remainder-cell remainder-nonzero';
+          }
+          html += `<td class="${cls.trim()}">${revealed ? formatNum(results[i]) : '?'}</td>`;
+        }
+        html += `</tr></tbody>`;
+        table.innerHTML = html;
+      }
+
+      const lbl = document.getElementById('hor-step-label');
+      const desc = document.getElementById('hor-step-desc');
+      const idBox = document.getElementById('hor-identity');
+      const prevBtn = document.getElementById('hor-prev');
+      const nextBtn = document.getElementById('hor-next');
+
+      if (lbl) lbl.textContent = `KROK ${horState.step + 1} / ${n}`;
+      if (desc) {
+        if (horState.step === 0) {
+          setMathHTML(desc, `Przepisujemy współczynnik przy najwyższej potędze bez zmian: $b_${n - 2} = ${formatNum(c[0])}$.`);
+        } else {
+          const prevVal = results[horState.step - 1];
+          const topVal = c[horState.step];
+          const curVal = results[horState.step];
+          const role = horState.step === n - 1 ? `Reszta R = W(x₀)` : `Kolejny współczynnik ilorazu`;
+          setMathHTML(desc, `<strong>${role}:</strong> mnożymy poprzedni wynik z dołu przez $x_0$ i dodajemy współczynnik z góry: $(${formatNum(x0)}) \\cdot (${formatNum(prevVal)}) + (${formatNum(topVal)}) = ${formatNum(curVal)}$.`);
+        }
+      }
+
+      if (idBox) {
+        if (horState.step === n - 1) {
+          const qCoeffs = results.slice(0, -1);
+          const rem = results[n - 1];
+          const factor = x0 === 0 ? `x` : (x0 > 0 ? `(x - ${formatNum(x0)})` : `(x + ${formatNum(Math.abs(x0))})`);
+          const qTex = formatPolyTeX(qCoeffs);
+          const remTex = Math.abs(rem) < 1e-9 ? `` : (rem > 0 ? ` + ${formatNum(rem)}` : ` - ${formatNum(Math.abs(rem))}`);
+          const verdict = Math.abs(rem) < 1e-9
+            ? `<span class="badge badge-mint" style="margin-bottom: var(--space-xs);">✓ Reszta 0 — liczba ${formatNum(x0)} jest pierwiastkiem</span>`
+            : `<span class="badge badge-error" style="margin-bottom: var(--space-xs);">✗ Reszta ${formatNum(rem)} ≠ 0 — brak podzielności</span>`;
+          setMathHTML(idBox, `${verdict}<div>$$W(x) = ${factor}\\left(${qTex}\\right)${remTex}$$</div>`);
+        } else {
+          idBox.innerHTML = `<span style="color: var(--on-surface-variant);">Kontynuuj kroki tabeli, aby odczytać iloraz $P(x)$ i resztę $R$.</span>`;
+          renderMathIn(idBox);
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = horState.step === 0;
+      if (nextBtn) nextBtn.disabled = horState.step === n - 1;
+    }
+
+    function selectHornerPreset(idx) {
+      const p = hornerPresets[idx];
+      horState.coeffs = p.coeffs.slice();
+      horState.x0 = p.x0;
+      horState.step = 0;
+      const ids = ['hor-a4', 'hor-a3', 'hor-a2', 'hor-a1', 'hor-a0'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.value = p.coeffs[i];
+      }
+      const x0El = document.getElementById('hor-x0');
+      if (x0El) x0El.value = p.x0;
+      for (let i = 0; i < hornerPresets.length; i++) {
+        const b = document.getElementById('hor-preset-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderHorner();
+    }
+
+    function updateHornerFromInputs() {
+      const ids = ['hor-a4', 'hor-a3', 'hor-a2', 'hor-a1', 'hor-a0'];
+      const vals = ids.map(function (id) {
+        const el = document.getElementById(id);
+        const v = el ? parseFloat(el.value) : 0;
+        return isNaN(v) ? 0 : v;
+      });
+      const x0El = document.getElementById('hor-x0');
+      const x0v = x0El ? parseFloat(x0El.value) : 0;
+      horState.coeffs = vals;
+      horState.x0 = isNaN(x0v) ? 0 : x0v;
+      horState.step = 0;
+      for (let i = 0; i < hornerPresets.length; i++) {
+        const b = document.getElementById('hor-preset-' + i);
+        if (b) b.classList.remove('active');
+      }
+      renderHorner();
+    }
+
+    function stepHorner(delta) {
+      const max = getActiveHornerCoeffs().length - 1;
+      horState.step = Math.max(0, Math.min(max, horState.step + delta));
+      renderHorner();
+    }
+
+    function showAllHorner() {
+      horState.step = getActiveHornerCoeffs().length - 1;
+      renderHorner();
+    }
+
+    function resetHorner() {
+      horState.step = 0;
+      renderHorner();
+    }
+
+    // ---------- LAB 4A: Podstawienie symetryczne ----------
+    const symSteps = [
+      { title: `1. Grupowanie par o równej sumie`, math: `$(x+2)(x+8) \\cdot (x+4)(x+6) = 81$ (bo $2+8 = 4+6 = 10$).` },
+      { title: `2. Wymnożenie par`, math: `$(x^2+10x+16)(x^2+10x+24) = 81$.` },
+      { title: `3. Podstawienie środka symetrii`, math: `Niech $t = x^2+10x+20$. Wtedy $(t-4)(t+4) = 81 \\implies t^2 - 16 = 81 \\implies t^2 = 97$.` },
+      { title: `4. Powrót do zmiennej x`, math: `$t = \\sqrt{97}$ daje $\\Delta_1 = 20+4\\sqrt{97} > 0$, a $t = -\\sqrt{97}$ daje $\\Delta_2 = 20-4\\sqrt{97} < 0$. Stąd $x = -5 \\pm \\sqrt{5+\\sqrt{97}}$.` }
+    ];
+    let symStep = 0;
+
+    function renderSym() {
+      const box = document.getElementById('sub-steps');
+      const prev = document.getElementById('sub-prev');
+      const next = document.getElementById('sub-next');
+      if (box) {
+        box.innerHTML = symSteps.map(function (st, idx) {
+          const cls = idx === symStep ? 'current' : (idx > symStep ? 'muted' : '');
+          return `<div class="step-item ${cls}">
+            <div class="step-meta"><span>${st.title}</span><span>${idx <= symStep ? '✓' : '…'}</span></div>
+            <div>${st.math}</div>
+          </div>`;
+        }).join('');
+        renderMathIn(box);
+      }
+      if (prev) prev.disabled = symStep === 0;
+      if (next) next.disabled = symStep === symSteps.length - 1;
+    }
+
+    function stepSym(delta) {
+      symStep = Math.max(0, Math.min(symSteps.length - 1, symStep + delta));
+      renderSym();
+    }
+
+    // ---------- LAB 4B: Metoda wężyka ----------
+    const wezykPresets = [
+      {
+        expr: `(x^2+3)(x-1)^3(3-2x)(x-4)^2 < 0`,
+        leadingSign: -1,
+        roots: [
+          { x: 1, label: `1`, mult: 3 },
+          { x: 1.5, label: `3/2`, mult: 1 },
+          { x: 4, label: `4`, mult: 2 }
+        ],
+        op: `<`,
+        solutionTex: `x \\in (-\\infty, 1) \\cup \\left(\\frac{3}{2}, 4\\right) \\cup (4, +\\infty)`,
+        steps: [
+          `Wyznaczamy miejsca zerowe: czynnik $(x^2+3) > 0$ nie ma zer; dalej mamy $x=1$ ($k=3$, nieparzysta), $x=\\frac{3}{2}$ ($k=1$, nieparzysta) oraz $x=4$ ($k=2$, parzysta).`,
+          `Badamy znak przy najwyższej potędze: $(+1)\\cdot(+1)\\cdot(-2)\\cdot(+1) = -2 < 0$. Rysowanie „wężyka” rozpoczynamy <strong>od prawej strony z dołu</strong> (pod osią $OX$).`,
+          `Prowadzimy krzywą od prawej: przy $x=4$ (krotność $2$) krzywa <strong>odbija się</strong> i zostaje pod osią; w $x=\\frac{3}{2}$ przechodzi nad oś; w $x=1$ przechodzi pod oś.`,
+          `Nierówność jest ostra ($< 0$), więc wszystkie kółka są otwarte, a zbiór rozwiązań leży ściśle pod osią: $x \\in (-\\infty, 1) \\cup (\\frac{3}{2}, 4) \\cup (4, +\\infty)$.`
+        ]
+      },
+      {
+        expr: `-3(x+2)(x+1)(x-2) \\ge 0`,
+        leadingSign: -1,
+        roots: [
+          { x: -2, label: `-2`, mult: 1 },
+          { x: -1, label: `-1`, mult: 1 },
+          { x: 2, label: `2`, mult: 1 }
+        ],
+        op: `>=`,
+        solutionTex: `x \\in (-\\infty, -2\\rangle \\cup \\langle -1, 2\\rangle`,
+        steps: [
+          `Miejsca zerowe są jednokrotne: $x=-2$, $x=-1$, $x=2$ (każda krotność $k=1$ jest nieparzysta).`,
+          `Współczynnik wiodący wynosi $-3 < 0$, dlatego startujemy <strong>od prawej strony spod osi $OX$</strong>.`,
+          `Ponieważ wszystkie potęgi są nieparzyste, w każdym punkcie $-2, -1, 2$ wykres płynnie przechodzi na drugą stronę osi.`,
+          `Szukamy wartości $\\ge 0$ (nad osią wraz z punktami zerowymi — kółka zamalowane): $x \\in (-\\infty, -2\\rangle \\cup \\langle -1, 2\\rangle$.`
+        ]
+      },
+      {
+        expr: `(x+2)(x-1)^2(x-3) \\le 0`,
+        leadingSign: 1,
+        roots: [
+          { x: -2, label: `-2`, mult: 1 },
+          { x: 1, label: `1`, mult: 2 },
+          { x: 3, label: `3`, mult: 1 }
+        ],
+        op: `<=`,
+        solutionTex: `x \\in \\langle -2, 3 \\rangle`,
+        steps: [
+          `Miejsca zerowe: $x=-2$ ($k=1$), $x=1$ ($k=2$ — krotność parzysta!) oraz $x=3$ ($k=1$).`,
+          `Współczynnik wiodący wynosi $+1 > 0$, więc zaczynamy <strong>od prawej strony z góry</strong> (nad osią $OX$).`,
+          `Przy $x=3$ przechodzimy pod oś, przy $x=1$ <strong>odbijamy się</strong> z powrotem pod oś, a przy $x=-2$ wychodzimy nad oś.`,
+          `Ponieważ nierówność jest nieostra ($\\le 0$), punkt $x=1$ spełnia warunek $0 \\le 0$ — cały przedział skleja się w $x \\in \\langle -2, 3\\rangle$.`
+        ]
+      }
+    ];
+
+    let wezState = { preset: 0, step: 0 };
+
+    function renderWezyk() {
+      const p = wezykPresets[wezState.preset];
+      const badge = document.getElementById('wez-step-badge');
+      const txt = document.getElementById('wez-step-text');
+      const sol = document.getElementById('wez-solution');
+      const prevBtn = document.getElementById('wez-prev');
+      const nextBtn = document.getElementById('wez-next');
+      const svg = document.getElementById('wez-svg');
+
+      if (badge) badge.textContent = `ETAP ${wezState.step + 1} / ${p.steps.length}`;
+      setMathHTML(txt, p.steps[wezState.step]);
+      if (sol) {
+        setMathHTML(sol, wezState.step === p.steps.length - 1
+          ? `<span class="badge badge-mint" style="margin-bottom: var(--space-xs);">Zbiór rozwiązań</span><div>$$${p.solutionTex}$$</div>`
+          : `<span style="color: var(--on-surface-variant);">Przejdź przez etapy, aby odczytać rozwiązanie nierówności $${p.expr}$.</span>`);
+      }
+      if (prevBtn) prevBtn.disabled = wezState.step === 0;
+      if (nextBtn) nextBtn.disabled = wezState.step === p.steps.length - 1;
+
+      if (!svg) return;
+      const W = 580, H = 270, axisY = 145;
+      const rootCount = p.roots.length;
+      const leftPad = 105, rightPad = 105;
+      const span = W - leftPad - rightPad;
+      const rootXs = p.roots.map(function (r, idx) {
+        return rootCount === 1 ? W / 2 : leftPad + (idx / (rootCount - 1)) * span;
+      });
+      let wavePath = '';
+      let signLabels = '';
+      let shadedZones = '';
+
+      if (wezState.step >= 1) {
+        const signs = [];
+        let curSign = p.leadingSign;
+        signs.push(curSign);
+        for (let i = p.roots.length - 1; i >= 0; i--) {
+          if (p.roots[i].mult % 2 === 1) curSign = -curSign;
+          signs.push(curSign);
+        }
+
+        const lrSigns = signs.slice().reverse();
+        const lrPts = [28].concat(rootXs).concat([W - 28]);
+        const amp = 58;
+        for (let i = 0; i < lrPts.length - 1; i++) {
+          const x1 = lrPts[i], x2 = lrPts[i + 1];
+          const xm = (x1 + x2) / 2;
+          const s = lrSigns[i];
+          const yPeak = axisY - s * amp;
+          if (i === 0) {
+            wavePath += `M ${x1} ${axisY - s * (amp + 18)} Q ${(x1 + x2) / 2} ${axisY - s * amp}, ${x2} ${axisY}`;
+          } else if (i === lrPts.length - 2) {
+            wavePath += ` Q ${(x1 + x2) / 2} ${axisY - s * amp}, ${x2} ${axisY - s * (amp + 18)}`;
+          } else {
+            wavePath += ` C ${x1 + (x2 - x1) * 0.35} ${yPeak}, ${x1 + (x2 - x1) * 0.65} ${yPeak}, ${x2} ${axisY}`;
+          }
+          signLabels += `<text x="${xm}" y="${s > 0 ? axisY - 22 : axisY + 34}" fill="${s > 0 ? 'var(--data-3)' : 'var(--data-4)'}" font-family="var(--font-label)" font-size="15" font-weight="600" text-anchor="middle">${s > 0 ? '+' : '−'}</text>`;
+
+          if (wezState.step === 3) {
+            const wantPos = (p.op === '>' || p.op === '>=');
+            if ((wantPos && s > 0) || (!wantPos && s < 0)) {
+              shadedZones += `<rect x="${x1}" y="${wantPos ? 34 : axisY}" width="${x2 - x1}" height="${106}" fill="${wantPos ? 'var(--mint-tint)' : 'var(--brass-tint)'}" />`;
+            }
+          }
+        }
+      }
+
+      const closedDots = (p.op === '<=' || p.op === '>=');
+      const dotsSvg = p.roots.map(function (r, idx) {
+        const rx = rootXs[idx];
+        const fill = (wezState.step === 3 && closedDots) ? 'var(--primary)' : 'var(--background)';
+        const stroke = (wezState.step === 3) ? 'var(--primary)' : 'var(--data-2)';
+        const bounceTag = r.mult % 2 === 0 ? `odbicie (k=${r.mult})` : `przecięcie (k=${r.mult})`;
+        return `<circle cx="${rx}" cy="${axisY}" r="6" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
+                <text x="${rx}" y="${axisY + 22}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" text-anchor="middle">${r.label}</text>
+                <text x="${rx}" y="22" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" text-anchor="middle">${bounceTag}</text>`;
+      }).join('');
+
+      svg.innerHTML = `
+        ${shadedZones}
+        <line x1="20" y1="${axisY}" x2="${W - 20}" y2="${axisY}" stroke="var(--outline)" stroke-width="1.5" />
+        <polygon points="${W - 20},${axisY - 4} ${W - 10},${axisY} ${W - 20},${axisY + 4}" fill="var(--outline)" />
+        ${wezState.step >= 2 ? `<path d="${wavePath}" fill="none" stroke="var(--data-1)" stroke-width="2.4" />` : ``}
+        ${wezState.step >= 1 ? signLabels : ``}
+        ${dotsSvg}
+      `;
+    }
+
+    function selectWezykPreset(idx) {
+      wezState.preset = idx;
+      wezState.step = 0;
+      for (let i = 0; i < wezykPresets.length; i++) {
+        const b = document.getElementById('wez-preset-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderWezyk();
+    }
+
+    function stepWezyk(delta) {
+      const max = wezykPresets[wezState.preset].steps.length - 1;
+      wezState.step = Math.max(0, Math.min(max, wezState.step + delta));
+      renderWezyk();
+    }
+
+    function showAllWezyk() {
+      wezState.step = wezykPresets[wezState.preset].steps.length - 1;
+      renderWezyk();
+    }
+
+    // ---------- LAB 5: Nierówności wymierne ----------
+    const rationalPresets = [
+      {
+        title: `\\frac{x-2}{x+3} \\le \\frac{1}{(x+3)^2}`,
+        domain: `D = \\mathbb{R} \\setminus \\{-3\\}`,
+        steps: [
+          { title: `1. Dziedzina wyrażenia`, text: `Mianownik nie może być zerem: $x + 3 \\neq 0 \\implies D = \\mathbb{R} \\setminus \\{-3\\}$.` },
+          { title: `2. Mnożenie przez kwadrat o stałym znaku`, text: `Dla każdego $x \\in D$ zachodzi $(x+3)^2 > 0$. Mnożymy więc bezpiecznie bez zmiany zwrotu: $(x-2)(x+3) \\le 1$.` },
+          { title: `3. Sprowadzenie do trójmianu`, text: `$x^2 + x - 7 \\le 0$. Obliczamy $\\Delta = 29$ oraz pierwiastki $x_{1,2} = \\frac{-1 \\pm \\sqrt{29}}{2}$ (ok. $-3{,}19$ oraz $2{,}19$).` },
+          { title: `4. Interwencja dziedziny ($-3 \\in \\langle x_1, x_2\\rangle$)`, text: `Punkt $-3$ leży wewnątrz przedziału $\\langle x_1, x_2\\rangle$, dlatego rozcina go na dwa przedziały!` }
+        ],
+        finalTex: `x \\in \\left\\langle \\frac{-1-\\sqrt{29}}{2},\\, -3 \\right) \\cup \\left(-3,\\, \\frac{-1+\\sqrt{29}}{2}\\right\\rangle`,
+        axis: {
+          min: -4.5, max: 3.5,
+          points: [
+            { x: -3.55, label: `(-1-√29)/2`, open: false, type: `root` },
+            { x: -2.55, label: `-3 (∉D)`, open: true, type: `hole` },
+            { x: 2.19, label: `(-1+√29)/2`, open: false, type: `root` }
+          ],
+          intervals: [{ a: -3.55, b: -2.55 }, { a: -2.55, b: 2.19 }]
+        }
+      },
+      {
+        title: `\\frac{3x+3}{4-x^2} \\ge 0`,
+        domain: `D = \\mathbb{R} \\setminus \\{-2, 2\\}`,
+        steps: [
+          { title: `1. Dziedzina wyrażenia`, text: `$4 - x^2 \\neq 0 \\implies (2-x)(2+x) \\neq 0 \\implies D = \\mathbb{R} \\setminus \\{-2, 2\\}$.` },
+          { title: `2. Zamiana ilorazu na iloczyn`, text: `Mianownik zmienia znak — nie mnożymy! Zamieniamy znak ilorazu na iloczyn: $-3(x+1)(x-2)(x+2) \\ge 0$ przy $x \\neq \\pm 2$.` },
+          { title: `3. Siatka znaków (wężyk)`, text: `Startujemy od prawej od dołu (współczynnik $-3 < 0$). Zera to $-2, -1, 2$ (pojedyncze). Nad osią jesteśmy na $(-\\infty, -2)$ oraz $(-1, 2)$.` },
+          { title: `4. Uwzględnienie dziedziny na końcach`, text: `Punkt $x=-1$ należy do licznika (domykamy $\\langle -1$), ale $\\pm 2$ są w mianowniku — muszą zostać otwarte!` }
+        ],
+        finalTex: `x \\in (-\\infty, -2) \\cup \\langle -1, 2)`,
+        axis: {
+          min: -4, max: 4,
+          points: [
+            { x: -2, label: `-2`, open: true, type: `hole` },
+            { x: -1, label: `-1`, open: false, type: `root` },
+            { x: 2, label: `2`, open: true, type: `hole` }
+          ],
+          intervals: [{ a: -4, b: -2 }, { a: -1, b: 2 }]
+        }
+      },
+      {
+        title: `\\left|\\frac{1}{x-1}\\right| < 2`,
+        domain: `D = \\mathbb{R} \\setminus \\{1\\}`,
+        steps: [
+          { title: `1. Dziedzina i rozbicie modułu`, text: `$D = \\mathbb{R} \\setminus \\{1\\}$. Nierówność $|y| < 2$ daje koniunkcję: $-2 < \\frac{1}{x-1}$ oraz $\\frac{1}{x-1} < 2$.` },
+          { title: `2. Wspólny mianownik w obu warunkach`, text: `$\\frac{2x-1}{x-1} > 0$ oraz $\\frac{-2x+3}{x-1} < 0$. Przechodzimy na iloczyny: $2(x-\\frac{1}{2})(x-1) > 0$ i $-2(x-\\frac{3}{2})(x-1) < 0$.` },
+          { title: `3. Rozwiązanie składników`, text: `Pierwszy daje $(-\\infty, \\frac{1}{2}) \\cup (1, +\\infty)$; drugi daje $(-\\infty, 1) \\cup (\\frac{3}{2}, +\\infty)$.` },
+          { title: `4. Część wspólna koniunkcji`, text: `Przecięcie obu zbiorów wyklucza przedział $(\\frac{1}{2}, \\frac{3}{2})$ wraz z punktem $1$.` }
+        ],
+        finalTex: `x \\in \\left(-\\infty, \\frac{1}{2}\\right) \\cup \\left(\\frac{3}{2}, +\\infty\\right)`,
+        axis: {
+          min: -1.5, max: 3.5,
+          points: [
+            { x: 0.5, label: `1/2`, open: true, type: `root` },
+            { x: 1, label: `1 (∉D)`, open: true, type: `hole` },
+            { x: 1.5, label: `3/2`, open: true, type: `root` }
+          ],
+          intervals: [{ a: -1.5, b: 0.5 }, { a: 1.5, b: 3.5 }]
+        }
+      }
+    ];
+
+    let ratState = { preset: 0, step: 0 };
+
+    function renderRational() {
+      const p = rationalPresets[ratState.preset];
+      const stepsBox = document.getElementById('rat-steps');
+      const finalBox = document.getElementById('rat-final');
+      const prevBtn = document.getElementById('rat-prev');
+      const nextBtn = document.getElementById('rat-next');
+      const svg = document.getElementById('rat-svg');
+
+      if (stepsBox) {
+        stepsBox.innerHTML = p.steps.map(function (st, idx) {
+          const cls = idx === ratState.step ? 'current' : (idx > ratState.step ? 'muted' : '');
+          return `<div class="step-item ${cls}">
+            <div class="step-meta"><span>${st.title}</span><span>${idx <= ratState.step ? '✓' : '…'}</span></div>
+            <div>${st.text}</div>
+          </div>`;
+        }).join('');
+        renderMathIn(stepsBox);
+      }
+
+      if (finalBox) {
+        setMathHTML(finalBox, ratState.step === p.steps.length - 1
+          ? `<span class="badge badge-mint" style="margin-bottom: var(--space-xs);">Rozwiązanie w dziedzinie ${p.domain}</span><div>$$${p.finalTex}$$</div>`
+          : `<span class="badge">Zadanie</span> <span style="margin-left: var(--space-sm);">$${p.title}$</span>`);
+      }
+
+      if (prevBtn) prevBtn.disabled = ratState.step === 0;
+      if (nextBtn) nextBtn.disabled = ratState.step === p.steps.length - 1;
+
+      if (!svg) return;
+      const W = 580, axisY = 105;
+      const ax = p.axis;
+      function mapX(x) { return 40 + ((x - ax.min) / (ax.max - ax.min)) * (W - 80); }
+
+      let segs = '';
+      if (ratState.step === p.steps.length - 1) {
+        segs = ax.intervals.map(function (it) {
+          const x1 = mapX(it.a), x2 = mapX(it.b);
+          return `<rect x="${x1}" y="${axisY - 14}" width="${x2 - x1}" height="28" fill="var(--mint-tint)" rx="3" />
+                  <line x1="${x1}" y1="${axisY}" x2="${x2}" y2="${axisY}" stroke="var(--positive)" stroke-width="4" />`;
+        }).join('');
+      }
+
+      const pts = ax.points.map(function (pt, idx) {
+        const px = mapX(pt.x);
+        const isHole = pt.type === 'hole';
+        const showPoint = isHole || ratState.step >= 2;
+        if (!showPoint) return '';
+        const stroke = isHole ? 'var(--error)' : 'var(--primary)';
+        const fill = pt.open ? 'var(--background)' : stroke;
+        const yOff = (idx % 2 === 0) ? -28 : 34;
+        return `<circle cx="${px}" cy="${axisY}" r="6.5" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
+                <text x="${px}" y="${axisY + yOff}" fill="${stroke}" font-family="var(--font-label)" font-size="11" text-anchor="middle">${pt.label}</text>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <text x="20" y="26" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">OŚ LICZBOWA · CZERWONE KÓŁKO = WYKLUCZENIE Z DZIEDZINY</text>
+        <line x1="25" y1="${axisY}" x2="${W - 25}" y2="${axisY}" stroke="var(--outline)" stroke-width="1.5" />
+        <polygon points="${W - 25},${axisY - 4} ${W - 15},${axisY} ${W - 25},${axisY + 4}" fill="var(--outline)" />
+        ${segs}
+        ${pts}
+      `;
+    }
+
+    function selectRationalPreset(idx) {
+      ratState.preset = idx;
+      ratState.step = 0;
+      for (let i = 0; i < rationalPresets.length; i++) {
+        const b = document.getElementById('rat-preset-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderRational();
+    }
+
+    function stepRational(delta) {
+      const max = rationalPresets[ratState.preset].steps.length - 1;
+      ratState.step = Math.max(0, Math.min(max, ratState.step + delta));
+      renderRational();
+    }
+
+    function showAllRational() {
+      ratState.step = rationalPresets[ratState.preset].steps.length - 1;
+      renderRational();
+    }
+
+    // ---------- LAB 6A: Konstruktor wielomianu dla liczby niewymiernej ----------
+    const irrPresets = [
+      [
+        { title: `1. Czynnik z tw. Bézouta`, math: `Szukamy wielomianu o współczynnikach całkowitych z zerem $x_0 = \\sqrt{11 - \\sqrt{3}}$, startujemy od $x = \\sqrt{11 - \\sqrt{3}}$.` },
+        { title: `2. Likwidacja pierwiastka zewnętrznego`, math: `Podnosimy równanie obustronnie do kwadratu: $x^2 = 11 - \\sqrt{3} \\implies x^2 - 11 = -\\sqrt{3}$.` },
+        { title: `3. Likwidacja pierwiastka wewnętrznego`, math: `Podnosimy ponownie do kwadratu: $(x^2 - 11)^2 = 3 \\implies x^4 - 22x^2 + 121 = 3$.` },
+        { title: `4. Wielomian całkowity`, math: `Otrzymujemy szukany wielomian: $W(x) = x^4 - 22x^2 + 118$, dla którego $W(x_0) = 0$.` }
+      ],
+      [
+        { title: `1. Izolacja części niewymiernej`, math: `Dla $x_0 = 1 - \\sqrt{2}$ zapisujemy $x - 1 = -\\sqrt{2}$.` },
+        { title: `2. Podniesienie do kwadratu (lub wzór skróconego mnożenia)`, math: `$(x - 1)^2 = 2 \\iff x^2 - 2x + 1 = 2$.` },
+        { title: `3. Zastosowanie wzorów Viète’a jako kontrola`, math: `Dla sprzężenia $x_2 = 1 + \\sqrt{2}$ mamy $x_1 + x_2 = 2$ oraz $x_1 x_2 = -1$, stąd $W(x) = x^2 - 2x - 1$.` }
+      ]
+    ];
+    let irrState = { preset: 0, step: 0 };
+
+    function renderIrr() {
+      const list = irrPresets[irrState.preset];
+      const box = document.getElementById('irr-steps');
+      const prev = document.getElementById('irr-prev');
+      const next = document.getElementById('irr-next');
+      if (box) {
+        box.innerHTML = list.map(function (st, idx) {
+          const cls = idx === irrState.step ? 'current' : (idx > irrState.step ? 'muted' : '');
+          return `<div class="step-item ${cls}">
+            <div class="step-meta"><span>${st.title}</span><span>${idx <= irrState.step ? '✓' : '…'}</span></div>
+            <div>${st.math}</div>
+          </div>`;
+        }).join('');
+        renderMathIn(box);
+      }
+      if (prev) prev.disabled = irrState.step === 0;
+      if (next) next.disabled = irrState.step === list.length - 1;
+    }
+
+    function selectIrrationalPoly(idx) {
+      irrState.preset = idx;
+      irrState.step = 0;
+      for (let i = 0; i < irrPresets.length; i++) {
+        const b = document.getElementById('irr-preset-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderIrr();
+    }
+
+    function stepIrr(delta) {
+      const max = irrPresets[irrState.preset].length - 1;
+      irrState.step = Math.max(0, Math.min(max, irrState.step + delta));
+      renderIrr();
+    }
+
+    // ---------- LAB 6B: Przedziały dla modułów i pierwiastków ----------
+    const absPresets = [
+      {
+        title: `|x - 3| + |x - 4| = 6`,
+        cuts: [`3`, `4`],
+        intervals: [
+          {
+            range: `x \\in (-\\infty, 3)`,
+            signs: `Oba wnętrza ujemne: $|x-3| = -(x-3)$, $|x-4| = -(x-4)$`,
+            eq: `-(x-3) - (x-4) = 6 \\implies -2x + 7 = 6 \\implies x = \\frac{1}{2}`,
+            check: `✓ $\\frac{1}{2} \\in (-\\infty, 3)$ — rozwiązanie poprawne`,
+            valid: true
+          },
+          {
+            range: `x \\in \\langle 3, 4)`,
+            signs: `Pierwsze $\\ge 0$, drugie $< 0$: $(x-3) - (x-4) = 6$`,
+            eq: `1 = 6 \\quad (\\text{równość sprzeczna})`,
+            check: `✗ Brak rozwiązań w tym przedziale`,
+            valid: false
+          },
+          {
+            range: `x \\in \\langle 4, +\\infty)`,
+            signs: `Oba wnętrza nieujemne: $(x-3) + (x-4) = 6$`,
+            eq: `2x - 7 = 6 \\implies x = \\frac{13}{2}`,
+            check: `✓ $\\frac{13}{2} = 6{,}5 \\in \\langle 4, +\\infty)$ — rozwiązanie poprawne`,
+            valid: true
+          }
+        ],
+        summary: `Suma rozwiązań ze wszystkich przedziałów: $x \\in \\left\\{\\frac{1}{2},\\, \\frac{13}{2}\\right\\}$.`
+      },
+      {
+        title: `|x - 4| - |x + 7| > 0`,
+        cuts: [`-7`, `4`],
+        intervals: [
+          {
+            range: `x \\in (-\\infty, -7)`,
+            signs: `Oba wnętrza ujemne: $(-x+4) - (-x-7) > 0$`,
+            eq: `11 > 0 \\quad (\\text{prawda dla każdego } x)`,
+            check: `✓ Cały przedział $(-\\infty, -7)$ należy do rozwiązania`,
+            valid: true
+          },
+          {
+            range: `x \\in \\langle -7, 4)`,
+            signs: `Pierwsze ujemne, drugie nieujemne: $(-x+4) - (x+7) > 0$`,
+            eq: `-2x - 3 > 0 \\implies x < -\\frac{3}{2}`,
+            check: `✓ Część wspólna z $\\langle -7, 4)$ daje $\\left\\langle -7, -\\frac{3}{2}\\right)$`,
+            valid: true
+          },
+          {
+            range: `x \\in \\langle 4, +\\infty)`,
+            signs: `Oba wnętrza nieujemne: $(x-4) - (x+7) > 0$`,
+            eq: `-11 > 0 \\quad (\\text{nierówność sprzeczna})`,
+            check: `✗ Brak rozwiązań w tym przedziale`,
+            valid: false
+          }
+        ],
+        summary: `Suma przedziałów: $(-\\infty, -7) \\cup \\left\\langle -7, -\\frac{3}{2}\\right) = \\left(-\\infty, -\\frac{3}{2}\\right)$.`
+      },
+      {
+        title: `\\sqrt{x + 3} = x + 1`,
+        cuts: [`-3`, `-1`],
+        intervals: [
+          {
+            range: `x \\in (-\\infty, -3)`,
+            signs: `Wyrażenie podpierwiastkowe $x + 3 < 0$`,
+            eq: `\\text{Brak wartości rzeczywistych}`,
+            check: `✗ Poza dziedziną pierwiastka`,
+            valid: false
+          },
+          {
+            range: `x \\in \\langle -3, -1)`,
+            signs: `Pierwiastek istnieje ($\\ge 0$), ale prawa strona $x + 1 < 0$`,
+            eq: `\\sqrt{x+3} \\ge 0 > x+1`,
+            check: `✗ Równanie sprzeczne — tu powstałby pierwiastek obcy $x=-2$!`,
+            valid: false
+          },
+          {
+            range: `x \\in \\langle -1, +\\infty)`,
+            signs: `Obie strony $\\ge 0$ — wolno podnieść do kwadratu`,
+            eq: `x+3 = x^2+2x+1 \\implies (x+2)(x-1)=0`,
+            check: `✓ Z dwóch kandydatów tylko $x = 1 \\in \\langle -1, +\\infty)$`,
+            valid: true
+          }
+        ],
+        summary: `Jedynym rozwiązaniem jest $x = 1$ (kandydat $x = -2$ odpada jako pierwiastek obcy: $\\sqrt{1} \\neq -1$).`
+      }
+    ];
+
+    let absState = { preset: 0, activeInterval: 0 };
+
+    function renderAbs() {
+      const p = absPresets[absState.preset];
+      const svg = document.getElementById('abs-svg');
+      const cards = document.getElementById('abs-intervals');
+      const sum = document.getElementById('abs-summary');
+
+      if (svg) {
+        const W = 680, y = 65;
+        const x1 = 225, x2 = 455;
+        const active = absState.activeInterval;
+        const zones = [
+          { sx: 30, ex: x1, idx: 0, lbl: `Przedział I` },
+          { sx: x1, ex: x2, idx: 1, lbl: `Przedział II` },
+          { sx: x2, ex: W - 30, idx: 2, lbl: `Przedział III` }
+        ];
+        const rects = zones.map(function (z) {
+          const isAct = z.idx === active;
+          const isValid = p.intervals[z.idx].valid;
+          const fill = isAct ? 'var(--brass-tint)' : (isValid ? 'var(--mint-tint)' : 'transparent');
+          return `<rect x="${z.sx}" y="25" width="${z.ex - z.sx}" height="62" fill="${fill}" stroke="${isAct ? 'var(--primary)' : 'var(--outline-variant)'}" stroke-width="${isAct ? '1.5' : '1'}" rx="3" style="cursor:pointer" onclick="selectAbsInterval(${z.idx})" />
+                  <text x="${(z.sx + z.ex) / 2}" y="46" fill="${isAct ? 'var(--primary)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="11" text-anchor="middle">${z.lbl}</text>`;
+        }).join('');
+
+        svg.innerHTML = `
+          ${rects}
+          <line x1="25" y1="${y}" x2="${W - 25}" y2="${y}" stroke="var(--outline)" stroke-width="1.5" />
+          <circle cx="${x1}" cy="${y}" r="6" fill="var(--primary)" />
+          <text x="${x1}" y="106" fill="var(--primary)" font-family="var(--font-label)" font-size="12" text-anchor="middle">${p.cuts[0]}</text>
+          <circle cx="${x2}" cy="${y}" r="6" fill="var(--primary)" />
+          <text x="${x2}" y="106" fill="var(--primary)" font-family="var(--font-label)" font-size="12" text-anchor="middle">${p.cuts[1]}</text>
+        `;
+      }
+
+      if (cards) {
+        cards.innerHTML = p.intervals.map(function (it, idx) {
+          const isAct = idx === absState.activeInterval;
+          const badgeCls = it.valid ? 'badge-mint' : 'badge-error';
+          return `<div class="step-item ${isAct ? 'current' : ''}" role="button" tabindex="0" style="cursor:pointer" onclick="selectAbsInterval(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAbsInterval(${idx});}">
+            <div class="step-meta"><span>$${it.range}$</span><span class="badge ${badgeCls}">${it.valid ? '✓' : '✗'}</span></div>
+            <div style="font-size: 0.92rem; color: var(--on-surface-variant);">${it.signs}</div>
+            <div>$$${it.eq}$$</div>
+            <div style="font-size: 0.92rem;">${it.check}</div>
+          </div>`;
+        }).join('');
+        renderMathIn(cards);
+      }
+
+      if (sum) {
+        setMathHTML(sum, `<span class="badge badge-brass">Wniosek końcowy</span> <span style="margin-left: var(--space-sm);">${p.summary}</span>`);
+      }
+    }
+
+    function selectAbsPreset(idx) {
+      absState.preset = idx;
+      absState.activeInterval = 0;
+      for (let i = 0; i < absPresets.length; i++) {
+        const b = document.getElementById('abs-preset-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderAbs();
+    }
+
+    function selectAbsInterval(idx) {
+      absState.activeInterval = idx;
+      renderAbs();
+    }
+
+    // ---------- Scroll Reveal Observer & Init ----------
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderDivision();
+      renderBezout();
+      renderHorner();
+      renderSym();
+      renderWezyk();
+      renderRational();
+      renderIrr();
+      renderAbs();
+      renderMathIn(document.body);
+      initScrollReveals();
+    });
+
+    window.addEventListener('load', function () {
+      renderMathIn(document.body);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Pochodne, Taylor i ekstrema — quiz kontrolny",
+  "topic": "pochodne-i-ekstrema",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Oblicz pierwszą pochodną funkcji $f(x) = e^{-x^2}$ stosując regułę łańcuchową (pochodną funkcji złożonej).",
+      "options": [
+        "$f'(x) = -2x e^{-x^2}$",
+        "$f'(x) = e^{-x^2}$",
+        "$f'(x) = -x e^{-x^2}$",
+        "$f'(x) = 2x e^{-x^2}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pochodna funkcji zewnętrznej $e^u$ wynosi $e^u$, natomiast pochodna wnętrza $u(x) = -x^2$ wynosi $-2x$, co po pomnożeniu daje $-2x e^{-x^2}$."
+    },
+    {
+      "id": "q2",
+      "prompt": "Korzystając z reguły de l'Hospitala, oblicz granicę $\\lim_{x \\to 0} \\frac{\\sin(5x)}{\\sin(7x)}$.",
+      "options": [
+        "$\\frac{5}{7}$",
+        "$\\frac{7}{5}$",
+        "$1$",
+        "$0$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Po zastosowaniu reguły de l'Hospitala otrzymujemy granicę ilorazu pochodnych $\\lim_{x \\to 0} \\frac{5\\cos(5x)}{7\\cos(7x)}$, co przy $x \\to 0$ daje $\\frac{5 \\cdot 1}{7 \\cdot 1} = \\frac{5}{7}$."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaki jest kluczowy warunek formalny pozwalający na zastosowanie reguły de l'Hospitala przy obliczaniu granicy $\\lim_{x \\to x_0} \\frac{f(x)}{g(x)}$?",
+      "options": [
+        "Wyrażenie musi stanowić symbol nieoznaczony typu $\\left[\\frac{0}{0}\\right]$ lub $\\left[\\frac{\\pm\\infty}{\\pm\\infty}\\right]$, a granica ilorazu pochodnych $\\lim_{x \\to x_0} \\frac{f'(x)}{g'(x)}$ musi istnieć.",
+        "Pochodną ułamka należy obliczać standardowym wzorem na pochodną ilorazu: $\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$.",
+        "Funkcja $g(x)$ musi być funkcją stałą w sąsiedztwie punktu $x_0$.",
+        "Granica funkcji w mianowniku musi wynosić zawsze $1$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Reguła de l'Hospitala wymaga wystąpienia odpowiedniego symbolu nieznaczonego oraz istnienia granicy ilorazu pochodnych licznika i mianownika."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jaką postać ma wielomian Maclaurina rzędu $n$ (wielomian Taylora w punkcie $x_0 = 0$) dla funkcji $f$ posiadającej ciągłe pochodne odpowiedniego rzędu?",
+      "options": [
+        "$T_n(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(0)}{k!} x^k$",
+        "$T_n(x) = \\sum_{k=0}^{n} f^{(k)}(0) x^k$",
+        "$T_n(x) = \\sum_{k=1}^{n} \\frac{f^{(k)}(0)}{k} x^k$",
+        "$T_n(x) = \\sum_{k=0}^{n} \\frac{f(0)}{k!} x^k$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Definicja wielomianu Maclaurina nakazuje sumowanie pochodnych $k$-tego rzędu w zerze dzielonych przez silnię $k!$ i pomnożonych przez potęgę $x^k$."
+    },
+    {
+      "id": "q5",
+      "prompt": "Dla funkcji $f(x) = (1+x)^\\alpha$, gdzie $\\alpha \\in \\mathbb{R}$, wyznacz wartość drugiej pochodnej w punkcie $x_0 = 0$, czyli $f''(0)$.",
+      "options": [
+        "$\\alpha(\\alpha - 1)$",
+        "$\\alpha^2$",
+        "$\\alpha(\\alpha + 1)$",
+        "$\\alpha - 1$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pierwsza pochodna to $f'(x) = \\alpha(1+x)^{\\alpha-1}$, a druga pochodna to $f''(x) = \\alpha(\\alpha-1)(1+x)^{\\alpha-2}$, co po podstawieniu $x=0$ daje $\\alpha(\\alpha-1)$."
+    },
+    {
+      "id": "q6",
+      "prompt": "Niech funkcja $f$ będzie różniczkowalna w punkcie $x_0$. Co stanowi warunek konieczny na to, aby funkcja $f$ miała w punkcie $x_0$ ekstremum lokalne?",
+      "options": [
+        "$f'(x_0) = 0$",
+        "$f''(x_0) > 0$",
+        "$f''(x_0) = 0$",
+        "$f'(x_0) > 0$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zgodnie z twierdzeniem Fermata, zerowanie się pierwszej pochodnej jest warunkiem koniecznym istnienia ekstremum dla funkcji różniczkowalnej."
+    },
+    {
+      "id": "q7",
+      "prompt": "Funkcja $f$ jest różniczkowalna w przedziale otwartym $(a, b)$. Jeżeli dla każdego $x \\in (a, b)$ spełniony jest warunek $f'(x) < 0$, to funkcja $f$ w tym przedziale jest:",
+      "options": [
+        "ściśle malejąca",
+        "ściśle rosnąca",
+        "stała",
+        "wypukła"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ujemny znak pierwszej pochodnej w całym przedziale otwartym świadczy o tym, że funkcja jest w nim ściśle malejąca."
+    },
+    {
+      "id": "q8",
+      "prompt": "Jeżeli pierwsza pochodna $f'$ ciągłej funkcji $f$ przy przejściu przez punkt stacjonarny $x_0$ zmienia znak z dodatniego ($+$) na ujemny ($-$), to funkcja $f$ osiąga w punkcie $x_0$:",
+      "options": [
+        "maksimum lokalne",
+        "minimum lokalne",
+        "punkt przegięcia bez ekstremum",
+        "asymptotę pionową"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zmiana znaku pochodnej z dodatniego na ujemny oznacza, że funkcja najpierw rośnie, a po przejściu przez punkt $x_0$ zaczyna maleć, co definiuje maksimum lokalne."
+    },
+    {
+      "id": "q9",
+      "prompt": "Załóżmy, że funkcja $f$ jest dwukrotnie różniczkowalna w przedziale $(a, b)$. Jaki warunek gwarantuje, że wykres funkcji $y = f(x)$ jest ściśle wypukły w tym przedziale?",
+      "options": [
+        "$f''(x) > 0$ dla każdego $x \\in (a, b)$",
+        "$f''(x) < 0$ dla każdego $x \\in (a, b)$",
+        "$f'(x) > 0$ dla każdego $x \\in (a, b)$",
+        "$f'(x) = 0$ dla każdego $x \\in (a, b)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dodatnia druga pochodna w przedziale oznacza, że styczne leżą pod wykresem funkcji, co definiuje wypukłość krzywej."
+    },
+    {
+      "id": "q10",
+      "prompt": "Punkt $P(x_0, f(x_0))$ jest punktem przegięcia wykresu funkcji dwukrotnie różniczkowalnej $f$. Co charakteryzuje zachowanie drugiej pochodnej $f''$ przy przejściu przez ten punkt?",
+      "options": [
+        "Druga pochodna zeruje się w punkcie $x_0$ ($f''(x_0) = 0$) i zmienia znak przy przejściu przez ten punkt.",
+        "Druga pochodna jest stale dodatnia w całym otoczeniu punktu $x_0$.",
+        "Pierwsza pochodna $f'(x_0)$ nie istnieje i nie można wyznaczyć stycznej.",
+        "Druga pochodna nie zmienia znaku przy przejściu przez punkt $x_0$."
+      ],
+      "correctIndex": 0,
+      "explanation": "W punkcie przegięcia następuje zmiana charakteru wykresu z wypukłego na wklęsły (lub odwrotnie), co wymaga zmiany znaku drugiej pochodnej."
+    },
+    {
+      "id": "q11",
+      "prompt": "Na mocy twierdzenia Lagrange'a o wartości średniej dla funkcji $f(x) = x^3$ w przedziale $[-2, 1]$ wyznacz punkt $c \\in (-2, 1)$, w którym styczna jest równoległa do siecznej przechodzącej przez punkty $A(-2, -8)$ i $B(1, 1)$.",
+      "options": [
+        "$c = -1$",
+        "$c = 1$",
+        "$c = 0$",
+        "$c = -\\frac{1}{2}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Współczynnik kierunkowy siecznej to $\\frac{f(1)-f(-2)}{1-(-2)} = \\frac{1 - (-8)}{3} = 3$. Równanie $f'(c) = 3c^2 = 3$ daje $c = 1$ lub $c = -1$, ale tylko $c = -1$ należy do wnętrza przedziału $(-2, 1)$."
+    },
+    {
+      "id": "q12",
+      "prompt": "Oblicz pierwszą pochodną funkcji $f(x) = \\ln(x^2 + 3)$.",
+      "options": [
+        "$f'(x) = \\frac{2x}{x^2 + 3}$",
+        "$f'(x) = \\frac{1}{x^2 + 3}$",
+        "$f'(x) = \\frac{x}{x^2 + 3}$",
+        "$f'(x) = \\frac{2x}{x}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zastosowanie wzoru na pochodną logarytmu naturalnego funkcji złożonej $(\\ln u)' = \\frac{u'}{u}$ dla $u = x^2 + 3$ daje $\\frac{2x}{x^2 + 3}$."
+    }
+  ]
+}

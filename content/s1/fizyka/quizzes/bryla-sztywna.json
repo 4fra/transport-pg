@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Bryła sztywna i ruch obrotowy — quiz kontrolny",
+  "topic": "bryla-sztywna",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jaka jest rola momentu bezwładności $I$ w dynamice bryły sztywnej oraz od jakich czynników zależy jego wartość względem wybranej osi obrotu?",
+      "options": [
+        "Jest miarą bezwładności bryły w ruchu obrotowym i zależy od całkowitej masy bryły oraz jej rozkładu względem osi obrotu.",
+        "Jest miarą siły dośrodkowej i zależy wyłącznie od prędkości kątowej oraz promienia bryły.",
+        "Opisuje całkowitą energię potencjalną bryły i zależy jedynie od położenia jej środka masy.",
+        "Jest wielkością stałą dla danej bryły, całkowicie niezależną od wyboru osi obrotu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Moment bezwładności pełni w ruchu obrotowym rolę analogiczną do masy w ruchu postępowym i opisuje, jak trudno wprawić ciało w ruch obrotowy lub je wyhamować, co bezpośrednio wiąże się z odległościami elementów masy od osi."
+    },
+    {
+      "id": "q2",
+      "prompt": "Zgodnie z twierdzeniem Steinera, jak wyznacza się moment bezwładności $I$ bryły sztywnej o masie $m$ względem osi równoległej do osi przechodzącej przez jej środek masy, znajdującej się w odległości $d$ od niej?",
+      "options": [
+        "$I = I_s + m d^2$, gdzie $I_s$ to moment bezwładności względem osi przechodzącej przez środek masy.",
+        "$I = I_s - m d^2$, ponieważ oddalenie od środka masy ułatwia obrót.",
+        "$I = I_s \\cdot d^2$, bez uwzględnienia masy bryły.",
+        "$I = \\frac{I_s}{m d^2}$, co wynika z proporcjonalności odwrotnej promienia i masy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Twierdzenie Steinera wskazuje, że przesunięcie osi obrotu o odległość $d$ względem osi przechodzącej przez środek masy zawsze zwiększa moment bezwładności o iloczyn masy bryły i kwadratu tej odległości."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jednorodna kula o momencie bezwładności $I_k = \\frac{2}{5} m R^2$ oraz pełny walec o momencie bezwładności $I_w = \\frac{1}{2} m R^2$ staczają się bez poślizgu z tej samej wysokości $h$ po identycznej równi pochyłej. Która z brył osiągnie większą prędkość liniową środka masy u podnóża równi?",
+      "options": [
+        "Kula, ponieważ ma mniejszy współczynnik w wzorze na moment bezwładności, dzięki czemu mniejsza część energii potencjalnej zamienia się w energię ruchu obrotowego.",
+        "Walec, ponieważ jego większy moment bezwładności nadaje mu większy pęd obrotowy.",
+        "Obie bryły osiągną dokładnie taką samą prędkość, ponieważ ich masy i promienie są jednakowe.",
+        "Walec, ponieważ brak poślizgu wymusza większe przyspieszenie kątowe brył o wyższym momencie bezwładności."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mniejszy moment bezwładności kuli oznacza mniejszy opór obrotowy, przez co większy ułamek początkowej energii potencjalnej przekształca się w energię kinetyczną ruchu postępowego."
+    },
+    {
+      "id": "q4",
+      "prompt": "Łyżwiarka wykonująca piruet na lodzie przyciąga ramiona blisko tułowia. Pomijając tarcie o lód i opór powietrza, jak zmieni się jej prędkość kątowa $\\omega$ oraz dlaczego?",
+      "options": [
+        "Prędkość kątowa wzrośnie, ponieważ zmniejszenie momentu bezwładności wymaga wzrostu prędkości kątowej dla zachowania stałego momentu pędu.",
+        "Prędkość kątowa zmaleje, ponieważ przyciągnięcie ramion wykonuje ujemną pracę nad ciałem.",
+        "Prędkość kątowa pozostanie bez zmian, gdyż zasada zachowania pędu odnosi się wyłącznie do ruchu liniowego.",
+        "Prędkość kątowa spadnie do zera wskutek przesunięcia środka masy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Brak zewnętrznych momentów sił oznacza zachowanie momentu pędu ($L = I \\omega = \\text{const}$); spadek $I$ powoduje proporcjonalny wzrost $\\omega$."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jakie warunki muszą być spełnione jednocześnie, aby dowolna bryła sztywna znajdowała się w stanie pełnej równowagi statycznej?",
+      "options": [
+        "Wypadkowa siła zewnętrzna musi być równa zero ($\\sum \\vec{F} = 0$) oraz wypadkowy moment sił zewnętrznych względem dowolnego punktu musi wynosić zero ($\\sum \\vec{M} = 0$).",
+        "Wystarczy zerowanie się samej wypadkowej siły zewnętrznej ($\\sum \\vec{F} = 0$), dokładnie tak jak w przypadku punktu materialnego.",
+        "Wypadkowy moment sił musi być większy od zera, aby zrównoważyć siłę ciężkości.",
+        "Energia kinetyczna bryły musi być równa jej energii potencjalnej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Równowaga statyczna bryły sztywnej wymaga zabezpieczenia zarówno przed ruchem postępowym (zerowanie sił), jak i przed ruchem obrotowym (zerowanie momentów sił)."
+    },
+    {
+      "id": "q6",
+      "prompt": "Wjaki sposób kąt $\\alpha$ między wektorem ramienia $\\vec{r}$ a wektorem przyłożonej siły $\\vec{F}$ wpływa na wartość wytworzonego momentu siły $M$ względem osi obrotu?",
+      "options": [
+        "Moment siły osiąga wartość maksymalną przy kącie $\\alpha = 90^\\circ$, ponieważ zależy od iloczynu $r F \\sin\\alpha$.",
+        "Moment siły jest najmniejszy przy $\\alpha = 90^\\circ$, gdyż siła jest wtedy prostopadła do ramienia.",
+        "Moment siły osiąga maksimum dla kąta $\\alpha = 0^\\circ$, gdy siła działa wzdłuż linii ramienia.",
+        "Wartość momentu siły jest stała i nie zależy od kąta przyłożenia siły."
+      ],
+      "correctIndex": 0,
+      "explanation": "Definicja wektorowa momentu siły $\\vec{M} = \\vec{r} \\times \\vec{F}$ prowadzi do zależności skalarnej z funkcja sinus, która przyjmuje wartość maksymalną rewną 1 dla kąta prostego."
+    },
+    {
+      "id": "q7",
+      "prompt": "Cienkościenna rura o masie $m$ i promieniu $R$ toczy się po poziomej powierzchni bez poślizgu z prędkością liniową środka masy $v$. Ile wynosi jej całkowita energia kinetyczna?",
+      "options": [
+        "$E_k = m v^2$",
+        "$E_k = \\frac{1}{2} m v^2$",
+        "$E_k = \\frac{3}{4} m v^2$",
+        "$E_k = \\frac{7}{10} m v^2$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla cienkościennej rury $I = m R^2$. Energia postępowa to $\\frac{1}{2} m v^2$, a obrotowa $\\frac{1}{2} I \\omega^2 = \\frac{1}{2} (m R^2) (v/R)^2 = \\frac{1}{2} m v^2$. Suma obydwu składników daje $m v^2$."
+    },
+    {
+      "id": "q8",
+      "prompt": "Koło o promieniu $R$ i momencie bezwładności $I$ obraca się początkowo z częstotliwością $n$ obrotów na sekundę. Do jego obwodu dociśnięto klocek hamulcowy stałą siłą nacisku $F$, powodując zatrzymanie koła po czasie $t_h$. Jaki jest wzór na współczynnik tarcia kinetycznego $\\mu$ między klockiem a kołem?",
+      "options": [
+        "\\mu = \\frac{2 \\pi n I}{F R t_h}",
+        "\\mu = \\frac{n I R}{2 \\pi F t_h^2}",
+        "\\mu = \\frac{2 \\pi F R t_h}{n I}",
+        "\\mu = \\frac{\\pi n I t_h}{F R^2}"
+      ],
+      "correctIndex": 0,
+      "explanation": "Początkowa prędkość kątowa to $\\omega_0 = 2\\pi n$. Opóźnienie kątowe wynosi $\\epsilon = \\frac{2\\pi n}{t_h}$. Z równania ruchu obrotowego $M = I \\epsilon \\implies (\\mu F) R = I \\frac{2\\pi n}{t_h}$, skąd wyznaczamy $\\mu = \\frac{2\\pi n I}{F R t_h}$."
+    },
+    {
+      "id": "q9",
+      "prompt": "Dlaczego pełny walec i cienkościenna rura o takiej samej masie $m$ i promieniu zewnętrznym $R$ posiadają różne momenty bezwładności względem swojej osi symetrii?",
+      "options": [
+        "W cienkościennej rurze cała masa znajduje się w maksymalnej odległości $R$ od osi obrotu, co daje większy moment bezwładności niż w walcu, gdzie część masy jest bliżej osi.",
+        "Pełny walec ma większy moment bezwładności, ponieważ zawiera więcej materiału wewnątrz swojej objętości.",
+        "Różnica wynika z odmiennych gęstości materiałów, ale ich momenty bezwładności wyliczone z masy są identyczne.",
+        "Rura ma mniejszy moment bezwładności ze względu na obecność pustej przestrzeni wewnątrz."
+      ],
+      "correctIndex": 0,
+      "explanation": "Moment bezwładności jest sumą $m_i r_i^2$; im większa część masy znajduje się dalej od osi obrotu, tym większa jest wartość całkowitego momentu bezwładności."
+    },
+    {
+      "id": "q10",
+      "prompt": "Koło zamachowe o momencie bezwładności $I$ wyhamowuje ze stałym momentem oporu $M_{\\text{op}}$. Jeżeli początkowa prędkość kątowa wynosiła $\\omega_0$, to po jakim czasie $t$ koło całkowicie się zatrzyma?",
+      "options": [
+        "t = \\frac{I \\omega_0}{M_{\\text{op}}}",
+        "t = \\frac{M_{\\text{op}} \\omega_0}{I}",
+        "t = \\frac{I \\omega_0^2}{2 M_{\\text{op}}}",
+        "t = \\frac{M_{\\text{op}}}{I \\omega_0}"
+      ],
+      "correctIndex": 0,
+      "explanation": "Z drugiej zasady dynamiki dla ruchu obrotowego $M_{\\text{op}} = I \\epsilon$. Przy stałym opóźnieniu $\\epsilon = \\frac{\\omega_0}{t}$, co po podstawieniu daje $t = \\frac{I \\omega_0}{M_{\\text{op}}}$."
+    }
+  ]
+}

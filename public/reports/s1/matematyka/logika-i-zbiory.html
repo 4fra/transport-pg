@@ -1,0 +1,3074 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Logika, zbiory i wartość bezwzględna — interaktywny przewodnik akademicki</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e0a958;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.45rem, 1.4rem + 3.8vw, 4.3rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.18rem, 1.04rem + 0.5vw, 1.42rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --sky-glow: radial-gradient(circle at 14% 85%, rgba(124, 196, 232, 0.05), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --context-tint: color-mix(in srgb, var(--data-context) 32%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; color: var(--on-surface); }
+    em { font-style: italic; }
+    ul, ol {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow), var(--sky-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.07;
+      margin-top: var(--space-sm);
+      max-width: 22ch;
+    }
+    .hero-title .focal-italic {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .hero-lede {
+      margin-top: var(--space-lg);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .toc-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .toc-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--primary);
+    }
+    .toc-num {
+      color: var(--primary);
+      margin-right: var(--space-sm);
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+    .narrative-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xl);
+    }
+
+    /* Side telemetry / index rail */
+    .side-rail {
+      position: relative;
+    }
+    .rail-sticky {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rail-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .rail-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .rail-link.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+    }
+    .rail-code {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+    .rail-divider {
+      height: 1px;
+      background: var(--outline-variant);
+    }
+    .rail-note {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chapter sections */
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chapter-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    .chapter-title .accent-word {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    /* Panels & observation wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Editorial grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Formal blocks: Definition / Theorem / Warning */
+    .def-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .thm-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .warn-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--data-4);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .box-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+    .def-box .box-tag { color: var(--tertiary); }
+    .thm-box .box-tag { color: var(--primary); }
+    .warn-box .box-tag { color: var(--data-4); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+    }
+    .badge-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-pos {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-err {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Buttons & Controls */
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      box-shadow: none;
+    }
+    .btn.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-sky.is-active {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+
+    /* Segmented mode switch inside labs */
+    .mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .mode-btn.is-active {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+
+    /* Inputs & Sliders */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .input-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    select.nocturne-select, input[type="number"].nocturne-input {
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    select.nocturne-select {
+      padding-right: var(--space-xl);
+      width: 100%;
+    }
+    input[type="range"].nocturne-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.nocturne-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.nocturne-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--tertiary);
+      text-align: center;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline-strong);
+      white-space: nowrap;
+    }
+    table.nocturne-table th.text-left,
+    table.nocturne-table td.text-left {
+      text-align: left;
+    }
+    table.nocturne-table td {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+    }
+    table.nocturne-table tr.is-highlighted td {
+      background: var(--brass-tint);
+      color: var(--on-surface);
+    }
+    table.nocturne-table tr.is-counterexample td {
+      background: var(--error-tint);
+    }
+    .val-1 { color: var(--positive); font-weight: 600; }
+    .val-0 { color: var(--error); font-weight: 600; }
+    .cell-hidden { color: var(--secondary); opacity: 0.35; }
+    .col-active-th {
+      background: var(--brass-tint);
+      color: var(--primary) !important;
+    }
+    .col-active-td {
+      background: var(--brass-tint);
+    }
+
+    /* Stepper timeline */
+    .step-progress {
+      display: flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .step-pip {
+      flex: 1;
+      height: 4px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .step-pip.is-done { background: var(--tertiary); }
+    .step-pip.is-current { background: var(--primary); }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .step-item.is-current {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .step-item.is-locked {
+      opacity: 0.35;
+    }
+    .step-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* SVG containers */
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      width: 100%;
+    }
+    .svg-well svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .venn-region {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .venn-region:hover {
+      opacity: 0.92;
+    }
+
+    /* Readouts & Formula wells */
+    .formula-display {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      overflow-x: auto;
+    }
+    .katex-display {
+      margin: var(--space-sm) 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+    }
+
+    /* Quiz cards */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    /* Collapsible secondary details */
+    details.nocturne-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.nocturne-details summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      list-style: none;
+    }
+    details.nocturne-details summary::-webkit-details-marker { display: none; }
+    details.nocturne-details[open] summary {
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-xl) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .doc-footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .side-rail {
+        display: none;
+      }
+      .split-grid, .split-grid-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .narrative-col {
+        gap: var(--space-2xl);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/matematyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Matematyka</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Logika, zbiory i wartość bezwzględna</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">PODRĘCZNIK AKADEMICKI · FUNDAMENTY MATEMATYKI</div>
+      <h1 class="hero-title">Język <span class="focal-italic">precyzji</span>: logika, zbiory i wartość bezwzględna</h1>
+      <div class="deck-brass">WIZUALIZACJE KROK PO KROKU · RACHUNEK ZDAŃ, KWANTYFIKATORY, TEORIA MNOGOŚCI, MODUŁ</div>
+      <p class="hero-lede">
+        Matematyka jest precyzyjnym językiem opisu zależności formalnych. Ten interaktywny przewodnik prowadzi od wartości logicznych pojedynczego zdania, przez kwantyfikatory i algebrę zbiorów, aż do systematycznych metod rozwiązywania równań i nierówności z wartością bezwzględną.
+      </p>
+      <nav class="toc-strip" aria-label="Spis rozdziałów">
+        <a class="toc-pill" href="#rozdzial-1"><span class="toc-num">01</span>Rachunek zdań</a>
+        <a class="toc-pill" href="#rozdzial-2"><span class="toc-num">02</span>Kwantyfikatory</a>
+        <a class="toc-pill" href="#rozdzial-3"><span class="toc-num">03</span>Teoria mnogości</a>
+        <a class="toc-pill" href="#rozdzial-4"><span class="toc-num">04</span>Wartość bezwzględna</a>
+        <a class="toc-pill" href="#rozdzial-5"><span class="toc-num">05</span>Zadania kontrolne</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <div class="narrative-col">
+
+      <!-- =========================================================
+           ROZDZIAŁ 1: PODSTAWY LOGIKI I RACHUNEK ZDAŃ
+           ========================================================= -->
+      <section class="chapter" id="rozdzial-1">
+        <div class="chapter-head">
+          <span class="coord-label">ROZDZIAŁ 01 · RACHUNEK ZDAŃ</span>
+          <h2 class="chapter-title">Zdania logiczne, spójniki i <span class="accent-word">tautologie</span></h2>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <p>
+              W logice matematycznej <strong>zdaniem</strong> nazywamy każde wyrażenie, któremu można jednoznacznie przyporządkować jedną z dwóch wartości logicznych: <em>fałsz</em> (oznaczany symbolem <span class="mono">0</span>) lub <em>prawdę</em> (oznaczaną symbolem <span class="mono">1</span>). Wyrażenia pozbawione wartości logicznej nie są zdaniami.
+            </p>
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="observation-well">
+                <div class="coord-label" style="margin-bottom: var(--space-xs);">ZDANIE PRAWDZIWE (1)</div>
+                <div class="mono">$1 < 2$</div>
+                <div style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Ma określoną wartość logiczną równą 1.</div>
+              </div>
+              <div class="observation-well">
+                <div class="coord-label" style="margin-bottom: var(--space-xs);">ZDANIE FAŁSZYWE (0)</div>
+                <div class="mono">$1 > 2$</div>
+                <div style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Ma określoną wartość logiczną równą 0.</div>
+              </div>
+              <div class="observation-well">
+                <div class="coord-label" style="color: var(--data-4); margin-bottom: var(--space-xs);">NIE JEST ZDANIEM</div>
+                <div class="mono">$10 - 8$</div>
+                <div style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Zapis liczbowy bez orzekania prawdy lub fałszu.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="def-box">
+            <span class="box-tag">SPÓJNIKI ZDANIOTWÓRCZE</span>
+            <p style="font-size: 0.95rem;">
+              Ze zdań prostych tworzymy zdania złożone za pomocą jednego spójnika jednoargumentowego oraz czterech spójników dwuargumentowych:
+            </p>
+            <ul style="font-size: 0.9375rem; margin-bottom: 0;">
+              <li>$\neg p$ — <strong>negacja</strong> („nieprawda, że $p$”),</li>
+              <li>$p \land q$ — <strong>koniunkcja</strong> („$p$ i $q$”),</li>
+              <li>$p \lor q$ — <strong>alternatywa</strong> („$p$ lub $q$”),</li>
+              <li>$p \Rightarrow q$ — <strong>implikacja</strong> („jeżeli $p$, to $q$”),</li>
+              <li>$p \Leftrightarrow q$ — <strong>równoważność</strong> („$p$ wtedy i tylko wtedy, gdy $q$”).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="thm-box">
+          <span class="box-tag">TWIERDZENIA RACHUNKU ZDAŃ (TAUTOLOGIE)</span>
+          <p style="font-size: 0.95rem;">
+            Gdy $p$ i $q$ traktujemy jako zmienne zdaniowe, otrzymujemy <strong>schemat zdania</strong> (formułę zdaniową). Schemat, który przy każdym możliwym wartościowaniu zmiennych przyjmuje wartość logiczną <span class="mono">1</span>, nazywamy <strong>tautologią</strong> lub prawem logicznym. Cztery fundamentalne prawa do prowadzenia dowodów to:
+          </p>
+          <div class="card-grid" style="margin-top: var(--space-sm);">
+            <div class="observation-well">
+              <div class="coord-label">1. PRAWO PODWÓJNEGO PRZECZENIA</div>
+              <div style="margin-top: var(--space-xs);">$$p \Leftrightarrow \neg(\neg p)$$</div>
+            </div>
+            <div class="observation-well">
+              <div class="coord-label">2. I PRAWO DE MORGANA</div>
+              <div style="margin-top: var(--space-xs);">$$\neg(p \land q) \Leftrightarrow (\neg p \lor \neg q)$$</div>
+            </div>
+            <div class="observation-well">
+              <div class="coord-label">3. II PRAWO DE MORGANA</div>
+              <div style="margin-top: var(--space-xs);">$$\neg(p \lor q) \Leftrightarrow (\neg p \land \neg q)$$</div>
+            </div>
+            <div class="observation-well">
+              <div class="coord-label">4. ZAPRZECZENIE IMPLIKACJI</div>
+              <div style="margin-top: var(--space-xs);">$$\neg(p \Rightarrow q) \Leftrightarrow (p \land \neg q)$$</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LAB 1 -->
+        <div class="panel" id="lab-logic">
+          <div class="panel-header">
+            <div>
+              <span class="coord-label">LABORATORIUM 01</span>
+              <h3 class="panel-title">Tablice prawdy i dowód tautologii krok po kroku</h3>
+            </div>
+            <div class="mode-switch" role="tablist" aria-label="Tryb laboratorium logicznego">
+              <button type="button" class="mode-btn is-active" id="logic-tab-ops" onclick="setLogicMode('ops')">Spójniki logiczne</button>
+              <button type="button" class="mode-btn" id="logic-tab-proof" onclick="setLogicMode('proof')">Dowód tautologii krok po kroku</button>
+            </div>
+          </div>
+
+          <!-- Mode A: Connectives Explorer -->
+          <div id="logic-panel-ops">
+            <div class="split-grid">
+              <div class="step-card">
+                <span class="coord-label">WARTOŚCIOWANIE ZMIENNYCH</span>
+                <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                  Wybierz wartości logiczne dla zdań prostych $p$ oraz $q$. Zwróć szczególną uwagę na implikację $p \Rightarrow q$: jest fałszywa wyłącznie wtedy, gdy z prawdy ($p=1$) wynika fałsz ($q=0$).
+                </p>
+                <div class="btn-row" style="margin-top: var(--space-xs);">
+                  <div class="control-group" style="flex: 1; min-width: 120px;">
+                    <span class="control-label">Zdanie $p$</span>
+                    <div class="btn-row">
+                      <button type="button" class="btn is-active" id="btn-p-1" onclick="setPQ('p', 1)" style="flex:1;">p = 1 (Prawda)</button>
+                      <button type="button" class="btn" id="btn-p-0" onclick="setPQ('p', 0)" style="flex:1;">p = 0 (Fałsz)</button>
+                    </div>
+                  </div>
+                  <div class="control-group" style="flex: 1; min-width: 120px;">
+                    <span class="control-label">Zdanie $q$</span>
+                    <div class="btn-row">
+                      <button type="button" class="btn is-active" id="btn-q-1" onclick="setPQ('q', 1)" style="flex:1;">q = 1 (Prawda)</button>
+                      <button type="button" class="btn" id="btn-q-0" onclick="setPQ('q', 0)" style="flex:1;">q = 0 (Fałsz)</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="observation-well" id="logic-ops-explain" style="margin-top: var(--space-sm); font-size: 0.92rem;"></div>
+              </div>
+
+              <div class="observation-well">
+                <div class="coord-label" style="margin-bottom: var(--space-sm);">PEŁNA TABLICA DEFINICYJNA SPÓJNIKÓW</div>
+                <div class="table-wrap">
+                  <table class="nocturne-table" id="logic-ops-table">
+                    <thead>
+                      <tr>
+                        <th>$p$</th>
+                        <th>$q$</th>
+                        <th>$\neg p$</th>
+                        <th>$p \land q$</th>
+                        <th>$p \lor q$</th>
+                        <th>$p \Rightarrow q$</th>
+                        <th>$p \Leftrightarrow q$</th>
+                      </tr>
+                    </thead>
+                    <tbody id="logic-ops-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode B: Step-by-step Tautology Prover -->
+          <div id="logic-panel-proof" style="display: none;">
+            <div class="split-grid">
+              <div>
+                <div class="control-group">
+                  <label class="control-label" for="tautology-select">Wybierz schemat zdania do weryfikacji</label>
+                  <select id="tautology-select" class="nocturne-select" onchange="selectTautology(this.value)">
+                    <option value="double_neg">1. Prawo podwójnego przeczenia: p ⇔ ¬(¬p)</option>
+                    <option value="demorgan_and">2. I prawo De Morgana: ¬(p ∧ q) ⇔ (¬p ∨ ¬q)</option>
+                    <option value="demorgan_or">3. II prawo De Morgana: ¬(p ∨ q) ⇔ (¬p ∧ ¬q)</option>
+                    <option value="neg_imp">4. Zaprzeczenie implikacji: ¬(p ⇒ q) ⇔ (p ∧ ¬q)</option>
+                    <option value="non_taut">5. Kontrprzykład (nie jest tautologią): (p ⇒ q) ⇔ (q ⇒ p)</option>
+                  </select>
+                </div>
+
+                <div class="step-progress" id="tautology-pips" style="margin-top: var(--space-md);"></div>
+
+                <div class="step-card">
+                  <div class="step-item-head">
+                    <span class="coord-label" id="tautology-step-label">KROK 1</span>
+                    <span class="badge badge-sky" id="tautology-verdict-badge">W TOKU</span>
+                  </div>
+                  <div id="tautology-step-text" style="font-size: 0.95rem;"></div>
+                </div>
+
+                <div class="btn-row" style="margin-top: var(--space-md);">
+                  <button type="button" class="btn" id="taut-prev" onclick="stepTautology(-1)">Poprzedni krok</button>
+                  <button type="button" class="btn btn-primary" id="taut-next" onclick="stepTautology(1)">Następny krok</button>
+                  <button type="button" class="btn" onclick="revealAllTautology()">Pokaż pełny dowód</button>
+                </div>
+              </div>
+
+              <div class="observation-well">
+                <div class="coord-label" style="margin-bottom: var(--space-sm);">TABLICA DOWODOWA (KOLUMNA PO KOLUMNIE)</div>
+                <div class="table-wrap">
+                  <table class="nocturne-table" id="tautology-table">
+                    <thead id="tautology-thead"></thead>
+                    <tbody id="tautology-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ROZDZIAŁ 2: FUNKCJE ZDANIOWE I KWANTYFIKATORY
+           ========================================================= -->
+      <section class="chapter" id="rozdzial-2">
+        <div class="chapter-head">
+          <span class="coord-label">ROZDZIAŁ 02 · RACHUNEK KWANTYFIKATORÓW</span>
+          <h2 class="chapter-title">Funkcje zdaniowe i <span class="accent-word">kwantyfikatory</span></h2>
+        </div>
+
+        <p>
+          <strong>Funkcją zdaniową</strong> zmiennej $x$ należącej do zbioru $D$ nazywamy wyrażenie zawierające zmienną $x$, które staje się zdaniem po podstawieniu w miejsce $x$ dowolnego elementu ze zbioru $D$. Zbiór $D$ nazywamy dziedziną tej funkcji (gdy nie jest wskazany jawnie, przyjmujemy najszerszy rozważany zbiór liczbowy, czyli $\mathbb{R}$). Przykładowo, zapis $x + 1 > 0$ nie ma jeszcze wartości logicznej — dla $x = 5$ daje zdanie prawdziwe ($6 > 0$), a dla $x = -10$ zdanie fałszywe ($-9 > 0$).
+        </p>
+
+        <div class="split-grid-equal">
+          <div class="def-box">
+            <span class="box-tag">KWANTYFIKATORY</span>
+            <p style="font-size: 0.95rem;">
+              Aby z funkcji zdaniowych utworzyć zdania o określonej wartości logicznej bez podstawiania jednej konkretnej liczby, wiążemy zmienne za pomocą kwantyfikatorów:
+            </p>
+            <ul style="font-size: 0.9375rem; margin-bottom: 0;">
+              <li>$\forall$ — <strong>kwantyfikator ogólny</strong> („dla każdego”),</li>
+              <li>$\exists$ — <strong>kwantyfikator szczegółowy</strong> („istnieje takie, że”).</li>
+            </ul>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-sm); margin-bottom: 0;">
+              Uwaga zapisowa: używamy konsekwentnie jednej pary symboli ($\forall, \exists$) w postaci $(\forall x \in D)\, F(x)$ — nie należy mieszać różnych konwencji zapisu.
+            </p>
+          </div>
+
+          <div class="thm-box">
+            <span class="box-tag">ZAPRZECZANIE KWANTYFIKATOROM</span>
+            <p style="font-size: 0.95rem;">
+              Z praw De Morgana wynikają mechaniczne reguły negacji zdań z kwantyfikatorami. Przechodząc przez kwantyfikator, negacja zmienia jego typ na przeciwny i przechodzi na funkcję zdaniową:
+            </p>
+            <div class="observation-well" style="margin-top: var(--space-sm);">
+              $$\neg(\forall x \in D)\,[F(x)] \iff (\exists x \in D)\,[\neg F(x)]$$
+              $$\neg(\exists x \in D)\,[F(x)] \iff (\forall x \in D)\,[\neg F(x)]$$
+            </div>
+          </div>
+        </div>
+
+        <details class="nocturne-details">
+          <summary>Dlaczego prawa De Morgana wymuszają zmianę kwantyfikatora?</summary>
+          <p style="font-size: 0.9375rem;">
+            Niech zbiór $D$ ma elementy $x_1, x_2, \dots, x_n$. Wówczas zdanie $(\forall x \in D)\,F(x)$ oznacza koniunkcję $F(x_1) \land F(x_2) \land \dots \land F(x_n)$. Jego zaprzeczeniem jest — zgodnie z I prawem De Morgana — alternatywa zaprzeczeń: $\neg F(x_1) \lor \neg F(x_2) \lor \dots \lor \neg F(x_n)$. Aby alternatywa była prawdziwa, wystarczy by choć jeden składnik był prawdziwy, czyli $(\exists x \in D)\,[\neg F(x)]$. Analogicznie negacja alternatywy prowadzi do koniunkcji zaprzeczeń.
+          </p>
+        </details>
+
+        <!-- INTERACTIVE LAB 2 -->
+        <div class="panel" id="lab-quant">
+          <div class="panel-header">
+            <div>
+              <span class="coord-label">LABORATORIUM 02</span>
+              <h3 class="panel-title">Maszyna negacji kwantyfikatorów i weryfikator kontrprzykładów</h3>
+            </div>
+            <span class="badge badge-brass" id="quant-truth-badge">FAŁSZ (0)</span>
+          </div>
+
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label class="control-label" for="quant-select">Wybierz zdanie kwantyfikowane (dziedzina $\mathbb{R}$)</label>
+            <select id="quant-select" class="nocturne-select" onchange="selectQuant(this.value)">
+              <option value="q1">1. (∀x ∈ ℝ) (x + 1 > 0) — pojedynczy kwantyfikator</option>
+              <option value="q2">2. (∃e ∈ ℝ)(∀x ∈ ℝ) (x + e = x) — istnienie elementu neutralnego</option>
+              <option value="q3">3. (∃x ∈ ℝ)(∀y ∈ ℝ) (x &lt; y) — kolejność kwantyfikatorów</option>
+              <option value="q4">4. (∀x ∈ ℝ)(∃y ∈ ℝ) (x &lt; y) — zamiana kolejności kwantyfikatorów</option>
+            </select>
+          </div>
+
+          <div class="split-grid">
+            <!-- Left: Step-by-step negation -->
+            <div>
+              <div class="step-progress" id="quant-pips"></div>
+              <div class="step-list" id="quant-steps-list"></div>
+              <div class="btn-row" style="margin-top: var(--space-md);">
+                <button type="button" class="btn" id="quant-prev" onclick="stepQuant(-1)">Poprzedni krok</button>
+                <button type="button" class="btn btn-primary" id="quant-next" onclick="stepQuant(1)">Następny krok negacji</button>
+                <button type="button" class="btn" onclick="revealAllQuant()">Rozwiń wszystkie kroki</button>
+              </div>
+            </div>
+
+            <!-- Right: Counterexample / Witness Sandbox -->
+            <div class="step-card">
+              <span class="coord-label">TESTER ŚWIADKA I KONTRPRZYKŁADU</span>
+              <div id="quant-proof-note" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></div>
+
+              <div class="control-group" style="margin-top: var(--space-sm);">
+                <label class="control-label" for="quant-var1-range">
+                  <span id="quant-var1-name">Zmienna $x$</span>
+                  <span class="control-val mono" id="quant-var1-val">0</span>
+                </label>
+                <input type="range" id="quant-var1-range" class="nocturne-range" min="-10" max="10" step="1" value="0" oninput="updateQuantTester()">
+              </div>
+
+              <div class="control-group" id="quant-var2-wrap">
+                <label class="control-label" for="quant-var2-range">
+                  <span id="quant-var2-name">Zmienna $y$</span>
+                  <span class="control-val mono" id="quant-var2-val">1</span>
+                </label>
+                <input type="range" id="quant-var2-range" class="nocturne-range" min="-10" max="10" step="1" value="1" oninput="updateQuantTester()">
+              </div>
+
+              <div class="observation-well" id="quant-eval-box" style="margin-top: var(--space-xs);"></div>
+
+              <div class="btn-row" style="margin-top: var(--space-xs);">
+                <button type="button" class="btn" onclick="loadQuantWitness()">Ustaw przykład kluczowy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ROZDZIAŁ 3: TEORIA MNOGOŚCI
+           ========================================================= -->
+      <section class="chapter" id="rozdzial-3">
+        <div class="chapter-head">
+          <span class="coord-label">ROZDZIAŁ 03 · TEORIA MNOGOŚCI</span>
+          <h2 class="chapter-title">Działania na zbiorach i <span class="accent-word">prawa De Morgana</span></h2>
+        </div>
+
+        <p>
+          Zbiory oznaczamy wielkimi literami ($A, B, X, Y$), a ich elementy małymi ($x, y$). Zapis $x \in X$ oznacza przynależność elementu do zbioru, $X \subset Y$ informuje, że każdy element zbioru $X$ należy do $Y$ (zawieranie zbiorów), zaś $\emptyset$ to zbiór pusty. Najważniejsze zbiory liczbowe tworzą łańcuch inkluzji: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$ oraz $\mathbb{IQ} \subset \mathbb{R}$, gdzie liczby naturalne w ujęciu porządkowym tworzą zbiór $\mathbb{N} = \{1, 2, 3, \dots\}$ (gdy potrzebujemy zera, zapisujemy $\mathbb{N} \cup \{0\}$).
+        </p>
+
+        <div class="card-grid">
+          <div class="def-box">
+            <span class="box-tag">SUMA ZBIORÓW</span>
+            <div style="margin-bottom: var(--space-xs);">$$A \cup B$$</div>
+            <p style="font-size: 0.92rem;">$x \in (A \cup B) \iff (x \in A \lor x \in B)$</p>
+          </div>
+          <div class="def-box">
+            <span class="box-tag">ILOCZYN (CZĘŚĆ WSPÓLNA)</span>
+            <div style="margin-bottom: var(--space-xs);">$$A \cap B$$</div>
+            <p style="font-size: 0.92rem;">$x \in (A \cap B) \iff (x \in A \land x \in B)$</p>
+          </div>
+          <div class="def-box">
+            <span class="box-tag">RÓŻNICA ZBIORÓW</span>
+            <div style="margin-bottom: var(--space-xs);">$$A \setminus B$$</div>
+            <p style="font-size: 0.92rem;">$x \in (A \setminus B) \iff (x \in A \land x \notin B)$</p>
+          </div>
+        </div>
+
+        <details class="nocturne-details">
+          <summary>Rozszerzony zbiór liczb rzeczywistych $\overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$ — reguły działań</summary>
+          <p style="font-size: 0.9375rem;">
+            Dołączając do $\mathbb{R}$ elementy $-\infty$ oraz $+\infty$, przyjmujemy dla każdego $x \in \mathbb{R}$ porządek $-\infty < x < +\infty$ oraz reguły: $x + \infty = \infty$, $x - \infty = -\infty$, $x / \infty = x / (-\infty) = 0$. Ponadto dla $x > 0$: $x \cdot \infty = \infty$, $x \cdot (-\infty) = -\infty$ oraz $x / 0^+ = \infty$; natomiast dla $x < 0$ znaki się odwracają ($x \cdot \infty = -\infty$, $x \cdot (-\infty) = \infty$).
+          </p>
+        </details>
+
+        <!-- INTERACTIVE LAB 3 -->
+        <div class="panel" id="lab-sets">
+          <div class="panel-header">
+            <div>
+              <span class="coord-label">LABORATORIUM 03</span>
+              <h3 class="panel-title">Diagramy Venna i wizualny dowód praw De Morgana</h3>
+            </div>
+            <div class="mode-switch" role="tablist" aria-label="Tryb laboratorium zbiorów">
+              <button type="button" class="mode-btn is-active" id="sets-tab-ops" onclick="setSetsMode('ops')">Działania na zbiorach</button>
+              <button type="button" class="mode-btn" id="sets-tab-demorgan" onclick="setSetsMode('demorgan')">Prawa De Morgana krok po kroku</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <!-- Left: SVG Venn -->
+            <div>
+              <div class="svg-well">
+                <svg id="venn-svg" viewBox="0 0 460 300" role="img" aria-label="Interaktywny diagram Venna dla zbiorów A i B w przestrzeni X">
+                  <defs>
+                    <clipPath id="clip-A"><circle cx="175" cy="150" r="88"/></clipPath>
+                    <clipPath id="clip-B"><circle cx="285" cy="150" r="88"/></clipPath>
+                    <pattern id="hatch-sky" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--tertiary)" stroke-width="2" stroke-opacity="0.55"/>
+                    </pattern>
+                    <pattern id="hatch-brass" width="10" height="10" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+                      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--primary)" stroke-width="2" stroke-opacity="0.55"/>
+                    </pattern>
+                  </defs>
+
+                  <!-- Universe X -->
+                  <rect x="14" y="14" width="432" height="272" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="28" y="36" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">X = {1, 2, 3, 4, 5, 6}</text>
+
+                  <!-- Region 4: Outside A U B -->
+                  <path id="reg-out" class="venn-region" onclick="clickVennRegion('out')"
+                    d="M14,14 H446 V286 H14 Z M175,62 A88,88 0 1,0 175,238 A88,88 0 1,0 175,62 Z M285,62 A88,88 0 1,0 285,238 A88,88 0 1,0 285,62 Z"
+                    fill-rule="evenodd" fill="transparent"/>
+
+                  <!-- Region 1: A \ B -->
+                  <path id="reg-aOnly" class="venn-region" onclick="clickVennRegion('aOnly')"
+                    d="M230,81.3 A88,88 0 1,0 230,218.7 A88,88 0 0,1 230,81.3 Z"
+                    fill="transparent"/>
+
+                  <!-- Region 2: A ∩ B -->
+                  <path id="reg-both" class="venn-region" onclick="clickVennRegion('both')"
+                    d="M230,81.3 A88,88 0 0,1 230,218.7 A88,88 0 0,1 230,81.3 Z"
+                    fill="transparent"/>
+
+                  <!-- Region 3: B \ A -->
+                  <path id="reg-bOnly" class="venn-region" onclick="clickVennRegion('bOnly')"
+                    d="M230,81.3 A88,88 0 1,1 230,218.7 A88,88 0 0,0 230,81.3 Z"
+                    fill="transparent"/>
+
+                  <!-- Hatch overlays for step 3 of De Morgan -->
+                  <g id="venn-overlay-group" pointer-events="none"></g>
+
+                  <!-- Circle outlines -->
+                  <circle cx="175" cy="150" r="88" fill="none" stroke="var(--data-1)" stroke-width="2" pointer-events="none"/>
+                  <circle cx="285" cy="150" r="88" fill="none" stroke="var(--data-2)" stroke-width="2" pointer-events="none"/>
+
+                  <!-- Set labels -->
+                  <text x="116" y="88" fill="var(--data-1)" font-family="EB Garamond, serif" font-size="22" font-weight="600" pointer-events="none">A</text>
+                  <text x="332" y="88" fill="var(--data-2)" font-family="EB Garamond, serif" font-size="22" font-weight="600" pointer-events="none">B</text>
+
+                  <!-- Sample elements -->
+                  <g font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" text-anchor="middle" pointer-events="none">
+                    <text x="132" y="140" fill="var(--on-surface)">1</text>
+                    <text x="148" y="176" fill="var(--on-surface)">2</text>
+                    <text x="230" y="155" fill="var(--on-surface)">3</text>
+                    <text x="312" y="140" fill="var(--on-surface)">4</text>
+                    <text x="326" y="176" fill="var(--on-surface)">5</text>
+                    <text x="408" y="264" fill="var(--on-surface-variant)">6</text>
+                  </g>
+                </svg>
+              </div>
+              <div style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Wskazówka: kliknij dowolny z czterech rozłącznych obszarów diagramu, aby odczytać jego warunek logiczny.
+              </div>
+            </div>
+
+            <!-- Right: Controls -->
+            <div>
+              <div id="sets-panel-ops">
+                <span class="coord-label">WYBIERZ DZIAŁANIE NA ZBIORACH</span>
+                <div class="btn-row" style="margin-top: var(--space-sm);">
+                  <button type="button" class="btn is-active" id="set-op-union" onclick="selectSetOp('union')">A ∪ B</button>
+                  <button type="button" class="btn" id="set-op-inter" onclick="selectSetOp('inter')">A ∩ B</button>
+                  <button type="button" class="btn" id="set-op-diffAB" onclick="selectSetOp('diffAB')">A \ B</button>
+                  <button type="button" class="btn" id="set-op-diffBA" onclick="selectSetOp('diffBA')">B \ A</button>
+                  <button type="button" class="btn" id="set-op-compA" onclick="selectSetOp('compA')">A′</button>
+                  <button type="button" class="btn" id="set-op-compUnion" onclick="selectSetOp('compUnion')">(A ∪ B)′</button>
+                  <button type="button" class="btn" id="set-op-compInter" onclick="selectSetOp('compInter')">(A ∩ B)′</button>
+                </div>
+
+                <div class="observation-well" id="sets-op-readout" style="margin-top: var(--space-md);"></div>
+              </div>
+
+              <div id="sets-panel-demorgan" style="display: none;">
+                <div class="btn-row" style="margin-bottom: var(--space-md);">
+                  <button type="button" class="btn is-active" id="dm-law-1" onclick="selectDeMorganLaw(1)">I prawo: (A ∪ B)′ = A′ ∩ B′</button>
+                  <button type="button" class="btn" id="dm-law-2" onclick="selectDeMorganLaw(2)">II prawo: (A ∩ B)′ = A′ ∪ B′</button>
+                </div>
+
+                <div class="step-progress" id="dm-pips"></div>
+                <div class="step-list" id="dm-steps-list"></div>
+
+                <div class="btn-row" style="margin-top: var(--space-md);">
+                  <button type="button" class="btn" id="dm-prev" onclick="stepDeMorgan(-1)">Poprzedni krok</button>
+                  <button type="button" class="btn btn-primary" id="dm-next" onclick="stepDeMorgan(1)">Następny krok</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ROZDZIAŁ 4: WARTOŚĆ BEZWZGLĘDNA
+           ========================================================= -->
+      <section class="chapter" id="rozdzial-4">
+        <div class="chapter-head">
+          <span class="coord-label">ROZDZIAŁ 04 · MODUŁ LICZBY RZECZYWISTEJ</span>
+          <h2 class="chapter-title">Wartość bezwzględna: <span class="accent-word">równania i nierówności</span></h2>
+        </div>
+
+        <div class="split-grid-equal">
+          <div class="def-box">
+            <span class="box-tag">DEFINICJA ANALITYCZNA I TOŻSAMOŚĆ $\sqrt{x^2}$</span>
+            <p style="font-size: 0.95rem;">
+              Wartością bezwzględną (modułem) liczby rzeczywistej $x$ nazywamy liczbę:
+            </p>
+            <div class="observation-well">
+              $$|x| = \begin{cases} x, & \text{dla } x \ge 0 \\ -x, & \text{dla } x < 0 \end{cases}$$
+            </div>
+            <p style="font-size: 0.92rem; margin-top: var(--space-sm); margin-bottom: 0;">
+              Bezpośrednio stąd wynika tożsamość $\sqrt{x^2} = |x|$. Przykładowo, rozwiązując równanie $\sqrt{(3x-2)^2} = 2 - 3x$, najpierw zamieniamy pierwiastek na $|3x - 2| = 2 - 3x$, co zachodzi dokładnie wtedy, gdy $3x - 2 \le 0$, czyli $x \le \frac{2}{3}$.
+            </p>
+          </div>
+
+          <div class="thm-box">
+            <span class="box-tag">TWIERDZENIA PODSTAWOWE ($a > 0$)</span>
+            <p style="font-size: 0.95rem;">
+              Geometrycznie $|y|$ to odległość liczby $y$ od zera na osi liczbowej. Dla dowolnego $a > 0$ zachodzą równoważności:
+            </p>
+            <ul style="font-size: 0.9375rem; margin-bottom: 0;">
+              <li>$|y| = a \iff (y = a \lor y = -a)$</li>
+              <li>$|y| < a \iff (-a < y < a)$</li>
+              <li>$|y| > a \iff (y < -a \lor y > a)$</li>
+            </ul>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-sm); margin-bottom: 0;">
+              Gdy $a = 0$: $|y| = 0 \iff y = 0$. Gdy $a < 0$: $|y| = a$ oraz $|y| < a$ są sprzeczne (brak rozwiązań), ponieważ wartość bezwzględna nigdy nie jest ujemna.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LAB 4A: Geometric Number Line Explorer -->
+        <div class="panel" id="lab-abs-geom">
+          <div class="panel-header">
+            <div>
+              <span class="coord-label">LABORATORIUM 04A · SENS GEOMETRYCZNY</span>
+              <h3 class="panel-title">Odległość $|x - x_0|$ na osi liczbowej</h3>
+            </div>
+            <span class="badge badge-brass mono" id="abs-geom-formula">|x - 1| &lt; 2</span>
+          </div>
+
+          <div class="split-grid">
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="control-group">
+                <label class="control-label" for="abs-rel-select">Relacja</label>
+                <select id="abs-rel-select" class="nocturne-select" onchange="updateAbsGeom()">
+                  <option value="lt">|x - x₀| &lt; a (odległość mniejsza niż a)</option>
+                  <option value="le">|x - x₀| ≤ a (odległość mniejsza lub równa a)</option>
+                  <option value="gt">|x - x₀| &gt; a (odległość większa niż a)</option>
+                  <option value="ge">|x - x₀| ≥ a (odległość większa lub równa a)</option>
+                  <option value="eq">|x - x₀| = a (odległość dokładnie równa a)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="abs-x0-range">
+                  <span>Środek $x_0$</span>
+                  <span class="control-val mono" id="abs-x0-val">1</span>
+                </label>
+                <input type="range" id="abs-x0-range" class="nocturne-range" min="-4" max="4" step="0.5" value="1" oninput="updateAbsGeom()">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="abs-a-range">
+                  <span>Promień $a$ (przetestuj także $a \le 0$)</span>
+                  <span class="control-val mono" id="abs-a-val">2</span>
+                </label>
+                <input type="range" id="abs-a-range" class="nocturne-range" min="-1" max="5" step="0.5" value="2" oninput="updateAbsGeom()">
+              </div>
+            </div>
+
+            <div>
+              <div class="svg-well">
+                <svg id="abs-geom-svg" viewBox="0 0 560 150" role="img" aria-label="Oś liczbowa ilustrująca zbiór rozwiązań nierówności z wartością bezwzględną"></svg>
+              </div>
+              <div class="observation-well" id="abs-geom-readout" style="margin-top: var(--space-md);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <span class="box-tag">ALGORYTM METODY PRZEDZIAŁÓW (GDY MODUŁÓW JEST WIĘCEJ NIŻ JEDEN)</span>
+          <p style="font-size: 0.94rem;">
+            Gdy w równaniu lub nierówności występuje więcej niż jedna wartość bezwzględna, nie da się bezpośrednio zastosować prostych twierdzeń z $a$. Postępujemy wówczas w pięciu uporządkowanych krokach: (1) wyznaczamy dziedzinę (mianowniki $\neq 0$), (2) znajdujemy miejsca zerowe wyrażeń pod modułami i ustawiamy je na osi liczbowej, (3) dzielimy oś na przedziały i badamy znak każdego wyrażenia, (4) opuszczamy moduły w każdym przedziale osobno i bierzemy część wspólną wyniku z rozpatrywanym przedziałem oraz dziedziną, (5) sumujemy rozwiązania z wszystkich przypadków.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE LAB 4B: Step-by-step Solver for 4 Canonical Problems -->
+        <div class="panel" id="lab-abs-solver">
+          <div class="panel-header">
+            <div>
+              <span class="coord-label">LABORATORIUM 04B · PRZEWODNIK KROK PO KROKU</span>
+              <h3 class="panel-title">Rozwiązywanie równań i nierówności z modułem</h3>
+            </div>
+            <span class="badge badge-sky mono" id="solver-step-counter">KROK 1 / 5</span>
+          </div>
+
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label class="control-label" for="solver-problem-select">Wybierz zadanie przykładowe</label>
+            <select id="solver-problem-select" class="nocturne-select" onchange="selectSolverProblem(this.value)">
+              <option value="p1">Zadanie 1 (Metoda przedziałów): |x − 3| + |x − 4| = 6</option>
+              <option value="p2">Zadanie 2 (Podstawienie t ≥ 0): |x − 3|² − 4|x − 3| − 12 = 0</option>
+              <option value="p3">Zadanie 3 (Nierówność wymierna z modułami): 1 / |x − 4| &lt; 1 / |x + 7|</option>
+              <option value="p4">Zadanie 4 (Moduł zagnieżdżony): ||2x − 1| − 1| ≤ 1</option>
+            </select>
+          </div>
+
+          <!-- Number line SVG for the active problem -->
+          <div class="svg-well" style="margin-bottom: var(--space-md);">
+            <svg id="solver-svg" viewBox="0 0 680 145" role="img" aria-label="Oś liczbowa dla wybranego kroku rozwiązania"></svg>
+          </div>
+
+          <div class="step-progress" id="solver-pips"></div>
+
+          <div class="split-grid">
+            <div class="step-list" id="solver-steps-list"></div>
+
+            <div class="step-card" id="solver-detail-panel">
+              <span class="coord-label">AKTUALNY KROK — OBLICZENIA I ZNAK</span>
+              <div class="formula-display" id="solver-active-formula"></div>
+              <div id="solver-sign-table-wrap"></div>
+              <div id="solver-active-note" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></div>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" class="btn" id="solver-prev" onclick="stepSolver(-1)">Poprzedni krok</button>
+                <button type="button" class="btn btn-primary" id="solver-next" onclick="stepSolver(1)">Następny krok</button>
+                <button type="button" class="btn" onclick="revealAllSolver()">Pokaż całe rozwiązanie</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ROZDZIAŁ 5: ZADANIA KONTROLNE I PUŁAPKI
+           ========================================================= -->
+      <section class="chapter" id="rozdzial-5">
+        <div class="chapter-head">
+          <span class="coord-label">ROZDZIAŁ 05 · WERYFIKACJA WIEDZY</span>
+          <h2 class="chapter-title">Typowe pułapki i <span class="accent-word">zadania kontrolne</span></h2>
+        </div>
+
+        <p>
+          Większość błędów w logice i rachunku modułów wynika nie z trudnych obliczeń, lecz z pośpiechu w jednym z pięciu miejsc: pominięcia dziedziny, błędnego zaprzeczenia implikacji, zapomnienia warunku nieujemności przy podstawieniu, pominięcia zmiany znaku przy mnożeniu przez liczbę ujemną lub nieuwzględnienia tożsamości $\sqrt{x^2} = |x|$. Sprawdź swoje intuicje w pięciu krótkich problemach poniżej.
+        </p>
+
+        <div class="panel" id="lab-quiz">
+          <div class="panel-header">
+            <div>
+              <span class="coord-label">DIAGNOSTYKA KROK PO KROKU</span>
+              <h3 class="panel-title">Sprawdź rozumowanie</h3>
+            </div>
+            <div class="btn-row">
+              <span class="badge badge-brass mono" id="quiz-score-badge">WYNIK: 0 / 5</span>
+              <button type="button" class="btn" onclick="resetQuiz()">Resetuj</button>
+            </div>
+          </div>
+
+          <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Side Sticky Index Rail -->
+    <aside class="side-rail" aria-label="Nawigacja boczna">
+      <div class="rail-sticky">
+        <div class="coord-label">INDEKS ROZDZIAŁÓW</div>
+        <nav class="rail-nav">
+          <a class="rail-link is-active" href="#rozdzial-1" data-section="rozdzial-1">
+            <span class="rail-code">01</span>
+            <span>Rachunek zdań i tautologie</span>
+          </a>
+          <a class="rail-link" href="#rozdzial-2" data-section="rozdzial-2">
+            <span class="rail-code">02</span>
+            <span>Kwantyfikatory i negacja</span>
+          </a>
+          <a class="rail-link" href="#rozdzial-3" data-section="rozdzial-3">
+            <span class="rail-code">03</span>
+            <span>Zbiory i prawa De Morgana</span>
+          </a>
+          <a class="rail-link" href="#rozdzial-4" data-section="rozdzial-4">
+            <span class="rail-code">04</span>
+            <span>Wartość bezwzględna</span>
+          </a>
+          <a class="rail-link" href="#rozdzial-5" data-section="rozdzial-5">
+            <span class="rail-code">05</span>
+            <span>Zadania kontrolne</span>
+          </a>
+        </nav>
+        <div class="rail-divider"></div>
+        <div class="rail-note">
+          Każde laboratorium pozwala przejść rozumowanie krok po kroku oraz przetestować własne wartości lub kontrprzykłady.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>Opracowanie dydaktyczne z podstaw logiki, teorii mnogości i wartości bezwzględnej.</div>
+      <div class="mono" style="color: var(--tertiary);">NOCTURNE · INTERAKTYWNY PODRĘCZNIK</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       HELPERS (KaTeX + DOM)
+       ============================================================ */
+    function renderMathIn(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (err) {
+        /* Fallback: keep raw text cleanly */
+      }
+    }
+
+    /* ============================================================
+       LAB 1: RACHUNEK ZDAŃ (SPÓJNIKI + TAUTOLOGIE KROK PO KROKU)
+       ============================================================ */
+    let logicState = { p: 1, q: 1, mode: 'ops', tautKey: 'double_neg', tautStep: 1 };
+
+    const TAUTOLOGIES = {
+      double_neg: {
+        title: `Prawo podwójnego przeczenia`,
+        vars: [`p`],
+        rows: [[1], [0]],
+        cols: [
+          { header: `$p$`, compute: function(r) { return r[0]; } },
+          { header: `$\\neg p$`, compute: function(r) { return r[0] ? 0 : 1; } },
+          { header: `$\\neg(\\neg p)$`, compute: function(r) { return r[0] ? 1 : 0; } },
+          { header: `$p \\Leftrightarrow \\neg(\\neg p)$`, compute: function(r) { return 1; }, final: true }
+        ],
+        steps: [
+          {
+            label: `KROK 1 · ZMIENNA ZDANIOWA`,
+            text: `Występuje tylko jedno zdanie $p$, więc rozważamy dokładnie dwie możliwości wartościowania: $p = 1$ oraz $p = 0$.`
+          },
+          {
+            label: `KROK 2 · PIERWSZA NEGACJA`,
+            text: `Wyznaczamy wartość $\\neg p$: negując prawdę otrzymujemy fałsz ($0$), a negując fałsz otrzymujemy prawdę ($1$).`
+          },
+          {
+            label: `KROK 3 · PODWÓJNA NEGACJA`,
+            text: `Ponownie nakładamy negację na kolumnę $\\neg p$. Wracamy do wyjściowych wartości $p$ (negacja jest inwolucją).`
+          },
+          {
+            label: `KROK 4 · OCENA RÓWNOWAŻNOŚCI`,
+            text: `Sprawdzamy równoważność $p \\Leftrightarrow \\neg(\\neg p)$. W obu wierszach po obu stronach stoją identyczne wartości logiczne, więc w ostatniej kolumnie uzyskujemy same jedynki. Schemat jest tautologią.`
+          }
+        ],
+        isTautology: true
+      },
+      demorgan_and: {
+        title: `I prawo De Morgana (zaprzeczenie koniunkcji)`,
+        vars: [`p`, `q`],
+        rows: [[1,1], [1,0], [0,1], [0,0]],
+        cols: [
+          { header: `$p$`, compute: function(r) { return r[0]; } },
+          { header: `$q$`, compute: function(r) { return r[1]; } },
+          { header: `$p \\land q$`, compute: function(r) { return (r[0] && r[1]) ? 1 : 0; } },
+          { header: `$\\neg(p \\land q)$`, compute: function(r) { return (r[0] && r[1]) ? 0 : 1; } },
+          { header: `$\\neg p \\lor \\neg q$`, compute: function(r) { return (!r[0] || !r[1]) ? 1 : 0; } },
+          { header: `Równoważność`, compute: function(r) {
+            var lhs = (r[0] && r[1]) ? 0 : 1;
+            var rhs = (!r[0] || !r[1]) ? 1 : 0;
+            return lhs === rhs ? 1 : 0;
+          }, final: true }
+        ],
+        steps: [
+          {
+            label: `KROK 1 · CZTERY WARTOŚCIOWANIA`,
+            text: `Dla dwóch zmiennych $p$ i $q$ wypisujemy wszystkie $2^2 = 4$ kombinacje wartości logicznych.`
+          },
+          {
+            label: `KROK 2 · KONIUNKCJA I JEJ NEGACJA`,
+            text: `Koniunkcja $p \\land q$ daje $1$ tylko w pierwszym wierszu, więc jej zaprzeczenie $\\neg(p \\land q)$ daje $0$ w pierwszym wierszu i $1$ w pozostałych trzech.`
+          },
+          {
+            label: `KROK 3 · ALTERNATYWA ZAPRZECZEŃ`,
+            text: `Obliczamy $\\neg p \\lor \\neg q$: jest fałszywa wyłącznie wtedy, gdy zarówno $\\neg p = 0$, jak i $\\neg q = 0$ (czyli dla $p = 1, q = 1$).`
+          },
+          {
+            label: `KROK 4 · PORÓWNANIE STRON`,
+            text: `Kolumny $\\neg(p \\land q)$ oraz $\\neg p \\lor \\neg q$ są identyczne w każdym z czterech wierszy — równoważność przyjmuje same wartości $1$. Jest to tautologia.`
+          }
+        ],
+        isTautology: true
+      },
+      demorgan_or: {
+        title: `II prawo De Morgana (zaprzeczenie alternatywy)`,
+        vars: [`p`, `q`],
+        rows: [[1,1], [1,0], [0,1], [0,0]],
+        cols: [
+          { header: `$p$`, compute: function(r) { return r[0]; } },
+          { header: `$q$`, compute: function(r) { return r[1]; } },
+          { header: `$p \\lor q$`, compute: function(r) { return (r[0] || r[1]) ? 1 : 0; } },
+          { header: `$\\neg(p \\lor q)$`, compute: function(r) { return (r[0] || r[1]) ? 0 : 1; } },
+          { header: `$\\neg p \\land \\neg q$`, compute: function(r) { return (!r[0] && !r[1]) ? 1 : 0; } },
+          { header: `Równoważność`, compute: function(r) {
+            var lhs = (r[0] || r[1]) ? 0 : 1;
+            var rhs = (!r[0] && !r[1]) ? 1 : 0;
+            return lhs === rhs ? 1 : 0;
+          }, final: true }
+        ],
+        steps: [
+          {
+            label: `KROK 1 · CZTERY WARTOŚCIOWANIA`,
+            text: `Wypisujemy wszystkie cztery pary wartości $(p, q)$.`
+          },
+          {
+            label: `KROK 2 · ALTERNATYWA I JEJ NEGACJA`,
+            text: `Alternatywa $p \\lor q$ jest fałszywa tylko dla $(0, 0)$, zatem jej negacja $\\neg(p \\lor q)$ przyjmuje $1$ wyłącznie w ostatnim wierszu.`
+          },
+          {
+            label: `KROK 3 · KONIUNKCJA ZAPRZECZEŃ`,
+            text: `Koniunkcja $\\neg p \\land \\neg q$ jest prawdziwa wtedy i tylko wtedy, gdy oba zaprzeczenia są prawdziwe, czyli dla $p = 0, q = 0$.`
+          },
+          {
+            label: `KROK 4 · WERYFIKACJA TAUTOLOGII`,
+            text: `Obie strony mają identyczne kolumny logiczne. W ostatniej kolumnie otrzymujemy same jedynki — prawo zostało udowodnione.`
+          }
+        ],
+        isTautology: true
+      },
+      neg_imp: {
+        title: `Zaprzeczenie implikacji`,
+        vars: [`p`, `q`],
+        rows: [[1,1], [1,0], [0,1], [0,0]],
+        cols: [
+          { header: `$p$`, compute: function(r) { return r[0]; } },
+          { header: `$q$`, compute: function(r) { return r[1]; } },
+          { header: `$p \\Rightarrow q$`, compute: function(r) { return (r[0] === 1 && r[1] === 0) ? 0 : 1; } },
+          { header: `$\\neg(p \\Rightarrow q)$`, compute: function(r) { return (r[0] === 1 && r[1] === 0) ? 1 : 0; } },
+          { header: `$p \\land \\neg q$`, compute: function(r) { return (r[0] === 1 && r[1] === 0) ? 1 : 0; } },
+          { header: `Równoważność`, compute: function(r) { return 1; }, final: true }
+        ],
+        steps: [
+          {
+            label: `KROK 1 · WARTOŚCIOWANIA`,
+            text: `Ustalamy cztery kombinacje zmiennych $p$ oraz $q$.`
+          },
+          {
+            label: `KROK 2 · IMPLIKACJA I ZAPRZECZENIE`,
+            text: `Implikacja $p \\Rightarrow q$ zawodzi tylko dla $p=1, q=0$. Zatem jej negacja $\\neg(p \\Rightarrow q)$ ma wartość $1$ wyłącznie w drugim wierszu.`
+          },
+          {
+            label: `KROK 3 · KONIUNKCJA $p \\land \\neg q$`,
+            text: `Wyrażenie $p \\land \\neg q$ jest prawdziwe wtedy, gdy $p=1$ i $\\neg q=1$ (czyli $q=0$) — dokładnie w tym samym drugim wierszu.`
+          },
+          {
+            label: `KROK 4 · WNIOSEK DOWODOWY`,
+            text: `Równoważność daje same jedynki. Dlatego aby obalić twierdzenie postaci „jeżeli $p$, to $q$”, wystarczy wskazać przypadek, w którym zachodzi $p$ oraz nie zachodzi $q$.`
+          }
+        ],
+        isTautology: true
+      },
+      non_taut: {
+        title: `Kontrprzykład: (p ⇒ q) ⇔ (q ⇒ p)`,
+        vars: [`p`, `q`],
+        rows: [[1,1], [1,0], [0,1], [0,0]],
+        cols: [
+          { header: `$p$`, compute: function(r) { return r[0]; } },
+          { header: `$q$`, compute: function(r) { return r[1]; } },
+          { header: `$p \\Rightarrow q$`, compute: function(r) { return (r[0] === 1 && r[1] === 0) ? 0 : 1; } },
+          { header: `$q \\Rightarrow p$`, compute: function(r) { return (r[1] === 1 && r[0] === 0) ? 0 : 1; } },
+          { header: `Równoważność`, compute: function(r) {
+            var lhs = (r[0] === 1 && r[1] === 0) ? 0 : 1;
+            var rhs = (r[1] === 1 && r[0] === 0) ? 0 : 1;
+            return lhs === rhs ? 1 : 0;
+          }, final: true }
+        ],
+        steps: [
+          {
+            label: `KROK 1 · WARTOŚCIOWANIA`,
+            text: `Sprawdzamy, czy implikację można bezkarnie odwrócić: $(p \\Rightarrow q) \\Leftrightarrow (q \\Rightarrow p)$.`
+          },
+          {
+            label: `KROK 2 · IMPLIKACJA PROSTA $p \\Rightarrow q$`,
+            text: `W wierszu $(1, 0)$ mamy wartość $0$, w pozostałych $1$.`
+          },
+          {
+            label: `KROK 3 · IMPLIKACJA ODWROTNA $q \\Rightarrow p$`,
+            text: `W implikacji odwrotnej poprzednikiem jest $q$. Tym razem $0$ pojawia się w trzecim wierszu dla $q=1, p=0$.`
+          },
+          {
+            label: `KROK 4 · BRAK TAUTOLOGII`,
+            text: `W wierszach drugim i trzecim wartości obu stron są różne — w ostatniej kolumnie pojawia się $0$. Wystarczy jedno $0$, aby schemat nie był tautologią!`
+          }
+        ],
+        isTautology: false
+      }
+    };
+
+    function setLogicMode(mode) {
+      logicState.mode = mode;
+      var opsBtn = document.getElementById('logic-tab-ops');
+      var proofBtn = document.getElementById('logic-tab-proof');
+      var opsPanel = document.getElementById('logic-panel-ops');
+      var proofPanel = document.getElementById('logic-panel-proof');
+      if (!opsBtn || !proofBtn || !opsPanel || !proofPanel) return;
+
+      opsBtn.classList.toggle('is-active', mode === 'ops');
+      proofBtn.classList.toggle('is-active', mode === 'proof');
+      opsPanel.style.display = mode === 'ops' ? 'block' : 'none';
+      proofPanel.style.display = mode === 'proof' ? 'block' : 'none';
+      if (mode === 'proof') renderTautology();
+    }
+
+    function setPQ(which, val) {
+      logicState[which] = val;
+      var b1 = document.getElementById('btn-' + which + '-1');
+      var b0 = document.getElementById('btn-' + which + '-0');
+      if (b1 && b0) {
+        b1.classList.toggle('is-active', val === 1);
+        b0.classList.toggle('is-active', val === 0);
+      }
+      renderLogicOps();
+    }
+
+    function renderLogicOps() {
+      var tbody = document.getElementById('logic-ops-tbody');
+      var explain = document.getElementById('logic-ops-explain');
+      if (!tbody || !explain) return;
+
+      var pairs = [[1,1], [1,0], [0,1], [0,0]];
+      var html = ``;
+      for (var i = 0; i < pairs.length; i++) {
+        var p = pairs[i][0];
+        var q = pairs[i][1];
+        var negP = p ? 0 : 1;
+        var andV = (p && q) ? 1 : 0;
+        var orV = (p || q) ? 1 : 0;
+        var impV = (p === 1 && q === 0) ? 0 : 1;
+        var iffV = (p === q) ? 1 : 0;
+        var active = (p === logicState.p && q === logicState.q);
+        html += `<tr class="${active ? 'is-highlighted' : ''}">
+          <td class="val-${p}">${p}</td>
+          <td class="val-${q}">${q}</td>
+          <td class="val-${negP}">${negP}</td>
+          <td class="val-${andV}">${andV}</td>
+          <td class="val-${orV}">${orV}</td>
+          <td class="val-${impV}">${impV}</td>
+          <td class="val-${iffV}">${iffV}</td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+
+      var cp = logicState.p;
+      var cq = logicState.q;
+      var cImp = (cp === 1 && cq === 0) ? 0 : 1;
+      var msg = ``;
+      if (cp === 1 && cq === 0) {
+        msg = `Dla $p = 1$ i $q = 0$: koniunkcja jest fałszywa ($0$), alternatywa prawdziwa ($1$), a implikacja $p \\Rightarrow q$ przyjmuje jedyny raz wartość <strong>$0$</strong>, ponieważ z prawdy nie powinien wynikać fałsz.`;
+      } else if (cp === 0 && cq === 1) {
+        msg = `Dla $p = 0$ i $q = 1$: implikacja $0 \\Rightarrow 1$ jest <strong>prawdziwa ($1$)</strong>, ponieważ fałszywy poprzednik nie prowadzi do sprzeczności. Równoważność daje $0$, bo wartości są różne.`;
+      } else if (cp === 1 && cq === 1) {
+        msg = `Dla $p = 1$ i $q = 1$: wszystkie spójniki dwuargumentowe przyjmują wartość $1$, natomiast negacja $\\neg p$ daje $0$.`;
+      } else {
+        msg = `Dla $p = 0$ i $q = 0$: koniunkcja i alternatywa są fałszywe ($0$), ale zarówno implikacja $0 \\Rightarrow 0$, jak i równoważność $0 \\Leftrightarrow 0$ są <strong>prawdziwe ($1$)</strong>.`;
+      }
+      explain.innerHTML = msg;
+      renderMathIn(explain);
+    }
+
+    function selectTautology(key) {
+      logicState.tautKey = key;
+      logicState.tautStep = 1;
+      renderTautology();
+    }
+
+    function stepTautology(delta) {
+      var item = TAUTOLOGIES[logicState.tautKey];
+      if (!item) return;
+      var next = logicState.tautStep + delta;
+      if (next < 1) next = 1;
+      if (next > item.steps.length) next = item.steps.length;
+      logicState.tautStep = next;
+      renderTautology();
+    }
+
+    function revealAllTautology() {
+      var item = TAUTOLOGIES[logicState.tautKey];
+      if (!item) return;
+      logicState.tautStep = item.steps.length;
+      renderTautology();
+    }
+
+    function renderTautology() {
+      var item = TAUTOLOGIES[logicState.tautKey];
+      if (!item) return;
+      var step = logicState.tautStep;
+      var totalSteps = item.steps.length;
+
+      var pipsEl = document.getElementById('tautology-pips');
+      var labelEl = document.getElementById('tautology-step-label');
+      var textEl = document.getElementById('tautology-step-text');
+      var badgeEl = document.getElementById('tautology-verdict-badge');
+      var theadEl = document.getElementById('tautology-thead');
+      var tbodyEl = document.getElementById('tautology-tbody');
+      var prevBtn = document.getElementById('taut-prev');
+      var nextBtn = document.getElementById('taut-next');
+
+      if (!pipsEl || !labelEl || !textEl || !badgeEl || !theadEl || !tbodyEl) return;
+
+      var pipsHtml = ``;
+      for (var s = 1; s <= totalSteps; s++) {
+        var cls = s < step ? 'is-done' : (s === step ? 'is-current' : '');
+        pipsHtml += `<div class="step-pip ${cls}"></div>`;
+      }
+      pipsEl.innerHTML = pipsHtml;
+
+      var curStepObj = item.steps[step - 1];
+      labelEl.textContent = curStepObj.label;
+      textEl.innerHTML = curStepObj.text;
+      renderMathIn(textEl);
+
+      if (step < totalSteps) {
+        badgeEl.className = 'badge badge-sky';
+        badgeEl.textContent = `KROK ${step} / ${totalSteps}`;
+      } else if (item.isTautology) {
+        badgeEl.className = 'badge badge-pos';
+        badgeEl.textContent = `TAUTOLOGIA (SAME 1)`;
+      } else {
+        badgeEl.className = 'badge badge-err';
+        badgeEl.textContent = `NIE JEST TAUTOLOGIĄ`;
+      }
+
+      if (prevBtn) prevBtn.disabled = (step <= 1);
+      if (nextBtn) nextBtn.disabled = (step >= totalSteps);
+
+      // Map step -> how many columns revealed
+      var varsCount = item.vars.length;
+      var revealedCols;
+      if (step === 1) revealedCols = varsCount;
+      else if (step === totalSteps) revealedCols = item.cols.length;
+      else {
+        revealedCols = Math.min(item.cols.length - 1, varsCount + (step - 1));
+        if (item.cols.length === 4 && step === 2) revealedCols = 2;
+        if (item.cols.length === 4 && step === 3) revealedCols = 3;
+        if (item.cols.length === 6 && step === 2) revealedCols = 4;
+        if (item.cols.length === 6 && step === 3) revealedCols = 5;
+        if (item.cols.length === 5 && step === 2) revealedCols = 3;
+        if (item.cols.length === 5 && step === 3) revealedCols = 4;
+      }
+
+      var thHtml = `<tr>`;
+      for (var c = 0; c < item.cols.length; c++) {
+        var isActiveCol = (c === revealedCols - 1) || (step === 1 && c < varsCount);
+        thHtml += `<th class="${isActiveCol ? 'col-active-th' : ''}">${item.cols[c].header}</th>`;
+      }
+      thHtml += `</tr>`;
+      theadEl.innerHTML = thHtml;
+
+      var tbHtml = ``;
+      for (var r = 0; r < item.rows.length; r++) {
+        var row = item.rows[r];
+        var finalVal = item.cols[item.cols.length - 1].compute(row);
+        var isCounter = (step === totalSteps && !item.isTautology && finalVal === 0);
+        tbHtml += `<tr class="${isCounter ? 'is-counterexample' : ''}">`;
+        for (var c2 = 0; c2 < item.cols.length; c2++) {
+          var isVisible = c2 < revealedCols;
+          var val = item.cols[c2].compute(row);
+          var isActiveCell = (c2 === revealedCols - 1);
+          if (isVisible) {
+            tbHtml += `<td class="val-${val} ${isActiveCell ? 'col-active-td' : ''}">${val}</td>`;
+          } else {
+            tbHtml += `<td class="cell-hidden">·</td>`;
+          }
+        }
+        tbHtml += `</tr>`;
+      }
+      tbodyEl.innerHTML = tbHtml;
+      renderMathIn(theadEl);
+    }
+
+    /* ============================================================
+       LAB 2: KWANTYFIKATORY KROK PO KROKU
+       ============================================================ */
+    let quantState = { key: 'q1', step: 1 };
+
+    const QUANT_PROBLEMS = {
+      q1: {
+        truth: false,
+        badge: `FAŁSZ (0)`,
+        proofNote: `Zdanie orzeka, że dla każdego $x \\in \\mathbb{R}$ zachodzi $x + 1 > 0$. Aby je obalić, wystarczy wskazać jeden kontrprzykład (np. $x = -10$).`,
+        vars: [{ label: `Zmienna $x$`, witness: -10 }],
+        steps: [
+          { title: `Zdanie wyjściowe $\\Phi$`, tex: `$$(\\forall x \\in \\mathbb{R})\\,(x + 1 > 0)$$` },
+          { title: `Krok 1 · Nałożenie negacji`, tex: `$$\\neg\\big[(\\forall x \\in \\mathbb{R})\\,(x + 1 > 0)\\big]$$` },
+          { title: `Krok 2 · Zmiana kwantyfikatora ($\\forall \\mapsto \\exists$)`, tex: `$$(\\exists x \\in \\mathbb{R})\\,\\neg(x + 1 > 0)$$` },
+          { title: `Krok 3 · Zaprzeczenie nierówności`, tex: `$$(\\exists x \\in \\mathbb{R})\\,(x + 1 \\le 0)$$` }
+        ],
+        evalFn: function(v1) {
+          var ok = (v1 + 1) > 0;
+          return {
+            expr: `${v1} + 1 > 0 \\iff ${v1 + 1} > 0`,
+            ok: ok,
+            comment: ok
+              ? `Dla $x = ${v1}$ nierówność jest prawdziwa, co nie dowodzi jeszcze zdania ogólnego $\\forall x$. Spróbuj przesunąć $x$ na liczby ujemne.`
+              : `Kontrprzykład znaleziony! Dla $x = ${v1}$ otrzymujemy ${v1 + 1} > 0$ (fałsz). Zatem zaprzeczenie $(\\exists x)\\,(x+1 \\le 0)$ jest prawdziwe, a zdanie wyjściowe fałszywe.`
+          };
+        }
+      },
+      q2: {
+        truth: true,
+        badge: `PRAWDA (1)`,
+        proofNote: `Zdanie stwierdza istnienie elementu neutralnego dodawania w $\\mathbb{R}$ (czyli $e = 0$). Zaprzeczenie jest fałszywe, bo dla $e = 0$ nie znajdziemy $x$ spełniającego $x + 0 \\neq x$.`,
+        vars: [{ label: `Kandydat $e$`, witness: 0 }, { label: `Dowolny $x$`, witness: 5 }],
+        steps: [
+          { title: `Zdanie wyjściowe $\\Phi$`, tex: `$$(\\exists e \\in \\mathbb{R})(\\forall x \\in \\mathbb{R})\\,(x + e = x)$$` },
+          { title: `Krok 1 · Nałożenie negacji`, tex: `$$\\neg\\big[(\\exists e \\in \\mathbb{R})(\\forall x \\in \\mathbb{R})\\,(x + e = x)\\big]$$` },
+          { title: `Krok 2 · Przejście przez oba kwantyfikatory`, tex: `$$(\\forall e \\in \\mathbb{R})(\\exists x \\in \\mathbb{R})\\,\\neg(x + e = x)$$` },
+          { title: `Krok 3 · Zaprzeczenie równości`, tex: `$$(\\forall e \\in \\mathbb{R})(\\exists x \\in \\mathbb{R})\\,(x + e \\neq x)$$` }
+        ],
+        evalFn: function(e, x) {
+          var ok = (x + e) === x;
+          return {
+            expr: `${x} + (${e}) = ${x} \\iff ${x + e} = ${x}`,
+            ok: ok,
+            comment: (e === 0)
+              ? `Dla świadka $e = 0$ równość zachodzi dla każdego $x$ — zdanie $\\Phi$ jest prawdziwe.`
+              : `Dla $e = ${e}$ równość nie zachodzi, lecz to nie obala zdania egzystencjalnego $\\exists e$: wystarczy wybrać $e = 0$.`
+          };
+        }
+      },
+      q3: {
+        truth: false,
+        badge: `FAŁSZ (0)`,
+        proofNote: `Dowód nie wprost: przypuśćmy, że istnieje liczba $x$ mniejsza od każdego $y \\in \\mathbb{R}$. Biorąc $y = x - 1$, mamy $x < x - 1$, co jest sprzecznością.`,
+        vars: [{ label: `Kandydat $x$`, witness: -5 }, { label: `Testowany $y$`, witness: -6 }],
+        steps: [
+          { title: `Zdanie wyjściowe $\\Phi$`, tex: `$$(\\exists x \\in \\mathbb{R})(\\forall y \\in \\mathbb{R})\\,(x < y)$$` },
+          { title: `Krok 1 · Nałożenie negacji`, tex: `$$\\neg\\big[(\\exists x \\in \\mathbb{R})(\\forall y \\in \\mathbb{R})\\,(x < y)\\big]$$` },
+          { title: `Krok 2 · Zamiana $\\exists\\forall \\mapsto \\forall\\exists$`, tex: `$$(\\forall x \\in \\mathbb{R})(\\exists y \\in \\mathbb{R})\\,\\neg(x < y)$$` },
+          { title: `Krok 3 · Zaprzeczenie relacji mniejszości`, tex: `$$(\\forall x \\in \\mathbb{R})(\\exists y \\in \\mathbb{R})\\,(x \\ge y)$$` }
+        ],
+        evalFn: function(x, y) {
+          var ok = x < y;
+          return {
+            expr: `${x} < ${y}`,
+            ok: ok,
+            comment: ok
+              ? `Tutaj $x < y$, ale dla dowolnego $x$ wystarczy wziąć $y = x - 1$ (np. $y = ${x - 1}$), aby obalić nierówność.`
+              : `Sprzeczność osiągnięta: dla $x = ${x}$ i $y = ${y}$ nierówność $x < y$ jest fałszywa ($${x} \\ge ${y}$). Zatem żaden $x$ nie jest najmniejszy w $\\mathbb{R}$.`
+          };
+        }
+      },
+      q4: {
+        truth: true,
+        badge: `PRAWDA (1)`,
+        proofNote: `Po odwróceniu kolejności kwantyfikatorów $y$ może zależeć od $x$: dla dowolnego $x$ wystarczy wskazać $y = x + 1$, wówczas $x < x + 1$ jest zawsze prawdą.`,
+        vars: [{ label: `Dowolny $x$`, witness: 4 }, { label: `Świadek $y$`, witness: 5 }],
+        steps: [
+          { title: `Zdanie wyjściowe $\\Phi$`, tex: `$$(\\forall x \\in \\mathbb{R})(\\exists y \\in \\mathbb{R})\\,(x < y)$$` },
+          { title: `Krok 1 · Nałożenie negacji`, tex: `$$\\neg\\big[(\\forall x \\in \\mathbb{R})(\\exists y \\in \\mathbb{R})\\,(x < y)\\big]$$` },
+          { title: `Krok 2 · Zamiana $\\forall\\exists \\mapsto \\exists\\forall$`, tex: `$$(\\exists x \\in \\mathbb{R})(\\forall y \\in \\mathbb{R})\\,\\neg(x < y)$$` },
+          { title: `Krok 3 · Zaprzeczenie relacji`, tex: `$$(\\exists x \\in \\mathbb{R})(\\forall y \\in \\mathbb{R})\\,(x \\ge y)$$` }
+        ],
+        evalFn: function(x, y) {
+          var ok = x < y;
+          return {
+            expr: `${x} < ${y}`,
+            ok: ok,
+            comment: ok
+              ? `Dla $x = ${x}$ znaleziono $y = ${y}$ spełniające $x < y$ (zawsze można wybrać $y = x + 1$). Zdanie $\\Phi$ jest prawdziwe.`
+              : `Dla tego konkretnego $y$ warunek $x < y$ nie zachodzi, ale wystarczy zwiększyć $y$ powyżej $x$ (np. $y = ${Math.min(10, x + 1)}$).`
+          };
+        }
+      }
+    };
+
+    function selectQuant(key) {
+      quantState.key = key;
+      quantState.step = 1;
+      var q = QUANT_PROBLEMS[key];
+      if (!q) return;
+
+      var r1 = document.getElementById('quant-var1-range');
+      var r2 = document.getElementById('quant-var2-range');
+      var w2 = document.getElementById('quant-var2-wrap');
+      if (r1) r1.value = 0;
+      if (r2 && w2) {
+        if (q.vars.length > 1) {
+          w2.style.display = 'flex';
+          r2.value = 1;
+        } else {
+          w2.style.display = 'none';
+        }
+      }
+      renderQuant();
+    }
+
+    function stepQuant(delta) {
+      var q = QUANT_PROBLEMS[quantState.key];
+      if (!q) return;
+      var next = quantState.step + delta;
+      if (next < 1) next = 1;
+      if (next > q.steps.length) next = q.steps.length;
+      quantState.step = next;
+      renderQuant();
+    }
+
+    function revealAllQuant() {
+      var q = QUANT_PROBLEMS[quantState.key];
+      if (!q) return;
+      quantState.step = q.steps.length;
+      renderQuant();
+    }
+
+    function loadQuantWitness() {
+      var q = QUANT_PROBLEMS[quantState.key];
+      if (!q) return;
+      var r1 = document.getElementById('quant-var1-range');
+      var r2 = document.getElementById('quant-var2-range');
+      if (r1) r1.value = q.vars[0].witness;
+      if (r2 && q.vars.length > 1) r2.value = q.vars[1].witness;
+      updateQuantTester();
+    }
+
+    function renderQuant() {
+      var q = QUANT_PROBLEMS[quantState.key];
+      if (!q) return;
+
+      var badgeEl = document.getElementById('quant-truth-badge');
+      var pipsEl = document.getElementById('quant-pips');
+      var listEl = document.getElementById('quant-steps-list');
+      var noteEl = document.getElementById('quant-proof-note');
+      var v1Name = document.getElementById('quant-var1-name');
+      var v2Name = document.getElementById('quant-var2-name');
+      var prevBtn = document.getElementById('quant-prev');
+      var nextBtn = document.getElementById('quant-next');
+
+      if (badgeEl) {
+        badgeEl.className = q.truth ? 'badge badge-pos' : 'badge badge-err';
+        badgeEl.textContent = q.badge;
+      }
+      if (pipsEl) {
+        var ph = ``;
+        for (var i = 1; i <= q.steps.length; i++) {
+          ph += `<div class="step-pip ${i < quantState.step ? 'is-done' : (i === quantState.step ? 'is-current' : '')}"></div>`;
+        }
+        pipsEl.innerHTML = ph;
+      }
+      if (listEl) {
+        var lh = ``;
+        for (var s = 0; s < q.steps.length; s++) {
+          var isVisible = s < quantState.step;
+          var isCurr = s === quantState.step - 1;
+          lh += `<div class="step-item ${isCurr ? 'is-current' : (isVisible ? '' : 'is-locked')}">
+            <div class="step-item-head">
+              <span class="coord-label">${q.steps[s].title}</span>
+              <span class="mono" style="font-size: 0.75rem; color: var(--on-surface-variant);">${isVisible ? 'ODKRYTE' : 'OCZEKUJE'}</span>
+            </div>
+            <div>${isVisible ? q.steps[s].tex : '<span style="color: var(--on-surface-variant); font-size: 0.875rem;">Przejdź do kolejnego kroku, aby odsłonić przekształcenie…</span>'}</div>
+          </div>`;
+        }
+        listEl.innerHTML = lh;
+        renderMathIn(listEl);
+      }
+      if (noteEl) {
+        noteEl.innerHTML = q.proofNote;
+        renderMathIn(noteEl);
+      }
+      if (v1Name) {
+        v1Name.innerHTML = q.vars[0].label;
+        renderMathIn(v1Name);
+      }
+      if (v2Name && q.vars.length > 1) {
+        v2Name.innerHTML = q.vars[1].label;
+        renderMathIn(v2Name);
+      }
+      if (prevBtn) prevBtn.disabled = (quantState.step <= 1);
+      if (nextBtn) nextBtn.disabled = (quantState.step >= q.steps.length);
+
+      updateQuantTester();
+    }
+
+    function updateQuantTester() {
+      var q = QUANT_PROBLEMS[quantState.key];
+      if (!q) return;
+      var r1 = document.getElementById('quant-var1-range');
+      var r2 = document.getElementById('quant-var2-range');
+      var v1El = document.getElementById('quant-var1-val');
+      var v2El = document.getElementById('quant-var2-val');
+      var box = document.getElementById('quant-eval-box');
+      if (!r1 || !v1El || !box) return;
+
+      var val1 = parseInt(r1.value, 10);
+      v1El.textContent = String(val1);
+      var val2 = r2 ? parseInt(r2.value, 10) : 0;
+      if (v2El) v2El.textContent = String(val2);
+
+      var res = q.evalFn(val1, val2);
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="mono">$${res.expr}$</span>
+          <span class="badge ${res.ok ? 'badge-pos' : 'badge-err'}">${res.ok ? 'SPEŁNIONE (1)' : 'NIESPEŁNIONE (0)'}</span>
+        </div>
+        <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${res.comment}</div>
+      `;
+      renderMathIn(box);
+    }
+
+    /* ============================================================
+       LAB 3: TEORIA MNOGOŚCI (VENN + PRAWA DE MORGANA)
+       ============================================================ */
+    let setsState = { mode: 'ops', op: 'union', dmLaw: 1, dmStep: 1 };
+
+    const SET_OPS = {
+      union: {
+        title: `Suma zbiorów: $A \\cup B$`,
+        logic: `$x \\in A \\lor x \\in B$`,
+        elements: `{1, 2, 3, 4, 5}`,
+        regions: { aOnly: true, both: true, bOnly: true, out: false },
+        desc: `Należą wszystkie elementy znajdujące się w zbiorze $A$, w zbiorze $B$ lub w obu jednocześnie.`
+      },
+      inter: {
+        title: `Iloczyn (część wspólna): $A \\cap B$`,
+        logic: `$x \\in A \\land x \\in B$`,
+        elements: `{3}`,
+        regions: { aOnly: false, both: true, bOnly: false, out: false },
+        desc: `Należą wyłącznie elementy wspólne obu zbiorów — tutaj element $3$.`
+      },
+      diffAB: {
+        title: `Różnica zbiorów: $A \\setminus B$`,
+        logic: `$x \\in A \\land x \\notin B$`,
+        elements: `{1, 2}`,
+        regions: { aOnly: true, both: false, bOnly: false, out: false },
+        desc: `Elementy, które należą do $A$, ale nie należą do $B$.`
+      },
+      diffBA: {
+        title: `Różnica zbiorów: $B \\setminus A$`,
+        logic: `$x \\in B \\land x \\notin A$`,
+        elements: `{4, 5}`,
+        regions: { aOnly: false, both: false, bOnly: true, out: false },
+        desc: `Elementy, które należą do $B$, ale nie należą do $A$.`
+      },
+      compA: {
+        title: `Dopełnienie zbioru $A$: $A'$`,
+        logic: `$x \\in X \\land x \\notin A$`,
+        elements: `{4, 5, 6}`,
+        regions: { aOnly: false, both: false, bOnly: true, out: true },
+        desc: `Wszystkie elementy przestrzeni $X$, które leżą poza zbiorem $A$.`
+      },
+      compUnion: {
+        title: `Dopełnienie sumy: $(A \\cup B)'$`,
+        logic: `$\\neg(x \\in A \\lor x \\in B) \\iff (x \\notin A \\land x \\notin B)$`,
+        elements: `{6}`,
+        regions: { aOnly: false, both: false, bOnly: false, out: true },
+        desc: `Z I prawa De Morgana jest to dokładnie część wspólna dopełnień $A' \\cap B'$.`
+      },
+      compInter: {
+        title: `Dopełnienie iloczynu: $(A \\cap B)'$`,
+        logic: `$\\neg(x \\in A \\land x \\in B) \\iff (x \\notin A \\lor x \\notin B)$`,
+        elements: `{1, 2, 4, 5, 6}`,
+        regions: { aOnly: true, both: false, bOnly: true, out: true },
+        desc: `Z II prawa De Morgana jest to dokładnie suma dopełnień $A' \\cup B'$.`
+      }
+    };
+
+    const VENN_REGION_INFO = {
+      aOnly: { name: `Tylko $A$ ($A \\setminus B$)`, logic: `$x \\in A \\land x \\notin B$`, els: `{1, 2}` },
+      both:  { name: `Część wspólna ($A \\cap B$)`, logic: `$x \\in A \\land x \\in B$`, els: `{3}` },
+      bOnly: { name: `Tylko $B$ ($B \\setminus A$)`, logic: `$x \\notin A \\land x \\in B$`, els: `{4, 5}` },
+      out:   { name: `Poza $A \\cup B$ ($(A \\cup B)'$)`, logic: `$x \\notin A \\land x \\notin B$`, els: `{6}` }
+    };
+
+    const DEMORGAN_LAWS = {
+      1: {
+        steps: [
+          {
+            title: `Krok 1 · Suma $A \\cup B$`,
+            desc: `Zaznaczamy sumę zbiorów $A \\cup B = \\{1, 2, 3, 4, 5\\}$.`,
+            regions: { aOnly: true, both: true, bOnly: true, out: false },
+            hatch: null
+          },
+          {
+            title: `Krok 2 · Lewa strona: $(A \\cup B)'$`,
+            desc: `Bierzemy dopełnienie sumy w przestrzeni $X$. Zostaje wyłącznie obszar zewnętrzny: $(A \\cup B)' = \\{6\\}$.`,
+            regions: { aOnly: false, both: false, bOnly: false, out: true },
+            hatch: null
+          },
+          {
+            title: `Krok 3 · Wyznaczenie osobno $A'$ oraz $B'$`,
+            desc: `Kreskowaniem mosiężnym oznaczamy $A' = \\{4, 5, 6\\}$, a błękitnym $B' = \\{1, 2, 6\\}$. Zauważmy, gdzie oba kreskowania się przecinają.`,
+            regions: { aOnly: false, both: false, bOnly: false, out: false },
+            hatch: 'both'
+          },
+          {
+            title: `Krok 4 · Prawa strona: $A' \\cap B'$`,
+            desc: `Część wspólna $A' \\cap B'$ to dokładnie obszar poza oboma kołami: $\\{6\\}$. Jest identyczny z Krokiem 2 — $(A \\cup B)' = A' \\cap B'$.`,
+            regions: { aOnly: false, both: false, bOnly: false, out: true },
+            hatch: null
+          }
+        ]
+      },
+      2: {
+        steps: [
+          {
+            title: `Krok 1 · Iloczyn $A \\cap B$`,
+            desc: `Zaznaczamy część wspólną $A \\cap B = \\{3\\}$.`,
+            regions: { aOnly: false, both: true, bOnly: false, out: false },
+            hatch: null
+          },
+          {
+            title: `Krok 2 · Lewa strona: $(A \\cap B)'$`,
+            desc: `Dopełnieniem części wspólnej jest cały obszar poza soczewką środkową: $(A \\cap B)' = \\{1, 2, 4, 5, 6\\}$.`,
+            regions: { aOnly: true, both: false, bOnly: true, out: true },
+            hatch: null
+          },
+          {
+            title: `Krok 3 · Nałożenie $A'$ oraz $B'$`,
+            desc: `Kreskujemy $A' = \\{4, 5, 6\\}$ oraz $B' = \\{1, 2, 6\\}$. Teraz bierzemy sumę obszarów pokrytych choć jednym kreskowaniem.`,
+            regions: { aOnly: false, both: false, bOnly: false, out: false },
+            hatch: 'both'
+          },
+          {
+            title: `Krok 4 · Prawa strona: $A' \\cup B'$`,
+            desc: `Suma $A' \\cup B'$ omija wyłącznie część wspólną $A \\cap B$, dając $\\{1, 2, 4, 5, 6\\}$. Identycznie jak w Kroku 2 — $(A \\cap B)' = A' \\cup B'$.`,
+            regions: { aOnly: true, both: false, bOnly: true, out: true },
+            hatch: null
+          }
+        ]
+      }
+    };
+
+    function setSetsMode(mode) {
+      setsState.mode = mode;
+      var b1 = document.getElementById('sets-tab-ops');
+      var b2 = document.getElementById('sets-tab-demorgan');
+      var p1 = document.getElementById('sets-panel-ops');
+      var p2 = document.getElementById('sets-panel-demorgan');
+      if (!b1 || !b2 || !p1 || !p2) return;
+      b1.classList.toggle('is-active', mode === 'ops');
+      b2.classList.toggle('is-active', mode === 'demorgan');
+      p1.style.display = mode === 'ops' ? 'block' : 'none';
+      p2.style.display = mode === 'demorgan' ? 'block' : 'none';
+      if (mode === 'ops') renderSetOp();
+      else renderDeMorgan();
+    }
+
+    function applyVennRegions(regions, hatchMode) {
+      var keys = ['aOnly', 'both', 'bOnly', 'out'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var path = document.getElementById('reg-' + k);
+        if (!path) continue;
+        if (regions[k]) {
+          path.setAttribute('fill', 'var(--brass-tint)');
+          path.setAttribute('stroke', 'var(--primary)');
+          path.setAttribute('stroke-width', '1');
+        } else {
+          path.setAttribute('fill', 'transparent');
+          path.setAttribute('stroke', 'none');
+        }
+      }
+      var ov = document.getElementById('venn-overlay-group');
+      if (!ov) return;
+      if (hatchMode === 'both') {
+        ov.innerHTML = `
+          <path d="M14,14 H446 V286 H14 Z M175,62 A88,88 0 1,0 175,238 A88,88 0 1,0 175,62 Z" fill-rule="evenodd" fill="url(#hatch-brass)"/>
+          <path d="M14,14 H446 V286 H14 Z M285,62 A88,88 0 1,0 285,238 A88,88 0 1,0 285,62 Z" fill-rule="evenodd" fill="url(#hatch-sky)"/>
+        `;
+      } else {
+        ov.innerHTML = ``;
+      }
+    }
+
+    function selectSetOp(opKey) {
+      setsState.op = opKey;
+      var btns = ['union', 'inter', 'diffAB', 'diffBA', 'compA', 'compUnion', 'compInter'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById('set-op-' + btns[i]);
+        if (b) b.classList.toggle('is-active', btns[i] === opKey);
+      }
+      renderSetOp();
+    }
+
+    function renderSetOp() {
+      var data = SET_OPS[setsState.op];
+      if (!data) return;
+      applyVennRegions(data.regions, null);
+      var out = document.getElementById('sets-op-readout');
+      if (!out) return;
+      out.innerHTML = `
+        <div class="coord-label" style="margin-bottom: var(--space-xs);">DEFINICJA LOGICZNA I WYNIK</div>
+        <div style="font-size: 1.05rem; margin-bottom: var(--space-xs);"><strong>${data.title}</strong> $= ${data.elements}$</div>
+        <div style="margin-bottom: var(--space-xs);">Warunek: ${data.logic}</div>
+        <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${data.desc}</div>
+      `;
+      renderMathIn(out);
+    }
+
+    function clickVennRegion(regKey) {
+      var info = VENN_REGION_INFO[regKey];
+      if (!info) return;
+      var single = { aOnly: false, both: false, bOnly: false, out: false };
+      single[regKey] = true;
+      applyVennRegions(single, null);
+      if (setsState.mode !== 'ops') setSetsMode('ops');
+      var out = document.getElementById('sets-op-readout');
+      if (!out) return;
+      out.innerHTML = `
+        <div class="coord-label" style="margin-bottom: var(--space-xs);">WYBRANY OBSZAR ELEMENTARNY</div>
+        <div style="font-size: 1.05rem; margin-bottom: var(--space-xs);"><strong>${info.name}</strong> $= ${info.els}$</div>
+        <div>Koniunkcja przynależności: ${info.logic}</div>
+      `;
+      renderMathIn(out);
+    }
+
+    function selectDeMorganLaw(num) {
+      setsState.dmLaw = num;
+      setsState.dmStep = 1;
+      var b1 = document.getElementById('dm-law-1');
+      var b2 = document.getElementById('dm-law-2');
+      if (b1 && b2) {
+        b1.classList.toggle('is-active', num === 1);
+        b2.classList.toggle('is-active', num === 2);
+      }
+      renderDeMorgan();
+    }
+
+    function stepDeMorgan(delta) {
+      var law = DEMORGAN_LAWS[setsState.dmLaw];
+      if (!law) return;
+      var next = setsState.dmStep + delta;
+      if (next < 1) next = 1;
+      if (next > law.steps.length) next = law.steps.length;
+      setsState.dmStep = next;
+      renderDeMorgan();
+    }
+
+    function renderDeMorgan() {
+      var law = DEMORGAN_LAWS[setsState.dmLaw];
+      if (!law) return;
+      var cur = law.steps[setsState.dmStep - 1];
+      applyVennRegions(cur.regions, cur.hatch);
+
+      var pipsEl = document.getElementById('dm-pips');
+      var listEl = document.getElementById('dm-steps-list');
+      var prevBtn = document.getElementById('dm-prev');
+      var nextBtn = document.getElementById('dm-next');
+
+      if (pipsEl) {
+        var ph = ``;
+        for (var i = 1; i <= law.steps.length; i++) {
+          ph += `<div class="step-pip ${i < setsState.dmStep ? 'is-done' : (i === setsState.dmStep ? 'is-current' : '')}"></div>`;
+        }
+        pipsEl.innerHTML = ph;
+      }
+      if (listEl) {
+        var lh = ``;
+        for (var s = 0; s < law.steps.length; s++) {
+          var vis = s < setsState.dmStep;
+          var curr = s === setsState.dmStep - 1;
+          lh += `<div class="step-item ${curr ? 'is-current' : (vis ? '' : 'is-locked')}">
+            <div class="step-item-head">
+              <span class="coord-label">${law.steps[s].title}</span>
+            </div>
+            <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${vis ? law.steps[s].desc : 'Kliknij „Następny krok”, aby odsłonić…'}</div>
+          </div>`;
+        }
+        listEl.innerHTML = lh;
+        renderMathIn(listEl);
+      }
+      if (prevBtn) prevBtn.disabled = (setsState.dmStep <= 1);
+      if (nextBtn) nextBtn.disabled = (setsState.dmStep >= law.steps.length);
+    }
+
+    /* ============================================================
+       LAB 4A: GEOMETRYCZNY EKSPLORATOR MODUŁU |x - x0|
+       ============================================================ */
+    function fmtNum(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
+    function updateAbsGeom() {
+      var relEl = document.getElementById('abs-rel-select');
+      var x0El = document.getElementById('abs-x0-range');
+      var aEl = document.getElementById('abs-a-range');
+      var x0Val = document.getElementById('abs-x0-val');
+      var aVal = document.getElementById('abs-a-val');
+      var badge = document.getElementById('abs-geom-formula');
+      var svg = document.getElementById('abs-geom-svg');
+      var readout = document.getElementById('abs-geom-readout');
+      if (!relEl || !x0El || !aEl || !svg || !readout) return;
+
+      var rel = relEl.value;
+      var x0 = parseFloat(x0El.value);
+      var a = parseFloat(aEl.value);
+      if (x0Val) x0Val.textContent = fmtNum(x0);
+      if (aVal) aVal.textContent = fmtNum(a);
+
+      var symMap = { lt: '<', le: '≤', gt: '>', ge: '≥', eq: '=' };
+      var innerExpr = x0 === 0 ? 'x' : (x0 > 0 ? `x - ${fmtNum(x0)}` : `x + ${fmtNum(-x0)}`);
+      if (badge) badge.textContent = `|${innerExpr}| ${symMap[rel]} ${fmtNum(a)}`;
+
+      // Axis mapping [-8, 8] -> [40, 520]
+      function mapX(val) {
+        var clamped = Math.max(-8.5, Math.min(8.5, val));
+        return 40 + ((clamped + 8) / 16) * 480;
+      }
+
+      var left = x0 - a;
+      var right = x0 + a;
+      var svgHtml = `
+        <line x1="25" y1="82" x2="535" y2="82" stroke="var(--outline)" stroke-width="1.5"/>
+        <polygon points="535,77 546,82 535,87" fill="var(--outline)"/>
+        <text x="540" y="68" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="12">x</text>
+      `;
+
+      // Ticks -8..8
+      for (var t = -8; t <= 8; t += 2) {
+        var tx = mapX(t);
+        svgHtml += `<line x1="${tx}" y1="77" x2="${tx}" y2="87" stroke="var(--outline)" stroke-width="1"/>`;
+        svgHtml += `<text x="${tx}" y="105" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">${t}</text>`;
+      }
+
+      // Highlight center x0
+      var cx0 = mapX(x0);
+      svgHtml += `<line x1="${cx0}" y1="44" x2="${cx0}" y2="82" stroke="var(--tertiary)" stroke-dasharray="3 3" stroke-width="1.2"/>`;
+      svgHtml += `<text x="${cx0}" y="36" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">x₀=${fmtNum(x0)}</text>`;
+
+      var solText = ``;
+      var algSteps = ``;
+
+      if (a < 0) {
+        if (rel === 'gt' || rel === 'ge') {
+          svgHtml += `<line x1="30" y1="82" x2="530" y2="82" stroke="var(--positive)" stroke-width="5"/>`;
+          solText = `$x \\in \\mathbb{R}$`;
+          algSteps = `Moduł jest zawsze nieujemny ($|${innerExpr}| \\ge 0$), więc jest automatycznie większy od liczby ujemnej $${fmtNum(a)}$ dla każdego $x \\in \\mathbb{R}$.`;
+        } else {
+          solText = `$x \\in \\emptyset$ (brak rozwiązań)`;
+          algSteps = `Wartość bezwzględna nie może być ujemna, więc warunek $|${innerExpr}| ${symMap[rel] === '≤' ? '\\le' : (symMap[rel] === '<' ? '<' : '=')} ${fmtNum(a)}$ jest sprzeczny.`;
+        }
+      } else if (a === 0) {
+        if (rel === 'lt') {
+          solText = `$x \\in \\emptyset$`;
+          algSteps = `Moduł nigdy nie jest ostro mniejszy od zera.`;
+        } else if (rel === 'le' || rel === 'eq') {
+          svgHtml += `<circle cx="${cx0}" cy="82" r="6" fill="var(--primary)"/>`;
+          solText = `$x = ${fmtNum(x0)}$`;
+          algSteps = `$|${innerExpr}| = 0 \\iff ${innerExpr} = 0 \\iff x = ${fmtNum(x0)}$.`;
+        } else if (rel === 'ge') {
+          svgHtml += `<line x1="30" y1="82" x2="530" y2="82" stroke="var(--positive)" stroke-width="5"/>`;
+          solText = `$x \\in \\mathbb{R}$`;
+          algSteps = `Warunek $|${innerExpr}| \\ge 0$ spełnia każda liczba rzeczywista.`;
+        } else {
+          svgHtml += `<line x1="30" y1="82" x2="${cx0}" y2="82" stroke="var(--primary)" stroke-width="5"/>`;
+          svgHtml += `<line x1="${cx0}" y1="82" x2="530" y2="82" stroke="var(--primary)" stroke-width="5"/>`;
+          svgHtml += `<circle cx="${cx0}" cy="82" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>`;
+          solText = `$x \\in \\mathbb{R} \\setminus \\{${fmtNum(x0)}\\}$`;
+          algSteps = `$|${innerExpr}| > 0$ zachodzi wszędzie poza punktem $x = ${fmtNum(x0)}$.`;
+        }
+      } else {
+        // a > 0
+        var lx = mapX(left);
+        var rx = mapX(right);
+        var closed = (rel === 'le' || rel === 'ge' || rel === 'eq');
+
+        // Distance brackets
+        svgHtml += `<line x1="${lx}" y1="54" x2="${rx}" y2="54" stroke="var(--data-context)" stroke-width="1.2"/>`;
+        svgHtml += `<text x="${(lx + cx0) / 2}" y="49" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">a=${fmtNum(a)}</text>`;
+        svgHtml += `<text x="${(rx + cx0) / 2}" y="49" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">a=${fmtNum(a)}</text>`;
+
+        if (rel === 'lt' || rel === 'le') {
+          svgHtml += `<line x1="${lx}" y1="82" x2="${rx}" y2="82" stroke="var(--primary)" stroke-width="5"/>`;
+          solText = closed ? `$x \\in \\langle ${fmtNum(left)},\\, ${fmtNum(right)} \\rangle$` : `$x \\in (${fmtNum(left)},\\, ${fmtNum(right)})$`;
+          var opTex = closed ? '\\le' : '<';
+          algSteps = `Z twierdzenia: $-${fmtNum(a)} ${opTex} ${innerExpr} ${opTex} ${fmtNum(a)} \\iff ${fmtNum(left)} ${opTex} x ${opTex} ${fmtNum(right)}$.`;
+        } else if (rel === 'gt' || rel === 'ge') {
+          svgHtml += `<line x1="30" y1="82" x2="${lx}" y2="82" stroke="var(--primary)" stroke-width="5"/>`;
+          svgHtml += `<line x1="${rx}" y1="82" x2="530" y2="82" stroke="var(--primary)" stroke-width="5"/>`;
+          solText = closed
+            ? `$x \\in (-\\infty,\\, ${fmtNum(left)}\\rangle \\cup \\langle ${fmtNum(right)},\\, +\\infty)$`
+            : `$x \\in (-\\infty,\\, ${fmtNum(left)}) \\cup (${fmtNum(right)},\\, +\\infty)$`;
+          var opG = closed ? '\\ge' : '>';
+          var opL = closed ? '\\le' : '<';
+          algSteps = `Z twierdzenia: $${innerExpr} ${opL} -${fmtNum(a)} \\lor ${innerExpr} ${opG} ${fmtNum(a)} \\iff x ${opL} ${fmtNum(left)} \\lor x ${opG} ${fmtNum(right)}$.`;
+        } else {
+          solText = `$x = ${fmtNum(left)} \\lor x = ${fmtNum(right)}$`;
+          algSteps = `Z twierdzenia: $${innerExpr} = -${fmtNum(a)} \\lor ${innerExpr} = ${fmtNum(a)} \\iff x = ${fmtNum(left)} \\lor x = ${fmtNum(right)}$.`;
+        }
+
+        // Endpoint circles
+        var epFill = closed ? 'var(--primary)' : 'var(--background)';
+        svgHtml += `<circle cx="${lx}" cy="82" r="5.5" fill="${epFill}" stroke="var(--primary)" stroke-width="2"/>`;
+        svgHtml += `<circle cx="${rx}" cy="82" r="5.5" fill="${epFill}" stroke="var(--primary)" stroke-width="2"/>`;
+        svgHtml += `<text x="${lx}" y="128" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11">${fmtNum(left)}</text>`;
+        svgHtml += `<text x="${rx}" y="128" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11">${fmtNum(right)}</text>`;
+      }
+
+      svg.innerHTML = svgHtml;
+      readout.innerHTML = `
+        <div style="margin-bottom: var(--space-xs);"><strong>Zbiór rozwiązań:</strong> ${solText}</div>
+        <div style="font-size: 0.9rem; color: var(--on-surface-variant);">${algSteps}</div>
+      `;
+      renderMathIn(readout);
+    }
+
+    /* ============================================================
+       LAB 4B: PRZEWODNIK ROZWIĄZYWANIA RÓWNAŃ I NIERÓWNOŚCI
+       ============================================================ */
+    let solverState = { key: 'p1', step: 1 };
+
+    const SOLVER_PROBLEMS = {
+      p1: {
+        domain: `D = ℝ`,
+        axisRange: [-1, 8],
+        critical: [
+          { x: 3, label: `3`, closed: true },
+          { x: 4, label: `4`, closed: true }
+        ],
+        steps: [
+          {
+            title: `Krok 1 · Dziedzina i miejsca zerowe`,
+            formula: `$$D = \\mathbb{R}, \\quad x - 3 = 0 \\Rightarrow x = 3, \\quad x - 4 = 0 \\Rightarrow x = 4$$`,
+            note: `Występują dwa moduły, dlatego dzielimy oś liczbową na trzy przedziały: $(-\\infty, 3)$, $\\langle 3, 4)$ oraz $\\langle 4, +\\infty)$.`,
+            intervals: [],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 2 · Tabela znaków wyrażeń`,
+            formula: `$$\\text{Badamy znaki } (x - 3) \\text{ oraz } (x - 4) \\text{ w każdym przedziale}$$`,
+            note: `W pierwszym przedziale oba wyrażenia są ujemne, w środkowym pierwsze jest nieujemne, a drugie ujemne, zaś w trzecim oba są nieujemne.`,
+            intervals: [],
+            points: [],
+            signTable: {
+              headers: [`Przedział`, `$x - 3$`, `$x - 4$`],
+              rows: [
+                [`$(-\\infty, 3)$`, `$-$`, `$-$`],
+                [`$\\langle 3, 4)$`, `$+$`, `$-$`],
+                [`$\\langle 4, +\\infty)$`, `$+$`, `$+$`]
+              ]
+            }
+          },
+          {
+            title: `Krok 3 · Przypadek I: $x \\in (-\\infty, 3)$`,
+            formula: `$$-(x - 3) - (x - 4) = 6 \\implies -2x + 7 = 6 \\implies x = \\frac{1}{2}$$`,
+            note: `Sprawdzamy przynależność: $\\frac{1}{2} \\in (-\\infty, 3)$ — warunek spełniony, akceptujemy $x_1 = \\frac{1}{2}$.`,
+            intervals: [{ from: -1, to: 3, openL: false, openR: true, active: true }],
+            points: [{ x: 0.5, label: `1/2`, accepted: true }],
+            signTable: null
+          },
+          {
+            title: `Krok 4 · Przypadek II: $x \\in \\langle 3, 4)$`,
+            formula: `$$(x - 3) - (x - 4) = 6 \\implies 1 = 6 \\quad (\\text{sprzeczność})$$`,
+            note: `Równość $1 = 6$ jest fałszywa, więc w przedziale $\\langle 3, 4)$ nie ma rozwiązań ($x \\in \\emptyset$).`,
+            intervals: [{ from: 3, to: 4, openL: false, openR: true, active: true, empty: true }],
+            points: [{ x: 0.5, label: `1/2`, accepted: true }],
+            signTable: null
+          },
+          {
+            title: `Krok 5 · Przypadek III ($x \\ge 4$) i suma rozwiązań`,
+            formula: `$$(x - 3) + (x - 4) = 6 \\implies 2x = 13 \\implies x = \\frac{13}{2} \\in \\langle 4, +\\infty)$$`,
+            note: `Łączymy rozwiązania ze wszystkich trzech przedziałów: ostatecznie $x = \\frac{1}{2} \\lor x = \\frac{13}{2}$.`,
+            intervals: [{ from: 4, to: 8, openL: false, openR: false, active: true }],
+            points: [
+              { x: 0.5, label: `1/2`, accepted: true },
+              { x: 6.5, label: `13/2`, accepted: true }
+            ],
+            signTable: null
+          }
+        ]
+      },
+      p2: {
+        domain: `D = ℝ`,
+        axisRange: [-5, 11],
+        critical: [{ x: 3, label: `3`, closed: true }],
+        steps: [
+          {
+            title: `Krok 1 · Podstawienie pomocnicze z warunkiem`,
+            formula: `$$t = |x - 3|, \\quad \\text{przy czym } t \\ge 0$$`,
+            note: `Zauważenie warunku $t \\ge 0$ jest kluczowe — wartość bezwzględna nigdy nie może przyjąć wartości ujemnej.`,
+            intervals: [],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 2 · Równanie kwadratowe względem $t$`,
+            formula: `$$t^2 - 4t - 12 = 0, \\quad \\Delta = 16 + 48 = 64, \\quad \\sqrt{\\Delta} = 8$$`,
+            note: `Po podstawieniu otrzymujemy klasyczny trójmian kwadratowy.`,
+            intervals: [],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 3 · Selekcja pierwiastków $t_1, t_2$`,
+            formula: `$$t_1 = \\frac{4 - 8}{2} = -2 \\; (\\notin \\langle 0, +\\infty)), \\qquad t_2 = \\frac{4 + 8}{2} = 6 \\; (\\ge 0)$$`,
+            note: `Rozwiązanie $t_1 = -2$ odrzucamy, bo nie spełnia warunku $t \\ge 0$. Zostaje wyłącznie $t = 6$.`,
+            intervals: [],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 4 · Powrót do zmiennej $x$`,
+            formula: `$$|x - 3| = 6 \\iff x - 3 = 6 \\lor x - 3 = -6 \\iff x = 9 \\lor x = -3$$`,
+            note: `Oba punkty są odległe od $3$ o dokładnie $6$ jednostek na osi liczbowej.`,
+            intervals: [],
+            points: [
+              { x: -3, label: `-3`, accepted: true },
+              { x: 9, label: `9`, accepted: true }
+            ],
+            signTable: null
+          }
+        ]
+      },
+      p3: {
+        domain: `D = ℝ \\ {-7, 4}`,
+        axisRange: [-11, 7],
+        critical: [
+          { x: -7, label: `-7`, closed: false, excluded: true },
+          { x: 4, label: `4`, closed: false, excluded: true }
+        ],
+        steps: [
+          {
+            title: `Krok 1 · Zastrzeżenia dziedziny`,
+            formula: `$$|x - 4| \\neq 0 \\land |x + 7| \\neq 0 \\implies x \\neq 4 \\land x \\neq -7$$`,
+            note: `Mianowniki nie mogą się zerować, więc punkty $-7$ i $4$ wykluczamy na starcie (puste kółka na osi).`,
+            intervals: [],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 2 · Odwrócenie ułamków dodatnich`,
+            formula: `$$\\frac{1}{|x - 4|} < \\frac{1}{|x + 7|} \\iff |x - 4| > |x + 7| \\iff |x - 4| - |x + 7| > 0$$`,
+            note: `Oba wyrażenia są dodatnie, a liczniki wynoszą $1$. Mniejszy ułamek ma większy mianownik.`,
+            intervals: [],
+            points: [],
+            signTable: {
+              headers: [`Przedział`, `$x + 7$`, `$x - 4$`],
+              rows: [
+                [`$(-\\infty, -7)$`, `$-$`, `$-$`],
+                [`$(-7, 4)$`, `$+$`, `$-$`],
+                [`$(4, +\\infty)$`, `$+$`, `$+$`]
+              ]
+            }
+          },
+          {
+            title: `Krok 3 · Przypadek I: $x \\in (-\\infty, -7)$`,
+            formula: `$$-(x - 4) + (x + 7) > 0 \\implies 11 > 0 \\quad (\\text{prawda dla całego przedziału})$$`,
+            note: `Nierówność $11 > 0$ jest tożsamością, więc cały przedział $(-\\infty, -7)$ wchodzi do rozwiązania.`,
+            intervals: [{ from: -11, to: -7, openL: false, openR: true, active: true }],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 4 · Przypadek II ($-7 < x < 4$) i III ($x > 4$)`,
+            formula: `$$\\text{II: } -(x-4)-(x+7) > 0 \\implies -2x > 3 \\implies x < -\\frac{3}{2}; \\qquad \\text{III: } -11 > 0 \\; (\\emptyset)$$`,
+            note: `W drugim przedziale otrzymujemy $(-7, -\\frac{3}{2})$, natomiast w trzecim nierówność jest sprzeczna.`,
+            intervals: [
+              { from: -11, to: -7, openL: false, openR: true, active: false },
+              { from: -7, to: -1.5, openL: true, openR: true, active: true }
+            ],
+            points: [{ x: -1.5, label: `-3/2`, accepted: false }],
+            signTable: null
+          },
+          {
+            title: `Krok 5 · Suma rozwiązań z zachowaniem dziedziny`,
+            formula: `$$x \\in (-\\infty, -7) \\cup \\left(-7, -\\frac{3}{2}\\right) = \\left(-\\infty, -\\frac{3}{2}\\right) \\setminus \\{-7\\}$$`,
+            note: `Kluczowe jest pozostawienie „dziury” w punkcie $x = -7$, gdyż nie należy on do dziedziny wyjściowej nierówności.`,
+            intervals: [
+              { from: -11, to: -7, openL: false, openR: true, active: true },
+              { from: -7, to: -1.5, openL: true, openR: true, active: true }
+            ],
+            points: [{ x: -1.5, label: `-3/2`, accepted: false }],
+            signTable: null
+          }
+        ]
+      },
+      p4: {
+        domain: `D = ℝ`,
+        axisRange: [-3, 4],
+        critical: [{ x: 0.5, label: `1/2`, closed: true }],
+        steps: [
+          {
+            title: `Krok 1 · Zewnętrzny moduł`,
+            formula: `$$\\big||2x - 1| - 1\\big| \\le 1 \\iff -1 \\le |2x - 1| - 1 \\le 1$$`,
+            note: `Korzystamy bezpośrednio z twierdzenia $|y| \\le a \\iff -a \\le y \\le a$ dla $a = 1$.`,
+            intervals: [],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 2 · Dodanie $1$ stronami`,
+            formula: `$$0 \\le |2x - 1| \\le 2 \\iff \\big(|2x - 1| \\ge 0 \\land |2x - 1| \\le 2\\big)$$`,
+            note: `Podwójną nierówność rozpisujemy na koniunkcję dwóch warunków.`,
+            intervals: [],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 3 · Redukcja pierwszej nierówności`,
+            formula: `$$|2x - 1| \\ge 0 \\quad \\text{zachodzi dla każdego } x \\in \\mathbb{R}$$`,
+            note: `Moduł jest zawsze nieujemny, więc pierwszy warunek nie ogranicza zbioru rozwiązań.`,
+            intervals: [{ from: -3, to: 4, openL: false, openR: false, active: false }],
+            points: [],
+            signTable: null
+          },
+          {
+            title: `Krok 4 · Rozwiązanie drugiej nierówności`,
+            formula: `$$|2x - 1| \\le 2 \\iff -2 \\le 2x - 1 \\le 2 \\iff -1 \\le 2x \\le 3 \\iff x \\in \\left\\langle -\\frac{1}{2},\\, \\frac{3}{2} \\right\\rangle$$`,
+            note: `Część wspólna $\\mathbb{R} \\cap \\langle -\\frac{1}{2}, \\frac{3}{2} \\rangle$ daje końcowy przedział domknięty.`,
+            intervals: [{ from: -0.5, to: 1.5, openL: false, openR: false, active: true }],
+            points: [
+              { x: -0.5, label: `-1/2`, accepted: true },
+              { x: 1.5, label: `3/2`, accepted: true }
+            ],
+            signTable: null
+          }
+        ]
+      }
+    };
+
+    function selectSolverProblem(key) {
+      solverState.key = key;
+      solverState.step = 1;
+      renderSolver();
+    }
+
+    function stepSolver(delta) {
+      var prob = SOLVER_PROBLEMS[solverState.key];
+      if (!prob) return;
+      var next = solverState.step + delta;
+      if (next < 1) next = 1;
+      if (next > prob.steps.length) next = prob.steps.length;
+      solverState.step = next;
+      renderSolver();
+    }
+
+    function revealAllSolver() {
+      var prob = SOLVER_PROBLEMS[solverState.key];
+      if (!prob) return;
+      solverState.step = prob.steps.length;
+      renderSolver();
+    }
+
+    function renderSolver() {
+      var prob = SOLVER_PROBLEMS[solverState.key];
+      if (!prob) return;
+      var step = solverState.step;
+      var total = prob.steps.length;
+      var cur = prob.steps[step - 1];
+
+      var counter = document.getElementById('solver-step-counter');
+      var pips = document.getElementById('solver-pips');
+      var list = document.getElementById('solver-steps-list');
+      var formula = document.getElementById('solver-active-formula');
+      var signWrap = document.getElementById('solver-sign-table-wrap');
+      var note = document.getElementById('solver-active-note');
+      var prevBtn = document.getElementById('solver-prev');
+      var nextBtn = document.getElementById('solver-next');
+      var svg = document.getElementById('solver-svg');
+
+      if (counter) counter.textContent = `KROK ${step} / ${total}`;
+      if (prevBtn) prevBtn.disabled = (step <= 1);
+      if (nextBtn) nextBtn.disabled = (step >= total);
+
+      if (pips) {
+        var ph = ``;
+        for (var i = 1; i <= total; i++) {
+          ph += `<div class="step-pip ${i < step ? 'is-done' : (i === step ? 'is-current' : '')}"></div>`;
+        }
+        pips.innerHTML = ph;
+      }
+
+      if (list) {
+        var lh = ``;
+        for (var s = 0; s < total; s++) {
+          var vis = s < step;
+          var active = s === step - 1;
+          lh += `<div class="step-item ${active ? 'is-current' : (vis ? '' : 'is-locked')}" onclick="solverState.step=${s + 1};renderSolver();" style="cursor:pointer;">
+            <div class="step-item-head">
+              <span class="coord-label">${prob.steps[s].title}</span>
+              <span class="mono" style="font-size:0.75rem; color:${active ? 'var(--primary)' : 'var(--on-surface-variant)'};">${active ? 'AKTYWNY' : (vis ? 'GOTOWE' : 'KROK ' + (s + 1))}</span>
+            </div>
+          </div>`;
+        }
+        list.innerHTML = lh;
+        renderMathIn(list);
+      }
+
+      if (formula) {
+        formula.innerHTML = cur.formula;
+        renderMathIn(formula);
+      }
+
+      if (signWrap) {
+        if (cur.signTable) {
+          var th = ``;
+          for (var h = 0; h < cur.signTable.headers.length; h++) th += `<th>${cur.signTable.headers[h]}</th>`;
+          var tb = ``;
+          for (var r = 0; r < cur.signTable.rows.length; r++) {
+            tb += `<tr>`;
+            for (var c = 0; c < cur.signTable.rows[r].length; c++) {
+              tb += `<td>${cur.signTable.rows[r][c]}</td>`;
+            }
+            tb += `</tr>`;
+          }
+          signWrap.innerHTML = `<div class="table-wrap"><table class="nocturne-table"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
+          renderMathIn(signWrap);
+        } else {
+          signWrap.innerHTML = ``;
+        }
+      }
+
+      if (note) {
+        note.innerHTML = cur.note;
+        renderMathIn(note);
+      }
+
+      // Draw SVG number line
+      if (svg) {
+        var minX = prob.axisRange[0];
+        var maxX = prob.axisRange[1];
+        function sx(val) {
+          return 45 + ((val - minX) / (maxX - minX)) * 590;
+        }
+        var sh = `
+          <text x="18" y="24" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">${prob.domain}</text>
+          <line x1="30" y1="80" x2="648" y2="80" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="648,75 660,80 648,85" fill="var(--outline)"/>
+          <text x="652" y="66" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="12">x</text>
+        `;
+
+        // Intervals
+        for (var iv = 0; iv < cur.intervals.length; iv++) {
+          var seg = cur.intervals[iv];
+          var x1 = sx(seg.from);
+          var x2 = sx(seg.to);
+          var col = seg.empty ? 'var(--error)' : (seg.active ? 'var(--primary)' : 'var(--tertiary)');
+          sh += `<line x1="${x1}" y1="80" x2="${x2}" y2="80" stroke="${col}" stroke-width="${seg.active ? 5 : 3}" ${seg.empty ? 'stroke-dasharray="5 4"' : ''}/>`;
+          if (seg.empty) {
+            sh += `<text x="${(x1 + x2) / 2}" y="62" text-anchor="middle" fill="var(--error)" font-family="JetBrains Mono, monospace" font-size="11">∅ (sprzeczność)</text>`;
+          }
+        }
+
+        // Critical points
+        for (var cp = 0; cp < prob.critical.length; cp++) {
+          var pt = prob.critical[cp];
+          var px = sx(pt.x);
+          sh += `<line x1="${px}" y1="44" x2="${px}" y2="92" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1.2"/>`;
+          if (pt.excluded) {
+            sh += `<circle cx="${px}" cy="80" r="6" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>`;
+            sh += `<text x="${px}" y="114" text-anchor="middle" fill="var(--error)" font-family="JetBrains Mono, monospace" font-size="11">${pt.label} (∉D)</text>`;
+          } else {
+            sh += `<circle cx="${px}" cy="80" r="4.5" fill="var(--tertiary)"/>`;
+            sh += `<text x="${px}" y="114" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">${pt.label}</text>`;
+          }
+        }
+
+        // Solution points
+        for (var sp = 0; sp < cur.points.length; sp++) {
+          var spt = cur.points[sp];
+          var spx = sx(spt.x);
+          var fillCol = spt.accepted ? 'var(--positive)' : 'var(--background)';
+          var strokeCol = spt.accepted ? 'var(--positive)' : 'var(--primary)';
+          sh += `<circle cx="${spx}" cy="80" r="6" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.2"/>`;
+          sh += `<text x="${spx}" y="132" text-anchor="middle" fill="${strokeCol}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">${spt.label}</text>`;
+        }
+
+        svg.innerHTML = sh;
+      }
+    }
+
+    /* ============================================================
+       LAB 5: ZADANIA KONTROLNE
+       ============================================================ */
+    const QUIZ_DATA = [
+      {
+        q: `Jak poprawnie zapisać zaprzeczenie implikacji $p \\Rightarrow q$?`,
+        options: [
+          `$p \\Rightarrow \\neg q$`,
+          `$p \\land \\neg q$`,
+          `$\\neg p \\land q$`,
+          `$\\neg p \\Rightarrow \\neg q$`
+        ],
+        correct: 1,
+        explain: `Implikacja $p \\Rightarrow q$ jest fałszywa wyłącznie wtedy, gdy poprzednik $p$ jest prawdziwy, a następnik $q$ fałszywy. Dlatego $\\neg(p \\Rightarrow q) \\Leftrightarrow (p \\land \\neg q)$.`
+      },
+      {
+        q: `Który zapis poprawnie neguje zdanie $(\\exists x \\in \\mathbb{R})(\\forall y \\in \\mathbb{R})\\,(x + y = 0)$?`,
+        options: [
+          `$(\\exists x \\in \\mathbb{R})(\\forall y \\in \\mathbb{R})\\,(x + y \\neq 0)$`,
+          `$(\\forall x \\in \\mathbb{R})(\\forall y \\in \\mathbb{R})\\,(x + y \\neq 0)$`,
+          `$(\\forall x \\in \\mathbb{R})(\\exists y \\in \\mathbb{R})\\,(x + y \\neq 0)$`,
+          `$(\\forall x \\in \\mathbb{R})(\\exists y \\in \\mathbb{R})\\,(x + y = 0)$`
+        ],
+        correct: 2,
+        explain: `Negacja przechodząca przez dwa kwantyfikatory odwraca każdy z nich ($\\exists \\mapsto \\forall$ oraz $\\forall \\mapsto \\exists$) i zaprzecza funkcji zdaniowej w nawiasie.`
+      },
+      {
+        q: `Dla dowolnych zbiorów $A, B \\subset X$, zbiór $(A \\cup B)'$ jest równy:`,
+        options: [
+          `$A' \\cup B'$`,
+          `$A' \\cap B'$`,
+          `$A \\setminus B'$`,
+          `$(A \\cap B)'$`
+        ],
+        correct: 1,
+        explain: `Z I prawa De Morgana dla zbiorów dopełnienie sumy jest równe iloczynowi dopełnień: $x \\notin (A \\cup B) \\iff x \\notin A \\land x \\notin B$.`
+      },
+      {
+        q: `Rozwiązując równanie $|x - 2|^2 - |x - 2| - 6 = 0$ przez podstawienie $t = |x - 2|$, otrzymujemy $t_1 = -2$ oraz $t_2 = 3$. Jakie są rozwiązania dla $x$?`,
+        options: [
+          `$x \\in \\{-1, 0, 4, 5\\}$`,
+          `$x \\in \\{-1, 5\\}$`,
+          `$x \\in \\{0, 4\\}$`,
+          `Brak rozwiązań`
+        ],
+        correct: 1,
+        explain: `Ponieważ $t = |x - 2| \\ge 0$, pierwiastek $t_1 = -2$ należy odrzucić! Z równania $|x - 2| = 3$ dostajemy $x - 2 = 3 \\lor x - 2 = -3$, czyli $x = 5$ lub $x = -1$.`
+      },
+      {
+        q: `Wyrażenie $\\sqrt{(3x - 2)^2}$ jest równe:`,
+        options: [
+          `$3x - 2$ dla każdego $x \\in \\mathbb{R}$`,
+          `$2 - 3x$ dla każdego $x \\in \\mathbb{R}$`,
+          `$|3x - 2|$ dla każdego $x \\in \\mathbb{R}$`,
+          `$3x - 2$ tylko dla $x > 0$`
+        ],
+        correct: 2,
+        explain: `Z definicji pierwiastka arytmetycznego drugiego stopnia zachodzi tożsamość $\\sqrt{u^2} = |u|$ dla każdego $u \\in \\mathbb{R}$, zatem $\\sqrt{(3x - 2)^2} = |3x - 2|$.`
+      }
+    ];
+
+    let quizAnswers = new Array(QUIZ_DATA.length).fill(null);
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = new Array(QUIZ_DATA.length).fill(null);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      var badge = document.getElementById('quiz-score-badge');
+      if (!container) return;
+
+      var score = 0;
+      var html = ``;
+      for (var i = 0; i < QUIZ_DATA.length; i++) {
+        var item = QUIZ_DATA[i];
+        var chosen = quizAnswers[i];
+        if (chosen === item.correct) score++;
+
+        html += `<div class="step-card">
+          <div class="coord-label">PYTANIE 0${i + 1}</div>
+          <div style="font-size: 1rem;">${item.q}</div>
+          <div class="quiz-options">`;
+
+        for (var o = 0; o < item.options.length; o++) {
+          var cls = '';
+          if (chosen !== null) {
+            if (o === item.correct) cls = 'is-correct';
+            else if (o === chosen) cls = 'is-wrong';
+          }
+          html += `<button type="button" class="quiz-opt ${cls}" ${chosen !== null ? 'disabled' : ''} onclick="answerQuiz(${i}, ${o})">
+            <span class="mono" style="color: var(--tertiary); flex-shrink:0;">${String.fromCharCode(65 + o)}.</span>
+            <span>${item.options[o]}</span>
+          </button>`;
+        }
+
+        html += `</div>`;
+        if (chosen !== null) {
+          var isOk = chosen === item.correct;
+          html += `<div class="quiz-feedback" style="border-left: 3px solid ${isOk ? 'var(--positive)' : 'var(--error)'};">
+            <strong style="color:${isOk ? 'var(--positive)' : 'var(--error)'};">${isOk ? 'Poprawna odpowiedź.' : 'Wymaga korekty.'}</strong> ${item.explain}
+          </div>`;
+        }
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+      if (badge) badge.textContent = `WYNIK: ${score} / ${QUIZ_DATA.length}`;
+      renderMathIn(container);
+    }
+
+    /* ============================================================
+       SCROLL SPY FOR SIDE RAIL
+       ============================================================ */
+    function initScrollSpy() {
+      var links = document.querySelectorAll('.rail-link');
+      var sections = document.querySelectorAll('.chapter');
+      if (!links.length || !sections.length || typeof IntersectionObserver !== 'function') return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var id = entries[i].target.getAttribute('id');
+            for (var j = 0; j < links.length; j++) {
+              links[j].classList.toggle('is-active', links[j].getAttribute('data-section') === id);
+            }
+          }
+        }
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+
+      for (var s = 0; s < sections.length; s++) {
+        observer.observe(sections[s]);
+      }
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', function() {
+      renderMathIn(document.body);
+      renderLogicOps();
+      renderTautology();
+      renderQuant();
+      renderSetOp();
+      updateAbsGeom();
+      renderSolver();
+      renderQuiz();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>

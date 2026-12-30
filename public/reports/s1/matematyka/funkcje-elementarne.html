@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Funkcje elementarne i ich geometria — Przewodnik akademicki</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--error) 12%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    li {
+      margin-bottom: var(--space-xs);
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .katex {
+      font-size: 1.03em;
+      color: var(--on-surface);
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+      margin: var(--space-md) 0;
+    }
+
+    /* Layout Shell */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner,
+    .page-grid,
+    .site-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3xl);
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-lede {
+      margin-top: var(--space-md);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+
+    /* Chapter index strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--primary);
+    }
+
+    .toc-num {
+      color: var(--tertiary);
+      margin-right: var(--space-sm);
+    }
+
+    /* Chapter sections */
+    .chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .chapter-head {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .chapter-grid.wide-lab {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .prose-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .prose-col-wide {
+      max-width: 72ch;
+    }
+
+    /* Panels and Theorems */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .theorem-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+    }
+
+    .theorem-box.sky {
+      border-left-color: var(--tertiary);
+    }
+
+    .theorem-box.mint {
+      border-left-color: var(--positive);
+    }
+
+    .theorem-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .theorem-box.sky .theorem-label {
+      color: var(--tertiary);
+    }
+
+    .theorem-box.mint .theorem-label {
+      color: var(--positive);
+    }
+
+    /* Collapsible derivations */
+    details.proof-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.proof-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+
+    details.proof-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.proof-drawer summary::before {
+      content: '+';
+      display: inline-block;
+      width: 1.25rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    details.proof-drawer[open] summary::before {
+      content: '−';
+    }
+
+    .proof-body {
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Lab */
+    .lab-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .observation-well.tall {
+      min-height: 410px;
+    }
+
+    .dual-canvas-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-md);
+    }
+
+    canvas.plot-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+    }
+
+    .observation-well.tall canvas.plot-canvas {
+      height: 410px;
+    }
+
+    /* Controls */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-chip.sky-active {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .control-val {
+      color: var(--primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .toggle-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Readouts & Telemetry */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .metric-value.brass { color: var(--primary); }
+    .metric-value.sky { color: var(--tertiary); }
+    .metric-value.mint { color: var(--positive); }
+    .metric-value.coral { color: var(--error); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      font-weight: 500;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table.atlas-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    table.atlas-table th,
+    table.atlas-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+    }
+
+    table.atlas-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.atlas-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container);
+      font-weight: 500;
+    }
+
+    table.atlas-table td.mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Card Grid for identities / quadrants */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mini-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .mini-card h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+      font-weight: 500;
+    }
+
+    /* Self-check diagnostic workshop */
+    .quiz-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-q {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .quiz-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-btn.chosen-correct {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-btn.chosen-wrong {
+      background: var(--coral-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--tertiary);
+      background: var(--surface-container-low);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      border-left-color: var(--positive);
+    }
+
+    .quiz-feedback.bad {
+      border-left-color: var(--error);
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    .swatch.brass { background: var(--data-1); }
+    .swatch.sky { background: var(--data-2); }
+    .swatch.mint { background: var(--data-3); }
+    .swatch.coral { background: var(--data-4); }
+    .swatch.ctx { background: var(--data-context); }
+
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 680px) {
+      .dual-canvas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .chapter-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-xl) var(--space-md);
+        gap: var(--space-2xl);
+      }
+      .panel, .lab-panel, .quiz-card {
+        padding: var(--space-md);
+      }
+      .dual-canvas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/matematyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Matematyka</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Funkcje elementarne i logarytmy</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="deck-brass">Kompendium analizy matematycznej · Odwzorowania, symetria i okresowość</div>
+      <h1>Funkcje elementarne i ich <em>geometria</em></h1>
+      <p class="hero-lede">
+        Podręcznik interaktywny poświęcony własnościom funkcji jednej zmiennej rzeczywistej: od wyznaczania dziedziny naturalnej, parzystości i monotoniczności, przez mechanizm odwracania odwzorowań względem prostej $y = x$, aż po dualizm funkcji wykładniczych i logarytmicznych oraz konstrukcję funkcji trygonometrycznych i cyklometrycznych.
+      </p>
+
+      <nav class="toc-strip" aria-label="Spis rozdziałów">
+        <a class="toc-link" href="#rozdzial-1"><span class="toc-num">I.</span>Dziedzina, parzystość i monotoniczność</a>
+        <a class="toc-link" href="#rozdzial-2"><span class="toc-num">II.</span>Różnowartościowość i funkcja odwrotna</a>
+        <a class="toc-link" href="#rozdzial-3"><span class="toc-num">III.</span>Funkcje wykładnicze i logarytmiczne</a>
+        <a class="toc-link" href="#rozdzial-4"><span class="toc-num">IV.</span>Funkcje trygonometryczne</a>
+        <a class="toc-link" href="#rozdzial-5"><span class="toc-num">V.</span>Funkcje cyklometryczne (arcusy)</a>
+        <a class="toc-link" href="#rozdzial-6"><span class="toc-num">VI.</span>Pułapki definicyjne</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ROZDZIAŁ I -->
+    <section id="rozdzial-1" class="chapter">
+      <div class="chapter-head">
+        <div class="deck-brass">Rozdział I · Struktura odwzorowania</div>
+        <h2>Dziedzina, symetria parzystości i <em>monotoniczność</em></h2>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Funkcją (odwzorowaniem) $f \colon X \to Y$ nazywamy przyporządkowanie każdemu elementowi $x \in X$ dokładnie jednego elementu $y = f(x) \in Y$. Zbiór $X$ nazywamy <strong>dziedziną</strong> funkcji i oznaczamy $D_f$, natomiast zbiór osiąganych wartości $f(D_f) = \{f(x) \colon x \in D_f\} \subseteq Y$ stanowi <strong>zbiór wartości</strong>. Dla funkcji zmiennej rzeczywistej $X, Y \subseteq \mathbb{R}$ wykresem jest zbiór punktów płaszczyzny $\{(x, f(x)) \colon x \in D_f\}$: rzut wykresu na oś $OX$ wyznacza dziedzinę, a rzut na oś $OY$ — zbiór wartości.
+          </p>
+
+          <div class="theorem-box">
+            <div class="theorem-label">Warunki wyznaczania dziedziny naturalnej</div>
+            <p>
+              Gdy funkcja zadana jest samym wzorem, jej <strong>dziedziną naturalną</strong> jest najszerszy podzbiór $\mathbb{R}$, dla którego wyrażenie ma sens liczbowy:
+            </p>
+            <ul>
+              <li>Mianownik ułamka musi być różny od zera ($B(x) \neq 0$).</li>
+              <li>Wyrażenie pod pierwiastkiem stopnia parzystego musi być nieujemne ($A(x) \ge 0$).</li>
+              <li>Liczba logarytmowana $\log_a u(x)$ spełnia $u(x) > 0$ (przy podstawie $a > 0$, $a \neq 1$).</li>
+              <li>Argumenty funkcji $\arcsin u(x)$ oraz $\arccos u(x)$ muszą należeć do przedziału $[-1, 1]$.</li>
+            </ul>
+          </div>
+
+          <p>
+            Aby badać <strong>parzystość</strong> lub <strong>nieparzystość</strong>, należy najpierw sprawdzić warunek wstępny: dziedzina $D_f$ musi być <em>symetryczna względem zera</em>, czyli dla każdego $x \in D_f$ również $-x \in D_f$. Dopiero na tak symetrycznej dziedzinie rozstrzygamy tożsamość:
+          </p>
+          <p>
+            $$f(-x) = f(x) \quad \text{(parzysta — symetria względem osi } OY\text{)}$$
+            $$f(-x) = -f(x) \quad \text{(nieparzysta — symetria względem punktu } (0,0)\text{)}$$
+          </p>
+          <p>
+            Funkcje <strong>monotoniczne</strong> dzielą się na cztery klasy. Funkcja jest <em>rosnąca</em>, gdy dla $x_1 &lt; x_2$ zachodzi $f(x_1) &lt; f(x_2)$, oraz <em>niemalejąca</em>, gdy dopuszcza odcinki stałe: $f(x_1) \le f(x_2)$. Analogicznie definiujemy funkcje <em>malejące</em> ($f(x_1) &gt; f(x_2)$) i <em>nierosnące</em> ($f(x_1) \ge f(x_2)$). Funkcja stała jest jednocześnie niemalejąca i nierosnąca. Uwaga: funkcja może być rosnąca na poszczególnych przedziałach, lecz nie być monotoniczna w całej dziedzinie — klasycznym przykładem jest mantysa $g(x) = x - [x]$, gdzie $[x]$ oznacza największą liczbę całkowitą nie większą od $x$.
+          </p>
+
+          <details class="proof-drawer">
+            <summary>Dowód parzystości funkcji z modułem: przykład $f(x) = 3^{-|x|}$</summary>
+            <div class="proof-body">
+              <p>
+                Dziedziną funkcji $f(x) = 3^{-|x|}$ jest zbiór $\mathbb{R}$, który jest symetryczny względem zera. Dla dowolnego $x \in \mathbb{R}$ mamy $-x \in \mathbb{R}$ oraz:
+              </p>
+              <p>
+                $$f(-x) = 3^{-|-x|} = 3^{-|-1| \cdot |x|} = 3^{-|x|} = f(x)$$
+              </p>
+              <p>
+                Zatem $f$ jest parzysta. Zauważmy ponadto, że dla $x \le 0$ zachodzi $|x| = -x$, skąd $-|x| = x$, czyli na ujemnej półosi wykres pokrywa się ze znaną funkcją wykładniczą $3^x$, a dla $x &gt; 0$ powstaje przez odbicie względem osi $OY$.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <div class="coord-label">Laboratorium 01 · Geometria własności</div>
+              <div class="lab-title">Badanie symetrii, dziedziny i zbioru wartości</div>
+            </div>
+          </div>
+
+          <div class="btn-group" id="prop-presets" role="group" aria-label="Wybór funkcji do badania">
+            <button type="button" class="btn-chip active" data-fn="exp_abs" onclick="selectPropFn('exp_abs')">f(x) = 3^|x|</button>
+            <button type="button" class="btn-chip" data-fn="exp_neg_abs" onclick="selectPropFn('exp_neg_abs')">f(x) = 3^-|x|</button>
+            <button type="button" class="btn-chip" data-fn="log_abs" onclick="selectPropFn('log_abs')">f(x) = log₂|x|</button>
+            <button type="button" class="btn-chip" data-fn="odd_poly" onclick="selectPropFn('odd_poly')">f(x) = x³ - x</button>
+            <button type="button" class="btn-chip" data-fn="neither_rat" onclick="selectPropFn('neither_rat')">f(x) = x²/(x³+1)</button>
+            <button type="button" class="btn-chip" data-fn="mantissa" onclick="selectPropFn('mantissa')">g(x) = x - [x]</button>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-prop" class="plot-canvas"></canvas>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="swatch brass"></span>Wykres y = f(x) oraz punkt (x₀, f(x₀))</span>
+            <span class="legend-item"><span class="swatch sky"></span>Punkt odbity (-x₀, f(-x₀))</span>
+            <span class="legend-item"><span class="swatch mint"></span>Rzut dziedziny (OX) i wartości (OY)</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-field">
+              <label for="prop-x0">Argument badawczy x₀ <span class="control-val" id="prop-x0-val">1.20</span></label>
+              <input type="range" id="prop-x0" min="-2.6" max="2.6" step="0.05" value="1.2" oninput="updatePropX0(this.value)">
+            </div>
+            <div class="toggle-row">
+              <label class="toggle-check">
+                <input type="checkbox" id="prop-show-sym" checked onchange="drawPropPlot()">
+                Pokaż parę (x₀, -x₀)
+              </label>
+              <label class="toggle-check">
+                <input type="checkbox" id="prop-show-proj" checked onchange="drawPropPlot()">
+                Rzutuj D_f oraz ZW_f
+              </label>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-tile">
+              <div class="metric-label">Wartość f(x₀)</div>
+              <div class="metric-value brass" id="prop-fx0">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Wartość f(-x₀)</div>
+              <div class="metric-value sky" id="prop-fnegx0">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Parzystość</div>
+              <div class="metric-value" id="prop-parity">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Dziedzina i zbiór wartości</div>
+              <div class="metric-value mint" id="prop-dom">—</div>
+            </div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Charakterystyka monotoniczności i ograniczoności</div>
+            <div class="metric-value" id="prop-note">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ II -->
+    <section id="rozdzial-2" class="chapter">
+      <div class="chapter-head">
+        <div class="deck-brass">Rozdział II · Odwracanie przekształceń</div>
+        <h2>Różnowartościowość i geometria <em>funkcji odwrotnej</em></h2>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Nie każde odwzorowanie można odwrócić. Jeżeli dwóm różnym argumentom przyporządkowano tę samą wartość, próba powrotu prowadziłaby do niejednoznaczności. Dlatego funkcja $f \colon X \to Y$ ma funkcję odwrotną wtedy i tylko wtedy, gdy jest <strong>różnowartościowa</strong> (jest iniekcją), co zapisujemy:
+          </p>
+          <p>
+            $$\forall_{x_1, x_2 \in X} \quad \bigl(x_1 \neq x_2 \implies f(x_1) \neq f(x_2)\bigr)$$
+          </p>
+          <p>
+            Na wykresie warunek ten ma natychmiastowy test geometryczny — <strong>kryterium prostej poziomej</strong>: funkcja jest różnowartościowa wtedy i tylko wtedy, gdy każda prosta pozioma $y = c$ przecina jej wykres w <em>co najwyżej jednym</em> punkcie. Każda funkcja ściśle monotoniczna na przedziale jest różnowartościowa.
+          </p>
+
+          <div class="theorem-box sky">
+            <div class="theorem-label">Definicja funkcji odwrotnej</div>
+            <p>
+              Dla funkcji różnowartościowej $f \colon D_f \xrightarrow{1\text{-}1} f(D_f)$ funkcją odwrotną nazywamy odwzorowanie $f^{-1} \colon f(D_f) \to D_f$ spełniające równoważność:
+            </p>
+            <p>
+              $$f^{-1}(y) = x \iff y = f(x)$$
+            </p>
+            <p>
+              Złożenie w obu kierunkach daje identyczność: $f^{-1}(f(x)) = x$ dla $x \in D_f$ oraz $f(f^{-1}(y)) = y$ dla $y \in f(D_f)$.
+            </p>
+          </div>
+
+          <p>
+            Należy odróżnić dwa zapisy: równanie $x = f^{-1}(y)$ to jedynie algebraiczne wyznaczenie $x$ z równości $y = f(x)$, więc opisuje <strong>tę samą krzywą</strong> na płaszczyźnie. Dopiero po <strong>zamianie zmiennych</strong> ($x \leftrightarrow y$) otrzymujemy funkcję $y = f^{-1}(x)$, której wykres powstaje przez <strong>odbicie symetryczne wykresu $y = f(x)$ względem prostej $y = x$</strong> — przekątnej pierwszej i trzeciej ćwiartki.
+          </p>
+          <p>
+            Zawsze najpierw wyznaczamy dziedzinę i zbiór wartości funkcji $f$ (zamieniają się one rolami w $f^{-1}$!), a dopiero potem przekształcamy wzór. Gdy funkcja nie jest różnowartościowa w całej dziedzinie naturalnej — jak $f(x) = x^2 - x$ — możemy odwrócić ją po odpowiednim <strong>zawężeniu dziedziny</strong>, na przykład do przedziału $[1, +\infty)$.
+          </p>
+
+          <details class="proof-drawer">
+            <summary>Wyprowadzenie wzoru odwrotnego dla $f(x) = x^2 - x$, $x \in [1, +\infty)$</summary>
+            <div class="proof-body">
+              <p>
+                Na przedziale $D_f = [1, +\infty)$ funkcja $f(x) = (x - \tfrac{1}{2})^2 - \tfrac{1}{4}$ jest ściśle rosnąca (ponieważ wierzchołek paraboli leży w $x_w = \tfrac{1}{2} &lt; 1$), a jej zbiór wartości to $[0, +\infty)$. Zatem istnieje $f^{-1} \colon [0, +\infty) \to [1, +\infty)$.
+              </p>
+              <p>
+                Z równania $y = x^2 - x$ (czyli $x^2 - x - y = 0$) wyróżnik wynosi $\Delta = 1 + 4y \ge 1$. Wybieramy pierwiastek należący do $[1, +\infty)$:
+              </p>
+              <p>
+                $$x = \frac{1 + \sqrt{1 + 4y}}{2} \implies f^{-1}(x) = \frac{1 + \sqrt{1 + 4x}}{2}, \quad x \in [0, +\infty)$$
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <div class="coord-label">Laboratorium 02 · Symetria i iniekcja</div>
+              <div class="lab-title">Test prostej poziomej i odbicie względem $y = x$</div>
+            </div>
+          </div>
+
+          <div class="btn-group" id="inv-presets" role="group" aria-label="Wybór funkcji do odwracania">
+            <button type="button" class="btn-chip active" data-fn="cubic" onclick="selectInvFn('cubic')">x³ (całe ℝ)</button>
+            <button type="button" class="btn-chip" data-fn="quad_full" onclick="selectInvFn('quad_full')">x² - x (całe ℝ)</button>
+            <button type="button" class="btn-chip" data-fn="quad_rest" onclick="selectInvFn('quad_rest')">x² - x, x ∈ [1, ∞)</button>
+            <button type="button" class="btn-chip" data-fn="homographic" onclick="selectInvFn('homographic')">(x+1)/(x-1)</button>
+            <button type="button" class="btn-chip" data-fn="exp2" onclick="selectInvFn('exp2')">2^x ↔ log₂x</button>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-inv" class="plot-canvas"></canvas>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="swatch brass"></span>y = f(x) i punkt P(x₀, f(x₀))</span>
+            <span class="legend-item"><span class="swatch sky"></span>y = f⁻¹(x) i odbicie P'(f(x₀), x₀)</span>
+            <span class="legend-item"><span class="swatch coral"></span>Prosta testowa y = c</span>
+            <span class="legend-item"><span class="swatch ctx"></span>Przekątna y = x</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-field">
+              <label for="inv-yc">Test prostej poziomej y = c <span class="control-val" id="inv-yc-val">1.00</span></label>
+              <input type="range" id="inv-yc" min="-2.5" max="3.5" step="0.05" value="1.0" oninput="updateInvYc(this.value)">
+            </div>
+            <div class="control-field">
+              <label for="inv-x0">Punkt odbicia x₀ <span class="control-val" id="inv-x0-val">1.20</span></label>
+              <input type="range" id="inv-x0" min="-2.0" max="2.5" step="0.05" value="1.2" oninput="updateInvX0(this.value)">
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-tile">
+              <div class="metric-label">Przecięcia prostej y = c</div>
+              <div class="metric-value coral" id="inv-hits">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Odwracalność</div>
+              <div class="metric-value" id="inv-status">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Para punktów P ↔ P'</div>
+              <div class="metric-value sky" id="inv-pair">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Wzór odwrotny f⁻¹(x)</div>
+              <div class="metric-value brass" id="inv-formula">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ III -->
+    <section id="rozdzial-3" class="chapter">
+      <div class="chapter-head">
+        <div class="deck-brass">Rozdział III · Wzrost wykładniczy i skala logarytmiczna</div>
+        <h2>Dualizm funkcji <em>wykładniczych i logarytmicznych</em></h2>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Funkcją wykładniczą nazywamy funkcję $f \colon \mathbb{R} \to (0, +\infty)$ określoną wzorem $f(x) = a^x$, gdzie podstawa $a &gt; 0$ i $a \neq 1$. Jej wykres zawsze przechodzi przez punkt $(0, 1)$, ma asymptotę poziomą $y = 0$ i przyjmuje wyłącznie wartości dodatnie. Dla $a &gt; 1$ funkcja rośnie gwałtownie przy $x \to +\infty$, natomiast dla $0 &lt; a &lt; 1$ jest malejąca i dąży do zera przy $x \to +\infty$.
+          </p>
+          <p>
+            Ponieważ funkcja wykładnicza jest ściśle monotoniczna, jest też różnowartościowa na całym $\mathbb{R}$. Jej funkcją odwrotną jest <strong>funkcja logarytmiczna</strong> $g(x) = \log_a x$ o dziedzinie $(0, +\infty)$ i zbiorze wartości $\mathbb{R}$, zdefiniowana równoważnością:
+          </p>
+          <p>
+            $$\log_a x = y \iff a^y = x \qquad (x &gt; 0,\; a &gt; 0,\; a \neq 1)$$
+          </p>
+
+          <div class="theorem-box">
+            <div class="theorem-label">Kierunek nierówności a podstawa a</div>
+            <p>
+              Rozwiązując równania i nierówności wykładnicze oraz logarytmiczne, korzystamy bezpośrednio z monotoniczności:
+            </p>
+            <ul>
+              <li>Gdy $a &gt; 1$ (obie funkcje rosnące), znak nierówności zostaje zachowany: $a^{x_1} &lt; a^{x_2} \iff x_1 &lt; x_2$ oraz $\log_a x_1 &lt; \log_a x_2 \iff x_1 &lt; x_2$.</li>
+              <li>Gdy $0 &lt; a &lt; 1$ (obie funkcje malejące), przejście do argumentów <strong>odwraca znak nierówności</strong>: $a^{x_1} &lt; a^{x_2} \iff x_1 &gt; x_2$ oraz $\log_a x_1 &lt; \log_a x_2 \iff x_1 &gt; x_2$.</li>
+            </ul>
+          </div>
+
+          <p>
+            Szczególną rolę pełnią: logarytm dziesiętny $\log x = \log_{10} x$ oraz logarytm naturalny $\ln x = \log_e x$, którego podstawą jest niewymierna liczba Eulera $e \approx 2{,}71828$. Dowolny logarytm można sprowadzić do wybranej podstawy wzorem $\log_a x = \frac{\ln x}{\ln a}$. Należy przy tym pamiętać o pułapce dziedzinowej przy potęgach parzystych: dla $x \in \mathbb{R} \setminus \{0\}$ i parzystego $p$ zachodzi $\log_a(x^p) = p \log_a |x|$, a dla ujemnych $x, y$ mamy $\log_a(xy) = \log_a(-x) + \log_a(-y)$.
+          </p>
+          <p>
+            Połączenie funkcji wykładniczych $e^x$ i $e^{-x}$ daje także funkcje hiperboliczne, m.in. cosinus hiperboliczny $\cosh x = \frac{e^x + e^{-x}}{2}$. Jego przeskalowany wariant $f(x) = \alpha \cosh\!\left(\frac{x}{\alpha}\right)$ opisuje <strong>krzywą łańcuchową</strong> — dokładny kształt zwisającej liny lub przewodu zawieszonego między dwoma punktami o równej wysokości.
+          </p>
+
+          <div class="table-wrap">
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th>Własność</th>
+                  <th>$f(x) = a^x$</th>
+                  <th>$g(x) = \log_a x$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dziedzina $D$</td>
+                  <td class="mono-num">(-∞, +∞)</td>
+                  <td class="mono-num">(0, +∞)</td>
+                </tr>
+                <tr>
+                  <td>Zbiór wartości</td>
+                  <td class="mono-num">(0, +∞)</td>
+                  <td class="mono-num">(-∞, +∞)</td>
+                </tr>
+                <tr>
+                  <td>Punkt stały dla każdego $a$</td>
+                  <td class="mono-num">(0, 1)</td>
+                  <td class="mono-num">(1, 0)</td>
+                </tr>
+                <tr>
+                  <td>Asymptota</td>
+                  <td class="mono-num">y = 0 (pozioma)</td>
+                  <td class="mono-num">x = 0 (pionowa)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <div class="coord-label">Laboratorium 03 · Zmiana podstawy</div>
+              <div class="lab-title">Interaktywny wykres $y = a^x$ oraz $y = \log_a x$</div>
+            </div>
+          </div>
+
+          <div class="btn-group" id="explog-presets" role="group" aria-label="Wybrane podstawy a">
+            <button type="button" class="btn-chip" data-a="0.25" onclick="setExpBase(0.25)">a = 1/4</button>
+            <button type="button" class="btn-chip" data-a="0.5" onclick="setExpBase(0.5)">a = 1/2</button>
+            <button type="button" class="btn-chip" data-a="1" onclick="setExpBase(1)">a = 1 (osobliwość)</button>
+            <button type="button" class="btn-chip active" data-a="2" onclick="setExpBase(2)">a = 2</button>
+            <button type="button" class="btn-chip" data-a="2.7183" onclick="setExpBase(2.7183)">a = e ≈ 2.72</button>
+            <button type="button" class="btn-chip" data-a="3.5" onclick="setExpBase(3.5)">a = 3.5</button>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-explog" class="plot-canvas"></canvas>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="swatch brass"></span>y = aˣ</span>
+            <span class="legend-item"><span class="swatch sky"></span>y = logₐ(x)</span>
+            <span class="legend-item"><span class="swatch mint"></span>y = cosh(x) (łańcuchowa)</span>
+            <span class="legend-item"><span class="swatch ctx"></span>Przekątna y = x</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-field">
+              <label for="explog-a">Podstawa a <span class="control-val" id="explog-a-val">2.00</span></label>
+              <input type="range" id="explog-a" min="0.2" max="4.0" step="0.02" value="2.0" oninput="updateExpBase(this.value)">
+            </div>
+            <div class="control-field">
+              <label for="explog-x0">Współrzędna x₀ <span class="control-val" id="explog-x0-val">1.00</span></label>
+              <input type="range" id="explog-x0" min="-2.2" max="2.2" step="0.05" value="1.0" oninput="updateExpX0(this.value)">
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <label class="toggle-check">
+              <input type="checkbox" id="explog-cosh" onchange="drawExpLogPlot()">
+              Nałóż krzywą łańcuchową y = cosh(x)
+            </label>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-tile">
+              <div class="metric-label">Monotoniczność</div>
+              <div class="metric-value" id="explog-mono">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Reguła nierówności</div>
+              <div class="metric-value brass" id="explog-ineq">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Punkt na y = aˣ</div>
+              <div class="metric-value brass" id="explog-pt-exp">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Punkt odbity na y = logₐx</div>
+              <div class="metric-value sky" id="explog-pt-log">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ IV -->
+    <section id="rozdzial-4" class="chapter">
+      <div class="chapter-head">
+        <div class="deck-brass">Rozdział IV · Okresowość i okrąg jednostkowy</div>
+        <h2>Funkcje trygonometryczne <em>dowolnego kąta</em></h2>
+      </div>
+
+      <div class="chapter-grid wide-lab">
+        <div class="prose-col prose-col-wide">
+          <p>
+            Aby rozszerzyć trygonometrię poza kąty ostre trójkąta prostokątnego, umieszczamy kąt skierowany $\alpha$ w układzie współrzędnych: wierzchołek leży w punkcie $(0,0)$, ramię początkowe pokrywa się z dodatnią półosią $OX$, a ramię końcowe obraca się przeciwnie do ruchu wskazówek zegara (dla $\alpha &gt; 0$) lub zgodnie z nim (dla $\alpha &lt; 0$). Przecięcie ramienia końcowego z okręgiem o promieniu $r &gt; 0$ daje punkt $P(x, y)$, z którego odczytujemy definicje:
+          </p>
+          <p>
+            $$\sin\alpha = \frac{y}{r}, \qquad \cos\alpha = \frac{x}{r}, \qquad \operatorname{tg}\alpha = \frac{y}{x} \;(x \neq 0), \qquad \operatorname{ctg}\alpha = \frac{x}{y} \;(y \neq 0)$$
+          </p>
+          <p>
+            Dla okręgu jednostkowego ($r = 1$) współrzędne punktu $P$ to po prostu $(\cos\alpha, \sin\alpha)$. Ponieważ $P$ leży na okręgu $x^2 + y^2 = r^2$, dzielenie obu stron przez $r^2$ dowodzi bezpośrednio <strong>jedynki trygonometrycznej</strong> $\sin^2\alpha + \cos^2\alpha = 1$. Co więcej, obrót o kąt pełny $2\pi$ sprowadza ramię w to samo miejsce, a obrót o półpełny kąt $\pi$ odbija $P(x, y)$ na $(-x, -y)$, nie zmieniając ilorazu $\frac{-y}{-x} = \frac{y}{x}$. Stąd okres podstawowy sinusa i cosinusa wynosi $2\pi$, a tangensa i cotangensa — zaledwie $\pi$.
+          </p>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <div class="coord-label">Laboratorium 04 · Sprzężenie kołowo-falowe</div>
+              <div class="lab-title">Okrąg jednostkowy (przeciągaj punkt P) oraz wykres okresowy</div>
+            </div>
+            <div class="btn-group" id="trig-fn-group" role="group" aria-label="Wybór funkcji trygonometrycznej">
+              <button type="button" class="btn-chip active" data-fn="sin" onclick="selectTrigFn('sin')">sin x</button>
+              <button type="button" class="btn-chip" data-fn="cos" onclick="selectTrigFn('cos')">cos x</button>
+              <button type="button" class="btn-chip" data-fn="tan" onclick="selectTrigFn('tan')">tg x</button>
+              <button type="button" class="btn-chip" data-fn="cot" onclick="selectTrigFn('cot')">ctg x</button>
+            </div>
+          </div>
+
+          <div class="dual-canvas-grid">
+            <div class="observation-well">
+              <canvas id="canvas-trig-circle" class="plot-canvas" aria-label="Interaktywny okrąg jednostkowy"></canvas>
+            </div>
+            <div class="observation-well">
+              <canvas id="canvas-trig-wave" class="plot-canvas" aria-label="Wykres wybranej funkcji trygonometrycznej"></canvas>
+            </div>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="swatch brass"></span>sin α (rzędna y)</span>
+            <span class="legend-item"><span class="swatch sky"></span>cos α (odcięta x)</span>
+            <span class="legend-item"><span class="swatch mint"></span>tg α (odcinek na stycznej x = 1)</span>
+            <span class="legend-item"><span class="swatch coral"></span>Asymptoty i punkt α + π</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-field">
+              <label for="trig-alpha">Kąt α w radianach <span class="control-val" id="trig-alpha-val">π/4 ≈ 0.79 rad (45°)</span></label>
+              <input type="range" id="trig-alpha" min="-6.2832" max="6.2832" step="0.01745" value="0.7854" oninput="updateTrigAlpha(this.value)">
+            </div>
+            <div class="toggle-row">
+              <label class="toggle-check">
+                <input type="checkbox" id="trig-antipodal" onchange="drawTrigLab()">
+                Zaznacz odbicie α + π (-x, -y)
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-group" aria-label="Kąty charakterystyczne">
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(0)">0</button>
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(Math.PI / 6)">π/6</button>
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(Math.PI / 4)">π/4</button>
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(Math.PI / 3)">π/3</button>
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(Math.PI / 2)">π/2</button>
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(2 * Math.PI / 3)">2π/3</button>
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(Math.PI)">π</button>
+            <button type="button" class="btn-chip" onclick="setTrigAlpha(-Math.PI / 3)">-π/3</button>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-tile">
+              <div class="metric-label">sin α</div>
+              <div class="metric-value brass" id="trig-sin">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">cos α</div>
+              <div class="metric-value sky" id="trig-cos">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">tg α / ctg α</div>
+              <div class="metric-value mint" id="trig-tancot">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Ćwiartka i parzystość</div>
+              <div class="metric-value" id="trig-quad">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ V -->
+    <section id="rozdzial-5" class="chapter">
+      <div class="chapter-head">
+        <div class="deck-brass">Rozdział V · Odwracanie okresowości</div>
+        <h2>Funkcje <em>cyklometryczne</em> i pułapki złożeń</h2>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Ponieważ funkcje trygonometryczne są okresowe, każda prosta pozioma przecina ich pełny wykres nieskończenie wiele razy — nie są one różnowartościowe na całej swojej dziedzinie. Aby zdefiniować ich odwrotności, musimy <strong>zawęzić dziedzinę</strong> funkcji trygonometrycznej do maksymalnego przedziału monotoniczności zawierającego punkt $0$ (dla sinusa i tangensa) lub do przedziału $[0, \pi]$ (dla cosinusa i cotangensa). Tak otrzymane funkcje nazywamy <strong>funkcjami cyklometrycznymi</strong> (arcusami).
+          </p>
+
+          <div class="table-wrap">
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th>Funkcja</th>
+                  <th>Dziedzina $D$</th>
+                  <th>Zbiór wartości $ZW$</th>
+                  <th>Symetria</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$\arcsin x$</td>
+                  <td class="mono-num">[-1, 1]</td>
+                  <td class="mono-num">[-π/2, π/2]</td>
+                  <td>Nieparzysta: $\arcsin(-x) = -\arcsin x$</td>
+                </tr>
+                <tr>
+                  <td>$\arccos x$</td>
+                  <td class="mono-num">[-1, 1]</td>
+                  <td class="mono-num">[0, π]</td>
+                  <td>$\arccos(-x) = \pi - \arccos x$</td>
+                </tr>
+                <tr>
+                  <td>$\operatorname{arctg} x$</td>
+                  <td class="mono-num">(-∞, +∞)</td>
+                  <td class="mono-num">(-π/2, π/2)</td>
+                  <td>Nieparzysta: $\operatorname{arctg}(-x) = -\operatorname{arctg} x$</td>
+                </tr>
+                <tr>
+                  <td>$\operatorname{arcctg} x$</td>
+                  <td class="mono-num">(-∞, +∞)</td>
+                  <td class="mono-num">(0, π)</td>
+                  <td>$\operatorname{arcctg}(-x) = \pi - \operatorname{arcctg} x$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="theorem-box mint">
+            <div class="theorem-label">Tożsamości cyklometryczne i rozwiązywanie równań</div>
+            <p>
+              Na wspólnych dziedzinach zachodzą eleganckie zależności dopełnienia do kąta prostego oraz złożenia algebraiczne:
+            </p>
+            <p>
+              $$\arcsin x + \arccos x = \frac{\pi}{2} \quad (x \in [-1, 1]), \qquad \operatorname{arctg} x + \operatorname{arcctg} x = \frac{\pi}{2} \quad (x \in \mathbb{R})$$
+              $$\cos(\arcsin x) = \sqrt{1 - x^2}, \qquad \operatorname{tg}(\arcsin x) = \frac{x}{\sqrt{1 - x^2}} \quad (x \in (-1, 1))$$
+            </p>
+            <p>
+              Arcusy umożliwiają zapisanie pełnych rozwiązań równań trygonometrycznych dla dowolnego parametru $a$:
+              $$\sin x = a \iff x = \arcsin a + 2k\pi \;\lor\; x = \pi - \arcsin a + 2k\pi \quad (k \in \mathbb{Z},\; |a| \le 1)$$
+              $$\cos x = a \iff x = \arccos a + 2k\pi \;\lor\; x = -\arccos a + 2k\pi \quad (k \in \mathbb{Z},\; |a| \le 1)$$
+            </p>
+          </div>
+
+          <details class="proof-drawer">
+            <summary>Dowód tożsamości $\operatorname{tg}(\arcsin x) = \frac{x}{\sqrt{1 - x^2}}$ dla $x \in (-1, 1)$</summary>
+            <div class="proof-body">
+              <p>
+                Niech $p = \arcsin x$. Ponieważ $x \in (-1, 1)$, kąt $p$ należy do przedziału otwartego $(-\frac{\pi}{2}, \frac{\pi}{2})$ (IV lub I ćwiartka), a z definicji funkcji odwrotnej $\sin p = x$.
+              </p>
+              <p>
+                W I i IV ćwiartce $\cos p &gt; 0$, więc $\sqrt{\cos^2 p} = |\cos p| = \cos p$. Podstawiając $\cos p = \sqrt{1 - \sin^2 p} = \sqrt{1 - x^2}$, otrzymujemy:
+              </p>
+              <p>
+                $$\operatorname{tg}(\arcsin x) = \operatorname{tg} p = \frac{\sin p}{\cos p} = \frac{x}{\sqrt{1 - x^2}}$$
+              </p>
+            </div>
+          </details>
+
+          <p>
+            <strong>Pułapka kolejności złożeń:</strong> o ile $\sin(\arcsin x) = x$ jest prawdziwe dla każdego $x \in [-1, 1]$, o tyle równość $\arcsin(\sin \theta) = \theta$ zachodzi <em>wyłącznie</em> wtedy, gdy $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$. Poza tym przedziałem wynik zostaje „zawinięty” z powrotem do zbioru wartości $[-\frac{\pi}{2}, \frac{\pi}{2}]$.
+          </p>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <div class="coord-label">Laboratorium 05 · Zawężenie i odbicie</div>
+              <div class="lab-title">Główna gałąź trygonometryczna oraz wykres arcusa</div>
+            </div>
+          </div>
+
+          <div class="btn-group" id="arc-presets" role="group" aria-label="Wybór funkcji cyklometrycznej">
+            <button type="button" class="btn-chip active" data-fn="asin" onclick="selectArcFn('asin')">arcsin x</button>
+            <button type="button" class="btn-chip" data-fn="acos" onclick="selectArcFn('acos')">arccos x</button>
+            <button type="button" class="btn-chip" data-fn="atan" onclick="selectArcFn('atan')">arctg x</button>
+            <button type="button" class="btn-chip" data-fn="acot" onclick="selectArcFn('acot')">arcctg x</button>
+          </div>
+
+          <div class="observation-well tall">
+            <canvas id="canvas-arc" class="plot-canvas"></canvas>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="swatch brass"></span>Wybrana funkcja cyklometryczna</span>
+            <span class="legend-item"><span class="swatch mint"></span>Gałąź odwracalna (zawężona)</span>
+            <span class="legend-item"><span class="swatch ctx"></span>Pełna krzywa okresowa oraz y = x</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-field">
+              <label for="arc-x0">Argument x₀ funkcji arcus <span class="control-val" id="arc-x0-val">0.50</span></label>
+              <input type="range" id="arc-x0" min="-1.0" max="1.0" step="0.02" value="0.5" oninput="updateArcX0(this.value)">
+            </div>
+            <div class="control-field">
+              <label for="arc-theta">Test pułapki: θ dla arcsin(sin θ) <span class="control-val" id="arc-theta-val">2.62 rad (5π/6)</span></label>
+              <input type="range" id="arc-theta" min="-3.1416" max="4.7124" step="0.02" value="2.618" oninput="updateArcTheta(this.value)">
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-tile">
+              <div class="metric-label">Wartość arc(x₀)</div>
+              <div class="metric-value brass" id="arc-val">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Dopełnienie do π/2</div>
+              <div class="metric-value sky" id="arc-comp">—</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">Złożenie arcsin(sin θ)</div>
+              <div class="metric-value mint" id="arc-trap">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ VI -->
+    <section id="rozdzial-6" class="chapter">
+      <div class="chapter-head">
+        <div class="deck-brass">Rozdział VI · Weryfikacja pojęć</div>
+        <h2>Pułapki definicyjne: <em>sprawdź swoją intuicję</em></h2>
+      </div>
+
+      <p>
+        Poniższe pięć problemów skupia się na miejscach, w których rutyna rachunkowa najczęściej zawodzi: utracie symetrii dziedziny, zmianie znaku nierówności przy ułamkowej podstawie logarytmu oraz zawężaniu dziedziny przy funkcjach odwrotnych.
+      </p>
+
+      <div class="quiz-list">
+        <div class="quiz-card" data-q="1">
+          <div class="coord-label">Zagadnienie 01 · Symetria dziedziny</div>
+          <div class="quiz-q">Czy funkcja $f(x) = \log_{\frac{1}{2}} |x - 1|$ jest funkcją parzystą?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" onclick="answerQuiz(1, false, this)">Tak, ponieważ zawiera wartość bezwzględną.</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(1, true, this)">Nie, ponieważ jej dziedzina nie jest symetryczna względem zera.</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(1, false, this)">Jest nieparzysta.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-1">
+            Dziedziną jest $D_f = \mathbb{R} \setminus \{1\}$ (dla $x = 1$ liczba logarytmowana wynosi $0$). Ponieważ $-1 \in D_f$, lecz $1 \notin D_f$, dziedzina nie jest symetryczna względem zera. Wykres powstaje przez przesunięcie parzystej funkcji $\log_{\frac{1}{2}}|x|$ o wektor $[1, 0]$, więc jego osią symetrii jest prosta $x = 1$, a nie oś $OY$.
+          </div>
+        </div>
+
+        <div class="quiz-card" data-q="2">
+          <div class="coord-label">Zagadnienie 02 · Równość funkcji</div>
+          <div class="quiz-q">Która para wzorów definiuje dwie <strong>identyczne</strong> funkcje zmiennej rzeczywistej?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" onclick="answerQuiz(2, false, this)">$f(x) = \sin x$ oraz $g(x) = \sqrt{1 - \cos^2 x}$</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(2, true, this)">$f(x) = |x + 3|$ oraz $g(x) = \sqrt{x^2 + 6x + 9}$</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(2, false, this)">$f(x) = x - 2$ oraz $g(x) = \frac{x^2 - 4x + 4}{x - 2}$</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-2">
+            Aby dwie funkcje były równe, muszą mieć tę samą dziedzinę i przyporządkowywać te same wartości. Ponieważ $\sqrt{(x+3)^2} = |x+3|$ dla każdego $x \in \mathbb{R}$, druga para jest równa. W pierwszej parze $\sqrt{1 - \cos^2 x} = |\sin x| \neq \sin x$ dla $\sin x &lt; 0$, a w trzeciej ułamek ma dziedzinę $\mathbb{R} \setminus \{2\}$.
+          </div>
+        </div>
+
+        <div class="quiz-card" data-q="3">
+          <div class="coord-label">Zagadnienie 03 · Nierówności logarytmiczne</div>
+          <div class="quiz-q">Jaką nierówność równoważną otrzymamy dla $\log_{\frac{1}{2}}(x) &lt; \log_{\frac{1}{2}}(3)$?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" onclick="answerQuiz(3, false, this)">$0 &lt; x &lt; 3$</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(3, true, this)">$x &gt; 3$</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(3, false, this)">$x &lt; 3$</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-3">
+            Podstawa $a = \frac{1}{2} \in (0, 1)$ oznacza, że funkcja $\log_{\frac{1}{2}} x$ jest ściśle malejąca. Opuszczając logarytmy, odwracamy znak nierówności: $x &gt; 3$ (co automatycznie spełnia warunek dziedziny $x &gt; 0$).
+          </div>
+        </div>
+
+        <div class="quiz-card" data-q="4">
+          <div class="coord-label">Zagadnienie 04 · Złożenie z arcusem</div>
+          <div class="quiz-q">Ile wynosi wartość wyrażenia $\arcsin\!\left(\sin\frac{5\pi}{6}\right)$?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" onclick="answerQuiz(4, false, this)">$\frac{5\pi}{6}$</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(4, true, this)">$\frac{\pi}{6}$</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(4, false, this)">$-\frac{\pi}{6}$</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-4">
+            Kąt $\frac{5\pi}{6}$ leży poza zbiorem wartości funkcji $\arcsin$, czyli poza przedziałem $[-\frac{\pi}{2}, \frac{\pi}{2}]$. Ponieważ $\sin\frac{5\pi}{6} = \frac{1}{2}$, szukamy takiego kąta w $[-\frac{\pi}{2}, \frac{\pi}{2}]$, którego sinus wynosi $\frac{1}{2}$ — jest to $\frac{\pi}{6}$.
+          </div>
+        </div>
+
+        <div class="quiz-card" data-q="5">
+          <div class="coord-label">Zagadnienie 05 · Okresowość bez monotoniczności</div>
+          <div class="quiz-q">Czy funkcja stała $f(x) = 10$ jest funkcją okresową posiadającą okres podstawowy?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" onclick="answerQuiz(5, false, this)">Nie jest funkcją okresową.</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(5, false, this)">Tak, jej okresem podstawowym jest $T = 1$.</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz(5, true, this)">Jest okresowa, ale nie ma okresu podstawowego.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-5">
+            Dla funkcji stałej $f(x + T) = 10 = f(x)$ zachodzi dla każdej liczby rzeczywistej $T \neq 0$. Okres podstawowy definiujemy jako <em>najmniejszy dodatni</em> okres — a w zbiorze liczb rzeczywistych dodatnich $(0, +\infty)$ nie istnieje liczba najmniejsza.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>Kompendium analizy matematycznej · Funkcje elementarne, odwrotność i cyklometria</div>
+    <div class="coord-label">Skala wykresów: kartezjańska oraz biegunowa ($r = 1$)</div>
+  </footer>
+
+  <script>
+    /* ================================================================
+       THEME TOKENS & CANVAS ENGINE
+       ================================================================ */
+    function getTheme() {
+      const s = getComputedStyle(document.documentElement);
+      const g = (v, fb) => {
+        const val = s.getPropertyValue(v).trim();
+        return val || fb;
+      };
+      return {
+        bg: g('--background', '#0a101d'),
+        surface: g('--surface-container', '#111b2e'),
+        onSurface: g('--on-surface', '#f2ece1'),
+        muted: g('--on-surface-variant', '#9ba8bf'),
+        outline: g('--outline', '#384d73'),
+        grid: g('--outline-variant', '#21304d'),
+        brass: g('--data-1', '#dfaa5b'),
+        sky: g('--data-2', '#7cc4e8'),
+        mint: g('--data-3', '#52d19c'),
+        coral: g('--data-4', '#e07a5f'),
+        ctx: g('--data-context', '#4a5d80'),
+        fontMono: g('--font-label', 'JetBrains Mono, monospace')
+      };
+    }
+
+    function setupCanvas(canvas) {
+      if (!canvas) return null;
+      const parent = canvas.parentElement;
+      const w = parent ? parent.clientWidth : canvas.clientWidth;
+      const h = parent ? Math.max(parent.clientHeight, 340) : 360;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function makeMapper(w, h, xMin, xMax, yMin, yMax) {
+      const pad = 34;
+      const pw = w - pad * 2;
+      const ph = h - pad * 2;
+      const toX = (x) => pad + ((x - xMin) / (xMax - xMin)) * pw;
+      const toY = (y) => pad + ((yMax - y) / (yMax - yMin)) * ph;
+      const fromX = (px) => xMin + ((px - pad) / pw) * (xMax - xMin);
+      return { toX, toY, fromX, pad, pw, ph, xMin, xMax, yMin, yMax };
+    }
+
+    function drawGridAndAxes(ctx, w, h, map, theme, options) {
+      const opts = options || {};
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const xStep = opts.xStep || 1;
+      const yStep = opts.yStep || 1;
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = theme.grid;
+
+      // Vertical gridlines
+      const startX = Math.ceil(map.xMin / xStep) * xStep;
+      for (let x = startX; x <= map.xMax + 1e-6; x += xStep) {
+        const px = map.toX(x);
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, h);
+        ctx.stroke();
+      }
+
+      // Horizontal gridlines
+      const startY = Math.ceil(map.yMin / yStep) * yStep;
+      for (let y = startY; y <= map.yMax + 1e-6; y += yStep) {
+        const py = map.toY(y);
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(w, py);
+        ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = theme.outline;
+      ctx.lineWidth = 1.4;
+      if (map.yMin <= 0 && map.yMax >= 0) {
+        const ay = map.toY(0);
+        ctx.beginPath();
+        ctx.moveTo(0, ay);
+        ctx.lineTo(w, ay);
+        ctx.stroke();
+      }
+      if (map.xMin <= 0 && map.xMax >= 0) {
+        const ax = map.toX(0);
+        ctx.beginPath();
+        ctx.moveTo(ax, 0);
+        ctx.lineTo(ax, h);
+        ctx.stroke();
+      }
+
+      // Tick labels
+      ctx.font = `500 11px ${theme.fontMono}`;
+      ctx.fillStyle = theme.muted;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const yAxisLabelPos = (map.yMin <= 0 && map.yMax >= 0) ? Math.min(h - 18, Math.max(6, map.toY(0) + 5)) : h - 18;
+
+      for (let x = startX; x <= map.xMax + 1e-6; x += xStep) {
+        if (Math.abs(x) < 1e-6) continue;
+        const px = map.toX(x);
+        const label = opts.xFormatter ? opts.xFormatter(x) : String(Math.round(x * 100) / 100);
+        ctx.fillText(label, px, yAxisLabelPos);
+      }
+
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      const xAxisLabelPos = (map.xMin <= 0 && map.xMax >= 0) ? Math.max(28, Math.min(w - 6, map.toX(0) - 6)) : 28;
+      for (let y = startY; y <= map.yMax + 1e-6; y += yStep) {
+        if (Math.abs(y) < 1e-6) continue;
+        const py = map.toY(y);
+        const label = opts.yFormatter ? opts.yFormatter(y) : String(Math.round(y * 100) / 100);
+        ctx.fillText(label, xAxisLabelPos, py);
+      }
+
+      // Axis names
+      ctx.fillStyle = theme.sky;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      if (map.yMin <= 0 && map.yMax >= 0) {
+        ctx.fillText('x', w - 8, map.toY(0) - 6);
+      }
+      if (map.xMin <= 0 && map.xMax >= 0) {
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('y', map.toX(0) + 8, 8);
+      }
+    }
+
+    function plotCurve(ctx, map, fn, color, opts) {
+      const o = opts || {};
+      const xStart = o.xMin !== undefined ? o.xMin : map.xMin;
+      const xEnd = o.xMax !== undefined ? o.xMax : map.xMax;
+      const samples = o.samples || 450;
+      const jumpLimit = o.jumpLimit || (map.yMax - map.yMin) * 0.45;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = o.lineWidth || 2.2;
+      if (o.dashed) ctx.setLineDash([5, 5]);
+
+      let drawing = false;
+      let prevY = null;
+      ctx.beginPath();
+
+      for (let i = 0; i <= samples; i++) {
+        const x = xStart + ((xEnd - xStart) * i) / samples;
+        const y = fn(x);
+        const valid = typeof y === 'number' && Number.isFinite(y) && y >= map.yMin - 3 && y <= map.yMax + 3;
+        if (!valid) {
+          drawing = false;
+          prevY = null;
+          continue;
+        }
+        if (prevY !== null && Math.abs(y - prevY) > jumpLimit) {
+          drawing = false;
+        }
+        const px = map.toX(x);
+        const py = map.toY(y);
+        if (!drawing) {
+          ctx.moveTo(px, py);
+          drawing = true;
+        } else {
+          ctx.lineTo(px, py);
+        }
+        prevY = y;
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawDashedLine(ctx, x1, y1, x2, y2, color, width) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width || 1.3;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPoint(ctx, px, py, fill, stroke, radius) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(px, py, radius || 5, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawLabelTag(ctx, text, px, py, color, theme, align) {
+      ctx.save();
+      ctx.font = `600 11px ${theme.fontMono}`;
+      ctx.textAlign = align || 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = color;
+      ctx.fillText(text, px, py);
+      ctx.restore();
+    }
+
+    function formatPi(val) {
+      const ratios = [
+        [-2, '-2π'], [-1.5, '-3π/2'], [-1, '-π'], [-0.5, '-π/2'],
+        [0.5, 'π/2'], [1, 'π'], [1.5, '3π/2'], [2, '2π']
+      ];
+      const m = val / Math.PI;
+      for (let i = 0; i < ratios.length; i++) {
+        if (Math.abs(m - ratios[i][0]) < 0.03) return ratios[i][1];
+      }
+      return (Math.round(val * 100) / 100).toFixed(2);
+    }
+
+    /* ================================================================
+       LAB 1: PROPERTIES OF FUNCTIONS
+       ================================================================ */
+    const propState = { fnKey: 'exp_abs', x0: 1.2 };
+
+    const propDefs = {
+      exp_abs: {
+        eval: (x) => Math.pow(3, Math.abs(x)),
+        range: [-3.5, 3.5, -0.5, 6.5],
+        domainText: `D = ℝ, ZW = [1, +∞)`,
+        parity: `Parzysta (symetria OY)`,
+        parityClass: `brass`,
+        note: `Ograniczona z dołu (y ≥ 1), brak ograniczoności z góry; malejąca na (-∞, 0], rosnąca na [0, +∞).`,
+        asymptotes: []
+      },
+      exp_neg_abs: {
+        eval: (x) => Math.pow(3, -Math.abs(x)),
+        range: [-3.5, 3.5, -0.4, 1.8],
+        domainText: `D = ℝ, ZW = (0, 1]`,
+        parity: `Parzysta (symetria OY)`,
+        parityClass: `brass`,
+        note: `Ograniczona z dołu i z góry (0 < y ≤ 1); asymptota pozioma y = 0; rosnąca na (-∞, 0], malejąca na [0, +∞).`,
+        asymptotes: [{ type: 'y', val: 0 }]
+      },
+      log_abs: {
+        eval: (x) => Math.abs(x) < 1e-4 ? NaN : Math.log2(Math.abs(x)),
+        range: [-4, 4, -3.5, 3.5],
+        domainText: `D = ℝ \\ {0}, ZW = ℝ`,
+        parity: `Parzysta (symetria OY)`,
+        parityClass: `brass`,
+        note: `Dziedzina symetryczna (bez zera); asymptota pionowa x = 0; malejąca na (-∞, 0), rosnąca na (0, +∞).`,
+        asymptotes: [{ type: 'x', val: 0 }]
+      },
+      odd_poly: {
+        eval: (x) => x * x * x - x,
+        range: [-2.6, 2.6, -3.5, 3.5],
+        domainText: `D = ℝ, ZW = ℝ`,
+        parity: `Nieparzysta (symetria (0,0))`,
+        parityClass: `sky`,
+        note: `Miejsca zerowe -1, 0, 1; nie jest monotoniczna ani różnowartościowa na ℝ.`,
+        asymptotes: []
+      },
+      neither_rat: {
+        eval: (x) => Math.abs(x + 1) < 0.03 ? NaN : (x * x) / (x * x * x + 1),
+        range: [-3.5, 3.5, -3.5, 3.5],
+        domainText: `D = ℝ \\ {-1}, ZW = ℝ`,
+        parity: `Ani parzysta, ani nieparzysta`,
+        parityClass: `coral`,
+        note: `Dziedzina ℝ \\ {-1} nie jest symetryczna względem zera (1 ∈ D, lecz -1 ∉ D); asymptoty x = -1 i y = 0.`,
+        asymptotes: [{ type: 'x', val: -1 }, { type: 'y', val: 0 }]
+      },
+      mantissa: {
+        eval: (x) => x - Math.floor(x),
+        range: [-3.2, 3.2, -0.8, 2.0],
+        domainText: `D = ℝ, ZW = [0, 1)`,
+        parity: `Okresowa (T = 1), brak parzystości`,
+        parityClass: `mint`,
+        note: `Rosnąca na przedziałach [k, k+1), lecz niemonotoniczna na ℝ; ograniczona: 0 ≤ g(x) < 1.`,
+        asymptotes: [],
+        periodicStep: true
+      }
+    };
+
+    function selectPropFn(key) {
+      propState.fnKey = key;
+      const group = document.getElementById('prop-presets');
+      if (group) {
+        group.querySelectorAll('.btn-chip').forEach((b) => {
+          b.classList.toggle('active', b.dataset.fn === key);
+        });
+      }
+      drawPropPlot();
+    }
+
+    function updatePropX0(val) {
+      propState.x0 = parseFloat(val);
+      const lbl = document.getElementById('prop-x0-val');
+      if (lbl) lbl.textContent = propState.x0.toFixed(2);
+      drawPropPlot();
+    }
+
+    function drawPropPlot() {
+      const canvas = document.getElementById('canvas-prop');
+      const setup = setupCanvas(canvas);
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const theme = getTheme();
+      const def = propDefs[propState.fnKey];
+      const [xMin, xMax, yMin, yMax] = def.range;
+      const map = makeMapper(w, h, xMin, xMax, yMin, yMax);
+
+      drawGridAndAxes(ctx, w, h, map, theme);
+
+      // Asymptotes
+      def.asymptotes.forEach((a) => {
+        if (a.type === 'x') {
+          const px = map.toX(a.val);
+          drawDashedLine(ctx, px, 0, px, h, theme.coral, 1.4);
+          drawLabelTag(ctx, `x = ${a.val}`, px + 6, 18, theme.coral, theme);
+        } else {
+          const py = map.toY(a.val);
+          drawDashedLine(ctx, 0, py, w, py, theme.coral, 1.4);
+          drawLabelTag(ctx, `y = ${a.val}`, w - 58, py - 10, theme.coral, theme);
+        }
+      });
+
+      // Domain & Range projections
+      const showProjEl = document.getElementById('prop-show-proj');
+      if (showProjEl && showProjEl.checked) {
+        ctx.save();
+        ctx.strokeStyle = theme.mint;
+        ctx.lineWidth = 4;
+        ctx.globalAlpha = 0.65;
+        const y0 = map.toY(0);
+        const x0ax = map.toX(0);
+        // Domain projection on OX
+        if (propState.fnKey === 'log_abs') {
+          ctx.beginPath();
+          ctx.moveTo(map.toX(xMin), y0);
+          ctx.lineTo(x0ax - 5, y0);
+          ctx.moveTo(x0ax + 5, y0);
+          ctx.lineTo(map.toX(xMax), y0);
+          ctx.stroke();
+        } else if (propState.fnKey === 'neither_rat') {
+          ctx.beginPath();
+          ctx.moveTo(map.toX(xMin), y0);
+          ctx.lineTo(map.toX(-1) - 5, y0);
+          ctx.moveTo(map.toX(-1) + 5, y0);
+          ctx.lineTo(map.toX(xMax), y0);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(map.toX(xMin), y0);
+          ctx.lineTo(map.toX(xMax), y0);
+          ctx.stroke();
+        }
+
+        // Range projection on OY
+        let rMin = yMin;
+        let rMax = yMax;
+        if (propState.fnKey === 'exp_abs') { rMin = 1; rMax = yMax; }
+        else if (propState.fnKey === 'exp_neg_abs') { rMin = 0.03; rMax = 1; }
+        else if (propState.fnKey === 'mantissa') { rMin = 0; rMax = 0.98; }
+        ctx.beginPath();
+        ctx.moveTo(x0ax, map.toY(rMin));
+        ctx.lineTo(x0ax, map.toY(rMax));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Main curve
+      if (def.periodicStep) {
+        for (let k = Math.floor(xMin) - 1; k <= Math.ceil(xMax); k++) {
+          const sx = Math.max(xMin, k);
+          const ex = Math.min(xMax, k + 1);
+          if (ex <= sx) continue;
+          ctx.save();
+          ctx.strokeStyle = theme.brass;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(map.toX(sx), map.toY(sx - k));
+          ctx.lineTo(map.toX(ex), map.toY(ex - k));
+          ctx.stroke();
+          ctx.restore();
+          if (k >= xMin && k <= xMax) {
+            drawPoint(ctx, map.toX(k), map.toY(0), theme.brass, theme.brass, 4.5);
+          }
+          if (k + 1 >= xMin && k + 1 <= xMax) {
+            drawPoint(ctx, map.toX(k + 1), map.toY(1), theme.bg, theme.brass, 4.5);
+          }
+        }
+      } else {
+        plotCurve(ctx, map, def.eval, theme.brass, { lineWidth: 2.5 });
+      }
+
+      // Probe point x0 and -x0
+      const x0 = propState.x0;
+      const fx0 = def.eval(x0);
+      const fneg = def.eval(-x0);
+      const showSymEl = document.getElementById('prop-show-sym');
+
+      if (showSymEl && showSymEl.checked) {
+        if (Number.isFinite(fx0) && fx0 >= yMin && fx0 <= yMax) {
+          const px = map.toX(x0);
+          const py = map.toY(fx0);
+          drawDashedLine(ctx, px, map.toY(0), px, py, theme.brass, 1.2);
+          drawDashedLine(ctx, map.toX(0), py, px, py, theme.brass, 1.2);
+          drawPoint(ctx, px, py, theme.brass, theme.bg, 5.5);
+        }
+        if (Number.isFinite(fneg) && fneg >= yMin && fneg <= yMax) {
+          const nx = map.toX(-x0);
+          const ny = map.toY(fneg);
+          drawDashedLine(ctx, nx, map.toY(0), nx, ny, theme.sky, 1.2);
+          drawPoint(ctx, nx, ny, theme.sky, theme.bg, 5.5);
+        }
+      }
+
+      // Telemetry updates
+      const elFx0 = document.getElementById('prop-fx0');
+      const elFneg = document.getElementById('prop-fnegx0');
+      const elParity = document.getElementById('prop-parity');
+      const elDom = document.getElementById('prop-dom');
+      const elNote = document.getElementById('prop-note');
+
+      if (elFx0) elFx0.textContent = Number.isFinite(fx0) ? `f(${x0.toFixed(2)}) = ${fx0.toFixed(3)}` : `nieokreślona`;
+      if (elFneg) elFneg.textContent = Number.isFinite(fneg) ? `f(${(-x0).toFixed(2)}) = ${fneg.toFixed(3)}` : `nieokreślona (-x₀ ∉ D)`;
+      if (elParity) {
+        elParity.textContent = def.parity;
+        elParity.className = `metric-value ${def.parityClass}`;
+      }
+      if (elDom) elDom.textContent = def.domainText;
+      if (elNote) elNote.textContent = def.note;
+    }
+
+    /* ================================================================
+       LAB 2: INVERSE FUNCTIONS & HORIZONTAL LINE TEST
+       ================================================================ */
+    const invState = { fnKey: 'cubic', yc: 1.0, x0: 1.2 };
+
+    const invDefs = {
+      cubic: {
+        f: (x) => x * x * x,
+        inv: (x) => Math.cbrt(x),
+        xMinDom: -Infinity,
+        invertible: true,
+        formula: `f⁻¹(x) = ∛x, D = ℝ`,
+        range: [-3.2, 3.2, -3.2, 3.2],
+        solveYc: (c) => [Math.cbrt(c)]
+      },
+      quad_full: {
+        f: (x) => x * x - x,
+        inv: null,
+        xMinDom: -Infinity,
+        invertible: false,
+        formula: `Brak (nie jest 1-1 na ℝ)`,
+        range: [-2.5, 3.5, -1.5, 4.0],
+        solveYc: (c) => {
+          const d = 1 + 4 * c;
+          if (d < 0) return [];
+          if (Math.abs(d) < 1e-6) return [0.5];
+          return [(1 - Math.sqrt(d)) / 2, (1 + Math.sqrt(d)) / 2];
+        }
+      },
+      quad_rest: {
+        f: (x) => x >= 1 ? x * x - x : NaN,
+        inv: (x) => x >= 0 ? (1 + Math.sqrt(1 + 4 * x)) / 2 : NaN,
+        xMinDom: 1,
+        invertible: true,
+        formula: `f⁻¹(x) = (1 + √(1+4x))/2, x ≥ 0`,
+        range: [-0.8, 4.2, -0.8, 4.2],
+        solveYc: (c) => c >= 0 ? [(1 + Math.sqrt(1 + 4 * c)) / 2] : []
+      },
+      homographic: {
+        f: (x) => Math.abs(x - 1) < 0.03 ? NaN : (x + 1) / (x - 1),
+        inv: (x) => Math.abs(x - 1) < 0.03 ? NaN : (x + 1) / (x - 1),
+        xMinDom: -Infinity,
+        invertible: true,
+        formula: `f⁻¹(x) = (x+1)/(x-1) (inwolucja)`,
+        range: [-3.5, 4.5, -3.5, 4.5],
+        asymptote: 1,
+        solveYc: (c) => Math.abs(c - 1) < 1e-4 ? [] : [(c + 1) / (c - 1)]
+      },
+      exp2: {
+        f: (x) => Math.pow(2, x),
+        inv: (x) => x > 0.01 ? Math.log2(x) : NaN,
+        xMinDom: -Infinity,
+        invertible: true,
+        formula: `f⁻¹(x) = log₂ x, x ∈ (0, +∞)`,
+        range: [-3.2, 4.2, -3.2, 4.2],
+        solveYc: (c) => c > 0 ? [Math.log2(c)] : []
+      }
+    };
+
+    function selectInvFn(key) {
+      invState.fnKey = key;
+      const group = document.getElementById('inv-presets');
+      if (group) {
+        group.querySelectorAll('.btn-chip').forEach((b) => {
+          b.classList.toggle('active', b.dataset.fn === key);
+        });
+      }
+      if (key === 'quad_rest' && invState.x0 < 1) {
+        invState.x0 = 1.6;
+        const sl = document.getElementById('inv-x0');
+        const lb = document.getElementById('inv-x0-val');
+        if (sl) sl.value = 1.6;
+        if (lb) lb.textContent = '1.60';
+      }
+      drawInvPlot();
+    }
+
+    function updateInvYc(val) {
+      invState.yc = parseFloat(val);
+      const lbl = document.getElementById('inv-yc-val');
+      if (lbl) lbl.textContent = invState.yc.toFixed(2);
+      drawInvPlot();
+    }
+
+    function updateInvX0(val) {
+      invState.x0 = parseFloat(val);
+      const lbl = document.getElementById('inv-x0-val');
+      if (lbl) lbl.textContent = invState.x0.toFixed(2);
+      drawInvPlot();
+    }
+
+    function drawInvPlot() {
+      const canvas = document.getElementById('canvas-inv');
+      const setup = setupCanvas(canvas);
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const theme = getTheme();
+      const def = invDefs[invState.fnKey];
+      const [xMin, xMax, yMin, yMax] = def.range;
+      const map = makeMapper(w, h, xMin, xMax, yMin, yMax);
+
+      drawGridAndAxes(ctx, w, h, map, theme);
+
+      // Diagonal y = x
+      plotCurve(ctx, map, (x) => x, theme.ctx, { lineWidth: 1.4, dashed: true });
+      drawLabelTag(ctx, 'y = x', map.toX(xMax - 0.8), map.toY(xMax - 0.55), theme.muted, theme);
+
+      // Homographic asymptotes
+      if (def.asymptote !== undefined) {
+        const ax = map.toX(def.asymptote);
+        const ay = map.toY(def.asymptote);
+        drawDashedLine(ctx, ax, 0, ax, h, theme.ctx, 1.1);
+        drawDashedLine(ctx, 0, ay, w, ay, theme.ctx, 1.1);
+      }
+
+      // Function f(x)
+      plotCurve(ctx, map, def.f, theme.brass, { lineWidth: 2.6 });
+
+      // Inverse f^-1(x)
+      if (def.inv) {
+        plotCurve(ctx, map, def.inv, theme.sky, { lineWidth: 2.4 });
+        if (invState.fnKey === 'quad_rest') {
+          drawPoint(ctx, map.toX(1), map.toY(0), theme.brass, theme.bg, 4.5);
+          drawPoint(ctx, map.toX(0), map.toY(1), theme.sky, theme.bg, 4.5);
+        }
+      }
+
+      // Horizontal test line y = yc
+      const yc = invState.yc;
+      if (yc >= yMin && yc <= yMax) {
+        const py = map.toY(yc);
+        drawDashedLine(ctx, 0, py, w, py, theme.coral, 1.5);
+        drawLabelTag(ctx, `y = ${yc.toFixed(2)}`, 10, py - 10, theme.coral, theme);
+      }
+
+      const hits = def.solveYc(yc);
+      hits.forEach((hx) => {
+        if (hx >= xMin && hx <= xMax && yc >= yMin && yc <= yMax) {
+          drawPoint(ctx, map.toX(hx), map.toY(yc), theme.coral, theme.bg, 5);
+        }
+      });
+
+      // Reflected pair P(x0, f(x0)) and P'(f(x0), x0)
+      const x0 = invState.x0;
+      const fx0 = def.f(x0);
+      const elPair = document.getElementById('inv-pair');
+      if (Number.isFinite(fx0)) {
+        const px = map.toX(x0);
+        const py = map.toY(fx0);
+        const rx = map.toX(fx0);
+        const ry = map.toY(x0);
+        if (def.invertible) {
+          drawDashedLine(ctx, px, py, rx, ry, theme.muted, 1.1);
+          drawPoint(ctx, rx, ry, theme.sky, theme.bg, 5.5);
+        }
+        drawPoint(ctx, px, py, theme.brass, theme.bg, 5.5);
+        if (elPair) {
+          elPair.textContent = def.invertible
+            ? `(${x0.toFixed(2)}, ${fx0.toFixed(2)}) ↔ (${fx0.toFixed(2)}, ${x0.toFixed(2)})`
+            : `P(${x0.toFixed(2)}, ${fx0.toFixed(2)}) — brak jednoznacznego P'`;
+        }
+      } else if (elPair) {
+        elPair.textContent = `x₀ = ${x0.toFixed(2)} poza dziedziną`;
+      }
+
+      const elHits = document.getElementById('inv-hits');
+      const elStatus = document.getElementById('inv-status');
+      const elFormula = document.getElementById('inv-formula');
+
+      if (elHits) elHits.textContent = `${hits.length} ${hits.length === 1 ? 'punkt' : 'punkty/ów'}`;
+      if (elStatus) {
+        elStatus.textContent = def.invertible ? `Różnowartościowa (1-1)` : `Nieróżnowartościowa`;
+        elStatus.className = `metric-value ${def.invertible ? 'mint' : 'coral'}`;
+      }
+      if (elFormula) elFormula.textContent = def.formula;
+    }
+
+    /* ================================================================
+       LAB 3: EXPONENTIAL & LOGARITHMIC DUALISM
+       ================================================================ */
+    const expState = { a: 2.0, x0: 1.0 };
+
+    function setExpBase(val) {
+      expState.a = val;
+      const sl = document.getElementById('explog-a');
+      const lb = document.getElementById('explog-a-val');
+      if (sl) sl.value = val;
+      if (lb) lb.textContent = val.toFixed(2);
+      const group = document.getElementById('explog-presets');
+      if (group) {
+        group.querySelectorAll('.btn-chip').forEach((b) => {
+          b.classList.toggle('active', Math.abs(parseFloat(b.dataset.a) - val) < 0.01);
+        });
+      }
+      drawExpLogPlot();
+    }
+
+    function updateExpBase(val) {
+      expState.a = parseFloat(val);
+      const lb = document.getElementById('explog-a-val');
+      if (lb) lb.textContent = expState.a.toFixed(2);
+      const group = document.getElementById('explog-presets');
+      if (group) {
+        group.querySelectorAll('.btn-chip').forEach((b) => {
+          b.classList.toggle('active', Math.abs(parseFloat(b.dataset.a) - expState.a) < 0.02);
+        });
+      }
+      drawExpLogPlot();
+    }
+
+    function updateExpX0(val) {
+      expState.x0 = parseFloat(val);
+      const lb = document.getElementById('explog-x0-val');
+      if (lb) lb.textContent = expState.x0.toFixed(2);
+      drawExpLogPlot();
+    }
+
+    function drawExpLogPlot() {
+      const canvas = document.getElementById('canvas-explog');
+      const setup = setupCanvas(canvas);
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const theme = getTheme();
+      const map = makeMapper(w, h, -3.5, 4.5, -3.5, 4.5);
+
+      drawGridAndAxes(ctx, w, h, map, theme);
+
+      // Diagonal y = x
+      plotCurve(ctx, map, (x) => x, theme.ctx, { lineWidth: 1.4, dashed: true });
+      drawLabelTag(ctx, 'y = x', map.toX(3.6), map.toY(3.9), theme.muted, theme);
+
+      const a = expState.a;
+      const isSingularity = Math.abs(a - 1) < 0.025;
+
+      // Optional cosh(x)
+      const coshEl = document.getElementById('explog-cosh');
+      if (coshEl && coshEl.checked) {
+        plotCurve(ctx, map, (x) => Math.cosh(x), theme.mint, { lineWidth: 2 });
+        drawLabelTag(ctx, 'cosh(x)', map.toX(1.65), map.toY(2.7), theme.mint, theme);
+      }
+
+      // Exponential y = a^x
+      plotCurve(ctx, map, (x) => Math.pow(a, x), theme.brass, { lineWidth: 2.6 });
+
+      // Logarithmic y = log_a(x)
+      if (!isSingularity) {
+        plotCurve(ctx, map, (x) => x > 0.005 ? Math.log(x) / Math.log(a) : NaN, theme.sky, { lineWidth: 2.5 });
+      }
+
+      // Fixed intercepts (0,1) and (1,0)
+      drawPoint(ctx, map.toX(0), map.toY(1), theme.brass, theme.bg, 4.5);
+      if (!isSingularity) {
+        drawPoint(ctx, map.toX(1), map.toY(0), theme.sky, theme.bg, 4.5);
+      }
+
+      // Probe points
+      const x0 = expState.x0;
+      const y0 = Math.pow(a, x0);
+      const px = map.toX(x0);
+      const py = map.toY(y0);
+      if (!isSingularity) {
+        const rx = map.toX(y0);
+        const ry = map.toY(x0);
+        if (y0 <= 4.5) {
+          drawDashedLine(ctx, px, py, rx, ry, theme.muted, 1.1);
+          drawPoint(ctx, rx, ry, theme.sky, theme.bg, 5.5);
+        }
+      }
+      if (y0 <= 4.5) {
+        drawPoint(ctx, px, py, theme.brass, theme.bg, 5.5);
+      }
+
+      // Telemetry
+      const elMono = document.getElementById('explog-mono');
+      const elIneq = document.getElementById('explog-ineq');
+      const elPtExp = document.getElementById('explog-pt-exp');
+      const elPtLog = document.getElementById('explog-pt-log');
+
+      if (isSingularity) {
+        if (elMono) { elMono.textContent = `Stała (a = 1)`; elMono.className = `metric-value coral`; }
+        if (elIneq) elIneq.textContent = `Brak logarytmu przy podstawie 1`;
+        if (elPtExp) elPtExp.textContent = `(${x0.toFixed(2)}, 1.00)`;
+        if (elPtLog) elPtLog.textContent = `Nie istnieje (wymagane a ≠ 1)`;
+      } else if (a > 1) {
+        if (elMono) { elMono.textContent = `Ściśle rosnące (a > 1)`; elMono.className = `metric-value mint`; }
+        if (elIneq) elIneq.textContent = `aˣ¹ < aˣ² ⇔ x₁ < x₂ (bez zmiany)`;
+        if (elPtExp) elPtExp.textContent = `(${x0.toFixed(2)}, ${y0.toFixed(3)})`;
+        if (elPtLog) elPtLog.textContent = `(${y0.toFixed(3)}, ${x0.toFixed(2)})`;
+      } else {
+        if (elMono) { elMono.textContent = `Ściśle malejące (0 < a < 1)`; elMono.className = `metric-value coral`; }
+        if (elIneq) elIneq.textContent = `aˣ¹ < aˣ² ⇔ x₁ > x₂ (zmiana znaku!)`;
+        if (elPtExp) elPtExp.textContent = `(${x0.toFixed(2)}, ${y0.toFixed(3)})`;
+        if (elPtLog) elPtLog.textContent = `(${y0.toFixed(3)}, ${x0.toFixed(2)})`;
+      }
+    }
+
+    /* ================================================================
+       LAB 4: TRIGONOMETRY UNIT CIRCLE + WAVE
+       ================================================================ */
+    const trigState = { fn: 'sin', alpha: Math.PI / 4, dragging: false };
+
+    function selectTrigFn(fn) {
+      trigState.fn = fn;
+      const group = document.getElementById('trig-fn-group');
+      if (group) {
+        group.querySelectorAll('.btn-chip').forEach((b) => {
+          b.classList.toggle('active', b.dataset.fn === fn);
+        });
+      }
+      drawTrigLab();
+    }
+
+    function setTrigAlpha(val) {
+      trigState.alpha = val;
+      const sl = document.getElementById('trig-alpha');
+      if (sl) sl.value = val;
+      updateTrigLabel();
+      drawTrigLab();
+    }
+
+    function updateTrigAlpha(val) {
+      trigState.alpha = parseFloat(val);
+      updateTrigLabel();
+      drawTrigLab();
+    }
+
+    function updateTrigLabel() {
+      const lb = document.getElementById('trig-alpha-val');
+      if (!lb) return;
+      const deg = Math.round((trigState.alpha * 180) / Math.PI);
+      lb.textContent = `${formatPi(trigState.alpha)} rad (${deg}°)`;
+    }
+
+    function drawTrigLab() {
+      drawTrigCircle();
+      drawTrigWave();
+      updateTrigTelemetry();
+    }
+
+    function drawTrigCircle() {
+      const canvas = document.getElementById('canvas-trig-circle');
+      const setup = setupCanvas(canvas);
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const theme = getTheme();
+
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const R = Math.min(w, h) * 0.34;
+
+      // Axes & Quadrant numerals
+      ctx.strokeStyle = theme.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+      ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+      ctx.stroke();
+
+      ctx.font = `500 12px ${theme.fontMono}`;
+      ctx.fillStyle = theme.ctx;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('I (+,+)', cx + R * 0.72, cy - R * 0.72);
+      ctx.fillText('II (-,+)', cx - R * 0.72, cy - R * 0.72);
+      ctx.fillText('III (-,-)', cx - R * 0.72, cy + R * 0.72);
+      ctx.fillText('IV (+,-)', cx + R * 0.72, cy + R * 0.72);
+
+      // Unit circle
+      ctx.strokeStyle = theme.outline;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const a = trigState.alpha;
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      const px = cx + R * ca;
+      const py = cy - R * sa;
+
+      // Angle arc
+      ctx.save();
+      ctx.strokeStyle = theme.brass;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      if (a >= 0) {
+        ctx.arc(cx, cy, R * 0.24, 0, -a, true);
+      } else {
+        ctx.arc(cx, cy, R * 0.24, 0, -a, false);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // cos (horizontal) & sin (vertical)
+      ctx.strokeStyle = theme.sky;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(px, cy);
+      ctx.stroke();
+
+      ctx.strokeStyle = theme.brass;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(px, cy);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      // Tangent line at x = 1 if tan selected
+      if (trigState.fn === 'tan' && Math.abs(ca) > 0.08) {
+        const ta = sa / ca;
+        const ty = cy - R * ta;
+        const tx = cx + R;
+        drawDashedLine(ctx, tx, 12, tx, h - 12, theme.ctx, 1.1);
+        drawDashedLine(ctx, cx, cy, tx, ty, theme.muted, 1.1);
+        if (ty >= 0 && ty <= h) {
+          ctx.strokeStyle = theme.mint;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(tx, cy);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+          drawPoint(ctx, tx, ty, theme.mint, theme.bg, 4.5);
+        }
+      }
+
+      // Radius vector
+      ctx.strokeStyle = theme.onSurface;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      // Antipodal point alpha + pi
+      const antiEl = document.getElementById('trig-antipodal');
+      if (antiEl && antiEl.checked) {
+        const ax = cx - R * ca;
+        const ay = cy + R * sa;
+        drawDashedLine(ctx, px, py, ax, ay, theme.coral, 1.4);
+        drawPoint(ctx, ax, ay, theme.coral, theme.bg, 5);
+        drawLabelTag(ctx, 'α+π (-x,-y)', ax + 8, ay + 10, theme.coral, theme);
+      }
+
+      drawPoint(ctx, px, py, theme.brass, theme.bg, 6);
+      drawLabelTag(ctx, `P`, px + 10, py - 10, theme.onSurface, theme);
+    }
+
+    function drawTrigWave() {
+      const canvas = document.getElementById('canvas-trig-wave');
+      const setup = setupCanvas(canvas);
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const theme = getTheme();
+      const yLim = (trigState.fn === 'tan' || trigState.fn === 'cot') ? 3.2 : 1.6;
+      const map = makeMapper(w, h, -2 * Math.PI, 2 * Math.PI, -yLim, yLim);
+
+      drawGridAndAxes(ctx, w, h, map, theme, {
+        xStep: Math.PI / 2,
+        yStep: 1,
+        xFormatter: (x) => formatPi(x)
+      });
+
+      // Asymptotes for tan / cot
+      if (trigState.fn === 'tan') {
+        [-1.5, -0.5, 0.5, 1.5].forEach((k) => {
+          const ax = map.toX(k * Math.PI);
+          drawDashedLine(ctx, ax, 0, ax, h, theme.coral, 1.2);
+        });
+      } else if (trigState.fn === 'cot') {
+        [-2, -1, 0, 1, 2].forEach((k) => {
+          const ax = map.toX(k * Math.PI);
+          drawDashedLine(ctx, ax, 0, ax, h, theme.coral, 1.2);
+        });
+      }
+
+      // Period bracket
+      const period = (trigState.fn === 'tan' || trigState.fn === 'cot') ? Math.PI : 2 * Math.PI;
+      const pyBr = map.toY(yLim * 0.84);
+      ctx.save();
+      ctx.strokeStyle = theme.mint;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(map.toX(0), pyBr);
+      ctx.lineTo(map.toX(period), pyBr);
+      ctx.moveTo(map.toX(0), pyBr - 4); ctx.lineTo(map.toX(0), pyBr + 4);
+      ctx.moveTo(map.toX(period), pyBr - 4); ctx.lineTo(map.toX(period), pyBr + 4);
+      ctx.stroke();
+      drawLabelTag(ctx, `T = ${period === Math.PI ? 'π' : '2π'}`, map.toX(period / 2) - 18, pyBr - 10, theme.mint, theme);
+      ctx.restore();
+
+      const evaluators = {
+        sin: (x) => Math.sin(x),
+        cos: (x) => Math.cos(x),
+        tan: (x) => Math.abs(Math.cos(x)) < 0.03 ? NaN : Math.tan(x),
+        cot: (x) => Math.abs(Math.sin(x)) < 0.03 ? NaN : Math.cos(x) / Math.sin(x)
+      };
+
+      const fnColor = trigState.fn === 'cos' ? theme.sky : (trigState.fn === 'sin' ? theme.brass : theme.mint);
+      plotCurve(ctx, map, evaluators[trigState.fn], fnColor, { lineWidth: 2.5, jumpLimit: 2.5 });
+
+      const a = trigState.alpha;
+      const val = evaluators[trigState.fn](a);
+      const px = map.toX(a);
+      drawDashedLine(ctx, px, 0, px, h, theme.ctx, 1.1);
+      if (Number.isFinite(val) && Math.abs(val) <= yLim) {
+        drawPoint(ctx, px, map.toY(val), fnColor, theme.bg, 5.5);
+      }
+    }
+
+    function updateTrigTelemetry() {
+      const a = trigState.alpha;
+      const s = Math.sin(a);
+      const c = Math.cos(a);
+
+      const elSin = document.getElementById('trig-sin');
+      const elCos = document.getElementById('trig-cos');
+      const elTan = document.getElementById('trig-tancot');
+      const elQuad = document.getElementById('trig-quad');
+
+      if (elSin) elSin.textContent = s.toFixed(4);
+      if (elCos) elCos.textContent = c.toFixed(4);
+
+      const tanText = Math.abs(c) < 1e-3 ? 'nieokr.' : (s / c).toFixed(3);
+      const cotText = Math.abs(s) < 1e-3 ? 'nieokr.' : (c / s).toFixed(3);
+      if (elTan) elTan.textContent = `tg=${tanText} | ctg=${cotText}`;
+
+      let q = 'Oś';
+      if (s > 1e-3 && c > 1e-3) q = 'I ćw.';
+      else if (s > 1e-3 && c < -1e-3) q = 'II ćw.';
+      else if (s < -1e-3 && c < -1e-3) q = 'III ćw.';
+      else if (s < -1e-3 && c > 1e-3) q = 'IV ćw.';
+      const par = trigState.fn === 'cos' ? 'cos parzysty' : `${trigState.fn} nieparzysty`;
+      if (elQuad) elQuad.textContent = `${q} · ${par}`;
+    }
+
+    function bindCircleDrag() {
+      const canvas = document.getElementById('canvas-trig-circle');
+      if (!canvas) return;
+
+      function updateFromEvent(ev) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        const dx = clientX - rect.left - rect.width / 2;
+        const dy = -(clientY - rect.top - rect.height / 2);
+        const angle = Math.atan2(dy, dx);
+        setTrigAlpha(angle);
+      }
+
+      canvas.addEventListener('pointerdown', (ev) => {
+        trigState.dragging = true;
+        canvas.setPointerCapture(ev.pointerId);
+        updateFromEvent(ev);
+      });
+      canvas.addEventListener('pointermove', (ev) => {
+        if (trigState.dragging) updateFromEvent(ev);
+      });
+      canvas.addEventListener('pointerup', () => { trigState.dragging = false; });
+      canvas.addEventListener('pointercancel', () => { trigState.dragging = false; });
+    }
+
+    /* ================================================================
+       LAB 5: CYCLOMETRIC FUNCTIONS (ARCUS)
+       ================================================================ */
+    const arcState = { fnKey: 'asin', x0: 0.5, theta: (5 * Math.PI) / 6 };
+
+    const arcDefs = {
+      asin: {
+        parent: (x) => Math.sin(x),
+        branchRange: [-Math.PI / 2, Math.PI / 2],
+        arc: (x) => (x >= -1 && x <= 1) ? Math.asin(x) : NaN,
+        asym: [-Math.PI / 2, Math.PI / 2],
+        isAsymDashed: false,
+        xRange: [-1, 1],
+        compName: 'arccos',
+        compFn: (x) => Math.acos(x)
+      },
+      acos: {
+        parent: (x) => Math.cos(x),
+        branchRange: [0, Math.PI],
+        arc: (x) => (x >= -1 && x <= 1) ? Math.acos(x) : NaN,
+        asym: [0, Math.PI],
+        isAsymDashed: false,
+        xRange: [-1, 1],
+        compName: 'arcsin',
+        compFn: (x) => Math.asin(x)
+      },
+      atan: {
+        parent: (x) => Math.abs(Math.cos(x)) < 0.03 ? NaN : Math.tan(x),
+        branchRange: [-Math.PI / 2 + 0.05, Math.PI / 2 - 0.05],
+        arc: (x) => Math.atan(x),
+        asym: [-Math.PI / 2, Math.PI / 2],
+        isAsymDashed: true,
+        xRange: [-3.5, 3.5],
+        compName: 'arcctg',
+        compFn: (x) => Math.PI / 2 - Math.atan(x)
+      },
+      acot: {
+        parent: (x) => Math.abs(Math.sin(x)) < 0.03 ? NaN : Math.cos(x) / Math.sin(x),
+        branchRange: [0.05, Math.PI - 0.05],
+        arc: (x) => Math.PI / 2 - Math.atan(x),
+        asym: [0, Math.PI],
+        isAsymDashed: true,
+        xRange: [-3.5, 3.5],
+        compName: 'arctg',
+        compFn: (x) => Math.atan(x)
+      }
+    };
+
+    function selectArcFn(key) {
+      arcState.fnKey = key;
+      const group = document.getElementById('arc-presets');
+      if (group) {
+        group.querySelectorAll('.btn-chip').forEach((b) => {
+          b.classList.toggle('active', b.dataset.fn === key);
+        });
+      }
+      const def = arcDefs[key];
+      const sl = document.getElementById('arc-x0');
+      if (sl) {
+        sl.min = def.xRange[0];
+        sl.max = def.xRange[1];
+        if (arcState.x0 < def.xRange[0] || arcState.x0 > def.xRange[1]) {
+          arcState.x0 = Math.max(def.xRange[0], Math.min(def.xRange[1], arcState.x0));
+        }
+        sl.value = arcState.x0;
+      }
+      const lb = document.getElementById('arc-x0-val');
+      if (lb) lb.textContent = arcState.x0.toFixed(2);
+      drawArcPlot();
+    }
+
+    function updateArcX0(val) {
+      arcState.x0 = parseFloat(val);
+      const lb = document.getElementById('arc-x0-val');
+      if (lb) lb.textContent = arcState.x0.toFixed(2);
+      drawArcPlot();
+    }
+
+    function updateArcTheta(val) {
+      arcState.theta = parseFloat(val);
+      const lb = document.getElementById('arc-theta-val');
+      if (lb) {
+        lb.textContent = `${arcState.theta.toFixed(2)} rad (${formatPi(arcState.theta)})`;
+      }
+      drawArcPlot();
+    }
+
+    function drawArcPlot() {
+      const canvas = document.getElementById('canvas-arc');
+      const setup = setupCanvas(canvas);
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const theme = getTheme();
+      const def = arcDefs[arcState.fnKey];
+      const map = makeMapper(w, h, -3.6, 3.6, -2.2, 3.6);
+
+      drawGridAndAxes(ctx, w, h, map, theme, {
+        xStep: 1,
+        yStep: Math.PI / 2,
+        yFormatter: (y) => formatPi(y)
+      });
+
+      // Diagonal y = x
+      plotCurve(ctx, map, (x) => x, theme.ctx, { lineWidth: 1.3, dashed: true });
+      drawLabelTag(ctx, 'y = x', map.toX(2.9), map.toY(3.25), theme.muted, theme);
+
+      // Horizontal bounds / asymptotes for arcus
+      def.asym.forEach((yv) => {
+        const py = map.toY(yv);
+        if (def.isAsymDashed) {
+          drawDashedLine(ctx, 0, py, w, py, theme.coral, 1.2);
+        } else {
+          drawDashedLine(ctx, map.toX(-1), py, map.toX(1), py, theme.ctx, 1.1);
+        }
+      });
+
+      // Full periodic parent (faint)
+      plotCurve(ctx, map, def.parent, theme.ctx, { lineWidth: 1.4, jumpLimit: 2.2 });
+
+      // Highlighted invertible branch
+      plotCurve(ctx, map, def.parent, theme.mint, {
+        xMin: def.branchRange[0],
+        xMax: def.branchRange[1],
+        lineWidth: 2.6,
+        jumpLimit: 2.2
+      });
+
+      // Cyclometric inverse curve
+      plotCurve(ctx, map, def.arc, theme.brass, {
+        xMin: def.xRange[0],
+        xMax: def.xRange[1],
+        lineWidth: 2.8
+      });
+
+      // Endpoints for asin/acos
+      if (!def.isAsymDashed) {
+        drawPoint(ctx, map.toX(-1), map.toY(def.arc(-1)), theme.brass, theme.bg, 4.5);
+        drawPoint(ctx, map.toX(1), map.toY(def.arc(1)), theme.brass, theme.bg, 4.5);
+      }
+
+      // Probe x0
+      const x0 = arcState.x0;
+      const y0 = def.arc(x0);
+      if (Number.isFinite(y0)) {
+        const px = map.toX(x0);
+        const py = map.toY(y0);
+        const rx = map.toX(y0);
+        const ry = map.toY(x0);
+        drawDashedLine(ctx, px, py, rx, ry, theme.muted, 1.1);
+        drawPoint(ctx, px, py, theme.brass, theme.bg, 5.5);
+        drawPoint(ctx, rx, ry, theme.mint, theme.bg, 5);
+      }
+
+      // Telemetry
+      const elVal = document.getElementById('arc-val');
+      const elComp = document.getElementById('arc-comp');
+      const elTrap = document.getElementById('arc-trap');
+
+      if (elVal && Number.isFinite(y0)) {
+        const deg = Math.round((y0 * 180) / Math.PI);
+        elVal.textContent = `${y0.toFixed(4)} rad (${deg}°)`;
+      }
+      if (elComp && Number.isFinite(y0)) {
+        const comp = def.compFn(x0);
+        elComp.textContent = `${def.compName}(${x0.toFixed(2)}) = ${comp.toFixed(3)} · suma = ${(y0 + comp).toFixed(4)} (π/2)`;
+      }
+      if (elTrap) {
+        const th = arcState.theta;
+        const res = Math.asin(Math.sin(th));
+        const same = Math.abs(res - th) < 0.02;
+        elTrap.textContent = `arcsin(sin(${th.toFixed(2)})) = ${res.toFixed(3)} rad ${same ? '(= θ)' : '(≠ θ!)'}`;
+        elTrap.className = `metric-value ${same ? 'mint' : 'coral'}`;
+      }
+    }
+
+    /* ================================================================
+       QUIZ INTERACTION
+       ================================================================ */
+    function answerQuiz(qId, isCorrect, btnEl) {
+      const card = btnEl ? btnEl.closest('.quiz-card') : null;
+      if (card) {
+        card.querySelectorAll('.quiz-btn').forEach((b) => {
+          b.classList.remove('chosen-correct', 'chosen-wrong');
+        });
+        btnEl.classList.add(isCorrect ? 'chosen-correct' : 'chosen-wrong');
+      }
+      const fb = document.getElementById(`qfb-${qId}`);
+      if (fb) {
+        fb.classList.add('visible');
+        fb.classList.toggle('ok', isCorrect);
+        fb.classList.toggle('bad', !isCorrect);
+      }
+    }
+
+    /* ================================================================
+       INITIALIZATION & RESIZE HANDLING
+       ================================================================ */
+    function renderAllPlots() {
+      drawPropPlot();
+      drawInvPlot();
+      drawExpLogPlot();
+      drawTrigLab();
+      drawArcPlot();
+    }
+
+    let mathRendered = false;
+    function renderMathOnce() {
+      if (mathRendered || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+      mathRendered = true;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMathOnce();
+      updateTrigLabel();
+      bindCircleDrag();
+      renderAllPlots();
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderAllPlots, 80);
+      });
+    });
+
+    window.addEventListener('load', () => {
+      renderMathOnce();
+      renderAllPlots();
+    });
+  </script>
+</body>
+</html>

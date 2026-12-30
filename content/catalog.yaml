@@ -8,6 +8,8 @@ semesters:
       - slug: fizyka
         title: "Fizyka I"
         shortTitle: "Fizyka"
+        mindMapPath: "content/s1/fizyka/meta/mindmap.json"
+        dataTablePath: "content/s1/fizyka/meta/wzory.csv"
         modules:
           - slug: kinematyka
             title: "Kinematyka i rzuty 2D"
@@ -31,6 +33,7 @@ semesters:
                 - "Przyspieszenie całkowite w ruchu krzywoliniowym to $a = \\sqrt{a_s^2 + a_n^2}$, nie suma algebraiczna."
             interactiveReportPath: "/reports/s1/fizyka/kinematyka.html"
             problemSetPath: "content/s1/fizyka/problems/kinematyka-dynamika.json"
+            quizPath: "content/s1/fizyka/quizzes/kinematyka.json"
             flashcardsPath: "content/s1/fizyka/flashcards/kinematyka-dynamika.json"
             updatedAt: "2026-12-30"
           - slug: dynamika
@@ -80,6 +83,7 @@ semesters:
                 - "W twierdzeniu Steinera $d$ to odległość osi od osi przechodzącej przez środek masy, nie dowolny promień."
             interactiveReportPath: "/reports/s1/fizyka/bryla-sztywna.html"
             problemSetPath: "content/s1/fizyka/problems/kinematyka-dynamika.json"
+            quizPath: "content/s1/fizyka/quizzes/bryla-sztywna.json"
             updatedAt: "2026-12-30"
           - slug: ruch-drgajacy
             title: "Ruch drgający i tłumienie"
@@ -100,6 +104,7 @@ semesters:
                 - "Prędkość maksymalna $v_{\\max} = A\\omega_0$ występuje w położeniu równowagi, a $a_{\\max} = A\\omega_0^2$ w wychyleniu maksymalnym."
                 - "W wahadle fizycznym podstawiasz odległość osi od środka masy $d$, nie całkowitą długość pręta."
             interactiveReportPath: "/reports/s1/fizyka/ruch-drgajacy.html"
+            quizPath: "content/s1/fizyka/quizzes/ruch-drgajacy.json"
             updatedAt: "2026-12-30"
           - slug: fale-mechaniczne
             title: "Fale mechaniczne i akustyka"
@@ -120,57 +125,127 @@ semesters:
                 - "Nie myl prędkości fazowej fali $v = \\omega/k$ z maksymalną prędkością drgań cząstki $v_y = A\\omega$."
                 - "Odległość między sąsiednimi węzłami fali stojącej wynosi $\\lambda/2$, a nie $\\lambda$."
             interactiveReportPath: "/reports/s1/fizyka/fale-mechaniczne.html"
+            quizPath: "content/s1/fizyka/quizzes/fale-mechaniczne.json"
             updatedAt: "2026-12-30"
       - slug: matematyka
         title: "Matematyka"
         shortTitle: "Matematyka"
+        mindMapPath: "content/s1/matematyka/meta/mindmap.json"
+        dataTablePath: "content/s1/matematyka/meta/wzory.csv"
         modules:
-          - slug: funkcje-i-wielomiany
-            title: "Funkcje, wartość bezwzględna, wielomiany i logarytmy"
+          - slug: logika-i-zbiory
+            title: "Logika, zbiory i wartość bezwzględna"
             order: 1
-            tier: "S"
-            estMinutes: 30
-            summary: "Wartość bezwzględna, rozkład wielomianów, równania logarytmiczne, parzystość i funkcja odwrotna."
+            tier: "A"
+            estMinutes: 25
+            summary: "Rachunek zdań, prawa De Morgana, kwantyfikatory, działania na zbiorach i wartość bezwzględna."
             cheatSheet:
               coreFormulas:
-                - "$|u| = a \\iff u = a \\lor u = -a \\quad (a > 0)$"
-                - "$\\log_a x + \\log_a y = \\log_a(xy), \\quad a^{\\log_a b} = b$"
-                - "$f(-x) = f(x) \\implies \\text{parzysta}; \\quad f(-x) = -f(x) \\implies \\text{nieparzysta}$"
+                - "$\\neg(p \\implies q) \\iff (p \\land \\neg q)$"
+                - "$\\neg(p \\land q) \\iff (\\neg p \\lor \\neg q), \\quad \\neg(p \\lor q) \\iff (\\neg p \\land \\neg q)$"
+                - "$|u| < a \\iff -a < u < a \\quad (a > 0)$"
               algorithmSteps:
-                - "Zawsze zacznij od wyznaczenia dziedziny (mianowniki $\\neq 0$, pierwiastki parzyste $\\ge 0$, argument logarytmu $> 0$)."
-                - "Przy wielomianach sprawdź pierwiastki wśród dzielników wyrazu wolnego i podziel przez $(x - r)$."
-                - "Przy funkcji odwrotnej wyznacz $x$ z równania $y = f(x)$ i sprawdź warunek różnowartościowości."
+                - "Zapisz tabelę wartości logicznych lub upraszczaj formułę prawami De Morgana i eliminacją implikacji."
+                - "Dla kwantyfikatorów pamiętaj: negacja $\\forall$ daje $\\exists$, a negacja $\\exists$ daje $\\forall$."
+                - "Równania i nierówności z $|x - a|$ rozwiązuj przedziałami lub geometrycznie (odległość na osi liczbowej)."
               pitfalls:
-                - "Odrzucaj rozwiązania równań logarytmicznych i wymiernych leżące poza dziedziną początkową."
-                - "Dziedzina musi być symetryczna względem zera, zanim w ogóle ocenisz parzystość funkcji."
-            problemSetPath: "content/s1/matematyka/problems/funkcje-i-wielomiany.json"
+                - "Zaprzeczeniem implikacji nie jest inna implikacja, lecz koniunkcja $p \\land \\neg q$."
+                - "Dla $a < 0$ nierówność $|u| < a$ jest sprzeczna, a $|u| > a$ jest spełniona dla każdego $u$."
+            interactiveReportPath: "/reports/s1/matematyka/logika-i-zbiory.html"
+            problemSetPath: "content/s1/matematyka/problems/logika-i-zbiory.json"
+            quizPath: "content/s1/matematyka/quizzes/logika-i-zbiory.json"
+            flashcardsPath: "content/s1/matematyka/flashcards/matematyka-s1.json"
             updatedAt: "2026-12-30"
-          - slug: granice-i-pochodne
-            title: "Granice funkcji i rachunek różniczkowy"
+          - slug: wielomiany-i-wymierne
+            title: "Wielomiany, wyrażenia wymierne i niewymierne"
             order: 2
             tier: "S"
-            estMinutes: 40
-            summary: "Usuwanie symboli nieoznaczonych, granice z liczbą e, de l'Hospital, pochodne i ekstrema."
+            estMinutes: 30
+            summary: "Twierdzenie Bézouta, schemat Hornera, rozkład na czynniki, równania wymierne i niewymierne."
+            cheatSheet:
+              coreFormulas:
+                - "$W(r) = 0 \\iff (x - r) \\mid W(x)$"
+                - "$\\frac{p}{q} \\text{ pierwiastek} \\implies p \\mid a_0,\\; q \\mid a_n$"
+                - "$\\sqrt{A} = B \\iff B \\ge 0 \\land A = B^2$"
+              algorithmSteps:
+                - "Zawsze zacznij od wyznaczenia dziedziny (mianowniki $\\neq 0$, wyrażenia podpierwiastkowe $\\ge 0$)."
+                - "Szukaj pierwiastków wymiernych wśród $\\pm \\frac{\\text{dzielniki } a_0}{\\text{dzielniki } a_n}$ i dziel schematem Hornera."
+                - "W nierównościach wymiernych sprowadź wszystko na jedną stronę do wspólnego mianownika i mnóż przez kwadrat mianownika."
+              pitfalls:
+                - "Nigdy nie mnóż nierówności wymiernej przez mianownik nieznanego znaku."
+                - "Po podniesieniu równania niewymiernego do kwadratu zawsze sprawdź pierwiastki w równaniu wyjściowym (odrzuć obce)."
+            interactiveReportPath: "/reports/s1/matematyka/wielomiany-i-wymierne.html"
+            problemSetPath: "content/s1/matematyka/problems/wielomiany-i-wymierne.json"
+            quizPath: "content/s1/matematyka/quizzes/wielomiany-i-wymierne.json"
+            updatedAt: "2026-12-30"
+          - slug: funkcje-elementarne
+            title: "Funkcje elementarne, logarytmy i cyklometryczne"
+            order: 3
+            tier: "S"
+            estMinutes: 35
+            summary: "Dziedzina, parzystość, funkcja odwrotna, funkcje wykładnicze, logarytmiczne, trygonometryczne i arcus."
+            cheatSheet:
+              coreFormulas:
+                - "$\\log_a x + \\log_a y = \\log_a(xy), \\quad \\log_a x = \\frac{\\ln x}{\\ln a}$"
+                - "$\\arcsin x + \\arccos x = \\frac{\\pi}{2}, \\quad \\operatorname{arctg} x + \\operatorname{arcctg} x = \\frac{\\pi}{2}$"
+                - "$f(-x) = f(x) \\implies \\text{parzysta}; \\quad f(-x) = -f(x) \\implies \\text{nieparzysta}$"
+              algorithmSteps:
+                - "Wyznacz dziedzinę przed jakimkolwiek uproszczeniem logarytmów lub funkcji cyklometrycznych."
+                - "Przy wyznaczaniu funkcji odwrotnej $f^{-1}$ sprawdź różnowartościowość i zamień rolami $x$ oraz $y$."
+                - "Pamiętaj o zbiorach wartości: $\\arcsin \\in [-\\pi/2, \\pi/2]$, $\\arccos \\in [0, \\pi]$, $\\operatorname{arctg} \\in (-\\pi/2, \\pi/2)$."
+              pitfalls:
+                - "Dziedzina musi być symetryczna względem zera, zanim ocenisz parzystość funkcji."
+                - "$\\arcsin(\\sin x) = x$ zachodzi wyłącznie dla $x \\in [-\\pi/2, \\pi/2]$!"
+            interactiveReportPath: "/reports/s1/matematyka/funkcje-elementarne.html"
+            problemSetPath: "content/s1/matematyka/problems/funkcje-elementarne.json"
+            quizPath: "content/s1/matematyka/quizzes/funkcje-elementarne.json"
+            updatedAt: "2026-12-30"
+          - slug: granice-funkcji
+            title: "Granice funkcji, ciągłość i asymptoty"
+            order: 4
+            tier: "S"
+            estMinutes: 35
+            summary: "Symbole nieoznaczone, granice specjalne z sin x i liczbą e, ciągłość i asymptoty wykresu."
             cheatSheet:
               coreFormulas:
                 - "$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\quad \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e$"
-                - "$(uv)' = u'v + uv', \\quad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$"
-                - "$f'(x_0) = 0 \\land f''(x_0) < 0 \\implies \\max_{\\text{lok}}$"
+                - "$\\lim_{x \\to \\pm\\infty} \\left(f(x) - (ax + b)\\right) = 0 \\implies y = ax + b$"
               algorithmSteps:
-                - "Podstaw wartość graniczną i rozpoznaj symbol nieoznaczony ($\\frac{0}{0}, \\frac{\\infty}{\\infty}, 1^\\infty$)."
-                - "Uprość algebraicznie (rozkład, sprzężenie) lub zastosuj regułę de l'Hospitala."
-                - "Przy badaniu ekstremów wyznacz dziedzinę, policz $f'(x)$, znajdź miejsca zerowe i sprawdź zmianę znaku $f'(x)$ lub znak $f''(x)$."
+                - "Podstaw punkt graniczny i rozpoznaj symbol nieoznaczony ($\\frac{0}{0}, \\frac{\\infty}{\\infty}, \\infty - \\infty, 1^\\infty$)."
+                - "Dla wyrażeń $1^\\infty$ przekształć do postaci $\\left(1 + \\frac{1}{u}\\right)^u \\to e$."
+                - "Przy asymptotach pionowych badaj granice jednostronne w punktach wyrzuconych z dziedziny."
               pitfalls:
-                - "Regułę de l'Hospitala wolno stosować wyłącznie dla $\\frac{0}{0}$ oraz $\\frac{\\infty}{\\infty}$ — nigdy w ciemno!"
-                - "W wyrażeniach typu $1^\\infty$ zawsze sprowadzaj potęgę do postaci z liczbą $e$."
-                - "Pamiętaj o pochodnej funkcji wewnętrznej w regule łańcuchowej."
-            interactiveReportPath: "/reports/s1/matematyka/granice-i-pochodne.html"
-            problemSetPath: "content/s1/matematyka/problems/granice-i-pochodne.json"
-            quizPath: "content/s1/matematyka/quizzes/macierze-i-uklady.json"
+                - "Asymptota ukośna może być inna w $+\\infty$ i w $-\\infty$ — sprawdzaj obie strony osobno."
+                - "Obecność funkcji $f(x_0)$ nie gwarantuje ciągłości — musi zachodzić $\\lim_{x\\to x_0^-} f = \\lim_{x\\to x_0^+} f = f(x_0)$."
+            interactiveReportPath: "/reports/s1/matematyka/granice-funkcji.html"
+            problemSetPath: "content/s1/matematyka/problems/granice-funkcji.json"
+            quizPath: "content/s1/matematyka/quizzes/granice-funkcji.json"
+            updatedAt: "2026-12-30"
+          - slug: pochodne-i-ekstrema
+            title: "Pochodne, reguła de l'Hospitala, Taylor i ekstrema"
+            order: 5
+            tier: "S"
+            estMinutes: 40
+            summary: "Rachunek różniczkowy funkcji jednej zmiennej, de l'Hospital, wzór Taylora, monotoniczność i wklęsłość."
+            cheatSheet:
+              coreFormulas:
+                - "$(uv)' = u'v + uv', \\quad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}, \\quad (f(g(x)))' = f'(g(x))g'(x)$"
+                - "$f'(x_0) = 0 \\land f''(x_0) < 0 \\implies \\max_{\\text{lok}}; \\quad f''(x_0) > 0 \\implies \\min_{\\text{lok}}$"
+                - "$T_n(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k$"
+              algorithmSteps:
+                - "Wyznacz dziedzinę, policz $f'(x)$ i doprowadź do postaci iloczynowej (ułatwia badanie znaku)."
+                - "Regułę de l'Hospitala stosuj dopiero po sprawdzeniu, że symbol ma postać $\\frac{0}{0}$ lub $\\frac{\\infty}{\\infty}$."
+                - "Ekstrema wyznaczaj przez zmianę znaku $f'(x)$; punkty przegięcia przez zmianę znaku $f''(x)$."
+              pitfalls:
+                - "Zero pochodnej nie wystarcza do ekstremum (np. $f(x) = x^3$ w $x = 0$)."
+                - "Nie zapominaj o pochodnej funkcji wewnętrznej w regule łańcuchowej."
+            interactiveReportPath: "/reports/s1/matematyka/pochodne-i-ekstrema.html"
+            problemSetPath: "content/s1/matematyka/problems/pochodne-i-ekstrema.json"
+            quizPath: "content/s1/matematyka/quizzes/pochodne-i-ekstrema.json"
             updatedAt: "2026-12-30"
           - slug: macierze-i-uklady
             title: "Macierze, wyznaczniki i układy równań"
-            order: 3
+            order: 6
             tier: "S"
             estMinutes: 35
             summary: "Wyznaczniki (Sarrus, Laplace), macierz odwrotna, równania AX=B, rząd i twierdzenie Kroneckera-Capellego."

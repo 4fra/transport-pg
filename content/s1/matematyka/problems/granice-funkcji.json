@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "granice-funkcji",
+  "title": "Granice ciągów i funkcji oraz ciągłość",
+  "topic": "granice-funkcji",
+  "problems": [
+    {
+      "id": "granica-zero-przez-zero",
+      "difficulty": 1,
+      "statementMd": "Oblicz granicę funkcji: $$\\lim_{x \\to 2} \\frac{x^2 - 4}{x^2 - 5x + 6}.$$",
+      "hints": ["Rozłóż licznik i mianownik na czynniki i skróć $(x - 2)$."],
+      "solutionStepsMd": [
+        "Rozkładamy: $\\frac{(x - 2)(x + 2)}{(x - 2)(x - 3)} = \\frac{x + 2}{x - 3}$.",
+        "Podstawiamy $x = 2$: $\\frac{4}{-1} = -4$."
+      ],
+      "answerMd": "$-4$",
+      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit((x**2 - 4)/(x**2 - 5*x + 6), x, 2) == -4"
+    },
+    {
+      "id": "granica-z-e",
+      "difficulty": 2,
+      "statementMd": "Oblicz granicę ciągu: $$\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^{2n}.$$",
+      "hints": ["Wyodrębnij $\\left(1 + \\frac{3}{n}\\right)^{n/3} \\to e$."],
+      "solutionStepsMd": [
+        "Zapisujemy: $\\left[\\left(1 + \\frac{3}{n}\\right)^{n/3}\\right]^6 \\to e^6$."
+      ],
+      "answerMd": "$e^6$",
+      "verificationPy": "n = sp.Symbol('n', positive=True)\nassert sp.simplify(sp.limit((1 + 3/n)**(2*n), n, sp.oo) - sp.E**6) == 0"
+    },
+    {
+      "id": "granica-sinus",
+      "difficulty": 1,
+      "statementMd": "Oblicz granicę specjalną: $$\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}.$$",
+      "hints": ["Skorzystaj ze wzoru $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$."],
+      "solutionStepsMd": [
+        "Mnożymy i dzielimy przez $5$: $\\frac{5}{2} \\lim_{x \\to 0} \\frac{\\sin(5x)}{5x} = \\frac{5}{2}$."
+      ],
+      "answerMd": "$\\frac{5}{2}$",
+      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit(sp.sin(5*x)/(2*x), x, 0) == sp.Rational(5, 2)"
+    },
+    {
+      "id": "granica-sprzezenie",
+      "difficulty": 2,
+      "statementMd": "Oblicz granicę stosując mnożenie przez sprzężenie: $$\\lim_{x \\to 0} \\frac{\\sqrt{x + 9} - 3}{x}.$$",
+      "hints": ["Pomnóż licznik i mianownik przez $\\sqrt{x + 9} + 3$."],
+      "solutionStepsMd": [
+        "Licznik: $(x + 9) - 9 = x$.",
+        "Po skróceniu $x$: $\\lim_{x \\to 0} \\frac{1}{\\sqrt{x + 9} + 3} = \\frac{1}{6}$."
+      ],
+      "answerMd": "$\\frac{1}{6}$",
+      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit((sp.sqrt(x + 9) - 3)/x, x, 0) == sp.Rational(1, 6)"
+    }
+  ]
+}

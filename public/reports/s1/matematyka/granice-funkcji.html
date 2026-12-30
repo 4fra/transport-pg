@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Granice i ciągłość — interaktywny przewodnik analityczny</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --mint-border: color-mix(in srgb, var(--positive) 35%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 35%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.6rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p.muted {
+      color: var(--on-surface-variant);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Hero header (Treatment 4 + 2) */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .hero-lede {
+      margin-top: var(--space-md);
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.6;
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .chapter-pill span.num {
+      color: var(--primary);
+    }
+    .chapter-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+
+    /* Section framing */
+    .chapter-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .chapter-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .prose-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Midnight panel (Treatment 1) */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-brass {
+      background: var(--primary-container);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Recessed observation well (Treatment 5) */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--mint-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    /* Definition / Theorem blocks */
+    .def-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .thm-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .def-card .coord-label,
+    .thm-card .deck-brass {
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Container-query Interactive Lab Grid */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 760px) {
+      .lab-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Controls & Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .control-label strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    button, select {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn-secondary.active,
+    .seg-btn.active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .seg-btn {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      padding: var(--space-xs) var(--space-md);
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .seg-btn:hover:not(.active) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    select.nocturne-select {
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    input[type="range"].nocturne-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].nocturne-range::-webkit-slider-runnable-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+    }
+    input[type="range"].nocturne-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -7px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    input[type="range"].nocturne-range::-moz-range-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+    }
+    input[type="range"].nocturne-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+    }
+
+    /* Telemetry stat grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .telemetry-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .telemetry-tile .k {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .telemetry-tile .v {
+      font-family: var(--font-label);
+      font-size: 1.08rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .telemetry-tile .v.brass { color: var(--primary); }
+    .telemetry-tile .v.sky { color: var(--tertiary); }
+    .telemetry-tile .v.mint { color: var(--positive); }
+    .telemetry-tile .v.coral { color: var(--error); }
+
+    /* SVG Plot containers */
+    .plot-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .plot-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .plot-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table.nocturne-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    table.nocturne-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+    table.nocturne-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.nocturne-table td.num,
+    table.nocturne-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Step-by-step derivation list */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      opacity: 0.35;
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .step-item.revealed {
+      opacity: 1;
+      border-color: var(--outline);
+    }
+    .step-item.current {
+      opacity: 1;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .step-rule {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+    }
+    .step-math {
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+    .step-note {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Common pitfalls grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pitfall-bad {
+      background: var(--error-tint);
+      border: 1px solid var(--error-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .pitfall-good {
+      background: var(--mint-tint);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-correct {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--mint-tint);
+      border: 1px solid var(--mint-border);
+    }
+    .quiz-feedback.err {
+      background: var(--error-tint);
+      border: 1px solid var(--error-border);
+    }
+
+    /* KaTeX dark mode polish */
+    .katex {
+      color: var(--on-surface);
+      font-size: 1.04em;
+    }
+    .katex-display {
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .prose-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/matematyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Matematyka</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Granice funkcji i ciągłość</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="deck-brass">Podręcznik interaktywny · Analiza matematyczna funkcji jednej zmiennej</div>
+      <h1><em>Granice</em> i ciągłość</h1>
+      <p class="hero-lede">
+        Od precyzji pasma $\varepsilon$ dla ciągów liczbowych, przez równoważność ujęć Heinego i Cauchy’ego, aż po systematyczne usuwanie symboli nieoznaczonych, granice specjalne $\frac{\sin x}{x}$ i liczby $e$ oraz klasyfikację punktów nieciągłości.
+      </p>
+      <nav class="chapter-nav" aria-label="Spis rozdziałów">
+        <a class="chapter-pill" href="#rozdzial-1"><span class="num">01</span> Granice ciągów</a>
+        <a class="chapter-pill" href="#rozdzial-2"><span class="num">02</span> Heine i Cauchy</a>
+        <a class="chapter-pill" href="#rozdzial-3"><span class="num">03</span> Symbole nieoznaczone</a>
+        <a class="chapter-pill" href="#rozdzial-4"><span class="num">04</span> Granice specjalne</a>
+        <a class="chapter-pill" href="#rozdzial-5"><span class="num">05</span> Jednostronne i ciągłość</a>
+        <a class="chapter-pill" href="#warsztat"><span class="num">06</span> Warsztat diagnostyczny</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ==================== ROZDZIAŁ 1 ==================== -->
+    <section id="rozdzial-1" class="chapter-section reveal-section">
+      <div class="section-header">
+        <div class="deck-brass">Rozdział 01 · Granice ciągów liczbowych</div>
+        <h2>Wszystkie wyrazy od pewnego miejsca mieszczą się w dowolnie wąskim <em>pasmie</em></h2>
+      </div>
+
+      <div class="prose-columns">
+        <div>
+          <p>
+            Ciąg liczbowy $(a_n)$ opisuje zbiór punktów na płaszczyźnie o odciętych naturalnych $n \in \mathbb{N}$. Mówimy, że ciąg jest <strong>ograniczony</strong>, gdy jego wykres mieści się między dwiema prostymi poziomymi, czyli istnieją liczby rzeczywiste $m$ i $M$ takie, że $m \le a_n \le M$ dla każdego $n \in \mathbb{N}$. Z kolei badając iloraz $\frac{a_{n+1}}{a_n}$ (dla wyrazów dodatnich $a_n > 0$) lub różnicę $a_{n+1} - a_n$, rozstrzygamy jego monotoniczność.
+          </p>
+          <p>
+            Gdy dla dowolnie małego promienia $\varepsilon > 0$ potrafimy wskazać próg $n_0 \in \mathbb{N}$, powyżej którego <em>wszystkie</em> dalsze wyrazy ciągu leżą w pasie $(g - \varepsilon, g + \varepsilon)$, liczbę $g$ nazywamy <strong>granicą właściwą</strong> ciągu i zapisujemy $\lim_{n \to \infty} a_n = g$ (lub $a_n \to g$). Gdy natomiast dla dowolnej granicy $M > 0$ wszystkie wyrazy od pewnego indeksu przekraczają $M$, ciąg jest rozbieżny do $+\infty$ (analogicznie do $-\infty$, gdy spadają poniżej dowolnego $m < 0$).
+          </p>
+        </div>
+
+        <div class="thm-card">
+          <span class="deck-brass">Twierdzenie · O trzech ciągach</span>
+          <p style="margin-bottom: var(--space-sm);">
+            Jeżeli od pewnego $n_0$ zachodzi nierówność $b_n \le a_n \le c_n$ oraz $\lim_{n \to \infty} b_n = \lim_{n \to \infty} c_n = g$, to również $\lim_{n \to \infty} a_n = g$.
+          </p>
+          <p class="muted" style="margin-bottom: 0; font-size: 0.92rem;">
+            W praktyce zastępujemy mniejsze składniki pod pierwiastkiem największym z nich, korzystając ze wzoru $\lim_{n \to \infty} \sqrt[n]{a} = 1$ dla $a > 0$.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lab 1: Sequence Convergence Explorer -->
+      <div class="panel lab-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Obserwatorium 1.1 · Eksplorator pasma zbieżności</div>
+            <h3 style="margin-top: var(--space-xs);">Wyznaczanie progu $n_0(\varepsilon)$ i szacowanie z trzech ciągów</h3>
+          </div>
+          <span class="badge badge-brass" id="seq-badge">Zbieżny do 0</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="plot-box">
+            <svg id="seq-svg" viewBox="0 0 640 340" role="img" aria-label="Wykres wyrazów ciągu i pasma epsilon"></svg>
+            <div class="plot-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-4);"></span> $n \le n_0$ (poza pasmem)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> $n > n_0$ (wewnątrz pasma)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span> Granica $g$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span> Pas $(g-\varepsilon, g+\varepsilon)$</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="seq-select">Wybierz ciąg $(a_n)$</label>
+              <select id="seq-select" class="nocturne-select" onchange="updateSeqLab()">
+                <option value="inv">aₙ = 1 / n  (granica g = 0)</option>
+                <option value="rat">aₙ = (2n + 1) / (n + 3)  (granica g = 2)</option>
+                <option value="alt">aₙ = (-1)ⁿ / n  (zbieżność oscylacyjna, g = 0)</option>
+                <option value="squeeze">aₙ = ⁿ√(2ⁿ + 5ⁿ)  (tw. o trzech ciągach, g = 5)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="seq-eps">
+                Szerokość półpasma $\varepsilon$
+                <strong id="seq-eps-val" class="mono-val">0.20</strong>
+              </label>
+              <input id="seq-eps" class="nocturne-range" type="range" min="0.05" max="0.80" step="0.01" value="0.20" oninput="updateSeqLab()">
+            </div>
+
+            <div id="seq-squeeze-box" class="observation-well" style="margin-bottom: var(--space-md); display: none;">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Szacowanie z trzech ciągów</div>
+              <div id="seq-squeeze-math" style="font-size: 0.94rem;"></div>
+            </div>
+
+            <div class="observation-well">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Wzór i analiza pasma</div>
+              <div id="seq-formula-display" style="margin-bottom: var(--space-xs);"></div>
+              <p id="seq-explanation" class="muted" style="font-size: 0.9rem; margin: 0;"></p>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <span class="k">Granica g</span>
+                <span class="v brass" id="seq-limit-val">0</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="k">Próg n₀(ε)</span>
+                <span class="v sky" id="seq-n0-val">5</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="k">Wyraz a(n₀+1)</span>
+                <span class="v mint" id="seq-next-val">0.167</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indeterminate Forms Table -->
+      <div class="panel-low">
+        <div class="coord-label" style="margin-bottom: var(--space-xs);">Klasyfikacja pułapek rachunkowych</div>
+        <h3 style="margin-bottom: var(--space-sm);">Siedem wyrażeń nieoznaczonych — dlaczego nie mają z góry ustalonej wartości?</h3>
+        <p class="muted" style="margin-bottom: var(--space-md);">
+          Jeżeli ciąg $a_n \to \infty$ oraz $b_n \to \infty$, o różnicy $a_n - b_n$ nie można z góry niczego orzec: w zależności od tempa wzrostu składników wynik może dążyć do $+\infty$, do dowolnej liczby rzeczywistej $g$ albo w ogóle nie mieć granicy. Dlatego każdy taki symbol wymaga przekształcenia przed przejściem do granicy.
+        </p>
+        <div class="table-scroll">
+          <table class="nocturne-table">
+            <thead>
+              <tr>
+                <th>Symbol nieoznaczony</th>
+                <th>Typ granicy</th>
+                <th>Przykład rozbieżny / skończony</th>
+                <th class="num">Wartość po usunięciu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-val">$\infty - \infty$</td>
+                <td>Różnica nieskończoności</td>
+                <td>$(n^2 + 3) - n \to +\infty$, ale $(\sqrt{n^2+4n} - n)$ daje liczbę</td>
+                <td class="num">$2$</td>
+              </tr>
+              <tr>
+                <td class="mono-val">$0 \cdot \infty$</td>
+                <td>Iloczyn zera i nieskończoności</td>
+                <td>$\lim_{n \to \infty} n \cdot \frac{3}{2n+1}$ (przekształcamy w ułamek)</td>
+                <td class="num">$\frac{3}{2}$</td>
+              </tr>
+              <tr>
+                <td class="mono-val">$\frac{0}{0}$</td>
+                <td>Iloraz wielkości znikających</td>
+                <td>$\lim_{x \to 1} \frac{x^2 - 1}{x - 1}$ (skracamy czynnik zerujący)</td>
+                <td class="num">$2$</td>
+              </tr>
+              <tr>
+                <td class="mono-val">$\frac{\infty}{\infty}$</td>
+                <td>Iloraz wielkości rosnących</td>
+                <td>$\lim_{n \to \infty} \frac{1 + e + e^2 + \dots + e^{n-1}}{1 - e^{2n}}$ (suma ciągu geom.)</td>
+                <td class="num">$0$</td>
+              </tr>
+              <tr>
+                <td class="mono-val">$1^\infty$</td>
+                <td>Potęga bliska jedności</td>
+                <td>$\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n$ (z definicji liczby $e$)</td>
+                <td class="num">$e$</td>
+              </tr>
+              <tr>
+                <td class="mono-val">$\infty^0,\; 0^0$</td>
+                <td>Symbole wykładnicze</td>
+                <td>$f(x)^{g(x)} = e^{g(x)\ln f(x)}$ — redukcja do $0 \cdot \infty$</td>
+                <td class="num">zależy od $f, g$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 2 ==================== -->
+    <section id="rozdzial-2" class="chapter-section reveal-section">
+      <div class="section-header">
+        <div class="deck-brass">Rozdział 02 · Granica funkcji w punkcie</div>
+        <h2>Dwa równoważne języki: ciągi <em>Heinego</em> oraz otoczenia Cauchy’ego</h2>
+      </div>
+
+      <div class="prose-columns">
+        <div class="def-card">
+          <span class="coord-label">Definicja Heinego (ciągowa)</span>
+          <p style="margin-bottom: var(--space-sm);">
+            Liczba $g$ jest granicą funkcji $f$ w punkcie skupienia $x_0$ dziedziny $D_f$, co zapisujemy $\lim_{x \to x_0} f(x) = g$, wtedy i tylko wtedy, gdy dla <strong>każdego</strong> ciągu $(x_n)$ o wyrazach $x_n \in D_f \setminus \{x_0\}$ zachodzi implikacja:
+          </p>
+          <div style="text-align: center;">
+            $$x_n \to x_0 \implies f(x_n) \to g$$
+          </div>
+          <p class="muted" style="font-size: 0.9rem; margin: 0;">
+            Konsekwencja: wszystkie twierdzenia o granicach sum, iloczynów i ilorazów ciągów przenoszą się bezpośrednio na funkcje. Jeżeli wyrażenie jest określone w $x_0$ (np. $\lim_{x \to 2} \frac{3x+1}{5x+4} = \frac{1}{2}$), granicę wyliczamy przez podstawienie.
+          </p>
+        </div>
+
+        <div class="def-card">
+          <span class="coord-label">Definicja Cauchy’ego (otoczeniowa)</span>
+          <p style="margin-bottom: var(--space-sm);">
+            Liczba $g$ jest granicą funkcji $f$ w punkcie $x_0$ wtedy i tylko wtedy, gdy dla każdego otoczenia $U(g) = (g-\varepsilon, g+\varepsilon)$ istnieje sąsiedztwo nakłute $S(x_0) = (x_0-\delta, x_0+\delta) \setminus \{x_0\}$ takie, że dla każdego $x \in D_f$:
+          </p>
+          <div style="text-align: center;">
+            $$x \in S(x_0) \implies f(x) \in U(g)$$
+          </div>
+          <p class="muted" style="font-size: 0.9rem; margin: 0;">
+            Obie definicje są równoważne. Wyraz $x = x_0$ jest celowo wyłączony — granica bada zachowanie funkcji <em>wokół</em> punktu, a nie w nim samym.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lab 2: Heine vs Cauchy Visualizer -->
+      <div class="panel lab-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Obserwatorium 2.1 · Dualny obraz granicy</div>
+            <h3 style="margin-top: var(--space-xs);">Funkcja $f(x) = \frac{x^2 - 1}{x - 1}$ w punkcie $x_0 = 1$ (dziura w dziedzinie, granica $g = 2$)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="seg-btn active" id="mode-cauchy-btn" onclick="setDualMode('cauchy')">Ujęcie Cauchy’ego ($\varepsilon$–$\delta$)</button>
+            <button type="button" class="seg-btn" id="mode-heine-btn" onclick="setDualMode('heine')">Ujęcie Heinego (ciąg $x_n$)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="plot-box">
+            <svg id="dual-svg" viewBox="0 0 640 350" role="img" aria-label="Wizualizacja definicji Cauchy'ego i Heinego"></svg>
+            <div class="plot-legend" id="dual-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span> Wykres $f(x)$ z luką w $x_0=1$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span> Otoczenie $U(g)$ i sąsiedztwo $S(x_0)$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> Punkt testowy $(x, f(x))$</span>
+            </div>
+          </div>
+
+          <div>
+            <div id="cauchy-controls">
+              <div class="control-group">
+                <label class="control-label" for="cauchy-eps">
+                  Promień otoczenia $\varepsilon$ wokół $g = 2$
+                  <strong id="cauchy-eps-val" class="mono-val">0.40</strong>
+                </label>
+                <input id="cauchy-eps" class="nocturne-range" type="range" min="0.10" max="0.90" step="0.05" value="0.40" oninput="updateDualLab()">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="cauchy-x">
+                  Punkt próbny $x \in S(1)$ (różny od $1$)
+                  <strong id="cauchy-x-val" class="mono-val">1.25</strong>
+                </label>
+                <input id="cauchy-x" class="nocturne-range" type="range" min="0.05" max="1.95" step="0.05" value="1.25" oninput="updateDualLab()">
+              </div>
+            </div>
+
+            <div id="heine-controls" style="display: none;">
+              <div class="control-group">
+                <label class="control-label" for="heine-seq-type">Wybierz ciąg $x_n \to 1$ ($x_n \neq 1$)</label>
+                <select id="heine-seq-type" class="nocturne-select" onchange="updateDualLab()">
+                  <option value="right">Zbliżanie z prawej: xₙ = 1 + 0.9 / n</option>
+                  <option value="left">Zbliżanie z lewej: xₙ = 1 - 0.9 / n</option>
+                  <option value="osc">Zbliżanie naprzemienne: xₙ = 1 + (-1)ⁿ · 0.9 / n</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="heine-n">
+                  Liczba wyświetlonych wyrazów $n$
+                  <strong id="heine-n-val" class="mono-val">8</strong>
+                </label>
+                <input id="heine-n" class="nocturne-range" type="range" min="1" max="16" step="1" value="8" oninput="updateDualLab()">
+              </div>
+            </div>
+
+            <div class="observation-well">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);" id="dual-note-title">Warunek implikacji Cauchy’ego</div>
+              <p id="dual-note-text" class="muted" style="font-size: 0.92rem; margin: 0;"></p>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <span class="k" id="dual-k1">Promień δ = ε</span>
+                <span class="v sky" id="dual-v1">0.40</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="k" id="dual-k2">Wartość f(x)</span>
+                <span class="v brass" id="dual-v2">2.25</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="k" id="dual-k3">Przynależność</span>
+                <span class="v mint" id="dual-v3">f(x) ∈ U(2)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-brass">
+        <div class="deck-brass" style="margin-bottom: var(--space-xs);">Kiedy granica istnieje mimo oscylacji — twierdzenie o iloczynie z funkcją ograniczoną</div>
+        <p style="margin-bottom: 0; font-size: 0.96rem;">
+          Funkcja $\sin x$ nie ma granicy przy $x \to -\infty$, lecz jest ograniczona: $-1 \le \sin x \le 1$. Ponieważ $\lim_{x \to -\infty} \frac{1}{x^2} = 0$, iloczyn funkcji zbieżnej do zera i funkcji ograniczonej daje $\lim_{x \to -\infty} \frac{\sin x}{x^2} = 0$. Natomiast wskazanie dwóch podciągów $x_n', x_n'' \to x_0$ dających różne granice (np. dla $\sin\frac{1}{x}$ przy $x \to 0$) dowodzi nieistnienia granicy.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 3 ==================== -->
+    <section id="rozdzial-3" class="chapter-section reveal-section">
+      <div class="section-header">
+        <div class="deck-brass">Rozdział 03 · Techniki algebraiczne</div>
+        <h2>Usuwanie symboli nieoznaczonych <em>krok po kroku</em></h2>
+      </div>
+
+      <p>
+        Gdy bezpośrednie podstawienie daje $\frac{0}{0}$, $\frac{\infty}{\infty}$ lub $\infty - \infty$, przekształcamy wzór funkcji równoważnie dla $x \neq x_0$, aż czynnik powodujący nieoznaczoność skróci się lub zniknie. Dopiero na samym końcu opuszczamy symbol $\lim$ i podstawiamy wartość graniczną.
+      </p>
+
+      <!-- Lab 3: Step-by-step Indeterminate Form Solver -->
+      <div class="panel lab-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Laboratorium 3.1 · Warsztat przekształceń krok po kroku</div>
+            <h3 style="margin-top: var(--space-xs);" id="solver-title">Rozkład wielomianów (symbol 0 / 0)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="seg-btn active" onclick="selectSolverCase(0)" id="sol-tab-0">0/0 · Wielomiany</button>
+            <button type="button" class="seg-btn" onclick="selectSolverCase(1)" id="sol-tab-1">0/0 · Pierwiastek 3. st.</button>
+            <button type="button" class="seg-btn" onclick="selectSolverCase(2)" id="sol-tab-2">∞ − ∞ · Sprzężenie</button>
+            <button type="button" class="seg-btn" onclick="selectSolverCase(3)" id="sol-tab-3">∞/∞ · Najwyższa potęga</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <div class="observation-well" style="margin-bottom: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <div id="solver-problem-math" style="font-size: 1.05rem;"></div>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary" id="solver-prev-btn" onclick="stepSolver(-1)">Poprzedni</button>
+                <button type="button" class="btn-primary" id="solver-next-btn" onclick="stepSolver(1)">Następny krok</button>
+                <button type="button" class="btn-secondary" onclick="showAllSolverSteps()">Całość</button>
+              </div>
+            </div>
+
+            <div class="steps-list" id="solver-steps-container"></div>
+          </div>
+
+          <div class="plot-box">
+            <svg id="solver-svg" viewBox="0 0 640 360" role="img" aria-label="Wykres funkcji w otoczeniu granicy"></svg>
+            <div class="plot-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span> Krzywa funkcji $f(x)$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span> Poziom granicy $g$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> Punkt graniczny / asymptota</span>
+            </div>
+            <div class="observation-well" style="margin: var(--space-xs);">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Interpretacja geometryczna</div>
+              <p id="solver-geo-note" class="muted" style="font-size: 0.9rem; margin: 0;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Pitfalls -->
+      <div>
+        <div class="coord-label" style="margin-bottom: var(--space-xs);">Korekta najczęstszych błędów zapisu</div>
+        <h3 style="margin-bottom: var(--space-md);">Trzy pułapki, przez które poprawne pomysły prowadzą do błędnych rachunków</h3>
+        <div class="card-grid">
+          <div class="panel">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Pułapka 1 · Znikający operator $\lim$</div>
+            <div class="pitfall-bad">
+              <div class="badge badge-error" style="margin-bottom: var(--space-xs);">Błędny zapis</div>
+              <div>$$\lim_{x \to 0} \frac{\sin 5x}{\sin 7x} = \frac{\frac{\sin 5x}{5x} \cdot 5x}{\frac{\sin 7x}{7x} \cdot 7x}$$</div>
+            </div>
+            <div class="pitfall-good">
+              <div class="badge badge-mint" style="margin-bottom: var(--space-xs);">Poprawnie</div>
+              <div>$$\lim_{x \to 0} \frac{\sin 5x}{\sin 7x} = \lim_{x \to 0} \frac{\frac{\sin 5x}{5x} \cdot 5x}{\frac{\sin 7x}{7x} \cdot 7x}$$</div>
+            </div>
+            <p class="muted" style="font-size: 0.88rem; margin: var(--space-sm) 0 0 0;">
+              Znak $\lim_{x \to x_0}$ towarzyszy wyrażeniu w każdym przejściu, dopóki w wyrażeniu występuje zmienna $x$.
+            </p>
+          </div>
+
+          <div class="panel">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Pułapka 2 · Argument funkcji trygonometrycznej</div>
+            <div class="pitfall-bad">
+              <div class="badge badge-error" style="margin-bottom: var(--space-xs);">Błędny zapis</div>
+              <div>$$\sin(5x) = 5 \cdot \sin x$$</div>
+            </div>
+            <div class="pitfall-good">
+              <div class="badge badge-mint" style="margin-bottom: var(--space-xs);">Poprawnie</div>
+              <div>$$\sin(5x) = \frac{\sin(5x)}{5x} \cdot 5x$$</div>
+            </div>
+            <p class="muted" style="font-size: 0.88rem; margin: var(--space-sm) 0 0 0;">
+              Liczby z wnętrza argumentu $5x$ nie wolno wyciągać przed sinus — zamiast tego dopasowujemy mianownik do pełnego argumentu $5x$.
+            </p>
+          </div>
+
+          <div class="panel">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Pułapka 3 · Sama stała w mianowniku</div>
+            <div class="pitfall-bad">
+              <div class="badge badge-error" style="margin-bottom: var(--space-xs);">Błędny zapis</div>
+              <div>$$\lim_{x \to 0} \frac{\sin 5x}{5} = 1$$</div>
+            </div>
+            <div class="pitfall-good">
+              <div class="badge badge-mint" style="margin-bottom: var(--space-xs);">Poprawnie</div>
+              <div>$$\lim_{x \to 0} \frac{\sin 5x}{5x} = 1$$</div>
+            </div>
+            <p class="muted" style="font-size: 0.88rem; margin: var(--space-sm) 0 0 0;">
+              Wzór specjalny $\lim_{u \to 0} \frac{\sin u}{u} = 1$ wymaga w mianowniku dokładnie tego samego wyrażenia $u = 5x$, które dąży do zera.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 4 ==================== -->
+    <section id="rozdzial-4" class="chapter-section reveal-section">
+      <div class="section-header">
+        <div class="deck-brass">Rozdział 04 · Granice specjalne</div>
+        <h2>Dwa filary analizy: <em>$\lim_{u \to 0} \frac{\sin u}{u} = 1$</em> oraz liczba Eulera $e$</h2>
+      </div>
+
+      <!-- Part A: sin x / x -->
+      <div class="panel lab-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Laboratorium 4.1 · Granice trygonometryczne</div>
+            <h3 style="margin-top: var(--space-xs);">Dopasowanie argumentu dla $\lim_{x \to 0} \frac{\sin(ax)}{\sin(bx)} = \frac{a}{b}$</h3>
+          </div>
+          <span class="badge">$\lim_{u \to 0} \frac{\sin u}{u} = 1$</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="plot-box">
+            <svg id="trig-svg" viewBox="0 0 640 330" role="img" aria-label="Wykres funkcji sin(ax)/sin(bx) w pobliżu zera"></svg>
+            <div class="plot-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span> $f(x) = \frac{\sin(ax)}{\sin(bx)}$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span> Krzywa pomocnicza $\frac{\sin(ax)}{ax}$ (dążąca do $1$)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> Granica $g = a/b$</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="trig-a">
+                Współczynnik licznika $a$
+                <strong id="trig-a-val" class="mono-val">5</strong>
+              </label>
+              <input id="trig-a" class="nocturne-range" type="range" min="1" max="9" step="1" value="5" oninput="updateTrigLab()">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="trig-b">
+                Współczynnik mianownika $b$
+                <strong id="trig-b-val" class="mono-val">7</strong>
+              </label>
+              <input id="trig-b" class="nocturne-range" type="range" min="1" max="9" step="1" value="7" oninput="updateTrigLab()">
+            </div>
+
+            <div class="observation-well" style="margin-bottom: var(--space-md);">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Pełny rachunek z dopasowaniem mianowników</div>
+              <div id="trig-derivation-math" style="overflow-x: auto;"></div>
+            </div>
+
+            <div class="thm-card" style="padding: var(--space-md);">
+              <span class="deck-brass">Wariant z kosinusem · $\frac{1-\cos x}{x^2}$</span>
+              <div style="overflow-x: auto;">
+                $$\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \lim_{x \to 0} \frac{\sin^2 x}{x^2(1 + \cos x)} = \left(\lim_{x \to 0} \frac{\sin x}{x}\right)^2 \cdot \frac{1}{1 + \cos 0} = 1^2 \cdot \frac{1}{2} = \frac{1}{2}$$
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Euler's number e -->
+      <div class="panel lab-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Laboratorium 4.2 · Symbol $1^\infty$ i liczba Eulera</div>
+            <h3 style="margin-top: var(--space-xs);">Dopasowanie wykładnika do definicji $\lim_{x \to \pm\infty} \left(1 + \frac{1}{x}\right)^x = e$</h3>
+          </div>
+          <span class="badge badge-brass">$e \approx 2{,}71828$</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="plot-box">
+            <svg id="euler-svg" viewBox="0 0 640 330" role="img" aria-label="Zbieżność wyrażenia (1 + a/x)^(bx) do e^(ab)"></svg>
+            <div class="plot-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span> $y = \left(1 + \frac{a}{x}\right)^{bx}$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span> Krzywa referencyjna $\left(1 + \frac{1}{x}\right)^x \to e$</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> Asymptota pozioma $y = e^{ab}$</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="euler-a">
+                Parametr licznika $a$ w nawiasie
+                <strong id="euler-a-val" class="mono-val">2</strong>
+              </label>
+              <input id="euler-a" class="nocturne-range" type="range" min="-3" max="3" step="1" value="2" oninput="updateEulerLab()">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="euler-b">
+                Mnożnik wykładnika $b$
+                <strong id="euler-b-val" class="mono-val">1</strong>
+              </label>
+              <input id="euler-b" class="nocturne-range" type="range" min="-2" max="3" step="1" value="1" oninput="updateEulerLab()">
+            </div>
+
+            <div class="observation-well" style="margin-bottom: var(--space-md);">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Kluczowa zasada zgodności</div>
+              <div id="euler-derivation-math" style="overflow-x: auto;"></div>
+              <p class="muted" style="font-size: 0.88rem; margin: var(--space-xs) 0 0 0;">
+                Aby skorzystać z definicji $e$, wyrażenie w mianowniku ułamka i w wewnętrznym wykładniku musi być identyczne i dążyć do $\pm\infty$.
+              </p>
+            </div>
+
+            <div class="thm-card" style="padding: var(--space-md);">
+              <span class="deck-brass">Przykład zaawansowany · Osobno licznik i mianownik</span>
+              <div style="overflow-x: auto;">
+                $$\lim_{x \to \infty} \left(\frac{3x^3 + 2}{3x^3 - 6}\right)^{-x^3} = \lim_{x \to \infty} \frac{\left[\left(1 + \frac{2}{3x^3}\right)^{\frac{3x^3}{2}}\right]^{-\frac{2}{3}}}{\left[\left(1 - \frac{2}{x^3}\right)^{-\frac{x^3}{2}}\right]^{2}} = \frac{e^{-\frac{2}{3}}}{e^2} = e^{-\frac{8}{3}} = \frac{1}{\sqrt[3]{e^8}}$$
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROZDZIAŁ 5 ==================== -->
+    <section id="rozdzial-5" class="chapter-section reveal-section">
+      <div class="section-header">
+        <div class="deck-brass">Rozdział 05 · Granice jednostronne i ciągłość</div>
+        <h2>Kiedy lewa i prawa strona się spotykają: <em>ciągłość</em> oraz trzy typy nieciągłości</h2>
+      </div>
+
+      <div class="prose-columns">
+        <div>
+          <p>
+            Funkcja $f$ ma granicę w punkcie $x_0$ wtedy i tylko wtedy, gdy istnieją obie granice jednostronne — lewostronna $\lim_{x \to x_0^-} f(x)$ oraz prawostronna $\lim_{x \to x_0^+} f(x)$ — i są sobie równe. Funkcja jest <strong>ciągła w punkcie $x_0 \in D_f$</strong>, gdy jest w nim jednocześnie lewo- i prawostronnie ciągła, czyli gdy $\lim_{x \to x_0} f(x) = f(x_0)$ (lub $x_0$ jest punktem izolowanym dziedziny).
+          </p>
+          <p>
+            Wszystkie funkcje elementarne są ciągłe w swoich dziedzinach, a suma, różnica, iloczyn, iloraz (dla niezerowego mianownika) oraz złożenie funkcji ciągłych zachowują ciągłość. Punkt dziedziny (lub punkt skupienia), w którym warunek ten zawodzi, klasyfikujemy jako <strong>nieciągłość pierwszego</strong> albo <strong>drugiego rodzaju</strong>.
+          </p>
+        </div>
+
+        <div class="def-card">
+          <span class="coord-label">Taksonomia punktów nieciągłości</span>
+          <ul style="margin: var(--space-xs) 0 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--space-xs); font-size: 0.94rem;">
+            <li><strong>I rodzaju — luka (usuwalna):</strong> obie granice jednostronne właściwe istnieją i są równe, lecz różnią się od $f(x_0)$ (lub brak $f(x_0)$).</li>
+            <li><strong>I rodzaju — skok (nieusuwalna):</strong> obie granice jednostronne są skończone, ale $\lim_{x \to x_0^-} f(x) \neq \lim_{x \to x_0^+} f(x)$.</li>
+            <li><strong>II rodzaju (istotna / asymptotyczna):</strong> co najmniej jedna granica jednostronna nie istnieje lub jest niewłaściwa ($\pm\infty$ — asymptota pionowa $x = x_0$).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Lab 5: Continuity & Discontinuity Explorer -->
+      <div class="panel lab-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">Obserwatorium 5.1 · Diagnostyka ciągłości i sklejania</div>
+            <h3 style="margin-top: var(--space-xs);" id="cont-title">Sklejanie wykresu klamrowego parametrem $c$</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="seg-btn active" onclick="selectContCase(0)" id="cont-tab-0">1. Sklejanie parametrem</button>
+            <button type="button" class="seg-btn" onclick="selectContCase(1)" id="cont-tab-1">2. Luka (I rodz.)</button>
+            <button type="button" class="seg-btn" onclick="selectContCase(2)" id="cont-tab-2">3. Skok · sgn(x)</button>
+            <button type="button" class="seg-btn" onclick="selectContCase(3)" id="cont-tab-3">4. Asymptota (II rodz.)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="plot-box">
+            <svg id="cont-svg" viewBox="0 0 640 350" role="img" aria-label="Wykres granic jednostronnych i nieciągłości"></svg>
+            <div class="plot-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span> Gałąź lewa ($x \to x_0^-$)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span> Gałąź prawa ($x \to x_0^+$)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> Wartość $f(x_0)$ (kółko pełne)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="observation-well" style="margin-bottom: var(--space-md);">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Wzór badanej funkcji</div>
+              <div id="cont-formula-math"></div>
+            </div>
+
+            <div class="control-group" id="cont-param-group">
+              <label class="control-label" for="cont-param">
+                <span id="cont-param-label">Parametr sklejenia $c$</span>
+                <strong id="cont-param-val" class="mono-val">0.0</strong>
+              </label>
+              <input id="cont-param" class="nocturne-range" type="range" min="-2.0" max="2.0" step="0.2" value="0.0" oninput="updateContLab()">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cont-probe">
+                Sonda zbliżenia $x$ względem $x_0$
+                <strong id="cont-probe-val" class="mono-val">x₀ − 0.30</strong>
+              </label>
+              <input id="cont-probe" class="nocturne-range" type="range" min="-1.0" max="1.0" step="0.05" value="-0.30" oninput="updateContLab()">
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <span class="k">Granica lewa</span>
+                <span class="v sky" id="cont-left-lim">2</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="k">Wartość f(x₀)</span>
+                <span class="v mint" id="cont-fx0">2</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="k">Granica prawa</span>
+                <span class="v brass" id="cont-right-lim">2</span>
+              </div>
+            </div>
+
+            <div class="observation-well" style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="coord-label">Diagnoza w punkcie $x_0$</span>
+                <span class="badge" id="cont-status-badge">Ciągła</span>
+              </div>
+              <p id="cont-diagnosis-text" class="muted" style="font-size: 0.9rem; margin: 0;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WARSZTAT DIAGNOSTYCZNY ==================== -->
+    <section id="warsztat" class="chapter-section reveal-section">
+      <div class="section-header">
+        <div class="deck-brass">Rozdział 06 · Sprawdź intuicję analityczną</div>
+        <h2>Cztery krótkie pytania diagnostyczne z pełnym uzasadnieniem</h2>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div>
+        <span class="coord-label" style="display: block; margin-bottom: var(--space-xs);">Kompendium · Analiza matematyczna</span>
+        <span>Opracowanie dydaktyczne: granice ciągów i funkcji, usuwanie symboli nieoznaczonych, granice specjalne oraz ciągłość.</span>
+      </div>
+      <div class="mono-val" style="color: var(--on-surface-variant); font-size: 0.82rem;">
+        Notacja i obliczenia symboliczne · Katalog I–VI
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- KaTeX helpers ----------
+    const KATEX_DELIMS = [
+      { left: `$$`, right: `$$`, display: true },
+      { left: `$`, right: `$`, display: false }
+    ];
+
+    function renderTex(el, tex, displayMode) {
+      if (!el || typeof window.katex === `undefined`) return;
+      window.katex.render(tex, el, { displayMode: !!displayMode, throwOnError: false });
+    }
+
+    function renderAutoMath(el) {
+      if (!el || typeof window.renderMathInElement !== `function`) return;
+      window.renderMathInElement(el, { delimiters: KATEX_DELIMS, throwOnError: false });
+    }
+
+    // ---------- SVG Plot Helpers ----------
+    const SVG_NS = `http://www.w3.org/2000/svg`;
+
+    function svgEl(tag, attrs, parent) {
+      const el = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+      }
+      if (parent) parent.appendChild(el);
+      return el;
+    }
+
+    function createPlotFrame(svg, xMin, xMax, yMin, yMax, opts) {
+      if (!svg) return null;
+      svg.innerHTML = ``;
+      const W = 640, H = 340;
+      const padL = 52, padR = 24, padT = 22, padB = 38;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const toX = (x) => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toY = (y) => padT + ((yMax - y) / (yMax - yMin)) * plotH;
+
+      // Background grid
+      const xStep = (opts && opts.xStep) || ((xMax - xMin) / 6);
+      const yStep = (opts && opts.yStep) || ((yMax - yMin) / 5);
+
+      const gridG = svgEl(`g`, {}, svg);
+      for (let gx = Math.ceil(xMin / xStep) * xStep; gx <= xMax + 1e-9; gx += xStep) {
+        const px = toX(gx);
+        svgEl(`line`, {
+          x1: px.toFixed(1), y1: padT, x2: px.toFixed(1), y2: H - padB,
+          stroke: `var(--outline-variant)`, 'stroke-width': 1, 'stroke-dasharray': `3 4`
+        }, gridG);
+        const lbl = Math.abs(gx) < 1e-9 ? `0` : (Math.abs(gx - Math.round(gx)) < 1e-6 ? String(Math.round(gx)) : gx.toFixed(1));
+        const t = svgEl(`text`, {
+          x: px.toFixed(1), y: H - padB + 16,
+          fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`,
+          'font-size': 11, 'text-anchor': `middle`
+        }, gridG);
+        t.textContent = lbl;
+      }
+
+      for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= yMax + 1e-9; gy += yStep) {
+        const py = toY(gy);
+        svgEl(`line`, {
+          x1: padL, y1: py.toFixed(1), x2: W - padR, y2: py.toFixed(1),
+          stroke: `var(--outline-variant)`, 'stroke-width': 1, 'stroke-dasharray': `3 4`
+        }, gridG);
+        const lbl = Math.abs(gy) < 1e-9 ? `0` : (Math.abs(gy - Math.round(gy)) < 1e-6 ? String(Math.round(gy)) : gy.toFixed(1));
+        const t = svgEl(`text`, {
+          x: padL - 8, y: (py + 4).toFixed(1),
+          fill: `var(--on-surface-variant)`, 'font-family': `var(--font-label)`,
+          'font-size': 11, 'text-anchor': `end`
+        }, gridG);
+        t.textContent = lbl;
+      }
+
+      // Axes if inside range
+      if (yMin <= 0 && yMax >= 0) {
+        const y0 = toY(0);
+        svgEl(`line`, {
+          x1: padL, y1: y0.toFixed(1), x2: W - padR + 8, y2: y0.toFixed(1),
+          stroke: `var(--outline)`, 'stroke-width': 1.5
+        }, gridG);
+        const xl = svgEl(`text`, {
+          x: W - padR + 12, y: (y0 + 4).toFixed(1),
+          fill: `var(--tertiary)`, 'font-family': `var(--font-label)`, 'font-size': 11
+        }, gridG);
+        xl.textContent = (opts && opts.xLabel) || `x`;
+      }
+      if (xMin <= 0 && xMax >= 0) {
+        const x0 = toX(0);
+        svgEl(`line`, {
+          x1: x0.toFixed(1), y1: padT - 6, x2: x0.toFixed(1), y2: H - padB,
+          stroke: `var(--outline)`, 'stroke-width': 1.5
+        }, gridG);
+        const yl = svgEl(`text`, {
+          x: (x0 + 6).toFixed(1), y: padT - 8,
+          fill: `var(--tertiary)`, 'font-family': `var(--font-label)`, 'font-size': 11
+        }, gridG);
+        yl.textContent = (opts && opts.yLabel) || `y`;
+      }
+
+      // Clip path
+      const clipId = `clip-${svg.id || `plot`}`;
+      const defs = svgEl(`defs`, {}, svg);
+      const cp = svgEl(`clipPath`, { id: clipId }, defs);
+      svgEl(`rect`, { x: padL, y: padT, width: plotW, height: plotH }, cp);
+      const layer = svgEl(`g`, { 'clip-path': `url(#${clipId})` }, svg);
+
+      return { W, H, padL, padR, padT, padB, plotW, plotH, toX, toY, layer, gridG };
+    }
+
+    function drawCurve(layer, fn, xStart, xEnd, samples, toX, toY, yMin, yMax, strokeColor, strokeWidth, dash) {
+      let d = ``;
+      let prevPy = null;
+      const dx = (xEnd - xStart) / samples;
+      for (let i = 0; i <= samples; i++) {
+        const x = xStart + i * dx;
+        const y = fn(x);
+        if (!Number.isFinite(y) || y < yMin - 2 || y > yMax + 2) {
+          prevPy = null;
+          continue;
+        }
+        const px = toX(x);
+        const py = toY(y);
+        if (prevPy === null || Math.abs(py - prevPy) > 120) {
+          d += `M ${px.toFixed(2)} ${py.toFixed(2)} `;
+        } else {
+          d += `L ${px.toFixed(2)} ${py.toFixed(2)} `;
+        }
+        prevPy = py;
+      }
+      if (!d) return;
+      const attrs = {
+        d: d.trim(),
+        fill: `none`,
+        stroke: strokeColor,
+        'stroke-width': strokeWidth || 2.2,
+        'stroke-linecap': `round`,
+        'stroke-linejoin': `round`
+      };
+      if (dash) attrs[`stroke-dasharray`] = dash;
+      svgEl(`path`, attrs, layer);
+    }
+
+    // ==================== LAB 1: SEQUENCE CONVERGENCE ====================
+    const SEQ_DEFS = {
+      inv: {
+        fn: (n) => 1 / n,
+        g: 0,
+        yMin: -0.4,
+        yMax: 1.2,
+        yStep: 0.2,
+        badge: `Zbieżny do 0`,
+        tex: `a_n = \\frac{1}{n}, \\quad \\lim_{n \\to \\infty} a_n = 0`,
+        explain: (eps, n0) => `Warunek |1/n − 0| < ${eps.toFixed(2)} zachodzi dla n > ${(1/eps).toFixed(2)}, więc najmniejszy próg to n₀ = ${n0}.`,
+        n0Fn: (eps) => Math.floor(1 / eps)
+      },
+      rat: {
+        fn: (n) => (2 * n + 1) / (n + 3),
+        g: 2,
+        yMin: 0.4,
+        yMax: 2.8,
+        yStep: 0.4,
+        badge: `Zbieżny do 2`,
+        tex: `a_n = \\frac{2n+1}{n+3} = 2 - \\frac{5}{n+3} \\xrightarrow{n \\to \\infty} 2`,
+        explain: (eps, n0) => `Odległość |aₙ − 2| = 5/(n+3) < ${eps.toFixed(2)} daje n > ${(5/eps - 3).toFixed(2)}, czyli n₀ = ${n0}.`,
+        n0Fn: (eps) => Math.max(0, Math.floor(5 / eps - 3))
+      },
+      alt: {
+        fn: (n) => Math.pow(-1, n) / n,
+        g: 0,
+        yMin: -1.1,
+        yMax: 0.9,
+        yStep: 0.5,
+        badge: `Oscylacyjnie do 0`,
+        tex: `a_n = \\frac{(-1)^n}{n}, \\quad \\lim_{n \\to \\infty} a_n = 0`,
+        explain: (eps, n0) => `Wyrazy skaczą naprzemiennie ponad i pod oś, ale |aₙ − 0| = 1/n < ${eps.toFixed(2)} dla każdego n > ${n0}.`,
+        n0Fn: (eps) => Math.floor(1 / eps)
+      },
+      squeeze: {
+        fn: (n) => Math.pow(Math.pow(2, n) + Math.pow(5, n), 1 / n),
+        lower: (n) => 5,
+        upper: (n) => 5 * Math.pow(2, 1 / n),
+        g: 5,
+        yMin: 4.3,
+        yMax: 7.4,
+        yStep: 0.5,
+        badge: `Tw. o 3 ciągach · g = 5`,
+        tex: `a_n = \\sqrt[n]{2^n + 5^n}, \\quad \\lim_{n \\to \\infty} a_n = 5`,
+        explain: (eps, n0) => `Ponieważ 5 ≤ aₙ ≤ 5·ⁿ√2 i ⁿ√2 → 1, wszystkie wyrazy dla n > ${n0} mieszczą się w pasie (5−ε, 5+ε).`,
+        n0Fn: (eps) => {
+          for (let n = 1; n <= 500; n++) {
+            const ok = Array.from({ length: 40 }, (_, k) => Math.abs(Math.pow(Math.pow(2, n+k) + Math.pow(5, n+k), 1/(n+k)) - 5) < eps).every(Boolean);
+            if (ok) return n - 1;
+          }
+          return 25;
+        }
+      }
+    };
+
+    function updateSeqLab() {
+      const sel = document.getElementById(`seq-select`);
+      const epsSlider = document.getElementById(`seq-eps`);
+      const svg = document.getElementById(`seq-svg`);
+      if (!sel || !epsSlider || !svg) return;
+
+      const key = sel.value;
+      const def = SEQ_DEFS[key];
+      const eps = parseFloat(epsSlider.value);
+      const epsValEl = document.getElementById(`seq-eps-val`);
+      if (epsValEl) epsValEl.textContent = eps.toFixed(2);
+
+      const badge = document.getElementById(`seq-badge`);
+      if (badge) badge.textContent = def.badge;
+
+      const fEl = document.getElementById(`seq-formula-display`);
+      if (fEl) renderTex(fEl, def.tex, true);
+
+      const sqBox = document.getElementById(`seq-squeeze-box`);
+      const sqMath = document.getElementById(`seq-squeeze-math`);
+      if (sqBox && sqMath) {
+        if (key === `squeeze`) {
+          sqBox.style.display = `block`;
+          renderTex(sqMath, `5 = \\sqrt[n]{5^n} \\le \\sqrt[n]{2^n + 5^n} \\le \\sqrt[n]{5^n + 5^n} = 5\\sqrt[n]{2} \\to 5`, true);
+        } else {
+          sqBox.style.display = `none`;
+        }
+      }
+
+      const n0 = def.n0Fn(eps);
+      const nMax = Math.max(26, Math.min(48, n0 + 10));
+      const frame = createPlotFrame(svg, 0, nMax + 1, def.yMin, def.yMax, {
+        xStep: nMax > 30 ? 8 : 5,
+        yStep: def.yStep,
+        xLabel: `n`,
+        yLabel: `aₙ`
+      });
+      if (!frame) return;
+
+      // Epsilon band
+      const yTop = frame.toY(def.g + eps);
+      const yBot = frame.toY(def.g - eps);
+      svgEl(`rect`, {
+        x: frame.padL, y: yTop, width: frame.plotW, height: Math.max(0, yBot - yTop),
+        fill: `var(--data-2)`, opacity: 0.14
+      }, frame.layer);
+      svgEl(`line`, {
+        x1: frame.padL, y1: yTop, x2: frame.W - frame.padR, y2: yTop,
+        stroke: `var(--data-2)`, 'stroke-width': 1, 'stroke-dasharray': `4 3`
+      }, frame.layer);
+      svgEl(`line`, {
+        x1: frame.padL, y1: yBot, x2: frame.W - frame.padR, y2: yBot,
+        stroke: `var(--data-2)`, 'stroke-width': 1, 'stroke-dasharray': `4 3`
+      }, frame.layer);
+
+      // Limit line
+      const yg = frame.toY(def.g);
+      svgEl(`line`, {
+        x1: frame.padL, y1: yg, x2: frame.W - frame.padR, y2: yg,
+        stroke: `var(--data-1)`, 'stroke-width': 1.8
+      }, frame.layer);
+
+      // Squeeze envelopes if active
+      if (key === `squeeze`) {
+        drawCurve(frame.layer, def.upper, 1, nMax, 120, frame.toX, frame.toY, def.yMin, def.yMax, `var(--data-2)`, 1.5, `5 4`);
+        drawCurve(frame.layer, def.lower, 1, nMax, 60, frame.toX, frame.toY, def.yMin, def.yMax, `var(--data-context)`, 1.5, `5 4`);
+      }
+
+      // Vertical threshold n0 + 0.5
+      if (n0 > 0 && n0 < nMax) {
+        const xn0 = frame.toX(n0 + 0.5);
+        svgEl(`line`, {
+          x1: xn0, y1: frame.padT, x2: xn0, y2: frame.H - frame.padB,
+          stroke: `var(--primary)`, 'stroke-width': 1.3, 'stroke-dasharray': `4 4`
+        }, frame.layer);
+        const lbl = svgEl(`text`, {
+          x: xn0 + 5, y: frame.padT + 14,
+          fill: `var(--primary)`, 'font-family': `var(--font-label)`, 'font-size': 11
+        }, frame.layer);
+        lbl.textContent = `n₀ = ${n0}`;
+      }
+
+      // Sequence dots
+      for (let n = 1; n <= nMax; n++) {
+        const val = def.fn(n);
+        const inside = n > n0 && Math.abs(val - def.g) < eps;
+        svgEl(`circle`, {
+          cx: frame.toX(n).toFixed(2),
+          cy: frame.toY(val).toFixed(2),
+          r: 4.2,
+          fill: inside ? `var(--data-3)` : `var(--data-4)`,
+          stroke: `var(--background)`,
+          'stroke-width': 1.2
+        }, frame.layer);
+      }
+
+      const expEl = document.getElementById(`seq-explanation`);
+      if (expEl) expEl.textContent = def.explain(eps, n0);
+
+      const limEl = document.getElementById(`seq-limit-val`);
+      const n0El = document.getElementById(`seq-n0-val`);
+      const nextEl = document.getElementById(`seq-next-val`);
+      if (limEl) limEl.textContent = String(def.g);
+      if (n0El) n0El.textContent = String(n0);
+      if (nextEl) nextEl.textContent = def.fn(n0 + 1).toFixed(3);
+    }
+
+    // ==================== LAB 2: HEINE VS CAUCHY ====================
+    let dualMode = `cauchy`;
+
+    function setDualMode(mode) {
+      dualMode = mode;
+      const cBtn = document.getElementById(`mode-cauchy-btn`);
+      const hBtn = document.getElementById(`mode-heine-btn`);
+      const cCtrl = document.getElementById(`cauchy-controls`);
+      const hCtrl = document.getElementById(`heine-controls`);
+      if (cBtn) cBtn.classList.toggle(`active`, mode === `cauchy`);
+      if (hBtn) hBtn.classList.toggle(`active`, mode === `heine`);
+      if (cCtrl) cCtrl.style.display = mode === `cauchy` ? `block` : `none`;
+      if (hCtrl) hCtrl.style.display = mode === `heine` ? `block` : `none`;
+      updateDualLab();
+    }
+
+    function updateDualLab() {
+      const svg = document.getElementById(`dual-svg`);
+      if (!svg) return;
+      const xMin = -0.5, xMax = 2.5, yMin = 0.2, yMax = 3.6;
+      const frame = createPlotFrame(svg, xMin, xMax, yMin, yMax, { xStep: 0.5, yStep: 0.5 });
+      if (!frame) return;
+
+      const x0 = 1, g = 2;
+      const fn = (x) => x + 1; // (x^2 - 1)/(x - 1) for x != 1
+
+      if (dualMode === `cauchy`) {
+        const epsSl = document.getElementById(`cauchy-eps`);
+        const xSl = document.getElementById(`cauchy-x`);
+        const eps = epsSl ? parseFloat(epsSl.value) : 0.4;
+        let xTest = xSl ? parseFloat(xSl.value) : 1.25;
+        if (Math.abs(xTest - 1) < 0.01) xTest = 1.05;
+
+        const epsVal = document.getElementById(`cauchy-eps-val`);
+        const xVal = document.getElementById(`cauchy-x-val`);
+        if (epsVal) epsVal.textContent = eps.toFixed(2);
+        if (xVal) xVal.textContent = xTest.toFixed(2);
+
+        const delta = eps; // here |f(x)-2| = |x-1|, so delta = eps
+
+        // U(g) horizontal band
+        svgEl(`rect`, {
+          x: frame.padL, y: frame.toY(g + eps), width: frame.plotW,
+          height: frame.toY(g - eps) - frame.toY(g + eps),
+          fill: `var(--data-2)`, opacity: 0.13
+        }, frame.layer);
+        // S(x0) vertical band
+        svgEl(`rect`, {
+          x: frame.toX(x0 - delta), y: frame.padT,
+          width: frame.toX(x0 + delta) - frame.toX(x0 - delta), height: frame.plotH,
+          fill: `var(--data-1)`, opacity: 0.09
+        }, frame.layer);
+
+        // Dashed borders
+        [g - eps, g + eps].forEach((yv) => {
+          svgEl(`line`, {
+            x1: frame.padL, y1: frame.toY(yv), x2: frame.W - frame.padR, y2: frame.toY(yv),
+            stroke: `var(--data-2)`, 'stroke-width': 1, 'stroke-dasharray': `4 3`
+          }, frame.layer);
+        });
+        [x0 - delta, x0 + delta].forEach((xv) => {
+          svgEl(`line`, {
+            x1: frame.toX(xv), y1: frame.padT, x2: frame.toX(xv), y2: frame.H - frame.padB,
+            stroke: `var(--data-1)`, 'stroke-width': 1, 'stroke-dasharray': `4 3`
+          }, frame.layer);
+        });
+
+        // Curve with hole at (1, 2)
+        drawCurve(frame.layer, fn, xMin, 0.98, 80, frame.toX, frame.toY, yMin, yMax, `var(--data-1)`, 2.5);
+        drawCurve(frame.layer, fn, 1.02, xMax, 80, frame.toX, frame.toY, yMin, yMax, `var(--data-1)`, 2.5);
+        svgEl(`circle`, {
+          cx: frame.toX(x0), cy: frame.toY(g), r: 5,
+          fill: `var(--background)`, stroke: `var(--data-1)`, 'stroke-width': 2.2
+        }, frame.layer);
+
+        // Test point
+        const yTest = fn(xTest);
+        const insideS = Math.abs(xTest - x0) < delta + 1e-9;
+        const insideU = Math.abs(yTest - g) < eps + 1e-9;
+        const ptColor = insideU ? `var(--data-3)` : `var(--data-4)`;
+
+        svgEl(`line`, {
+          x1: frame.toX(xTest), y1: frame.toY(yMin), x2: frame.toX(xTest), y2: frame.toY(yTest),
+          stroke: ptColor, 'stroke-width': 1.2, 'stroke-dasharray': `3 3`
+        }, frame.layer);
+        svgEl(`line`, {
+          x1: frame.padL, y1: frame.toY(yTest), x2: frame.toX(xTest), y2: frame.toY(yTest),
+          stroke: ptColor, 'stroke-width': 1.2, 'stroke-dasharray': `3 3`
+        }, frame.layer);
+        svgEl(`circle`, {
+          cx: frame.toX(xTest), cy: frame.toY(yTest), r: 5.5,
+          fill: ptColor, stroke: `var(--background)`, 'stroke-width': 1.5
+        }, frame.layer);
+
+        const nTitle = document.getElementById(`dual-note-title`);
+        const nText = document.getElementById(`dual-note-text`);
+        if (nTitle) nTitle.textContent = `Warunek implikacji Cauchy’ego`;
+        if (nText) {
+          nText.textContent = insideS
+            ? `Punkt x = ${xTest.toFixed(2)} leży w sąsiedztwie S(1) = (${(1 - delta).toFixed(2)}, ${(1 + delta).toFixed(2)}) \\ {1}, więc f(x) = ${yTest.toFixed(2)} wpada do otoczenia U(2) = (${(2 - eps).toFixed(2)}, ${(2 + eps).toFixed(2)}).`
+            : `Punkt x = ${xTest.toFixed(2)} leży poza sąsiedztwem S(1), więc f(x) = ${yTest.toFixed(2)} wykracza poza pas U(2). Zmniejsz odległość od 1!`;
+        }
+
+        const k1 = document.getElementById(`dual-k1`), v1 = document.getElementById(`dual-v1`);
+        const k2 = document.getElementById(`dual-k2`), v2 = document.getElementById(`dual-v2`);
+        const k3 = document.getElementById(`dual-k3`), v3 = document.getElementById(`dual-v3`);
+        if (k1 && v1) { k1.textContent = `Promień δ = ε`; v1.textContent = delta.toFixed(2); v1.className = `v sky`; }
+        if (k2 && v2) { k2.textContent = `Wartość f(x)`; v2.textContent = yTest.toFixed(2); v2.className = `v brass`; }
+        if (k3 && v3) {
+          k3.textContent = `Przynależność`;
+          v3.textContent = insideU ? `f(x) ∈ U(2)` : `f(x) ∉ U(2)`;
+          v3.className = insideU ? `v mint` : `v coral`;
+        }
+      } else {
+        const typeEl = document.getElementById(`heine-seq-type`);
+        const nEl = document.getElementById(`heine-n`);
+        const seqType = typeEl ? typeEl.value : `right`;
+        const nCount = nEl ? parseInt(nEl.value, 10) : 8;
+        const nValEl = document.getElementById(`heine-n-val`);
+        if (nValEl) nValEl.textContent = String(nCount);
+
+        drawCurve(frame.layer, fn, xMin, 0.98, 80, frame.toX, frame.toY, yMin, yMax, `var(--data-1)`, 2.2);
+        drawCurve(frame.layer, fn, 1.02, xMax, 80, frame.toX, frame.toY, yMin, yMax, `var(--data-1)`, 2.2);
+        svgEl(`circle`, {
+          cx: frame.toX(x0), cy: frame.toY(g), r: 5,
+          fill: `var(--background)`, stroke: `var(--data-1)`, 'stroke-width': 2.2
+        }, frame.layer);
+
+        let lastX = 1, lastY = 2;
+        for (let n = 1; n <= nCount; n++) {
+          let xn = 1 + 0.9 / n;
+          if (seqType === `left`) xn = 1 - 0.9 / n;
+          if (seqType === `osc`) xn = 1 + Math.pow(-1, n) * (0.9 / n);
+          const yn = fn(xn);
+          lastX = xn; lastY = yn;
+
+          const isLast = n === nCount;
+          svgEl(`line`, {
+            x1: frame.toX(xn), y1: frame.toY(yMin), x2: frame.toX(xn), y2: frame.toY(yn),
+            stroke: `var(--data-2)`, 'stroke-width': isLast ? 1.4 : 0.7, opacity: isLast ? 0.9 : 0.35, 'stroke-dasharray': `3 3`
+          }, frame.layer);
+          svgEl(`circle`, {
+            cx: frame.toX(xn), cy: frame.toY(yn), r: isLast ? 5.5 : 3.5,
+            fill: isLast ? `var(--data-3)` : `var(--data-2)`,
+            stroke: `var(--background)`, 'stroke-width': 1.2
+          }, frame.layer);
+        }
+
+        const nTitle = document.getElementById(`dual-note-title`);
+        const nText = document.getElementById(`dual-note-text`);
+        if (nTitle) nTitle.textContent = `Zbieżność ciągu wartości f(xₙ)`;
+        if (nText) {
+          nText.textContent = `Wraz ze wzrostem n wyrazy xₙ zbliżają się do x₀ = 1 (bez jego osiągania), a obrazy f(xₙ) zamykają się coraz bliżej granicy g = 2.`;
+        }
+
+        const k1 = document.getElementById(`dual-k1`), v1 = document.getElementById(`dual-v1`);
+        const k2 = document.getElementById(`dual-k2`), v2 = document.getElementById(`dual-v2`);
+        const k3 = document.getElementById(`dual-k3`), v3 = document.getElementById(`dual-v3`);
+        if (k1 && v1) { k1.textContent = `Wyraz x(${nCount})`; v1.textContent = lastX.toFixed(4); v1.className = `v sky`; }
+        if (k2 && v2) { k2.textContent = `Obraz f(x(${nCount}))`; v2.textContent = lastY.toFixed(4); v2.className = `v brass`; }
+        if (k3 && v3) { k3.textContent = `Błąd |f(xₙ)−2|`; v3.textContent = Math.abs(lastY - 2).toFixed(4); v3.className = `v mint`; }
+      }
+    }
+
+    // ==================== LAB 3: STEP-BY-STEP SOLVER ====================
+    const SOLVER_CASES = [
+      {
+        title: `Rozkład wielomianów (symbol 0 / 0)`,
+        problem: `\\lim_{x \\to 1} \\frac{x^2 - 2x + 1}{x^2 - 1}`,
+        xMin: -0.6, xMax: 2.8, yMin: -1.5, yMax: 1.5, xStep: 0.5, yStep: 0.5,
+        fn: (x) => Math.abs(x - 1) < 1e-4 ? NaN : (x - 1) / (x + 1),
+        splitX: 1,
+        hole: { x: 1, y: 0 },
+        asymY: null,
+        geoNote: `W punkcie x₀ = 1 funkcja ma lukę, ponieważ mianownik się zeruje. Po skróceniu czynnika (x − 1) dla x ≠ 1 wyrażenie redukuje się do (x − 1)/(x + 1), które dąży do 0.`,
+        steps: [
+          {
+            rule: `Diagnoza symbolu`,
+            math: `\\text{Dla } x = 1:\\quad \\frac{1^2 - 2\\cdot 1 + 1}{1^2 - 1} = \\left[\\frac{0}{0}\\right]`,
+            note: `Symbol nieoznaczony — nie wolno podstawiać wprost; szukamy wspólnego czynnika (x − 1).`
+          },
+          {
+            rule: `Wzory skróconego mnożenia`,
+            math: `\\lim_{x \\to 1} \\frac{x^2 - 2x + 1}{x^2 - 1} = \\lim_{x \\to 1} \\frac{(x - 1)^2}{(x - 1)(x + 1)}`,
+            note: `Rozkładamy licznik i mianownik na iloczyny; znak granicy pozostaje przed ułamkiem.`
+          },
+          {
+            rule: `Skrócenie dla x ≠ 1`,
+            math: `= \\lim_{x \\to 1} \\frac{x - 1}{x + 1}`,
+            note: `Ponieważ x → 1 oznacza x ≠ 1, możemy skrócić czynnik (x − 1).`
+          },
+          {
+            rule: `Przejście do granicy`,
+            math: `= \\frac{1 - 1}{1 + 1} = \\frac{0}{2} = 0`,
+            note: `Mianownik jest już różny od zera, więc opuszczamy lim i podstawiamy x = 1.`
+          }
+        ]
+      },
+      {
+        title: `Różnica sześcianów dla pierwiastka 3. stopnia (symbol 0 / 0)`,
+        problem: `\\lim_{x \\to 0} \\frac{2 - \\sqrt[3]{x + 8}}{x}`,
+        xMin: -4, xMax: 4, yMin: -0.35, yMax: 0.15, xStep: 1, yStep: 0.1,
+        fn: (x) => Math.abs(x) < 1e-4 ? NaN : (2 - Math.cbrt(x + 8)) / x,
+        splitX: 0,
+        hole: { x: 0, y: -1 / 12 },
+        asymY: null,
+        geoNote: `W otoczeniu zera funkcja zachowuje się łagodnie i zmierza do wartości −1/12 ≈ −0,0833, mimo że w samym punkcie x = 0 jest nieokreślona.`,
+        steps: [
+          {
+            rule: `Diagnoza symbolu`,
+            math: `\\text{Dla } x = 0:\\quad \\frac{2 - \\sqrt[3]{8}}{0} = \\left[\\frac{0}{0}\\right]`,
+            note: `Używamy tożsamości a³ − b³ = (a − b)(a² + ab + b²) dla a = 2, b = ∛(x + 8).`
+          },
+          {
+            rule: `Rozszerzenie przez niepełny kwadrat`,
+            math: `= \\lim_{x \\to 0} \\frac{(2 - \\sqrt[3]{x+8})\\left(4 + 2\\sqrt[3]{x+8} + (\\sqrt[3]{x+8})^2\\right)}{x\\left(4 + 2\\sqrt[3]{x+8} + (\\sqrt[3]{x+8})^2\\right)}`,
+            note: `Mnożymy licznik i mianownik przez dodatni w pobliżu zera czynnik sprzężony.`
+          },
+          {
+            rule: `Uproszczenie i skrócenie x`,
+            math: `= \\lim_{x \\to 0} \\frac{8 - (x + 8)}{x\\left(4 + 2\\sqrt[3]{x+8} + (\\sqrt[3]{x+8})^2\\right)} = \\lim_{x \\to 0} \\frac{-1}{4 + 2\\sqrt[3]{x+8} + (\\sqrt[3]{x+8})^2}`,
+            note: `W liczniku zostaje −x, które skraca się z mianownikiem (x ≠ 0).`
+          },
+          {
+            rule: `Przejście do granicy`,
+            math: `= \\frac{-1}{4 + 2\\cdot 2 + 2^2} = -\\frac{1}{12}`,
+            note: `Podstawiamy x = 0; wszystkie trzy składniki w mianowniku wynoszą 4.`
+          }
+        ]
+      },
+      {
+        title: `Sprzężenie kwadratowe w nieskończoności (symbol ∞ − ∞)`,
+        problem: `\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 - 2x + 3} - x\\right)`,
+        xMin: 0, xMax: 24, yMin: -1.6, yMax: 1.4, xStep: 4, yStep: 0.5,
+        fn: (x) => Math.sqrt(x * x - 2 * x + 3) - x,
+        splitX: null,
+        hole: null,
+        asymY: -1,
+        geoNote: `Wraz ze wzrostem x wykres zbliża się od góry do asymptoty poziomej y = −1. Różnica nieskończoności stabilizuje się na stałej wartości.`,
+        steps: [
+          {
+            rule: `Diagnoza symbolu`,
+            math: `\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 - 2x + 3} - x\\right) = [\\infty - \\infty]`,
+            note: `Przekształcamy różnicę w iloraz, mnożąc przez „jedynkę” ze znakiem plus.`
+          },
+          {
+            rule: `Mnożenie przez sprzężenie`,
+            math: `= \\lim_{x \\to +\\infty} \\frac{\\left(\\sqrt{x^2 - 2x + 3} - x\\right)\\left(\\sqrt{x^2 - 2x + 3} + x\\right)}{\\sqrt{x^2 - 2x + 3} + x}`,
+            note: `W liczniku stosujemy wzór (a − b)(a + b) = a² − b², dzięki czemu znika pierwiastek.`
+          },
+          {
+            rule: `Redukcja i dzielenie przez x`,
+            math: `= \\lim_{x \\to +\\infty} \\frac{-2x + 3}{\\sqrt{x^2 - 2x + 3} + x} = \\lim_{x \\to +\\infty} \\frac{-2 + \\frac{3}{x}}{\\sqrt{1 - \\frac{2}{x} + \\frac{3}{x^2}} + 1}`,
+            note: `Dla x > 0 wciągamy x pod pierwiastek jako x² (zmienia się to w √(x²) = x).`
+          },
+          {
+            rule: `Przejście do granicy`,
+            math: `= \\frac{-2 + 0}{\\sqrt{1 - 0 + 0} + 1} = \\frac{-2}{2} = -1`,
+            note: `Ułamki typu 1/x oraz 1/x² dążą do zera przy x → +∞.`
+          }
+        ]
+      },
+      {
+        title: `Najwyższa potęga mianownika (symbol ∞ / ∞)`,
+        problem: `\\lim_{x \\to +\\infty} \\frac{3x^4 - 1}{\\sqrt{x^8 + 3x + 4}}`,
+        xMin: 0.5, xMax: 12, yMin: -0.5, yMax: 3.6, xStep: 2, yStep: 1,
+        fn: (x) => (3 * Math.pow(x, 4) - 1) / Math.sqrt(Math.pow(x, 8) + 3 * x + 4),
+        splitX: null,
+        hole: null,
+        asymY: 3,
+        geoNote: `Wyraz główny w mianowniku to √(x⁸) = x⁴, więc licznik i mianownik rosną tego samego rzędu, a wykres dąży do y = 3.`,
+        steps: [
+          {
+            rule: `Ocena rzędu wielkości`,
+            math: `\\sqrt{x^8 + 3x + 4} \\sim \\sqrt{x^8} = x^4 \\quad (x > 0)`,
+            note: `Najwyższa efektywna potęga w mianowniku to x⁴ — przez nią dzielimy licznik i mianownik.`
+          },
+          {
+            rule: `Dzielenie przez x⁴`,
+            math: `\\lim_{x \\to +\\infty} \\frac{3 - \\frac{1}{x^4}}{\\sqrt{\\frac{x^8 + 3x + 4}{x^8}}} = \\lim_{x \\to +\\infty} \\frac{3 - \\frac{1}{x^4}}{\\sqrt{1 + \\frac{3}{x^7} + \\frac{4}{x^8}}}`,
+            note: `Pod pierwiastkiem drugiego stopnia x⁴ wchodzi jako x⁸.`
+          },
+          {
+            rule: `Przejście do granicy`,
+            math: `= \\frac{3 - 0}{\\sqrt{1 + 0 + 0}} = 3`,
+            note: `Wszystkie ułamki z x w mianowniku znikają przy x → +∞.`
+          }
+        ]
+      }
+    ];
+
+    let activeSolverIdx = 0;
+    let revealedSteps = 1;
+
+    function selectSolverCase(idx) {
+      activeSolverIdx = idx;
+      revealedSteps = 1;
+      for (let i = 0; i < SOLVER_CASES.length; i++) {
+        const b = document.getElementById(`sol-tab-${i}`);
+        if (b) b.classList.toggle(`active`, i === idx);
+      }
+      renderSolver();
+    }
+
+    function stepSolver(delta) {
+      const c = SOLVER_CASES[activeSolverIdx];
+      revealedSteps = Math.max(1, Math.min(c.steps.length, revealedSteps + delta));
+      renderSolver();
+    }
+
+    function showAllSolverSteps() {
+      const c = SOLVER_CASES[activeSolverIdx];
+      revealedSteps = c.steps.length;
+      renderSolver();
+    }
+
+    function renderSolver() {
+      const c = SOLVER_CASES[activeSolverIdx];
+      const titleEl = document.getElementById(`solver-title`);
+      const probEl = document.getElementById(`solver-problem-math`);
+      const contEl = document.getElementById(`solver-steps-container`);
+      const prevBtn = document.getElementById(`solver-prev-btn`);
+      const nextBtn = document.getElementById(`solver-next-btn`);
+      const geoEl = document.getElementById(`solver-geo-note`);
+      const svg = document.getElementById(`solver-svg`);
+
+      if (titleEl) titleEl.textContent = c.title;
+      if (probEl) renderTex(probEl, c.problem, false);
+      if (geoEl) geoEl.textContent = c.geoNote;
+      if (prevBtn) prevBtn.disabled = revealedSteps <= 1;
+      if (nextBtn) nextBtn.disabled = revealedSteps >= c.steps.length;
+
+      if (contEl) {
+        contEl.innerHTML = ``;
+        c.steps.forEach((st, idx) => {
+          const item = document.createElement(`div`);
+          const isRev = idx < revealedSteps;
+          const isCur = idx === revealedSteps - 1;
+          item.className = `step-item` + (isRev ? ` revealed` : ``) + (isCur ? ` current` : ``);
+
+          const head = document.createElement(`div`);
+          head.className = `step-head`;
+          const sn = document.createElement(`span`);
+          sn.className = `step-num`;
+          sn.textContent = `Krok ${idx + 1} / ${c.steps.length}`;
+          const sr = document.createElement(`span`);
+          sr.className = `step-rule`;
+          sr.textContent = st.rule;
+          head.appendChild(sn);
+          head.appendChild(sr);
+
+          const mDiv = document.createElement(`div`);
+          mDiv.className = `step-math`;
+          renderTex(mDiv, st.math, true);
+
+          const noteP = document.createElement(`p`);
+          noteP.className = `step-note`;
+          noteP.textContent = st.note;
+
+          item.appendChild(head);
+          item.appendChild(mDiv);
+          item.appendChild(noteP);
+          contEl.appendChild(item);
+        });
+      }
+
+      if (svg) {
+        const frame = createPlotFrame(svg, c.xMin, c.xMax, c.yMin, c.yMax, { xStep: c.xStep, yStep: c.yStep });
+        if (!frame) return;
+
+        if (c.asymY !== null) {
+          const ya = frame.toY(c.asymY);
+          svgEl(`line`, {
+            x1: frame.padL, y1: ya, x2: frame.W - frame.padR, y2: ya,
+            stroke: `var(--data-2)`, 'stroke-width': 1.6, 'stroke-dasharray': `6 4`
+          }, frame.layer);
+        }
+        if (c.hole) {
+          const yh = frame.toY(c.hole.y);
+          svgEl(`line`, {
+            x1: frame.padL, y1: yh, x2: frame.W - frame.padR, y2: yh,
+            stroke: `var(--data-2)`, 'stroke-width': 1.2, 'stroke-dasharray': `4 4`
+          }, frame.layer);
+        }
+
+        if (c.splitX !== null) {
+          drawCurve(frame.layer, c.fn, c.xMin, c.splitX - 0.02, 100, frame.toX, frame.toY, c.yMin, c.yMax, `var(--data-1)`, 2.5);
+          drawCurve(frame.layer, c.fn, c.splitX + 0.02, c.xMax, 100, frame.toX, frame.toY, c.yMin, c.yMax, `var(--data-1)`, 2.5);
+        } else {
+          drawCurve(frame.layer, c.fn, c.xMin, c.xMax, 200, frame.toX, frame.toY, c.yMin, c.yMax, `var(--data-1)`, 2.5);
+        }
+
+        if (c.hole) {
+          svgEl(`circle`, {
+            cx: frame.toX(c.hole.x), cy: frame.toY(c.hole.y), r: 5.5,
+            fill: `var(--background)`, stroke: `var(--data-3)`, 'stroke-width': 2.2
+          }, frame.layer);
+        }
+      }
+    }
+
+    // ==================== LAB 4A: TRIG SPECIAL LIMIT ====================
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+
+    function updateTrigLab() {
+      const aEl = document.getElementById(`trig-a`);
+      const bEl = document.getElementById(`trig-b`);
+      const svg = document.getElementById(`trig-svg`);
+      if (!aEl || !bEl || !svg) return;
+
+      const a = parseInt(aEl.value, 10);
+      const b = parseInt(bEl.value, 10);
+      const avEl = document.getElementById(`trig-a-val`);
+      const bvEl = document.getElementById(`trig-b-val`);
+      if (avEl) avEl.textContent = String(a);
+      if (bvEl) bvEl.textContent = String(b);
+
+      const g = gcd(a, b);
+      const sa = a / g, sb = b / g;
+      const fracTex = sb === 1 ? `${sa}` : `\\frac{${sa}}{${sb}}`;
+      const dEl = document.getElementById(`trig-derivation-math`);
+      if (dEl) {
+        const tex = `\\lim_{x \\to 0} \\frac{\\sin ${a}x}{\\sin ${b}x} = \\lim_{x \\to 0} \\frac{\\frac{\\sin ${a}x}{${a}x} \\cdot ${a}x}{\\frac{\\sin ${b}x}{${b}x} \\cdot ${b}x} = \\frac{1 \\cdot ${a}}{1 \\cdot ${b}} = ${fracTex}`;
+        renderTex(dEl, tex, true);
+      }
+
+      const ratio = a / b;
+      const yMax = Math.max(2.2, ratio + 0.8);
+      const frame = createPlotFrame(svg, -1.2, 1.2, -0.4, yMax, { xStep: 0.4, yStep: 0.5 });
+      if (!frame) return;
+
+      // Limit line y = a/b
+      svgEl(`line`, {
+        x1: frame.padL, y1: frame.toY(ratio), x2: frame.W - frame.padR, y2: frame.toY(ratio),
+        stroke: `var(--data-3)`, 'stroke-width': 1.5, 'stroke-dasharray': `5 4`
+      }, frame.layer);
+
+      // Reference curve sin(ax)/(ax)
+      drawCurve(frame.layer, (x) => Math.abs(x) < 1e-4 ? 1 : Math.sin(a * x) / (a * x), -1.15, 1.15, 180, frame.toX, frame.toY, -0.4, yMax, `var(--data-2)`, 1.6, `4 3`);
+
+      // Main curve sin(ax)/sin(bx)
+      const fn = (x) => Math.abs(Math.sin(b * x)) < 1e-3 ? NaN : Math.sin(a * x) / Math.sin(b * x);
+      drawCurve(frame.layer, fn, -1.15, -0.02, 100, frame.toX, frame.toY, -0.4, yMax, `var(--data-1)`, 2.5);
+      drawCurve(frame.layer, fn, 0.02, 1.15, 100, frame.toX, frame.toY, -0.4, yMax, `var(--data-1)`, 2.5);
+
+      // Open hole at (0, a/b)
+      svgEl(`circle`, {
+        cx: frame.toX(0), cy: frame.toY(ratio), r: 5.5,
+        fill: `var(--background)`, stroke: `var(--data-3)`, 'stroke-width': 2.2
+      }, frame.layer);
+    }
+
+    // ==================== LAB 4B: EULER NUMBER e ====================
+    function updateEulerLab() {
+      const aEl = document.getElementById(`euler-a`);
+      const bEl = document.getElementById(`euler-b`);
+      const svg = document.getElementById(`euler-svg`);
+      if (!aEl || !bEl || !svg) return;
+
+      const a = parseInt(aEl.value, 10);
+      const b = parseInt(bEl.value, 10);
+      const av = document.getElementById(`euler-a-val`);
+      const bv = document.getElementById(`euler-b-val`);
+      if (av) av.textContent = String(a);
+      if (bv) bv.textContent = String(b);
+
+      const ab = a * b;
+      const target = Math.exp(ab);
+      const dEl = document.getElementById(`euler-derivation-math`);
+      if (dEl) {
+        if (a === 0 || b === 0) {
+          renderTex(dEl, `\\lim_{x \\to \\infty} \\left(1 + \\frac{${a}}{x}\\right)^{${b}x} = 1`, true);
+        } else {
+          const sign = a > 0 ? `+` : `-`;
+          const absA = Math.abs(a);
+          const innerExp = a > 0 ? `\\frac{x}{${absA}}` : `-\\frac{x}{${absA}}`;
+          renderTex(dEl, `\\lim_{x \\to \\infty} \\left(1 ${sign} \\frac{${absA}}{x}\\right)^{${b}x} = \\lim_{x \\to \\infty} \\left[\\left(1 ${sign} \\frac{${absA}}{x}\\right)^{${innerExp}}\\right]^{${ab}} = e^{${ab}} \\approx ${target.toFixed(3)}`, true);
+        }
+      }
+
+      const yMax = Math.max(4.5, Math.min(28, target * 1.3 + 1.5));
+      const frame = createPlotFrame(svg, 1, 30, 0, yMax, { xStep: 5, yStep: yMax > 12 ? 4 : 1 });
+      if (!frame) return;
+
+      // Asymptote y = e^(ab)
+      if (target <= yMax) {
+        svgEl(`line`, {
+          x1: frame.padL, y1: frame.toY(target), x2: frame.W - frame.padR, y2: frame.toY(target),
+          stroke: `var(--data-3)`, 'stroke-width': 1.5, 'stroke-dasharray': `5 4`
+        }, frame.layer);
+      }
+      // Reference e
+      svgEl(`line`, {
+        x1: frame.padL, y1: frame.toY(Math.E), x2: frame.W - frame.padR, y2: frame.toY(Math.E),
+        stroke: `var(--data-context)`, 'stroke-width': 1, 'stroke-dasharray': `3 3`
+      }, frame.layer);
+
+      // Reference curve (1 + 1/x)^x
+      drawCurve(frame.layer, (x) => Math.pow(1 + 1 / x, x), 1.2, 30, 140, frame.toX, frame.toY, 0, yMax, `var(--data-2)`, 1.5, `4 3`);
+      // Main curve
+      drawCurve(frame.layer, (x) => (1 + a / x) > 0 ? Math.pow(1 + a / x, b * x) : NaN, Math.max(1.2, Math.abs(a) + 0.4), 30, 180, frame.toX, frame.toY, 0, yMax, `var(--data-1)`, 2.5);
+    }
+
+    // ==================== LAB 5: CONTINUITY & DISCONTINUITIES ====================
+    const CONT_CASES = [
+      {
+        title: `Sklejanie funkcji klamrowej parametrem c`,
+        x0: 1, xMin: -1, xMax: 3, yMin: -1.5, yMax: 6.5, xStep: 0.5, yStep: 1,
+        hasParam: true, paramLabel: `Parametr sklejenia c`, pMin: -2.0, pMax: 2.0, pStep: 0.2, pInit: 0.0,
+        formula: (c) => `f(x) = \\begin{cases} x^2 + 1, & x < 1 \\\\ 2x + (${c.toFixed(1)}), & x \\ge 1 \\end{cases}`,
+        leftFn: (x) => x * x + 1,
+        rightFn: (x, c) => 2 * x + c,
+        fx0: (c) => 2 * 1 + c,
+        leftLim: () => 2,
+        rightLim: (c) => 2 + c,
+        leftClosed: false,
+        rightClosed: true,
+        asymX: null,
+        diagnose: (c) => {
+          if (Math.abs(c) < 1e-6) {
+            return {
+              badge: `Ciągła w x₀ = 1`,
+              cls: `badge badge-mint`,
+              text: `Ponieważ lim⁻ f(x) = 2, lim⁺ f(x) = 2 oraz f(1) = 2, obie gałęzie spotykają się płynnie w jednym punkcie.`
+            };
+          }
+          return {
+            badge: `Nieciągłość I rodzaju (skok)`,
+            cls: `badge badge-error`,
+            text: `Granica lewostronna (2) różni się od prawostronnej (${(2 + c).toFixed(1)}). Zmień parametr c na 0,0, aby skleić wykres.`
+          };
+        }
+      },
+      {
+        title: `Nieciągłość I rodzaju: luka (usuwalna)`,
+        x0: 1, xMin: -1, xMax: 3, yMin: -1.5, yMax: 4.5, xStep: 0.5, yStep: 1,
+        hasParam: true, paramLabel: `Wartość w punkcie k = f(1)`, pMin: -1.0, pMax: 4.0, pStep: 0.2, pInit: 3.4,
+        formula: (k) => `f(x) = \\begin{cases} \\dfrac{x^2 - 1}{x - 1}, & x \\neq 1 \\\\ ${k.toFixed(1)}, & x = 1 \\end{cases}`,
+        leftFn: (x) => x + 1,
+        rightFn: (x) => x + 1,
+        fx0: (k) => k,
+        leftLim: () => 2,
+        rightLim: () => 2,
+        leftClosed: false,
+        rightClosed: false,
+        asymX: null,
+        diagnose: (k) => {
+          if (Math.abs(k - 2) < 1e-6) {
+            return {
+              badge: `Luka usunięta — ciągła`,
+              cls: `badge badge-mint`,
+              text: `Ustalenie f(1) = 2 zapełnia lukę na wykresie, bo granica obustronna istnieje i wynosi 2.`
+            };
+          }
+          return {
+            badge: `Nieciągłość I rodzaju (luka)`,
+            cls: `badge badge-brass`,
+            text: `Granice jednostronne są równe 2, więc granica funkcji istnieje, ale f(1) = ${k.toFixed(1)} ≠ 2. Ustaw k = 2,0, aby usunąć nieciągłość.`
+          };
+        }
+      },
+      {
+        title: `Nieciągłość I rodzaju: skok funkcji signum`,
+        x0: 0, xMin: -2.2, xMax: 2.2, yMin: -2, yMax: 2, xStep: 0.5, yStep: 1,
+        hasParam: false,
+        formula: () => `\\operatorname{sgn}(x) = \\begin{cases} -1, & x < 0 \\\\ 0, & x = 0 \\\\ 1, & x > 0 \\end{cases}`,
+        leftFn: () => -1,
+        rightFn: () => 1,
+        fx0: () => 0,
+        leftLim: () => -1,
+        rightLim: () => 1,
+        leftClosed: false,
+        rightClosed: false,
+        asymX: null,
+        diagnose: () => ({
+          badge: `Nieciągłość I rodzaju (skok)`,
+          cls: `badge badge-error`,
+          text: `Obie granice jednostronne są skończone (−1 z lewej, +1 z prawej), lecz różne. W punkcie x₀ = 0 wykres wykonuje nieusuwalny skok.`
+        })
+      },
+      {
+        title: `Nieciągłość II rodzaju: asymptota pionowa`,
+        x0: 1, xMin: -1, xMax: 3, yMin: -5, yMax: 5, xStep: 0.5, yStep: 2,
+        hasParam: false,
+        formula: () => `f(x) = \\frac{1}{x - 1}, \\quad D_f = \\mathbb{R} \\setminus \\{1\\}`,
+        leftFn: (x) => 1 / (x - 1),
+        rightFn: (x) => 1 / (x - 1),
+        fx0: () => NaN,
+        leftLim: () => `-∞`,
+        rightLim: () => `+∞`,
+        leftClosed: false,
+        rightClosed: false,
+        asymX: 1,
+        diagnose: () => ({
+          badge: `Nieciągłość II rodzaju`,
+          cls: `badge badge-error`,
+          text: `Granice jednostronne są niewłaściwe (−∞ z lewej, +∞ z prawej). Prosta x = 1 jest asymptotą pionową obustronną.`
+        })
+      }
+    ];
+
+    let activeContIdx = 0;
+
+    function selectContCase(idx) {
+      activeContIdx = idx;
+      for (let i = 0; i < CONT_CASES.length; i++) {
+        const b = document.getElementById(`cont-tab-${i}`);
+        if (b) b.classList.toggle(`active`, i === idx);
+      }
+      const c = CONT_CASES[idx];
+      const pGrp = document.getElementById(`cont-param-group`);
+      const pSl = document.getElementById(`cont-param`);
+      const pLbl = document.getElementById(`cont-param-label`);
+      if (pGrp && pSl && pLbl) {
+        if (c.hasParam) {
+          pGrp.style.display = `flex`;
+          pLbl.textContent = c.paramLabel;
+          pSl.min = String(c.pMin);
+          pSl.max = String(c.pMax);
+          pSl.step = String(c.pStep);
+          pSl.value = String(c.pInit);
+        } else {
+          pGrp.style.display = `none`;
+        }
+      }
+      updateContLab();
+    }
+
+    function updateContLab() {
+      const c = CONT_CASES[activeContIdx];
+      const svg = document.getElementById(`cont-svg`);
+      const pSl = document.getElementById(`cont-param`);
+      const prSl = document.getElementById(`cont-probe`);
+      if (!svg) return;
+
+      const paramVal = pSl && c.hasParam ? parseFloat(pSl.value) : 0;
+      const pvEl = document.getElementById(`cont-param-val`);
+      if (pvEl) pvEl.textContent = paramVal.toFixed(1);
+
+      let probeOffset = prSl ? parseFloat(prSl.value) : -0.3;
+      if (Math.abs(probeOffset) < 0.04) probeOffset = probeOffset < 0 ? -0.05 : 0.05;
+      const prValEl = document.getElementById(`cont-probe-val`);
+      if (prValEl) {
+        const sign = probeOffset >= 0 ? `+` : `−`;
+        prValEl.textContent = `x₀ ${sign} ${Math.abs(probeOffset).toFixed(2)}`;
+      }
+
+      const titleEl = document.getElementById(`cont-title`);
+      const formEl = document.getElementById(`cont-formula-math`);
+      if (titleEl) titleEl.textContent = c.title;
+      if (formEl) renderTex(formEl, c.formula(paramVal), true);
+
+      const frame = createPlotFrame(svg, c.xMin, c.xMax, c.yMin, c.yMax, { xStep: c.xStep, yStep: c.yStep });
+      if (!frame) return;
+
+      if (c.asymX !== null) {
+        svgEl(`line`, {
+          x1: frame.toX(c.asymX), y1: frame.padT, x2: frame.toX(c.asymX), y2: frame.H - frame.padB,
+          stroke: `var(--data-4)`, 'stroke-width': 1.6, 'stroke-dasharray': `6 4`
+        }, frame.layer);
+      }
+
+      // Draw left branch (x < x0) and right branch (x > x0)
+      drawCurve(frame.layer, (x) => c.leftFn(x, paramVal), c.xMin, c.x0 - 0.015, 110, frame.toX, frame.toY, c.yMin, c.yMax, `var(--data-2)`, 2.6);
+      drawCurve(frame.layer, (x) => c.rightFn(x, paramVal), c.x0 + 0.015, c.xMax, 110, frame.toX, frame.toY, c.yMin, c.yMax, `var(--data-1)`, 2.6);
+
+      // Endpoint circles at x0
+      const lLim = c.leftLim(paramVal);
+      const rLim = c.rightLim(paramVal);
+      const fx0Val = c.fx0(paramVal);
+
+      if (typeof lLim === `number`) {
+        svgEl(`circle`, {
+          cx: frame.toX(c.x0), cy: frame.toY(lLim), r: 5.2,
+          fill: c.leftClosed ? `var(--data-2)` : `var(--background)`,
+          stroke: `var(--data-2)`, 'stroke-width': 2.2
+        }, frame.layer);
+      }
+      if (typeof rLim === `number`) {
+        svgEl(`circle`, {
+          cx: frame.toX(c.x0), cy: frame.toY(rLim), r: 5.2,
+          fill: c.rightClosed ? `var(--data-1)` : `var(--background)`,
+          stroke: `var(--data-1)`, 'stroke-width': 2.2
+        }, frame.layer);
+      }
+      if (Number.isFinite(fx0Val)) {
+        svgEl(`circle`, {
+          cx: frame.toX(c.x0), cy: frame.toY(fx0Val), r: 4.8,
+          fill: `var(--data-3)`, stroke: `var(--background)`, 'stroke-width': 1.4
+        }, frame.layer);
+      }
+
+      // Probe marker
+      const pxWorld = c.x0 + probeOffset;
+      const pyWorld = probeOffset < 0 ? c.leftFn(pxWorld, paramVal) : c.rightFn(pxWorld, paramVal);
+      if (Number.isFinite(pyWorld) && pyWorld >= c.yMin && pyWorld <= c.yMax) {
+        const pCol = probeOffset < 0 ? `var(--data-2)` : `var(--data-1)`;
+        svgEl(`line`, {
+          x1: frame.toX(pxWorld), y1: frame.toY(c.yMin), x2: frame.toX(pxWorld), y2: frame.toY(pyWorld),
+          stroke: pCol, 'stroke-width': 1.2, 'stroke-dasharray': `3 3`
+        }, frame.layer);
+        svgEl(`circle`, {
+          cx: frame.toX(pxWorld), cy: frame.toY(pyWorld), r: 5,
+          fill: pCol, stroke: `var(--background)`, 'stroke-width': 1.5
+        }, frame.layer);
+      }
+
+      const lEl = document.getElementById(`cont-left-lim`);
+      const fEl = document.getElementById(`cont-fx0`);
+      const rEl = document.getElementById(`cont-right-lim`);
+      if (lEl) lEl.textContent = typeof lLim === `number` ? lLim.toFixed(1) : String(lLim);
+      if (rEl) rEl.textContent = typeof rLim === `number` ? rLim.toFixed(1) : String(rLim);
+      if (fEl) fEl.textContent = Number.isFinite(fx0Val) ? fx0Val.toFixed(1) : `brak`;
+
+      const diag = c.diagnose(paramVal);
+      const bEl = document.getElementById(`cont-status-badge`);
+      const dEl = document.getElementById(`cont-diagnosis-text`);
+      if (bEl) { bEl.textContent = diag.badge; bEl.className = diag.cls; }
+      if (dEl) dEl.textContent = diag.text;
+    }
+
+    // ==================== DIAGNOSTIC QUIZ ====================
+    const QUIZ_DATA = [
+      {
+        q: `Jaka jest wartość granicy $\\lim_{x \\to 0} \\frac{\\sin 3x}{\\sin 8x}$?`,
+        options: [
+          `$\\frac{3}{8}$`,
+          `$0$ (symbol $\\frac{0}{0}$ zawsze daje zero)`,
+          `$\\frac{8}{3}$`
+        ],
+        correct: 0,
+        explain: `Dopasowujemy argumenty: $\\frac{\\sin 3x}{3x} \\cdot 3x$ w liczniku i $\\frac{\\sin 8x}{8x} \\cdot 8x$ w mianowniku. Oba ułamki z sinusem dążą do $1$, a $x$ się skraca, dając $\\frac{3}{8}$.`
+      },
+      {
+        q: `Oblicz granicę $\\lim_{x \\to \\infty} \\left(1 + \\frac{4}{x}\\right)^{-2x}$.`,
+        options: [
+          `$e^2$`,
+          `$e^{-8}$`,
+          `$1$ (bo $1 + \\frac{4}{x} \\to 1$)`
+        ],
+        correct: 1,
+        explain: `Zapisujemy wyrażenie jako $\\left[\\left(1 + \\frac{4}{x}\\right)^{\\frac{x}{4}}\\right]^{-8}$. Wewnątrz nawiasu kwadratowego dąży do $e$, więc cała granica wynosi $e^{-8}$.`
+      },
+      {
+        q: `Jeżeli w punkcie $x_0$ mamy $\\lim_{x \\to x_0^-} f(x) = 3$, $\\lim_{x \\to x_0^+} f(x) = 3$, ale $f(x_0) = -1$, to punkt $x_0$ jest:`,
+        options: [
+          `punktem ciągłości funkcji`,
+          `nieciągłością II rodzaju`,
+          `nieciągłością I rodzaju (usuwalną „luką”)`
+        ],
+        correct: 2,
+        explain: `Obie granice jednostronne istnieją, są skończone i równe $3$, więc granica obustronna istnieje, lecz nie zgadza się z wartością funkcji $f(x_0) = -1$.`
+      },
+      {
+        q: `Dla jakich wartości $a_n - b_n$, gdy $a_n \\to +\\infty$ oraz $b_n \\to +\\infty$, możemy z góry podać wynik bez przekształceń?`,
+        options: [
+          `Zawsze wynosi $0$, bo obie wielkości dążą do $\\infty$`,
+          `Nie można z góry orzec — to symbol nieoznaczony $\\infty - \\infty$`,
+          `Zawsze wynosi $+\\infty$`
+        ],
+        correct: 1,
+        explain: `W zależności od tempa wzrostu $a_n$ i $b_n$ różnica może dążyć do $+\\infty$, $-\\infty$, dowolnej liczby rzeczywistej lub w ogóle nie mieć granicy.`
+      }
+    ];
+
+    function buildQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      QUIZ_DATA.forEach((item, qIdx) => {
+        const card = document.createElement(`div`);
+        card.className = `panel`;
+
+        const tag = document.createElement(`div`);
+        tag.className = `coord-label`;
+        tag.style.marginBottom = `var(--space-xs)`;
+        tag.textContent = `Pytanie 0${qIdx + 1}`;
+
+        const qDiv = document.createElement(`div`);
+        qDiv.style.fontWeight = `500`;
+        qDiv.innerHTML = item.q;
+
+        const optsDiv = document.createElement(`div`);
+        optsDiv.className = `quiz-options`;
+
+        const fbDiv = document.createElement(`div`);
+        fbDiv.className = `quiz-feedback`;
+        fbDiv.id = `quiz-fb-${qIdx}`;
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt`;
+          btn.innerHTML = optText;
+          btn.onclick = function () { answerQuiz(qIdx, oIdx); };
+          btn.dataset.q = String(qIdx);
+          btn.dataset.o = String(oIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(tag);
+        card.appendChild(qDiv);
+        card.appendChild(optsDiv);
+        card.appendChild(fbDiv);
+        container.appendChild(card);
+      });
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const item = QUIZ_DATA[qIdx];
+      const buttons = document.querySelectorAll(`button.quiz-opt[data-q="${qIdx}"]`);
+      buttons.forEach((btn) => {
+        const idx = parseInt(btn.dataset.o, 10);
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (idx === item.correct) btn.classList.add(`is-correct`);
+        else if (idx === oIdx) btn.classList.add(`is-wrong`);
+      });
+
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      if (fb) {
+        const ok = oIdx === item.correct;
+        fb.className = `quiz-feedback visible ` + (ok ? `ok` : `err`);
+        fb.innerHTML = (ok ? `<strong>Poprawnie.</strong> ` : `<strong>Niepoprawnie.</strong> `) + item.explain;
+        renderAutoMath(fb);
+      }
+    }
+
+    // ==================== INITIALIZATION & SCROLL REVEAL ====================
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach((s) => s.classList.add(`is-visible`));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach((s) => io.observe(s));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      buildQuiz();
+      renderAutoMath(document.body);
+      updateSeqLab();
+      updateDualLab();
+      selectSolverCase(0);
+      updateTrigLab();
+      updateEulerLab();
+      selectContCase(0);
+      setupScrollReveal();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

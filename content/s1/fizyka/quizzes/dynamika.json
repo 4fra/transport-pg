@@ -17,7 +17,7 @@
     },
     {
       "id": "q2",
-      "prompt": "Jak zmieni się wartość przyspieszenia ciała, jeżeli siła wypadkowa acting na to ciało zostanie podwojona, a jego masa również wzrośnie dwukrotnie?",
+      "prompt": "Jak zmieni się wartość przyspieszenia ciała, jeżeli siła wypadkowa działająca na to ciało zostanie podwojona, a jego masa również wzrośnie dwukrotnie?",
       "options": [
         "Wartość przyspieszenia pozostanie bez zmian.",
         "Wartość przyspieszenia wzrośnie dwukrotnie.",

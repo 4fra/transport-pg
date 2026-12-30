@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "title": "Kinematyka i rzuty 2D — quiz kontrolny",
+  "topic": "kinematyka",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "W ruchu krzywoliniowym wektor przyspieszenia całkowitego można rozłożyć na składową styczną $\\vec{a}_s$ oraz składową normalną $\\vec{a}_n$. Jaka jest główna rola fizyczna składowej normalnej przyspieszenia?",
+      "options": [
+        "Odpowiada za zmianę kierunku wektora prędkości.",
+        "Odpowiada za zmianę wartości (długości) wektora prędkości.",
+        "Zmniejsza wartość zasięgu ruchu wzdłuż osi poziomej.",
+        "Występuje tylko wtedy, gdy prędkość kątowa układu rośnie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Składowa normalna jest zawsze prostopadła do wektora prędkości, co sprawia, że nie zmienia jego wartości, lecz zakrzywia tor ruchu (zmienia kierunek prędkości)."
+    },
+    {
+      "id": "q2",
+      "prompt": "Ciało zostało wyrzucone z prędkością początkową $v_0$ pod kątem $\\alpha$ do poziomu w jednorodnym polu grawitacyjnym $g$. Przy jakim kącie wyrzutu $\\alpha \\in (0^\\circ, 90^\\circ)$ zasięg rzutu $Z$ osiąga wartość maksymalną (zaniedbując opory powietrza)?",
+      "options": [
+        "$45^\\circ$",
+        "$30^\\circ$",
+        "$60^\\circ$",
+        "$90^\\circ$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wzór na zasięg rzutu ukośnego zawiera czynnik $\\sin(2\\alpha)$, który osiąga maksymalną wartość równą $1$ dla $2\\alpha = 90^\\circ$, czyli $\\alpha = 45^\\circ$."
+    },
+    {
+      "id": "q4",
+      "prompt": "W rzucie ukośnym w jednorodnym polu grawitacyjnym (przy braku oporów powietrza) ruch rozkłada się na dwie niezależne osie. Które z poniższych zdań prawidłowo charakteryzują ten ruch?",
+      "options": [
+        "Wzdłuż osi poziomej $x$ ciało porusza się ruchem jednostajnym prostoliniowym.",
+        "W najwyższym punkcie toru składowa pionowa prędkości $v_y$ jest równa zero.",
+        "Czas wznoszenia ciała na maksymalną wysokość jest równy czasowi jego spadku na tę samą wysokość początkową.",
+        "Składowa pozioma prędkości $v_x$ maleje jednostajnie pod wpływem przyspieszenia ziemskiego $g$."
+      ],
+      "correctIndex": 2,
+      "explanation": "Brak sił działających w kierunku poziomym sprawia, że składowa pozioma prędkości $v_x = v_0 \\cos\\alpha$ pozostaje stała przez cały czas lotu."
+    },
+    {
+      "id": "q5",
+      "prompt": "Punkt materialny porusza się po okręgu o promieniu $R$ ze stałym przyspieszeniem kątowym $\\varepsilon$, rozpoczynając ruch ze spoczynku ($\\omega_0 = 0$). Który wzór opisuje wartość przyspieszenia całkowitego $a_{\\text{całk}}$ tego punktu w chwili $t$?",
+      "options": [
+        "$a_{\\text{całk}} = \\varepsilon R \\sqrt{1 + \\varepsilon^2 t^4}$",
+        "$a_{\\text{całk}} = \\varepsilon R (1 + \\varepsilon t^2)$",
+        "$a_{\\text{całk}} = \\varepsilon^2 t^2 R$",
+        "$a_{\\text{całk}} = \\sqrt{\\varepsilon R + \\varepsilon t R}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Przyspieszenie styczne wynosi $a_s = \\varepsilon R$, a normalne $a_n = \\omega^2 R = \\varepsilon^2 t^2 R$. Z twierdzenia Pitagorasa $a_{\\text{całk}} = \\sqrt{a_s^2 + a_n^2} = \\sqrt{(\\varepsilon R)^2 + (\\varepsilon^2 t^2 R)^2} = \\varepsilon R \\sqrt{1 + \\varepsilon^2 t^4}$."
+    },
+    {
+      "id": "q7",
+      "prompt": "Wektor położenia punktu w przestrzeni opisuje funkcja $\\vec{r}(t)$. Czym z definicji jest wektor przemieszczenia $\\Delta \\vec{r}$ w przedziale czasu od $t_1$ do $t_2$?",
+      "options": [
+        "Różnicą wektorów położenia w chwili końcowej i początkowej: $\\vec{r}(t_2) - \\vec{r}(t_1)$.",
+        "Całkowitą długością toru przebytego przez punkt między chwilami $t_1$ a $t_2$.",
+        "Pochodną wektora prędkości po czasie obliczoną dla chwili $t_2$.",
+        "Iloczynem skalarnym wektora położenia i prędkości chwilowej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wektor przemieszczenia określa zmianę wektora położenia w danym przedziale czasu i łączy punkt początkowy toru z punktem końcowym."
+    },
+    {
+      "id": "q9",
+      "prompt": "Ciało porusza się po okręgu ze stałą wartością prędkości liniowej ($v = \\text{const}$). Jakie przyspieszenie posiada to ciało?",
+      "options": [
+        "Posiada wyłącznie przyspieszenie normalne (dośrodkowe).",
+        "Posiada wyłącznie przyspieszenie styczne.",
+        "Przyspieszenie całkowite jest równe zero.",
+        "Posiada przyspieszenie styczne i normalne o jednakowych wartościach."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ponieważ wartość prędkości się nie zmienia ($v = \\text{const}$), przyspieszenie styczne wynosi zero ($a_s = 0$). Występuje jedynie przyspieszenie normalne, zmieniające kierunek wektora prędkości."
+    },
+    {
+      "id": "q10",
+      "prompt": "Dla ciała poruszającego się ruchem prostoliniowym jednostajnie przyspieszonym ze stałym przyspieszeniem $a = \\text{const}$ i prędkością początkową $v_0$, prawdziwe są następujące zależności:",
+      "options": [
+        "Prędkość chwilowa w czasie $t$ wyraża się wzorem $v(t) = v_0 + a t$.",
+        "Droga przebyta od położenia początkowego $x_0 = 0$ wynosi $s(t) = v_0 t + \\frac{a t^2}{2}$.",
+        "Wartość przyspieszenia chwilowego w dowolnym momencie jest równa wartości przyspieszenia średniego.",
+        "Przyspieszenie normalne wynosi $a_n = a$, a styczne jest równe zero."
+      ],
+      "correctIndex": 2,
+      "explanation": "W ruchu ze stałym przyspieszeniem prędkość rośnie liniowo wraz z upływem czasu."
+    }
+  ]
+}

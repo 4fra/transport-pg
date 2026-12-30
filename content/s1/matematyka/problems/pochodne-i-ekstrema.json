@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "pochodne-i-ekstrema",
+  "title": "Pochodne, de l'Hospital i ekstrema lokalne",
+  "topic": "pochodne-i-ekstrema",
+  "problems": [
+    {
+      "id": "pochodna-zlozona",
+      "difficulty": 1,
+      "statementMd": "Wyznacz pochodną funkcji $f(x) = e^{2x} \\sin(x)$.",
+      "hints": ["Użyj reguły iloczynu $(uv)' = u'v + uv'$ oraz pochodnej funkcji złożonej."],
+      "solutionStepsMd": [
+        "$f'(x) = 2e^{2x}\\sin x + e^{2x}\\cos x = e^{2x}(2\\sin x + \\cos x)$."
+      ],
+      "answerMd": "$f'(x) = e^{2x}(2\\sin x + \\cos x)$",
+      "verificationPy": "x = sp.Symbol('x')\nf = sp.exp(2*x)*sp.sin(x)\nassert sp.simplify(sp.diff(f, x) - sp.exp(2*x)*(2*sp.sin(x) + sp.cos(x))) == 0"
+    },
+    {
+      "id": "granica-lhospital",
+      "difficulty": 2,
+      "statementMd": "Oblicz granicę stosując regułę de l'Hospitala: $$\\lim_{x \\to 0} \\frac{\\sin(3x) - 3x}{x^3}.$$",
+      "hints": ["Różniczkuj osobno licznik i mianownik dla symbolu $\\frac{0}{0}$."],
+      "solutionStepsMd": [
+        "Po trzech krokach: $\\lim_{x \\to 0} \\frac{-27\\cos(3x)}{6} = -\\frac{9}{2}$."
+      ],
+      "answerMd": "$-\\frac{9}{2}$",
+      "verificationPy": "x = sp.Symbol('x')\nassert sp.limit((sp.sin(3*x) - 3*x)/x**3, x, 0) == sp.Rational(-9, 2)"
+    },
+    {
+      "id": "ekstrema-lokalne",
+      "difficulty": 2,
+      "statementMd": "Wyznacz ekstrema lokalne funkcji $f(x) = x^3 - 3x^2 - 9x + 5$.",
+      "hints": ["Rozwiąż $f'(x) = 0$ i sprawdź znak drugiej pochodnej $f''(x)$."],
+      "solutionStepsMd": [
+        "$f'(x) = 3(x - 3)(x + 1) = 0 \\implies x_1 = -1,\\ x_2 = 3$.",
+        "$f''(-1) = -12 < 0$ (maksimum $10$), $f''(3) = 12 > 0$ (minimum $-22$)."
+      ],
+      "answerMd": "$\\max$: $f(-1) = 10$; $\\min$: $f(3) = -22$",
+      "verificationPy": "x = sp.Symbol('x')\nf = x**3 - 3*x**2 - 9*x + 5\ncrit = sorted(sp.solve(sp.diff(f, x), x))\nassert crit == [-1, 3] and f.subs(x, -1) == 10 and f.subs(x, 3) == -22"
+    },
+    {
+      "id": "styczna-do-wykresu",
+      "difficulty": 1,
+      "statementMd": "Wyznacz równanie stycznej do wykresu funkcji $f(x) = x^2 + 1$ w punkcie $x_0 = 2$.",
+      "hints": ["Równanie stycznej to $y = f(x_0) + f'(x_0)(x - x_0)$."],
+      "solutionStepsMd": [
+        "$f(2) = 5$, $f'(x) = 2x \\implies f'(2) = 4$.",
+        "Styczna: $y = 5 + 4(x - 2) = 4x - 3$."
+      ],
+      "answerMd": "$y = 4x - 3$",
+      "verificationPy": "x = sp.Symbol('x')\nf = x**2 + 1\ntan = f.subs(x, 2) + sp.diff(f, x).subs(x, 2)*(x - 2)\nassert sp.simplify(tan - (4*x - 3)) == 0"
+    }
+  ]
+}

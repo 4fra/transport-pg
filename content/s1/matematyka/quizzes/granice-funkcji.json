@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Granice funkcji i ciągłość — quiz kontrolny",
+  "topic": "granice-funkcji",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jaka jest wartość granicy ciągu $a_n = \\left(\\frac{3n^3 + 2}{3n^3 - 6}\\right)^{-n^3}$ przy $n \\to \\infty$?",
+      "options": [
+        "$\\frac{1}{\\sqrt{e^8}}$",
+        "$e^8$",
+        "$e^{8/3}$",
+        "$1$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Przekształcenie wyrażenia do postaci $\\left(1 + \\frac{8}{3n^3 - 6}\\right)^{-n^3}$ i zastosowanie wzoru definicyjnego na liczbę $e$ prowadzi do wykładnika $-\\frac{8}{3}$, co odpowiada wartości $\\frac{1}{\\sqrt{e^8}}$."
+    },
+    {
+      "id": "q2",
+      "prompt": "Ile wynosi granica funkcji $\\lim_{x \\to 0} \\frac{\\sin(5x)}{\\sin(7x)}$?",
+      "options": [
+        "$\\frac{5}{7}$",
+        "$\\frac{7}{5}$",
+        "$1$",
+        "$0$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Podzielenie licznika i mianownika przez $x$ oraz wykorzystanie granicy specjalnej $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$ dla $u = 5x$ i $u = 7x$ sprowadza iloraz do stosunku współczynników $\\frac{5}{7}$."
+    },
+    {
+      "id": "q3",
+      "prompt": "Zgodnie z twierdzeniem o granicach jednostronnych, funkcja $f(x)$ posiada granicę właściwą $g \\in \\mathbb{R}$ w punkcie $x_0$ wtedy i tylko wtedy, gdy:",
+      "options": [
+        "Istnieją obie granice jednostronne $\\lim_{x \\to x_0^-} f(x)$ oraz $\\lim_{x \to x_0^+} f(x)$ i są sobie równe.",
+        "Funkcja jest określona w punkcie $x_0$ oraz przyjmuje wartość $f(x_0) = g$.",
+        "Granice jednostronne istnieją, ale jedna z nich wynosi $+\\infty$, a druga $-\\infty$.",
+        "Przynajmniej jedna z granic jednostronnych jest właściwa i różna od zera."
+      ],
+      "correctIndex": 0,
+      "explanation": "Równość granic lewostronnej i prawostronnej w punkcie $x_0$ stanowi warunek konieczny i wystarczający istnienia granicy obustronnej w tym punkcie."
+    },
+    {
+      "id": "q4",
+      "prompt": "Oblicz wartość granicy $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$.",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$0$",
+        "$1$",
+        "$2$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pomnożenie licznika i mianownika przez $1 + \\cos x$ przekształca licznik w $\\sin^2 x$, co po połączeniu z $x^2$ daje $1^2 \\cdot \\frac{1}{1 + \\cos 0} = \\frac{1}{2}$."
+    },
+    {
+      "id": "q5",
+      "prompt": "Prosta o równaniu $x = a$ jest asymptotą pionową wykresu funkcji $f(x)$, jeśli spełniony jest warunek:",
+      "options": [
+        "Przynajmniej jedna z granic jednostronnych $\\lim_{x \\to a^-} f(x)$ lub $\\lim_{x \\to a^+} f(x)$ jest granicą niewłaściwą ($+\\infty$ lub $-\\infty$).",
+        "Granica $\\lim_{x \\to \\infty} f(x) = a$.",
+        "Funkcja jest ciągła w punkcie $a$ i spełnia równanie $f(a) = 0$.",
+        "Współczynnik kierunkowy asymptoty wynosi $a = \\lim_{x \\to a} \\frac{f(x)}{x}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Z definicji asymptoty pionowej wynika, że dążenie funkcji do nieskończoności przy $x$ zmierzającym do punktu $a$ z lewej lub prawą strony definiuje pionową linię graniczną."
+    },
+    {
+      "id": "q6",
+      "prompt": "W definicji Heinego granicy funkcji $\\lim_{x \\to x_0} f(x) = g$, każdy ciąg argumentów $(x_n)$ zbieżny do $x_0$ (przy czym $x_n \\ne x_0$) musi spełniać warunek:",
+      "options": [
+        "Ciąg wartości $(f(x_n))$ jest zbieżny do granicy $g$.",
+        "Ciąg wartości $(f(x_n))$ musi być monotoniczny i ograniczony wyłącznie z dołu.",
+        "Ciąg argumentów $(x_n)$ musi składać się wyłącznie z liczb całkowitych.",
+        "Ciąg wartości $(f(x_n))$ musi przyjmować wyłącznie wartości stałe równe $x_0$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Definicja Heinego opiera się na ciągach: dla dowolnego ciągu argumentów dążącego do $x_0$, ciąg wartości funkcji musi zmierzać do tej samej wartości $g$."
+    },
+    {
+      "id": "q7",
+      "prompt": "Do obliczenia granicy $\\lim_{x \\to -\\infty} \\frac{\\sin x}{x^2}$ stosuje się twierdzenie o trzech funkcjach. Jaki jest wynik tej granicy?",
+      "options": [
+        "$0$, ponieważ funkcja $\\sin x$ jest ograniczona ($-1 \\le \\sin x \\le 1$), a wyrażenie $\\frac{1}{x^2}$ dąży do $0$.",
+        "$1$, ponieważ bezpośrednio zastosowano wzór specjalny $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$.",
+        "Granica nie istnieje z powodu ciągłych oscylacji funkcji sinus w nieskończoności.",
+        "$-\\infty$, ponieważ zmienna $x$ dąży do minus nieskończoności."
+      ],
+      "correctIndex": 0,
+      "explanation": "Iloczyn funkcji ograniczonej i funkcji dążącej do zera w nieskończoności daje granicę równą $0$, co bezpośrednio potwierdza szacowanie z twierdzenia o trzech funkcjach."
+    },
+    {
+      "id": "q8",
+      "prompt": "W jakich przypadkach dopuszczalne jest bezpośrednie zastosowanie reguły de l'Hospitala przy obliczaniu granic ilorazu $\\lim_{x \\to x_0} \\frac{f(x)}{g(x)}$?",
+      "options": [
+        "Gdy granica ilorazu daje symbol nieoznaczony postaci $\\left[\\frac{0}{0}\\right]$ lub $\\left[\\frac{\\pm\\infty}{\\pm\\infty}\\right]$.",
+        "Gdy wyrażenie prowadzi bezpośrednio do symbolu nieoznaczonego $[0 \\cdot \\infty]$ bez przekształcania go w ułamek.",
+        "Dla każdego wyrażenia postaci $[\\infty - \\infty]$ bez sprowadzania do wspólnego mianownika.",
+        "Wyłącznie wtedy, gdy funkcje $f(x)$ i $g(x)$ są wielomianami stopnia drugiego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Reguła de l'Hospitala zamienia granicę ilorazu funkcji na granicę ilorazu ich pochodnych wyłącznie w przypadku wystąpienia nieoznaczoności $\\left[\\frac{0}{0}\\right]$ lub $\\left[\\frac{\\pm\\infty}{\\pm\\infty}\\right]$."
+    },
+    {
+      "id": "q9",
+      "prompt": "Dany jest ciąg $a_n = (-1)^n$. Jaki jest powód braku granicy tego ciągu w świetle własności jego podciągów?",
+      "options": [
+        "Podciągi wyrazów parzystych $a_{2n} \\to 1$ oraz nieparzystych $a_{2n-1} \\to -1$ są zbieżne do dwóch różnych granic.",
+        "Wszystkie podciągi ciągu $a_n$ są rozbieżne do $+\\infty$.",
+        "Ciąg $a_n$ jest nieograniczony z góry oraz z dołu.",
+        "Granica ciągu wynosi $0$, ponieważ jest średnią arytmetyczną granic jego podciągów."
+      ],
+      "correctIndex": 0,
+      "explanation": "Twierdzenie o podciągach mówi, że jeśli ciąg posiada dwa podciągi zbieżne do różnych granic, to ciąg główny nie posiada granicy."
+    },
+    {
+      "id": "q10",
+      "prompt": "Jakim wzorem wyznacza się współczynnik kierunkowy $a$ asymptoty ukośnej $y = ax + b$ wykresu funkcji $f(x)$ w $+\\infty$?",
+      "options": [
+        "$a = \\lim_{x \\to +\\infty} \\frac{f(x)}{x}$",
+        "$a = \\lim_{x \\to +\\infty} (f(x) - x)$",
+        "$a = \\lim_{x \\to 0} \\frac{f(x)}{x}$",
+        "$a = \\lim_{x \\to +\\infty} f(x) \\cdot x$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zgodnie z procedurą wyznaczania asymptoty ukośnej, iloraz $\\frac{f(x)}{x}$ w nieskończoności definiuje nachylenie prostej $a$ (o ile granica ta istnieje i jest właściwa)."
+    },
+    {
+      "id": "q11",
+      "prompt": "Ile wynosi granica ciągu $a_n = \\frac{4^n - 3^n}{4^n + 5^n}$ przy $n \\to \\infty$?",
+      "options": [
+        "$0$",
+        "$1$",
+        "$\\frac{4}{5}$",
+        "$+\\infty$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dzieląc licznik i mianownik przez najszybciej rosnącą podstawę mianownika ($5^n$), otrzymujemy $\\frac{(4/5)^n - (3/5)^n}{(4/5)^n + 1} \\to \\frac{0 - 0}{0 + 1} = 0$."
+    },
+    {
+      "id": "q12",
+      "prompt": "Oblicz granicę ciągu $a_n = \\sqrt[n]{\\frac{2^n + 5^n}{3^n + 4^n}}$ przy $n \\to \\infty$.",
+      "options": [
+        "$\\frac{5}{4}$",
+        "$1$",
+        "$\\frac{2}{3}$",
+        "$0$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Stosując twierdzenie o trzech ciągach osobno do pierwiastka w liczniku (dążącego do $5$) i w mianowniku (dążącego do $4$), otrzymuje się iloraz $\\frac{5}{4}$."
+    }
+  ]
+}

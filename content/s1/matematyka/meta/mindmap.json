@@ -1,0 +1,291 @@
+{
+  "name": "Matematyka - Semestr I",
+  "children": [
+    {
+      "name": "Logika i Teoria Mnogości",
+      "children": [
+        {
+          "name": "Zdania i Wartości Logiczne",
+          "children": [
+            {
+              "name": "Prawda (1) i Fałsz (0)"
+            },
+            {
+              "name": "Formuły i Tautologie"
+            }
+          ]
+        },
+        {
+          "name": "Spójniki Zdaniowe",
+          "children": [
+            {
+              "name": "Negacja, Koniunkcja, Alternatywa"
+            },
+            {
+              "name": "Implikacja i Równoważność"
+            }
+          ]
+        },
+        {
+          "name": "Prawa Logiczne (De Morgana, Podwójnego Przeczenia)"
+        },
+        {
+          "name": "Kwantyfikatory (Ogólny, Egzystencjalny)"
+        },
+        {
+          "name": "Zbiory Liczbowe (N, Z, Q, IQ, R)"
+        }
+      ]
+    },
+    {
+      "name": "Algebra Liniowa i Macierze",
+      "children": [
+        {
+          "name": "Macierze i Operacje",
+          "children": [
+            {
+              "name": "Dodawanie i Mnożenie przez Skalar"
+            },
+            {
+              "name": "Mnożenie Macierzy (Nieprzemienne)"
+            },
+            {
+              "name": "Transpozycja i Symetria"
+            },
+            {
+              "name": "Macierz Odwrotna i Dopełnienia"
+            }
+          ]
+        },
+        {
+          "name": "Wyznaczniki i Metoda Laplace'a"
+        },
+        {
+          "name": "Rząd Macierzy i Operacje Elementarne"
+        },
+        {
+          "name": "Układy Równań Liniowych",
+          "children": [
+            {
+              "name": "Wzory Cramera"
+            },
+            {
+              "name": "Twierdzenie Kroneckera-Capellego"
+            },
+            {
+              "name": "Eliminacja Gaussa-Jordana"
+            },
+            {
+              "name": "Układy Jednorodne i Niejednorodne"
+            }
+          ]
+        },
+        {
+          "name": "Zastosowania",
+          "children": [
+            {
+              "name": "Przetwarzanie Obrazów (RGB)"
+            },
+            {
+              "name": "Kryptografia (Szyfry Przestawieniowe)"
+            },
+            {
+              "name": "Przepływ Ruchu Drogowego"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Funkcje Jednej Zmiennej",
+      "children": [
+        {
+          "name": "Własności Funkcji",
+          "children": [
+            {
+              "name": "Dziedzina i Zbiór Wartości"
+            },
+            {
+              "name": "Monotoniczność i Ograniczoność"
+            },
+            {
+              "name": "Parzystość i Nieparzystość"
+            },
+            {
+              "name": "Okresowość i Okres Podstawowy"
+            },
+            {
+              "name": "Różnowartościowość i Funkcja Odwrotna"
+            },
+            {
+              "name": "Złożenie Funkcji"
+            }
+          ]
+        },
+        {
+          "name": "Przekształcenia Wykresów",
+          "children": [
+            {
+              "name": "Przesunięcie o Wektor [p, q]"
+            },
+            {
+              "name": "Symetria Względem Osi OXY"
+            },
+            {
+              "name": "Wartość Bezwzględna"
+            }
+          ]
+        },
+        {
+          "name": "Funkcje Elementarne",
+          "children": [
+            {
+              "name": "Wielomiany i Funkcje Wymierne"
+            },
+            {
+              "name": "Funkcje Potęgowe i Wykładnicze"
+            },
+            {
+              "name": "Funkcje Logarytmiczne"
+            },
+            {
+              "name": "Funkcje Trygonometryczne"
+            },
+            {
+              "name": "Funkcje Cyklometryczne (Arcusy)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ciągi Liczbowe i Granice",
+      "children": [
+        {
+          "name": "Rodzaje Ciągów",
+          "children": [
+            {
+              "name": "Arytmetyczne i Geometryczne"
+            },
+            {
+              "name": "Monotoniczne i Ograniczone"
+            },
+            {
+              "name": "Zdefiniowane Rekurencyjnie"
+            }
+          ]
+        },
+        {
+          "name": "Granica Ciągu",
+          "children": [
+            {
+              "name": "Definicja i Granice Właściwe/Niewłaściwe"
+            },
+            {
+              "name": "Twierdzenie o Trzech Ciągach"
+            },
+            {
+              "name": "Liczba e"
+            }
+          ]
+        },
+        {
+          "name": "Granica i Ciągłość Funkcji",
+          "children": [
+            {
+              "name": "Definicja Heinego i Cauchy'ego"
+            },
+            {
+              "name": "Granice Jednostronne i Asymptoty"
+            },
+            {
+              "name": "Symbole Nieoznaczone (0/0, inf/inf)"
+            },
+            {
+              "name": "Twierdzenie Darboux (Wartości Pośrednie)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rachunek Różniczkowy",
+      "children": [
+        {
+          "name": "Pochodna Funkcji",
+          "children": [
+            {
+              "name": "Definicja i Interpretacja Geometryczna"
+            },
+            {
+              "name": "Reguły Różniczkowania (Suma, Iloczyn, Iloraz)"
+            },
+            {
+              "name": "Pochodna Funkcji Złożonej"
+            },
+            {
+              "name": "Pochodne Wyższych Rzędów"
+            }
+          ]
+        },
+        {
+          "name": "Różniczka Funkcji i Zastosowania Przybliżone"
+        },
+        {
+          "name": "Wzór Taylora i Maclaurina"
+        },
+        {
+          "name": "Reguła de L'Hospitala"
+        },
+        {
+          "name": "Badanie Przebiegu Funkcji",
+          "children": [
+            {
+              "name": "Monotoniczność a Znak Pochodnej"
+            },
+            {
+              "name": "Ekstrema Lokalne (Minimum, Maksimum)"
+            },
+            {
+              "name": "Wklęsłość, Wypukłość i Punkty Przegięcia"
+            },
+            {
+              "name": "Asymptoty (Pionowe, Ukośne/Poziome)"
+            },
+            {
+              "name": "Wartość Najmniejsza i Największa w Przedziale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Organizacyjne / Wymagania",
+      "children": [
+        {
+          "name": "Kierunek: Transport (WILiŚ PG)"
+        },
+        {
+          "name": "Prowadzący: dr Krzysztof Radziszewski"
+        },
+        {
+          "name": "Ocena Końcowa",
+          "children": [
+            {
+              "name": "Kolokwia (40% oceny, próg 50%)"
+            },
+            {
+              "name": "Egzamin Pisemny (60% oceny, próg 50%)"
+            },
+            {
+              "name": "Punkty za Aktywność"
+            }
+          ]
+        },
+        {
+          "name": "Zasady Egzaminu (Długopis, Legitymacja, Brak Kalkulatorów/Telefonów)"
+        }
+      ]
+    }
+  ]
+}

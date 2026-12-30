@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Logika, zbiory i wartość bezwzględna — quiz kontrolny",
+  "topic": "logika-i-zbiory",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Rozważmy dwa zdania logiczne $p$ oraz $q$. Przypuśćmy, że zdanie $p$ jest prawdziwe ($1$), natomiast zdanie $q$ jest fałszywe ($0$). Jaką wartość logiczną przyjmuje implikacja $p \\implies q$?",
+      "options": [
+        "$0$ (fałsz)",
+        "$1$ (prawda)",
+        "Wartość logiczna zależy od użytego spójnika alternatywy.",
+        "Implikacja ta stanowi tautologię."
+      ],
+      "correctIndex": 0,
+      "explanation": "Implikacja jest fałszywa wyłącznie w przypadku, gdy z prawdy wynika fałsz, czyli gdy poprzednik jest prawdziwy, a następnik fałszywy."
+    },
+    {
+      "id": "q2",
+      "prompt": "Zgodnie z prawami De Morgana dla rachunku zdań, która z poniższych formuł jest równoważna zaprzeczeniu alternatywy $\\neg(p \\lor q)$?",
+      "options": [
+        "$\\neg p \\land \\neg q$",
+        "$\\neg p \\lor \\neg q$",
+        "$p \\land q$",
+        "$\\neg p \\implies \\neg q$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prawo De Morgana głosi, że zaprzeczenie alternatywy zdań jest równoważne koniunkcji zaprzeczeń tych zdań."
+    },
+    {
+      "id": "q3",
+      "prompt": "Wskazć zdanie logicznie równoważne zaprzeczeniu implikacji $\\neg(p \\implies q)$.",
+      "options": [
+        "$p \\land \\neg q$",
+        "$\\neg p \\lor q$",
+        "$\\neg p \\land q$",
+        "$p \\implies \\neg q$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Implikacja jest fałszywa (a jej zaprzeczenie prawdziwe) wtedy i tylko wtedy, gdy poprzednik $p$ jest prawdziwy i jednocześnie następnik $q$ jest fałszywy."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jaka jest poprawna forma zaprzeczenia zdania z kwantyfikatorem ogólnym: $(\\forall x \\in \\mathbb{R})\\,(x^2 + 1 > 0)$?",
+      "options": [
+        "$(\\exists x \\in \\mathbb{R})\\,(x^2 + 1 \\le 0)$",
+        "$(\\exists x \\in \\mathbb{R})\\,(x^2 + 1 > 0)$",
+        "$(\\forall x \\in \\mathbb{R})\\,(x^2 + 1 \\le 0)$",
+        "$(\\forall x \\notin \\mathbb{R})\\,(x^2 + 1 \\le 0)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zaprzeczając zdanie z kwantyfikatorem ogólnym, zmieniamy kwantyfikator na szczegółowy $\\exists$ oraz zaprzeczamy funkcji zdaniowej ($> 0$ przechodzi w $\\le 0$)."
+    },
+    {
+      "id": "q5",
+      "prompt": "Rozważmy zdanie logiczne ze zmiennymi zwiazanymi kwantyfikatorami: $(\\exists e \\in \\mathbb{R})\\,(\\forall x \\in \\mathbb{R})\\,(x + e = x)$. Jak brzmi jego prawidłowa negacja?",
+      "options": [
+        "$(\\forall e \\in \\mathbb{R})\\,(\\exists x \\in \\mathbb{R})\\,(x + e \\neq x)$",
+        "$(\\forall e \\in \\mathbb{R})\\,(\\forall x \\in \\mathbb{R})\\,(x + e \\neq x)$",
+        "$(\\exists e \\in \\mathbb{R})\\,(\\forall x \\in \\mathbb{R})\\,(x + e \\neq x)$",
+        "$(\\forall e \\in \\mathbb{R})\\,(\\exists x \\in \\mathbb{R})\\,(x + e = x)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Przechodząc z negacją przez kolejno występujące kwantyfikatory, zamieniamy każdy z nich na przeciwny ($\\exists \\to \\forall$, $\\forall \\to \\exists$) i zaprzeczamy równość."
+    },
+    {
+      "id": "q6",
+      "prompt": "Dane są dwa podzbiory zbioru liczb rzeczywistych: $A = \\{x \\in \\mathbb{R} : x \\ge -1\\}$ oraz $B = \\{x \\in \\mathbb{R} : x > 2\\}$. Jaki zbiór określa różnica zbiorów $A \\setminus B$?",
+      "options": [
+        "$\\langle -1, 2 \\rangle$",
+        "$(-1, 2)$",
+        "$\\langle -1, 2)$",
+        "$(2, \\infty)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Różnica $A \\setminus B$ to zbiór elementów należących do $A$ i jednocześnie nienależących do $B$. Ponieważ do $B$ należą liczby większe od $2$, w różnicy pozostają liczby od $-1$ do $2$ włącznie z oboma końcami."
+    },
+    {
+      "id": "q7",
+      "prompt": "Formalna definicja iloczynu zbiorów (części wspólnej) $A \\cap B$ opiera się na spójniku logicznym. Warunek $x \\in A \\cap B$ jest spełniony wtedy i tylko wtedy, gdy:",
+      "options": [
+        "$x \\in A \\land x \\in B$",
+        "$x \\in A \\lor x \\in B$",
+        "$x \\in A \\implies x \\in B$",
+        "$x \\in A \\land x \\notin B$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Iloczyn zbiorów zdefiniowany jest poprzez koniunkcję – element należy do części wspólnej, gdy należy do pierwszego i zarazem do drugiego zbioru."
+    },
+    {
+      "id": "q8",
+      "prompt": "Dla dowolnej liczby rzeczywistej $x \\in \\mathbb{R}$, wyrażenie algebraiczne $\\sqrt{x^2}$ jest tożsamościowo równe:",
+      "options": [
+        "$|x|$",
+        "$x$",
+        "$-x$",
+        "$x^2$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Z definicji arytmetycznego pierwiastka kwadratowego stopnia parzystego z kwadratu liczby otrzymujemy wartość bezwzględną $|x|$."
+    },
+    {
+      "id": "q9",
+      "prompt": "Niech $a > 0$ będzie ustaloną dodatnią liczbą rzeczywistą. Nierówność z wartością bezwzględną $|x| < a$ jest równoważna układowi nierówności (koniunkcji):",
+      "options": [
+        "$x > -a \\land x < a$",
+        "$x < -a \\lor x > a$",
+        "$x \\le -a \\land x \\ge a$",
+        "$x < a \\lor x > -a$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Warunek $|x| < a$ oznacza, że liczba $x$ leży na osi liczbowej w odległości od zera mniejszej niż $a$, czyli w przedziale otwartym $(-a, a)$."
+    },
+    {
+      "id": "q10",
+      "prompt": "Rozwiąż w zbiorze liczb rzeczywistych $\\mathbb{R}$ równanie z wartością bezwzględną: $|2x - 1| = 5$.",
+      "options": [
+        "$x = 3 \\lor x = -2$",
+        "$x = 3 \\lor x = 2$",
+        "$x = -3 \\lor x = 2$",
+        "$x = 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Równanie rozpada się z definicji na dwie możliwości: $2x - 1 = 5 \\implies 2x = 6 \\implies x = 3$ lub $2x - 1 = -5 \\implies 2x = -4 \\implies x = -2$."
+    }
+  ]
+}

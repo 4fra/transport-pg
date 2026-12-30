@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Funkcje elementarne i logarytmy — quiz kontrolny",
+  "topic": "funkcje-elementarne",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jaka jest dziedzina $D$ funkcji określonej wzorem $f(x) = \\sqrt{\\log_{0{,}5}(x+1) + 3} + \\sqrt{x^2 - 2x}$?",
+      "options": [
+        "$x \\in (-1, 0] \\cup$",
+        "$x \\in [-1, 0] \\cup$",
+        "$x \\in (0, 2]$",
+        "$x \\in (-\\infty, -1) \\cup [7, +\\infty)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Warunki określające dziedzinę to $x+1 > 0$, $\\log_{0{,}5}(x+1) + 3 \\ge 0$ (co przy zmianie zwrotu nierówności daje $x \\le 7$) oraz $x^2 - 2x \\ge 0$ (co daje $x \\in (-\\infty, 0] \\cup [2, \\infty)$); ich częścią wspólną jest przedział $(-1, 0] \\cup$."
+    },
+    {
+      "id": "q2",
+      "prompt": "Dla jakich wartości podstawy $a$ nierówność logarytmiczna $\\log_a x_1 < \\log_a x_2$ jest równoważna nierówności $x_1 > x_2$ (dla dodatnich argumentów $x_1, x_2$)?",
+      "options": [
+        "Dla $a \\in (0, 1)$",
+        "Dla $a > 1$",
+        "Dla $a = 1$",
+        "Dla każdego $a > 0$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy podstawa logarytmu należy do przedziału $(0, 1)$, funkcja logarytmiczna jest ściśle malejąca, co wymaga zmiany zwrotu nierówności przy przejściu od wartości do argumentów."
+    },
+    {
+      "id": "q3",
+      "prompt": "Ile wynosi dokładna wartość wyrażenia $W = \\arcsin\\left(-\\frac{1}{2}\\right) + \\arccos\\left(-\\frac{1}{2}\\right) + \\operatorname{arctg}(1) + \\operatorname{arcctg}(1)$?",
+      "options": [
+        "$\\pi$",
+        "$\\frac{\\pi}{2}$",
+        "$2\\pi$",
+        "$0$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Z tożsamości cyklometrycznych wiemy, że $\\arcsin x + \\arccos x = \\frac{\\pi}{2}$ oraz $\\operatorname{arctg} y + \\operatorname{arcctg} y = \\frac{\\pi}{2}$, zatem całkowita suma wynosi $\\frac{\\pi}{2} + \\frac{\\pi}{2} = \\pi$."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jaki jest zbiór wartości (przeciwdziedzina) funkcji arcus cosinus ($y = \\arccos x$)?",
+      "options": [
+        "$y \\in [0, \\pi]$",
+        "$y \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$",
+        "$y \\in [-1, 1]$",
+        "$y \\in (0, \\pi)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Funkcja arcus cosinus jest funkcją odwrotną do funkcji cosinus obciętej do przedziału $[0, \\pi]$, stąd jej zbiorem wartości jest przedział domknięty $[0, \\pi]$."
+    },
+    {
+      "id": "q5",
+      "prompt": "Wykres jakiej funkcji otrzymamy po przesunięciu wykresu funkcji $y = f(x)$ o wektor $\\vec{v} = [-3, 2]$?",
+      "options": [
+        "$y = f(x + 3) + 2$",
+        "$y = f(x - 3) + 2$",
+        "$y = f(x + 3) - 2$",
+        "$y = f(x - 3) - 2$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Przesunięcie wykresu funkcji $y = f(x)$ o wektor $\\vec{v} = [p, q]$ opisuje wzór $y = f(x - p) + q$; po podstawieniu $p = -3$ oraz $q = 2$ otrzymujemy $y = f(x + 3) + 2$."
+    },
+    {
+      "id": "q6",
+      "prompt": "Która z poniższych funkcji jest funkcją nieparzystą w swojej dziedzinie?",
+      "options": [
+        "$f(x) = \\frac{e^x - 1}{e^x + 1}$",
+        "$f(x) = e^x + e^{-x}$",
+        "$f(x) = x^2 - |x|$",
+        "$f(x) = \\log_{2}(x + 1)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dziedziną funkcji są liczby rzeczywiste $\\mathbb{R}$ (zbiór symetryczny), a podstawienie $-x$ daje $f(-x) = \\frac{e^{-x} - 1}{e^{-x} + 1} = \\frac{1 - e^x}{1 + e^x} = -f(x)$, co spełnia warunek nieparzystości."
+    },
+    {
+      "id": "q7",
+      "prompt": "Jaka relacja zachodzi pomiędzy dziedziną $D_f$ i zbiorem wartości $ZW_f$ odwracalnej funkcji $f$, a dziedziną $D_{f^{-1}}$ i zbiorem wartości $ZW_{f^{-1}}$ funkcji do niej odwrotnej?",
+      "options": [
+        "$D_{f^{-1}} = ZW_f$ oraz $ZW_{f^{-1}} = D_f$",
+        "$D_{f^{-1}} = D_f$ oraz $ZW_{f^{-1}} = ZW_f$",
+        "$D_{f^{-1}} = \\mathbb{R} \\setminus D_f$ oraz $ZW_{f^{-1}} = \\mathbb{R} \\setminus ZW_f$",
+        "$D_{f^{-1}} = -D_f$ oraz $ZW_{f^{-1}} = -ZW_f$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Z definicji odwzorowania odwrotnego funkcja $f^{-1}$ przekształca elementy ze zbioru wartości funkcji $f$ z powrotem na elementy jej dziedziny."
+    },
+    {
+      "id": "q8",
+      "prompt": "Co jest cechą definicyjną funkcji elementarnej?",
+      "options": [
+        "Można ją otrzymać z podstawowych funkcji elementarnych za pomocą skończonej liczby działań arytmetycznych oraz operacji złożenia funkcji.",
+        "Jest to funkcja różniczkowalna i opisana wyłącznie jednym wielomianem na całym zbiorze $\\mathbb{R}$.",
+        "Jest to funkcja posiadająca okres podstawowy $T = 2\\pi$ oraz symetryczną dziedzinę.",
+        "Jest to dowolna funkcja różnowartościowa posiadająca funkcję odwrotną."
+      ],
+      "correctIndex": 0,
+      "explanation": "Taka jest ścisła definicja: funkcje elementarne powstają ze skończenie wielu operacji arytmetycznych i składania wykonywanych na podstawowych funkcjach elementarnych."
+    },
+    {
+      "id": "q9",
+      "prompt": "Ile wynosi okres podstawowy (najmniejszy dodatni) funkcji $f(x) = \\operatorname{tg} x$?",
+      "options": [
+        "$\\pi$",
+        "$2\\pi$",
+        "$\\frac{\\pi}{2}$",
+        "$4\\pi$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Okresem podstawowym funkcji tangens oraz cotangens jest liczba $\\pi$."
+    },
+    {
+      "id": "q10",
+      "prompt": "Jaka jest dziedzina oraz zbiór wartości funkcji arcus sinus ($y = \\arcsin x$)?",
+      "options": [
+        "Dziedzina: $x \\in [-1, 1]$, Zbiór wartości: $y \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$",
+        "Dziedzina: $x \\in \\mathbb{R}$, Zbiór wartości: $y \\in [-1, 1]$",
+        "Dziedzina: $x \\in [-1, 1]$, Zbiór wartości: $y \\in [0, \\pi]$",
+        "Dziedzina: $x \\in (-\\infty, +\\infty)$, Zbiór wartości: $y \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Funkcja $\\arcsin x$ przyjmuje argumenty z przedziału wartości sinusa $[-1, 1]$ i zwraca wartości z przedziału jego odwracalności $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$."
+    }
+  ]
+}

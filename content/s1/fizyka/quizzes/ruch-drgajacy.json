@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "title": "Ruch drgający i tłumienie — quiz kontrolny",
+  "topic": "ruch-drgajacy",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jaki charakter musi mieć siła wypadkowa działająca na punkt materialny, aby wywołać ruch harmoniczny prosty?",
+      "options": [
+        "Musi być wprost proporcjonalna do wychylenia z położenia równowagi i skierowana przeciwko temu wychyleniu ($F = -kx$).",
+        "Musi być stała co do wartości i skierowana zawsze prostopadle do wektora prędkości.",
+        "Musi maleć odwrotnie proporcjonalnie do kwadratu odległości od centrum pola.",
+        "Musi rosnąć proporcjonalnie do kwadratu prędkości i być skierowana zwrotnie z ruchem."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ruch harmoniczny prosty wynika bezpośrednio z działania siły sprężystej lub quasi-sprężystej, która dąży do przywrócenia położenia równowagi i jest liniowo zależna od przemieszczenia."
+    },
+    {
+      "id": "q2",
+      "prompt": "Co stanie się z częstością kołową drgań własnych $\\omega_0$ idealnego układu masa-sprężyna, jeżeli masa zawieszonego ciężarka zostanie zwiększona czterokrotnie?",
+      "options": [
+        "Częstość własna zmaleje dwukrotnie, ponieważ $\\omega_0 = \\sqrt{\\frac{k}{m}}$.",
+        "Częstość własna wzrośnie dwukrotnie.",
+        "Częstość własna zmaleje czterokrotnie.",
+        "Częstość własna pozostanie bez zmian, gdyż zależy wyłącznie od stałej sprężystości $k$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Częstość drgań własnych jest odwrotnie proporcjonalna do pierwiastka kwadratowego z masy, zatem czterokrotny wzrost masy w mianowniku pod pierwiastkiem daje dwukrotne zmniejszenie wartości $\\omega_0$."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaka jest relacja fazowa pomiędzy wychyleniem $x(t)$, prędkością $v(t)$ oraz przyspieszeniem $a(t)$ w nietłumionym ruchu harmonicznym prostym?",
+      "options": [
+        "Prędkość jest wyprzedzona w fazie o $\\frac{\\pi}{2}$ ($90^\\circ$) względem wychylenia, a przyspieszenie jest przesunięte o $\\pi$ ($180^\\circ$) względem wychylenia.",
+        "Prędkość i przyspieszenie są całkowicie zgodne w fazie z wychyleniem.",
+        "Prędkość jest w fazie z wychyleniem, natomiast przyspieszenie opóźnia się o $\\frac{\\pi}{2}$.",
+        "Przyspieszenie wyprzedza wychylenie o $\\frac{\\pi}{2}$, natomiast prędkość jest przesunięta o $\\pi$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pochodna funkcji $x(t) = A \\sin(\\omega t)$ daje $v(t) = A \\omega \\cos(\\omega t) = A \\omega \\sin(\\omega t + \\frac{\\pi}{2})$, a druga pochodna $a(t) = -A \\omega^2 \\sin(\\omega t) = A \\omega^2 \\sin(\\omega t + \\pi)$."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jak zachowuje się całkowita energia mechaniczna $E_c$ nietłumionego oscylatora harmonicznego w trakcie jego ruchu?",
+      "options": [
+        "Jest stała w czasie i opisywana wzorem $E_c = \\frac{1}{2} m \\omega^2 A^2$.",
+        "Zmienia się okresowo w czasie z częstością kołową $\\omega$ wokół wartości średniej.",
+        "Oscyluje z podwojoną częstością $2\\omega$, osiągając zero w punktach zwrotu.",
+        "Maleje wykładniczo wraz z upływem czasu ze względu na wykonaną pracę sił wewnętrznych."
+      ],
+      "correctIndex": 0,
+      "explanation": "W układzie bez tłumienia zachodzi ciągła przemiana energii potencjalnej w kinetyczną i odwrotnie, lecz ich suma pozostaje stała dzięki jedynce trygonometrycznej $\\sin^2(\\omega t + \\varphi) + \\cos^2(\\omega t + \\varphi) = 1$."
+    },
+    {
+      "id": "q5",
+      "prompt": "Od jakich parametrów zależy okres drgań $T$ swobodnego wahadła matematycznego dla małych kątów wychylenia?",
+      "options": [
+        "Wyłącznie od długości nici $l$ oraz przyspieszenia grawitacyjnego $g$.",
+        "Od masy zawieszonego ciężarka $m$, długości nici $l$ oraz przyspieszenia grawitacyjnego $g$.",
+        "Wyłącznie od masy ciężarka $m$ oraz stałej sprężystości $k$.",
+        "Od amplitudy wychylenia $A$, masy ciężarka $m$ oraz początkowego kąta odchylenia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla małych kątów wychylenia okres drgań wahadła matematycznego wyraża się wzorem $T = 2\\pi \\sqrt{\\frac{l}{g}}$ i nie zależy od masy ciężarka ani od amplitudy."
+    },
+    {
+      "id": "q6",
+      "prompt": "Okres drgań swobodnych wahadła fizycznego wynosi $T = 2\\pi \\sqrt{\\frac{I}{mgL}}$. Czym jest wielkość $L$ w tym wzorze?",
+      "options": [
+        "Odległością osi obrotu od środka masy bryły sztywnej.",
+        "Całkowitą długością geometryczną drgającej bryły.",
+        "Promieniem skręcenia bryły względem jej geometrycznego środka.",
+        "Odległością od osi obrotu do najdalej wysuniętego punktu bryły."
+      ],
+      "correctIndex": 0,
+      "explanation": "W wahadle fizycznym moment siły ciężkości przywracający położenie równowagi zależy od ramienia działającego przez środek masy, czyli odległości $L$ osi obrotu od środka masy."
+    },
+    {
+      "id": "q7",
+      "prompt": "Jeżeli ruch drgający tłumiony opisany jest równaniem $x(t) = A_0 e^{-\\beta t} \\cos(\\omega t + \\varphi)$, jak zmienia się w czasie amplituda tych drgań $A(t)$?",
+      "options": [
+        "$A(t) = A_0 e^{-\\beta t}$",
+        "$A(t) = A_0 e^{-2\\beta t}$",
+        "$A(t) = A_0 (1 - \\beta t)$",
+        "$A(t) = \\frac{A_0}{\\beta t}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "W drganiach słabo tłumionych czynnik $A(t) = A_0 e^{-\\beta t}$ stanowi obwiednię wykresów oscylacji i definiuje czasowy, Wykładniczy zanik amplitudy."
+    },
+    {
+      "id": "q8",
+      "prompt": "Jaka relacja zachodzi pomiędzy częstością drgań tłumionych $\\omega$, częstością drgań własnych $\\omega_0$ oraz współczynnikiem tłumienia $\\beta$?",
+      "options": [
+        "$\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$",
+        "$\\omega = \\omega_0 - \\beta$",
+        "$\\omega = \\sqrt{\\omega_0^2 + \\beta^2}$",
+        "$\\omega = \\frac{\\omega_0^2}{\\beta}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Obecność sił oporu środowiska powoduje zmniejszenie częstości drgań układu względem częstości własnej zgodnie z zależnością $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$."
+    },
+    {
+      "id": "q9",
+      "prompt": "Czym jest logarytmiczny dekrement tłumienia $\\Lambda$ dla układu drgającego o okresie $T$?",
+      "options": [
+        "Jest równy logarytmowi naturalnemu ze stosunku dwóch kolejnych amplitud wychylenia w tym samym kierunku: $\\Lambda = \\ln\\frac{A(t)}{A(t+T)} = \\beta T$.",
+        "Jest równy iloczynowi współczynnika tłumienia $\\beta$ i częstości drgań własnych $\\omega_0$.",
+        "Jest to stosunek energii kinetycznej do energii potencjalnej zmierzony po upływie jednego okresu $T$.",
+        "Jest równy logarytmowi dziesiętnemu ze stosunku amplitudy początkowej do całkowitego czasu drgań."
+      ],
+      "correctIndex": 0,
+      "explanation": "Logarytmiczny dekrement tłumienia miarą szybkości zaniku drgań w czasie jednego okresu i wylicza się go ze wzoru $\\Lambda = \\ln\\left(\\frac{A_0 e^{-\\beta t}}{A_0 e^{-\\beta (t+T)}}\\right) = \\beta T$."
+    },
+    {
+      "id": "q10",
+      "prompt": "W jakich warunkach w układzie mechanicznym zachodzi tzw. tłumienie krytyczne?",
+      "options": [
+        "Gdy współczynnik tłumienia spełnia warunek $\\beta \\ge \\omega_0$, wskutek czego układ powraca do stanu równowagi bez wykonywania oscylacji.",
+        "Gdy współczynnik tłumienia wynosi dokładnie $\\beta = 0$.",
+        "Gdy współczynnik tłumienia spełnia relację $\\beta \\ll \\omega_0$, co pozwala na wykonanie wielu oscylacji.",
+        "Gdy siła wymuszająca ma częstotliwość równą zero."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy $\\beta^2 \\ge \\omega_0^2$, pierwiastek określający częstość $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$ przestaje być liczbą rzeczywistą dodatnią, a ruch traci charakter oscylacyjny (jest aperiodyczny)."
+    },
+    {
+      "id": "q11",
+      "prompt": "Z jaką częstością drga układ tłumiony w stanie ustalonym, jeśli działa na niego zewnętrzna, okresowa siła wymuszająca $F(t) = F_0 \\cos(\\omega_{wym} t)$?",
+      "options": [
+        "Z częstością siły wymuszającej $\\omega_{wym}$.",
+        "Z częstością drgań własnych układu $\\omega_0$.",
+        "Z częstością swobodnych drgań tłumionych $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$.",
+        "Z częstością wypadkową równą różnicy $\\omega_0 - \\omega_{wym}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Po wygaśnięciu drgań swobodnych (stan przejściowy) układ drga w stanie ustalonym wymuszonym dokładnie z taką częstością, z jaką działa na niego zewnętrzna siła wymuszająca."
+    },
+    {
+      "id": "q12",
+      "prompt": "Na czym polega zjawisko rezonansu w układzie drgań wymuszonych?",
+      "options": [
+        "Na gwałtownym wzroście amplitudy drgań wymuszonych, gdy częstość siły wymuszającej zbliża się do częstości drgań własnych układu.",
+        "Na natychmiastowym zatrzymaniu drgań układu w wyniku znoszenia się siły wymuszającej i siły oporu.",
+        "Na liniowym wzroście częstości drgań do nieskończoności przy stałej amplitudzie.",
+        "Na zamianie ruchu drgającego w ruch obrotowy jednostajny."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy $\\omega_{wym} \\approx \\omega_0$, mianownik wyrażenia na amplitudę drgań osiąga minimum (zależne jedynie od współczynnika tłumienia $\\beta$), co skutkuje maksymalizacją amplitudy drgań."
+    },
+    {
+      "id": "q13",
+      "prompt": "Jak w trakcie drgań tłumionych opisywanych amplitudą $A(t) = A_0 e^{-\\beta t}$ zmienia się całkowita energia mechaniczna $E(t)$ oscylatora?",
+      "options": [
+        "$E(t) = E_0 e^{-2\\beta t}$",
+        "$E(t) = E_0 e^{-\\beta t}$",
+        "$E(t) = E_0 e^{-\\beta^2 t}$",
+        "$E(t) = E_0 (1 - 2\\beta t)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ponieważ energia mechaniczna oscylatora jest wprost proporcjonalna do kwadratu jego amplitudy ($E \\propto A^2$), podniesienie czynnika $e^{-\\beta t}$ do kwadratu daje wykładnik $-2\\beta t$."
+    }
+  ]
+}

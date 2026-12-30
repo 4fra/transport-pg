@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "logika-i-zbiory",
+  "title": "Logika, zbiory i wartość bezwzględna",
+  "topic": "logika-i-zbiory",
+  "problems": [
+    {
+      "id": "wartosc-bezwzgledna-rownanie",
+      "difficulty": 1,
+      "statementMd": "Rozwiąż równanie z wartością bezwzględną: $$|2x - 3| = 5.$$",
+      "hints": ["Dla $a > 0$ równanie $|u| = a$ oznacza $u = a \\lor u = -a$."],
+      "solutionStepsMd": [
+        "Przypadek 1: $2x - 3 = 5 \\implies x = 4$.",
+        "Przypadek 2: $2x - 3 = -5 \\implies x = -1$."
+      ],
+      "answerMd": "$x \\in \\{-1, 4\\}$",
+      "verificationPy": "x = sp.Symbol('x', real=True)\nassert sorted(sp.solve(sp.Abs(2*x - 3) - 5, x)) == [-1, 4]"
+    },
+    {
+      "id": "wartosc-bezwzgledna-nierownosc",
+      "difficulty": 1,
+      "statementMd": "Rozwiąż nierówność: $$|x - 4| \\le 3.$$",
+      "hints": ["Nierówność $|u| \\le a$ zapisujemy jako $-a \\le u \\le a$."],
+      "solutionStepsMd": [
+        "Rozpisujemy: $-3 \\le x - 4 \\le 3$.",
+        "Dodajemy $4$ do każdej strony: $1 \\le x \\le 7$."
+      ],
+      "answerMd": "$x \\in [1, 7]$",
+      "verificationPy": "x = sp.Symbol('x', real=True)\ns = sp.reduce_abs_inequality(sp.Abs(x - 4) - 3, '<=', x)\nassert s == sp.And(sp.Integer(1) <= x, x <= sp.Integer(7))"
+    },
+    {
+      "id": "zbiory-roznica-przeciecie",
+      "difficulty": 1,
+      "statementMd": "Dane są przedziały $A = [-2, 5]$ oraz $B = (1, 8)$. Wyznacz $A \\cap B$ oraz $A \\setminus B$.",
+      "hints": ["Narysuj oba przedziały na osi liczbowej i sprawdź końce (domknięte vs otwarte)."],
+      "solutionStepsMd": [
+        "Część wspólna $A \\cap B$ zawiera liczby należące jednocześnie do obu przedziałów: $(1, 5]$.",
+        "Różnica $A \\setminus B$ zawiera elementy z $A$, których nie ma w $B$: $[-2, 1]$ (liczba $1$ nie należy do $B$, więc zostaje w $A \\setminus B$)."
+      ],
+      "answerMd": "$A \\cap B = (1, 5]$, $A \\setminus B = [-2, 1]$",
+      "verificationPy": "A = sp.Interval(-2, 5)\nB = sp.Interval.Lopen(1, 8)\nassert A.intersect(B) == sp.Interval.Lopen(1, 5)\nassert (A - B) == sp.Interval(-2, 1)"
+    },
+    {
+      "id": "prawa-de-morgana",
+      "difficulty": 2,
+      "statementMd": "Zapisz zaprzeczenie zdania logicznego: $\\neg(p \\land q)$ oraz sprawdź równoważność z $\\neg p \\lor \\neg q$.",
+      "hints": ["Skorzystaj z I prawa de Morgana dla rachunku zdań."],
+      "solutionStepsMd": [
+        "Zaprzeczenie koniunkcji jest równoważne alternatywie zaprzeczeń: $\\neg(p \\land q) \\iff \\neg p \\lor \\neg q$.",
+        "Sprawdzenie dla wszystkich 4 par wartości logicznych $(p, q)$ potwierdza identyczne wyniki."
+      ],
+      "answerMd": "$\\neg(p \\land q) \\iff \\neg p \\lor \\neg q$ (tautologia)",
+      "verificationPy": "p, q = sp.symbols('p q')\nassert sp.simplify_logic(sp.Equivalent(sp.Not(p & q), sp.Not(p) | sp.Not(q))) == True"
+    }
+  ]
+}

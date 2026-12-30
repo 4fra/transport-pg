@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Rachunek różniczkowy funkcji jednej zmiennej — Interaktywny przewodnik akademicki</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic tokens */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 12%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+      --grid-line: color-mix(in srgb, var(--outline-variant) 80%, transparent);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 18ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+      font-size: var(--body-size);
+    }
+
+    .chapter-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chapter-chip-num {
+      color: var(--tertiary);
+      margin-right: var(--space-sm);
+    }
+
+    /* Page Grid: desktop TOC rail + narrative body */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Aside TOC */
+    .toc-rail {
+      position: sticky;
+      top: var(--space-lg);
+      align-self: start;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .toc-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .toc-link.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+    }
+
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Main narrative column */
+    .narrative-flow {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xl);
+    }
+
+    .chapter {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .chapter:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .chapter-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .chapter-deck {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-lg);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+
+    /* Nocturne Panels */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .panel-theorem {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 68ch;
+    }
+
+    .panel-warning {
+      background: var(--warning-tint);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 68ch;
+    }
+
+    .panel-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .panel-warning .panel-label {
+      color: var(--warning);
+    }
+
+    /* Math blocks */
+    .math-display-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    .math-inline {
+      font-family: var(--font-label);
+      font-size: 0.92em;
+      color: var(--on-surface);
+    }
+
+    .katex {
+      color: var(--on-surface);
+      font-size: 1.05em;
+    }
+    .katex-display {
+      margin: 0.25rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Observation well for interactive visualizations */
+    .lab-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+      container-type: inline-size;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .badge-warning {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+
+    /* Lab two-column layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 720px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      position: relative;
+      min-height: 320px;
+    }
+
+    .observation-well canvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+    }
+
+    .observation-well-dual {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 440px;
+    }
+
+    .observation-well-dual canvas {
+      display: block;
+      width: 100%;
+      height: 210px;
+    }
+
+    /* Controls */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 180px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .field-value {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    select.nocturne-select,
+    input[type="number"].nocturne-input {
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    input[type="range"].nocturne-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].nocturne-range::-webkit-slider-runnable-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+    }
+
+    input[type="range"].nocturne-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+      margin-top: -7px;
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    input[type="range"].nocturne-range::-moz-range-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+    }
+
+    input[type="range"].nocturne-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Readout cards */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .telemetry-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .telemetry-val {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .telemetry-val.is-brass { color: var(--primary); }
+    .telemetry-val.is-sky { color: var(--tertiary); }
+    .telemetry-val.is-mint { color: var(--positive); }
+    .telemetry-val.is-coral { color: var(--warning); }
+
+    /* Stepper / Step-by-step display */
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .step-pill.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .step-stage {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-item {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .step-item.is-current {
+      border-color: var(--primary);
+      background: var(--surface-container);
+    }
+
+    .step-item.is-muted {
+      opacity: 0.45;
+    }
+
+    .step-item-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-item.is-current .step-item-head {
+      color: var(--primary);
+    }
+
+    .step-formula {
+      font-family: var(--font-label);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      overflow-x: auto;
+    }
+
+    .step-note {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables (Nocturne style: no vertical rules, hairline between rows, tabular numbers) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table.nocturne-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    table.nocturne-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+
+    table.nocturne-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    table.nocturne-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.nocturne-table td.mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible details for supplementary derivations */
+    details.nocturne-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    details.nocturne-details summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+
+    details.nocturne-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.nocturne-details summary::before {
+      content: '+';
+      display: inline-block;
+      width: 1.25rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    details.nocturne-details[open] summary::before {
+      content: '−';
+    }
+
+    .details-body {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      margin-top: var(--space-sm);
+    }
+
+    /* Chain Rule Layer Diagram */
+    .chain-layers {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .chain-layer {
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .chain-layer.is-active {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .layer-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+      display: inline-block;
+    }
+
+    /* Legend strip */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    .swatch-brass { background: var(--data-1); }
+    .swatch-sky { background: var(--data-2); }
+    .swatch-mint { background: var(--data-3); }
+    .swatch-coral { background: var(--data-4); }
+
+    /* Footer */
+    .guide-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc-rail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      aside {
+        display: none;
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .lab-panel, .panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/matematyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Matematyka</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Pochodne, Taylor i ekstrema</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <span class="coord-label">Analiza matematyczna · Funkcje jednej zmiennej</span>
+      <h1 class="hero-title">Rachunek <em>różniczkowy</em> w krokach i wykresach</h1>
+      <p class="deck-brass">Kompendium akademickie · Definicje, twierdzenia i laboratoria geometryczne</p>
+      <p class="hero-lede">
+        Od granicy ilorazu różnicowego i stycznej, przez reguły różniczkowania i funkcję złożoną,
+        aż po regułę de l’Hospitala, różniczkę, wielomiany Taylora oraz badanie monotoniczności i ekstremów lokalnych.
+        Każdy rozdział łączy ścisły wykład teoretyczny z interaktywnym modelem pracującym na żywo.
+      </p>
+      <nav class="chapter-ribbon" aria-label="Spis rozdziałów">
+        <a class="chapter-chip" href="#sec-pochodna"><span class="chapter-chip-num">I</span>Pochodna funkcji</a>
+        <a class="chapter-chip" href="#sec-reguly"><span class="chapter-chip-num">II</span>Reguły różniczkowania</a>
+        <a class="chapter-chip" href="#sec-zlozona"><span class="chapter-chip-num">III</span>Funkcja złożona</a>
+        <a class="chapter-chip" href="#sec-lhospital"><span class="chapter-chip-num">IV</span>Reguła de l’Hospitala</a>
+        <a class="chapter-chip" href="#sec-rozniczka"><span class="chapter-chip-num">V</span>Różniczka funkcji</a>
+        <a class="chapter-chip" href="#sec-taylor"><span class="chapter-chip-num">VI</span>Wzór Taylora i Maclaurina</a>
+        <a class="chapter-chip" href="#sec-ekstrema"><span class="chapter-chip-num">VII</span>Monotoniczność i ekstrema</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Nawigacja po rozdziałach">
+      <h2 class="toc-heading">Spis treści</h2>
+      <ul class="toc-list">
+        <li><a class="toc-link is-active" href="#sec-pochodna" data-toc="sec-pochodna"><span class="toc-num">01</span><span>Pochodna i iloraz różnicowy</span></a></li>
+        <li><a class="toc-link" href="#sec-reguly" data-toc="sec-reguly"><span class="toc-num">02</span><span>Reguły różniczkowania</span></a></li>
+        <li><a class="toc-link" href="#sec-zlozona" data-toc="sec-zlozona"><span class="toc-num">03</span><span>Funkcja złożona</span></a></li>
+        <li><a class="toc-link" href="#sec-lhospital" data-toc="sec-lhospital"><span class="toc-num">04</span><span>Reguła de l’Hospitala</span></a></li>
+        <li><a class="toc-link" href="#sec-rozniczka" data-toc="sec-rozniczka"><span class="toc-num">05</span><span>Różniczka funkcji</span></a></li>
+        <li><a class="toc-link" href="#sec-taylor" data-toc="sec-taylor"><span class="toc-num">06</span><span>Wzór Taylora i Maclaurina</span></a></li>
+        <li><a class="toc-link" href="#sec-ekstrema" data-toc="sec-ekstrema"><span class="toc-num">07</span><span>Monotoniczność i ekstrema</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="narrative-flow">
+
+      <!-- ==================== ROZDZIAŁ I ==================== -->
+      <section class="chapter reveal-section" id="sec-pochodna">
+        <span class="coord-label">Rozdział I · Definicja i interpretacja geometryczna</span>
+        <h2 class="chapter-title">Pochodna jako granica <em>siecznej</em> przechodzącej w styczną</h2>
+        <p class="chapter-deck">Iloraz różnicowy, pochodne jednostronne oraz związek z ciągłością</p>
+
+        <p class="prose">
+          Niech funkcja <span class="math" data-tex="y = f(x)">y = f(x)</span> będzie określona w pewnym otoczeniu punktu <span class="math" data-tex="x_0">x₀</span>.
+          Jeżeli zmienimy argument o przyrost <span class="math" data-tex="\Delta x \neq 0">Δx ≠ 0</span>, otrzymamy przyrost wartości funkcji
+          <span class="math" data-tex="\Delta y = f(x_0 + \Delta x) - f(x_0)">Δy = f(x₀ + Δx) − f(x₀)</span>.
+          Stosunek tych przyrostów nazywamy <strong>ilorazem różnicowym</strong> w punkcie <span class="math" data-tex="x_0">x₀</span> dla przyrostu <span class="math" data-tex="\Delta x">Δx</span>.
+          Geometrycznie jest on równy współczynnikowi kierunkowemu prostej <strong>siecznej</strong> przechodzącej przez punkty
+          <span class="math" data-tex="(x_0, f(x_0))">(x₀, f(x₀))</span> oraz <span class="math" data-tex="(x_0+\Delta x, f(x_0+\Delta x))">(x₀+Δx, f(x₀+Δx))</span>.
+        </p>
+
+        <div class="panel-theorem">
+          <span class="panel-label">Definicja · Pochodna właściwa funkcji w punkcie</span>
+          <p class="prose">
+            <strong>Pochodną właściwą</strong> funkcji <span class="math" data-tex="f">f</span> w punkcie <span class="math" data-tex="x_0">x₀</span>,
+            oznaczaną przez <span class="math" data-tex="f'(x_0)">f′(x₀)</span>, nazywamy granicę właściwą ilorazu różnicowego przy
+            <span class="math" data-tex="\Delta x \to 0">Δx → 0</span> (o ile granica ta istnieje):
+          </p>
+          <div class="math-display-box">
+            <span class="math display" data-tex="f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x} = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}">
+              f′(x₀) = lim(Δx→0) [f(x₀+Δx) − f(x₀)] / Δx = lim(x→x₀) [f(x) − f(x₀)] / (x − x₀)
+            </span>
+          </div>
+          <p class="prose" style="margin-bottom:0;">
+            Drugą postać otrzymujemy przez podstawienie <span class="math" data-tex="x = x_0 + \Delta x">x = x₀ + Δx</span>; jest ona szczególnie wygodna przy badaniu funkcji określonych wzorem klamrowym oraz przy wyprowadzaniu wzorów z definicji. Jeśli granica istnieje i jest liczbą rzeczywistą, mówimy, że funkcja jest <strong>różniczkowalna w punkcie <span class="math" data-tex="x_0">x₀</span></strong>.
+          </p>
+        </div>
+
+        <!-- Lab 1: Sieczna -> Styczna -->
+        <div class="lab-panel" id="lab-deriv">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium 1: Przejście graniczne siecznej w styczną</h3>
+            <span class="badge">Interaktywny wykres</span>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <div class="observation-well">
+                <canvas id="canvas-deriv" aria-label="Wykres funkcji z sieczną i styczną"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch swatch-sky"></span>Wykres y = f(x)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-brass"></span>Sieczna (przyrost Δx)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-mint"></span>Styczna f′(x₀)</span>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="field">
+                <label class="field-label" for="deriv-fn">Wybierz funkcję f(x)</label>
+                <select id="deriv-fn" class="nocturne-select" onchange="updateDerivLab()">
+                  <option value="cubic">f(x) = 0,25x³ − x + 1 (wielomian gładki)</option>
+                  <option value="sinx">f(x) = sin(x) + 0,4x (falowanie)</option>
+                  <option value="abs">f(x) = |x| (ostrze w x₀ = 0)</option>
+                  <option value="sqrt">f(x) = √x (styczna pionowa w x₀ = 0)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="deriv-x0">
+                  <span>Punkt zaczepienia x₀</span>
+                  <span class="field-value" id="deriv-x0-val">1,00</span>
+                </label>
+                <input id="deriv-x0" type="range" class="nocturne-range" min="-2.2" max="2.2" step="0.1" value="1" oninput="updateDerivLab()">
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="deriv-dx">
+                  <span>Przyrost Δx</span>
+                  <span class="field-value" id="deriv-dx-val">1,20</span>
+                </label>
+                <input id="deriv-dx" type="range" class="nocturne-range" min="-1.6" max="1.6" step="0.02" value="1.2" oninput="updateDerivLab()">
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="animateDerivLimit()">Zbliż Δx → 0</button>
+                <button type="button" class="btn" onclick="setDerivPreset(0, 0.8)">Sprawdź x₀ = 0</button>
+                <button type="button" class="btn" onclick="setDerivPreset(1, 1.2)">Resetuj</button>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-card">
+                  <span class="telemetry-label">Przyrost Δy</span>
+                  <span class="telemetry-val is-sky" id="deriv-dy">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">Iloraz Δy / Δx</span>
+                  <span class="telemetry-val is-brass" id="deriv-secant">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">Pochodna f′(x₀)</span>
+                  <span class="telemetry-val is-mint" id="deriv-exact">—</span>
+                </div>
+              </div>
+
+              <div class="step-item is-current" id="deriv-insight">
+                <div class="step-item-head">Interpretacja bieżącego stanu</div>
+                <p class="step-note" id="deriv-insight-text">Sieczna łączy punkty odległe o Δx = 1,20.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Różniczkowalność a ciągłość oraz pochodne jednostronne</h3>
+        <p class="prose">
+          Jeżeli funkcja <span class="math" data-tex="f">f</span> jest różniczkowalna w punkcie <span class="math" data-tex="x_0">x₀</span>, to jest w tym punkcie <strong>ciągła</strong>.
+          Wynika stąd ważny wniosek przez kontrapozycję: w punkcie nieciągłości funkcja na pewno nie ma pochodnej (np. funkcja <span class="math" data-tex="\operatorname{sgn} x">sgn x</span> w punkcie <span class="math" data-tex="x_0 = 0">x₀ = 0</span>).
+          Twierdzenie odwrotne nie zachodzi — sama ciągłość nie gwarantuje różniczkowalności, czego klasycznym przykładem jest <span class="math" data-tex="f(x) = |x|">f(x) = |x|</span> w punkcie <span class="math" data-tex="x_0 = 0">x₀ = 0</span>:
+          pochodna lewostronna wynosi <span class="math" data-tex="f'_-(0) = -1">f′₋(0) = −1</span>, natomiast prawostronna <span class="math" data-tex="f'_+(0) = 1">f′₊(0) = 1</span>.
+          Ponieważ <span class="math" data-tex="f'_-(0) \neq f'_+(0)">f′₋(0) ≠ f′₊(0)</span>, pochodna w zerze nie istnieje.
+        </p>
+
+        <details class="nocturne-details">
+          <summary>Przykład krokowy · Dobór parametrów a i b zapewniających różniczkowalność funkcji sklejanej</summary>
+          <div class="details-body">
+            <p class="prose">
+              Wyznaczmy wszystkie pary parametrów <span class="math" data-tex="a, b \in \mathbb{R}">a, b ∈ ℝ</span>, dla których funkcja
+              <span class="math" data-tex="f(x) = \begin{cases} a e^x + b & \text{dla } x \le 0 \\ 2 - x & \text{dla } x > 0 \end{cases}">f(x) = a·eˣ + b (x ≤ 0), 2 − x (x &gt; 0)</span>
+              jest różniczkowalna w całej dziedzinie <span class="math" data-tex="D_f = \mathbb{R}">D_f = ℝ</span>.
+            </p>
+            <div class="step-list">
+              <div class="step-item is-current">
+                <div class="step-item-head">Krok 1 · Poza punktem sklejenia (x ≠ 0)</div>
+                <p class="step-note">Dla <span class="math" data-tex="x < 0">x &lt; 0</span> mamy <span class="math" data-tex="f'(x) = a e^x">f′(x) = a·eˣ</span>, a dla <span class="math" data-tex="x > 0">x &gt; 0</span> mamy <span class="math" data-tex="f'(x) = -1">f′(x) = −1</span>. Funkcja jest różniczkowalna na <span class="math" data-tex="\mathbb{R}\setminus\{0\}">ℝ \ {0}</span> dla dowolnych <span class="math" data-tex="a, b">a, b</span>.</p>
+              </div>
+              <div class="step-item is-current">
+                <div class="step-item-head">Krok 2 · Warunek konieczny: ciągłość w x₀ = 0</div>
+                <p class="step-note">Granica lewostronna <span class="math" data-tex="\lim_{x\to 0^-}(a e^x + b) = a + b = f(0)">lim(x→0⁻)(aeˣ+b) = a+b</span> musi być równa prawostronnej <span class="math" data-tex="\lim_{x\to 0^+}(2 - x) = 2">lim(x→0⁺)(2−x) = 2</span>, więc <span class="math" data-tex="a + b = 2">a + b = 2</span>.</p>
+              </div>
+              <div class="step-item is-current">
+                <div class="step-item-head">Krok 3 · Zgodność pochodnych jednostronnych w x₀ = 0</div>
+                <p class="step-note">
+                  Pochodna lewostronna: <span class="math" data-tex="f'_-(0) = \lim_{x\to 0^-}\frac{ae^x + b - (a+b)}{x} = a \lim_{x\to 0^-}\frac{e^x - 1}{x} = a">f′₋(0) = a</span>.<br>
+                  Pochodna prawostronna: <span class="math" data-tex="f'_+(0) = \lim_{x\to 0^+}\frac{2 - x - 2}{x} = -1">f′₊(0) = −1</span>.<br>
+                  Równość <span class="math" data-tex="f'_-(0) = f'_+(0)">f′₋(0) = f′₊(0)</span> daje <span class="math" data-tex="a = -1">a = −1</span>, skąd <span class="math" data-tex="b = 2 - a = 3">b = 3</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <h3 class="subhead">Tablica pochodnych funkcji elementarnych</h3>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="nocturne-table">
+              <thead>
+                <tr>
+                  <th>Funkcja f(x)</th>
+                  <th>Pochodna f′(x)</th>
+                  <th>Uwagi o dziedzinie</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="c \text{ (stała)}">c (stała)</span></td>
+                  <td class="mono"><span class="math" data-tex="0">0</span></td>
+                  <td><span class="math" data-tex="x \in \mathbb{R}">x ∈ ℝ</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="x^\alpha">x^α</span></td>
+                  <td class="mono"><span class="math" data-tex="\alpha x^{\alpha - 1}">α · x^(α−1)</span></td>
+                  <td><span class="math" data-tex="x > 0, \alpha \in \mathbb{R}">x &gt; 0, α ∈ ℝ</span> (dla <span class="math" data-tex="\alpha \in \mathbb{N}_+">α ∈ ℕ₊</span> na całym <span class="math" data-tex="\mathbb{R}">ℝ</span>)</td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="\sqrt{x}">√x</span></td>
+                  <td class="mono"><span class="math" data-tex="\frac{1}{2\sqrt{x}}">1 / (2√x)</span></td>
+                  <td><span class="math" data-tex="x > 0">x &gt; 0</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="e^x \quad | \quad a^x">eˣ | aˣ</span></td>
+                  <td class="mono"><span class="math" data-tex="e^x \quad | \quad a^x \ln a">eˣ | aˣ ln a</span></td>
+                  <td><span class="math" data-tex="x \in \mathbb{R},\; a > 0">x ∈ ℝ, a &gt; 0</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="\ln x \quad | \quad \log_a x">ln x | log_a x</span></td>
+                  <td class="mono"><span class="math" data-tex="\frac{1}{x} \quad | \quad \frac{1}{x \ln a}">1/x | 1/(x ln a)</span></td>
+                  <td><span class="math" data-tex="x > 0,\; a > 0,\; a \neq 1">x &gt; 0, a &gt; 0, a ≠ 1</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="\sin x \quad | \quad \cos x">sin x | cos x</span></td>
+                  <td class="mono"><span class="math" data-tex="\cos x \quad | \quad -\sin x">cos x | −sin x</span></td>
+                  <td><span class="math" data-tex="x \in \mathbb{R}">x ∈ ℝ</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="\operatorname{tg} x \quad | \quad \operatorname{ctg} x">tg x | ctg x</span></td>
+                  <td class="mono"><span class="math" data-tex="\frac{1}{\cos^2 x} \quad | \quad -\frac{1}{\sin^2 x}">1/cos²x | −1/sin²x</span></td>
+                  <td><span class="math" data-tex="\cos x \neq 0 \quad | \quad \sin x \neq 0">cos x ≠ 0 | sin x ≠ 0</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="\arcsin x \quad | \quad \arccos x">arcsin x | arccos x</span></td>
+                  <td class="mono"><span class="math" data-tex="\frac{1}{\sqrt{1-x^2}} \quad | \quad -\frac{1}{\sqrt{1-x^2}}">±1/√(1−x²)</span></td>
+                  <td><span class="math" data-tex="x \in (-1, 1)">x ∈ (−1, 1)</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><span class="math" data-tex="\operatorname{arctg} x \quad | \quad \operatorname{arcctg} x">arctg x | arcctg x</span></td>
+                  <td class="mono"><span class="math" data-tex="\frac{1}{1+x^2} \quad | \quad -\frac{1}{1+x^2}">±1/(1+x²)</span></td>
+                  <td><span class="math" data-tex="x \in \mathbb{R}">x ∈ ℝ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROZDZIAŁ II ==================== -->
+      <section class="chapter reveal-section" id="sec-reguly">
+        <span class="coord-label">Rozdział II · Działania arytmetyczne na funkcjach różniczkowalnych</span>
+        <h2 class="chapter-title">Reguły <em>różniczkowania</em>: suma, iloczyn i iloraz</h2>
+        <p class="chapter-deck">Od liniowości pochodnej do dekompozycji iloczynu i ilorazu</p>
+
+        <p class="prose">
+          Znając pochodne funkcji elementarnych, potrafimy różniczkować dowolne ich kombinacje algebraiczne.
+          O ile pochodna sumy (różnicy) i iloczynu przez stałą przenosi się bezpośrednio na składniki,
+          o tyle przy iloczynie oraz ilorazie dwóch funkcji zmienne oddziałują na siebie nawzajem — pochodna iloczynu <strong>nie</strong> jest równa iloczynowi pochodnych.
+        </p>
+
+        <div class="panel-theorem">
+          <span class="panel-label">Twierdzenie · Podstawowe reguły różniczkowania</span>
+          <p class="prose">Jeżeli funkcje <span class="math" data-tex="f">f</span> oraz <span class="math" data-tex="g">g</span> są różniczkowalne w punkcie <span class="math" data-tex="x">x</span>, a <span class="math" data-tex="c \in \mathbb{R}">c ∈ ℝ</span> jest dowolną stałą, to:</p>
+          <div class="math-display-box">
+            <span class="math display" data-tex="(f \pm g)' = f' \pm g', \qquad (c \cdot f)' = c \cdot f'">
+              (f ± g)′ = f′ ± g′,   (c · f)′ = c · f′
+            </span>
+          </div>
+          <div class="math-display-box">
+            <span class="math display" data-tex="(f \cdot g)' = f' \cdot g + f \cdot g', \qquad \left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2} \quad (g(x) \neq 0)">
+              (f · g)′ = f′ · g + f · g′,   (f / g)′ = (f′ · g − f · g′) / g²  (g(x) ≠ 0)
+            </span>
+          </div>
+          <p class="prose" style="margin-bottom:0;">
+            W praktyce rachunkowej regułę iloczynu czytamy: <em>pochodna pierwszego razy drugi bez zmian plus pierwszy bez zmian razy pochodna drugiego</em>.
+            Analogicznie dla ilorazu: <em>pochodna licznika razy mianownik minus licznik razy pochodna mianownika przez kwadrat mianownika</em>.
+          </p>
+        </div>
+
+        <!-- Lab 2: Stepper reguł + geometryczny iloczyn -->
+        <div class="lab-panel" id="lab-rules">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium 2: Dekonstrukcja rachunkowa krok po kroku</h3>
+            <span class="badge badge-brass">Algorytm różniczkowania</span>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <div class="controls-row" style="margin-bottom: var(--space-md);">
+                <div class="field">
+                  <label class="field-label" for="rules-example">Wybierz przykład do rozpisania</label>
+                  <select id="rules-example" class="nocturne-select" onchange="selectRulesExample()">
+                    <option value="0">h(x) = 3ˣ(sin x − √x) + 5 ln x</option>
+                    <option value="1">f(x) = x² · cos x</option>
+                    <option value="2">f(x) = eˣ / (x² + 1)</option>
+                    <option value="3">f(x) = (x³ − 2x) · √x</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="step-nav" id="rules-step-nav">
+                <button type="button" class="step-pill is-active" onclick="setRulesStep(0)">Krok 1 · Struktura</button>
+                <button type="button" class="step-pill" onclick="setRulesStep(1)">Krok 2 · Szablon</button>
+                <button type="button" class="step-pill" onclick="setRulesStep(2)">Krok 3 · Pochodne</button>
+                <button type="button" class="step-pill" onclick="setRulesStep(3)">Krok 4 · Wynik</button>
+              </div>
+
+              <div class="step-list" id="rules-steps-container"></div>
+
+              <div class="btn-row" style="margin-top: var(--space-md);">
+                <button type="button" class="btn" id="rules-prev-btn" onclick="stepRules(-1)">Poprzedni krok</button>
+                <button type="button" class="btn btn-primary" id="rules-next-btn" onclick="stepRules(1)">Następny krok</button>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="panel-label" style="margin-top:0;">Intuicja geometryczna reguły iloczynu</div>
+              <p class="step-note">
+                Pole prostokąta o bokach <span class="math" data-tex="u">u</span> i <span class="math" data-tex="v">v</span> rośnie po zwiększeniu boków o <span class="math" data-tex="\Delta u">Δu</span> i <span class="math" data-tex="\Delta v">Δv</span> o dwa pasy oraz mały narożnik <span class="math" data-tex="\Delta u \cdot \Delta v">Δu·Δv</span>, który po podzieleniu przez <span class="math" data-tex="\Delta x \to 0">Δx → 0</span> zanika.
+              </p>
+              <div class="observation-well" style="min-height: 240px;">
+                <canvas id="canvas-product-geom" style="height: 240px;" aria-label="Geometryczna ilustracja przyrostu iloczynu u razy v"></canvas>
+              </div>
+              <div class="field">
+                <label class="field-label" for="prod-h">
+                  <span>Przyrost argumentu Δx</span>
+                  <span class="field-value" id="prod-h-val">0,45</span>
+                </label>
+                <input id="prod-h" type="range" class="nocturne-range" min="0.05" max="0.80" step="0.05" value="0.45" oninput="drawProductGeom()">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROZDZIAŁ III ==================== -->
+      <section class="chapter reveal-section" id="sec-zlozona">
+        <span class="coord-label">Rozdział III · Różniczkowanie złożeń</span>
+        <h2 class="chapter-title">Funkcja złożona i <em>reguła łańcuchowa</em></h2>
+        <p class="chapter-deck">Zewnętrzna pochodna w punkcie wnętrza razy pochodna wnętrza</p>
+
+        <p class="prose">
+          W większości zastosowań inżynierskich i naukowych spotykamy funkcje zbudowane warstwowo, na przykład
+          <span class="math" data-tex="\arcsin(2x)">arcsin(2x)</span>, <span class="math" data-tex="(3x^2 + 5)^5">(3x² + 5)⁵</span> czy <span class="math" data-tex="e^{\sin(x^2)}">e^(sin(x²))</span>.
+          Do ich różniczkowania służy twierdzenie o pochodnej funkcji złożonej.
+        </p>
+
+        <div class="panel-theorem">
+          <span class="panel-label">Twierdzenie · Pochodna funkcji złożonej (reguła łańcuchowa)</span>
+          <p class="prose">
+            Jeżeli funkcja wewnętrzna <span class="math" data-tex="g">g</span> ma pochodną właściwą w punkcie <span class="math" data-tex="x">x</span>, a funkcja zewnętrzna <span class="math" data-tex="f">f</span> ma pochodną właściwą w punkcie <span class="math" data-tex="u = g(x)">u = g(x)</span>, to złożenie <span class="math" data-tex="h(x) = f(g(x))">h(x) = f(g(x))</span> jest różniczkowalne w punkcie <span class="math" data-tex="x">x</span> oraz:
+          </p>
+          <div class="math-display-box">
+            <span class="math display" data-tex="\big[f(g(x))\big]' = f'\big(g(x)\big) \cdot g'(x)">
+              [f(g(x))]′ = f′(g(x)) · g′(x)
+            </span>
+          </div>
+          <p class="prose" style="margin-bottom:0;">
+            Dla złożenia wielokrotnego, np. trzywarstwowego <span class="math" data-tex="f(g(k(x)))">f(g(k(x)))</span>, mnożymy kolejno pochodne od warstwy najbardziej zewnętrznej w głąb:
+            <span class="math" data-tex="f'(g(k(x))) \cdot g'(k(x)) \cdot k'(x)">f′(g(k(x))) · g′(k(x)) · k′(x)</span>.
+          </p>
+        </div>
+
+        <div class="panel-warning">
+          <span class="panel-label">Uwaga o dziedzinie pochodnej</span>
+          <p class="prose" style="margin-bottom:0;">
+            Dziedzina pochodnej <span class="math" data-tex="D_{f'}">D_f′</span> <strong>nigdy nie może być szersza</strong> od dziedziny samej funkcji <span class="math" data-tex="D_f">D_f</span>.
+            Przykładowo dla <span class="math" data-tex="f(x) = \ln(2x)">f(x) = ln(2x)</span> wzór pochodnej daje <span class="math" data-tex="f'(x) = \frac{1}{x}">f′(x) = 1/x</span>, ale ponieważ <span class="math" data-tex="D_f = (0, +\infty)">D_f = (0, +∞)</span>, dziedziną pochodnej pozostaje wyłącznie <span class="math" data-tex="(0, +\infty)">(0, +∞)</span>, a nie <span class="math" data-tex="\mathbb{R}\setminus\{0\}">ℝ \ {0}</span>.
+          </p>
+        </div>
+
+        <!-- Lab 3: Analizator warstw złożenia -->
+        <div class="lab-panel" id="lab-chain">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium 3: Analizator warstw funkcji złożonej</h3>
+            <span class="badge">Rozkład warstwowy</span>
+          </div>
+
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <label class="field-label" for="chain-example">Wybierz funkcję złożoną</label>
+              <select id="chain-example" class="nocturne-select" onchange="selectChainExample()">
+                <option value="0">y = arcsin(2x) — dwie warstwy i zawężenie dziedziny</option>
+                <option value="1">y = 4x · (3x² + 5)⁵ — iloczyn z funkcją złożoną</option>
+                <option value="2">y = e^(sin(x²)) — potrójne złożenie</option>
+                <option value="3">y = ln(cos(3x) + 2) — funkcja logarytmiczno-trygonometryczna</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="step-nav" id="chain-step-nav"></div>
+
+          <div class="lab-grid">
+            <div class="chain-layers" id="chain-layers-box"></div>
+            <div class="step-stage" id="chain-result-box"></div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn" id="chain-prev-btn" onclick="stepChain(-1)">Poprzedni krok</button>
+            <button type="button" class="btn btn-primary" id="chain-next-btn" onclick="stepChain(1)">Rozwiń kolejną warstwę</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROZDZIAŁ IV ==================== -->
+      <section class="chapter reveal-section" id="sec-lhospital">
+        <span class="coord-label">Rozdział IV · Zastosowanie pochodnych do obliczania granic</span>
+        <h2 class="chapter-title">Reguła <em>de l’Hospitala</em> i symbole nieoznaczone</h2>
+        <p class="chapter-deck">Warunki stosowalności, sprowadzanie wyrażeń oraz granice, których nie warto różniczkować</p>
+
+        <p class="prose">
+          Gdy bezpośrednie podstawienie prowadzi do symbolu nieoznaczonego, pochodne pozwalają w wielu sytuacjach zastąpić granicę ilorazu funkcji granicą ilorazu ich pochodnych. Reguła ta działa jednak wyłącznie przy ścisłym spełnieniu trzech założeń.
+        </p>
+
+        <div class="panel-theorem">
+          <span class="panel-label">Twierdzenie · Reguła de l’Hospitala</span>
+          <p class="prose">Jeżeli spełnione są trzy warunki (dla <span class="math" data-tex="x_0 \in \mathbb{R}">x₀ ∈ ℝ</span> lub <span class="math" data-tex="x_0 = \pm\infty">x₀ = ±∞</span>, także dla granic jednostronnych):</p>
+          <ol class="prose" style="padding-left: 1.4rem;">
+            <li>Dziedziny funkcji <span class="math" data-tex="\frac{f}{g}">f/g</span> oraz <span class="math" data-tex="\frac{f'}{g'}">f′/g′</span> zawierają pewne sąsiedztwo punktu <span class="math" data-tex="x_0">x₀</span>.</li>
+            <li>Obie granice dają symbol nieoznaczony <span class="math" data-tex="\frac{0}{0}">0/0</span> (<span class="math" data-tex="\lim f = \lim g = 0">lim f = lim g = 0</span>) albo <span class="math" data-tex="\frac{\pm\infty}{\pm\infty}">±∞/±∞</span> (<span class="math" data-tex="\lim f = \pm\infty,\;\lim g = \pm\infty">lim f = ±∞, lim g = ±∞</span>).</li>
+            <li><strong>Istnieje</strong> granica <span class="math" data-tex="\lim_{x\to x_0}\frac{f'(x)}{g'(x)}">lim(x→x₀) f′(x)/g′(x)</span> (właściwa lub niewłaściwa).</li>
+          </ol>
+          <div class="math-display-box">
+            <span class="math display" data-tex="\lim_{x\to x_0}\frac{f(x)}{g(x)} = \lim_{x\to x_0}\frac{f'(x)}{g'(x)}">
+              lim(x→x₀) f(x)/g(x) = lim(x→x₀) f′(x)/g′(x)
+            </span>
+          </div>
+          <p class="prose" style="margin-bottom:0;">
+            Pozostałe symbole nieoznaczone sprowadzamy najpierw algebraicznie do <span class="math" data-tex="\frac{0}{0}">0/0</span> lub <span class="math" data-tex="\frac{\infty}{\infty}">∞/∞</span>:
+            iloczyn <span class="math" data-tex="0 \cdot \infty">0·∞</span> zamieniamy na <span class="math" data-tex="\frac{f}{1/g}">f/(1/g)</span>; różnicę <span class="math" data-tex="\infty - \infty">∞−∞</span> sprowadzamy do wspólnego mianownika;
+            potęgi <span class="math" data-tex="0^0, 1^\infty, \infty^0">0⁰, 1^∞, ∞⁰</span> zapisujemy jako <span class="math" data-tex="f(x)^{g(x)} = e^{g(x)\ln f(x)}">e^(g(x) ln f(x))</span>.
+          </p>
+        </div>
+
+        <div class="panel-warning">
+          <span class="panel-label">Kiedy reguła zawodzi lub jest zbędna</span>
+          <p class="prose" style="margin-bottom:0;">
+            Po pierwsze, <strong>brak symbolu nieoznaczonego</strong> uniemożliwia zastosowanie reguły (np. po pierwszym różniczkowaniu warto od razu sprawdzić, czy nie otrzymaliśmy już zwykłego ilorazu liczb).
+            Po drugie, jeśli granica <span class="math" data-tex="\lim \frac{f'}{g'}">lim (f′/g′)</span> nie istnieje, nie przesądza to jeszcze o nieistnieniu <span class="math" data-tex="\lim \frac{f}{g}">lim (f/g)</span> — należy wówczas użyć metod klasycznych (np. w granicach typu <span class="math" data-tex="\lim_{x\to +\infty}(\sqrt{x^2 - 2x + 3} - x) = -1">lim(x→+∞)(√(x²−2x+3)−x) = −1</span> mnożenie przez sprzężenie jest prostsze niż reguła de l’Hospitala, a <span class="math" data-tex="\lim_{x\to 0}\frac{\sin 5x}{\sin 7x} = \frac{5}{7}">lim(x→0) sin(5x)/sin(7x) = 5/7</span> rozwiązuje granica specjalna <span class="math" data-tex="\lim_{u\to 0}\frac{\sin u}{u}=1">lim(u→0) sin(u)/u = 1</span>).
+          </p>
+        </div>
+
+        <!-- Lab 4: Krokowy rozwiązacz de l'Hospitala -->
+        <div class="lab-panel" id="lab-lhospital">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium 4: Przekształcanie symboli nieoznaczonych krok po kroku</h3>
+            <span class="badge badge-brass">Przebieg granicy</span>
+          </div>
+
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <label class="field-label" for="lh-example">Wybierz granicę nieoznaczoną</label>
+              <select id="lh-example" class="nocturne-select" onchange="selectLhExample()">
+                <option value="0">lim(x→0⁺) arcsin(2x) / (x − √x)  [typ 0/0]</option>
+                <option value="1">lim(x→−∞) x² · eˣ  [typ ∞ · 0]</option>
+                <option value="2">lim(x→0) (1/x − 1/(eˣ − 1))  [typ ∞ − ∞]</option>
+                <option value="3">lim(x→0⁺) xˣ  [typ 0⁰]</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <div class="step-nav" id="lh-step-nav"></div>
+              <div class="step-list" id="lh-steps-container"></div>
+              <div class="btn-row" style="margin-top: var(--space-md);">
+                <button type="button" class="btn" id="lh-prev-btn" onclick="stepLh(-1)">Poprzedni krok</button>
+                <button type="button" class="btn btn-primary" id="lh-next-btn" onclick="stepLh(1)">Następny krok</button>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="observation-well" style="min-height: 290px;">
+                <canvas id="canvas-lh" style="height: 290px;" aria-label="Wykres zbieżności ilorazu funkcji i ilorazu pochodnych"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch swatch-sky"></span>Wyrażenie pierwotne</span>
+                <span class="legend-item"><span class="legend-swatch swatch-brass"></span>Iloraz po de l’Hospitalu</span>
+                <span class="legend-item"><span class="legend-swatch swatch-mint"></span>Granica L</span>
+              </div>
+              <div class="telemetry-card">
+                <span class="telemetry-label">Status założeń</span>
+                <span class="step-note" id="lh-status-note">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROZDZIAŁ V ==================== -->
+      <section class="chapter reveal-section" id="sec-rozniczka">
+        <span class="coord-label">Rozdział V · Aproksymacja liniowa</span>
+        <h2 class="chapter-title">Różniczka funkcji i <em>przybliżenie</em> przyrostu</h2>
+        <p class="chapter-deck">Związek Δy z df na trójkącie stycznej</p>
+
+        <p class="prose">
+          Z definicji pochodnej wynika, że dla bardzo małych przyrostów <span class="math" data-tex="\Delta x">Δx</span> iloraz różnicowy jest bliski wartości pochodnej <span class="math" data-tex="f'(x_0)">f′(x₀)</span>. Zamiast badać dokładny przyrost krzywej <span class="math" data-tex="\Delta y = f(x_0+\Delta x) - f(x_0)">Δy = f(x₀+Δx) − f(x₀)</span>, możemy zastąpić go liniowym przyrostem wzdłuż stycznej — czyli właśnie różniczką funkcji.
+        </p>
+
+        <div class="panel-theorem">
+          <span class="panel-label">Definicja · Różniczka funkcji w punkcie</span>
+          <p class="prose">
+            Niech funkcja <span class="math" data-tex="f">f</span> ma pochodną właściwą w punkcie <span class="math" data-tex="x_0">x₀</span>.
+            <strong>Różniczką funkcji</strong> <span class="math" data-tex="f">f</span> w punkcie <span class="math" data-tex="x_0">x₀</span> nazywamy funkcję liniową <span class="math" data-tex="df">df</span> zmiennej <span class="math" data-tex="\Delta x = x - x_0">Δx = x − x₀</span> określoną wzorem:
+          </p>
+          <div class="math-display-box">
+            <span class="math display" data-tex="df = f'(x_0)\,\Delta x, \qquad f(x_0 + \Delta x) \approx f(x_0) + f'(x_0)\,\Delta x">
+              df = f′(x₀)·Δx,   f(x₀ + Δx) ≈ f(x₀) + f′(x₀)·Δx
+            </span>
+          </div>
+          <p class="prose" style="margin-bottom:0;">
+            W notacji Leibniza zapisujemy <span class="math" data-tex="dy = f'(x)\,dx">dy = f′(x) dx</span>. Różniczkę wyższego rzędu definiujemy rekurencyjnie przy tym samym przyroście <span class="math" data-tex="\Delta x">Δx</span>:
+            <span class="math" data-tex="d^n f = f^{(n)}(x_0)(\Delta x)^n">dⁿf = f^(n)(x₀)(Δx)ⁿ</span>.
+          </p>
+        </div>
+
+        <!-- Lab 5: Geometria różniczki -->
+        <div class="lab-panel" id="lab-diff">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium 5: Przyrost dokładny Δy kontra różniczka df</h3>
+            <span class="badge">Przybliżenia liniowe</span>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <div class="observation-well">
+                <canvas id="canvas-diff" aria-label="Geometryczna interpretacja różniczki df i przyrostu funkcji Δy"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch swatch-sky"></span>Krzywa f(x)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-mint"></span>Rzeczywisty przyrost Δy</span>
+                <span class="legend-item"><span class="legend-swatch swatch-brass"></span>Różniczka df (na stycznej)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-coral"></span>Błąd |Δy − df|</span>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="field">
+                <label class="field-label" for="diff-preset">Zadanie przybliżeniowe</label>
+                <select id="diff-preset" class="nocturne-select" onchange="selectDiffPreset()">
+                  <option value="sqrt10">Oblicz √10  (f(x) = √x, punkt bazowy x₀ = 9)</option>
+                  <option value="cbrt28">Oblicz ³√28  (f(x) = ³√x, punkt bazowy x₀ = 27)</option>
+                  <option value="sin015">Oblicz sin(0,15)  (f(x) = sin x, punkt bazowy x₀ = 0)</option>
+                  <option value="exp02">Oblicz e^(0,2)  (f(x) = eˣ, punkt bazowy x₀ = 0)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="diff-dx">
+                  <span>Przyrost Δx</span>
+                  <span class="field-value" id="diff-dx-val">1,00</span>
+                </label>
+                <input id="diff-dx" type="range" class="nocturne-range" min="-2.5" max="2.5" step="0.05" value="1" oninput="updateDiffLab()">
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-card">
+                  <span class="telemetry-label">Wartość dokładna</span>
+                  <span class="telemetry-val is-mint" id="diff-exact">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">Przybliżenie f(x₀)+df</span>
+                  <span class="telemetry-val is-brass" id="diff-approx">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">Błąd |Δy − df|</span>
+                  <span class="telemetry-val is-coral" id="diff-err">—</span>
+                </div>
+              </div>
+
+              <div class="step-item is-current">
+                <div class="step-item-head">Rachunek krokowy dla bieżącego Δx</div>
+                <div class="step-formula" id="diff-formula-line">—</div>
+                <p class="step-note" id="diff-note">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROZDZIAŁ VI ==================== -->
+      <section class="chapter reveal-section" id="sec-taylor">
+        <span class="coord-label">Rozdział VI · Aproksymacja wielomianowa wyższych rzędów</span>
+        <h2 class="chapter-title">Wzór <em>Taylora</em> i Maclaurina</h2>
+        <p class="chapter-deck">Wielomian Taylora rzędu n oraz reszta w postaci Lagrange’a</p>
+
+        <p class="prose">
+          Różniczka zastępuje funkcję prostą styczną — czyli wielomianem stopnia co najwyżej pierwszego.
+          Jeśli chcemy uzyskać znacznie większą dokładność dla funkcji gładkich o złożonych wzorach, zastępujemy je wielomianem wyższego stopnia, którego wartości i kolejne pochodne w punkcie <span class="math" data-tex="x_0">x₀</span> pokrywają się z badaną funkcją.
+        </p>
+
+        <div class="panel-theorem">
+          <span class="panel-label">Twierdzenie · Wzór Taylora z resztą Lagrange’a</span>
+          <p class="prose">
+            Jeżeli funkcja <span class="math" data-tex="f">f</span> ma ciągłe pochodne do rzędu <span class="math" data-tex="n">n</span> włącznie w przedziale domkniętym o końcach <span class="math" data-tex="a, b">a, b</span> oraz ma skończoną pochodną rzędu <span class="math" data-tex="n+1">n+1</span> w przedziale otwartym <span class="math" data-tex="(a,b)">(a,b)</span>, to dla każdych dwóch różnych punktów <span class="math" data-tex="x_0, x \in [a,b]">x₀, x ∈ [a,b]</span> istnieje co najmniej jeden punkt pośredni <span class="math" data-tex="c">c</span> między <span class="math" data-tex="x_0">x₀</span> a <span class="math" data-tex="x">x</span> taki, że:
+          </p>
+          <div class="math-display-box">
+            <span class="math display" data-tex="f(x) = T_n(x) + R_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + \frac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1}">
+              f(x) = T_n(x) + R_n(x) = Σ(k=0..n) [f^(k)(x₀)/k!](x−x₀)^k + [f^(n+1)(c)/(n+1)!](x−x₀)^(n+1)
+            </span>
+          </div>
+          <p class="prose" style="margin-bottom:0;">
+            Wielomian <span class="math" data-tex="T_n(x)">T_n(x)</span> nazywamy <strong>wielomianem Taylora rzędu <span class="math" data-tex="n">n</span></strong>, zaś składnik <span class="math" data-tex="R_n(x)">R_n(x)</span> — <strong>resztą Taylora w postaci Lagrange’a</strong>.
+            W szczególnym przypadku <span class="math" data-tex="x_0 = 0">x₀ = 0</span> wzór ten nosi nazwę <strong>wzoru Maclaurina</strong>.
+          </p>
+        </div>
+
+        <!-- Lab 6: Symulator Taylora -->
+        <div class="lab-panel" id="lab-taylor">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium 6: Wielomian Taylora Tₙ(x) i błąd reszty Rₙ(x)</h3>
+            <span class="badge">Krokowe dopasowanie rzędu n</span>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <div class="observation-well">
+                <canvas id="canvas-taylor" aria-label="Wykres funkcji f(x) oraz wielomianu Taylora T_n(x)"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch swatch-sky"></span>Funkcja f(x)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-brass"></span>Wielomian Tₙ(x)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-coral"></span>Reszta Rₙ(x) w punkcie testowym</span>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="field">
+                <label class="field-label" for="taylor-fn">Funkcja rozwijana</label>
+                <select id="taylor-fn" class="nocturne-select" onchange="selectTaylorFn()">
+                  <option value="sin">f(x) = sin(x)  (wzór Maclaurina, x₀ = 0)</option>
+                  <option value="exp">f(x) = eˣ  (wzór Maclaurina, x₀ = 0)</option>
+                  <option value="cos">f(x) = cos(x)  (wzór Maclaurina, x₀ = 0)</option>
+                  <option value="ln1p">f(x) = ln(1 + x)  (zbieżność dla x ∈ (−1, 1])</option>
+                  <option value="poly">f(x) = x³ + 3x² − 2x + 4  (rozwinięcie w x₀ = −1)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="taylor-n">
+                  <span>Rząd wielomianu n</span>
+                  <span class="field-value" id="taylor-n-val">n = 3</span>
+                </label>
+                <input id="taylor-n" type="range" class="nocturne-range" min="0" max="6" step="1" value="3" oninput="updateTaylorLab()">
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="taylor-x">
+                  <span>Punkt testowy x</span>
+                  <span class="field-value" id="taylor-x-val">1,00</span>
+                </label>
+                <input id="taylor-x" type="range" class="nocturne-range" min="-2.5" max="2.5" step="0.1" value="1" oninput="updateTaylorLab()">
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-card">
+                  <span class="telemetry-label">f(x)</span>
+                  <span class="telemetry-val is-sky" id="taylor-fx">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">Tₙ(x)</span>
+                  <span class="telemetry-val is-brass" id="taylor-tn">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">|Rₙ(x)|</span>
+                  <span class="telemetry-val is-coral" id="taylor-rn">—</span>
+                </div>
+              </div>
+
+              <div class="step-item is-current">
+                <div class="step-item-head">Rozwinięcie wielomianu Tₙ(x)</div>
+                <div class="step-formula" id="taylor-poly-str">—</div>
+                <p class="step-note" id="taylor-note">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="nocturne-details">
+          <summary>Przykłady klasyczne · Rozwinięcie (1+x)^α oraz szacowanie liczby e⁻¹</summary>
+          <div class="details-body">
+            <p class="prose">
+              <strong>1. Wzór Maclaurina dla funkcji potęgowej <span class="math" data-tex="(1+x)^\alpha">(1+x)^α</span>:</strong>
+              Korzystając z uogólnionych współczynników Newtona
+              <span class="math" data-tex="\binom{\alpha}{0}=1">C(α,0)=1</span> oraz
+              <span class="math" data-tex="\binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}">C(α,k) = α(α−1)…(α−k+1)/k!</span>, otrzymujemy:
+            </p>
+            <div class="math-display-box">
+              <span class="math display" data-tex="(1+x)^\alpha = \sum_{k=0}^{n}\binom{\alpha}{k}x^k + \binom{\alpha}{n+1}(1+c)^{\alpha-n-1}x^{n+1}">
+                (1+x)^α = Σ(k=0..n) C(α,k)x^k + C(α,n+1)(1+c)^(α−n−1) x^(n+1)
+              </span>
+            </div>
+            <p class="prose" style="margin-bottom:0;">
+              <strong>2. Szacowanie <span class="math" data-tex="\frac{1}{e} = e^{-1}">1/e</span> z dokładnością do <span class="math" data-tex="0{,}0001">0,0001</span>:</strong>
+              Podstawiamy <span class="math" data-tex="x = -1">x = −1</span> do wzoru Maclaurina dla <span class="math" data-tex="e^x">eˣ</span>. Reszta spełnia oszacowanie
+              <span class="math" data-tex="|R_n(-1)| = \frac{e^c}{(n+1)!} < \frac{1}{(n+1)!}">|R_n(−1)| = e^c / (n+1)! &lt; 1 / (n+1)!</span> (ponieważ <span class="math" data-tex="c \in (-1, 0)">c ∈ (−1, 0)</span>, więc <span class="math" data-tex="e^c < 1">e^c &lt; 1</span>).
+              Dla <span class="math" data-tex="n = 7">n = 7</span> mamy <span class="math" data-tex="\frac{1}{8!} = \frac{1}{40320} \approx 0{,}000025 < 0{,}0001">1/8! = 1/40320 ≈ 0,000025 &lt; 0,0001</span>, więc siedmiostopniowy wielomian Maclaurina daje pożądaną dokładność.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ==================== ROZDZIAŁ VII ==================== -->
+      <section class="chapter reveal-section" id="sec-ekstrema">
+        <span class="coord-label">Rozdział VII · Przebieg zmienności funkcji</span>
+        <h2 class="chapter-title">Monotoniczność i <em>ekstrema lokalne</em></h2>
+        <p class="chapter-deck">Twierdzenie Fermata, punkty krytyczne oraz warunki wystarczające I i II</p>
+
+        <p class="prose">
+          Znak pierwszej pochodnej na przedziale otwartym wyznacza kierunek zmian funkcji.
+          Jeżeli funkcja <span class="math" data-tex="f">f</span> jest różniczkowalna w przedziale otwartym <span class="math" data-tex="(a,b)">(a,b)</span>, to:
+          <span class="math" data-tex="f'(x) > 0">f′(x) &gt; 0</span> na <span class="math" data-tex="(a,b)">(a,b)</span> gwarantuje, że <span class="math" data-tex="f">f</span> jest <strong>rosnąca</strong>;
+          <span class="math" data-tex="f'(x) < 0">f′(x) &lt; 0</span> oznacza funkcję <strong>malejącą</strong>;
+          a <span class="math" data-tex="f'(x) = 0">f′(x) = 0</span> w całym przedziale oznacza funkcję <strong>stałą</strong>.
+          Co więcej, jeżeli <span class="math" data-tex="f'(x) \ge 0">f′(x) ≥ 0</span> (odp. <span class="math" data-tex="\le 0">≤ 0</span>) i równość <span class="math" data-tex="f'(x) = 0">f′(x) = 0</span> zachodzi tylko w <strong>skończonej liczbie punktów</strong>, funkcja nadal jest ściśle rosnąca (odp. ściśle malejąca) — tak jak <span class="math" data-tex="f(x) = x^3">f(x) = x³</span> na całym <span class="math" data-tex="\mathbb{R}">ℝ</span>.
+        </p>
+
+        <div class="panel-theorem">
+          <span class="panel-label">Twierdzenia o ekstremach lokalnych</span>
+          <p class="prose">
+            <strong>Warunek konieczny (Twierdzenie Fermata):</strong> Jeśli funkcja <span class="math" data-tex="f">f</span> osiąga w punkcie <span class="math" data-tex="x_0">x₀</span> ekstremum lokalne (minimum lub maksimum) i jest w <span class="math" data-tex="x_0">x₀</span> różniczkowalna, to <span class="math" data-tex="f'(x_0) = 0">f′(x₀) = 0</span> (punkt taki nazywamy <em>stacjonarnym</em>). Ekstrema mogą występować wyłącznie w <strong>punktach krytycznych</strong> — czyli stacjonarnych lub takich punktach dziedziny, w których <span class="math" data-tex="f'">f′</span> nie istnieje.
+          </p>
+          <p class="prose">
+            <strong>Warunek wystarczający I (znak pierwszej pochodnej):</strong> Jeśli <span class="math" data-tex="f">f</span> jest ciągła w <span class="math" data-tex="x_0">x₀</span> i różniczkowalna w pewnym sąsiedztwie <span class="math" data-tex="x_0">x₀</span>, to zmiana znaku <span class="math" data-tex="f'">f′</span> w punkcie <span class="math" data-tex="x_0">x₀</span> z <span class="math" data-tex="+">+</span> na <span class="math" data-tex="-">−</span> daje <strong>maksimum lokalne</strong>, zaś z <span class="math" data-tex="-">−</span> na <span class="math" data-tex="+">+</span> — <strong>minimum lokalne</strong>.
+          </p>
+          <p class="prose" style="margin-bottom:0;">
+            <strong>Warunek wystarczający II (pochodna rzędu parzystego):</strong> Jeśli <span class="math" data-tex="f'(x_0) = \dots = f^{(n-1)}(x_0) = 0">f′(x₀) = … = f^(n−1)(x₀) = 0</span> oraz <span class="math" data-tex="f^{(n)}(x_0) \neq 0">f^(n)(x₀) ≠ 0</span> dla liczby parzystej <span class="math" data-tex="n">n</span> (przy ciągłości <span class="math" data-tex="f^{(n)}">f^(n)</span> w <span class="math" data-tex="x_0">x₀</span>), to dla <span class="math" data-tex="f^{(n)}(x_0) < 0">f^(n)(x₀) &lt; 0</span> funkcja ma w <span class="math" data-tex="x_0">x₀</span> maksimum właściwe lokalne, a dla <span class="math" data-tex="f^{(n)}(x_0) > 0">f^(n)(x₀) &gt; 0</span> — minimum właściwe lokalne.
+          </p>
+        </div>
+
+        <!-- Lab 7: Zsynchronizowany analizator f(x) i f'(x) -->
+        <div class="lab-panel" id="lab-extrema">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium 7: Zsynchronizowana analiza f(x), f′(x) i f″(x)</h3>
+            <span class="badge badge-positive">Przebieg zmienności</span>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <div class="observation-well-dual">
+                <canvas id="canvas-ext-f" aria-label="Wykres funkcji f(x) z przedziałami monotoniczności i ekstremami"></canvas>
+                <canvas id="canvas-ext-df" aria-label="Wykres pierwszej pochodnej f'(x) ze znakiem pochodnej"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch swatch-mint"></span>f′(x) &gt; 0 (f rośnie)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-coral"></span>f′(x) &lt; 0 (f maleje)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-brass"></span>Punkt stacjonarny / kursor x</span>
+                <span class="legend-item"><span class="legend-swatch swatch-sky"></span>Krzywa f′(x)</span>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="field">
+                <label class="field-label" for="ext-fn">Wybierz funkcję do badania</label>
+                <select id="ext-fn" class="nocturne-select" onchange="selectExtFn()">
+                  <option value="xlnx">f(x) = x − ln x  (dziedzina x &gt; 0)</option>
+                  <option value="cubic">f(x) = x³ − 3x  (maksimum i minimum lokalne)</option>
+                  <option value="fermat">f(x) = x³  (pułapka Fermata: f′(0) = 0 bez ekstremum)</option>
+                  <option value="quartic">f(x) = x⁴ − 4x³  (pochodne wyższych rzędów)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="ext-x">
+                  <span>Przesuwaj kursor badawczy x</span>
+                  <span class="field-value" id="ext-x-val">1,00</span>
+                </label>
+                <input id="ext-x" type="range" class="nocturne-range" min="-2.2" max="3.8" step="0.05" value="1" oninput="updateExtLab()">
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-card">
+                  <span class="telemetry-label">f(x)</span>
+                  <span class="telemetry-val" id="ext-fx">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">f′(x)</span>
+                  <span class="telemetry-val is-sky" id="ext-dfx">—</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-label">f″(x)</span>
+                  <span class="telemetry-val is-brass" id="ext-ddfx">—</span>
+                </div>
+              </div>
+
+              <div class="step-item is-current">
+                <div class="step-item-head">Diagnoza w punkcie x</div>
+                <p class="step-note" id="ext-diag">—</p>
+              </div>
+
+              <div class="step-list" id="ext-summary-steps"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="guide-footer">
+    <p style="margin:0;">
+      Kompendium akademickie z rachunku różniczkowego funkcji jednej zmiennej. Wszystkie wykresy i obliczenia krokowe generowane są dynamicznie w oparciu o przedstawione definicje i twierdzenia analizy matematycznej.
+    </p>
+  </footer>
+
+  <script>
+    /* ============== POMOCNICY KONFIGURACJI NOCTURNE ============== */
+    function getThemeColors() {
+      var st = getComputedStyle(document.documentElement);
+      function tok(name, fallback) {
+        var v = st.getPropertyValue(name);
+        return v ? v.trim() : fallback;
+      }
+      return {
+        bg: tok('--background', '#0a101d'),
+        surface: tok('--surface-container', '#111b2e'),
+        onSurface: tok('--on-surface', '#f2ece1'),
+        muted: tok('--on-surface-variant', '#9ba8bf'),
+        grid: tok('--grid-line', 'rgba(33,48,77,0.8)'),
+        axis: tok('--outline', '#384d73'),
+        brass: tok('--data-1', '#dfaa5b'),
+        sky: tok('--data-2', '#7cc4e8'),
+        mint: tok('--data-3', '#52d19c'),
+        coral: tok('--data-4', '#e07a5f'),
+        context: tok('--data-context', '#4a5d80')
+      };
+    }
+
+    function fmtNum(v, digits) {
+      if (v === null || v === undefined || !isFinite(v)) return '—';
+      var d = typeof digits === 'number' ? digits : 2;
+      var fixed = Math.abs(v) < 1e-9 ? 0 : v;
+      return fixed.toFixed(d).replace('.', ',');
+    }
+
+    function renderAllMath() {
+      if (typeof katex === 'undefined') return;
+      var nodes = document.querySelectorAll('.math[data-tex]');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var tex = el.getAttribute('data-tex');
+        if (!tex) continue;
+        try {
+          katex.render(tex, el, {
+            displayMode: el.classList.contains('display'),
+            throwOnError: false
+          });
+        } catch (e) {
+          /* fallback stays visible */
+        }
+      }
+    }
+
+    function prepareCanvas(canvas) {
+      if (!canvas) return null;
+      var dpr = window.devicePixelRatio || 1;
+      var w = canvas.clientWidth || 520;
+      var h = canvas.clientHeight || 300;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx: ctx, w: w, h: h };
+    }
+
+    function drawAxesAndGrid(ctx, w, h, xMin, xMax, yMin, yMax, C) {
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      function mapX(x) { return ((x - xMin) / (xMax - xMin)) * w; }
+      function mapY(y) { return h - ((y - yMin) / (yMax - yMin)) * h; }
+
+      var xStep = (xMax - xMin) > 8 ? 2 : 1;
+      var yStep = (yMax - yMin) > 8 ? 2 : 1;
+
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+
+      for (var gx = Math.ceil(xMin / xStep) * xStep; gx <= xMax; gx += xStep) {
+        var px = mapX(gx);
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, h);
+        ctx.stroke();
+      }
+      for (var gy = Math.ceil(yMin / yStep) * yStep; gy <= yMax; gy += yStep) {
+        var py = mapY(gy);
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(w, py);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = C.axis;
+      ctx.lineWidth = 1.5;
+      if (yMin <= 0 && yMax >= 0) {
+        var y0 = mapY(0);
+        ctx.beginPath();
+        ctx.moveTo(0, y0);
+        ctx.lineTo(w, y0);
+        ctx.stroke();
+      }
+      if (xMin <= 0 && xMax >= 0) {
+        var x0 = mapX(0);
+        ctx.beginPath();
+        ctx.moveTo(x0, 0);
+        ctx.lineTo(x0, h);
+        ctx.stroke();
+      }
+
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = C.muted;
+      for (var lx = Math.ceil(xMin / xStep) * xStep; lx <= xMax; lx += xStep) {
+        if (Math.abs(lx) < 1e-6) continue;
+        var lpx = mapX(lx);
+        var lpy = (yMin <= 0 && yMax >= 0) ? Math.min(h - 6, Math.max(14, mapY(0) + 14)) : h - 8;
+        ctx.fillText(String(lx), lpx - 4, lpy);
+      }
+      for (var ly = Math.ceil(yMin / yStep) * yStep; ly <= yMax; ly += yStep) {
+        if (Math.abs(ly) < 1e-6) continue;
+        var lpy2 = mapY(ly);
+        var lpx2 = (xMin <= 0 && xMax >= 0) ? Math.min(w - 22, Math.max(6, mapX(0) + 6)) : 8;
+        ctx.fillText(String(ly), lpx2, lpy2 + 4);
+      }
+
+      return { mapX: mapX, mapY: mapY };
+    }
+
+    /* ============== LAB 1: SIECZNA -> STYCZNA ============== */
+    var derivAnimId = null;
+
+    var DERIV_FNS = {
+      cubic: {
+        f: function(x) { return 0.25 * x * x * x - x + 1; },
+        df: function(x) { return 0.75 * x * x - 1; },
+        xMin: -3.2, xMax: 3.2, yMin: -2.2, yMax: 4.2,
+        minX0: -2.2, maxX0: 2.2,
+        hasDeriv: function() { return true; }
+      },
+      sinx: {
+        f: function(x) { return Math.sin(x) + 0.4 * x; },
+        df: function(x) { return Math.cos(x) + 0.4; },
+        xMin: -3.6, xMax: 3.6, yMin: -2.8, yMax: 2.8,
+        minX0: -2.4, maxX0: 2.4,
+        hasDeriv: function() { return true; }
+      },
+      abs: {
+        f: function(x) { return Math.abs(x); },
+        df: function(x) { return x > 0 ? 1 : (x < 0 ? -1 : NaN); },
+        xMin: -3.0, xMax: 3.0, yMin: -0.6, yMax: 3.4,
+        minX0: -2.0, maxX0: 2.0,
+        hasDeriv: function(x) { return Math.abs(x) > 1e-4; }
+      },
+      sqrt: {
+        f: function(x) { return x >= 0 ? Math.sqrt(x) : NaN; },
+        df: function(x) { return x > 0 ? 0.5 / Math.sqrt(x) : NaN; },
+        xMin: -0.5, xMax: 5.5, yMin: -0.5, yMax: 3.0,
+        minX0: 0.0, maxX0: 4.0,
+        hasDeriv: function(x) { return x > 1e-4; }
+      }
+    };
+
+    function updateDerivLab() {
+      var fnSel = document.getElementById('deriv-fn');
+      var x0El = document.getElementById('deriv-x0');
+      var dxEl = document.getElementById('deriv-dx');
+      var canvas = document.getElementById('canvas-deriv');
+      if (!fnSel || !x0El || !dxEl || !canvas) return;
+
+      var spec = DERIV_FNS[fnSel.value] || DERIV_FNS.cubic;
+      x0El.min = String(spec.minX0);
+      x0El.max = String(spec.maxX0);
+      var x0 = parseFloat(x0El.value);
+      if (x0 < spec.minX0) { x0 = spec.minX0; x0El.value = String(x0); }
+      if (x0 > spec.maxX0) { x0 = spec.maxX0; x0El.value = String(x0); }
+
+      var dx = parseFloat(dxEl.value);
+      if (Math.abs(dx) < 0.02) dx = dx >= 0 ? 0.02 : -0.02;
+      if (fnSel.value === 'sqrt' && x0 + dx < 0) {
+        dx = Math.max(0.05, -x0 + 0.05);
+        dxEl.value = String(dx);
+      }
+
+      var x0ValEl = document.getElementById('deriv-x0-val');
+      var dxValEl = document.getElementById('deriv-dx-val');
+      if (x0ValEl) x0ValEl.textContent = fmtNum(x0, 2);
+      if (dxValEl) dxValEl.textContent = fmtNum(dx, 2);
+
+      var y0 = spec.f(x0);
+      var y1 = spec.f(x0 + dx);
+      var dy = y1 - y0;
+      var secSlope = dy / dx;
+      var derivExists = spec.hasDeriv(x0);
+      var exactSlope = derivExists ? spec.df(x0) : NaN;
+
+      var dyEl = document.getElementById('deriv-dy');
+      var secEl = document.getElementById('deriv-secant');
+      var exEl = document.getElementById('deriv-exact');
+      var insEl = document.getElementById('deriv-insight-text');
+
+      if (dyEl) dyEl.textContent = fmtNum(dy, 3);
+      if (secEl) secEl.textContent = fmtNum(secSlope, 3);
+      if (exEl) exEl.textContent = derivExists ? fmtNum(exactSlope, 3) : 'Nie istnieje';
+
+      if (insEl) {
+        if (!derivExists && fnSel.value === 'abs') {
+          insEl.textContent = `W punkcie x₀ = 0 granice jednostronne ilorazu różnicowego są różne: f′₋(0) = −1 (dla Δx < 0) oraz f′₊(0) = 1 (dla Δx > 0). Styczna nie istnieje.`;
+        } else if (!derivExists && fnSel.value === 'sqrt') {
+          insEl.textContent = `W punkcie x₀ = 0 iloraz różnicowy 1/√Δx → +∞ przy Δx → 0⁺. Brak pochodnej właściwej (styczna jest pionowa).`;
+        } else {
+          var diff = Math.abs(secSlope - exactSlope);
+          insEl.textContent = `Dla Δx = ${fmtNum(dx, 2)} nachylenie siecznej (${fmtNum(secSlope, 3)}) różni się od nachylenia stycznej f′(x₀) o ${fmtNum(diff, 3)}.`;
+        }
+      }
+
+      var prep = prepareCanvas(canvas);
+      if (!prep) return;
+      var ctx = prep.ctx, w = prep.w, h = prep.h;
+      var C = getThemeColors();
+      var g = drawAxesAndGrid(ctx, w, h, spec.xMin, spec.xMax, spec.yMin, spec.yMax, C);
+
+      /* Curve f(x) */
+      ctx.strokeStyle = C.sky;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      var started = false;
+      var steps = 260;
+      for (var i = 0; i <= steps; i++) {
+        var xx = spec.xMin + (i / steps) * (spec.xMax - spec.xMin);
+        var yy = spec.f(xx);
+        if (!isFinite(yy)) { started = false; continue; }
+        var px = g.mapX(xx), py = g.mapY(yy);
+        if (!started) { ctx.moveTo(px, py); started = true; }
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      /* Exact tangent if exists */
+      if (derivExists && isFinite(y0)) {
+        ctx.strokeStyle = C.mint;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(g.mapX(spec.xMin), g.mapY(y0 + exactSlope * (spec.xMin - x0)));
+        ctx.lineTo(g.mapX(spec.xMax), g.mapY(y0 + exactSlope * (spec.xMax - x0)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      /* Increment triangle */
+      if (isFinite(y0) && isFinite(y1)) {
+        ctx.strokeStyle = C.muted;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(g.mapX(x0), g.mapY(y0));
+        ctx.lineTo(g.mapX(x0 + dx), g.mapY(y0));
+        ctx.lineTo(g.mapX(x0 + dx), g.mapY(y1));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        /* Secant line */
+        ctx.strokeStyle = C.brass;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(g.mapX(spec.xMin), g.mapY(y0 + secSlope * (spec.xMin - x0)));
+        ctx.lineTo(g.mapX(spec.xMax), g.mapY(y0 + secSlope * (spec.xMax - x0)));
+        ctx.stroke();
+
+        /* Points */
+        ctx.fillStyle = C.mint;
+        ctx.beginPath();
+        ctx.arc(g.mapX(x0), g.mapY(y0), 5.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = C.brass;
+        ctx.beginPath();
+        ctx.arc(g.mapX(x0 + dx), g.mapY(y1), 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = C.onSurface;
+        ctx.fillText('P(x₀)', g.mapX(x0) + 8, g.mapY(y0) - 8);
+        ctx.fillStyle = C.brass;
+        ctx.fillText('Q(x₀+Δx)', g.mapX(x0 + dx) + 8, g.mapY(y1) - 8);
+      }
+    }
+
+    function setDerivPreset(x0, dx) {
+      if (derivAnimId) { cancelAnimationFrame(derivAnimId); derivAnimId = null; }
+      var x0El = document.getElementById('deriv-x0');
+      var dxEl = document.getElementById('deriv-dx');
+      if (x0El) x0El.value = String(x0);
+      if (dxEl) dxEl.value = String(dx);
+      updateDerivLab();
+    }
+
+    function animateDerivLimit() {
+      var dxEl = document.getElementById('deriv-dx');
+      if (!dxEl) return;
+      if (derivAnimId) cancelAnimationFrame(derivAnimId);
+      var startDx = parseFloat(dxEl.value);
+      if (Math.abs(startDx) < 0.15) startDx = startDx >= 0 ? 1.2 : -1.2;
+      var target = startDx >= 0 ? 0.02 : -0.02;
+      var startTime = performance.now();
+      var duration = 1200;
+
+      function tick(now) {
+        var t = Math.min(1, (now - startTime) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var cur = startDx + (target - startDx) * eased;
+        dxEl.value = cur.toFixed(2);
+        updateDerivLab();
+        if (t < 1) {
+          derivAnimId = requestAnimationFrame(tick);
+        } else {
+          derivAnimId = null;
+        }
+      }
+      derivAnimId = requestAnimationFrame(tick);
+    }
+
+    /* ============== LAB 2: REGUŁY RÓŻNICZKOWANIA ============== */
+    var RULES_EXAMPLES = [
+      {
+        title: `h(x) = 3ˣ(sin x − √x) + 5 ln x`,
+        steps: [
+          {
+            head: `Krok 1 · Rozpoznanie struktury głównej`,
+            formula: `h(x) = [ 3ˣ · (sin x − √x) ] + [ 5 · ln x ]`,
+            note: `Wyrażenie jest sumą dwóch składników. Pierwszy to iloczyn u(x)·v(x), gdzie u(x) = 3ˣ oraz v(x) = sin x − √x. Drugi to stała 5 pomnożona przez ln x.`
+          },
+          {
+            head: `Krok 2 · Zastosowanie reguły sumy i iloczynu`,
+            formula: `h′(x) = (3ˣ)′·(sin x − √x) + 3ˣ·(sin x − √x)′ + 5·(ln x)′`,
+            note: `Rozpisujemy iloczyn według schematu u′·v + u·v′, natomiast w drugim składniku stałą 5 przepisujemy przed pochodną.`
+          },
+          {
+            head: `Krok 3 · Obliczenie pochodnych cząstkowych`,
+            formula: `(3ˣ)′ = 3ˣ ln 3,   (sin x − √x)′ = cos x − 1/(2√x),   (ln x)′ = 1/x`,
+            note: `Każdy składnik różniczkujemy z tabeli pochodnych elementarnych, korzystając z reguły różnicy w nawiasie.`
+          },
+          {
+            head: `Krok 4 · Wynik końcowy i dziedzina pochodnej`,
+            formula: `h′(x) = 3ˣ ln 3 · (sin x − √x) + 3ˣ · (cos x − 1/(2√x)) + 5/x,   x > 0`,
+            note: `Ponieważ w h(x) występują √x oraz ln x, dziedziną funkcji jest (0, +∞) i dokładnie na (0, +∞) istnieje pochodna.`
+          }
+        ]
+      },
+      {
+        title: `f(x) = x² · cos x`,
+        steps: [
+          {
+            head: `Krok 1 · Podział na czynniki iloczynu`,
+            formula: `u(x) = x²,   v(x) = cos x`,
+            note: `Funkcja jest iloczynem funkcji potęgowej oraz trygonometrycznej określonych na całym ℝ.`
+          },
+          {
+            head: `Krok 2 · Szablon reguły iloczynu`,
+            formula: `f′(x) = u′(x)·v(x) + u(x)·v′(x) = (x²)′·cos x + x²·(cos x)′`,
+            note: `Pamiętamy: pochodna pierwszego razy drugi bez zmian plus pierwszy bez zmian razy pochodna drugiego.`
+          },
+          {
+            head: `Krok 3 · Pochodne czynników`,
+            formula: `(x²)′ = 2x,   (cos x)′ = −sin x`,
+            note: `Zwracamy uwagę na znak minus w pochodnej cosinusa.`
+          },
+          {
+            head: `Krok 4 · Zestawienie i uporządkowanie`,
+            formula: `f′(x) = 2x cos x − x² sin x,   x ∈ ℝ`,
+            note: `Pochodna istnieje dla każdego x rzeczywistego.`
+          }
+        ]
+      },
+      {
+        title: `f(x) = eˣ / (x² + 1)`,
+        steps: [
+          {
+            head: `Krok 1 · Rozpoznanie ilorazu i dziedziny`,
+            formula: `u(x) = eˣ (licznik),   v(x) = x² + 1 (mianownik ≠ 0)`,
+            note: `Ponieważ x² + 1 ≥ 1 > 0, mianownik nigdy się nie zeruje i dziedziną jest ℝ.`
+          },
+          {
+            head: `Krok 2 · Szablon reguły ilorazu`,
+            formula: `f′(x) = [ (eˣ)′·(x² + 1) − eˣ·(x² + 1)′ ] / (x² + 1)²`,
+            note: `W liczniku występuje odejmowanie, dlatego kolejność składników ma kluczowe znaczenie.`
+          },
+          {
+            head: `Krok 3 · Różniczkowanie licznika i mianownika`,
+            formula: `(eˣ)′ = eˣ,   (x² + 1)′ = 2x`,
+            note: `Pochodna stałej 1 wynosi 0.`
+          },
+          {
+            head: `Krok 4 · Wyłączenie wspólnego czynnika`,
+            formula: `f′(x) = eˣ(x² − 2x + 1) / (x² + 1)² = eˣ(x − 1)² / (x² + 1)²`,
+            note: `Zauważmy, że f′(x) ≥ 0 wszędzie na ℝ (zeruje się tylko w x = 1), więc funkcja rośnie na całym ℝ.`
+          }
+        ]
+      },
+      {
+        title: `f(x) = (x³ − 2x) · √x`,
+        steps: [
+          {
+            head: `Krok 1 · Ustalenie dziedziny i czynników`,
+            formula: `u(x) = x³ − 2x,   v(x) = √x = x^(1/2),   D_f = [0, +∞)`,
+            note: `Pierwiastek wymusza warunek x ≥ 0 dla samej funkcji.`
+          },
+          {
+            head: `Krok 2 · Zastosowanie wzoru na pochodną iloczynu`,
+            formula: `f′(x) = (x³ − 2x)′·√x + (x³ − 2x)·(√x)′`,
+            note: `Możemy też przed różniczkowaniem wymnożyć wyrazy do postaci x^(7/2) − 2x^(3/2); oba podejścia dają ten sam wynik.`
+          },
+          {
+            head: `Krok 3 · Pochodne składników`,
+            formula: `(x³ − 2x)′ = 3x² − 2,   (√x)′ = 1/(2√x)  (dla x > 0)`,
+            note: `Wzorzec 1/(2√x) wymaga x > 0.`
+          },
+          {
+            head: `Krok 4 · Sprowadzenie i wynik`,
+            formula: `f′(x) = (3x² − 2)√x + (x³ − 2x)/(2√x) = (7x² − 6)√x / 2,   x > 0`,
+            note: `Dziedzina pochodnej w postaci wzoru elementarnego to x > 0 (a w x = 0 istnieje tu pochodna prawostronna równa 0).`
+          }
+        ]
+      }
+    ];
+
+    var currentRulesExample = 0;
+    var currentRulesStep = 0;
+
+    function selectRulesExample() {
+      var sel = document.getElementById('rules-example');
+      if (!sel) return;
+      currentRulesExample = parseInt(sel.value, 10) || 0;
+      currentRulesStep = 0;
+      renderRulesLab();
+    }
+
+    function setRulesStep(stepIdx) {
+      currentRulesStep = Math.max(0, Math.min(3, stepIdx));
+      renderRulesLab();
+    }
+
+    function stepRules(delta) {
+      setRulesStep(currentRulesStep + delta);
+    }
+
+    function renderRulesLab() {
+      var ex = RULES_EXAMPLES[currentRulesExample];
+      var nav = document.getElementById('rules-step-nav');
+      var container = document.getElementById('rules-steps-container');
+      var prevBtn = document.getElementById('rules-prev-btn');
+      var nextBtn = document.getElementById('rules-next-btn');
+      if (!ex || !container) return;
+
+      if (nav) {
+        var pills = nav.querySelectorAll('.step-pill');
+        for (var i = 0; i < pills.length; i++) {
+          pills[i].classList.toggle('is-active', i === currentRulesStep);
+        }
+      }
+
+      var html = '';
+      for (var s = 0; s < ex.steps.length; s++) {
+        var st = ex.steps[s];
+        var cls = s === currentRulesStep ? 'step-item is-current' : (s < currentRulesStep ? 'step-item' : 'step-item is-muted');
+        html += `<div class="${cls}"><div class="step-item-head">${st.head}</div><div class="step-formula">${st.formula}</div><p class="step-note">${st.note}</p></div>`;
+      }
+      container.innerHTML = html;
+
+      if (prevBtn) prevBtn.disabled = currentRulesStep <= 0;
+      if (nextBtn) nextBtn.disabled = currentRulesStep >= ex.steps.length - 1;
+    }
+
+    function drawProductGeom() {
+      var canvas = document.getElementById('canvas-product-geom');
+      var hEl = document.getElementById('prod-h');
+      var hVal = document.getElementById('prod-h-val');
+      if (!canvas || !hEl) return;
+      var hRatio = parseFloat(hEl.value);
+      if (hVal) hVal.textContent = fmtNum(hRatio, 2);
+
+      var prep = prepareCanvas(canvas);
+      if (!prep) return;
+      var ctx = prep.ctx, w = prep.w, h = prep.h;
+      var C = getThemeColors();
+
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var pad = 28;
+      var baseW = (w - pad * 2) * 0.56;
+      var baseH = (h - pad * 2) * 0.56;
+      var du = (w - pad * 2) * 0.36 * hRatio;
+      var dv = (h - pad * 2) * 0.36 * hRatio;
+      var ox = pad;
+      var oy = h - pad - baseH;
+
+      /* u * v main rectangle */
+      ctx.fillStyle = 'rgba(124, 196, 232, 0.14)';
+      ctx.strokeStyle = C.sky;
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(ox, oy, baseW, baseH);
+      ctx.strokeRect(ox, oy, baseW, baseH);
+
+      /* v * du strip */
+      ctx.fillStyle = 'rgba(223, 170, 91, 0.22)';
+      ctx.strokeStyle = C.brass;
+      ctx.fillRect(ox + baseW, oy, du, baseH);
+      ctx.strokeRect(ox + baseW, oy, du, baseH);
+
+      /* u * dv strip */
+      ctx.fillStyle = 'rgba(82, 209, 156, 0.22)';
+      ctx.strokeStyle = C.mint;
+      ctx.fillRect(ox, oy - dv, baseW, dv);
+      ctx.strokeRect(ox, oy - dv, baseW, dv);
+
+      /* du * dv corner */
+      ctx.fillStyle = 'rgba(224, 122, 95, 0.35)';
+      ctx.strokeStyle = C.coral;
+      ctx.fillRect(ox + baseW, oy - dv, du, dv);
+      ctx.strokeRect(ox + baseW, oy - dv, du, dv);
+
+      ctx.font = '500 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = C.sky;
+      ctx.fillText('u · v', ox + baseW / 2 - 16, oy + baseH / 2 + 4);
+      if (du > 22) {
+        ctx.fillStyle = C.brass;
+        ctx.fillText('v·Δu', ox + baseW + 4, oy + baseH / 2 + 4);
+      }
+      if (dv > 16) {
+        ctx.fillStyle = C.mint;
+        ctx.fillText('u·Δv', ox + baseW / 2 - 16, oy - dv / 2 + 4);
+      }
+      if (du > 28 && dv > 16) {
+        ctx.fillStyle = C.coral;
+        ctx.fillText('ΔuΔv', ox + baseW + 2, oy - dv / 2 + 4);
+      }
+    }
+
+    /* ============== LAB 3: FUNKCJA ZŁOŻONA ============== */
+    var CHAIN_EXAMPLES = [
+      {
+        title: `y = arcsin(2x)`,
+        layers: [
+          { tag: `Warstwa zewnętrzna f(u)`, expr: `f(u) = arcsin(u)`, deriv: `f′(u) = 1 / √(1 − u²)`, color: `var(--data-1)` },
+          { tag: `Warstwa wewnętrzna g(x)`, expr: `u = g(x) = 2x`, deriv: `g′(x) = 2`, color: `var(--data-2)` }
+        ],
+        steps: [
+          { label: `Krok 1 · Warstwa zewnętrzna`, eq: `f′(g(x)) = 1 / √(1 − (2x)²) = 1 / √(1 − 4x²)`, note: `Różniczkujemy arcsin, pozostawiając argument 2x nietknięty wewnątrz pierwiastka.` },
+          { label: `Krok 2 · Pochodna wnętrza`, eq: `y′ = [ 1 / √(1 − 4x²) ] · (2x)′ = 2 / √(1 − 4x²)`, note: `Mnożymy przez pochodną wnętrza g′(x) = 2.` },
+          { label: `Krok 3 · Dziedzina pochodnej`, eq: `D_f = [−1/2, 1/2],   D_{f′} = (−1/2, 1/2)`, note: `Na końcach przedziału mianownik się zeruje, więc pochodna właściwa istnieje na przedziale otwartym (−1/2, 1/2).` }
+        ]
+      },
+      {
+        title: `y = 4x · (3x² + 5)⁵`,
+        layers: [
+          { tag: `Operacja główna (iloczyn)`, expr: `y = (4x) · w(x),   w(x) = (3x² + 5)⁵`, deriv: `y′ = 4·w(x) + 4x·w′(x)`, color: `var(--data-1)` },
+          { tag: `Warstwa zewnętrzna w(u)`, expr: `w(u) = u⁵`, deriv: `w′(u) = 5u⁴`, color: `var(--data-2)` },
+          { tag: `Warstwa wewnętrzna g(x)`, expr: `u = g(x) = 3x² + 5`, deriv: `g′(x) = 6x`, color: `var(--data-3)` }
+        ],
+        steps: [
+          { label: `Krok 1 · Reguła iloczynu`, eq: `y′ = (4x)′·(3x²+5)⁵ + 4x·[(3x²+5)⁵]′`, note: `Najpierw rozdzielamy iloczyn czynników 4x i (3x²+5)⁵.` },
+          { label: `Krok 2 · Zewnętrzna potęga (·)⁵`, eq: `[(3x²+5)⁵]′ = 5(3x²+5)⁴ · (3x²+5)′`, note: `Wykładnik 5 wychodzi przed nawias, a wnętrze 3x²+5 przepisujemy bez zmian.` },
+          { label: `Krok 3 · Pochodna wnętrza i uproszczenie`, eq: `y′ = 4(3x²+5)⁵ + 4x·5(3x²+5)⁴·6x = 4(3x²+5)⁴(33x² + 5)`, note: `Wyciągnięcie wspólnego czynnika 4(3x²+5)⁴ daje przejrzystą postać iloczynową.` }
+        ]
+      },
+      {
+        title: `y = e^(sin(x²))`,
+        layers: [
+          { tag: `Warstwa 1 (najbardziej zewnętrzna)`, expr: `f(u) = e^u`, deriv: `f′(u) = e^u`, color: `var(--data-1)` },
+          { tag: `Warstwa 2 (środkowa)`, expr: `u = g(v) = sin(v)`, deriv: `g′(v) = cos(v)`, color: `var(--data-2)` },
+          { tag: `Warstwa 3 (najgłębsze wnętrze)`, expr: `v = k(x) = x²`, deriv: `k′(x) = 2x`, color: `var(--data-3)` }
+        ],
+        steps: [
+          { label: `Krok 1 · Pochodna eksponenty`, eq: `y′ = e^(sin(x²)) · [sin(x²)]′`, note: `Pochodna funkcji e^u to e^u — przepisujemy funkcję i mnożymy przez pochodną wykładnika.` },
+          { label: `Krok 2 · Pochodna sinusa`, eq: `y′ = e^(sin(x²)) · cos(x²) · (x²)′`, note: `Pochodna sin(v) to cos(v), z zachowaniem wnętrza v = x².` },
+          { label: `Krok 3 · Najgłębsze wnętrze x²`, eq: `y′ = 2x · cos(x²) · e^(sin(x²)),   x ∈ ℝ`, note: `Potrójne złożenie tworzy iloczyn trzech pochodnych warstw.` }
+        ]
+      },
+      {
+        title: `y = ln(cos(3x) + 2)`,
+        layers: [
+          { tag: `Warstwa 1 (logarytm)`, expr: `f(u) = ln(u)`, deriv: `f′(u) = 1 / u`, color: `var(--data-1)` },
+          { tag: `Warstwa 2 (przesunięty cosinus)`, expr: `u = g(v) = cos(v) + 2`, deriv: `g′(v) = −sin(v)`, color: `var(--data-2)` },
+          { tag: `Warstwa 3 (argument liniowy)`, expr: `v = k(x) = 3x`, deriv: `k′(x) = 3`, color: `var(--data-3)` }
+        ],
+        steps: [
+          { label: `Krok 1 · Pochodna logarytmu`, eq: `y′ = [ 1 / (cos(3x) + 2) ] · [cos(3x) + 2]′`, note: `Ponieważ cos(3x) + 2 ≥ 1 > 0, argument logarytmu jest zawsze dodatni (D_f = ℝ).` },
+          { label: `Krok 2 · Pochodna wnętrza cos(3x) + 2`, eq: `y′ = [ 1 / (cos(3x) + 2) ] · (−sin(3x)) · (3x)′`, note: `Stała +2 znika przy różniczkowaniu, a cos(3x) wymaga jeszcze domnożenia przez pochodną 3x.` },
+          { label: `Krok 3 · Zestawienie wyniku`, eq: `y′ = −3 sin(3x) / (cos(3x) + 2),   x ∈ ℝ`, note: `Otrzymujemy gładką funkcję okresową określoną na całym ℝ.` }
+        ]
+      }
+    ];
+
+    var currentChainExample = 0;
+    var currentChainStep = 0;
+
+    function selectChainExample() {
+      var sel = document.getElementById('chain-example');
+      if (!sel) return;
+      currentChainExample = parseInt(sel.value, 10) || 0;
+      currentChainStep = 0;
+      renderChainLab();
+    }
+
+    function setChainStep(idx) {
+      var ex = CHAIN_EXAMPLES[currentChainExample];
+      if (!ex) return;
+      currentChainStep = Math.max(0, Math.min(ex.steps.length - 1, idx));
+      renderChainLab();
+    }
+
+    function stepChain(delta) {
+      setChainStep(currentChainStep + delta);
+    }
+
+    function renderChainLab() {
+      var ex = CHAIN_EXAMPLES[currentChainExample];
+      var nav = document.getElementById('chain-step-nav');
+      var layersBox = document.getElementById('chain-layers-box');
+      var resBox = document.getElementById('chain-result-box');
+      var prevBtn = document.getElementById('chain-prev-btn');
+      var nextBtn = document.getElementById('chain-next-btn');
+      if (!ex || !layersBox || !resBox) return;
+
+      if (nav) {
+        var navHtml = '';
+        for (var i = 0; i < ex.steps.length; i++) {
+          var activeCls = i === currentChainStep ? 'step-pill is-active' : 'step-pill';
+          navHtml += `<button type="button" class="${activeCls}" onclick="setChainStep(${i})">${ex.steps[i].label}</button>`;
+        }
+        nav.innerHTML = navHtml;
+      }
+
+      var layersHtml = '';
+      for (var l = 0; l < ex.layers.length; l++) {
+        var lay = ex.layers[l];
+        var isAct = l === Math.min(currentChainStep, ex.layers.length - 1);
+        layersHtml += `<div class="chain-layer ${isAct ? 'is-active' : ''}" style="border-left: 3px solid ${lay.color};">
+          <span class="layer-tag" style="color: ${lay.color};">${lay.tag}</span>
+          <div class="step-formula">${lay.expr}</div>
+          <div class="step-note">Pochodna warstwy: <span class="math-inline">${lay.deriv}</span></div>
+        </div>`;
+      }
+      layersBox.innerHTML = layersHtml;
+
+      var stepsHtml = '';
+      for (var s = 0; s < ex.steps.length; s++) {
+        var st = ex.steps[s];
+        var sCls = s === currentChainStep ? 'step-item is-current' : (s < currentChainStep ? 'step-item' : 'step-item is-muted');
+        stepsHtml += `<div class="${sCls}">
+          <div class="step-item-head">${st.label}</div>
+          <div class="step-formula">${st.eq}</div>
+          <p class="step-note">${st.note}</p>
+        </div>`;
+      }
+      resBox.innerHTML = stepsHtml;
+
+      if (prevBtn) prevBtn.disabled = currentChainStep <= 0;
+      if (nextBtn) nextBtn.disabled = currentChainStep >= ex.steps.length - 1;
+    }
+
+    /* ============== LAB 4: REGUŁA DE L'HOSPITALA ============== */
+    var LH_EXAMPLES = [
+      {
+        title: `lim(x→0⁺) arcsin(2x) / (x − √x)`,
+        xMin: 0.01, xMax: 0.45, yMin: -1.5, yMax: 0.6, limitVal: 0, limitX: 0,
+        status: `Zarówno licznik arcsin(2x), jak i mianownik (x − √x) dążą do 0 przy x → 0⁺. Mamy symbol 0/0 — reguła de l’Hospitala daje L = 0. (Uwaga: dla mianownika 1 − √x symbol wynosiłby 0/1 = 0 i reguła nie byłaby dopuszczalna!)`,
+        steps: [
+          {
+            head: `Krok 1 · Weryfikacja symbolu nieoznaczonego 0/0`,
+            formula: `x → 0⁺:   arcsin(2x) → 0,   x − √x → 0   [symbol 0/0]`,
+            note: `W sąsiedztwie prawostronnym zera obie funkcje są różniczkowalne, a pochodna mianownika nie zeruje się blisko zera.`
+          },
+          {
+            head: `Krok 2 · Pochodne licznika i mianownika oraz uproszczenie`,
+            formula: `lim(x→0⁺) [ 2 / √(1 − 4x²) ] / [ 1 − 1/(2√x) ] = lim(x→0⁺) 4√x / [ √(1 − 4x²) · (2√x − 1) ]`,
+            note: `Złożenie arcsin(2x) różniczkujemy z reguły łańcuchowej, a ułamek piętrowy sprowadzamy do jednej kreski ułamkowej.`
+          },
+          {
+            head: `Krok 3 · Obliczenie granicy po uproszczeniu`,
+            formula: `4√0 / [ √(1 − 0) · (2√0 − 1) ] = 0 / (1 · (−1)) = 0`,
+            note: `Symbol nieoznaczony zniknął — zarówno iloraz wyjściowy, jak i iloraz pochodnych zbiegają do L = 0.`
+          }
+        ],
+        fOrigPlot: function(x) { return (x > 0 && x < 0.48) ? Math.asin(2 * x) / (x - Math.sqrt(x)) : NaN; },
+        fDerivPlot: function(x) { return (x > 0 && x < 0.48) ? (4 * Math.sqrt(x)) / (Math.sqrt(1 - 4 * x * x) * (2 * Math.sqrt(x) - 1)) : NaN; },
+        yMinPlot: -1.5, yMaxPlot: 0.6
+      },
+      {
+        title: `lim(x→−∞) x² · eˣ`,
+        xMin: -6.0, xMax: -0.2, yMin: -0.2, yMax: 0.8, limitVal: 0, limitX: -6.0,
+        status: `Symbol ∞ · 0 przekształcamy w iloraz x² / e^(−x) typu ∞/∞ i dwukrotnie stosujemy regułę de l’Hospitala.`,
+        steps: [
+          {
+            head: `Krok 1 · Rozpoznanie symbolu i zamiana na iloraz`,
+            formula: `x² · eˣ = x² / (1 / eˣ) = x² / e^(−x)   [symbol ∞ / ∞ przy x → −∞]`,
+            note: `Wyrażenie x² → +∞, zaś eˣ → 0⁺. Przenosimy eˣ do mianownika jako e^(−x), uzyskując symbol ∞/∞.`
+          },
+          {
+            head: `Krok 2 · Pierwsze zastosowanie reguły de l’Hospitala`,
+            formula: `lim(x→−∞) (x²)′ / (e^(−x))′ = lim(x→−∞) 2x / (−e^(−x))   [symbol −∞ / −∞]`,
+            note: `Nadal otrzymujemy symbol nieoznaczony, więc stosujemy regułę ponownie.`
+          },
+          {
+            head: `Krok 3 · Drugie zastosowanie reguły i wynik`,
+            formula: `lim(x→−∞) (2x)′ / (−e^(−x))′ = lim(x→−∞) 2 / e^(−x) = lim(x→−∞) 2eˣ = 0`,
+            note: `Eksponenta eˣ dąży do zera szybciej niż rośnie dowolna potęga x², więc cała granica wynosi 0.`
+          }
+        ],
+        fOrigPlot: function(x) { return x * x * Math.exp(x); },
+        fDerivPlot: function(x) { return 2 * Math.exp(x); },
+        yMinPlot: -0.2, yMaxPlot: 0.8
+      },
+      {
+        title: `lim(x→0) (1/x − 1/(eˣ − 1))`,
+        xMin: -1.5, xMax: 1.5, yMin: -0.2, yMax: 1.2, limitVal: 0.5, limitX: 0,
+        status: `Symbol ∞ − ∞ po sprowadzeniu do wspólnego mianownika daje 0/0. Dwukrotna reguła de l’Hospitala prowadzi do granicy L = 1/2.`,
+        steps: [
+          {
+            head: `Krok 1 · Wspólny mianownik (z ∞ − ∞ do 0/0)`,
+            formula: `1/x − 1/(eˣ − 1) = (eˣ − 1 − x) / [ x(eˣ − 1) ]   [symbol 0/0 przy x → 0]`,
+            note: `Bez sprowadzenia do jednego ułamka nie możemy stosować reguły de l’Hospitala.`
+          },
+          {
+            head: `Krok 2 · Pierwsze różniczkowanie licznika i mianownika`,
+            formula: `lim(x→0) (eˣ − 1) / (eˣ − 1 + x eˣ)   [nadal symbol 0/0]`,
+            note: `Mianownik różniczkujemy z reguły iloczynu: (x)′(eˣ−1) + x(eˣ−1)′ = eˣ − 1 + x eˣ.`
+          },
+          {
+            head: `Krok 3 · Drugie różniczkowanie i wynik`,
+            formula: `lim(x→0) eˣ / (2eˣ + x eˣ) = 1 / (2 + 0) = 1/2`,
+            note: `Po podstawieniu x = 0 symbol nieoznaczony znika; granica wynosi 1/2.`
+          }
+        ],
+        fOrigPlot: function(x) { return Math.abs(x) < 1e-4 ? 0.5 : (1 / x - 1 / (Math.exp(x) - 1)); },
+        fDerivPlot: function(x) { return Math.exp(x) / (2 * Math.exp(x) + x * Math.exp(x)); },
+        yMinPlot: 0.0, yMaxPlot: 1.0
+      },
+      {
+        title: `lim(x→0⁺) xˣ`,
+        xMin: 0.01, xMax: 1.6, yMin: 0.4, yMax: 1.6, limitVal: 1, limitX: 0,
+        status: `Symbol 0⁰ zamieniamy przez logarytm: xˣ = e^(x ln x). Ponieważ x ln x → 0, granica wynosi e⁰ = 1.`,
+        steps: [
+          {
+            head: `Krok 1 · Przejście przez eksponentę i logarytm`,
+            formula: `xˣ = e^(x ln x)   ⇒   badamy najpierw lim(x→0⁺) x ln x   [symbol 0 · (−∞)]`,
+            note: `Dzięki ciągłości funkcji wykładniczej e^u możemy wejść z granicą do wykładnika.`
+          },
+          {
+            head: `Krok 2 · Zamiana na ułamek i reguła de l’Hospitala`,
+            formula: `lim(x→0⁺) (ln x) / (1/x) = lim(x→0⁺) (1/x) / (−1/x²) = lim(x→0⁺) (−x) = 0`,
+            note: `Wykładnik x ln x dąży do 0 przy x → 0⁺.`
+          },
+          {
+            head: `Krok 3 · Powrót do podstawy e`,
+            formula: `lim(x→0⁺) xˣ = e⁰ = 1`,
+            note: `Na wykresie widać, jak obie krzywe zbliżają się do wartości 1 przy x → 0⁺.`
+          }
+        ],
+        fOrigPlot: function(x) { return x > 0 ? Math.pow(x, x) : NaN; },
+        fDerivPlot: function(x) { return x > 0 ? Math.exp(-x) : NaN; },
+        yMinPlot: 0.3, yMaxPlot: 1.5
+      }
+    ];
+
+    var currentLhExample = 0;
+    var currentLhStep = 0;
+
+    function selectLhExample() {
+      var sel = document.getElementById('lh-example');
+      if (!sel) return;
+      currentLhExample = parseInt(sel.value, 10) || 0;
+      currentLhStep = 0;
+      renderLhLab();
+    }
+
+    function setLhStep(idx) {
+      var ex = LH_EXAMPLES[currentLhExample];
+      if (!ex) return;
+      currentLhStep = Math.max(0, Math.min(ex.steps.length - 1, idx));
+      renderLhLab();
+    }
+
+    function stepLh(delta) {
+      setLhStep(currentLhStep + delta);
+    }
+
+    function renderLhLab() {
+      var ex = LH_EXAMPLES[currentLhExample];
+      var nav = document.getElementById('lh-step-nav');
+      var container = document.getElementById('lh-steps-container');
+      var statusEl = document.getElementById('lh-status-note');
+      var prevBtn = document.getElementById('lh-prev-btn');
+      var nextBtn = document.getElementById('lh-next-btn');
+      var canvas = document.getElementById('canvas-lh');
+      if (!ex || !container) return;
+
+      if (nav) {
+        var navHtml = '';
+        for (var i = 0; i < ex.steps.length; i++) {
+          navHtml += `<button type="button" class="step-pill ${i === currentLhStep ? 'is-active' : ''}" onclick="setLhStep(${i})">Krok ${i + 1}</button>`;
+        }
+        nav.innerHTML = navHtml;
+      }
+
+      var html = '';
+      for (var s = 0; s < ex.steps.length; s++) {
+        var st = ex.steps[s];
+        var cls = s === currentLhStep ? 'step-item is-current' : (s < currentLhStep ? 'step-item' : 'step-item is-muted');
+        html += `<div class="${cls}"><div class="step-item-head">${st.head}</div><div class="step-formula">${st.formula}</div><p class="step-note">${st.note}</p></div>`;
+      }
+      container.innerHTML = html;
+      if (statusEl) statusEl.textContent = ex.status;
+      if (prevBtn) prevBtn.disabled = currentLhStep <= 0;
+      if (nextBtn) nextBtn.disabled = currentLhStep >= ex.steps.length - 1;
+
+      if (!canvas) return;
+      var prep = prepareCanvas(canvas);
+      if (!prep) return;
+      var ctx = prep.ctx, w = prep.w, h = prep.h;
+      var C = getThemeColors();
+      var g = drawAxesAndGrid(ctx, w, h, ex.xMin, ex.xMax, ex.yMinPlot, ex.yMaxPlot, C);
+
+      /* Limit horizontal line */
+      ctx.strokeStyle = C.mint;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(0, g.mapY(ex.limitVal));
+      ctx.lineTo(w, g.mapY(ex.limitVal));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* Original ratio */
+      ctx.strokeStyle = C.sky;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      var started = false;
+      for (var k = 0; k <= 220; k++) {
+        var xx = ex.xMin + (k / 220) * (ex.xMax - ex.xMin);
+        var yy = ex.fOrigPlot(xx);
+        if (!isFinite(yy) || yy < ex.yMinPlot - 5 || yy > ex.yMaxPlot + 5) { started = false; continue; }
+        var px = g.mapX(xx), py = g.mapY(yy);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      /* Derivative ratio (shown from step 1+) */
+      if (currentLhStep >= 1) {
+        ctx.strokeStyle = C.brass;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        started = false;
+        for (var k2 = 0; k2 <= 220; k2++) {
+          var xx2 = ex.xMin + (k2 / 220) * (ex.xMax - ex.xMin);
+          var yy2 = ex.fDerivPlot(xx2);
+          if (!isFinite(yy2) || yy2 < ex.yMinPlot - 5 || yy2 > ex.yMaxPlot + 5) { started = false; continue; }
+          var px2 = g.mapX(xx2), py2 = g.mapY(yy2);
+          if (!started) { ctx.moveTo(px2, py2); started = true; } else ctx.lineTo(px2, py2);
+        }
+        ctx.stroke();
+      }
+
+      /* Limit dot */
+      ctx.fillStyle = C.mint;
+      ctx.beginPath();
+      ctx.arc(g.mapX(ex.limitX), g.mapY(ex.limitVal), 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = C.mint;
+      ctx.fillText(`L = ${fmtNum(ex.limitVal, 2)}`, Math.min(w - 65, g.mapX(ex.limitX) + 8), Math.max(16, g.mapY(ex.limitVal) - 8));
+    }
+
+    /* ============== LAB 5: RÓŻNICZKA FUNKCJI ============== */
+    var DIFF_PRESETS = {
+      sqrt10: {
+        name: '√10', x0: 9, defaultDx: 1.0, minDx: -3.0, maxDx: 3.0,
+        xMin: 5.5, xMax: 12.5, yMin: 2.2, yMax: 3.7,
+        f: function(x) { return Math.sqrt(x); },
+        df: function(x) { return 0.5 / Math.sqrt(x); },
+        formulaText: function(dx, f0, df0, approx) {
+          return `√(9 + ${fmtNum(dx, 2)}) ≈ 3 + (1/6)·${fmtNum(dx, 2)} = ${fmtNum(approx, 5)}`;
+        }
+      },
+      cbrt28: {
+        name: '³√28', x0: 27, defaultDx: 1.0, minDx: -5.0, maxDx: 5.0,
+        xMin: 21, xMax: 33, yMin: 2.7, yMax: 3.3,
+        f: function(x) { return Math.cbrt(x); },
+        df: function(x) { return 1 / (3 * Math.pow(x, 2 / 3)); },
+        formulaText: function(dx, f0, df0, approx) {
+          return `³√(27 + ${fmtNum(dx, 2)}) ≈ 3 + (1/27)·${fmtNum(dx, 2)} = ${fmtNum(approx, 5)}`;
+        }
+      },
+      sin015: {
+        name: 'sin(0,15)', x0: 0, defaultDx: 0.15, minDx: -1.1, maxDx: 1.1,
+        xMin: -1.3, xMax: 1.3, yMin: -1.1, yMax: 1.1,
+        f: function(x) { return Math.sin(x); },
+        df: function(x) { return Math.cos(x); },
+        formulaText: function(dx, f0, df0, approx) {
+          return `sin(0 + ${fmtNum(dx, 2)}) ≈ 0 + 1·${fmtNum(dx, 2)} = ${fmtNum(approx, 5)}`;
+        }
+      },
+      exp02: {
+        name: 'e^(0,2)', x0: 0, defaultDx: 0.2, minDx: -0.9, maxDx: 0.9,
+        xMin: -1.1, xMax: 1.1, yMin: 0.2, yMax: 2.6,
+        f: function(x) { return Math.exp(x); },
+        df: function(x) { return Math.exp(x); },
+        formulaText: function(dx, f0, df0, approx) {
+          return `e^(0 + ${fmtNum(dx, 2)}) ≈ 1 + 1·${fmtNum(dx, 2)} = ${fmtNum(approx, 5)}`;
+        }
+      }
+    };
+
+    function selectDiffPreset() {
+      var sel = document.getElementById('diff-preset');
+      var dxEl = document.getElementById('diff-dx');
+      if (!sel || !dxEl) return;
+      var p = DIFF_PRESETS[sel.value] || DIFF_PRESETS.sqrt10;
+      dxEl.min = String(p.minDx);
+      dxEl.max = String(p.maxDx);
+      dxEl.value = String(p.defaultDx);
+      updateDiffLab();
+    }
+
+    function updateDiffLab() {
+      var sel = document.getElementById('diff-preset');
+      var dxEl = document.getElementById('diff-dx');
+      var canvas = document.getElementById('canvas-diff');
+      if (!sel || !dxEl || !canvas) return;
+      var p = DIFF_PRESETS[sel.value] || DIFF_PRESETS.sqrt10;
+      var dx = parseFloat(dxEl.value);
+      var dxValEl = document.getElementById('diff-dx-val');
+      if (dxValEl) dxValEl.textContent = fmtNum(dx, 2);
+
+      var f0 = p.f(p.x0);
+      var df0 = p.df(p.x0);
+      var exact = p.f(p.x0 + dx);
+      var dfVal = df0 * dx;
+      var approx = f0 + dfVal;
+      var err = Math.abs(exact - approx);
+
+      var exEl = document.getElementById('diff-exact');
+      var apEl = document.getElementById('diff-approx');
+      var errEl = document.getElementById('diff-err');
+      var fLine = document.getElementById('diff-formula-line');
+      var noteEl = document.getElementById('diff-note');
+
+      if (exEl) exEl.textContent = fmtNum(exact, 5);
+      if (apEl) apEl.textContent = fmtNum(approx, 5);
+      if (errEl) errEl.textContent = fmtNum(err, 5);
+      if (fLine) fLine.textContent = p.formulaText(dx, f0, df0, approx);
+      if (noteEl) noteEl.textContent = `Różniczka df = ${fmtNum(dfVal, 5)}, rzeczywisty przyrost Δy = ${fmtNum(exact - f0, 5)}. Zmniejszając Δx o połowę, błąd maleje około czterokrotnie.`;
+
+      var prep = prepareCanvas(canvas);
+      if (!prep) return;
+      var ctx = prep.ctx, w = prep.w, h = prep.h;
+      var C = getThemeColors();
+      var g = drawAxesAndGrid(ctx, w, h, p.xMin, p.xMax, p.yMin, p.yMax, C);
+
+      /* Curve */
+      ctx.strokeStyle = C.sky;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (var i = 0; i <= 200; i++) {
+        var xx = p.xMin + (i / 200) * (p.xMax - p.xMin);
+        var yy = p.f(xx);
+        var px = g.mapX(xx), py = g.mapY(yy);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      /* Tangent line */
+      ctx.strokeStyle = C.brass;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(g.mapX(p.xMin), g.mapY(f0 + df0 * (p.xMin - p.x0)));
+      ctx.lineTo(g.mapX(p.xMax), g.mapY(f0 + df0 * (p.xMax - p.x0)));
+      ctx.stroke();
+
+      /* Reference baseline y = f(x0) */
+      var px0 = g.mapX(p.x0), py0 = g.mapY(f0);
+      var px1 = g.mapX(p.x0 + dx), pyExact = g.mapY(exact), pyApprox = g.mapY(approx);
+
+      ctx.strokeStyle = C.muted;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(px0, py0);
+      ctx.lineTo(px1, py0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* Vertical df (brass) slightly offset left, Δy (mint) slightly offset right */
+      ctx.strokeStyle = C.brass;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(px1 - 3, py0);
+      ctx.lineTo(px1 - 3, pyApprox);
+      ctx.stroke();
+
+      ctx.strokeStyle = C.mint;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(px1 + 3, py0);
+      ctx.lineTo(px1 + 3, pyExact);
+      ctx.stroke();
+
+      /* Error segment between exact and approx */
+      ctx.strokeStyle = C.coral;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(px1, pyApprox);
+      ctx.lineTo(px1, pyExact);
+      ctx.stroke();
+
+      ctx.fillStyle = C.onSurface;
+      ctx.beginPath();
+      ctx.arc(px0, py0, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = C.mint;
+      ctx.beginPath();
+      ctx.arc(px1, pyExact, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = C.brass;
+      ctx.beginPath();
+      ctx.arc(px1, pyApprox, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* ============== LAB 6: WZÓR TAYLORA I MACLAURINA ============== */
+    var TAYLOR_FNS = {
+      sin: {
+        x0: 0, xMin: -4.2, xMax: 4.2, yMin: -2.2, yMax: 2.2,
+        f: function(x) { return Math.sin(x); },
+        coeffs: [0, 1, 0, -1/6, 0, 1/120, 0],
+        terms: [`0`, `x`, `0`, `− x³/3!`, `0`, `+ x⁵/5!`, `0`],
+        note: `Dla sin(x) występują wyłącznie nieparzyste potęgi ze znakami naprzemiennymi.`
+      },
+      exp: {
+        x0: 0, xMin: -3.0, xMax: 2.6, yMin: -0.5, yMax: 6.5,
+        f: function(x) { return Math.exp(x); },
+        coeffs: [1, 1, 1/2, 1/6, 1/24, 1/120, 1/720],
+        terms: [`1`, `+ x`, `+ x²/2!`, `+ x³/3!`, `+ x⁴/4!`, `+ x⁵/5!`, `+ x⁶/6!`],
+        note: `Wszystkie pochodne eˣ w x₀ = 0 wynoszą 1. Zwróć uwagę na wysoką dokładność dla x = −1 (szacowanie 1/e).`
+      },
+      cos: {
+        x0: 0, xMin: -4.2, xMax: 4.2, yMin: -2.2, yMax: 2.2,
+        f: function(x) { return Math.cos(x); },
+        coeffs: [1, 0, -1/2, 0, 1/24, 0, -1/720],
+        terms: [`1`, `0`, `− x²/2!`, `0`, `+ x⁴/4!`, `0`, `− x⁶/6!`],
+        note: `Dla cos(x) występują wyłącznie parzyste potęgi, co odpowiada parzystości funkcji.`
+      },
+      ln1p: {
+        x0: 0, xMin: -0.95, xMax: 2.0, yMin: -2.4, yMax: 1.5,
+        f: function(x) { return x > -1 ? Math.log(1 + x) : NaN; },
+        coeffs: [0, 1, -1/2, 1/3, -1/4, 1/5, -1/6],
+        terms: [`0`, `+ x`, `− x²/2`, `+ x³/3`, `− x⁴/4`, `+ x⁵/5`, `− x⁶/6`],
+        note: `Szereg Maclaurina dla ln(1+x) przybliża funkcję wyłącznie dla x ∈ (−1, 1]; poza x = 1 rozbiega się mimo wzrostu n.`
+      },
+      poly: {
+        x0: -1, xMin: -3.0, xMax: 1.5, yMin: -2.0, yMax: 16.0,
+        f: function(x) { return x * x * x + 3 * x * x - 2 * x + 4; },
+        coeffs: [8, -5, 0, 1, 0, 0, 0],
+        terms: [`8`, `− 5(x+1)`, `0`, `+ (x+1)³`, `0`, `0`, `0`],
+        note: `Rozwinięcie wielomianu 3. stopnia w x₀ = −1 daje T₃(x) = 8 − 5(x+1) + (x+1)³, co pokrywa się z f(x) dokładnie (R₃ ≡ 0)!`
+      }
+    };
+
+    function evalTaylor(spec, n, x) {
+      var dx = x - spec.x0;
+      var sum = 0;
+      var pow = 1;
+      for (var k = 0; k <= n; k++) {
+        sum += spec.coeffs[k] * pow;
+        pow *= dx;
+      }
+      return sum;
+    }
+
+    function selectTaylorFn() {
+      var sel = document.getElementById('taylor-fn');
+      var xEl = document.getElementById('taylor-x');
+      if (!sel || !xEl) return;
+      var spec = TAYLOR_FNS[sel.value] || TAYLOR_FNS.sin;
+      xEl.min = String(Math.max(spec.xMin + 0.1, -2.5));
+      xEl.max = String(Math.min(spec.xMax - 0.1, 2.5));
+      if (sel.value === 'ln1p') xEl.value = '0.7';
+      else if (sel.value === 'poly') xEl.value = '0.5';
+      else if (sel.value === 'exp') xEl.value = '-1.0';
+      else xEl.value = '1.2';
+      updateTaylorLab();
+    }
+
+    function updateTaylorLab() {
+      var sel = document.getElementById('taylor-fn');
+      var nEl = document.getElementById('taylor-n');
+      var xEl = document.getElementById('taylor-x');
+      var canvas = document.getElementById('canvas-taylor');
+      if (!sel || !nEl || !xEl || !canvas) return;
+
+      var spec = TAYLOR_FNS[sel.value] || TAYLOR_FNS.sin;
+      var n = parseInt(nEl.value, 10) || 0;
+      var xTest = parseFloat(xEl.value);
+
+      var nVal = document.getElementById('taylor-n-val');
+      var xVal = document.getElementById('taylor-x-val');
+      if (nVal) nVal.textContent = `n = ${n}`;
+      if (xVal) xVal.textContent = fmtNum(xTest, 2);
+
+      var fx = spec.f(xTest);
+      var tn = evalTaylor(spec, n, xTest);
+      var rn = Math.abs(fx - tn);
+
+      var fxEl = document.getElementById('taylor-fx');
+      var tnEl = document.getElementById('taylor-tn');
+      var rnEl = document.getElementById('taylor-rn');
+      var polyEl = document.getElementById('taylor-poly-str');
+      var noteEl = document.getElementById('taylor-note');
+
+      if (fxEl) fxEl.textContent = fmtNum(fx, 5);
+      if (tnEl) tnEl.textContent = fmtNum(tn, 5);
+      if (rnEl) rnEl.textContent = fmtNum(rn, 5);
+      if (noteEl) noteEl.textContent = spec.note;
+
+      if (polyEl) {
+        var parts = [];
+        for (var k = 0; k <= n; k++) {
+          if (spec.terms[k] !== '0') parts.push(spec.terms[k]);
+        }
+        var expr = parts.length ? parts.join(' ').replace(/^\+\s*/, '') : '0';
+        polyEl.textContent = `T_${n}(x) = ${expr}`;
+      }
+
+      var prep = prepareCanvas(canvas);
+      if (!prep) return;
+      var ctx = prep.ctx, w = prep.w, h = prep.h;
+      var C = getThemeColors();
+      var g = drawAxesAndGrid(ctx, w, h, spec.xMin, spec.xMax, spec.yMin, spec.yMax, C);
+
+      /* True f(x) */
+      ctx.strokeStyle = C.sky;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      var started = false;
+      for (var i = 0; i <= 240; i++) {
+        var xx = spec.xMin + (i / 240) * (spec.xMax - spec.xMin);
+        var yy = spec.f(xx);
+        if (!isFinite(yy)) { started = false; continue; }
+        var px = g.mapX(xx), py = g.mapY(yy);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      /* Taylor polynomial T_n(x) */
+      ctx.strokeStyle = C.brass;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (var j = 0; j <= 240; j++) {
+        var xx2 = spec.xMin + (j / 240) * (spec.xMax - spec.xMin);
+        var yy2 = evalTaylor(spec, n, xx2);
+        var px2 = g.mapX(xx2), py2 = g.mapY(yy2);
+        if (j === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+      }
+      ctx.stroke();
+
+      /* Center x0 */
+      ctx.fillStyle = C.onSurface;
+      ctx.beginPath();
+      ctx.arc(g.mapX(spec.x0), g.mapY(spec.f(spec.x0)), 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* Test x remainder segment */
+      if (isFinite(fx)) {
+        var tx = g.mapX(xTest);
+        ctx.strokeStyle = C.coral;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(tx, g.mapY(fx));
+        ctx.lineTo(tx, g.mapY(tn));
+        ctx.stroke();
+
+        ctx.fillStyle = C.sky;
+        ctx.beginPath();
+        ctx.arc(tx, g.mapY(fx), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = C.brass;
+        ctx.beginPath();
+        ctx.arc(tx, g.mapY(tn), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    /* ============== LAB 7: MONOTONICZNOŚĆ I EKSTREMA ============== */
+    var EXT_FNS = {
+      xlnx: {
+        xMin: 0.15, xMax: 4.0, yMinF: 0.5, yMaxF: 3.2, yMinD: -2.0, yMaxD: 1.5,
+        minProbe: 0.25, maxProbe: 3.8, defaultProbe: 1.0,
+        f: function(x) { return x > 0 ? x - Math.log(x) : NaN; },
+        df: function(x) { return x > 0 ? 1 - 1 / x : NaN; },
+        ddf: function(x) { return x > 0 ? 1 / (x * x) : NaN; },
+        crit: [{ x: 1, type: 'min', label: 'min (x=1)' }],
+        steps: [
+          { h: `Krok 1 · Dziedzina i pierwsza pochodna`, b: `D_f = (0, +∞),  f′(x) = 1 − 1/x = (x − 1)/x` },
+          { h: `Krok 2 · Punkty krytyczne`, b: `f′(x) = 0 ⇔ x = 1 (jedyny punkt stacjonarny w D_f)` },
+          { h: `Krok 3 · Znak f′(x) i monotoniczność`, b: `Dla x ∈ (0, 1): f′ < 0 (maleje); dla x ∈ (1, +∞): f′ > 0 (rośnie).` },
+          { h: `Krok 4 · Ekstrema`, b: `Zmiana znaku z − na + w x = 1 ⇒ minimum właściwe f(1) = 1.` }
+        ]
+      },
+      cubic: {
+        xMin: -2.4, xMax: 2.4, yMinF: -3.5, yMaxF: 3.5, yMinD: -4.0, yMaxD: 8.0,
+        minProbe: -2.2, maxProbe: 2.2, defaultProbe: 1.0,
+        f: function(x) { return x * x * x - 3 * x; },
+        df: function(x) { return 3 * x * x - 3; },
+        ddf: function(x) { return 6 * x; },
+        crit: [{ x: -1, type: 'max', label: 'max (−1)' }, { x: 1, type: 'min', label: 'min (1)' }],
+        steps: [
+          { h: `Krok 1 · Dziedzina i pochodna`, b: `D_f = ℝ,  f′(x) = 3(x − 1)(x + 1)` },
+          { h: `Krok 2 · Punkty stacjonarne`, b: `f′(x) = 0 ⇔ x = −1 lub x = 1` },
+          { h: `Krok 3 · Monotoniczność`, b: `Rośnie na (−∞, −1) oraz (1, +∞); maleje na (−1, 1).` },
+          { h: `Krok 4 · Ekstrema lokalne`, b: `Maksimum f(−1) = 2 (f″(−1) = −6 < 0); minimum f(1) = −2 (f″(1) = 6 > 0).` }
+        ]
+      },
+      fermat: {
+        xMin: -1.8, xMax: 1.8, yMinF: -4.0, yMaxF: 4.0, yMinD: -1.0, yMaxD: 6.0,
+        minProbe: -1.5, maxProbe: 1.5, defaultProbe: 0.0,
+        f: function(x) { return x * x * x; },
+        df: function(x) { return 3 * x * x; },
+        ddf: function(x) { return 6 * x; },
+        crit: [{ x: 0, type: 'inflect', label: 'f′(0)=0 (brak ekstremum)' }],
+        steps: [
+          { h: `Krok 1 · Dziedzina i pochodna`, b: `D_f = ℝ,  f′(x) = 3x² ≥ 0` },
+          { h: `Krok 2 · Punkt stacjonarny`, b: `f′(0) = 0 (warunek konieczny Fermata spełniony w x = 0)` },
+          { h: `Krok 3 · Brak zmiany znaku f′`, b: `Po obu stronach zera f′(x) > 0, więc funkcja jest ściśle rosnąca na całym ℝ.` },
+          { h: `Krok 4 · Wniosek`, b: `Brak ekstremów lokalnych — x = 0 jest punktem przegięcia z poziomą styczną.` }
+        ]
+      },
+      quartic: {
+        xMin: -1.2, xMax: 4.2, yMinF: -30.0, yMaxF: 8.0, yMinD: -36.0, yMaxD: 40.0,
+        minProbe: -1.0, maxProbe: 4.0, defaultProbe: 3.0,
+        f: function(x) { return Math.pow(x, 4) - 4 * Math.pow(x, 3); },
+        df: function(x) { return 4 * x * x * (x - 3); },
+        ddf: function(x) { return 12 * x * (x - 2); },
+        crit: [{ x: 0, type: 'inflect', label: 'x=0 (n=3 nieparzyste)' }, { x: 3, type: 'min', label: 'min (x=3)' }],
+        steps: [
+          { h: `Krok 1 · Pochodne kolejnych rzędów`, b: `f′(x) = 4x²(x − 3),  f″(x) = 12x(x − 2),  f‴(x) = 24x − 24` },
+          { h: `Krok 2 · Punkty stacjonarne`, b: `x = 0 oraz x = 3` },
+          { h: `Krok 3 · Analiza w x = 0 (n nieparzyste)`, b: `f′(0) = f″(0) = 0, lecz f‴(0) = −24 ≠ 0 (3 jest nieparzyste ⇒ brak ekstremum!).` },
+          { h: `Krok 4 · Analiza w x = 3 (n = 2 parzyste)`, b: `f′(3) = 0 oraz f″(3) = 36 > 0 ⇒ minimum właściwe f(3) = −27.` }
+        ]
+      }
+    };
+
+    function selectExtFn() {
+      var sel = document.getElementById('ext-fn');
+      var xEl = document.getElementById('ext-x');
+      if (!sel || !xEl) return;
+      var spec = EXT_FNS[sel.value] || EXT_FNS.xlnx;
+      xEl.min = String(spec.minProbe);
+      xEl.max = String(spec.maxProbe);
+      xEl.value = String(spec.defaultProbe);
+      updateExtLab();
+    }
+
+    function updateExtLab() {
+      var sel = document.getElementById('ext-fn');
+      var xEl = document.getElementById('ext-x');
+      var cF = document.getElementById('canvas-ext-f');
+      var cDF = document.getElementById('canvas-ext-df');
+      if (!sel || !xEl || !cF || !cDF) return;
+
+      var spec = EXT_FNS[sel.value] || EXT_FNS.xlnx;
+      var xProbe = parseFloat(xEl.value);
+
+      var xValEl = document.getElementById('ext-x-val');
+      if (xValEl) xValEl.textContent = fmtNum(xProbe, 2);
+
+      var fx = spec.f(xProbe);
+      var dfx = spec.df(xProbe);
+      var ddfx = spec.ddf(xProbe);
+
+      var fxEl = document.getElementById('ext-fx');
+      var dfxEl = document.getElementById('ext-dfx');
+      var ddfxEl = document.getElementById('ext-ddfx');
+      var diagEl = document.getElementById('ext-diag');
+      var sumEl = document.getElementById('ext-summary-steps');
+
+      if (fxEl) fxEl.textContent = fmtNum(fx, 3);
+      if (dfxEl) dfxEl.textContent = fmtNum(dfx, 3);
+      if (ddfxEl) ddfxEl.textContent = fmtNum(ddfx, 3);
+
+      if (diagEl) {
+        if (Math.abs(dfx) < 0.08) {
+          diagEl.textContent = `W okolicy x ≈ ${fmtNum(xProbe, 2)} pochodna jest bliska zeru (punkt stacjonarny). Sprawdź znak f′ po obu stronach tego punktu lub znak f″(x).`;
+        } else if (dfx > 0) {
+          diagEl.textContent = `f′(${fmtNum(xProbe, 2)}) = ${fmtNum(dfx, 2)} > 0 — na tym odcinku krzywa f(x) rośnie (styczna skierowana w górę).`;
+        } else {
+          diagEl.textContent = `f′(${fmtNum(xProbe, 2)}) = ${fmtNum(dfx, 2)} < 0 — na tym odcinku krzywa f(x) maleje (styczna skierowana w dół).`;
+        }
+      }
+
+      if (sumEl) {
+        var sHtml = '';
+        for (var i = 0; i < spec.steps.length; i++) {
+          sHtml += `<div class="step-item"><div class="step-item-head">${spec.steps[i].h}</div><p class="step-note">${spec.steps[i].b}</p></div>`;
+        }
+        sumEl.innerHTML = sHtml;
+      }
+
+      var C = getThemeColors();
+
+      /* Top plot: f(x) colored by sign of f'(x) */
+      var p1 = prepareCanvas(cF);
+      if (p1) {
+        var g1 = drawAxesAndGrid(p1.ctx, p1.w, p1.h, spec.xMin, spec.xMax, spec.yMinF, spec.yMaxF, C);
+        var N = 220;
+        for (var s = 0; s < N; s++) {
+          var xa = spec.xMin + (s / N) * (spec.xMax - spec.xMin);
+          var xb = spec.xMin + ((s + 1) / N) * (spec.xMax - spec.xMin);
+          var ya = spec.f(xa), yb = spec.f(xb), dmid = spec.df((xa + xb) / 2);
+          if (!isFinite(ya) || !isFinite(yb)) continue;
+          p1.ctx.strokeStyle = dmid >= 0 ? C.mint : C.coral;
+          p1.ctx.lineWidth = 2.6;
+          p1.ctx.beginPath();
+          p1.ctx.moveTo(g1.mapX(xa), g1.mapY(ya));
+          p1.ctx.lineTo(g1.mapX(xb), g1.mapY(yb));
+          p1.ctx.stroke();
+        }
+
+        /* Critical points */
+        for (var c = 0; c < spec.crit.length; c++) {
+          var cp = spec.crit[c];
+          var cy = spec.f(cp.x);
+          p1.ctx.fillStyle = cp.type === 'inflect' ? C.sky : C.brass;
+          p1.ctx.beginPath();
+          p1.ctx.arc(g1.mapX(cp.x), g1.mapY(cy), 5, 0, Math.PI * 2);
+          p1.ctx.fill();
+          p1.ctx.font = '500 11px "JetBrains Mono", monospace';
+          p1.ctx.fillStyle = C.onSurface;
+          p1.ctx.fillText(cp.label, Math.min(p1.w - 130, g1.mapX(cp.x) + 8), Math.max(16, g1.mapY(cy) - 8));
+        }
+
+        /* Cursor line and dot */
+        var cx = g1.mapX(xProbe);
+        p1.ctx.strokeStyle = C.brass;
+        p1.ctx.lineWidth = 1.2;
+        p1.ctx.setLineDash([4, 4]);
+        p1.ctx.beginPath();
+        p1.ctx.moveTo(cx, 0);
+        p1.ctx.lineTo(cx, p1.h);
+        p1.ctx.stroke();
+        p1.ctx.setLineDash([]);
+
+        if (isFinite(fx)) {
+          p1.ctx.fillStyle = C.brass;
+          p1.ctx.beginPath();
+          p1.ctx.arc(cx, g1.mapY(fx), 5.5, 0, Math.PI * 2);
+          p1.ctx.fill();
+        }
+        p1.ctx.font = '500 11px "JetBrains Mono", monospace';
+        p1.ctx.fillStyle = C.muted;
+        p1.ctx.fillText('y = f(x)', 10, 16);
+      }
+
+      /* Bottom plot: f'(x) with positive/negative shading */
+      var p2 = prepareCanvas(cDF);
+      if (p2) {
+        var g2 = drawAxesAndGrid(p2.ctx, p2.w, p2.h, spec.xMin, spec.xMax, spec.yMinD, spec.yMaxD, C);
+        var yZero = g2.mapY(0);
+        var N2 = 220;
+        for (var s2 = 0; s2 < N2; s2++) {
+          var xa2 = spec.xMin + (s2 / N2) * (spec.xMax - spec.xMin);
+          var xb2 = spec.xMin + ((s2 + 1) / N2) * (spec.xMax - spec.xMin);
+          var ya2 = spec.df(xa2), yb2 = spec.df(xb2);
+          if (!isFinite(ya2) || !isFinite(yb2)) continue;
+          var xpxA = g2.mapX(xa2), xpxB = g2.mapX(xb2);
+          var ypxA = g2.mapY(ya2), ypxB = g2.mapY(yb2);
+          var mid = (ya2 + yb2) / 2;
+
+          p2.ctx.fillStyle = mid >= 0 ? 'rgba(82, 209, 156, 0.14)' : 'rgba(224, 122, 95, 0.14)';
+          p2.ctx.beginPath();
+          p2.ctx.moveTo(xpxA, yZero);
+          p2.ctx.lineTo(xpxA, ypxA);
+          p2.ctx.lineTo(xpxB, ypxB);
+          p2.ctx.lineTo(xpxB, yZero);
+          p2.ctx.closePath();
+          p2.ctx.fill();
+
+          p2.ctx.strokeStyle = C.sky;
+          p2.ctx.lineWidth = 2;
+          p2.ctx.beginPath();
+          p2.ctx.moveTo(xpxA, ypxA);
+          p2.ctx.lineTo(xpxB, ypxB);
+          p2.ctx.stroke();
+        }
+
+        var cx2 = g2.mapX(xProbe);
+        p2.ctx.strokeStyle = C.brass;
+        p2.ctx.lineWidth = 1.2;
+        p2.ctx.setLineDash([4, 4]);
+        p2.ctx.beginPath();
+        p2.ctx.moveTo(cx2, 0);
+        p2.ctx.lineTo(cx2, p2.h);
+        p2.ctx.stroke();
+        p2.ctx.setLineDash([]);
+
+        if (isFinite(dfx)) {
+          p2.ctx.fillStyle = C.brass;
+          p2.ctx.beginPath();
+          p2.ctx.arc(cx2, g2.mapY(dfx), 5, 0, Math.PI * 2);
+          p2.ctx.fill();
+        }
+        p2.ctx.font = '500 11px "JetBrains Mono", monospace';
+        p2.ctx.fillStyle = C.muted;
+        p2.ctx.fillText('y = f′(x)', 10, 16);
+      }
+    }
+
+    /* ============== OBSERWATOR SPISU TREŚCI ============== */
+    function initTocObserver() {
+      if (!('IntersectionObserver' in window)) return;
+      var sections = document.querySelectorAll('section.chapter');
+      var links = document.querySelectorAll('.toc-link');
+      var obs = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var id = entries[i].target.id;
+            for (var j = 0; j < links.length; j++) {
+              links[j].classList.toggle('is-active', links[j].getAttribute('data-toc') === id);
+            }
+          }
+        }
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      for (var k = 0; k < sections.length; k++) {
+        obs.observe(sections[k]);
+      }
+    }
+
+    /* ============== INICJALIZACJA ============== */
+    function initAllLabs() {
+      renderAllMath();
+      updateDerivLab();
+      renderRulesLab();
+      drawProductGeom();
+      renderChainLab();
+      renderLhLab();
+      updateDiffLab();
+      updateTaylorLab();
+      selectExtFn();
+      initTocObserver();
+    }
+
+    window.addEventListener('DOMContentLoaded', initAllLabs);
+    window.addEventListener('load', function() {
+      renderAllMath();
+      updateDerivLab();
+      drawProductGeom();
+      renderLhLab();
+      updateDiffLab();
+      updateTaylorLab();
+      updateExtLab();
+    });
+    window.addEventListener('resize', function() {
+      updateDerivLab();
+      drawProductGeom();
+      renderLhLab();
+      updateDiffLab();
+      updateTaylorLab();
+      updateExtLab();
+    });
+  </script>
+</body>
+</html>

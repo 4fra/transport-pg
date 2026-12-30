@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "b483c8e62924368a4d4dcbe6c91cbadcc6c63a5a69015fc8390a2bd7da18c075",
+      "sha256": "acfc7daab1ed3b64d47a41df0b54e755354d042cf5dc39df82ef0f769baba410",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 24536
+      "bytes": 29915
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -13,17 +13,65 @@
       "kind": "flashcards",
       "bytes": 13603
     },
+    "content/s1/fizyka/meta/mindmap.json": {
+      "sha256": "bdd76ca58f37c7817fee0c0c2bbfa2968d10860cb311aa740551baa68e1baab0",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 1851
+    },
+    "content/s1/fizyka/meta/wzory.csv": {
+      "sha256": "0c4d714ebcba6afd0d3030c9453e12589108f5b7377145ac73b0c85ce59be681",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 28979
+    },
     "content/s1/fizyka/problems/kinematyka-dynamika.json": {
       "sha256": "21afc11522ebbd0eae26d4d65acd9359eb497aff23d10da4be2c7de64e042f27",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
       "bytes": 7194
     },
-    "content/s1/fizyka/quizzes/dynamika.json": {
-      "sha256": "9e3aaf7f8d568990a15ada36a84bd4ca5293cc02a6d7afc5736f922f3b9cde03",
+    "content/s1/fizyka/quizzes/bryla-sztywna.json": {
+      "sha256": "fcec1aceb308153d37fc8c440354e3dc6b8a89f925e7d441bc46e9f9d97fb1a0",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 7793
+      "bytes": 9430
+    },
+    "content/s1/fizyka/quizzes/dynamika.json": {
+      "sha256": "e2b8c19f64419aac40d09634ab765966be4d702758f8d1113f6cb89b0e440991",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 7799
+    },
+    "content/s1/fizyka/quizzes/fale-mechaniczne.json": {
+      "sha256": "2450e10ddec17d387b1906c77e3ec3a2b81d836115ab5bb6d420b6eca258d583",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 7080
+    },
+    "content/s1/fizyka/quizzes/kinematyka.json": {
+      "sha256": "deb31a892a491616312eaca31ad6b2284e5ba6729513f7e6092f11fe7a32e4b5",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 5780
+    },
+    "content/s1/fizyka/quizzes/ruch-drgajacy.json": {
+      "sha256": "e0ca91c0d6483cf7640ff13e15745cb3d41c59383bbbe12bafab1c55c5fb3734",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 10548
+    },
+    "content/s1/geometria-wykreslna/flashcards/geometria-s1.json": {
+      "sha256": "9cb62cc19dbe2aca19e4735a30c7bae7c239ac95241fe3e59444bf804130b18d",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 13643
+    },
+    "content/s1/geometria-wykreslna/meta/mindmap.json": {
+      "sha256": "2139e47f19b3494353ea8b856d3378a121066522bbcf194b1ec0043f6a10710b",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 4927
     },
     "content/s1/geometria-wykreslna/quizzes/przekroje-i-klad.json": {
       "sha256": "2a7b29b17d1c5d8e9b2050b3770e4a45ab3f4b5d95993ade65253e45b6a0c3f3",
@@ -31,17 +79,41 @@
       "kind": "quiz",
       "bytes": 5832
     },
-    "content/s1/matematyka/problems/funkcje-i-wielomiany.json": {
-      "sha256": "9fab0e3fffa5a46c4fee50b94c7a10ea028f98f36e380be4682bb67bac4b84dc",
+    "content/s1/matematyka/flashcards/matematyka-s1.json": {
+      "sha256": "a4b1492b496955b849e66a8a8f4eccd3ae5362876cff89000bb64edc4850c7c3",
       "normalizerVersion": "1.0.0",
-      "kind": "problem-set",
-      "bytes": 4539
+      "kind": "flashcards",
+      "bytes": 14039
     },
-    "content/s1/matematyka/problems/granice-i-pochodne.json": {
-      "sha256": "e9f9f90bff56f532c001650493284a27d7e39aaf15ffeea80d7c32512d13bd2d",
+    "content/s1/matematyka/meta/mindmap.json": {
+      "sha256": "087baf95952d42edb7e86525ac220ed2ebefd32c69bb9b06b07ed75e1225719f",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 7115
+    },
+    "content/s1/matematyka/meta/wzory.csv": {
+      "sha256": "e8baf0185e6a692ff27825be29886aac65149e518444407217fef77977516cd9",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 19984
+    },
+    "content/s1/matematyka/problems/funkcje-elementarne.json": {
+      "sha256": "78c9d3eebccfcd42becfeb08993a451d7017c9e6a7bce6ff3f38089cf42c4ec3",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 4941
+      "bytes": 2920
+    },
+    "content/s1/matematyka/problems/granice-funkcji.json": {
+      "sha256": "ff00f67e6b3b861c923a37dfceeba132365443dc741ca3df5721b4dee24dd5bc",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2397
+    },
+    "content/s1/matematyka/problems/logika-i-zbiory.json": {
+      "sha256": "dcd034043f9eb9bf2613a0f3fa39ff46513ce3c54415038322a4bf37774f3245",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2918
     },
     "content/s1/matematyka/problems/macierze-i-uklady.json": {
       "sha256": "b4de36e26d02702aca2acc4755908ce3070d7856011a6a376d4686292dd08425",
@@ -49,17 +121,71 @@
       "kind": "problem-set",
       "bytes": 4192
     },
-    "content/s1/matematyka/quizzes/macierze-i-uklady.json": {
-      "sha256": "8cbc5cd13285c541066ba39a14114d99fc97b09afec4a58e36be64b014060cdc",
+    "content/s1/matematyka/problems/pochodne-i-ekstrema.json": {
+      "sha256": "2a8d79a477bc97809e4a29bfbb59df0bb449239f7fae7d284b08379fead102b5",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2566
+    },
+    "content/s1/matematyka/problems/wielomiany-i-wymierne.json": {
+      "sha256": "14f3b8d24f52d322d7a8c0e2544269cc1b770c3a84e87fb3638ccce16b1fc401",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2853
+    },
+    "content/s1/matematyka/quizzes/funkcje-elementarne.json": {
+      "sha256": "0e1d4b622a91909c77c219f84771b5e8598e8f315f86c7c4de85242f6ff1b00a",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 5173
+      "bytes": 6354
+    },
+    "content/s1/matematyka/quizzes/granice-funkcji.json": {
+      "sha256": "297c316aaa1c97f9f11a36773337c77c419b0efb4b1112a3216661d6437692b0",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8296
+    },
+    "content/s1/matematyka/quizzes/logika-i-zbiory.json": {
+      "sha256": "4c5a2c95347345c5700bd1dad7c5241edeb0c9c306ac313e85183df9606e3661",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 6119
+    },
+    "content/s1/matematyka/quizzes/macierze-i-uklady.json": {
+      "sha256": "30e37ad0beb46a568f30deaa3946b4e814787ddfbecfd7e92ec461ec0decb501",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 6380
+    },
+    "content/s1/matematyka/quizzes/pochodne-i-ekstrema.json": {
+      "sha256": "bc410aac7497d4b9b23ca00e70f8fb82da0dba344b86426ca100a6baecbc1864",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 7618
+    },
+    "content/s1/matematyka/quizzes/wielomiany-i-wymierne.json": {
+      "sha256": "28918c1e2cfdcbb4e5545324a3d2c7cb856ba8aa5b8fcbff773f8d196d88e0d6",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 6016
     },
     "content/s1/nauka-o-materialach/flashcards/struktura-i-wlasciwosci.json": {
       "sha256": "6b7dab194a927a0e5a6b5cfe0de433e5231b451ec7b11a456fbafa56178f78ca",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
       "bytes": 21184
+    },
+    "content/s1/nauka-o-materialach/meta/mindmap.json": {
+      "sha256": "c9841bfd41f80fb19108d955d555e761a327ef212503b4b72b3a680ea75c15b4",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 3705
+    },
+    "content/s1/nauka-o-materialach/problems/uklad-fe-fe3c.json": {
+      "sha256": "7ee10ef29f12db1b6e9d9c0a8d10f2e7d93094d28d7f2f38ac9ee351a98d98a7",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2498
     },
     "content/s1/nauka-o-materialach/quizzes/struktura-i-wlasciwosci.json": {
       "sha256": "ce2161931dcfeaefed874ccbb5231441ad1f570dc1412545f7ff9857def03175",
@@ -73,11 +199,41 @@
       "kind": "flashcards",
       "bytes": 17311
     },
+    "content/s1/podstawy-budownictwa/problems/fundamenty-i-naciski.json": {
+      "sha256": "cfbe068da8a1c21ae229ac5f6f27d0b3c6b27bbae167c91cd5bf519768100d66",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2854
+    },
+    "content/s1/podstawy-budownictwa/problems/parcie-i-sciany-oporowe.json": {
+      "sha256": "b1613b638cbbb7cf5da4a78f6a58b91b1dcdd1c414018321e1992b9c1a3ea852",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2317
+    },
     "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json": {
       "sha256": "408386056efd89a71e6306eebef2077951485fc3bc3896f93a717dac8403f235",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
       "bytes": 13857
+    },
+    "content/s1/podstawy-logistyki/meta/mindmap.json": {
+      "sha256": "4fb44e02b9742822628c6f5dc33c3c148a1097c8bb2bc230ee5091e13ed65e54",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 6099
+    },
+    "content/s1/podstawy-logistyki/meta/wzory.csv": {
+      "sha256": "b919d10b93ad82c1d2e62c4ce63e456eb13d565c83077dc29cca18343d549e2d",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 11721
+    },
+    "content/s1/podstawy-logistyki/problems/produkcja-mrp.json": {
+      "sha256": "ccd5c2306989b5389e890dfb38349a6595116943fe49d7eba8251513ec413e4b",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 3101
     },
     "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json": {
       "sha256": "1ccf9fafa9ce8312d04299cc3b6f3ff3e1c9178ed393b04406381f727bf2f2e5",
@@ -97,6 +253,12 @@
       "kind": "flashcards",
       "bytes": 14483
     },
+    "content/s1/podstawy-systemow-transportowych/problems/model-czterostadiowy.json": {
+      "sha256": "1280cac48d47ccb756e86d3486be8a70d584540b67e0874d3743d2aac4869856",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2974
+    },
     "content/s1/podstawy-systemow-transportowych/quizzes/model-czterostadiowy-i-sieci.json": {
       "sha256": "145908cf0f8cfc557d371f65f4e886ce861fd97704c081f47010c3951fd50787",
       "normalizerVersion": "1.0.0",
@@ -108,6 +270,12 @@
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
       "bytes": 12958
+    },
+    "content/s1/srodki-transportu/problems/parametry-statku.json": {
+      "sha256": "9a61995708d3ca92dfbaf46404ec6816cd2efea2c95a87ea051dd5ae0303c465",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 2186
     },
     "content/s1/srodki-transportu/quizzes/tabor-kolejowy-i-wodny.json": {
       "sha256": "d0274a370a02682d1285bf31b48ce1e5a4dd96db0af3b24f781d08837a412263",
@@ -140,10 +308,10 @@
       "bytes": 135092
     },
     "public/reports/s1/fizyka/ruch-drgajacy.html": {
-      "sha256": "d2cd553cb5e3f961c7798821bdd8dba10f3eb10b7b74a1396fd4423948ac12d9",
+      "sha256": "6323b2fa90e07fd12b24fc19662c9da0085fb1855997649e82f7716b8b664d25",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 99770
+      "bytes": 129324
     },
     "public/reports/s1/geometria-wykreslna/przekroje-i-klad.html": {
       "sha256": "ed225442c67b58700f72edc4de52158ec44e771decc565c5d2ca11f02b9be38a",
@@ -157,17 +325,41 @@
       "kind": "report-html",
       "bytes": 103385
     },
-    "public/reports/s1/matematyka/granice-i-pochodne.html": {
-      "sha256": "aae5ce9dd6b04722e7bdb199785465ff495fd22956f738cbb108bfbb61a42502",
+    "public/reports/s1/matematyka/funkcje-elementarne.html": {
+      "sha256": "56e51ed07c89c8affca9287b4ec6110a6a6df4bf06bc748dec4d4a8607b03cd4",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 136051
+      "bytes": 109582
+    },
+    "public/reports/s1/matematyka/granice-funkcji.html": {
+      "sha256": "b0492001a56f64ad7c6d073dc56fa220d0dc52e92dc24d68d93f97efd8b003d0",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 113156
+    },
+    "public/reports/s1/matematyka/logika-i-zbiory.html": {
+      "sha256": "896211fc36e7de5921ea99d34003cb766261d749dc55ef308b60b5f0a52d357a",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 136644
     },
     "public/reports/s1/matematyka/macierze-i-uklady.html": {
       "sha256": "f28d4111981416ff7a263ae0c2b4d2fcccb130d82cdf4eaad14f1d0b0c32257b",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
       "bytes": 132245
+    },
+    "public/reports/s1/matematyka/pochodne-i-ekstrema.html": {
+      "sha256": "6c6347c66cc3444e1e0b20fdc04253a2f944ec0f95ed0c10e97136a2fe301953",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 145452
+    },
+    "public/reports/s1/matematyka/wielomiany-i-wymierne.html": {
+      "sha256": "cb0594162adda00e7adb507668b7643402a6e9027aae9aa5e68da4f0fec692f4",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 106464
     },
     "public/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html": {
       "sha256": "b37553aa729d43a43e36d619cc029842b1ab5427afad3c1e6e10d1eeec3770ea",
@@ -186,6 +378,24 @@
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
       "bytes": 120800
+    },
+    "public/reports/s1/podstawy-logistyki/produkcja-i-mrp.html": {
+      "sha256": "66d778d3264f4115b04c5c887e3e8edabc476f334907cf35a3fe0836f65a8339",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 117436
+    },
+    "public/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html": {
+      "sha256": "c0cf20fa37a07d63f8ff6b69c24529452f44b8c06d22f6857d429b016227d4dc",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 95970
+    },
+    "public/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html": {
+      "sha256": "8296cb72922520f7f864f75ec261a7fce407a06377b7b79cac02ff0cc842af63",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 104138
     },
     "public/reports/s1/podstawy-systemow-transportowych/model-czterostadiowy-i-sieci.html": {
       "sha256": "ccb6c69ead9e5582d3ec399037e58aee9227015fc541a06d5ff882bb7a0bafe8",

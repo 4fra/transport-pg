@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Fale mechaniczne i akustyka — quiz kontrolny",
+  "topic": "fale-mechaniczne",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Fala poprzeczna rozchodzi się wzdłuż osi $x$, a jej wychylenie opisuje równanie $y(x,t) = 0{,}02 \\sin(4\\pi t - 2\\pi x)$, gdzie $x$ i $y$ podano w metrach, a $t$ w sekundach. Ile wynosi długość tej fali $\\lambda$?",
+      "options": [
+        "$1{,}0\\text{ m}$",
+        "$0{,}5\\text{ m}$",
+        "$2{,}0\\text{ m}$",
+        "$4{,}0\\text{ m}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Liczba falowa $k = 2\\pi\\text{ m}^{-1}$ wiąże się z długością fali wzorem $k = \\frac{2\\pi}{\\lambda}$, co po przekształceniu daje $\\lambda = \\frac{2\\pi}{2\\pi} = 1{,}0\\text{ m}$."
+    },
+    {
+      "id": "q2",
+      "prompt": "Dla fali harmonicznej opisanej równaniem $\\xi(x,t) = A \\cos(\\omega t - k x)$, częstość kołowa wynosi $\\omega = 10\\pi\\text{ rad/s}$, a liczba falowa $k = 0{,}5\\pi\\text{ m}^{-1}$. Ile wynosi prędkość fazowa propagacji tej fali?",
+      "options": [
+        "$20\\text{ m/s}$",
+        "$5\\text{ m/s}$",
+        "$10\\text{ m/s}$",
+        "$0{,}05\\text{ m/s}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prędkość fazowa fali wyraża się stosunkiem częstości kołowej do liczby falowej: $v = \\frac{\\omega}{k} = \\frac{10\\pi}{0{,}5\\pi} = 20\\text{ m/s}$."
+    },
+    {
+      "id": "q3",
+      "prompt": "W fali stojącej powstałej na napiętej strunie długość rozchodzącej się fali wynosi $\\lambda = 0{,}8\\text{ m}$. Jaka jest odległość pomiędzy dwoma kolejnymi (sąsiednimi) węzłami tej fali stojącej?",
+      "options": [
+        "$0{,}4\\text{ m}$",
+        "$0{,}8\\text{ m}$",
+        "$0{,}2\\text{ m}$",
+        "$1{,}6\\text{ m}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "W fali stojącej punkty węzłowe (o zerowej amplitudzie) są oddalone od siebie o połowę długości fali: $\\Delta x = \\frac{\\lambda}{2} = 0{,}4\\text{ m}$."
+    },
+    {
+      "id": "q4",
+      "prompt": "Struna o długości $L = 1{,}2\\text{ m}$ jest sztywno zamocowana na obu końcach. Jaka jest długość fali $\\lambda_1$ odpowiadająca jej tonowi podstawowemu (pierwszej harmonicznej)?",
+      "options": [
+        "$2{,}4\\text{ m}$",
+        "$1{,}2\\text{ m}$",
+        "$0{,}6\\text{ m}$",
+        "$4{,}8\\text{ m}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla tonu podstawowego struny utwierdzonej na obu końcach na jej długości mieści się połowa długości fali ($L = \\frac{\\lambda_1}{2}$), skąd $\\lambda_1 = 2L = 2{,}4\\text{ m}$."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jednorodne, punktowe źródło emituje izotropowo falę akustyczną o stałej mocy $P$ w nieskończonym, niepochłaniającym ośrodku. Jak zmieni się natężenie dźwięku $I$, jeśli odległość obserwatora od źródła zwiększy się dwukrotnie?",
+      "options": [
+        "Zmaleje 4-krotnie.",
+        "Zmaleje 2-krotnie.",
+        "Zmaleje 8-krotnie.",
+        "Pozostanie bez zmian."
+      ],
+      "correctIndex": 0,
+      "explanation": "Natężenie dźwięku dla źródła punktowego jest odwrotnie proporcjonalne do kwadratu odległości ($I = \\frac{P}{4\\pi r^2}$), więc zwiększenie $r$ dwukrotnie powoduje spadek natężenia $2^2 = 4$ razy."
+    },
+    {
+      "id": "q6",
+      "prompt": "Jeśli natężenie fali dźwiękowej $I$ wzrośnie 100-krotnie względem wartości początkowej, to o ile decybeli (dB) zwiększy się poziom natężenia tego dźwięku?",
+      "options": [
+        "$20\\text{ dB}$",
+        "$100\\text{ dB}$",
+        "$10\\text{ dB}$",
+        "$2\\text{ dB}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zmiana poziomu natężenia dźwięku wynosi $\\Delta L = 10 \\log_{10}\\left(\\frac{I_2}{I_1}\\right) = 10 \\log_{10}(100) = 10 \\cdot 2 = 20\\text{ dB}$."
+    },
+    {
+      "id": "q7",
+      "prompt": "Karetka pogotowia emituje dźwięk o częstotliwości $f_z = 800\\text{ Hz}$ i porusza się z prędkością $v_z = 30\\text{ m/s}$ bezpośrednio w stronę nieruchomego obserwatora. Przyjmując prędkość dźwięku w powietrzu $v = 330\\text{ m/s}$, jaką częstotliwość dźwięku odbierze obserwator?",
+      "options": [
+        "$880\\text{ Hz}$",
+        "$727\\text{ Hz}$",
+        "$800\\text{ Hz}$",
+        "$960\\text{ Hz}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy źródło zbliża się do nieruchomego obserwatora, odbierana częstotliwość wynosi $f_o = f_z \\frac{v}{v - v_z} = 800 \\cdot \\frac{330}{330 - 30} = 800 \\cdot 1{,}1 = 880\\text{ Hz}$."
+    },
+    {
+      "id": "q8",
+      "prompt": "Obserwator porusza się z prędkością $v_o$, oddalając się od nieruchomego źródła dźwięku wysyłającego falę o częstotliwości $f_z$. Jeżeli prędkość fali w ośrodku wynosi $v$, którym wzorem opisana jest częstotliwość $f_o$ rejestrowana przez tego obserwatora?",
+      "options": [
+        "$f_o = f_z \\frac{v - v_o}{v}$",
+        "$f_o = f_z \\frac{v + v_o}{v}$",
+        "$f_o = f_z \\frac{v}{v + v_o}$",
+        "$f_o = f_z \\frac{v}{v - v_o}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla oddalającego się obserwatora prędkość fali względem niego maleje ($v - v_o$), co przy nieruchomym źródle daje $f_o = f_z \\frac{v - v_o}{v}$."
+    },
+    {
+      "id": "q9",
+      "prompt": "Jednorodna struna o masie $m = 0{,}1\\text{ kg}$ i długości $L = 2{,}5\\text{ m}$ została naprężona siłą $F = 100\\text{ N}$. Ile wynosi gęstość liniowa tej struny $\\mu$ oraz prędkość $v$ rozchodzenia się na niej poprzecznej fali harmonicznej?",
+      "options": [
+        "$\\mu = 0{,}04\\text{ kg/m}$, $v = 50\\text{ m/s}$",
+        "$\\mu = 0{,}25\\text{ kg/m}$, $v = 20\\text{ m/s}$",
+        "$\\mu = 0{,}04\\text{ kg/m}$, $v = 2500\\text{ m/s}$",
+        "$\\mu = 25\\text{ kg/m}$, $v = 2\\text{ m/s}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gęstość liniowa struny to $\\mu = \\frac{m}{L} = \\frac{0{,}1}{2{,}5} = 0{,}04\\text{ kg/m}$, a prędkość fali wynosi $v = \\sqrt{\\frac{F}{\\mu}} = \\sqrt{\\frac{100}{0{,}04}} = \\sqrt{2500} = 50\\text{ m/s}$."
+    },
+    {
+      "id": "q10",
+      "prompt": "W jakich warunkach w ośrodku powstaje fala stojąca?",
+      "options": [
+        "W wyniku nakładania się dwóch fal o jednakowej częstotliwości i amplitudzie, poruszających się w przeciwne strony.",
+        "W wyniku superpozycji dwóch fal o znacznie różniących się częstotliwościach, biegających w tym samym kierunku.",
+        "Gdy fala rozchodzi się w ośrodku nieskończonym i jednorodnym bez napotkania żadnej przeszkody.",
+        "Wyłącznie wtedy, gdy prędkość źródła fali przekracza prędkość rozchodzenia się fali w danym ośrodku."
+      ],
+      "correctIndex": 0,
+      "explanation": "Fala stojąca jest efektem interferencji dwóch identycznych fal (np. fali padającej i odbitej) propagujących w tym samym ośrodku w przeciwnych kierunkach."
+    }
+  ]
+}

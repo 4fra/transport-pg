@@ -1,0 +1,79 @@
+{
+  "name": "Kinematyka i Dynamika",
+  "children": [
+    {
+      "name": "Układy odniesienia",
+      "children": [
+        {
+          "name": "Układ inercjalny",
+          "children": [
+            {
+              "name": "Obserwator w spoczynku lub ruchu jednostajnym prostoliniowym"
+            },
+            {
+              "name": "Zasady dynamiki Newtona są w pełni spełnione"
+            }
+          ]
+        },
+        {
+          "name": "Układ nieinercjalny",
+          "children": [
+            {
+              "name": "Układ poruszający się z przyspieszeniem"
+            },
+            {
+              "name": "Wprowadzenie sił pozornych do opisów ruchu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Typy przyspieszeń",
+      "children": [
+        {
+          "name": "Przyspieszenie styczne",
+          "children": [
+            {
+              "name": "Zmiana długości wektora prędkości"
+            },
+            {
+              "name": "Kierunek wzdłuż osi ruchu"
+            }
+          ]
+        },
+        {
+          "name": "Przyspieszenie normalne (dośrodkowe)",
+          "children": [
+            {
+              "name": "Zmiana kierunku wektora prędkości"
+            },
+            {
+              "name": "Kierunek prostopadły do toru ruchu"
+            },
+            {
+              "name": "Wzór: a_n = v^2 / R"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cechy siły bezwładności",
+      "children": [
+        {
+          "name": "Siła pozorna w układach nieinercjalnych"
+        },
+        {
+          "name": "Wzór: F_b = -m * a"
+        },
+        {
+          "name": "Kierunek przeciwny do przyspieszenia układu"
+        },
+        {
+          "name": "Brak siły reakcji w myśl 3. zasady Newtona"
+        }
+      ]
+    }
+  ]
+}
