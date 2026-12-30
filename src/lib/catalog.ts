@@ -124,6 +124,7 @@ export function countSubjectArtifacts(subj: Catalog["semesters"][number]["subjec
   problems: number;
   quizzes: number;
   flashcards: number;
+  audio: number;
 } {
   let problems = 0;
   let quizzes = 0;
@@ -136,5 +137,6 @@ export function countSubjectArtifacts(subj: Catalog["semesters"][number]["subjec
     const fc = loadFlashcards(mod.flashcardsPath);
     if (fc) flashcards += fc.cards.length;
   }
-  return { modules: subj.modules.length, problems, quizzes, flashcards };
+  const audio = (subj.audioPath ? 1 : 0) + (subj.extraAudio?.length ?? 0);
+  return { modules: subj.modules.length, problems, quizzes, flashcards, audio };
 }

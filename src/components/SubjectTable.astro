@@ -40,6 +40,7 @@ const { semester } = Astro.props;
         stats.problems ? `${stats.problems} zad.` : "",
         qids.length ? `${qids.length} pyt.` : "",
         stats.flashcards ? `${stats.flashcards} fiszek` : "",
+        stats.audio ? `${stats.audio} audio` : "",
       ].filter(Boolean);
       return (
         <li

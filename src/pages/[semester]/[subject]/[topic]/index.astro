@@ -140,7 +140,14 @@ const topicJsonLd = {
   )}
 
   <div class="card" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-    <button id="mark-done-btn" class="btn" type="button" data-done-key={doneKey}>Oznacz dział jako ukończony</button>
+    <button
+      id="mark-done-btn"
+      class="btn"
+      type="button"
+      data-done-key={doneKey}
+      data-topic-title={mod.title}
+      data-subject-title={subject.title}
+    >Oznacz dział jako ukończony</button>
     {nextModule ? (
       <a class="btn primary" href={`/${semester.slug}/${subject.slug}/${nextModule.slug}`} id="next-module-btn" data-done-key={doneKey}>
         ✓ Dalej: {nextModule.title} →
@@ -191,5 +198,21 @@ const topicJsonLd = {
     });
 
     paintDone();
+    try {
+      const topicTitle = doneBtn?.dataset.topicTitle || "";
+      const subjectTitle = doneBtn?.dataset.subjectTitle || "";
+      if (topicTitle) {
+        localStorage.setItem(
+          "tpg:lastVisited",
+          JSON.stringify({
+            kind: "topic",
+            href: window.location.pathname,
+            title: topicTitle,
+            context: subjectTitle,
+            ts: Date.now(),
+          }),
+        );
+      }
+    } catch {}
   })();
 </script>

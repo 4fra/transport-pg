@@ -2,6 +2,10 @@ export const MASTERY_KEY = "tpg:mastery";
 export const REVIEW_LEGACY_KEY = "tpg:review";
 export const QUIZ_BEST_KEY = "tpg:quizBest";
 export const HARD_CARDS_KEY = "tpg:hardCards";
+export const AUDIO_RATE_KEY = "tpg:audioRate";
+export const AUDIO_POS_KEY = "tpg:audioPos";
+export const AUDIO_AUTO_NEXT_KEY = "tpg:audioAutoNext";
+export const LAST_VISITED_KEY = "tpg:lastVisited";
 
 export function arenaStorageKey(subjectKey: string): string {
   return `tpg:arena:${subjectKey}`;

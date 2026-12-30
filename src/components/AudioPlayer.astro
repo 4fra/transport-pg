@@ -3,45 +3,66 @@ interface Props {
   src: string;
   title: string;
   durationMin?: number;
+  subjectTitle?: string;
+  defaultOpen?: boolean;
+  trackId?: string;
 }
 
-const { src, title, durationMin } = Astro.props;
-const uid = `aud-${src.replace(/[^a-z0-9]+/gi, "-")}`;
+const { src, title, durationMin, subjectTitle = "", defaultOpen = false, trackId } = Astro.props;
+const uid = trackId || `aud-${src.replace(/[^a-z0-9]+/gi, "-")}`;
 ---
-<details class="fold" id={uid} style="border-top:0;padding:4px 0 10px;">
-  <summary class="btn small" style="display:flex;width:100%;justify-content:flex-start;text-align:left;">
-    Podcast{durationMin ? ` (${durationMin} min)` : ""}: {title}
-  </summary>
-  <div style="margin-top:8px;padding:10px 12px;border:1px solid var(--line);background:var(--soft);">
-    <audio controls preload="none" src={src} style="width:100%;height:36px;" data-audio-el></audio>
+{defaultOpen ? (
+  <div
+    class="audio-player-box"
+    id={uid}
+    data-audio-player
+    data-audio-title={title}
+    data-audio-subject={subjectTitle}
+    style="margin-top:8px;"
+  >
+    <audio controls preload="none" src={src} style="width:100%;height:40px;" data-audio-el></audio>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;">
-      <span class="row-meta">Tempo:</span>
-      <button class="btn small active" type="button" data-rate="1">1.0x</button>
-      <button class="btn small" type="button" data-rate="1.25">1.25x</button>
-      <button class="btn small" type="button" data-rate="1.5">1.5x</button>
-      <button class="btn small" type="button" data-rate="2">2.0x</button>
+      <button class="btn small" type="button" data-seek="-15" aria-label="Cofnij o 15 sekund">-15s</button>
+      <button class="btn small" type="button" data-seek="15" aria-label="Przewiń o 15 sekund">+15s</button>
+      <span class="row-meta" style="margin-left:4px;">Tempo:</span>
+      <button class="btn small active" type="button" data-rate="1" aria-pressed="true">1.0x</button>
+      <button class="btn small" type="button" data-rate="1.25" aria-pressed="false">1.25x</button>
+      <button class="btn small" type="button" data-rate="1.5" aria-pressed="false">1.5x</button>
+      <button class="btn small" type="button" data-rate="2" aria-pressed="false">2.0x</button>
+      <span class="badge mono" data-audio-status hidden></span>
       <a class="btn small" href={src} download style="margin-left:auto;">Pobierz ↓</a>
     </div>
   </div>
-</details>
+) : (
+  <details
+    class="fold"
+    id={uid}
+    data-audio-player
+    data-audio-title={title}
+    data-audio-subject={subjectTitle}
+    style="border-top:0;padding:4px 0 8px;"
+  >
+    <summary class="btn small" style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;">
+      <span>{durationMin ? `~${durationMin} min ` : ""}{title}</span>
+      <span class="badge mono" data-audio-status hidden></span>
+    </summary>
+    <div style="margin-top:8px;padding:10px 12px;border:1px solid var(--line);background:var(--soft);">
+      <audio controls preload="none" src={src} style="width:100%;height:40px;" data-audio-el></audio>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;">
+        <button class="btn small" type="button" data-seek="-15" aria-label="Cofnij o 15 sekund">-15s</button>
+        <button class="btn small" type="button" data-seek="15" aria-label="Przewiń o 15 sekund">+15s</button>
+        <span class="row-meta" style="margin-left:4px;">Tempo:</span>
+        <button class="btn small active" type="button" data-rate="1" aria-pressed="true">1.0x</button>
+        <button class="btn small" type="button" data-rate="1.25" aria-pressed="false">1.25x</button>
+        <button class="btn small" type="button" data-rate="1.5" aria-pressed="false">1.5x</button>
+        <button class="btn small" type="button" data-rate="2" aria-pressed="false">2.0x</button>
+        <a class="btn small" href={src} download style="margin-left:auto;">Pobierz ↓</a>
+      </div>
+    </div>
+  </details>
+)}
 
-<script is:inline define:vars={{ uid }}>
-  (() => {
-    const root = document.getElementById(uid);
-    const audio = root?.querySelector("[data-audio-el]");
-    if (!root || !audio) return;
-    const btns = Array.from(root.querySelectorAll("[data-rate]"));
-    let tracked = false;
-    audio.addEventListener("play", () => {
-      if (tracked) return;
-      tracked = true;
-      window.umami?.track?.("podcast_play", { src: audio.getAttribute("src") || "" });
-    });
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        audio.playbackRate = Number(btn.dataset.rate || 1);
-        btns.forEach((b) => b.classList.toggle("active", b === btn));
-      });
-    });
-  })();
+<script>
+  import { initAudioPlayers } from "../lib/audioPlayerClient.js";
+  initAudioPlayers();
 </script>

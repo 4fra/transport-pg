@@ -1,16 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NextDeadlineBar from "../components/NextDeadlineBar.astro";
+import ContinueBar from "../components/ContinueBar.astro";
+import PodcastStrip from "../components/PodcastStrip.astro";
 import SurvivalRadar from "../components/SurvivalRadar.astro";
 import SubjectTable from "../components/SubjectTable.astro";
 import ProgressBackup from "../components/ProgressBackup.astro";
-import { getRecentModules, loadCatalog } from "../lib/catalog.js";
+import { loadCatalog } from "../lib/catalog.js";
+import { listSemesterPodcasts } from "../lib/podcasts.js";
 import { GCAL_SUBSCRIBE_URL, loadRadarSeed } from "../lib/radarSeed.js";
 
 const catalog = loadCatalog();
 const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semesters[0]!;
 const radar = loadRadarSeed();
-const recent = getRecentModules(catalog, 5);
+const podcasts = listSemesterPodcasts(activeSemester);
 const siteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -27,10 +30,12 @@ const siteJsonLd = {
   jsonLd={siteJsonLd}
 >
   <NextDeadlineBar events={radar.events} semesterSlug={activeSemester.slug} />
+  <ContinueBar />
 
   <div class="hub-grid">
     <div>
       <SubjectTable semester={activeSemester} />
+      <PodcastStrip podcasts={podcasts} />
     </div>
 
     <div>
@@ -41,26 +46,8 @@ const siteJsonLd = {
       />
 
       <section class="card">
-        <details class="fold" style="border-top:0;padding-top:0;">
-          <summary>Ostatnio dodane ({recent.length})</summary>
-          <ul class="row-list" style="margin-top:8px;">
-            {recent.map((item) => (
-              <li>
-                <div>
-                  <span class={`badge badge-tier-${item.tier.toLowerCase()}`}>TIER {item.tier}</span>{" "}
-                  <a href={`/${item.semesterSlug}/${item.subjectSlug}/${item.moduleSlug}`} style="text-decoration:none;">
-                    <strong>{item.moduleTitle}</strong>
-                  </a>
-                  <div class="row-meta">{item.subjectTitle} / {item.updatedAt}</div>
-                </div>
-                <a class="btn small" href={`/${item.semesterSlug}/${item.subjectSlug}/${item.moduleSlug}`}>Start →</a>
-              </li>
-            ))}
-          </ul>
-        </details>
-
         {catalog.essentials.length > 0 && (
-          <details class="fold">
+          <details class="fold" style="border-top:0;padding-top:0;">
             <summary>Niezbędnik PG ({catalog.essentials.length})</summary>
             <ul class="row-list" style="margin-top:8px;">
               {catalog.essentials.map((link) => (

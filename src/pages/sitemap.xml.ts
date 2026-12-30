@@ -4,7 +4,7 @@ import { loadCatalog } from "../lib/catalog.js";
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() ?? "https://transport.404fra.pl").replace(/\/$/, "");
   const catalog = loadCatalog();
-  const urls = new Set<string>([`${base}/`, `${base}/radar`]);
+  const urls = new Set<string>([`${base}/`, `${base}/podcasty`, `${base}/radar`]);
 
   for (const sem of catalog.semesters) {
     for (const subj of sem.subjects) {

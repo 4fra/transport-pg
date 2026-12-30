@@ -178,15 +178,24 @@ const subjJsonLd = {
       {subject.slug === "podstawy-logistyki" && <LogistykaStory />}
       {subject.slug === "podstawy-logistyki" && <LogistykaContrast />}
 
+      {subject.slug === "podstawy-logistyki" && audioItems.length > 0 && (
+        <section class="card">
+          <div class="section-head">
+            <h2>Podcasty ({audioItems.length})</h2>
+            <a class="btn small" href="/podcasty">Wszystkie podcasty →</a>
+          </div>
+          {audioItems.map((aud) => (
+            <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} subjectTitle={subject.title} />
+          ))}
+        </section>
+      )}
+
       {hasLibrary && (
         <section class="card">
           {subject.slug === "podstawy-logistyki" ? (
             <details class="fold">
-              <summary>Biblioteka przedmiotu (podcasty, plansza, fiszki, mapa, słownik)</summary>
+              <summary>Biblioteka przedmiotu (plansza, fiszki, mapa, słownik)</summary>
               <div style="margin-top:10px;">
-                {audioItems.map((aud) => (
-                  <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} />
-                ))}
                 {subject.infographicPath && (
                   <details class="fold">
                     <summary>Plansza ratunkowa (1 ekran przed zaliczeniem)</summary>
@@ -215,7 +224,7 @@ const subjJsonLd = {
                 <h2>Biblioteka przedmiotu</h2>
               </div>
               {audioItems.map((aud) => (
-                <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} />
+                <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} subjectTitle={subject.title} />
               ))}
               {subject.infographicPath && (
                 <details class="fold">

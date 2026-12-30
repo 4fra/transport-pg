@@ -15,9 +15,10 @@ const {
   jsonLd,
 } = Astro.props;
 
+const path = Astro.url.pathname;
 const siteOrigin = (Astro.site ?? "https://transport.404fra.pl").toString().replace(/\/$/, "");
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://transport.404fra.pl").href;
-const ogImageUrl = `${siteOrigin}/og-default.png?v=4`;
+const ogImageUrl = `${siteOrigin}/og-default.png?v=5`;
 const umamiUrl = (import.meta.env.PUBLIC_UMAMI_URL ?? "").trim().replace(/\/$/, "");
 const umamiWebsiteId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? "").trim();
 const umamiEnabled = Boolean(umamiUrl && umamiWebsiteId);
@@ -75,6 +76,10 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   <header class="site-header">
     <div class="container header-row">
       <a class="brand" href="/">TRANSPORT PG<small>Semestr 1</small></a>
+      <nav class="header-nav" aria-label="Nawigacja główna">
+        <a href="/podcasty" aria-current={path.startsWith("/podcasty") ? "page" : undefined}>Podcasty</a>
+        <a href="/radar" aria-current={path.startsWith("/radar") ? "page" : undefined}>Terminy</a>
+      </nav>
       <div class="search-box" role="search">
         <input
           id="pf-input"
@@ -104,6 +109,7 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
           <span class="mono" style="opacity:0.85;">Aktualizacja: {buildStamp}</span>
         </div>
         <nav aria-label="Stopka" style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/podcasty">podcasty</a>
           <a href="/radar">terminarz</a>
           <a href="/radar.ics">.ics</a>
           <a href={issueUrl} target="_blank" rel="noopener" data-umami-event="error_report_click">zgłoś błąd</a>

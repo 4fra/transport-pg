@@ -1,0 +1,54 @@
+---
+---
+<section
+  class="card"
+  id="continue-bar"
+  hidden
+  style="padding:8px 14px;"
+>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1;">
+      <span class="badge">Kontynuuj</span>
+      <strong id="cb-title"></strong>
+      <span class="row-meta" id="cb-context"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <a class="btn small" id="cb-href" href="/">Wróć →</a>
+      <button class="btn small" type="button" id="cb-dismiss" aria-label="Ukryj pasek kontynuacji">×</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const bar = document.getElementById("continue-bar");
+    if (!bar) return;
+    const titleEl = document.getElementById("cb-title");
+    const ctxEl = document.getElementById("cb-context");
+    const hrefEl = document.getElementById("cb-href");
+    const dismissBtn = document.getElementById("cb-dismiss");
+    try {
+      const raw = localStorage.getItem("tpg:lastVisited");
+      if (!raw) return;
+      const item = JSON.parse(raw);
+      if (
+        !item ||
+        typeof item.href !== "string" ||
+        !item.href.startsWith("/") ||
+        item.href.startsWith("//") ||
+        typeof item.title !== "string" ||
+        !item.title.trim()
+      ) {
+        return;
+      }
+      if (titleEl) titleEl.textContent = item.title;
+      if (ctxEl) ctxEl.textContent = typeof item.context === "string" ? item.context : "";
+      if (hrefEl) hrefEl.setAttribute("href", item.href);
+      bar.hidden = false;
+      dismissBtn?.addEventListener("click", () => {
+        try { localStorage.removeItem("tpg:lastVisited"); } catch {}
+        bar.hidden = true;
+      });
+    } catch {}
+  })();
+</script>

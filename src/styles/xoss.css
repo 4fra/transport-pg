@@ -94,6 +94,16 @@ a { color: inherit; text-underline-offset: 3px; }
   margin-left: 6px;
 }
 
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.header-nav a { text-decoration: none; padding: 4px 0; opacity: 0.84; }
+.header-nav a:hover, .header-nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
 .search-box {
   position: relative;
   flex: 1 1 260px;
@@ -266,6 +276,7 @@ details.fold summary { cursor: pointer; font-weight: 650; overflow-wrap: anywher
 
 @media (pointer: coarse) {
   .btn, button.btn, .btn.small { min-height: 44px; }
+  .header-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

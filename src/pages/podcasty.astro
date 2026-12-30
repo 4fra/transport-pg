@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AudioPlayer from "../components/AudioPlayer.astro";
+import { loadCatalog } from "../lib/catalog.js";
+import { listSemesterPodcasts, totalPodcastMinutes } from "../lib/podcasts.js";
+
+const catalog = loadCatalog();
+const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semesters[0]!;
+const podcasts = listSemesterPodcasts(activeSemester);
+const totalMin = totalPodcastMinutes(podcasts);
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Transport PG", item: "https://transport.404fra.pl/" },
+    { "@type": "ListItem", position: 2, name: "Podcasty", item: "https://transport.404fra.pl/podcasty" },
+  ],
+};
+---
+<BaseLayout
+  title="Podcasty | Transport PG"
+  description={`${podcasts.length} odcinków audio (~${totalMin} min) do nauki w drodze na kierunku Transport PG. Sterowanie na ekranie blokady, pamięć miejsca i tempa.`}
+  jsonLd={breadcrumbJsonLd}
+>
+  <p style="margin-top:0;"><a href="/" class="muted">← Transport PG</a></p>
+
+  <section class="card">
+    <div class="section-head">
+      <h1 style="font-size:1.15rem;text-transform:none;opacity:1;">Podcasty</h1>
+      <span class="row-meta">{podcasts.length} odcinków, ~{totalMin} min</span>
+    </div>
+    <p class="muted" style="margin:0 0 12px;">
+      Sterowanie na ekranie blokady, przyciski -15s/+15s, pamięć miejsca i tempa w przeglądarce.
+    </p>
+    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;margin-bottom:8px;">
+      <input type="checkbox" id="audio-auto-next" checked />
+      <span>Odtwarzaj kolejny automatycznie</span>
+    </label>
+
+    <ul class="row-list" style="margin-top:8px;">
+      {podcasts.map((item) => (
+        <li style="display:block;padding:14px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong>{item.title}</strong>
+              <div class="row-meta" style="margin-top:2px;">
+                <a href={item.subjectHref}>{item.subjectTitle}</a>
+                {item.durationMin ? ` (~${item.durationMin} min)` : ""}
+              </div>
+            </div>
+            <a class="btn small" href={item.subjectHref}>Przedmiot →</a>
+          </div>
+          <AudioPlayer
+            src={item.src}
+            title={item.title}
+            durationMin={item.durationMin}
+            subjectTitle={item.subjectTitle}
+            trackId={item.id}
+            defaultOpen={true}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
