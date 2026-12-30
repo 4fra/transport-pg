@@ -1,7 +1,7 @@
 ---
 import "../styles/geo.css";
+import { GEO_FAMILIES } from "../lib/geo/index.js";
 import GeoTutorial from "./GeoTutorial.astro";
-import GeoWorkshop from "./GeoWorkshop.astro";
 import GeoVisualDrills from "./GeoVisualDrills.astro";
 import GeoStandardsCard from "./GeoStandardsCard.astro";
 
@@ -13,20 +13,92 @@ interface Props {
 
 const { subjectTitle, deadlineLabel, deadlineBadge } = Astro.props;
 ---
-<section class="card" style="padding:14px;">
-  <div class="section-head" style="margin-bottom:6px;">
-    <h1 style="font-size:1.3rem;text-transform:none;opacity:1;">{subjectTitle}</h1>
-    <span class="badge mono" id="geo-mastery-badge">0 / 15 konstr.</span>
-  </div>
-  {deadlineLabel && (
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      {deadlineBadge && <span class={`badge badge-${deadlineBadge.toLowerCase()}`}>{deadlineBadge}</span>}
-      <span class="row-meta">{deadlineLabel}</span>
+<section class="card" id="geo-workshop">
+  <div class="section-head" style="gap:10px;align-items:flex-start;margin-bottom:6px;">
+    <div style="min-width:0;">
+      <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h1>
+      {deadlineLabel && (
+        <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          {deadlineBadge && <span class={`badge badge-${deadlineBadge.toLowerCase()}`}>{deadlineBadge}</span>}
+          <span class="row-meta mono">{deadlineLabel}</span>
+        </div>
+      )}
     </div>
-  )}
+    <button class="btn small" type="button" id="geo-tut-toggle" aria-expanded="false" aria-controls="geo-tutorial-box">
+      Jak się tego uczyć?
+    </button>
+  </div>
+
+  <GeoTutorial />
+
+  <div id="geo-dashboard">
+    <div class="geo-readiness">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <strong class="mono" style="font-size:0.84rem;">OPANOWANE KONSTRUKCJE</strong>
+        <span class="mono" id="geo-readiness-label" style="font-size:0.9rem;font-weight:700;">0 / 15 (0%)</span>
+      </div>
+      <div class="geo-readiness-track">
+        <div id="geo-readiness-bar" class="geo-readiness-fill"></div>
+        <div class="geo-readiness-mark" title="Próg zdania 60%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;" class="row-meta mono">
+        <span>0%</span>
+        <span style="color:var(--warn);">PRÓG 60%</span>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <div class="geo-cta-row">
+      <button class="btn primary" type="button" id="geo-start-next">RYSUJ NASTĘPNĄ KONSTRUKCJĘ →</button>
+      <button class="btn" type="button" id="geo-exam-btn">KOLOKWIUM PRÓBNE (4 ZAD., 45 MIN)</button>
+    </div>
+
+    <div class="geo-tabs" role="tablist" aria-label="Rodziny zadań">
+      <button class="btn small active" type="button" data-geo-filter="all">Wszystkie (15)</button>
+      {GEO_FAMILIES.map((f) => (
+        <button class="btn small" type="button" data-geo-filter={f.id}>{f.label}</button>
+      ))}
+    </div>
+
+    <ul class="row-list" id="geo-list">
+      <li class="muted">Ładowanie konstrukcji...</li>
+    </ul>
+  </div>
+
+  <div id="geo-session" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:12px;">
+    <div class="geo-session-head">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;">
+        <button class="btn small" type="button" id="geo-back-list">← Lista konstrukcji</button>
+        <span class="badge mono" id="geo-session-step-badge">Krok 0</span>
+      </div>
+      <button class="btn small" type="button" id="geo-dl-sheet">Czysty arkusz SVG ↓</button>
+    </div>
+
+    <div id="geo-exam-bar" hidden style="padding:10px 12px;border:1px solid var(--accent);margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="geo-exam-tabs"></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge mono" id="geo-exam-timer">45:00</span>
+          <button class="btn small primary" type="button" id="geo-exam-finish">Zakończ i sprawdź kroki</button>
+        </div>
+      </div>
+      <div id="geo-exam-result" hidden style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);"></div>
+    </div>
+
+    <div class="geo-progress"><div id="geo-step-bar" class="geo-progress-fill" style="width:0%"></div></div>
+    <div id="geo-player"></div>
+  </div>
 </section>
 
-<GeoTutorial />
-<GeoWorkshop />
-<GeoVisualDrills />
-<GeoStandardsCard />
+<section class="card">
+  <div class="section-head" style="margin-bottom:4px;">
+    <h2>Szybki trening wzrokowy i standardy PG</h2>
+  </div>
+  <GeoVisualDrills />
+  <GeoStandardsCard />
+</section>
+
+<script>
+  import { initGeoWorkshop } from "../lib/geo/workshopClient.js";
+  void initGeoWorkshop();
+</script>

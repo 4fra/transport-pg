@@ -170,7 +170,7 @@ export const MONGE_TRANSFORM_A: GeoConstruction[] = [
           { kind: "line", x1: 444, y1: 161, x2: 472, y2: 114, style: "bold" },
           { kind: "line", x1: 404, y1: 202, x2: 472, y2: 114, style: "bold" },
           { kind: "line", x1: 365, y1: 242, x2: 472, y2: 114, style: "dashed" },
-          { kind: "note", x: 380, y: 342, text: "Kontur: ciągły gruby | W'''A''': zasłonięta (kreskowa)" },
+          { kind: "note", x: 256, y: 374, text: "Kontur: ciągły gruby | W'''A''': zasłonięta (kreskowa)" },
         ],
       },
     ],

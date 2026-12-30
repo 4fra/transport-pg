@@ -198,58 +198,60 @@ const subjJsonLd = {
         </section>
       )}
 
-      {hasLibrary && (
+      {(hasLibrary || (isGeoSubject && drillQuestions.length > 0)) && (
         <section class="card">
-          {subject.slug === "podstawy-logistyki" ? (
-            <details class="fold">
-              <summary>Biblioteka przedmiotu (plansza, fiszki, mapa, słownik)</summary>
+          {subject.slug === "podstawy-logistyki" || isGeoSubject ? (
+            <details class="fold" style={isGeoSubject ? "border-top:0;padding-top:0;" : undefined}>
+              <summary>{isGeoSubject ? `Biblioteka, symulatory HTML i opcjonalny quiz (${drillQuestions.length} pytań)` : "Biblioteka przedmiotu (plansza, fiszki, mapa, słownik)"}</summary>
               <div style="margin-top:10px;">
+                {isGeoSubject && (
+                  <>
+                    <div class="row-meta" style="margin-bottom:4px;">Interaktywne symulatory 2D (pełny ekran)</div>
+                    <div class="geo-sim-grid">
+                      <a class="btn small" href="/reports/s1/geometria-wykreslna/monge-punkty-proste.html">Monge: punkty i proste ↗</a>
+                      <a class="btn small" href="/reports/s1/geometria-wykreslna/przekroje-i-klad.html">Przekroje i kład ↗</a>
+                      <a class="btn small" href="/reports/s1/geometria-wykreslna/bryly-i-przenikanie.html">Bryły i przenikanie ↗</a>
+                      <a class="btn small" href="/reports/s1/geometria-wykreslna/rzuty-cechowane.html">Rzuty cechowane ↗</a>
+                    </div>
+                    {audioItems.map((aud) => <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} subjectTitle={subject.title} />)}
+                  </>
+                )}
                 {subject.infographicPath && (
                   <details class="fold">
                     <summary>Plansza ratunkowa (1 ekran przed zaliczeniem)</summary>
-                    <div style="margin-top:10px;">
-                      <a href={subject.infographicPath} target="_blank" rel="noopener">
-                        <img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} width="2720" height="1530" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" />
-                      </a>
-                    </div>
+                    <div style="margin-top:10px;"><a href={subject.infographicPath} target="_blank" rel="noopener"><img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} width="2720" height="1530" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" /></a></div>
                   </details>
                 )}
                 {subjectDecks.map((item) => (
                   <details class="fold">
                     <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
-                    <div style="margin-top:8px;">
-                      <FlashcardDeck deck={item.deck} storageKey={item.path} />
-                    </div>
+                    <div style="margin-top:8px;"><FlashcardDeck deck={item.deck} storageKey={item.path} /></div>
                   </details>
                 ))}
                 {mindMap && <MindMapTree root={mindMap} />}
-                {tableRows && <DataTableView rows={tableRows} title="Słownik pojęć i różnic" />}
+                {tableRows && <DataTableView rows={tableRows} title={isGeoSubject ? "Słownik oznaczeń i kroków PG" : "Słownik pojęć i różnic"} />}
+                {isGeoSubject && drillQuestions.length > 0 && (
+                  <details class="fold">
+                    <summary>Teoria i definicje (opcjonalny quiz ABCD, {drillQuestions.length} pytań)</summary>
+                    <div style="margin-top:10px;"><SubjectDrill subjectKey={`${semester.slug}/${subject.slug}`} subjectTitle={`${subject.title} (teoria)`} deadlineLabel={deadlineLabel} deadlineBadge={nextEvent?.badge} daysUntilExam={daysUntilExam} questions={drillQuestions} modules={modRows} embedded={true} /></div>
+                  </details>
+                )}
               </div>
             </details>
           ) : (
             <>
-              <div class="section-head">
-                <h2>Biblioteka przedmiotu</h2>
-              </div>
-              {audioItems.map((aud) => (
-                <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} subjectTitle={subject.title} />
-              ))}
+              <div class="section-head"><h2>Biblioteka przedmiotu</h2></div>
+              {audioItems.map((aud) => <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} subjectTitle={subject.title} />)}
               {subject.infographicPath && (
                 <details class="fold">
                   <summary>Plansza ratunkowa (1 ekran przed zaliczeniem)</summary>
-                  <div style="margin-top:10px;">
-                    <a href={subject.infographicPath} target="_blank" rel="noopener">
-                      <img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} width="2720" height="1530" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" />
-                    </a>
-                  </div>
+                  <div style="margin-top:10px;"><a href={subject.infographicPath} target="_blank" rel="noopener"><img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} width="2720" height="1530" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" /></a></div>
                 </details>
               )}
               {subjectDecks.map((item) => (
                 <details class="fold">
                   <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
-                  <div style="margin-top:8px;">
-                    <FlashcardDeck deck={item.deck} storageKey={item.path} />
-                  </div>
+                  <div style="margin-top:8px;"><FlashcardDeck deck={item.deck} storageKey={item.path} /></div>
                 </details>
               ))}
               {mindMap && <MindMapTree root={mindMap} />}
@@ -259,7 +261,7 @@ const subjJsonLd = {
         </section>
       )}
 
-      {(isArenaSubject || isGeoSubject) && drillQuestions.length > 0 && (
+      {isArenaSubject && drillQuestions.length > 0 && (
         <section class="card">
           <details class="fold">
             <summary>Teoria i definicje (opcjonalny quiz ABCD, {drillQuestions.length} pytań)</summary>

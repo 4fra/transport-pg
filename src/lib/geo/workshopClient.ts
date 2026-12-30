@@ -1,66 +1,50 @@
-import { GEO_DONE_KEY } from "../_storageKeys.js";
+import {
+  bindGeoTutorialToggle,
+  formatMMSS,
+  pickExamSet,
+  readDone,
+  renderExamScoreHtml,
+  saveDone,
+  syncGeoUrl,
+  trackGeo,
+} from "./_workshopHelpers.js";
 import {
   downloadPrintableSheet,
   renderConstructionListHtml,
   renderPlayerHtml,
 } from "./_workshopRender.js";
-import type { GeoConstruction, GeoFamily } from "./types.js";
-
-function readDone(): Record<string, boolean> {
-  try {
-    return JSON.parse(localStorage.getItem(GEO_DONE_KEY) || "{}") as Record<string, boolean>;
-  } catch {
-    return {};
-  }
-}
-
-function saveDone(map: Record<string, boolean>): void {
-  try {
-    localStorage.setItem(GEO_DONE_KEY, JSON.stringify(map));
-  } catch {
-    // Storage may be blocked.
-  }
-}
-
-function track(event: string, data: Record<string, string | number>): void {
-  const win = window as Window & { umami?: { track?: (n: string, d?: Record<string, string | number>) => void } };
-  win.umami?.track?.(event, data);
-}
-
-function formatMMSS(sec: number): string {
-  const s = Math.max(0, Math.floor(sec));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-}
-
-function pickExamSet(list: GeoConstruction[]): GeoConstruction[] {
-  const families: GeoFamily[] = ["monge-transform", "sections-intersections", "marked-projections", "earthworks"];
-  return families
-    .map((fam) => list.filter((c) => c.family === fam))
-    .filter((pool) => pool.length > 0)
-    .map((pool) => pool[Math.floor(Math.random() * pool.length)]!);
-}
+import type { GeoConstruction } from "./types.js";
 
 export async function initGeoWorkshop(): Promise<void> {
   const root = document.getElementById("geo-workshop");
   if (!root || root.dataset.init === "1") return;
   root.dataset.init = "1";
 
+  const dashboardEl = document.getElementById("geo-dashboard")!;
+  const sessionEl = document.getElementById("geo-session")!;
   const listEl = document.getElementById("geo-list")!;
   const playerEl = document.getElementById("geo-player")!;
-  const masteryBadge = document.getElementById("geo-mastery-badge");
+  const stepBar = document.getElementById("geo-step-bar") as HTMLElement | null;
+  const stepBadge = document.getElementById("geo-session-step-badge");
+  const readinessLabel = document.getElementById("geo-readiness-label");
+  const readinessBar = document.getElementById("geo-readiness-bar") as HTMLElement | null;
   const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-geo-filter]"));
-  const examBtn = document.getElementById("geo-exam-btn") as HTMLButtonElement | null;
   const examBar = document.getElementById("geo-exam-bar")!;
   const examTabs = document.getElementById("geo-exam-tabs")!;
   const examTimer = document.getElementById("geo-exam-timer")!;
-  const examFinishBtn = document.getElementById("geo-exam-finish") as HTMLButtonElement | null;
   const examResult = document.getElementById("geo-exam-result")!;
+
+  bindGeoTutorialToggle(
+    document.getElementById("geo-tut-toggle") as HTMLButtonElement | null,
+    document.getElementById("geo-tutorial-box"),
+  );
 
   let all: GeoConstruction[] = [];
   let activeFilter = "all";
   let current: GeoConstruction | null = null;
   let stepIdx = 0;
   let blindMode = false;
+  let mzPick: number | null = null;
   let examMode = false;
   let examSet: GeoConstruction[] = [];
   let examRevealed = false;
@@ -74,20 +58,61 @@ export async function initGeoWorkshop(): Promise<void> {
     const data = (await res.json()) as { constructions?: GeoConstruction[] };
     all = data.constructions ?? [];
   } catch {
-    listEl.innerHTML = `<p class="muted">Nie udało się wczytać banku konstrukcji. Odśwież stronę.</p>`;
+    listEl.innerHTML = `<li class="muted">Nie udało się wczytać banku konstrukcji. Odśwież stronę.</li>`;
     return;
   }
+
+  const stopTimer = (): void => {
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  };
 
   const updateMastery = (): void => {
     const done = readDone();
     const count = all.filter((c) => done[c.id]).length;
-    if (masteryBadge) {
-      masteryBadge.textContent = `${count} / ${all.length} konstr.`;
-      if (count >= Math.ceil(all.length * 0.6)) {
-        masteryBadge.style.borderColor = "var(--ok)";
-        masteryBadge.style.color = "var(--ok)";
-      }
+    const pct = all.length > 0 ? Math.round((count / all.length) * 100) : 0;
+    if (readinessLabel) readinessLabel.textContent = `${count} / ${all.length} (${pct}%)`;
+    if (readinessBar) readinessBar.style.width = `${pct}%`;
+  };
+
+  const nextConstruction = (): GeoConstruction | null => {
+    if (!current || all.length === 0) return null;
+    const pool = examMode ? examSet : all;
+    const idx = pool.findIndex((c) => c.id === current?.id);
+    return idx >= 0 && idx + 1 < pool.length ? pool[idx + 1]! : null;
+  };
+
+  const openDashboard = (): void => {
+    stopTimer();
+    examMode = false;
+    examRevealed = false;
+    examBar.hidden = true;
+    examResult.hidden = true;
+    current = null;
+    sessionEl.hidden = true;
+    dashboardEl.hidden = false;
+    syncGeoUrl(null);
+    updateMastery();
+    renderList();
+  };
+
+  const openConstruction = (found: GeoConstruction, initialStep = 0, keepExam = false): void => {
+    if (!keepExam) {
+      stopTimer();
+      examMode = false;
+      examBar.hidden = true;
+      examResult.hidden = true;
     }
+    current = found;
+    stepIdx = Math.max(0, Math.min(found.steps.length - 1, initialStep));
+    blindMode = false;
+    mzPick = null;
+    dashboardEl.hidden = true;
+    sessionEl.hidden = false;
+    if (!keepExam) syncGeoUrl(found.id, stepIdx);
+    renderPlayer();
   };
 
   const renderList = (): void => {
@@ -96,16 +121,7 @@ export async function initGeoWorkshop(): Promise<void> {
     listEl.querySelectorAll<HTMLButtonElement>("[data-open-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const found = all.find((c) => c.id === btn.dataset.openId);
-        if (!found) return;
-        examMode = false;
-        examBar.hidden = true;
-        examResult.hidden = true;
-        current = found;
-        stepIdx = 0;
-        blindMode = false;
-        renderList();
-        renderPlayer();
-        playerEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (found) openConstruction(found, 0);
       });
     });
   };
@@ -118,52 +134,75 @@ export async function initGeoWorkshop(): Promise<void> {
       .join("");
     examTabs.querySelectorAll<HTMLButtonElement>("[data-exam-idx]").forEach((b) => {
       b.addEventListener("click", () => {
-        current = examSet[Number(b.dataset.examIdx || 0)] ?? null;
-        stepIdx = 0;
+        const target = examSet[Number(b.dataset.examIdx || 0)];
+        if (!target) return;
+        openConstruction(target, 0, true);
         renderExamBar();
-        renderPlayer();
       });
     });
   };
 
   const renderPlayer = (): void => {
-    if (!current) {
-      playerEl.hidden = true;
-      return;
-    }
+    if (!current) return;
     const c = current;
     const totalSteps = c.steps.length - 1;
-    playerEl.hidden = false;
-    playerEl.innerHTML = renderPlayerHtml(c, stepIdx, Boolean(readDone()[c.id]), blindMode, examMode && !examRevealed, examMode);
-    playerEl.querySelector("#geo-dl-sheet")?.addEventListener("click", () => {
-      downloadPrintableSheet(c);
-      track("geo_sheet_download", { id: c.id });
+    const pct = totalSteps > 0 ? Math.round((stepIdx / totalSteps) * 100) : 100;
+    if (stepBar) stepBar.style.width = `${pct}%`;
+    if (stepBadge) {
+      stepBadge.textContent = stepIdx === 0 ? `Krok 0 / ${totalSteps} (dane)` : `Krok ${stepIdx} / ${totalSteps}`;
+    }
+    const nxt = nextConstruction();
+    playerEl.innerHTML = renderPlayerHtml(c, {
+      stepIdx,
+      isDone: Boolean(readDone()[c.id]),
+      blindMode,
+      lockSteps: examMode && !examRevealed,
+      hasNextConstruction: Boolean(nxt),
+      mzPick,
     });
-    playerEl.querySelector("#geo-prev")?.addEventListener("click", () => { stepIdx = Math.max(0, stepIdx - 1); renderPlayer(); });
-    playerEl.querySelector("#geo-next")?.addEventListener("click", () => { stepIdx = Math.min(totalSteps, stepIdx + 1); renderPlayer(); });
-    playerEl.querySelector("#geo-show-all")?.addEventListener("click", () => { stepIdx = totalSteps; blindMode = false; renderPlayer(); });
+    const setStep = (s: number): void => {
+      stepIdx = Math.max(0, Math.min(totalSteps, s));
+      if (!examMode) syncGeoUrl(c.id, stepIdx);
+      renderPlayer();
+    };
+    playerEl.querySelector("#geo-prev")?.addEventListener("click", () => setStep(stepIdx - 1));
+    playerEl.querySelector("#geo-next")?.addEventListener("click", () => setStep(stepIdx + 1));
+    playerEl.querySelector("#geo-start-step1")?.addEventListener("click", () => setStep(1));
+    playerEl.querySelector("#geo-show-all")?.addEventListener("click", () => { blindMode = false; setStep(totalSteps); });
     playerEl.querySelector("#geo-blind")?.addEventListener("click", () => { blindMode = !blindMode; renderPlayer(); });
     playerEl.querySelector("#geo-mark-done")?.addEventListener("click", () => {
       const m = readDone();
       m[c.id] = !m[c.id];
       saveDone(m);
-      if (m[c.id]) track("geo_step_complete", { id: c.id });
+      if (m[c.id]) trackGeo("geo_step_complete", { id: c.id });
       updateMastery();
-      renderList();
       renderPlayer();
     });
-    const mzFb = playerEl.querySelector<HTMLElement>("#geo-mz-fb");
+    playerEl.querySelector("#geo-next-constr")?.addEventListener("click", () => {
+      if (nxt) {
+        openConstruction(nxt, 0, examMode);
+        if (examMode) renderExamBar();
+      }
+    });
     playerEl.querySelectorAll<HTMLButtonElement>("[data-mz-opt]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const ok = Number(btn.dataset.mzOpt || -1) === c.moveZero.correctIndex;
-        if (mzFb) {
-          mzFb.style.color = ok ? "var(--ok)" : "var(--danger)";
-          mzFb.textContent = `${ok ? "Dobrze! " : "Pudło. "}${c.moveZero.why}`;
-        }
+        mzPick = Number(btn.dataset.mzOpt || -1);
+        renderPlayer();
       });
     });
   };
 
+  document.getElementById("geo-back-list")?.addEventListener("click", openDashboard);
+  document.getElementById("geo-dl-sheet")?.addEventListener("click", () => {
+    if (!current) return;
+    downloadPrintableSheet(current);
+    trackGeo("geo_sheet_download", { id: current.id });
+  });
+  document.getElementById("geo-start-next")?.addEventListener("click", () => {
+    const done = readDone();
+    const firstTodo = all.find((c) => !done[c.id]) ?? all[0];
+    if (firstTodo) openConstruction(firstTodo, 0);
+  });
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeFilter = btn.dataset.geoFilter || "all";
@@ -171,9 +210,8 @@ export async function initGeoWorkshop(): Promise<void> {
       renderList();
     });
   });
-
-  examBtn?.addEventListener("click", () => {
-    if (timerId) window.clearInterval(timerId);
+  document.getElementById("geo-exam-btn")?.addEventListener("click", () => {
+    stopTimer();
     examMode = true;
     examRevealed = false;
     examSelfChecked = new Set();
@@ -184,26 +222,18 @@ export async function initGeoWorkshop(): Promise<void> {
     timerId = window.setInterval(() => {
       secsLeft -= 1;
       examTimer.textContent = formatMMSS(secsLeft);
-      if (secsLeft <= 0 && timerId) window.clearInterval(timerId);
+      if (secsLeft <= 0) stopTimer();
     }, 1000);
-    current = examSet[0] ?? null;
-    stepIdx = 0;
-    track("geo_exam_start", { tasks: examSet.length });
+    trackGeo("geo_exam_start", { tasks: examSet.length });
+    if (examSet[0]) openConstruction(examSet[0], 0, true);
     renderExamBar();
-    renderPlayer();
   });
-
-  examFinishBtn?.addEventListener("click", () => {
-    if (timerId) window.clearInterval(timerId);
+  document.getElementById("geo-exam-finish")?.addEventListener("click", () => {
+    stopTimer();
     examRevealed = true;
     examResult.hidden = false;
     const renderScore = (): void => {
-      const pts = examSelfChecked.size;
-      const pct = Math.round((pts / examSet.length) * 100);
-      examResult.innerHTML = `<strong>Sprawdź rysunki z krokami (${pts}/${examSet.length}, ${pct}%${pct >= 60 ? ", zaliczone" : ", poniżej progu 60%"}):</strong>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
-          ${examSet.map((c, i) => `<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" data-exam-ok="${c.id}" ${examSelfChecked.has(c.id) ? "checked" : ""} /><span>Zad. ${i + 1} OK</span></label>`).join("")}
-        </div>`;
+      examResult.innerHTML = renderExamScoreHtml(examSet, examSelfChecked);
       examResult.querySelectorAll<HTMLInputElement>("[data-exam-ok]").forEach((cb) => {
         cb.addEventListener("change", () => {
           if (cb.checked) examSelfChecked.add(cb.dataset.examOk || "");
@@ -215,17 +245,33 @@ export async function initGeoWorkshop(): Promise<void> {
     renderScore();
     renderPlayer();
   });
-
   window.addEventListener("keydown", (ev) => {
-    if (!current || (examMode && !examRevealed)) return;
+    if (!current || sessionEl.hidden || (examMode && !examRevealed)) return;
     const tag = (ev.target as HTMLElement | null)?.tagName ?? "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if (ev.key === "ArrowRight") { stepIdx = Math.min(current.steps.length - 1, stepIdx + 1); renderPlayer(); }
-    else if (ev.key === "ArrowLeft") { stepIdx = Math.max(0, stepIdx - 1); renderPlayer(); }
+    if (ev.key === "ArrowRight") {
+      stepIdx = Math.min(current.steps.length - 1, stepIdx + 1);
+      if (!examMode) syncGeoUrl(current.id, stepIdx);
+      renderPlayer();
+    } else if (ev.key === "ArrowLeft") {
+      stepIdx = Math.max(0, stepIdx - 1);
+      if (!examMode) syncGeoUrl(current.id, stepIdx);
+      renderPlayer();
+    } else if (stepIdx === 0 && ["1", "2", "3"].includes(ev.key)) {
+      const idx = Number(ev.key) - 1;
+      if (idx < current.moveZero.options.length) {
+        mzPick = idx;
+        renderPlayer();
+      }
+    }
   });
 
   updateMastery();
   renderList();
-  current = all[0] ?? null;
-  renderPlayer();
+  const params = new URLSearchParams(window.location.search);
+  const k = params.get("k");
+  if (k) {
+    const found = all.find((c) => c.id === k);
+    if (found) openConstruction(found, Number(params.get("step") || 0));
+  }
 }

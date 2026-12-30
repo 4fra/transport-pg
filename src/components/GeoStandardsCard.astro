@@ -1,53 +1,51 @@
 ---
 ---
-<section class="card">
-  <details class="fold" style="border-top:0;padding-top:0;">
-    <summary>Ściąga: standardy rysunku i oznaczenia PG</summary>
-    <div style="margin-top:10px;display:grid;gap:12px;">
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
-          <thead>
-            <tr style="border-bottom:1px solid var(--line-strong);text-align:left;">
-              <th style="padding:6px 8px;">Rodzaj linii</th>
-              <th style="padding:6px 8px;">Zastosowanie na PG</th>
-              <th style="padding:6px 8px;">Częsty błąd</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom:1px solid var(--line);">
-              <td style="padding:6px 8px;"><strong>Ciągła gruba</strong></td>
-              <td style="padding:6px 8px;">Kontur bryły (zawsze widoczny), krawędzie widoczne, boki przekroju z przodu</td>
-              <td style="padding:6px 8px;">Rysowanie obrysu zewnętrznego kreskową</td>
-            </tr>
-            <tr style="border-bottom:1px solid var(--line);">
-              <td style="padding:6px 8px;"><strong>Kreskowa</strong></td>
-              <td style="padding:6px 8px;">Wyłącznie krawędzie i odcinki zasłonięte (np. tylna ściana, wnętrze bryły)</td>
-              <td style="padding:6px 8px;">Używanie jej do linii odnoszących</td>
-            </tr>
-            <tr>
-              <td style="padding:6px 8px;"><strong>Ciągła cienka</strong></td>
-              <td style="padding:6px 8px;">Wszystkie linie odnoszące, pomocnicze i odrzucona część bryły</td>
-              <td style="padding:6px 8px;">Brak prostopadłości do osi rzutów</td>
-            </tr>
-          </tbody>
-        </table>
+<details class="fold">
+  <summary>Standardy rysunku i słownik oznaczeń PG (3 grubości linii)</summary>
+  <div style="margin-top:10px;display:grid;gap:12px;">
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--line-strong);text-align:left;">
+            <th style="padding:6px 8px;">Rodzaj linii</th>
+            <th style="padding:6px 8px;">Zastosowanie na PG</th>
+            <th style="padding:6px 8px;">Częsty błąd</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--line);">
+            <td style="padding:6px 8px;"><strong>Ciągła gruba</strong></td>
+            <td style="padding:6px 8px;">Kontur bryły (zawsze widoczny), krawędzie widoczne, boki przekroju z przodu</td>
+            <td style="padding:6px 8px;">Rysowanie obrysu zewnętrznego kreskową</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--line);">
+            <td style="padding:6px 8px;"><strong>Kreskowa</strong></td>
+            <td style="padding:6px 8px;">Wyłącznie krawędzie i odcinki zasłonięte (np. tylna ściana, wnętrze bryły)</td>
+            <td style="padding:6px 8px;">Używanie jej do linii odnoszących</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 8px;"><strong>Ciągła cienka</strong></td>
+            <td style="padding:6px 8px;">Wszystkie linie odnoszące, pomocnicze i odrzucona część bryły</td>
+            <td style="padding:6px 8px;">Brak prostopadłości do osi rzutów</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:0.86rem;">
+      <div>
+        <div class="row-meta" style="margin-bottom:4px;">Rzuty Monge'a (transformacje)</div>
+        <div><code>x12, x13, x34</code>: osie kolejnych rzutni</div>
+        <div><code>A', A'', A''', A^IV</code>: kolejne rzuty punktu</div>
+        <div><code>h, g</code>: wysokość i głębokość</div>
+        <div><code>t', t'', t'''</code>: oś kolineacji / powinowactwa</div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:0.86rem;">
-        <div>
-          <div class="row-meta" style="margin-bottom:4px;">Rzuty Monge'a (transformacje)</div>
-          <div><code>x12, x13, x34</code>: osie kolejnych rzutni</div>
-          <div><code>A', A'', A''', A^IV</code>: kolejne rzuty punktu</div>
-          <div><code>h, g</code>: wysokość i głębokość</div>
-          <div><code>t', t'', t'''</code>: oś kolineacji / powinowactwa</div>
-        </div>
-        <div>
-          <div class="row-meta" style="margin-bottom:4px;">Rzuty cechowane i roboty ziemne</div>
-          <div><code>B'(3), j</code>: rzut z cechą i jednostka</div>
-          <div><code>m_a, μ_α</code>: moduł prostej i płaszczyzny</div>
-          <div><code>l'_α</code>: podwójna linia spadu (strzałka w dół)</div>
-          <div><code>^x, ^o</code>: kład boczny i kład na rzutnię</div>
-        </div>
+      <div>
+        <div class="row-meta" style="margin-bottom:4px;">Rzuty cechowane i roboty ziemne</div>
+        <div><code>B'(3), j</code>: rzut z cechą i jednostka</div>
+        <div><code>m_a, μ_α</code>: moduł prostej i płaszczyzny</div>
+        <div><code>l'_α</code>: podwójna linia spadu (strzałka w dół)</div>
+        <div><code>^x, ^o</code>: kład boczny i kład na rzutnię</div>
       </div>
     </div>
-  </details>
-</section>
+  </div>
+</details>

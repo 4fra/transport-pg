@@ -30,7 +30,7 @@ const questionRefs = questions.map((q) => ({ qid: q.qid, moduleSlug: q.moduleSlu
 const questionsUrl = `/data/drill/${subjectKey}.json`;
 const firstMod = modules[0];
 ---
-<section class="card" id="drill-root" data-subject-key={subjectKey} data-exam-days={daysUntilExam ?? ""} data-question-refs={JSON.stringify(questionRefs)} data-questions-url={questionsUrl}>
+<section class={embedded ? undefined : "card"} id="drill-root" data-subject-key={subjectKey} data-exam-days={daysUntilExam ?? ""} data-question-refs={JSON.stringify(questionRefs)} data-questions-url={questionsUrl}>
   <div class="section-head" style="gap:10px;align-items:flex-start;">
     <div>
       {embedded ? (
