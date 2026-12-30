@@ -25,9 +25,16 @@ body {
 a { color: inherit; }
 
 .container {
-  max-width: 760px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 20px;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
 }
 
 .site-header {
@@ -59,8 +66,8 @@ a { color: inherit; }
 
 .search-box {
   position: relative;
-  flex: 1 1 220px;
-  max-width: 320px;
+  flex: 1 1 260px;
+  max-width: 460px;
 }
 
 .search-input {
@@ -200,6 +207,12 @@ details.fold summary { cursor: pointer; font-weight: 650; }
 }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 960px) {
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 600px) {
   .btn, button.btn { min-height: 44px; }

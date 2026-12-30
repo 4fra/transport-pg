@@ -14,7 +14,7 @@ const upcoming = events
     const t = new Date(e.allDay ? `${e.startIso}T23:59:59+01:00` : e.startIso).getTime();
     return t >= now - 6 * 3600_000;
   })
-  .slice(0, 3);
+  .slice(0, 5);
 
 function daysLabel(ev: RadarEvent): string {
   const startMs = new Date(ev.allDay ? `${ev.startIso}T00:00:00+01:00` : ev.startIso).getTime();
@@ -41,7 +41,7 @@ function fmtDate(ev: RadarEvent): string {
 ---
 <section class="card" id="radar-card" data-semester={semesterSlug}>
   <div class="section-head">
-    <h2>Radar Sesji</h2>
+    <h2>Terminarz</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn small" href={gcalSubscribeUrl} target="_blank" rel="noopener">+ Google Calendar</a>
       <a class="btn small" href="/radar.ics">.ics</a>
@@ -88,7 +88,7 @@ function fmtDate(ev: RadarEvent): string {
         const top = snap.events.filter((e) => {
           const t = new Date(e.allDay ? `${e.startIso}T23:59:59+01:00` : e.startIso).getTime();
           return t >= now - 6 * 3600_000;
-        }).slice(0, 3);
+        }).slice(0, 5);
         if (!top.length) return;
         list.innerHTML = top.map((ev) => {
           const startMs = new Date(ev.allDay ? `${ev.startIso}T00:00:00+01:00` : ev.startIso).getTime();

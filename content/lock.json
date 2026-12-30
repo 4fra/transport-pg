@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "82ac303ebedc3c6cd5a070efc1373464265894f121e26c88855a98e8df8dbab3",
+      "sha256": "b4f434313f6149cbfbd8a869143aa00b8bf83931b46714b2c21c275df1d7c83e",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 42387
+      "bytes": 42252
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",

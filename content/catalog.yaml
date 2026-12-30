@@ -623,6 +623,3 @@ essentials:
   - title: "Moja PG"
     url: "https://moja.pg.edu.pl/"
     description: "Dziekanat, oceny i harmonogram"
-  - title: "ChronoLoch"
-    url: "https://github.com/4fra/chrono-loch"
-    description: "Lokalny trenażer zadań (Xournal++ + SymPy)"
