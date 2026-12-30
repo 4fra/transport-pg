@@ -38,15 +38,12 @@ const breadcrumbJsonLd = {
     <ul class="row-list" style="margin-top:8px;">
       {podcasts.map((item) => (
         <li style="display:block;padding:14px 0;">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
-            <div>
-              <strong>{item.title}</strong>
-              <div class="row-meta" style="margin-top:2px;">
-                <a href={item.subjectHref}>{item.subjectTitle}</a>
-                {item.durationMin ? ` (~${item.durationMin} min)` : ""}
-              </div>
+          <div>
+            <strong>{item.title}</strong>
+            <div class="row-meta" style="margin-top:2px;">
+              <a href={item.subjectHref}>{item.subjectTitle}</a>
+              {item.durationMin ? ` (~${item.durationMin} min)` : ""}
             </div>
-            <a class="btn small" href={item.subjectHref}>Przedmiot →</a>
           </div>
           <AudioPlayer
             src={item.src}

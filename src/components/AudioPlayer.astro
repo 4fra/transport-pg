@@ -43,7 +43,7 @@ const uid = trackId || `aud-${src.replace(/[^a-z0-9]+/gi, "-")}`;
     style="border-top:0;padding:4px 0 8px;"
   >
     <summary class="btn small" style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;">
-      <span>{durationMin ? `~${durationMin} min ` : ""}{title}</span>
+      <span>{durationMin && <span class="row-meta" style="margin-right:8px;">~{durationMin} min</span>}{title}</span>
       <span class="badge mono" data-audio-status hidden></span>
     </summary>
     <div style="margin-top:8px;padding:10px 12px;border:1px solid var(--line);background:var(--soft);">
