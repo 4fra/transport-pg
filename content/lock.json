@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "files": {
+    "content/catalog.yaml": {
+      "sha256": "c74174bc5fd41918a5d9e550da760a0dfc4f7ac872570a419c4ea0970bff1680",
+      "normalizerVersion": "1.0.0",
+      "kind": "catalog",
+      "bytes": 1471
+    }
+  }
+}

@@ -1,0 +1,49 @@
+version: 1
+updatedAt: "2026-12-30"
+semesters:
+  - slug: s1
+    title: "Semestr 1"
+    active: true
+    subjects:
+      - slug: fizyka
+        title: "Fizyka I"
+        shortTitle: "Fizyka"
+        modules: []
+      - slug: matematyka
+        title: "Matematyka"
+        shortTitle: "Matematyka"
+        modules: []
+      - slug: geometria-wykreslna
+        title: "Geometria wykreślna"
+        shortTitle: "Geometria"
+        modules: []
+      - slug: podstawy-budownictwa
+        title: "Podstawy budownictwa"
+        shortTitle: "Budownictwo"
+        modules: []
+      - slug: podstawy-systemow-transportowych
+        title: "Podstawy systemów transportowych"
+        shortTitle: "Systemy transp."
+        modules: []
+      - slug: srodki-transportu
+        title: "Środki transportu"
+        shortTitle: "Środki transp."
+        modules: []
+      - slug: nauka-o-materialach
+        title: "Nauka o materiałach"
+        shortTitle: "Materiały"
+        modules: []
+      - slug: podstawy-logistyki
+        title: "Podstawy logistyki"
+        shortTitle: "Logistyka"
+        modules: []
+essentials:
+  - title: "eNauczanie PG"
+    url: "https://enauczanie.pg.edu.pl/"
+    description: "Platforma kursów i oddawania zadań"
+  - title: "Moja PG"
+    url: "https://moja.pg.edu.pl/"
+    description: "Dziekanat, oceny i harmonogram"
+  - title: "ChronoLoch"
+    url: "https://github.com/4fra/chrono-loch"
+    description: "Lokalny trenażer zadań (Xournal++ + SymPy)"

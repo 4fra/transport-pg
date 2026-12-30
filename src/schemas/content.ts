@@ -1,0 +1,132 @@
+import { z } from "zod";
+
+export const tierSchema = z.enum(["S", "A", "B", "C"]);
+export type Tier = z.infer<typeof tierSchema>;
+
+export const cheatSheetSchema = z.object({
+  coreFormulas: z.array(z.string().min(1)).min(1),
+  algorithmSteps: z.array(z.string().min(1)).min(1),
+  pitfalls: z.array(z.string().min(1)).default([]),
+});
+
+export const topicModuleSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1),
+  order: z.number().int().positive(),
+  tier: tierSchema,
+  estMinutes: z.number().int().min(5).max(180),
+  summary: z.string().min(1).optional(),
+  cheatSheet: cheatSheetSchema.optional(),
+  interactiveReportPath: z.string().startsWith("/reports/").optional(),
+  problemSetPath: z.string().optional(),
+  quizPath: z.string().optional(),
+  flashcardsPath: z.string().optional(),
+  guidePath: z.string().optional(),
+  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+export const subjectSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1),
+  shortTitle: z.string().min(1),
+  modules: z.array(topicModuleSchema).default([]),
+});
+
+export const semesterSchema = z.object({
+  slug: z.string().regex(/^s\d+$/),
+  title: z.string().min(1),
+  active: z.boolean().default(true),
+  subjects: z.array(subjectSchema),
+});
+
+export const hubLinkSchema = z.object({
+  title: z.string().min(1),
+  url: z.string().url(),
+  description: z.string().optional(),
+});
+
+export const catalogSchema = z.object({
+  version: z.literal(1),
+  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  semesters: z.array(semesterSchema).min(1),
+  essentials: z.array(hubLinkSchema).default([]),
+});
+
+export const problemItemSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  statementMd: z.string().min(1),
+  hints: z.array(z.string().min(1)).default([]),
+  solutionStepsMd: z.array(z.string().min(1)).min(1),
+  answerMd: z.string().min(1),
+  verificationPy: z.string().min(1).optional(),
+});
+
+export const problemSetSchema = z.object({
+  schemaVersion: z.literal(1),
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1),
+  topic: z.string().min(1),
+  problems: z.array(problemItemSchema).min(1),
+});
+
+export const quizQuestionSchema = z.object({
+  id: z.string().min(1),
+  prompt: z.string().min(1),
+  options: z.array(z.string().min(1)).min(2),
+  correctIndex: z.number().int().nonnegative(),
+  explanation: z.string().min(1),
+});
+
+export const quizSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    title: z.string().min(1),
+    topic: z.string().min(1),
+    questions: z.array(quizQuestionSchema).min(1),
+  })
+  .refine(
+    (q) => q.questions.every((item) => item.correctIndex < item.options.length),
+    "correctIndex must be within options bounds",
+  );
+
+export const flashcardsSchema = z.object({
+  schemaVersion: z.literal(1),
+  title: z.string().min(1),
+  topic: z.string().min(1),
+  cards: z
+    .array(
+      z.object({
+        front: z.string().min(1),
+        back: z.string().min(1),
+      }),
+    )
+    .min(1),
+});
+
+export const guideSchema = z.object({
+  schemaVersion: z.literal(1),
+  title: z.string().min(1),
+  topic: z.string().min(1),
+  bodyMd: z.string().min(1),
+});
+
+export const lockEntrySchema = z.object({
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  normalizerVersion: z.string().min(1),
+  kind: z.enum(["catalog", "report-html", "problem-set", "quiz", "flashcards", "guide", "media"]),
+  bytes: z.number().int().nonnegative(),
+});
+
+export const lockfileSchema = z.object({
+  version: z.literal(1),
+  files: z.record(z.string(), lockEntrySchema),
+});
+
+export type Catalog = z.infer<typeof catalogSchema>;
+export type ProblemSet = z.infer<typeof problemSetSchema>;
+export type Quiz = z.infer<typeof quizSchema>;
+export type Flashcards = z.infer<typeof flashcardsSchema>;
+export type Guide = z.infer<typeof guideSchema>;
+export type Lockfile = z.infer<typeof lockfileSchema>;
+export type LockEntry = z.infer<typeof lockEntrySchema>;
