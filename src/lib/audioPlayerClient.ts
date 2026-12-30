@@ -7,7 +7,6 @@ import {
 } from "./_storageKeys.js";
 import {
   clampSeekTime,
-  formatTimeMMSS,
   isTrackDone,
   parseSavedRate,
 } from "./audioPlayerHelpers.js";
@@ -56,14 +55,10 @@ function updateStatusBadge(el: HTMLElement | null, entry: SavedPos | undefined):
     el.style.color = "var(--ok)";
     return;
   }
-  if (entry && entry.t >= 10) {
-    el.hidden = false;
-    el.textContent = `Wznowienie ${formatTimeMMSS(entry.t)}`;
-    el.style.borderColor = "";
-    el.style.color = "";
-    return;
-  }
   el.hidden = true;
+  el.textContent = "";
+  el.style.borderColor = "";
+  el.style.color = "";
 }
 
 function syncAllRates(rate: number): void {
@@ -146,6 +141,12 @@ export function initAudioPlayers(): void {
     };
 
     audio.addEventListener("loadedmetadata", restorePosition);
+    const savedPos = positions[src];
+    if (savedPos && !savedPos.done && savedPos.t >= 5) {
+      audio.preload = "metadata";
+      if (audio.readyState >= 1) restorePosition();
+      else audio.load();
+    }
     for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-rate]")) {
       btn.addEventListener("click", () => {
         const nextRate = parseSavedRate(btn.dataset.rate || "1");
