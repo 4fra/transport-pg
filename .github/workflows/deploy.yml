@@ -55,7 +55,7 @@ jobs:
           REPO_LOWER="$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
           IMAGE_NAME="ghcr.io/${REPO_LOWER}"
           SHORT_SHA="$(git rev-parse --short=7 HEAD)"
-          APP_VERSION="$(node -p "require('./package.json').version")-${SHORT_SHA}"
+          APP_VERSION="$(node -p "require('./package.json').version")-${SHORT_SHA}-${GITHUB_RUN_NUMBER}"
           PRIMARY_IMAGE="${IMAGE_NAME}:${APP_VERSION}"
           echo "app_version=${APP_VERSION}" >> "${GITHUB_OUTPUT}"
           echo "primary_image=${PRIMARY_IMAGE}" >> "${GITHUB_OUTPUT}"
