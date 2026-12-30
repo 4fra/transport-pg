@@ -1,0 +1,285 @@
+{
+  "name": "Środki Transportu",
+  "children": [
+    {
+      "name": "Transport Wodny",
+      "children": [
+        {
+          "name": "Klasyfikacja Statków Morskich",
+          "children": [
+            {
+              "name": "Towarowe",
+              "children": [
+                {
+                  "name": "Kontenerowce (TEU, FEU, Feeder)"
+                },
+                {
+                  "name": "Masowce (węgiel, zboże, rudy)"
+                },
+                {
+                  "name": "Zbiornikowce (ropa, paliwa)"
+                },
+                {
+                  "name": "Gazowce (LNG, LPG, metanowce)"
+                },
+                {
+                  "name": "Chemikaliowce"
+                },
+                {
+                  "name": "Drobnicowce"
+                },
+                {
+                  "name": "Statki Ro-Ro i Samochodowce"
+                }
+              ]
+            },
+            {
+              "name": "Pasażerskie",
+              "children": [
+                {
+                  "name": "Wycieczkowce"
+                },
+                {
+                  "name": "Promy morskie (Ro-Pax)"
+                }
+              ]
+            },
+            {
+              "name": "Pomocnicze i Specjalne (Holowniki, Badawcze, Offshore)"
+            },
+            {
+              "name": "Okręty Wojenne"
+            }
+          ]
+        },
+        {
+          "name": "Transport Śródlądowy",
+          "children": [
+            {
+              "name": "Jednostki Pływające",
+              "children": [
+                {
+                  "name": "Barki motorowe i bez napędu"
+                },
+                {
+                  "name": "Pchacze i Zestawy pchane"
+                },
+                {
+                  "name": "Holowniki"
+                },
+                {
+                  "name": "Promy linowe i z napędem"
+                },
+                {
+                  "name": "Koszarki (hotele na barce)"
+                }
+              ]
+            },
+            {
+              "name": "Infrastruktura i Regulacje",
+              "children": [
+                {
+                  "name": "Klasyfikacja AGN (drogi E)"
+                },
+                {
+                  "name": "Wody Polskie i Zarządzanie"
+                },
+                {
+                  "name": "Zapas wody pod stępką (UKC)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Podstawowe Wymiary Statków",
+          "children": [
+            {
+              "name": "Długość całkowita (Lc / LOA)"
+            },
+            {
+              "name": "Długość między pionami (Lpp / Lbp)"
+            },
+            {
+              "name": "Szerokość (B)"
+            },
+            {
+              "name": "Wysokość boczna (H / D)"
+            },
+            {
+              "name": "Zanurzenie (T)"
+            },
+            {
+              "name": "Wolna burta (F)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transport Kolejowy i Szynowy",
+      "children": [
+        {
+          "name": "Podział Taboru Kolejowego",
+          "children": [
+            {
+              "name": "Pojazdy Trakcyjne",
+              "children": [
+                {
+                  "name": "Lokomotywy (elektryczne, spalinowe, parowe)"
+                },
+                {
+                  "name": "Zespoły Trakcyjne (EZT, SZT)"
+                }
+              ]
+            },
+            {
+              "name": "Pojazdy Doczepne",
+              "children": [
+                {
+                  "name": "Wagony pasażerskie (siedzące, sypialne, kuszetki)"
+                },
+                {
+                  "name": "Wagony towarowe (UIC)",
+                  "children": [
+                    {
+                      "name": "Węglarki (E, F)"
+                    },
+                    {
+                      "name": "Kryte (G, H)"
+                    },
+                    {
+                      "name": "Platformy (K, R, L, S)"
+                    },
+                    {
+                      "name": "Chłodnie / Izotermiczne (I)"
+                    },
+                    {
+                      "name": "Cysterny (Z)"
+                    },
+                    {
+                      "name": "Z otwieranym dachem (T)"
+                    },
+                    {
+                      "name": "Specjalne (U)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Pojazdy Pomocnicze i Specjalne (pługi, maszyny torowe)"
+            }
+          ]
+        },
+        {
+          "name": "Identyfikacja i Oznakowanie (EVN)",
+          "children": [
+            {
+              "name": "Identyfikator państwa rejestracji"
+            },
+            {
+              "name": "Identyfikator dysponenta (VKM)"
+            },
+            {
+              "name": "Europejski Numer Pojazdu (EVN)"
+            },
+            {
+              "name": "Oznaczenia literowe serii i parametrów"
+            },
+            {
+              "name": "Cyfra kontrolna"
+            }
+          ]
+        },
+        {
+          "name": "Budowa Podwozia i Wózków",
+          "children": [
+            {
+              "name": "Zestaw kołowy (styk z szyną, obrzeża)"
+            },
+            {
+              "name": "Usprężynowanie (I i II stopień, sprężyny, tłumiki)"
+            },
+            {
+              "name": "Oparcie nadwozia (czop skrętowy, ślizgi, odbijaki)"
+            },
+            {
+              "name": "Zawieszenie silników trakcyjnych"
+            },
+            {
+              "name": "Łożyska toczne maźnic"
+            }
+          ]
+        },
+        {
+          "name": "Układy Hamulcowe",
+          "children": [
+            {
+              "name": "Hamulce cierne (klockowe, tarczowe aktywne/pasywne)"
+            },
+            {
+              "name": "Hamulec elektrodynamiczny (rekuperacja, oporniki)"
+            },
+            {
+              "name": "Hamulec hydrodynamiczny (retarder)"
+            },
+            {
+              "name": "Hamulce szynowe (elektromagnetyczne, prądy wirowe)"
+            }
+          ]
+        },
+        {
+          "name": "Komunikacja Miejska i Specjalna",
+          "children": [
+            {
+              "name": "Tramwaje (naciski osi, łuki, hamowanie)"
+            },
+            {
+              "name": "Metro"
+            },
+            {
+              "name": "Koleje linowo-terenowe (Gubałówka, Góra Parkowa)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ogólne Zagadnienia Transportowe",
+      "children": [
+        {
+          "name": "Kryteria Podziału Transportu",
+          "children": [
+            {
+              "name": "Środowiskowy (lądowy, wodny, powietrzny)"
+            },
+            {
+              "name": "Organizacyjny (intermodalny, kombinowany, multimodalny)"
+            },
+            {
+              "name": "Forma własności (prywatny, publiczny/państwowy)"
+            },
+            {
+              "name": "Zasięg działania (zakładowy, krajowy, międzynarodowy)"
+            }
+          ]
+        },
+        {
+          "name": "Efektywność i Wyzwania (Net Zero 2050)",
+          "children": [
+            {
+              "name": "Dekarbonizacja i paliwa alternatywne"
+            },
+            {
+              "name": "Autonomizacja pojazdów i diagnostyka obrazowa"
+            },
+            {
+              "name": "Efektywność energetyczna gałęzi transportu"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

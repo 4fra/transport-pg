@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Parcie gruntu i ściany oporowe - quiz kontrolny",
+  "topic": "sciany-oporowe-i-mosty",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "W jaki sposób wyznacza się współczynnik parcia czynnego gruntu $K_a$ dla płaskiej powierzchni naziomu i pionowej ściany oporowej przy znanym efektywnym kącie tarcia wewnętrznego $\\phi'$?",
+      "options": [
+        "$K_a = \\tan^2\\left(45^\\circ - \\frac{\\phi'}{2}\\right)$",
+        "$K_a = \\tan^2\\left(45^\\circ + \\frac{\\phi'}{2}\\right)$",
+        "$K_a = 1 - \\sin\\phi'$",
+        "$K_a = \\sin^2\\left(45^\\circ - \\frac{\\phi'}{2}\\right)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wartość współczynnika parcia czynnego wyznacza się z zależności trygonometrycznej uwzględniającej kąt tarcia wewnętrznego gruntu ze znakiem minus w nawiasie."
+    },
+    {
+      "id": "q2",
+      "prompt": "Dlaczego ramię działania wypadkowej siły parcia gruntu $E_2$ pochodzącej od ciężaru własnego ziemi wynosi $\\frac{1}{3}H_{\\całk}$ mierząc od spodu fundamentu?",
+      "options": [
+        "Wykres tego parcia ma kształt trójkąta z wartością zerową na górze, a jego środek ciężkości leży w jednej trzeciej wysokości od podstawy.",
+        "Wykres tego parcia ma kształt prostokąta, a jego środek ciężkości znajduje się w jednej trzeciej wysokości od podstawy.",
+        "Ramię to odnosi się do obciążenia równomiernie rozłożonego na naziomie, które tworzy trójkątny wykres parcia.",
+        "Wartość ta wynika z przyjęcia stałego współczynnika parcia spoczynkowego na całej wysokości ściany."
+      ],
+      "correctIndex": 0,
+      "explanation": "Naprężenie geostatyczne rośnie liniowo wraz z głębokością, tworząc trójkątny wykres parcia, którego środek ciężkości znajduje się w jednej trzeciej wysokości od podstawy trójkąta."
+    },
+    {
+      "id": "q3",
+      "prompt": "W przypadku gdy ściana oporowa posiada tylną odsadzkę (stopę), w jaki sposób uwzględnia się obciążenie naziomu $p$ przy zbieraniu obciążeń pionowych $\\sum V$?",
+      "options": [
+        "Mnoży się wartość obciążenia $p$ wyłącznie przez szerokość tylnej odsadzki $b_{\\text{ods}}$.",
+        "Mnoży się wartość $p$ przez całkowitą szerokość podstawy fundamentu $B$.",
+        "Obciążenie $p$ uwzględnia się wyłącznie jako siłę poziomą, wykluczając je z sumy sił pionowych.",
+        "Dodaje się iloczyn $p \\cdot H_{\\całk}$ do sumy sił pionowych działających na trzon ściany."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pionowa siła pochodzi tylko od tego paska obciążenia naziomu, który leży bezpośrednio nad tylną częścią stopy fundamentowej ściany."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jaki warunek musi spełniać mimośród obciążenia $e_B$, aby wypadkowa sił przekazywanych na podłoże zawierała się w rdzeniu podstawy fundamentu ściany oporowej o szerokości $B$?",
+      "options": [
+        "$e_B \\le \\frac{B}{6}$",
+        "$e_B \\le \\frac{B}{3}$",
+        "$e_B \\le \\frac{B}{2}$",
+        "$e_B \\le \\frac{B}{8}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rdzeń przekroju prostokątnego o szerokości $B$ ma promień równy jednej szóstej tej szerokości, co zapewnia brak naprężeń rozciągających (odrywania) w styk fundamentu z gruntem."
+    },
+    {
+      "id": "q5",
+      "prompt": "Ze wzoru na naciski pod fundamentem ściany oporowej $q_{1,2} = \\frac{\\sum V}{B} \\left(1 \\pm 6 \\frac{e_B}{B}\\right)$ wynika, że gdy mimośród osiąga dokładnie wartość graniczną $e_B = \\frac{B}{6}$, rozkład nacisków przybiera kształt:",
+      "options": [
+        "trójkątny, w którym nacisk na jednej z krawędzi wynosi zero, a na drugiej osiąga wartość maksymalną.",
+        "prostokątny, z jednakową wartością nacisku na obu krawędziach fundamentu.",
+        "trapezowy, ze stałym dodatnim naciskiem pod całą szerokością podstawy.",
+        "dwustronnie ujemny, wskazujący na odrywanie fundamentu na obu krawędziach."
+      ],
+      "correctIndex": 0,
+      "explanation": "Po podstawieniu $e_B = B/6$ wyrażenie w nawiasie przybiera postać $(1 - 1 = 0)$ dla jednej krawędzi oraz $(1 + 1 = 2)$ dla drugiej, co daje trójkątny wykres nacisków."
+    },
+    {
+      "id": "q6",
+      "prompt": "Co fizycznie oznacza wyrażenie $\\gamma_D \\cdot D$ w kontekście analizy naprężeń w podłożu gruntowym pod fundamentem o głębokości posadowienia $D$?",
+      "options": [
+        "Odprężenie gruntu wywołane usunięciem masy ziemi z wykopu o głębokości $D$.",
+        "Dodatkowe naprężenie wywołane wyłącznie obciążeniem użytkowym budynku.",
+        "Ciężar objętościowy betonu pomnożony przez wysokość trzonu ściany oporowej.",
+        "Naprężenie wywołane parciem wody gruntowej działającej na stopę fundamentu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Iloczyn ciężaru objętościowego gruntu w strefie wykopu i głębokości posadowienia reprezentuje stan naprężenia pierwotnego usuniętego gruntu, o który odpręża się dno wykopu."
+    },
+    {
+      "id": "q7",
+      "prompt": "Od jakich dwóch głównych parametrów zależy charakterystyczny opór podłoża na przesunięcie fundamentu w poziomie $R_h$ w stanie granicznym nośności?",
+      "options": [
+        "Od obliczeniowego obciążenia pionowego $V_d$ oraz kąta tarcia gruntu o podstawę fundamentu $\\delta$.",
+        "Od szerokości trzonu ściany oraz spójności efektywnej $c'$ na poziomie powierzchni terenu.",
+        "Wyłącznie od wysokości ściany oporowej $H_{\\całk}$ i współczynnika parcia czynnego $K_a$.",
+        "Od modułu ściśliwości pierwotnej $M_0$ i współczynnika Poissona $\\nu$ gruntu w wykopie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Opór na przesunięcie oblicza się ze wzoru $R_h = V_d \\cdot \\tan\\delta$, gdzie siła dociskająca mnożona jest przez współczynnik tarcia w styk fundamentu z gruntem."
+    },
+    {
+      "id": "q8",
+      "prompt": "Który ze wskazanych zestawów przedstawia stosowane w praktyce geotechnicznej rodzaje zakotwień ścianek szczelnych?",
+      "options": [
+        "Zakotwienia iniektywne oraz zakotwienia do kozłów palowych.",
+        "Płyty posadowione bezpośrednio na powierzchni terenu bez ściągów stalowych.",
+        "Poduszki piaskowe układane pod stopą ściany.",
+        "Drewniane palisady układane równolegle do trzonu bez połączenia ze ścianką."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zarówno buławy iniekcyjne, jak i układy palowych kozłów stanowią standardowe i uznane metody kotwienia głębokich ścianek szczelnych."
+    },
+    {
+      "id": "q9",
+      "prompt": "Czym różni się przyczółek mostowy od filaru w konstrukcji obiektu mostowego pod względem sprawowanych funkcji?",
+      "options": [
+        "Przyczółek stanowi skrajną podporę mostu, która oprócz przenoszenia obciążeń z przęsła utrzymuje nasyp dojazdowy i powstrzymuje parcie gruntu.",
+        "Przyczółek jest podporą pośrednią znajdującą się wyłącznie w korycie rzeki.",
+        "Filar przejmuje wyłącznie parcie gruntu z nasypu drogowego, nie przenosząc obciążeń od przęsła.",
+        "Przyczółek i filar pełnią dokładnie te same funkcje i nie różnią się schematem obciążeń."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przyczółek łączy trasę dojazdową z obiektem i przenosi obciążenia pionowe oraz parcie gruntu z nasypu, podczas gdy filar jest podporą pośrednią."
+    },
+    {
+      "id": "q10",
+      "prompt": "Dlaczego w budownictwie mostowym zdecydowanie dominuje stosowanie posadowienia pośredniego (np. na palach) zamiast tradycyjnych fundamentów bezpośrednich?",
+      "options": [
+        "Aby zminimalizować osiadania obiektu ze względu na bardzo rygorystyczne warunki przemieszczeniowe oraz obecność słabych gruntów przy ciekach wodnych.",
+        "Ponieważ fundamenty palowe są zawsze tańsze i szybsze w wykonaniu niż płytkie stopy fundamentowe.",
+        "Ze względu na całkowity zakaz stosowania zbrojenia stalowego w fundamentach bezpośrednich.",
+        "Aby wyeliminować zjawisko parcia czynnego gruntu na przyczółki mostowe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Obiekty mostowe mają wyjątkowo rygorystyczne limity osiadań (często do kilkunastu milimetrów), a grunty nad rzekami są podatne na rozmywanie i osiadania."
+    },
+    {
+      "id": "q11",
+      "prompt": "W jakim celu pod podstawą jazu hydrotechnicznego wbudowuje się pionowe ścianki szczelne zagłębione w grunt?",
+      "options": [
+        "Aby wydłużyć drogę filtracji wody pod budowlą i zapobiec zjawisku wyparcia hydraulicznego oraz kurzawce.",
+        "Aby całkowicie zatrzymać przepływ wody przez koronę jazu podczas wezbrań.",
+        "W celu zwiększenia nośności przęsła mostowego umieszczonego nad koroną jazu.",
+        "Aby umożliwić swobodny i szybki przepływ wód gruntowych bez stwarzania oporów hydraulicznych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Woda szuka najkrótszej drogi pod budowlą; wbicie ścianek zmusza ją do opłynięcia przeszkody, co zmniejsza spadek hydrauliczny i ryzyko rozmycia podłoża."
+    },
+    {
+      "id": "q12",
+      "prompt": "Jaki kształt ma wykres jednostkowego parcia gruntu $e_a(z)$ pochodzącego wyłącznie od obciążenia równomiernie rozłożonego na naziomie $p$ na całej wysokości pionowej ściany?",
+      "options": [
+        "Prostokątny, ze stałą wartością $e_a = p \\cdot K_a$ na całej wysokości ściany.",
+        "Trójkątny, z wartością zerową na samym dole fundamentu.",
+        "Paraboliczny, z najwyższą wartością w połowie wysokości ściany.",
+        "Trapezowy, z wartością zerową na poziomie powierzchni naziomu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Obciążenie naziomu $p$ przekazuje się bez zmian na całą głębokość, dając stałą wartość naprężenia poziomego $p \\cdot K_a$."
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "title": "Krzywe chłodzenia i wykresy fazowe (ćwiczenia)",
+  "topic": "krzywe-chlodzenia-i-wykresy",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jaki jest podstawowy cel przeprowadzania analizy cieplnej w metalurgii i nauce o materiałach?",
+      "options": [
+        "Doświadczalne wyznaczanie temperatur przemian fazowych i budowa wykresów równowagi fazowej.",
+        "Pomiar odporności korozyjnej i twardości stopów w podwyższonych temperaturach.",
+        "Określanie udziału objętościowego gazów rozpuszczonych w ciekłym metalu.",
+        "Wyznaczanie modułu sprężystości oraz granicy plastyczności w próbie rozciągania."
+      ],
+      "correctIndex": 0,
+      "explanation": "Analiza cieplna polega na rejestracji zmian temperatury w czasie, co pozwala zidentyfikować punkty krytyczne niezbędne do sporządzenia wykresów równowagi."
+    },
+    {
+      "id": "q2",
+      "prompt": "Na czym polega fizyczna zasada pomiaru temperatury za pomocą termopary stosowanej w analizie cieplnej?",
+      "options": [
+        "Na wykorzystaniu zjawiska termoelektrycznego i zależności siły termoelektrycznej od temperatury.",
+        "Na pomiarze rozszerzalności liniowej elementów przewodzących pod wpływem ciepła.",
+        "Na zmianie oporu elektrycznego pętli pomiarowej wywołanej zmianą ciśnienia.",
+        "Na rejestracji zmian natężenia światła emitowanego przez ciekłą próbkę metalu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Różnica temperatur między gorącym a zimnym końcem spoiny termopary generuje siłę termoelektryczną mierzoną miliwoltomierzem."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jakie podstawowe elementy wchodzą w skład prostego stanowiska do analizy cieplnej z wykorzystaniem termopary?",
+      "options": [
+        "Piec, termopara o zimnych końcach w lodzie i gorących w tyglu, miliwoltomierz oraz miernik czasu.",
+        "Tygiel ceramiczny, dylatometr kwarcowy, mikroskop optyczny oraz twardościomierz.",
+        "Piec próżniowy, spektrometr emisyjny, miliwoltomierz i wgłębnik diamentowy.",
+        "Termopara żelazo-konstantan, prasa hydrauliczna, waga analityczna i palnik gazowy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Stanowisko to wymaga źródła ciepła, spoiny pomiarowej w badanym stopie, spoiny odniesienia w stałej temperaturze $0^\\circ\\text{C}$ oraz urządzeń pomiarowych."
+    },
+    {
+      "id": "q4",
+      "prompt": "Czym są punkty krytyczne odczytywane z krzywych chłodzenia uzyskiwanych w analizie cieplnej?",
+      "options": [
+        "Temperaturami odpowiadającymi początkowi lub końcowi krzepnięcia, przemianom alotropowym bądź innym przemianom fazowym.",
+        "Maksymalnymi temperaturami, do których można nagrzać dany stop bez ryzyka jego utlenienia.",
+        "Punktami określającymi moment całkowitego odkształcenia plastycznego próbki w teście mechanicznym.",
+        "Wartościami ciśnienia, przy których faza ciekła przechodzi bezpośrednio w fazę gazową."
+      ],
+      "correctIndex": 0,
+      "explanation": "Punkty krytyczne reprezentują temperatury, w których w materiale dochodzi do reakcji fazowych wywołujących efekt cieplny."
+    },
+    {
+      "id": "q5",
+      "prompt": "Z jakiego powodu na krzywej chłodzenia czystego metalu obserwuje się przystanek temperaturowy (stałą temperaturę) podczas krystalizacji?",
+      "options": [
+        "Wydzielające się utajone ciepło krystalizacji rekompensuje straty ciepła oddawanego do otoczenia.",
+        "Metal przechodzi w stan nadprzewodnictwa, co zatrzymuje przepływ ciepła do otoczenia.",
+        "Liczba stopni swobody układu wzrasta do maksymalnej wartości $S = 2$.",
+        "Tworzenie się struktury amorficznej hamuje dalsze obniżanie temperatury cieczy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Podczas tworzenia się fazy stałej z ciekłej uwalnia się ciepło utajone, które utrzymuje stałą temperaturę aż do zakończenia krzepnięcia."
+    },
+    {
+      "id": "q6",
+      "prompt": "Jaka jest postać zredukowanej reguły faz Gibbsa dla układów skondensowanych przy stałym ciśnieniu ($p = \\text{const}$)?",
+      "options": [
+        "$S = m - f + 1$",
+        "$S = m + f - 1$",
+        "$S = m - f + 2$",
+        "$S = m \\cdot f - 1$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Założenie stałego ciśnienia odejmuje jeden czynnik niezależny, przekształcając klasyczną regułę $S = m - f + 2$ w postać zredukowaną z jedynką."
+    },
+    {
+      "id": "q7",
+      "prompt": "Ile wynosi liczba stopni swobody ($S$) podczas krystalizacji czystego metalu ($m = 1$), gdy w równowadze współistnieją faza ciekła i faza stała ($f = 2$)?",
+      "options": [
+        "$S = 0$, co oznacza brak możliwości zmiany temperatury bez zmiany liczby faz.",
+        "$S = 1$, co oznacza, że krystalizacja zachodzi w dowolnym zakresie temperatur.",
+        "$S = 2$, co pozwala na niezależną zmianę temperatury oraz ciśnienia układu.",
+        "$S = 3$, co charakteryzuje układy całkowicie niezależne od warunków otoczenia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wg zredukowanej reguły faz $S = 1 - 2 + 1 = 0$, co wymusza przebieg krystalizacji czystego metalu w ściśle określonej, stałej temperaturze."
+    },
+    {
+      "id": "q8",
+      "prompt": "Ile faz ($f$) znajduje się w stanie równowagi podczas przemiany eutektycznej w dwuskładnikowym układzie stopowym ($m = 2$)?",
+      "options": [
+        "Trzy fazy: ciecz o składzie eutektycznym oraz dwie fazy stałe krystalizujące jednocześnie.",
+        "Jedna faza: jednorodna faza stała tworząca roztwór ciągły.",
+        "Dwie fazy: wyłącznie roztwór ciekły oraz wydzielające się kryształy jednego z komponentów.",
+        "Cztery fazy: gaz, ciecz oraz dwa odrębne związki międzymetaliczne."
+      ],
+      "correctIndex": 0,
+      "explanation": "W przemianie eutektycznej roztwór ciekły przechodzi bezpośrednio w dwie odrębne fazy stałe, co daje łącznie 3 fazy będące w równowadze."
+    },
+    {
+      "id": "q9",
+      "prompt": "Jak reguła faz Gibbsa tłumaczy fakt, że przemiana eutektyczna w stopie dwuskładnikowym zachodzi w stałej temperaturze $t_E$?",
+      "options": [
+        "Obecność 3 faz w układzie 2-składnikowym daje $S = 2 - 3 + 1 = 0$, więc układ nie ma stopni swobody.",
+        "Obecność 2 faz w układzie 2-składnikowym daje $S = 2 - 2 + 1 = 1$, co wymusza stałą temperaturę.",
+        "Jednofazowy stan cieczy przed przemianą powoduje spadek liczby stopni swobody do zera.",
+        "Powstawanie roztworu stałego ciągłego usuwa wpływ ciśnienia na temperaturę przemiany."
+      ],
+      "correctIndex": 0,
+      "explanation": "Brak stopni swobody ($S = 0$) wymusza stałość temperatury oraz stałość składów chemicznych wszystkich trzech faz biorących udział w przemianie."
+    },
+    {
+      "id": "q10",
+      "prompt": "Czym różni się przebieg krzywej chłodzenia czystego metalu od krzywej chłodzenia stopu tworzącego roztwór stały ciągły?",
+      "options": [
+        "Czysty metal krzepnie w stałej temperaturze, a stop krzepnie w zakresie temperatur między linią likwidus i solidus.",
+        "Czysty metal krzepnie w szerokim zakresie temperatur, a stop krzepnie w stałej temperaturze.",
+        "Na krzywej stopu tworzącego roztwór stały ciągły zawsze pojawia się przystanek eutektyczny.",
+        "Czysty metal nie wykazuje punktów krytycznych, podczas gdy stop posiada ich nieskończenie wiele."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla stopu w obszarze dwufazowym $S = 2 - 2 + 1 = 1$, co umożliwia zmianę temperatury podczas procesu krystalizacji."
+    },
+    {
+      "id": "q11",
+      "prompt": "Co definiuje linię likwidus na wykresie równowagi fazowej stopów dwuskładnikowych?",
+      "options": [
+        "Linia wyznaczająca początek procesu krystalizacji przy chłodzeniu (powyżej niej występuje tylko ciecz).",
+        "Linia wyznaczająca koniec procesu krystalizacji przy chłodzeniu (poniżej niej występuje tylko ciało stałe).",
+        "Izoterma odpowiadająca przemianie w stanie stałym z udziałem eutektoidu.",
+        "Linia określająca granicę rozpuszczalności składników w stanie stałym w temperaturze otoczenia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Likwidus oddziela obszar całkowitego stopienia (fazy ciekłej) od obszaru rozpoczętej krystalizacji."
+    },
+    {
+      "id": "q12",
+      "prompt": "Czym jest eutektyka w dwuskładnikowym układzie równowagi fazowej?",
+      "options": [
+        "Drobnoziarnistą mieszaniną faz stałych powstałą jednocześnie z cieczy w stałej temperaturze.",
+        "Jednofazowym roztworem stałym o nieograniczonej rozpuszczalności składników.",
+        "Fazą międzymetaliczną o stałym wzorze chemicznym i wysokiej twardości.",
+        "Czystym metalem o najwyższej temperaturze topnienia w danym układzie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Eutektyka jest mieszaniną strukturalną powstałą z roztworu ciekłego w punktu eutektycznym w temperaturze $t_E$."
+    },
+    {
+      "id": "q13",
+      "prompt": "Jak w naukach o materiałach definiuje się pojęcie fazy?",
+      "options": [
+        "Jednorodną pod względem składu i budowy część układu oddzieloną granicą faz, na której właściwości zmieniają się skokowo.",
+        "Mieszaninę czystych pierwiastków tworzących ziarna o różnych kształtach pod mikroskopem.",
+        "Dowolny pierwiastek chemiczny wprowadzany do stopu w celu poprawy jego właściwości mechanicznych.",
+        "Zbiór wszystkich ciał stałych znajdujących się w naczyniu pomiarowym niezależnie od ich budowy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Faza wykazuje jednorodne właściwości fizyczne i chemiczne, a od innych faz odgraniczona jest powierzchnią rozdziału."
+    },
+    {
+      "id": "q14",
+      "prompt": "Jak konstruuje się wykres równowagi fazowej na podstawie analizy cieplnej serii stopów z danego układu?",
+      "options": [
+        "Wyznaczone punkty krytyczne z krzywych chłodzenia przenosi się na układ współrzędnych temperatura-stężenie i łączy liniami.",
+        "Wyznacza się twardość stopów po zahartowaniu i rysuje zależności w funkcji zawartości węgla.",
+        "Mierzy się rozszerzalność cieplną czystych metali i mnoży przez liczbę stopni swobody.",
+        "Łączy się punkty odpowiadające maksymalnemu ciśnieniu parowania poszczególnych składników."
+      ],
+      "correctIndex": 0,
+      "explanation": "Połączenie odpowiadających sobie punktów krytycznych dla różnych stężeń składników tworzy linie likwidus, solidus i inne linie przemian."
+    }
+  ]
+}

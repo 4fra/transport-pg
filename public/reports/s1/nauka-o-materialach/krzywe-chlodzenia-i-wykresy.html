@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Analiza cieplna, krzywe chłodzenia i konstrukcja wykresów równowagi fazowej stopów</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne adapted to exact dark specification (#0a101d background, #e5e7eb text) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e8b954;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.05);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.04rem + 0.5vw, 1.42rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+    h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.24;
+      margin-bottom: var(--space-xs);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; color: var(--on-surface); }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+    .muted { color: var(--on-surface-variant); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Hero */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-lede {
+      font-size: clamp(1.06rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.58;
+      margin: 0;
+    }
+
+    /* Chapter quick nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    /* Midnight Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Section headers */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Asymmetric 2-col layout */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-simulator {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons & Controls */
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-arm {
+      background: var(--coral-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Form Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .input-box, .select-box {
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .select-box {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Interactive Apparatus list */
+    .part-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .part-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .part-btn.is-selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .part-num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+    .part-btn.is-selected .part-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Formulas */
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+    .formula-math {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 var(--space-xs);
+      font-size: 0.88em;
+      line-height: 1.15;
+    }
+    .fraction-num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 var(--space-xs) 2px;
+    }
+    .fraction-den {
+      padding: 2px var(--space-xs) 0;
+    }
+
+    /* Telemetry grid inside simulator */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-val {
+      font-family: var(--font-label);
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* SVG Chart Wells */
+    .chart-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      min-height: 340px;
+      display: block;
+      user-select: none;
+    }
+    .apparatus-svg {
+      width: 100%;
+      height: auto;
+      min-height: 320px;
+      display: block;
+    }
+    .micro-well {
+      min-height: 180px;
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .micro-svg {
+      width: 160px;
+      height: 160px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Callouts & Status */
+    .callout {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+    }
+    .callout-brass {
+      border-left-color: var(--primary);
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Collapsible details */
+    details.note-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.note-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.note-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .micro-well {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-simulator {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/nauka-o-materialach" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Nauka o materiałach (ćwiczenia)</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Krzywe chłodzenia i wykresy fazowe</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <div class="coord-label">Metaloznawstwo i nauka o materiałach · Układy równowagi fazowej</div>
+        <h1>Analiza cieplna, krzywe chłodzenia i <em>konstrukcja</em> wykresów równowagi fazowej</h1>
+        <div class="deck-brass">Podręcznik akademicki i interaktywne laboratorium krystalizacji stopów dwuskładnikowych</div>
+      </div>
+      <p class="hero-lede">
+        Wykresy równowagi fazowej nie powstają teoretycznie — wyznacza się je doświadczalnie przez przetopienie serii stopów, rejestrację krzywych chłodzenia z pomocą termopary oraz przeniesienie wykrytych punktów krytycznych do układu temperatura–stężenie.
+      </p>
+      <nav class="chapter-nav" aria-label="Spis rozdziałów">
+        <a class="chapter-link" href="#stanowisko">1. Stanowisko z termoparą</a>
+        <a class="chapter-link" href="#regula-faz">2. Reguła faz Gibbsa i przystanki</a>
+        <a class="chapter-link" href="#symulator">3. Symulator krzywej chłodzenia</a>
+        <a class="chapter-link" href="#opis-dzwignia">4. Opis fazowy, strukturalny i dźwignia</a>
+        <a class="chapter-link" href="#przeglad-ukladow">5. Układy rzeczywiste i szybkość chłodzenia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ROZDZIAŁ 1: ANALIZA CIEPLNA I STANOWISKO Z TERMOPARĄ -->
+    <section id="stanowisko" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Rozdział I · Metodyka doświadczalna</div>
+        <h2>Stanowisko z termoparą rejestruje spadek temperatury w czasie i ujawnia <em>punkty krytyczne</em></h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <h3>Schemat układu do analizy cieplnej stopów</h3>
+          <p class="muted" style="font-size: 0.92rem; margin-bottom: var(--space-md);">
+            Wybierz numer elementu na schemacie lub na liście obok, aby prześledzić zasadę pomiaru temperatury termoelementem.
+          </p>
+          <div class="observation-well">
+            <svg class="apparatus-svg" viewBox="0 0 640 360" role="img" aria-label="Schemat stanowiska do analizy cieplnej z termoparą">
+              <!-- Tło komory pieca (1) -->
+              <g id="svg-part-1" style="cursor: pointer;" onclick="selectApparatusPart(1)">
+                <rect x="44" y="42" width="230" height="270" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+                <!-- Grzałki pieca -->
+                <rect x="58" y="64" width="22" height="218" rx="3" fill="var(--surface-container-high)" stroke="var(--data-4)" stroke-width="1.5"></rect>
+                <rect x="238" y="64" width="22" height="218" rx="3" fill="var(--surface-container-high)" stroke="var(--data-4)" stroke-width="1.5"></rect>
+                <!-- Spirale oporowe -->
+                <path d="M 64 80 L 74 92 L 64 104 L 74 116 L 64 128 L 74 140 L 64 152 L 74 164 L 64 176 L 74 188 L 64 200 L 74 212 L 64 224 L 74 236 L 64 248 L 74 260" fill="none" stroke="var(--data-4)" stroke-width="1.8"></path>
+                <path d="M 244 80 L 254 92 L 244 104 L 254 116 L 244 128 L 254 140 L 244 152 L 254 164 L 244 176 L 254 188 L 244 200 L 254 212 L 244 224 L 254 236 L 244 248 L 254 260" fill="none" stroke="var(--data-4)" stroke-width="1.8"></path>
+                <!-- Etykieta (1) -->
+                <circle cx="72" cy="36" r="14" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"></circle>
+                <text x="72" y="41" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="13" font-weight="600">1</text>
+              </g>
+
+              <!-- Tygiel z badanym stopem (4) -->
+              <g id="svg-part-4" style="cursor: pointer;" onclick="selectApparatusPart(4)">
+                <path d="M 106 132 L 212 132 L 198 268 L 120 268 Z" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2"></path>
+                <!-- Ciekły/krzepnący stop w tyglu -->
+                <path d="M 112 165 L 206 165 L 195 262 L 123 262 Z" fill="var(--brass-tint)" stroke="var(--data-1)" stroke-width="1.5"></path>
+                <text x="159" y="246" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">STOP A–B</text>
+                <!-- Etykieta (4) -->
+                <circle cx="159" cy="294" r="14" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"></circle>
+                <text x="159" y="299" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="13" font-weight="600">4</text>
+              </g>
+
+              <!-- Naczynie z lodem i zimne końce (3) -->
+              <g id="svg-part-3" style="cursor: pointer;" onclick="selectApparatusPart(3)">
+                <rect x="330" y="182" width="126" height="122" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2"></rect>
+                <!-- Woda i lód (0 °C) -->
+                <rect x="336" y="210" width="114" height="88" rx="3" fill="var(--sky-tint)"></rect>
+                <polygon points="350,218 368,214 374,230 354,234" fill="none" stroke="var(--data-2)" stroke-width="1.3"></polygon>
+                <polygon points="402,224 422,218 430,236 408,240" fill="none" stroke="var(--data-2)" stroke-width="1.3"></polygon>
+                <polygon points="366,252 388,246 394,264 370,268" fill="none" stroke="var(--data-2)" stroke-width="1.3"></polygon>
+                <text x="393" y="286" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">LÓD 0 °C</text>
+                <!-- Etykieta (3) -->
+                <circle cx="393" cy="326" r="14" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"></circle>
+                <text x="393" y="331" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="13" font-weight="600">3</text>
+              </g>
+
+              <!-- Przewody termopary i gorące końce (2) -->
+              <g id="svg-part-2" style="cursor: pointer;" onclick="selectApparatusPart(2)">
+                <!-- Osłona ceramiczna w tyglu -->
+                <rect x="150" y="24" width="18" height="196" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <!-- Dwa różne metale termopary (np. Fe i konstantan) -->
+                <path d="M 155 212 L 155 24 L 372 24 L 372 246" fill="none" stroke="var(--data-1)" stroke-width="2.5"></path>
+                <path d="M 163 212 L 163 38 L 414 38 L 414 246" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="6 3"></path>
+                <!-- Spoina gorąca -->
+                <circle cx="159" cy="214" r="5" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"></circle>
+                <!-- Spoiny zimne w lodzie -->
+                <circle cx="372" cy="246" r="4.5" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.2"></circle>
+                <circle cx="414" cy="246" r="4.5" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.2"></circle>
+                <!-- Etykieta (2) -->
+                <circle cx="242" cy="24" r="14" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"></circle>
+                <text x="242" y="29" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="13" font-weight="600">2</text>
+              </g>
+
+              <!-- Miliwoltomierz i miernik czasu (5) -->
+              <g id="svg-part-5" style="cursor: pointer;" onclick="selectApparatusPart(5)">
+                <!-- Przewody miedziane do miliwoltomierza -->
+                <path d="M 372 246 L 372 130 L 494 130" fill="none" stroke="var(--positive)" stroke-width="2"></path>
+                <path d="M 414 246 L 414 150 L 494 150" fill="none" stroke="var(--positive)" stroke-width="2"></path>
+                <!-- Obudowa miernika -->
+                <rect x="494" y="88" width="118" height="106" rx="6" fill="var(--surface-container)" stroke="var(--positive)" stroke-width="2"></rect>
+                <!-- Tarcza / wyświetlacz -->
+                <rect x="506" y="102" width="94" height="44" rx="3" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <text x="553" y="124" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="13" font-weight="600">mV → °C</text>
+                <text x="553" y="140" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Δτ = 15 s</text>
+                <text x="553" y="176" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">MILIWOLTOMIERZ</text>
+                <!-- Etykieta (5) -->
+                <circle cx="553" cy="64" r="14" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"></circle>
+                <text x="553" y="69" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="13" font-weight="600">5</text>
+              </g>
+            </svg>
+          </div>
+          <div id="apparatus-detail" class="callout callout-brass" style="margin-top: var(--space-md);">
+            <div class="coord-label" id="apparatus-detail-tag">Element 1 · Piec oporowy</div>
+            <p id="apparatus-detail-text" style="margin-top: var(--space-xs); margin-bottom: 0;">
+              Służy do stopienia czystego składnika lub badanego stopu o ściśle odważonym składzie masowym, a następnie do kontrolowanego, powolnego chłodzenia w warunkach zbliżonych do równowagowych.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-block" style="padding-top: 0; gap: var(--space-md);">
+          <div class="panel-low">
+            <h3>Składniki stanowiska pomiarowego</h3>
+            <div class="part-list" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn part-btn is-selected" id="part-btn-1" onclick="selectApparatusPart(1)">
+                <span class="part-num">1</span>
+                <span>Piec laboratoryjny (nagrzewanie i wolne chłodzenie)</span>
+              </button>
+              <button type="button" class="btn part-btn" id="part-btn-2" onclick="selectApparatusPart(2)">
+                <span class="part-num">2</span>
+                <span>Gorące końce termopary w osłonie (spoina pomiarowa)</span>
+              </button>
+              <button type="button" class="btn part-btn" id="part-btn-3" onclick="selectApparatusPart(3)">
+                <span class="part-num">3</span>
+                <span>Zimne końce w naczyniu z lodem (temperatura odniesienia 0 °C)</span>
+              </button>
+              <button type="button" class="btn part-btn" id="part-btn-4" onclick="selectApparatusPart(4)">
+                <span class="part-num">4</span>
+                <span>Tygiel z badanym stopem metalicznym</span>
+              </button>
+              <button type="button" class="btn part-btn" id="part-btn-5" onclick="selectApparatusPart(5)">
+                <span class="part-num">5</span>
+                <span>Miliwoltomierz (lub miernik cyfrowy) i miernik czasu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-low">
+            <h3>Zasada analizy cieplnej</h3>
+            <p>
+              Pomiar opiera się na <strong>zjawisku termoelektrycznym</strong> — powstawaniu siły termoelektrycznej (SEM) zależnej od różnicy temperatur pomiędzy spoiną gorącą umieszczoną w stopie a spoiną zimną utrzymywaną w stałej temperaturze lodu (0 °C). Do badania stopów niskotopliwych zaleca się termopary <strong>żelazo–konstantan</strong>.
+            </p>
+            <p>
+              Rejestrując temperaturę stopionego materiału w stałych odstępach czasu (np. co 15 s), wykreśla się <strong>krzywą chłodzenia</strong>. Załamania i poziome przystanki na tej krzywej wyznaczają <strong>punkty krytyczne</strong> (temperatury krzepnięcia, przemian alotropowych i przemian fazowych w stanie stałym). Poza metodą z termoparą punkty krytyczne wyznacza się również metodą różnicową Roberts-Austena, analizą dylatometryczną oraz za pomocą automatycznych systemów rejestracji komputerowej.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2: POJĘCIA PODSTAWOWE I REGUŁA FAZ GIBBSA -->
+    <section id="regula-faz" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Rozdział II · Podstawy termodynamiczne krzepnięcia</div>
+        <h2>Przystanki temperaturowe i załamania wynikają z <em>reguły faz Gibbsa</em> oraz ciepła krystalizacji</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel-low">
+          <div class="badge">Składnik</div>
+          <h3 style="margin-top: var(--space-sm);">Czysty pierwiastek lub trwały związek</h3>
+          <p>
+            Czysty metal składa się w 100% z jednego pierwiastka. Stop metaliczny zawiera co najmniej dwa składniki (metale lub niemetale, np. węgiel). W układzie żelazo–węgiel jednym ze składników może być trwały związek międzywęzłowy — cementyt (Fe₃C o zawartości 6,67% C).
+          </p>
+        </article>
+        <article class="panel-low">
+          <div class="badge badge-brass">Faza</div>
+          <h3 style="margin-top: var(--space-sm);">Jednorodna część układu</h3>
+          <p>
+            Faza jest jednorodna pod względem składu chemicznego i budowy (sieci krystalicznej), a od reszty układu oddziela ją wyraźna powierzchnia rozdziału — <strong>granica faz</strong>, na której właściwości zmieniają się skokowo. Wyróżniamy ciecz (L), czyste pierwiastki, roztwory stałe (α, β, γ) oraz fazy międzymetaliczne.
+          </p>
+        </article>
+        <article class="panel-low">
+          <div class="badge badge-mint">Utajone ciepło</div>
+          <h3 style="margin-top: var(--space-sm);">Mechanizm przystanku na krzywej</h3>
+          <p>
+            Podczas powstawania i rozrostu zarodków fazy stałej z roztworu ciekłego wydziela się <strong>utajone ciepło krzepnięcia</strong>. Przenika ono do otaczającej cieczy, hamując spadek temperatury — przy przemianie niezmiennej (S = 0) temperatura stoi w miejscu aż do wyczerpania cieczy.
+          </p>
+        </article>
+      </div>
+
+      <div class="formula-box">
+        <div>
+          <div class="coord-label">Uproszczona reguła faz Gibbsa (p = const)</div>
+          <div class="formula-math">S = m &minus; f + 1</div>
+        </div>
+        <div style="flex: 1; min-width: 240px;">
+          <p style="margin-bottom: var(--space-xs);">
+            <strong>S</strong> — liczba stopni swobody układu (ile parametrów: temperatury lub stężeń faz można zmienić niezależnie bez naruszenia równowagi);
+            <strong>m</strong> — liczba składników niezależnych (1 dla czystego metalu, 2 dla stopu dwuskładnikowego);
+            <strong>f</strong> — liczba faz współistniejących w równowadze.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interaktywny Kalkulator Reguły Faz Gibbsa -->
+      <div class="panel">
+        <div class="split-asymmetric">
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <div class="coord-label">Interaktywny analizator termodynamiczny</div>
+              <h3>Kalkulator reguły faz Gibbsa i kształtu krzywej chłodzenia</h3>
+            </div>
+            <div class="control-row">
+              <div class="field-group" style="flex: 1; min-width: 200px;">
+                <label class="field-label" for="gibbs-m">Liczba składników niezależnych (m)</label>
+                <select id="gibbs-m" class="select-box" onchange="updateGibbsCalculator()">
+                  <option value="1">m = 1 · Czysty metal lub związek</option>
+                  <option value="2" selected>m = 2 · Stop dwuskładnikowy (A–B)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex: 1; min-width: 200px;">
+                <label class="field-label" for="gibbs-f">Liczba faz w równowadze (f)</label>
+                <select id="gibbs-f" class="select-box" onchange="updateGibbsCalculator()">
+                  <option value="1">f = 1 · Obszar jednofazowy (L lub α)</option>
+                  <option value="2" selected>f = 2 · Obszar dwufazowy (L + α)</option>
+                  <option value="3">f = 3 · Przemiana niezmienna (L_E ⇄ α + β)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom: var(--space-xs);">Przykłady z układów równowagi</div>
+              <div class="control-row" style="gap: var(--space-xs);">
+                <button type="button" class="btn" onclick="applyGibbsPreset(1, 2, 'Czyste Fe w 1538 °C')">Czyste Fe (1538 °C)</button>
+                <button type="button" class="btn" onclick="applyGibbsPreset(2, 1, 'Ciecz L powyżej likwidusu')">Ciecz stopowa L</button>
+                <button type="button" class="btn" onclick="applyGibbsPreset(2, 2, 'Krystalizacja L + α między likwidusem a solidusem')">Strefa L + α</button>
+                <button type="button" class="btn" onclick="applyGibbsPreset(2, 3, 'Przemiana eutektyczna / eutektoidalna')">Przemiana eutektyczna</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap;">
+              <div>
+                <div class="coord-label">Wynik obliczeń</div>
+                <div id="gibbs-equation" class="tabular" style="font-family: var(--font-label); font-size: 1.5rem; font-weight: 600; color: var(--primary); margin-top: var(--space-xs);">
+                  S = 2 &minus; 2 + 1 = 1
+                </div>
+              </div>
+              <span id="gibbs-badge" class="badge badge-brass">Układ jednozmienny</span>
+            </div>
+            <p id="gibbs-explanation" style="font-size: 0.94rem; margin: 0;">
+              W obszarze dwufazowym stopu dwuskładnikowego (np. L + α) zmianie temperatury towarzyszy ciągła zmiana składu chemicznego cieczy wzdłuż linii likwidus i kryształów wzdłuż solidusu. Na krzywej chłodzenia pojawia się wyraźne załamanie (zmniejszenie nachylenia), lecz brak przystanku poziomego.
+            </p>
+            <svg id="gibbs-mini-svg" viewBox="0 0 320 110" style="width: 100%; height: 110px; display: block;" role="img" aria-label="Charakterystyczny fragment krzywej chłodzenia dla wybranej liczby stopni swobody"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3: INTERAKTYWNY SYMULATOR KRZYWEJ CHŁODZENIA I KONSTRUKCJI WYKRESU -->
+    <section id="symulator" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Rozdział III · Laboratorium wirtualne</div>
+        <h2>Symulator krzywej chłodzenia i <em>konstrukcji</em> wykresu równowagi fazowej</h2>
+        <p class="muted" style="margin-top: var(--space-xs);">
+          Wybierz typ układu dwuskładnikowego, nastaw skład chemiczny badanego stopu i uruchom chłodzenie z temperatury stanu ciekłego. Każdy wykryty punkt krytyczny (załamanie na likwidusie/solidusie lub poziomy przystanek przy S = 0) zostanie zrzutowany na wykres temperatura–stężenie.
+        </p>
+      </div>
+
+      <!-- Panel Sterowania Symulatorem -->
+      <div class="panel">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div class="field-group" style="flex: 1.4; min-width: 240px;">
+            <label class="field-label" for="sim-system">Układ równowagi fazowej</label>
+            <select id="sim-system" class="select-box" onchange="changeSimSystem(this.value)">
+              <option value="isomorphous">1. Nieograniczona rozpuszczalność w stanie stałym (A–B, typ Cu–Ni)</option>
+              <option value="eutectic">2. Układ z przemianą eutektyczną i ograniczoną rozpuszczalnością (A–B)</option>
+              <option value="fec">3. Układ równowagi żelazo–cementyt (Fe–Fe₃C, 0–6,67% C)</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="flex: 1; min-width: 210px;">
+            <label class="field-label" for="sim-comp-num" id="sim-comp-label">Skład stopu (% masowy składnika B)</label>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <input type="range" id="sim-comp-slider" class="range-slider" min="0" max="100" step="1" value="50" oninput="syncCompositionFromSlider(this.value)">
+              <input type="number" id="sim-comp-num" class="input-box" style="width: 92px;" min="0" max="100" step="1" value="50" oninput="syncCompositionFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group" style="min-width: 170px;">
+            <label class="field-label" for="sim-speed">Szybkość symulacji</label>
+            <select id="sim-speed" class="select-box" onchange="updateSimSpeed(this.value)">
+              <option value="1">1× (pomiar precyzyjny)</option>
+              <option value="2" selected>2× (standard laboratoryjny)</option>
+              <option value="4">4× (szybka rejestracja)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Presety składów -->
+        <div style="margin-bottom: var(--space-md);">
+          <div class="field-label" style="margin-bottom: var(--space-xs);">Szybki wybór badanych próbek (krzywe charakterystyczne)</div>
+          <div id="sim-presets" class="control-row" style="gap: var(--space-xs);"></div>
+        </div>
+
+        <!-- Przyciski sterowania czasem i konstrukcją wykresu -->
+        <div class="control-row" style="justify-content: space-between; border-top: var(--hairline); padding-top: var(--space-md);">
+          <div class="control-row" style="gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="btn-sim-play" onclick="toggleSimPlay()">Rozpocznij chłodzenie</button>
+            <button type="button" class="btn" id="btn-sim-complete" onclick="completeCurrentCooling()">Zakończ pomiar natychmiast</button>
+            <button type="button" class="btn" id="btn-sim-reset" onclick="resetCurrentCooling()">Resetuj krzywą</button>
+          </div>
+          <div class="control-row" style="gap: var(--space-sm);">
+            <button type="button" class="btn btn-active" id="btn-toggle-lines" onclick="toggleTheoreticalLines()">Ukryj linie wzorcowe (tryb odkrywcy)</button>
+            <button type="button" class="btn" id="btn-sample-all" onclick="sampleAllRepresentativeAlloys()">Wyznacz serię próbek na wykres</button>
+            <button type="button" class="btn" id="btn-clear-points" onclick="clearMeasuredPoints(this)">Wyczyść punkty</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetria na żywo -->
+      <div class="telemetry-grid">
+        <div class="metric-tile">
+          <div class="coord-label">Temperatura termopary</div>
+          <div class="metric-val" id="tel-temp" style="color: var(--primary);">1550 °C</div>
+        </div>
+        <div class="metric-tile">
+          <div class="coord-label">Czas chłodzenia (τ)</div>
+          <div class="metric-val" id="tel-time">0,0 s</div>
+        </div>
+        <div class="metric-tile">
+          <div class="coord-label">Obecne fazy w tyglu</div>
+          <div class="metric-val" id="tel-phases" style="color: var(--tertiary);">L (ciecz)</div>
+        </div>
+        <div class="metric-tile">
+          <div class="coord-label">Stopnie swobody (Gibbs)</div>
+          <div class="metric-val" id="tel-gibbs" style="color: var(--positive);">S = 2</div>
+        </div>
+        <div class="metric-tile">
+          <div class="coord-label">Mikrostruktura końcowa</div>
+          <div class="metric-val" id="tel-final" style="font-size: 0.98rem;">Roztwór stały α</div>
+        </div>
+      </div>
+
+      <div class="status-banner" id="sim-status-banner">
+        <span id="sim-status-text">Gotowy do pomiaru. Kliknij „Rozpocznij chłodzenie”, aby obserwować rejestrację krzywej T = f(τ) i wykrywać punkty krytyczne.</span>
+        <span class="badge" id="sim-points-count">Zebrane punkty: 0</span>
+      </div>
+
+      <!-- Dwa zsynchronizowane wykresy: Krzywa chłodzenia (lewy) + Wykres fazowy (prawy) -->
+      <div class="split-simulator">
+        <div class="panel" style="display: grid; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap;">
+            <h3>a) Krzywa chłodzenia T = f(τ)</h3>
+            <span class="coord-label" id="cooling-curve-subtitle">Skład: 50% B</span>
+          </div>
+          <div class="chart-well">
+            <svg id="svg-cooling-curve" class="chart-svg" viewBox="0 0 540 380" role="img" aria-label="Wykres krzywej chłodzenia T w funkcji czasu tau z oznaczonymi punktami krytycznymi"></svg>
+          </div>
+          <div id="cooling-events-log" class="observation-well" style="font-family: var(--font-label); font-size: 0.82rem; color: var(--on-surface-variant);">
+            Wykryte punkty krytyczne na bieżącej krzywej pojawią się tutaj w trakcie chłodzenia.
+          </div>
+        </div>
+
+        <div class="panel" style="display: grid; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap;">
+            <h3>b) Konstrukcja wykresu równowagi fazowej</h3>
+            <span class="coord-label" id="phase-diagram-subtitle">T = f(% mas.)</span>
+          </div>
+          <div class="chart-well">
+            <svg id="svg-phase-diagram" class="chart-svg" viewBox="0 0 560 380" role="img" aria-label="Konstruowany wykres równowagi fazowej stopu dwuskładnikowego z przeniesionymi punktami krytycznymi"></svg>
+          </div>
+          <div class="card-wrapper">
+            <div class="micro-well">
+              <svg id="svg-microstructure" class="micro-svg" viewBox="0 0 160 160" role="img" aria-label="Schematyczna mikrostruktura w tyglu podczas chłodzenia"></svg>
+              <div style="display: grid; gap: var(--space-xs);">
+                <div class="coord-label">Podgląd mikrostruktury w tyglu</div>
+                <div id="micro-title" style="font-family: var(--font-headline); font-size: 1.2rem; color: var(--on-surface);">Jednorodny roztwór ciekły L</div>
+                <p id="micro-desc" style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+                  Powyżej linii likwidus wszystkie atomy składników są w pełni rozpuszczone w cieczy. Układ jest jednofazowy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela zebranych punktów krytycznych -->
+      <details class="note-drawer" open>
+        <summary>Dziennik pomiarów laboratoryjnych — zarejestrowane punkty krytyczne</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stężenie stopu</th>
+                <th class="num-col">Punkt 1 (Likwidus)</th>
+                <th class="num-col">Punkt 2 / Solidus</th>
+                <th class="num-col">Przystanek S = 0</th>
+                <th>Opis strukturalny po ostygnięciu</th>
+              </tr>
+            </thead>
+            <tbody id="measured-table-body">
+              <tr>
+                <td colspan="5" class="muted">Brak zarejestrowanych pomiarów. Przeprowadź chłodzenie stopu lub użyj przycisku „Wyznacz serię próbek na wykres”.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ROZDZIAŁ 4: OPIS FAZOWY, OPIS STRUKTURALNY I REGUŁA DŹWIGNI -->
+    <section id="opis-dzwignia" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Rozdział IV · Interpretacja mikrostruktury i obliczenia ilościowe</div>
+        <h2>Dwa opisy tego samego wykresu oraz <em>reguła dźwigni</em> do obliczania udziału faz</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3>Opis fazowy vs. opis strukturalny</h3>
+            <div class="control-row" style="gap: var(--space-xs);">
+              <button type="button" class="btn btn-active" id="btn-desc-phase" onclick="setDescriptionMode('phase')">Opis fazowy</button>
+              <button type="button" class="btn" id="btn-desc-struct" onclick="setDescriptionMode('struct')">Opis strukturalny</button>
+            </div>
+          </div>
+
+          <div id="desc-mode-content" class="callout">
+            <div class="coord-label" id="desc-mode-tag">Opis fazowy · Wyłącznie rodzaje faz</div>
+            <p id="desc-mode-text" style="margin-top: var(--space-xs);">
+              Podaje wyłącznie nazwy faz występujących w danym polu wykresu, bez uwzględniania ich morfologii ani kolejności wydzielania. W układzie eutektycznym bez rozpuszczalności wyróżniamy jedynie obszary: <strong>(L)</strong>, <strong>(L + A)</strong>, <strong>(L + B)</strong> oraz w stanie stałym <strong>(A + B)</strong> — jednakowy opis dla każdego stopu od 0,1% do 99,9% B.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Zakres stopów</th>
+                  <th>Opis fazowy (temp. pokojowa)</th>
+                  <th>Opis strukturalny (morfologia)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Stopy podeutektyczne (0 &lt; %B &lt; E)</td>
+                  <td>(A + B) lub (α + β)</td>
+                  <td>Kryształy pierwotne A (lub α) + mieszanina eutektyczna <strong>Et</strong></td>
+                </tr>
+                <tr>
+                  <td>Stop eutektyczny (%B = E)</td>
+                  <td>(A + B) lub (α + β)</td>
+                  <td>100% drobnoziarnistej mieszaniny eutektycznej <strong>Et</strong></td>
+                </tr>
+                <tr>
+                  <td>Stopy nadeutektyczne (E &lt; %B &lt; 100)</td>
+                  <td>(A + B) lub (α + β)</td>
+                  <td>Kryształy pierwotne B (lub β) + mieszanina eutektyczna <strong>Et</strong></td>
+                </tr>
+                <tr>
+                  <td>Stal podeutektoidalna (0,02–0,76% C)</td>
+                  <td>(α + Fe₃C)</td>
+                  <td>Ziarna plastycznego ferrytu (F) + ziarna perlitu (P)</td>
+                </tr>
+                <tr>
+                  <td>Żeliwo białe eutektyczne (4,3% C)</td>
+                  <td>(α + Fe₃C)</td>
+                  <td>100% <strong>ledeburytu przemienionego</strong> (perlit + cementyt)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Kalkulator Reguły Dźwigni -->
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <div class="coord-label">Kalkulator ilościowy</div>
+            <h3>Reguła dźwigni (udział masowy faz)</h3>
+            <p class="muted" style="font-size: 0.92rem; margin-top: var(--space-xs);">
+              Przez badany punkt przeprowadza się poziomą izotermę aż do przecięcia z liniami granicznymi faz (ramiona <em>a</em> i <em>b</em>). Ilość fazy jest wprost proporcjonalna do przeciwległego ramienia dźwigni.
+            </p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="lever-preset">Przypadek obliczeniowy</label>
+            <select id="lever-preset" class="select-box" onchange="applyLeverPreset(this.value)">
+              <option value="ledeburite">Ledeburyt w 1147 °C (punkt C = 4,3% C; granice E = 2,14% i F = 6,67%)</option>
+              <option value="hyposteel">Stal podeutektoidalna 0,30% C w 20 °C (ferryt 0,02% i perlit 0,76%)</option>
+              <option value="hyposteel_cem">Stal podeutektoidalna 0,40% C — udział faz α (0,02%) i Fe₃C (6,67%)</option>
+              <option value="eutectic_hypo">Stop podeutektyczny A–B: 25% B w 540 °C (α = 10% B, Et = 45% B)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="lever-num">Stężenie badanego stopu (%)</label>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <input type="range" id="lever-slider" class="range-slider" min="2.14" max="6.67" step="0.01" value="4.30" oninput="syncLeverFromSlider(this.value)">
+              <input type="number" id="lever-num" class="input-box" style="width: 96px;" min="2.14" max="6.67" step="0.01" value="4.30" oninput="syncLeverFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <svg id="svg-lever" viewBox="0 0 420 120" style="width: 100%; height: 120px; display: block;" role="img" aria-label="Wizualizacja dźwigni i ramion a oraz b"></svg>
+          </div>
+
+          <div class="formula-box" style="padding: var(--space-md);">
+            <div style="width: 100%; display: grid; gap: var(--space-sm);">
+              <div class="coord-label">Podstawienie do wzoru</div>
+              <div id="lever-formula-text" class="tabular" style="font-family: var(--font-label); font-size: 0.9rem; color: var(--on-surface);"></div>
+              <div class="telemetry-grid" style="margin-top: var(--space-xs);">
+                <div class="metric-tile">
+                  <div class="coord-label" id="lever-left-name">Faza lewa</div>
+                  <div class="metric-val" id="lever-left-pct" style="color: var(--data-1);">52,3 %</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="coord-label" id="lever-right-name">Faza prawa</div>
+                  <div class="metric-val" id="lever-right-pct" style="color: var(--data-2);">47,7 %</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 5: PRZEGLĄD UKŁADÓW I WPŁYW SZYBKOŚCI CHŁODZENIA -->
+    <section id="przeglad-ukladow" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Rozdział V · Od układów modelowych do praktyki odlewniczej i obróbki cieplnej</div>
+        <h2>Przegląd układów dwuskładnikowych oraz granice stosowalności wykresów równowagi</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Typ układu</th>
+              <th>Przykłady stopów</th>
+              <th>Charakterystyka krzywych chłodzenia</th>
+              <th>Kluczowe fazy i struktury</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nieograniczona rozpuszczalność w stanie stałym</strong></td>
+              <td>Cu–Ni, Au–Ag, Au–Bi, Bi–Sb, Fe–Mn, Fe–Ni</td>
+              <td>Tylko dwa załamania na likwidusie i solidusie (S = 1). Brak przystanków poziomych dla stopów; szeroki odstęp likwidus–solidus sprzyja segregacji dendrytycznej (np. Cu–Sn).</td>
+              <td>Jednorodny ciągły roztwór stały różnowęzłowy α.</td>
+            </tr>
+            <tr>
+              <td><strong>Przemiana eutektyczna (ograniczona rozpuszczalność)</strong></td>
+              <td>Al–Si (t<sub>E</sub> = 577 °C), Al–Cu (max 5,7% Cu w 548 °C; 0,1% w 20 °C)</td>
+              <td>Załamanie na likwidusie (poza składem E) oraz wyraźny przystanek eutektyczny w stałej temperaturze t<sub>E</sub> (S = 0), najdłuższy dla stopu eutektycznego.</td>
+              <td>Mieszanina eutektyczna Et oraz fazy α, β i wydzielenia wtórne poniżej solwusu (podstawa przesycania i starzenia Al–Cu).</td>
+            </tr>
+            <tr>
+              <td><strong>Układ żelazo–cementyt (Fe–Fe₃C)</strong></td>
+              <td>Stale węglowe (0,02–2,14% C; praktycznie do 1,3% C) i żeliwa białe (2,14–6,67% C)</td>
+              <td>Przystanek eutektyczny w 1147 °C (4,3% C) oraz eutektoidalny w 727 °C (0,76% C). Temperatura topnienia Fe: 1538 °C; Fe₃C: 1252 °C.</td>
+              <td>Ferryt (α), austenit (γ), cementyt (Fe₃C), perlit (α + Fe₃C) i ledeburyt przemieniony (450 HB).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid">
+        <div class="callout">
+          <div class="coord-label">Rola szybkości chłodzenia w żeliwach</div>
+          <p style="margin-top: var(--space-xs);">
+            Wykres równowagi opisuje chłodzenie bardzo powolne. W odlewach żeliwnych warstwa wierzchnia przy ściance formy odlewniczej chłodzi się szybciej i może krzepnąć jako <strong>żeliwo białe</strong> (węgiel związany w cementycie), podczas gdy wolniej stygnące wnętrze lub grubsze ścianki pozwalają na wydzielenie węgla w postaci grafitu (żeliwo szare w osnowie perlitycznej lub ferrytycznej).
+          </p>
+        </div>
+        <div class="callout callout-brass">
+          <div class="coord-label">Chłodzenie nierównowagowe (wykresy CTP)</div>
+          <p style="margin-top: var(--space-xs);">
+            Przy dużych szybkościach chłodzenia (większych od krytycznej szybkości chłodzenia v<sub>kr</sub> podczas hartowania) przemiany dyfuzyjne nie nadążają i powstają struktury nierównowagowe: <strong>bainit</strong> lub <strong>martenzyt</strong>, których nie opisuje wykres równowagi Fe–Fe₃C, lecz wykresy CTPi (izotermiczne) i CTPc (chłodzenia ciągłego).
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin: 0; max-width: none;">
+      Opracowanie dydaktyczne przygotowane na podstawie materiałów z ćwiczeń laboratoryjnych i podstaw metaloznawstwa (analiza cieplna, układy dwuskładnikowe, układ Fe–Fe₃C oraz stopy metali nieżelaznych).
+    </p>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DANE KONFIGURACYJNE UKŁADÓW I OPISÓW (BEZPIECZNE LITERAŁY BACKTICK)
+       ========================================================================= */
+
+    var APPARATUS_PARTS = {
+      1: {
+        tag: `Element 1 · Piec oporowy`,
+        text: `Służy do stopienia czystego składnika lub badanego stopu o ściśle odważonym składzie masowym, a następnie do kontrolowanego, powolnego chłodzenia w warunkach zbliżonych do równowagowych.`
+      },
+      2: {
+        tag: `Element 2 · Gorące końce termopary`,
+        text: `Spoina pomiarowa dwóch różnych metali lub stopów (np. żelazo–konstantan dla stopów niskotopliwych), umieszczona w osłonie ochronnej bezpośrednio w tyglu z badanym ciekłym stopem.`
+      },
+      3: {
+        tag: `Element 3 · Zimne końce termopary w naczyniu z lodem`,
+        text: `Spoina odniesienia utrzymywana w topniejącym lodzie w stałej temperaturze 0 °C. Dzięki temu siła termoelektryczna zależy wyłącznie od zmian temperatury spoiny gorącej w tyglu.`
+      },
+      4: {
+        tag: `Element 4 · Tygiel z badanym stopem`,
+        text: `Naczynie z materiału ogniotrwałego (wysokotopliwego), w którym topi się i studzi kolejne próbki o zmiennym udziale masowym składników A i B (np. co 10%).`
+      },
+      5: {
+        tag: `Element 5 · Miliwoltomierz i miernik czasu`,
+        text: `Rejestruje napięcie termoelektryczne (przeliczane na °C) w równych odstępach czasu (np. co 15 s), co pozwala wykreślić krzywą chłodzenia T = f(τ) i wyznaczyć punkty krytyczne.`
+      }
+    };
+
+    var SYSTEMS = {
+      isomorphous: {
+        id: `isomorphous`,
+        name: `Układ A–B o nieograniczonej rozpuszczalności (typ Cu–Ni)`,
+        xLabel: `% masowy składnika B`,
+        xUnit: `% B`,
+        xMin: 0,
+        xMax: 100,
+        xStep: 1,
+        tMin: 200,
+        tMax: 1600,
+        tStart: 1550,
+        tEnd: 300,
+        leftName: `A (1085 °C)`,
+        rightName: `B (1455 °C)`,
+        presets: [
+          { label: `100% A (czysty metal)`, val: 0 },
+          { label: `25% B`, val: 25 },
+          { label: `50% B (stop I)`, val: 50 },
+          { label: `75% B`, val: 75 },
+          { label: `100% B (czysty metal)`, val: 100 }
+        ],
+        getCurves: function() {
+          var liq = [], sol = [];
+          for (var i = 0; i <= 100; i += 2) {
+            var x = i / 100;
+            var tL = 1085 + 370 * (1 - Math.pow(1 - x, 1.45));
+            var tS = 1085 + 370 * Math.pow(x, 1.55);
+            liq.push([i, tL]);
+            sol.push([i, tS]);
+          }
+          return {
+            lines: [
+              { name: `Likwidus`, pts: liq, color: `var(--data-1)`, dash: `` },
+              { name: `Solidus`, pts: sol, color: `var(--data-2)`, dash: `` }
+            ],
+            labels: [
+              { x: 50, y: 1510, text: `L (roztwór ciekły)`, color: `var(--on-surface-variant)` },
+              { x: 50, y: 1265, text: `L + α`, color: `var(--primary)` },
+              { x: 50, y: 760, text: `α (roztwór stały ciągły)`, color: `var(--positive)` }
+            ]
+          };
+        },
+        computeCooling: function(comp) {
+          var x = comp / 100;
+          var tL = 1085 + 370 * (1 - Math.pow(1 - x, 1.45));
+          var tS = 1085 + 370 * Math.pow(x, 1.55);
+          var pts = [];
+          var events = [];
+          var t = 0;
+          var dt = 0.4;
+          var rLiq = 28;
+          var rSol = 25;
+
+          if (comp === 0 || comp === 100) {
+            var tm = comp === 0 ? 1085 : 1455;
+            var tau1 = (1550 - tm) / rLiq;
+            var arrest = 24;
+            var tau2 = tau1 + arrest;
+            var tauEnd = tau2 + (tm - 300) / rSol;
+            for (t = 0; t <= tauEnd; t += dt) {
+              var temp, phases, gibbs, mode;
+              if (t < tau1) {
+                temp = 1550 - rLiq * t;
+                phases = `L (czysty metal)`;
+                gibbs = `S = 1 − 1 + 1 = 1`;
+                mode = `liquid`;
+              } else if (t <= tau2) {
+                temp = tm;
+                phases = `L + ${comp === 0 ? `A` : `B`} (krzepnięcie)`;
+                gibbs = `S = 1 − 2 + 1 = 0`;
+                mode = `arrest`;
+              } else {
+                temp = tm - rSol * (t - tau2);
+                phases = `Faza stała ${comp === 0 ? `A` : `B`}`;
+                gibbs = `S = 1 − 1 + 1 = 1`;
+                mode = `solid`;
+              }
+              pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+            }
+            events.push({ tau: tau1, temp: tm, kind: `arrest`, label: `Przystanek t_${comp === 0 ? `A` : `B`} = ${Math.round(tm)} °C (S=0)`, diagramRole: `likwidus/solidus` });
+            return {
+              pts: pts,
+              events: events,
+              tauMax: Math.ceil(tauEnd + 4),
+              p1: `${Math.round(tm)} °C`,
+              p2: `${Math.round(tm)} °C`,
+              arrest: `${Math.round(tm)} °C (S=0)`,
+              finalStruct: comp === 0 ? `100% ziarn metalu A` : `100% ziarn metalu B`
+            };
+          } else {
+            var tau1 = (1550 - tL) / rLiq;
+            var rTwoPhase = 10.5;
+            var tau2 = tau1 + (tL - tS) / rTwoPhase;
+            var tauEnd = tau2 + (tS - 300) / rSol;
+            for (t = 0; t <= tauEnd; t += dt) {
+              var temp, phases, gibbs, mode;
+              if (t < tau1) {
+                temp = 1550 - rLiq * t;
+                phases = `L (roztwór ciekły)`;
+                gibbs = `S = 2 − 1 + 1 = 2`;
+                mode = `liquid`;
+              } else if (t <= tau2) {
+                temp = tL - rTwoPhase * (t - tau1);
+                phases = `L + α (krystalizacja dendrytyczna)`;
+                gibbs = `S = 2 − 2 + 1 = 1`;
+                mode = `mushy`;
+              } else {
+                temp = tS - rSol * (t - tau2);
+                phases = `α (roztwór stały ciągły)`;
+                gibbs = `S = 2 − 1 + 1 = 2`;
+                mode = `solid`;
+              }
+              pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+            }
+            events.push({ tau: tau1, temp: tL, kind: `break1`, label: `1: Likwidus ${Math.round(tL)} °C (S=1)`, diagramRole: `likwidus` });
+            events.push({ tau: tau2, temp: tS, kind: `break2`, label: `2: Solidus ${Math.round(tS)} °C (S=2)`, diagramRole: `solidus` });
+            return {
+              pts: pts,
+              events: events,
+              tauMax: Math.ceil(tauEnd + 4),
+              p1: `${Math.round(tL)} °C`,
+              p2: `${Math.round(tS)} °C`,
+              arrest: `Brak (S ≥ 1)`,
+              finalStruct: `Jednorodny roztwór stały α`
+            };
+          }
+        }
+      },
+
+      eutectic: {
+        id: `eutectic`,
+        name: `Układ A–B z przemianą eutektyczną i ograniczoną rozpuszczalnością`,
+        xLabel: `% masowy składnika B`,
+        xUnit: `% B`,
+        xMin: 0,
+        xMax: 100,
+        xStep: 1,
+        tMin: 0,
+        tMax: 1100,
+        tStart: 1040,
+        tEnd: 40,
+        leftName: `A (960 °C)`,
+        rightName: `B (820 °C)`,
+        presets: [
+          { label: `100% A`, val: 0 },
+          { label: `6% B (strefa α)`, val: 6 },
+          { label: `25% B (podeutektyczny)`, val: 25 },
+          { label: `45% B (eutektyka E)`, val: 45 },
+          { label: `72% B (nadeutektyczny)`, val: 72 },
+          { label: `100% B`, val: 100 }
+        ],
+        getCurves: function() {
+          var liqL = [], liqR = [], solL = [], solR = [], solvL = [], solvR = [];
+          var i, x;
+          for (i = 0; i <= 45; i += 1) {
+            x = i / 100;
+            liqL.push([i, 960 - 420 * Math.pow(x / 0.45, 1.15)]);
+          }
+          for (i = 45; i <= 100; i += 1) {
+            x = i / 100;
+            liqR.push([i, 540 + 280 * Math.pow((x - 0.45) / 0.55, 1.15)]);
+          }
+          for (i = 0; i <= 10; i += 1) {
+            solL.push([i, 960 - 420 * Math.pow(i / 10, 0.95)]);
+          }
+          for (i = 88; i <= 100; i += 1) {
+            solR.push([i, 540 + 280 * Math.pow((i - 88) / 12, 0.95)]);
+          }
+          for (i = 3; i <= 10; i += 1) {
+            solvL.push([i, 20 + 520 * Math.pow((i - 3) / 7, 1.15)]);
+          }
+          for (i = 88; i <= 96; i += 1) {
+            solvR.push([i, 20 + 520 * Math.pow((96 - i) / 8, 1.15)]);
+          }
+          return {
+            lines: [
+              { name: `Likwidus (L)`, pts: liqL, color: `var(--data-1)`, dash: `` },
+              { name: `Likwidus (P)`, pts: liqR, color: `var(--data-1)`, dash: `` },
+              { name: `Solidus (α)`, pts: solL, color: `var(--data-2)`, dash: `` },
+              { name: `Solidus (β)`, pts: solR, color: `var(--data-2)`, dash: `` },
+              { name: `Izoterma eutektyczna t_E = 540 °C`, pts: [[10, 540], [88, 540]], color: `var(--positive)`, dash: `` },
+              { name: `Solwus α`, pts: solvL, color: `var(--data-3)`, dash: `5 4` },
+              { name: `Solwus β`, pts: solvR, color: `var(--data-3)`, dash: `5 4` }
+            ],
+            labels: [
+              { x: 48, y: 950, text: `L (roztwór ciekły)`, color: `var(--on-surface-variant)` },
+              { x: 20, y: 660, text: `L + α`, color: `var(--primary)` },
+              { x: 75, y: 640, text: `L + β`, color: `var(--primary)` },
+              { x: 45, y: 505, text: `Punkt E (45% B, 540 °C)`, color: `var(--positive)` },
+              { x: 26, y: 270, text: `α + Et`, color: `var(--tertiary)` },
+              { x: 67, y: 270, text: `β + Et`, color: `var(--tertiary)` },
+              { x: 4.5, y: 270, text: `α`, color: `var(--positive)` },
+              { x: 95.5, y: 270, text: `β`, color: `var(--positive)` }
+            ]
+          };
+        },
+        computeCooling: function(comp) {
+          var x = comp / 100;
+          var tE = 540;
+          var pts = [];
+          var events = [];
+          var rLiq = 22, rTwo = 10, rSol = 20;
+          var dt = 0.4;
+          var t;
+
+          if (comp === 0 || comp === 100) {
+            var tm = comp === 0 ? 960 : 820;
+            var tau1 = (1040 - tm) / rLiq;
+            var tau2 = tau1 + 22;
+            var tauEnd = tau2 + (tm - 40) / rSol;
+            for (t = 0; t <= tauEnd; t += dt) {
+              var temp, phases, gibbs, mode;
+              if (t < tau1) {
+                temp = 1040 - rLiq * t; phases = `L (czysty metal)`; gibbs = `S = 1 − 1 + 1 = 1`; mode = `liquid`;
+              } else if (t <= tau2) {
+                temp = tm; phases = `L + ${comp === 0 ? `A` : `B`}`; gibbs = `S = 1 − 2 + 1 = 0`; mode = `arrest`;
+              } else {
+                temp = tm - rSol * (t - tau2); phases = `Faza stała ${comp === 0 ? `A` : `B`}`; gibbs = `S = 1 − 1 + 1 = 1`; mode = `solid`;
+              }
+              pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+            }
+            events.push({ tau: tau1, temp: tm, kind: `arrest`, label: `Przystanek ${Math.round(tm)} °C (S=0)` });
+            return {
+              pts: pts, events: events, tauMax: Math.ceil(tauEnd + 4),
+              p1: `${Math.round(tm)} °C`, p2: `${Math.round(tm)} °C`, arrest: `${Math.round(tm)} °C (S=0)`,
+              finalStruct: comp === 0 ? `Czysty metal A` : `Czysty metal B`
+            };
+          }
+
+          if (comp === 45) {
+            var tau1 = (1040 - tE) / rLiq;
+            var tau2 = tau1 + 28;
+            var tauEnd = tau2 + (tE - 40) / rSol;
+            for (t = 0; t <= tauEnd; t += dt) {
+              var temp, phases, gibbs, mode;
+              if (t < tau1) {
+                temp = 1040 - rLiq * t; phases = `L (ciecz o składzie E)`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `liquid`;
+              } else if (t <= tau2) {
+                temp = tE; phases = `L_E ⇄ α + β (eutektyka)`; gibbs = `S = 2 − 3 + 1 = 0`; mode = `eutectic`;
+              } else {
+                temp = tE - rSol * (t - tau2); phases = `α + β (eutektyka Et)`; gibbs = `S = 2 − 2 + 1 = 1`; mode = `solid_eut`;
+              }
+              pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+            }
+            events.push({ tau: tau1, temp: tE, kind: `arrest`, label: `Przystanek eutektyczny t_E = 540 °C (S=0)` });
+            return {
+              pts: pts, events: events, tauMax: Math.ceil(tauEnd + 4),
+              p1: `540 °C`, p2: `—`, arrest: `540 °C (100% Et)`,
+              finalStruct: `100% mieszaniny eutektycznej Et = (α + β)`
+            };
+          }
+
+          if (comp > 10 && comp < 88) {
+            var isHypo = comp < 45;
+            var tL = isHypo
+              ? 960 - 420 * Math.pow(x / 0.45, 1.15)
+              : 540 + 280 * Math.pow((x - 0.45) / 0.55, 1.15);
+            var fEt = isHypo ? (comp - 10) / (45 - 10) : (88 - comp) / (88 - 45);
+            var arrestDur = Math.max(3, 28 * fEt);
+            var tau1 = (1040 - tL) / rLiq;
+            var tau2 = tau1 + (tL - tE) / rTwo;
+            var tau3 = tau2 + arrestDur;
+            var tauEnd = tau3 + (tE - 40) / rSol;
+            var primPhase = isHypo ? `α` : `β`;
+            for (t = 0; t <= tauEnd; t += dt) {
+              var temp, phases, gibbs, mode;
+              if (t < tau1) {
+                temp = 1040 - rLiq * t; phases = `L`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `liquid`;
+              } else if (t < tau2) {
+                temp = tL - rTwo * (t - tau1); phases = `L + ${primPhase}`; gibbs = `S = 2 − 2 + 1 = 1`; mode = `mushy`;
+              } else if (t <= tau3) {
+                temp = tE; phases = `L_E ⇄ α + β (eutektyka)`; gibbs = `S = 2 − 3 + 1 = 0`; mode = `eutectic`;
+              } else {
+                temp = tE - rSol * (t - tau3); phases = `α + β (${primPhase} + Et)`; gibbs = `S = 2 − 2 + 1 = 1`; mode = `solid_eut`;
+              }
+              pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+            }
+            events.push({ tau: tau1, temp: tL, kind: `break1`, label: `1: Likwidus ${Math.round(tL)} °C (S=1)` });
+            events.push({ tau: tau2, temp: tE, kind: `arrest`, label: `2: Przystanek t_E = 540 °C (${Math.round(fEt * 100)}% Et)` });
+            return {
+              pts: pts, events: events, tauMax: Math.ceil(tauEnd + 4),
+              p1: `${Math.round(tL)} °C`, p2: `540 °C`, arrest: `540 °C (${Math.round(fEt * 100)}% Et)`,
+              finalStruct: `${isHypo ? `Podeutektyczny: α + Et` : `Nadeutektyczny: β + Et`}`
+            };
+          }
+
+          // Terminal solid solutions (0 < comp <= 10 or 88 <= comp < 100)
+          var isLeft = comp <= 10;
+          var tL = isLeft
+            ? 960 - 420 * Math.pow(x / 0.45, 1.15)
+            : 540 + 280 * Math.pow((x - 0.45) / 0.55, 1.15);
+          var tS = isLeft
+            ? 960 - 420 * Math.pow(comp / 10, 0.95)
+            : 540 + 280 * Math.pow((comp - 88) / 12, 0.95);
+          var hasSolv = isLeft ? comp > 3 : comp < 96;
+          var tSolv = hasSolv
+            ? (isLeft ? 20 + 520 * Math.pow((comp - 3) / 7, 1.15) : 20 + 520 * Math.pow((96 - comp) / 8, 1.15))
+            : null;
+          var tau1 = (1040 - tL) / rLiq;
+          var tau2 = tau1 + Math.max(0.8, (tL - tS) / rTwo);
+          var tauSolv = hasSolv ? tau2 + (tS - tSolv) / rSol : null;
+          var tauEnd = hasSolv ? tauSolv + (tSolv - 40) / 15 : tau2 + (tS - 40) / rSol;
+          var mainPhase = isLeft ? `α` : `β`;
+          var secPhase = isLeft ? `β_wt` : `α_wt`;
+
+          for (t = 0; t <= tauEnd; t += dt) {
+            var temp, phases, gibbs, mode;
+            if (t < tau1) {
+              temp = 1040 - rLiq * t; phases = `L`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `liquid`;
+            } else if (t < tau2) {
+              temp = tL - rTwo * (t - tau1); phases = `L + ${mainPhase}`; gibbs = `S = 2 − 2 + 1 = 1`; mode = `mushy`;
+            } else if (!hasSolv || t < tauSolv) {
+              temp = tS - rSol * (t - tau2); phases = `${mainPhase} (roztwór stały)`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `solid`;
+            } else {
+              temp = tSolv - 15 * (t - tauSolv); phases = `${mainPhase} + ${secPhase}`; gibbs = `S = 2 − 2 + 1 = 1`; mode = `solid_sec`;
+            }
+            pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+          }
+          events.push({ tau: tau1, temp: tL, kind: `break1`, label: `1: Likwidus ${Math.round(tL)} °C` });
+          events.push({ tau: tau2, temp: tS, kind: `break2`, label: `2: Solidus ${Math.round(tS)} °C` });
+          if (hasSolv) {
+            events.push({ tau: tauSolv, temp: tSolv, kind: `break3`, label: `3: Solwus ${Math.round(tSolv)} °C (wydzielanie ${secPhase})` });
+          }
+          return {
+            pts: pts, events: events, tauMax: Math.ceil(tauEnd + 4),
+            p1: `${Math.round(tL)} °C`, p2: `${Math.round(tS)} °C`, arrest: `Brak (strefa ${mainPhase})`,
+            finalStruct: hasSolv ? `${mainPhase} + wydzielenia ${secPhase}` : `Jednorodny roztwór stały ${mainPhase}`
+          };
+        }
+      },
+
+      fec: {
+        id: `fec`,
+        name: `Układ równowagi żelazo–cementyt (Fe–Fe₃C)`,
+        xLabel: `Zawartość węgla (% masowy C)`,
+        xUnit: `% C`,
+        xMin: 0,
+        xMax: 6.67,
+        xStep: 0.05,
+        tMin: 200,
+        tMax: 1650,
+        tStart: 1600,
+        tEnd: 300,
+        leftName: `Fe (1538 °C)`,
+        rightName: `Fe₃C (1252 °C)`,
+        presets: [
+          { label: `0,0% C (czyste Fe)`, val: 0 },
+          { label: `0,30% C (stal podeutekt.)`, val: 0.30 },
+          { label: `0,76% C (stal eutekt.)`, val: 0.76 },
+          { label: `1,20% C (stal nadeutekt.)`, val: 1.20 },
+          { label: `3,00% C (żeliwo podeut.)`, val: 3.00 },
+          { label: `4,30% C (żeliwo eutektyczne)`, val: 4.30 },
+          { label: `5,00% C (żeliwo nadeut.)`, val: 5.00 }
+        ],
+        getCurves: function() {
+          var ac = [], cd = [], ae = [[0, 1538], [2.14, 1147]], gs = [[0, 912], [0.76, 727]], es = [[2.14, 1147], [0.76, 727]];
+          var c, gp = [[0, 912], [0.02, 727]];
+          for (c = 0; c <= 4.3; c += 0.1) {
+            ac.push([c, 1538 - 391 * Math.pow(c / 4.3, 1.05)]);
+          }
+          ac.push([4.3, 1147]);
+          for (c = 4.3; c <= 6.67; c += 0.1) {
+            cd.push([c, 1147 + 105 * Math.pow((c - 4.3) / 2.37, 1.1)]);
+          }
+          cd.push([6.67, 1252]);
+          return {
+            lines: [
+              { name: `Likwidus AC`, pts: ac, color: `var(--data-1)`, dash: `` },
+              { name: `Likwidus CD`, pts: cd, color: `var(--data-1)`, dash: `` },
+              { name: `Solidus AE`, pts: ae, color: `var(--data-2)`, dash: `` },
+              { name: `Izoterma eutektyczna ECF (1147 °C)`, pts: [[2.14, 1147], [6.67, 1147]], color: `var(--positive)`, dash: `` },
+              { name: `Linia A₃ (GS)`, pts: gs, color: `var(--data-3)`, dash: `5 3` },
+              { name: `Linia A_cm (ES)`, pts: es, color: `var(--data-4)`, dash: `5 3` },
+              { name: `Linia GP (granica ferrytu)`, pts: gp, color: `var(--data-context)`, dash: `` },
+              { name: `Izoterma eutektoidalna A₁ PSK (727 °C)`, pts: [[0.02, 727], [6.67, 727]], color: `var(--tertiary)`, dash: `` }
+            ],
+            labels: [
+              { x: 3.3, y: 1520, text: `L (ciecz)`, color: `var(--on-surface-variant)` },
+              { x: 1.0, y: 1020, text: `γ (austenit)`, color: `var(--primary)` },
+              { x: 4.3, y: 1185, text: `C (4,3% C · 1147 °C)`, color: `var(--positive)` },
+              { x: 0.76, y: 765, text: `S (0,76% C · 727 °C)`, color: `var(--tertiary)` },
+              { x: 1.4, y: 500, text: `STALE`, color: `var(--on-surface-variant)` },
+              { x: 4.4, y: 500, text: `ŻELIWA BIAŁE`, color: `var(--on-surface-variant)` }
+            ]
+          };
+        },
+        computeCooling: function(comp) {
+          var pts = [];
+          var events = [];
+          var dt = 0.5;
+          var rLiq = 26, rTwo = 12, rSol = 22;
+          var t;
+
+          if (comp <= 0.01) {
+            var tau1 = (1600 - 1538) / rLiq;
+            var tau2 = tau1 + 20;
+            var tau3 = tau2 + (1538 - 912) / rSol;
+            var tau4 = tau3 + 10;
+            var tauEnd = tau4 + (912 - 300) / rSol;
+            for (t = 0; t <= tauEnd; t += dt) {
+              var temp, phases, gibbs, mode;
+              if (t < tau1) { temp = 1600 - rLiq * t; phases = `L (czyste Fe)`; gibbs = `S = 1 − 1 + 1 = 1`; mode = `liquid`; }
+              else if (t <= tau2) { temp = 1538; phases = `L ⇄ Fe_γ (krzepnięcie)`; gibbs = `S = 1 − 2 + 1 = 0`; mode = `arrest`; }
+              else if (t < tau3) { temp = 1538 - rSol * (t - tau2); phases = `Fe_γ (austenit)`; gibbs = `S = 1 − 1 + 1 = 1`; mode = `solid`; }
+              else if (t <= tau4) { temp = 912; phases = `Fe_γ ⇄ Fe_α (alotropia)`; gibbs = `S = 1 − 2 + 1 = 0`; mode = `arrest`; }
+              else { temp = 912 - rSol * (t - tau4); phases = `Fe_α (ferryt)`; gibbs = `S = 1 − 1 + 1 = 1`; mode = `solid`; }
+              pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+            }
+            events.push({ tau: tau1, temp: 1538, kind: `arrest`, label: `Przystanek topnienia Fe: 1538 °C (S=0)` });
+            events.push({ tau: tau3, temp: 912, kind: `arrest`, label: `Przystanek alotropowy A₃: 912 °C (S=0)` });
+            return {
+              pts: pts, events: events, tauMax: Math.ceil(tauEnd + 4),
+              p1: `1538 °C`, p2: `912 °C`, arrest: `1538 °C i 912 °C`,
+              finalStruct: `Czyste żelazo techniczne (ziarna ferrytu α)`
+            };
+          }
+
+          if (comp <= 2.14) {
+            var tL = 1538 - 391 * Math.pow(comp / 4.3, 1.05);
+            var tS = 1538 - (391 * comp) / 2.14;
+            var tCrit = comp <= 0.76
+              ? 912 - ((912 - 727) * comp) / 0.76
+              : 727 + ((1147 - 727) * (comp - 0.76)) / (2.14 - 0.76);
+            var hasCrit = Math.abs(comp - 0.76) > 0.03;
+            var fPerlit = comp <= 0.76 ? comp / 0.76 : (6.67 - comp) / (6.67 - 0.76);
+            var arrestA1 = Math.max(6, 20 * fPerlit);
+
+            var tau1 = (1600 - tL) / rLiq;
+            var tau2 = tau1 + Math.max(0.8, (tL - tS) / rTwo);
+            var tauCrit = hasCrit ? tau2 + (tS - tCrit) / rSol : null;
+            var tauA1Start = hasCrit ? tauCrit + (tCrit - 727) / 14 : tau2 + (tS - 727) / rSol;
+            var tauA1End = tauA1Start + arrestA1;
+            var tauEnd = tauA1End + (727 - 300) / rSol;
+
+            for (t = 0; t <= tauEnd; t += dt) {
+              var temp, phases, gibbs, mode;
+              if (t < tau1) { temp = 1600 - rLiq * t; phases = `L`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `liquid`; }
+              else if (t < tau2) { temp = tL - rTwo * (t - tau1); phases = `L + γ`; gibbs = `S = 2 − 2 + 1 = 1`; mode = `mushy`; }
+              else if (hasCrit && t < tauCrit) { temp = tS - rSol * (t - tau2); phases = `γ (austenit)`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `solid`; }
+              else if (hasCrit && t < tauA1Start) {
+                temp = tCrit - 14 * (t - tauCrit);
+                phases = comp < 0.76 ? `γ + α (wydzielanie ferrytu)` : `γ + Fe₃C_II`;
+                gibbs = `S = 2 − 2 + 1 = 1`; mode = `solid_sec`;
+              } else if (!hasCrit && t < tauA1Start) {
+                temp = tS - rSol * (t - tau2); phases = `γ (austenit)`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `solid`;
+              } else if (t <= tauA1End) {
+                temp = 727; phases = `γ ⇄ α + Fe₃C (perlit)`; gibbs = `S = 2 − 3 + 1 = 0`; mode = `eutectic`;
+              } else {
+                temp = 727 - rSol * (t - tauA1End);
+                phases = `α + Fe₃C (stal)`; gibbs = `S = 2 − 2 + 1 = 1`; mode = `solid_eut`;
+              }
+              pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+            }
+            events.push({ tau: tau1, temp: tL, kind: `break1`, label: `1: Likwidus ${Math.round(tL)} °C` });
+            events.push({ tau: tau2, temp: tS, kind: `break2`, label: `2: Solidus ${Math.round(tS)} °C` });
+            if (hasCrit) {
+              events.push({ tau: tauCrit, temp: tCrit, kind: `break3`, label: `3: ${comp < 0.76 ? `A₃` : `A_cm`} = ${Math.round(tCrit)} °C` });
+            }
+            events.push({ tau: tauA1Start, temp: 727, kind: `arrest`, label: `Przystanek A₁ = 727 °C (przemiana perlityczna)` });
+
+            var fStruct = comp < 0.74
+              ? `Stal podeutektoidalna: ferryt (F) + perlit (P)`
+              : (comp <= 0.78 ? `Stal eutektoidalna: 100% perlitu (α + Fe₃C)` : `Stal nadeutektoidalna: perlit + cementyt wtórny`);
+            return {
+              pts: pts, events: events, tauMax: Math.ceil(tauEnd + 4),
+              p1: `${Math.round(tL)} °C`, p2: `${Math.round(tS)} °C`, arrest: `727 °C (A₁, S=0)`,
+              finalStruct: fStruct
+            };
+          }
+
+          // Żeliwa białe (2.14 < comp <= 6.67)
+          var isEutCast = Math.abs(comp - 4.3) < 0.04;
+          var isHypoCast = comp < 4.3;
+          var tL = isHypoCast
+            ? 1538 - 391 * Math.pow(comp / 4.3, 1.05)
+            : 1147 + 105 * Math.pow((comp - 4.3) / 2.37, 1.1);
+          var fLed = isHypoCast ? (comp - 2.14) / (4.3 - 2.14) : (6.67 - comp) / (6.67 - 4.3);
+          var dur1147 = isEutCast ? 24 : Math.max(4, 24 * fLed);
+          var fAustTotal = (6.67 - comp) / (6.67 - 0.76);
+          var dur727 = Math.max(4, 18 * fAustTotal);
+
+          var tau1 = (1600 - (isEutCast ? 1147 : tL)) / rLiq;
+          var tau2 = isEutCast ? tau1 : tau1 + (tL - 1147) / rTwo;
+          var tau3 = tau2 + dur1147;
+          var tau4 = tau3 + (1147 - 727) / 18;
+          var tau5 = tau4 + dur727;
+          var tauEnd = tau5 + (727 - 300) / rSol;
+
+          for (t = 0; t <= tauEnd; t += dt) {
+            var temp, phases, gibbs, mode;
+            if (t < tau1) {
+              temp = 1600 - rLiq * t; phases = `L`; gibbs = `S = 2 − 1 + 1 = 2`; mode = `liquid`;
+            } else if (!isEutCast && t < tau2) {
+              temp = tL - rTwo * (t - tau1);
+              phases = isHypoCast ? `L + γ` : `L + Fe₃C_I`;
+              gibbs = `S = 2 − 2 + 1 = 1`; mode = `mushy`;
+            } else if (t <= tau3) {
+              temp = 1147;
+              phases = `L_E ⇄ γ + Fe₃C (ledeburyt)`;
+              gibbs = `S = 2 − 3 + 1 = 0`; mode = `eutectic`;
+            } else if (t < tau4) {
+              temp = 1147 - 18 * (t - tau3);
+              phases = `γ + Fe₃C (ledeburyt + Fe₃C_II)`;
+              gibbs = `S = 2 − 2 + 1 = 1`; mode = `solid_sec`;
+            } else if (t <= tau5) {
+              temp = 727;
+              phases = `γ ⇄ perlit (ledeburyt przem.)`;
+              gibbs = `S = 2 − 3 + 1 = 0`; mode = `eutectic`;
+            } else {
+              temp = 727 - rSol * (t - tau5);
+              phases = `α + Fe₃C (żeliwo białe)`;
+              gibbs = `S = 2 − 2 + 1 = 1`; mode = `solid_eut`;
+            }
+            pts.push({ tau: t, temp: temp, phases: phases, gibbs: gibbs, mode: mode });
+          }
+
+          if (!isEutCast) {
+            events.push({ tau: tau1, temp: tL, kind: `break1`, label: `1: Likwidus ${Math.round(tL)} °C` });
+          }
+          events.push({ tau: tau2, temp: 1147, kind: `arrest`, label: `Przystanek 1147 °C (ledeburyt, S=0)` });
+          events.push({ tau: tau4, temp: 727, kind: `arrest`, label: `Przystanek 727 °C (ledeburyt przemieniony, S=0)` });
+
+          var castStruct = isEutCast
+            ? `Żeliwo eutektyczne: 100% ledeburytu przemienionego`
+            : (isHypoCast
+              ? `Żeliwo białe podeutektyczne: perlit + Fe₃C_II + ledeburyt przem.`
+              : `Żeliwo białe nadeutektyczne: Fe₃C_I + ledeburyt przemieniony`);
+          return {
+            pts: pts, events: events, tauMax: Math.ceil(tauEnd + 4),
+            p1: isEutCast ? `1147 °C` : `${Math.round(tL)} °C`,
+            p2: `1147 °C`,
+            arrest: `1147 °C i 727 °C`,
+            finalStruct: castStruct
+          };
+        }
+      }
+    };
+
+    var LEVER_PRESETS = {
+      ledeburite: {
+        min: 2.14, max: 6.67, step: 0.01, val: 4.30,
+        leftLabel: `Austenit (γ)`, rightLabel: `Cementyt (Fe₃C)`,
+        note: `Izoterma ECF (1147 °C) w układzie Fe–Fe₃C`
+      },
+      hyposteel: {
+        min: 0.02, max: 0.76, step: 0.01, val: 0.30,
+        leftLabel: `Ferryt (F)`, rightLabel: `Perlit (P)`,
+        note: `Udział składników strukturalnych poniżej 727 °C`
+      },
+      hyposteel_cem: {
+        min: 0.02, max: 6.67, step: 0.01, val: 0.40,
+        leftLabel: `Faza ferrytu (α)`, rightLabel: `Faza cementytu (Fe₃C)`,
+        note: `Udział faz w temperaturze pokojowej`
+      },
+      eutectic_hypo: {
+        min: 10, max: 45, step: 0.5, val: 25,
+        leftLabel: `Kryształy pierwotne α`, rightLabel: `Eutektyka Et`,
+        note: `Stop podeutektyczny A–B w 540 °C`
+      }
+    };
+
+    /* =========================================================================
+       STAN APLIKACJI I PERSYSTENCJA (notebookAppApi)
+       ========================================================================= */
+
+    var appState = {
+      selectedPart: 1,
+      gibbsM: 2,
+      gibbsF: 2,
+      systemId: `eutectic`,
+      comp: 25,
+      speed: 2,
+      showTheoreticalLines: false,
+      measuredBySystem: {
+        isomorphous: [],
+        eutectic: [],
+        fec: []
+      },
+      descMode: `phase`,
+      leverPresetKey: `ledeburite`,
+      leverComp: 4.30
+    };
+
+    var simRuntime = {
+      playing: false,
+      progressTau: 0,
+      lastTimestamp: 0,
+      animId: null,
+      computed: null
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Ignoruj błędy w podglądzie bez hosta */
+      }
+    }
+
+    async function loadAndInit() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedPart) appState.selectedPart = saved.selectedPart;
+            if (saved.gibbsM) appState.gibbsM = saved.gibbsM;
+            if (saved.gibbsF) appState.gibbsF = saved.gibbsF;
+            if (saved.systemId && SYSTEMS[saved.systemId]) appState.systemId = saved.systemId;
+            if (typeof saved.comp === `number`) appState.comp = saved.comp;
+            if (saved.speed) appState.speed = saved.speed;
+            if (typeof saved.showTheoreticalLines === `boolean`) appState.showTheoreticalLines = saved.showTheoreticalLines;
+            if (saved.measuredBySystem) appState.measuredBySystem = saved.measuredBySystem;
+            if (saved.descMode) appState.descMode = saved.descMode;
+            if (saved.leverPresetKey && LEVER_PRESETS[saved.leverPresetKey]) appState.leverPresetKey = saved.leverPresetKey;
+            if (typeof saved.leverComp === `number`) appState.leverComp = saved.leverComp;
+          }
+        }
+      } catch (e) {
+        /* Kontynuuj z wartościami domyślnymi */
+      }
+
+      selectApparatusPart(appState.selectedPart, true);
+      var gm = document.getElementById(`gibbs-m`);
+      var gf = document.getElementById(`gibbs-f`);
+      if (gm) gm.value = String(appState.gibbsM);
+      if (gf) gf.value = String(appState.gibbsF);
+      updateGibbsCalculator(true);
+
+      var sysSel = document.getElementById(`sim-system`);
+      if (sysSel) sysSel.value = appState.systemId;
+      var spdSel = document.getElementById(`sim-speed`);
+      if (spdSel) spdSel.value = String(appState.speed);
+
+      applySystemUI();
+      updateTheoreticalButton();
+      recomputeSimulation(true);
+      // Rozpocznij od jednego przejrzystego przykładu na wykresie lub pełnej gotowości
+      if (simRuntime.computed && simRuntime.computed.pts.length > 0) {
+        simRuntime.progressTau = simRuntime.computed.tauMax;
+        recordMeasurementForCurrent();
+        renderSimulationFrame();
+      }
+
+      setDescriptionMode(appState.descMode, true);
+      var levSel = document.getElementById(`lever-preset`);
+      if (levSel) levSel.value = appState.leverPresetKey;
+      applyLeverPreset(appState.leverPresetKey, true, appState.leverComp);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ 1: STANOWISKO Z TERMOPARĄ
+       ========================================================================= */
+
+    function selectApparatusPart(num, skipSave) {
+      appState.selectedPart = num;
+      for (var i = 1; i <= 5; i++) {
+        var btn = document.getElementById(`part-btn-${i}`);
+        if (btn) {
+          if (i === num) btn.classList.add(`is-selected`);
+          else btn.classList.remove(`is-selected`);
+        }
+        var grp = document.getElementById(`svg-part-${i}`);
+        if (grp) {
+          grp.style.opacity = (i === num) ? `1` : `0.62`;
+        }
+      }
+      var info = APPARATUS_PARTS[num];
+      var tagEl = document.getElementById(`apparatus-detail-tag`);
+      var textEl = document.getElementById(`apparatus-detail-text`);
+      if (info && tagEl && textEl) {
+        tagEl.textContent = info.tag;
+        textEl.textContent = info.text;
+      }
+      if (!skipSave) saveAppState();
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ 2: KALKULATOR REGUŁY FAZ GIBBSA
+       ========================================================================= */
+
+    function applyGibbsPreset(m, f, label) {
+      var gm = document.getElementById(`gibbs-m`);
+      var gf = document.getElementById(`gibbs-f`);
+      if (gm) gm.value = String(m);
+      if (gf) gf.value = String(f);
+      updateGibbsCalculator();
+    }
+
+    function updateGibbsCalculator(skipSave) {
+      var gm = document.getElementById(`gibbs-m`);
+      var gf = document.getElementById(`gibbs-f`);
+      if (!gm || !gf) return;
+      var m = parseInt(gm.value, 10);
+      var f = parseInt(gf.value, 10);
+      if (m === 1 && f > 2) {
+        f = 2;
+        gf.value = `2`;
+      }
+      appState.gibbsM = m;
+      appState.gibbsF = f;
+
+      var s = m - f + 1;
+      var eqEl = document.getElementById(`gibbs-equation`);
+      var badgeEl = document.getElementById(`gibbs-badge`);
+      var expEl = document.getElementById(`gibbs-explanation`);
+      var svgEl = document.getElementById(`gibbs-mini-svg`);
+
+      if (eqEl) eqEl.textContent = `S = ${m} − ${f} + 1 = ${s}`;
+
+      if (badgeEl && expEl) {
+        badgeEl.className = `badge`;
+        if (s === 0) {
+          badgeEl.classList.add(`badge-mint`);
+          badgeEl.textContent = `Układ niezmienny (S = 0)`;
+          expEl.textContent = `Temperatura oraz stężenia wszystkich faz są sztywno ustalone. Wydziela się utajone ciepło przemiany, dlatego na krzywej chłodzenia powstaje poziomy przystanek temperaturowy aż do wyczerpania fazy wyjściowej.`;
+        } else if (s === 1) {
+          badgeEl.classList.add(`badge-brass`);
+          badgeEl.textContent = `Układ jednozmienny (S = 1)`;
+          expEl.textContent = m === 1
+            ? `Czysty metal w stanie jednofazowym (tylko ciecz lub tylko ciało stałe) swobodnie obniża temperaturę w czasie bez żadnego przystanku.`
+            : `W obszarze dwufazowym stopu (np. L + α) obniżaniu temperatury towarzyszy zmiana stężeń obu faz wzdłuż likwidusu i solidusu. Na krzywej pojawia się załamanie (łagodniejszy spadek).`;
+        } else {
+          badgeEl.classList.add(`badge`);
+          badgeEl.textContent = `Układ dwuzmienny (S = 2)`;
+          expEl.textContent = `W stanie jednofazowym stopu (ciecz L lub jednorodny roztwór stały α) można niezależnie zmieniać zarówno temperaturę, jak i skład chemiczny fazy. Temperatura spada jednostajnie i stromo.`;
+        }
+      }
+
+      if (svgEl) {
+        var pathD = s === 0
+          ? `M 20 18 L 105 56 L 215 56 L 295 94`
+          : (s === 1 && m === 2
+            ? `M 20 16 L 105 46 L 215 72 L 295 98`
+            : `M 20 16 L 295 96`);
+        var col = s === 0 ? `var(--positive)` : (s === 1 && m === 2 ? `var(--primary)` : `var(--tertiary)`);
+        var lbl = s === 0 ? `Przystanek poziomy (S = 0)` : (s === 1 && m === 2 ? `Załamanie na linii przemiany (S = 1)` : `Jednostajny spadek (S = ${s})`);
+        svgEl.innerHTML = `
+          <line x1="20" y1="12" x2="20" y2="98" stroke="var(--outline)" stroke-width="1.2"></line>
+          <line x1="20" y1="98" x2="305" y2="98" stroke="var(--outline)" stroke-width="1.2"></line>
+          <path d="${pathD}" fill="none" stroke="${col}" stroke-width="2.5"></path>
+          ${s === 0 ? `<circle cx="105" cy="56" r="4" fill="var(--positive)"></circle><circle cx="215" cy="56" r="4" fill="var(--positive)"></circle>` : ``}
+          ${s === 1 && m === 2 ? `<circle cx="105" cy="46" r="4" fill="var(--primary)"></circle><circle cx="215" cy="72" r="4" fill="var(--primary)"></circle>` : ``}
+          <text x="165" y="24" text-anchor="middle" fill="${col}" font-family="var(--font-label)" font-size="11">${lbl}</text>
+          <text x="295" y="92" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Czas τ</text>
+          <text x="26" y="20" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">T</text>
+        `;
+      }
+      if (!skipSave) saveAppState();
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ 3: SYMULATOR KRZYWEJ CHŁODZENIA I KONSTRUKCJI WYKRESU
+       ========================================================================= */
+
+    function changeSimSystem(sysId) {
+      if (!SYSTEMS[sysId]) return;
+      stopSimulationLoop();
+      appState.systemId = sysId;
+      var sys = SYSTEMS[sysId];
+      appState.comp = sys.presets[Math.floor(sys.presets.length / 2)].val;
+      applySystemUI();
+      recomputeSimulation();
+      simRuntime.progressTau = simRuntime.computed.tauMax;
+      recordMeasurementForCurrent();
+      renderSimulationFrame();
+      saveAppState();
+    }
+
+    function applySystemUI() {
+      var sys = SYSTEMS[appState.systemId];
+      var slider = document.getElementById(`sim-comp-slider`);
+      var num = document.getElementById(`sim-comp-num`);
+      var lbl = document.getElementById(`sim-comp-label`);
+      var presetsWrap = document.getElementById(`sim-presets`);
+
+      if (lbl) lbl.textContent = `Skład stopu (${sys.xLabel})`;
+      if (slider) {
+        slider.min = sys.xMin;
+        slider.max = sys.xMax;
+        slider.step = sys.xStep;
+        slider.value = appState.comp;
+      }
+      if (num) {
+        num.min = sys.xMin;
+        num.max = sys.xMax;
+        num.step = sys.xStep;
+        num.value = appState.comp;
+      }
+      if (presetsWrap) {
+        presetsWrap.innerHTML = sys.presets.map(function(p) {
+          var isAct = Math.abs(p.val - appState.comp) < 0.02;
+          return `<button type="button" class="btn ${isAct ? `btn-active` : ``}" onclick="selectCompPreset(${p.val})">${p.label}</button>`;
+        }).join(``);
+      }
+    }
+
+    function selectCompPreset(val) {
+      appState.comp = Number(val);
+      var slider = document.getElementById(`sim-comp-slider`);
+      var num = document.getElementById(`sim-comp-num`);
+      if (slider) slider.value = appState.comp;
+      if (num) num.value = appState.comp;
+      onCompositionChanged();
+    }
+
+    function syncCompositionFromSlider(val) {
+      var num = document.getElementById(`sim-comp-num`);
+      if (num) num.value = val;
+      appState.comp = Number(val);
+      onCompositionChanged();
+    }
+
+    function syncCompositionFromNumber(val) {
+      var sys = SYSTEMS[appState.systemId];
+      var parsed = parseFloat(val);
+      if (isNaN(parsed)) return;
+      parsed = Math.max(sys.xMin, Math.min(sys.xMax, parsed));
+      var slider = document.getElementById(`sim-comp-slider`);
+      if (slider) slider.value = parsed;
+      appState.comp = parsed;
+      onCompositionChanged();
+    }
+
+    function onCompositionChanged() {
+      applySystemUI();
+      stopSimulationLoop();
+      recomputeSimulation();
+      simRuntime.progressTau = 0;
+      renderSimulationFrame();
+      toggleSimPlay();
+      saveAppState();
+    }
+
+    function updateSimSpeed(val) {
+      appState.speed = Number(val) || 2;
+      saveAppState();
+    }
+
+    function toggleTheoreticalLines() {
+      appState.showTheoreticalLines = !appState.showTheoreticalLines;
+      updateTheoreticalButton();
+      renderSimulationFrame();
+      saveAppState();
+    }
+
+    function updateTheoreticalButton() {
+      var btn = document.getElementById(`btn-toggle-lines`);
+      if (!btn) return;
+      if (appState.showTheoreticalLines) {
+        btn.classList.add(`btn-active`);
+        btn.textContent = `Ukryj linie wzorcowe (tryb odkrywcy)`;
+      } else {
+        btn.classList.remove(`btn-active`);
+        btn.textContent = `Pokaż pełne linie równowagi`;
+      }
+    }
+
+    function recomputeSimulation() {
+      var sys = SYSTEMS[appState.systemId];
+      simRuntime.computed = sys.computeCooling(appState.comp);
+      var sub = document.getElementById(`cooling-curve-subtitle`);
+      if (sub) {
+        sub.textContent = `Skład: ${formatComp(appState.comp)} ${sys.xUnit}`;
+      }
+      var pSub = document.getElementById(`phase-diagram-subtitle`);
+      if (pSub) {
+        pSub.textContent = sys.name;
+      }
+    }
+
+    function formatComp(v) {
+      return appState.systemId === `fec` ? v.toFixed(2).replace(`.`, `,`) : String(Math.round(v * 10) / 10).replace(`.`, `,`);
+    }
+
+    function stopSimulationLoop() {
+      simRuntime.playing = false;
+      if (simRuntime.animId !== null) {
+        cancelAnimationFrame(simRuntime.animId);
+        simRuntime.animId = null;
+      }
+      var playBtn = document.getElementById(`btn-sim-play`);
+      if (playBtn) playBtn.textContent = `Rozpocznij chłodzenie`;
+    }
+
+    function toggleSimPlay() {
+      if (!simRuntime.computed) recomputeSimulation();
+      if (simRuntime.playing) {
+        stopSimulationLoop();
+        var playBtn = document.getElementById(`btn-sim-play`);
+        if (playBtn) playBtn.textContent = `Wznów chłodzenie`;
+        return;
+      }
+      if (simRuntime.progressTau >= simRuntime.computed.tauMax - 0.5) {
+        simRuntime.progressTau = 0;
+      }
+      simRuntime.playing = true;
+      simRuntime.lastTimestamp = performance.now();
+      var btn = document.getElementById(`btn-sim-play`);
+      if (btn) btn.textContent = `Pauza`;
+      simRuntime.animId = requestAnimationFrame(stepSimulation);
+    }
+
+    function stepSimulation(now) {
+      if (!simRuntime.playing) return;
+      var dtReal = Math.min(0.1, (now - simRuntime.lastTimestamp) / 1000);
+      simRuntime.lastTimestamp = now;
+      var speedFactor = appState.speed * 7.5;
+      simRuntime.progressTau = Math.min(simRuntime.computed.tauMax, simRuntime.progressTau + dtReal * speedFactor);
+
+      renderSimulationFrame();
+
+      if (simRuntime.progressTau >= simRuntime.computed.tauMax) {
+        stopSimulationLoop();
+        recordMeasurementForCurrent();
+        renderSimulationFrame();
+        saveAppState();
+        return;
+      }
+      simRuntime.animId = requestAnimationFrame(stepSimulation);
+    }
+
+    function completeCurrentCooling() {
+      stopSimulationLoop();
+      if (!simRuntime.computed) recomputeSimulation();
+      simRuntime.progressTau = simRuntime.computed.tauMax;
+      recordMeasurementForCurrent();
+      renderSimulationFrame();
+      saveAppState();
+    }
+
+    function resetCurrentCooling() {
+      stopSimulationLoop();
+      simRuntime.progressTau = 0;
+      renderSimulationFrame();
+    }
+
+    function recordMeasurementForCurrent() {
+      if (!simRuntime.computed) return;
+      var list = appState.measuredBySystem[appState.systemId] || [];
+      var compKey = Number(appState.comp.toFixed(2));
+      var existsIdx = list.findIndex(function(item) { return Math.abs(item.comp - compKey) < 0.02; });
+      var entry = {
+        comp: compKey,
+        p1: simRuntime.computed.p1,
+        p2: simRuntime.computed.p2,
+        arrest: simRuntime.computed.arrest,
+        finalStruct: simRuntime.computed.finalStruct,
+        events: simRuntime.computed.events.map(function(ev) {
+          return { temp: ev.temp, kind: ev.kind, label: ev.label };
+        })
+      };
+      if (existsIdx >= 0) list[existsIdx] = entry;
+      else list.push(entry);
+      list.sort(function(a, b) { return a.comp - b.comp; });
+      appState.measuredBySystem[appState.systemId] = list;
+    }
+
+    function sampleAllRepresentativeAlloys() {
+      stopSimulationLoop();
+      var sys = SYSTEMS[appState.systemId];
+      var samples = appState.systemId === `isomorphous`
+        ? [0, 15, 30, 50, 70, 85, 100]
+        : (appState.systemId === `eutectic`
+          ? [0, 6, 15, 25, 35, 45, 58, 72, 88, 94, 100]
+          : [0, 0.30, 0.76, 1.20, 2.14, 3.00, 4.30, 5.20, 6.67]);
+      var results = [];
+      samples.forEach(function(c) {
+        var res = sys.computeCooling(c);
+        results.push({
+          comp: c,
+          p1: res.p1,
+          p2: res.p2,
+          arrest: res.arrest,
+          finalStruct: res.finalStruct,
+          events: res.events.map(function(ev) { return { temp: ev.temp, kind: ev.kind, label: ev.label }; })
+        });
+      });
+      appState.measuredBySystem[appState.systemId] = results;
+      simRuntime.progressTau = simRuntime.computed.tauMax;
+      renderSimulationFrame();
+      saveAppState();
+    }
+
+    function clearMeasuredPoints(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        btn.textContent = `Potwierdź wyczyszczenie`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-arm`);
+            btn.textContent = `Wyczyść punkty`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-arm`);
+        btn.textContent = `Wyczyść punkty`;
+      }
+      appState.measuredBySystem[appState.systemId] = [];
+      renderSimulationFrame();
+      saveAppState();
+    }
+
+    function renderSimulationFrame() {
+      var sys = SYSTEMS[appState.systemId];
+      var compRes = simRuntime.computed;
+      if (!compRes) return;
+
+      var pts = compRes.pts;
+      var curPt = pts[0];
+      for (var i = 0; i < pts.length; i++) {
+        if (pts[i].tau <= simRuntime.progressTau) curPt = pts[i];
+        else break;
+      }
+
+      // Telemetry updates
+      var elTemp = document.getElementById(`tel-temp`);
+      var elTime = document.getElementById(`tel-time`);
+      var elPhases = document.getElementById(`tel-phases`);
+      var elGibbs = document.getElementById(`tel-gibbs`);
+      var elFinal = document.getElementById(`tel-final`);
+      if (elTemp) elTemp.textContent = `${Math.round(curPt.temp)} °C`;
+      if (elTime) elTime.textContent = `${curPt.tau.toFixed(1).replace(`.`, `,`)} s`;
+      if (elPhases) elPhases.textContent = curPt.phases;
+      if (elGibbs) {
+        elGibbs.textContent = curPt.gibbs;
+        elGibbs.style.color = curPt.gibbs.indexOf(`= 0`) !== -1 ? `var(--positive)` : (curPt.gibbs.indexOf(`= 1`) !== -1 ? `var(--primary)` : `var(--tertiary)`);
+      }
+      if (elFinal) elFinal.textContent = compRes.finalStruct;
+
+      // Status banner
+      var stText = document.getElementById(`sim-status-text`);
+      var stCount = document.getElementById(`sim-points-count`);
+      var measured = appState.measuredBySystem[appState.systemId] || [];
+      if (stCount) stCount.textContent = `Zbadane stopy: ${measured.length}`;
+      if (stText) {
+        if (simRuntime.progressTau <= 0.1) {
+          stText.textContent = `Stop stopiony w tyglu (${Math.round(sys.tStart)} °C). Uruchom chłodzenie, aby wyznaczyć punkty krytyczne.`;
+        } else if (curPt.mode === `arrest` || curPt.mode === `eutectic`) {
+          stText.textContent = `PRZYSTANEK TEMPERATUROWY (S = 0): wydzielanie utajonego ciepła krystalizacji utrzymuje stałą temperaturę ${Math.round(curPt.temp)} °C!`;
+        } else if (curPt.mode === `mushy`) {
+          stText.textContent = `Krystalizacja w zakresie temperatur (S = 1): temperatura nadal spada, ale wolniej niż w cieczy.`;
+        } else if (simRuntime.progressTau >= compRes.tauMax - 0.1) {
+          stText.textContent = `Pomiar zakończony — wykryte punkty krytyczne zostały przeniesione na wykres równowagi fazowej.`;
+        } else {
+          stText.textContent = `Chłodzenie w zakresie jednofazowym: ${curPt.phases}.`;
+        }
+      }
+
+      renderCoolingCurveSVG(sys, compRes, curPt);
+      renderPhaseDiagramSVG(sys, compRes, curPt, measured);
+      renderMicrostructureSVG(curPt);
+      renderCoolingEventsLog(compRes);
+      renderMeasuredTable(sys, measured);
+    }
+
+    function renderCoolingCurveSVG(sys, compRes, curPt) {
+      var svg = document.getElementById(`svg-cooling-curve`);
+      if (!svg) return;
+
+      var W = 540, H = 380;
+      var padL = 56, padR = 24, padT = 26, padB = 46;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      var tauMax = compRes.tauMax;
+
+      function xOf(tau) { return padL + (tau / tauMax) * plotW; }
+      function yOf(temp) { return padT + ((sys.tMax - temp) / (sys.tMax - sys.tMin)) * plotH; }
+
+      var html = ``;
+      // Grid Y
+      var stepT = sys.tMax - sys.tMin > 1200 ? 200 : 200;
+      for (var tGrid = Math.ceil(sys.tMin / stepT) * stepT; tGrid <= sys.tMax; tGrid += stepT) {
+        var yy = yOf(tGrid);
+        html += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--outline-variant)" stroke-width="1"></line>`;
+        html += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${tGrid}</text>`;
+      }
+      // Grid X
+      var stepTau = tauMax > 90 ? 20 : 15;
+      for (var tauG = 0; tauG <= tauMax; tauG += stepTau) {
+        var xx = xOf(tauG);
+        html += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"></line>`;
+        html += `<text x="${xx}" y="${H - padB + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${tauG}s</text>`;
+      }
+
+      // Axes
+      html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      html += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      html += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">Temperatura [°C]</text>`;
+      html += `<text x="${padL + plotW / 2}" y="${H - 10}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">Czas chłodzenia τ [s]</text>`;
+
+      // Ghost full curve
+      var ghostD = compRes.pts.map(function(p, idx) {
+        return `${idx === 0 ? `M` : `L`} ${xOf(p.tau).toFixed(1)} ${yOf(p.temp).toFixed(1)}`;
+      }).join(` `);
+      html += `<path d="${ghostD}" fill="none" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"></path>`;
+
+      // Active traced curve
+      var activePts = compRes.pts.filter(function(p) { return p.tau <= simRuntime.progressTau; });
+      if (activePts.length > 1) {
+        var activeD = activePts.map(function(p, idx) {
+          return `${idx === 0 ? `M` : `L`} ${xOf(p.tau).toFixed(1)} ${yOf(p.temp).toFixed(1)}`;
+        }).join(` `);
+        html += `<path d="${activeD}" fill="none" stroke="var(--data-1)" stroke-width="2.5"></path>`;
+      }
+
+      // Detected critical events up to current tau
+      compRes.events.forEach(function(ev, idx) {
+        if (simRuntime.progressTau >= ev.tau - 0.05) {
+          var ex = xOf(ev.tau);
+          var ey = yOf(ev.temp);
+          var col = ev.kind === `arrest` ? `var(--positive)` : `var(--data-2)`;
+          // Projection dashed line to right edge toward phase diagram!
+          html += `<line x1="${ex}" y1="${ey}" x2="${W - padR}" y2="${ey}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.85"></line>`;
+          html += `<circle cx="${ex}" cy="${ey}" r="5" fill="${col}" stroke="var(--background)" stroke-width="1.5"></circle>`;
+          html += `<text x="${Math.min(ex + 8, W - padR - 140)}" y="${ey - 8}" fill="${col}" font-family="var(--font-label)" font-size="11">${Math.round(ev.temp)} °C</text>`;
+        }
+      });
+
+      // Current thermocouple head
+      var cx = xOf(curPt.tau), cy = yOf(curPt.temp);
+      html += `<circle cx="${cx}" cy="${cy}" r="6" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"></circle>`;
+      html += `<text x="${Math.min(cx + 10, W - padR - 75)}" y="${Math.max(cy - 12, padT + 14)}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">${Math.round(curPt.temp)} °C</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function renderPhaseDiagramSVG(sys, compRes, curPt, measured) {
+      var svg = document.getElementById(`svg-phase-diagram`);
+      if (!svg) return;
+
+      var W = 560, H = 380;
+      var padL = 56, padR = 26, padT = 26, padB = 46;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      function xOf(c) { return padL + ((c - sys.xMin) / (sys.xMax - sys.xMin)) * plotW; }
+      function yOf(temp) { return padT + ((sys.tMax - temp) / (sys.tMax - sys.tMin)) * plotH; }
+
+      var html = ``;
+      // Grid Y
+      var stepT = 200;
+      for (var tGrid = Math.ceil(sys.tMin / stepT) * stepT; tGrid <= sys.tMax; tGrid += stepT) {
+        var yy = yOf(tGrid);
+        html += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--outline-variant)" stroke-width="1"></line>`;
+        html += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${tGrid}</text>`;
+      }
+
+      // Grid X
+      var xTicks = appState.systemId === `fec` ? [0, 0.76, 2.14, 3, 4.3, 5, 6.67] : [0, 20, 40, 60, 80, 100];
+      xTicks.forEach(function(xt) {
+        var xx = xOf(xt);
+        html += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"></line>`;
+        var lbl = appState.systemId === `fec` ? String(xt).replace(`.`, `,`) : String(xt);
+        html += `<text x="${xx}" y="${H - padB + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">${lbl}</text>`;
+      });
+
+      // Axes
+      html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      html += `<line x1="${W - padR}" y1="${padT}" x2="${W - padR}" y2="${H - padB}" stroke="var(--outline)" stroke-width="1.2"></line>`;
+      html += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      html += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">Temperatura [°C]</text>`;
+      html += `<text x="${padL + plotW / 2}" y="${H - 10}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">${sys.xLabel}</text>`;
+
+      // Theoretical reference curves (either visible or hidden in explorer mode)
+      var diagData = sys.getCurves();
+      if (appState.showTheoreticalLines) {
+        diagData.lines.forEach(function(line) {
+          var d = line.pts.map(function(pt, idx) {
+            return `${idx === 0 ? `M` : `L`} ${xOf(pt[0]).toFixed(1)} ${yOf(pt[1]).toFixed(1)}`;
+          }).join(` `);
+          html += `<path d="${d}" fill="none" stroke="${line.color}" stroke-width="2" ${line.dash ? `stroke-dasharray="${line.dash}"` : ``} opacity="0.88"></path>`;
+        });
+        diagData.labels.forEach(function(lb) {
+          html += `<text x="${xOf(lb.x)}" y="${yOf(lb.y)}" text-anchor="middle" fill="${lb.color}" font-family="var(--font-label)" font-size="10.5">${lb.text}</text>`;
+        });
+      } else {
+        // Subtle hint in explorer mode if no points yet
+        if (measured.length < 2) {
+          html += `<text x="${padL + plotW / 2}" y="${padT + 22}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Tryb odkrywcy: badaj kolejne stopy, aby połączyć punkty krytyczne w linie wykresu</text>`;
+        }
+      }
+
+      // Vertical cooling trajectory for current alloy
+      var curX = xOf(appState.comp);
+      var curY = yOf(curPt.temp);
+      html += `<line x1="${curX}" y1="${yOf(sys.tStart)}" x2="${curX}" y2="${yOf(sys.tEnd)}" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"></line>`;
+
+      // Horizontal live projection from cooling curve!
+      compRes.events.forEach(function(ev) {
+        if (simRuntime.progressTau >= ev.tau - 0.05) {
+          var ey = yOf(ev.temp);
+          var col = ev.kind === `arrest` ? `var(--positive)` : `var(--data-2)`;
+          html += `<line x1="${padL}" y1="${ey}" x2="${curX}" y2="${ey}" stroke="${col}" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.85"></line>`;
+          html += `<circle cx="${curX}" cy="${ey}" r="5.5" fill="${col}" stroke="var(--background)" stroke-width="1.5"></circle>`;
+        }
+      });
+
+      // Connect measured points experimentally when >= 2 points exist
+      if (measured.length >= 2) {
+        var liqPts = measured.map(function(m) {
+          var topEv = m.events.reduce(function(best, ev) { return ev.temp > best.temp ? ev : best; }, m.events[0]);
+          return [m.comp, topEv.temp];
+        });
+        var expLiqD = liqPts.map(function(pt, idx) {
+          return `${idx === 0 ? `M` : `L`} ${xOf(pt[0]).toFixed(1)} ${yOf(pt[1]).toFixed(1)}`;
+        }).join(` `);
+        html += `<path d="${expLiqD}" fill="none" stroke="var(--data-1)" stroke-width="1.8" opacity="${appState.showTheoreticalLines ? `0.5` : `0.9`}"></path>`;
+
+        if (appState.systemId === `isomorphous`) {
+          var solPts = measured.map(function(m) {
+            var botEv = m.events.reduce(function(best, ev) { return ev.temp < best.temp ? ev : best; }, m.events[0]);
+            return [m.comp, botEv.temp];
+          });
+          var expSolD = solPts.map(function(pt, idx) {
+            return `${idx === 0 ? `M` : `L`} ${xOf(pt[0]).toFixed(1)} ${yOf(pt[1]).toFixed(1)}`;
+          }).join(` `);
+          html += `<path d="${expSolD}" fill="none" stroke="var(--data-2)" stroke-width="1.8" opacity="${appState.showTheoreticalLines ? `0.5` : `0.9`}"></path>`;
+        } else {
+          // Connect horizontal isothermal arrests shared by >= 2 alloys
+          var isoTemps = appState.systemId === `eutectic` ? [540] : [1147, 727];
+          isoTemps.forEach(function(isoT) {
+            var matchedComps = [];
+            measured.forEach(function(m) {
+              var hasIso = m.events.some(function(ev) { return ev.kind === `arrest` && Math.abs(ev.temp - isoT) < 2; });
+              if (hasIso) matchedComps.push(m.comp);
+            });
+            if (matchedComps.length >= 2) {
+              var minC = Math.min.apply(null, matchedComps);
+              var maxC = Math.max.apply(null, matchedComps);
+              html += `<line x1="${xOf(minC)}" y1="${yOf(isoT)}" x2="${xOf(maxC)}" y2="${yOf(isoT)}" stroke="var(--positive)" stroke-width="2" opacity="${appState.showTheoreticalLines ? `0.55` : `0.92`}"></line>`;
+            }
+          });
+        }
+      }
+
+      // Draw all saved experimental critical points
+      measured.forEach(function(m) {
+        var mx = xOf(m.comp);
+        m.events.forEach(function(ev) {
+          var my = yOf(ev.temp);
+          var col = ev.kind === `arrest` ? `var(--positive)` : `var(--data-2)`;
+          html += `<circle cx="${mx}" cy="${my}" r="4.2" fill="${col}" stroke="var(--background)" stroke-width="1.2"></circle>`;
+        });
+      });
+
+      // Moving state marker along alloy composition vertical
+      html += `<circle cx="${curX}" cy="${curY}" r="5.5" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.8"></circle>`;
+
+      svg.innerHTML = html;
+    }
+
+    function renderMicrostructureSVG(curPt) {
+      var svg = document.getElementById(`svg-microstructure`);
+      var titleEl = document.getElementById(`micro-title`);
+      var descEl = document.getElementById(`micro-desc`);
+      if (!svg || !titleEl || !descEl) return;
+
+      var mode = curPt.mode;
+      var content = ``;
+      if (mode === `liquid`) {
+        titleEl.textContent = `Jednorodny roztwór ciekły L`;
+        descEl.textContent = `Powyżej linii likwidus stop znajduje się w stanie ciekłym. Wszystkie atomy składników są równomiernie wymieszane.`;
+        content = `<circle cx="80" cy="80" r="78" fill="var(--surface-container-high)"></circle>
+                   <path d="M 28 56 Q 55 42 82 56 T 132 56" fill="none" stroke="var(--data-1)" stroke-width="1.5" opacity="0.5"></path>
+                   <path d="M 24 88 Q 52 74 80 88 T 136 88" fill="none" stroke="var(--data-2)" stroke-width="1.5" opacity="0.45"></path>
+                   <path d="M 34 114 Q 60 102 88 114 T 128 114" fill="none" stroke="var(--data-1)" stroke-width="1.5" opacity="0.4"></path>`;
+      } else if (mode === `mushy`) {
+        titleEl.textContent = `Zarodki dendrytów w cieczy`;
+        descEl.textContent = `Między likwidusem a solidusem krystalizują pierwotne ziarna/dendryty, podczas gdy reszta pozostaje w stanie ciekłym.`;
+        content = `<circle cx="80" cy="80" r="78" fill="var(--surface-container-high)"></circle>
+                   <g stroke="var(--primary)" stroke-width="2.2" fill="none">
+                     <path d="M 48 34 L 48 74 M 34 48 L 62 48 M 38 62 L 58 62"></path>
+                     <path d="M 110 54 L 110 98 M 94 70 L 126 70 M 98 86 L 122 86"></path>
+                     <path d="M 62 96 L 62 134 M 48 112 L 76 112"></path>
+                   </g>`;
+      } else if (mode === `arrest`) {
+        titleEl.textContent = `Krystalizacja izotermiczna (S = 0)`;
+        descEl.textContent = `Zarodki fazy stałej rozrastają się w stałej temperaturze, oddając utajone ciepło krzepnięcia do reszty cieczy.`;
+        content = `<circle cx="80" cy="80" r="78" fill="var(--surface-container-high)"></circle>
+                   <polygon points="36,34 68,28 74,64 38,68" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.8"></polygon>
+                   <polygon points="84,32 126,44 120,78 82,70" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.8"></polygon>
+                   <polygon points="42,84 86,82 78,124 38,116" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.8"></polygon>`;
+      } else if (mode === `eutectic` || mode === `solid_eut`) {
+        titleEl.textContent = mode === `eutectic` ? `Tworzenie eutektyki / eutektoidu (S = 0)` : `Ziarna pierwotne + mieszanina płytkowa`;
+        descEl.textContent = mode === `eutectic`
+          ? `Jednoczesna krystalizacja dwóch faz w drobnoziarnistej mieszaninie płytkowej przy stałej temperaturze.`
+          : `Końcowa mikrostruktura w stanie stałym: drobnoziarnista mieszanina dwufazowa (eutektyka, perlit lub ledeburyt przemieniony).`;
+        content = `<circle cx="80" cy="80" r="78" fill="var(--surface-container)"></circle>
+                   <g stroke="var(--tertiary)" stroke-width="1.8" opacity="0.85">
+                     <line x1="20" y1="45" x2="140" y2="45"></line><line x1="16" y1="56" x2="144" y2="56"></line>
+                     <line x1="14" y1="67" x2="146" y2="67"></line><line x1="14" y1="78" x2="146" y2="78"></line>
+                     <line x1="16" y1="89" x2="144" y2="89"></line><line x1="18" y1="100" x2="142" y2="100"></line>
+                     <line x1="26" y1="111" x2="134" y2="111"></line>
+                   </g>
+                   <polygon points="42,32 76,38 68,66 36,58" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></polygon>
+                   <polygon points="94,88 126,96 116,126 84,116" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></polygon>`;
+      } else {
+        titleEl.textContent = `Jednorodna sieć ziarn fazy stałej`;
+        descEl.textContent = `Po przekroczeniu solidusu cały materiał przeszedł w stan stały, tworząc wielościenne ziarna roztworu stałego lub czystego metalu.`;
+        content = `<circle cx="80" cy="80" r="78" fill="var(--surface-container)"></circle>
+                   <g fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1.6">
+                     <polygon points="22,40 72,22 86,62 40,76"></polygon>
+                     <polygon points="72,22 132,36 128,82 86,62"></polygon>
+                     <polygon points="18,76 40,76 74,116 32,126"></polygon>
+                     <polygon points="40,76 86,62 104,114 74,116"></polygon>
+                     <polygon points="86,62 128,82 136,120 104,114"></polygon>
+                   </g>`;
+      }
+      svg.innerHTML = content;
+    }
+
+    function renderCoolingEventsLog(compRes) {
+      var box = document.getElementById(`cooling-events-log`);
+      if (!box) return;
+      var passed = compRes.events.filter(function(ev) { return simRuntime.progressTau >= ev.tau - 0.05; });
+      if (passed.length === 0) {
+        box.textContent = `Oczekiwanie na osiągnięcie pierwszego punktu krytycznego na krzywej chłodzenia...`;
+        return;
+      }
+      box.innerHTML = passed.map(function(ev) {
+        var col = ev.kind === `arrest` ? `var(--positive)` : `var(--data-2)`;
+        return `<div style="color: ${col};">• τ = ${ev.tau.toFixed(1).replace(`.`, `,`)} s → ${ev.label}</div>`;
+      }).join(``);
+    }
+
+    function renderMeasuredTable(sys, measured) {
+      var tbody = document.getElementById(`measured-table-body`);
+      if (!tbody) return;
+      if (measured.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted">Brak zarejestrowanych pomiarów dla tego układu. Przeprowadź chłodzenie lub kliknij „Wyznacz serię próbek na wykres”.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = measured.map(function(m) {
+        return `<tr>
+          <td><strong>${formatComp(m.comp)} ${sys.xUnit}</strong></td>
+          <td class="num-col">${m.p1}</td>
+          <td class="num-col">${m.p2}</td>
+          <td class="num-col" style="color: var(--positive);">${m.arrest}</td>
+          <td>${m.finalStruct}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ 4: OPIS FAZOWY VS STRUKTURALNY I KALKULATOR REGUŁY DŹWIGNI
+       ========================================================================= */
+
+    function setDescriptionMode(mode, skipSave) {
+      appState.descMode = mode;
+      var bP = document.getElementById(`btn-desc-phase`);
+      var bS = document.getElementById(`btn-desc-struct`);
+      var tag = document.getElementById(`desc-mode-tag`);
+      var txt = document.getElementById(`desc-mode-text`);
+
+      if (bP && bS) {
+        if (mode === `phase`) {
+          bP.classList.add(`btn-active`); bS.classList.remove(`btn-active`);
+        } else {
+          bS.classList.add(`btn-active`); bP.classList.remove(`btn-active`);
+        }
+      }
+      if (tag && txt) {
+        if (mode === `phase`) {
+          tag.textContent = `Opis fazowy · Wyłącznie rodzaje faz`;
+          txt.innerHTML = `Podaje wyłącznie rodzaje faz występujących w polach ograniczonych grubymi liniami wykresu, np. <strong>(L)</strong>, <strong>(L + A)</strong>, <strong>(L + B)</strong> oraz <strong>(A + B)</strong>. Nie rozróżnia jednak mikrostruktury kryształów pierwotnych od drobnoziarnistej mieszaniny eutektycznej.`;
+        } else {
+          tag.textContent = `Opis strukturalny · Uwzględnia morfologię i eutektykę`;
+          txt.innerHTML = `Uwzględnia budowę mikroskopową oraz produkty przemiany eutektycznej <strong>Et = (A + B)</strong>. Pozwala odróżnić stopy podeutektyczne (<strong>A + Et</strong>), stop eutektyczny (<strong>100% Et</strong>) oraz nadeutektyczne (<strong>B + Et</strong>) podczas badań mikroskopowych.`;
+        }
+      }
+      if (!skipSave) saveAppState();
+    }
+
+    function applyLeverPreset(key, skipSave, overrideVal) {
+      var p = LEVER_PRESETS[key];
+      if (!p) return;
+      appState.leverPresetKey = key;
+      var val = typeof overrideVal === `number` ? Math.max(p.min, Math.min(p.max, overrideVal)) : p.val;
+      appState.leverComp = val;
+
+      var slider = document.getElementById(`lever-slider`);
+      var num = document.getElementById(`lever-num`);
+      if (slider) { slider.min = p.min; slider.max = p.max; slider.step = p.step; slider.value = val; }
+      if (num) { num.min = p.min; num.max = p.max; num.step = p.step; num.value = val; }
+
+      computeLeverRule(skipSave);
+    }
+
+    function syncLeverFromSlider(val) {
+      var num = document.getElementById(`lever-num`);
+      if (num) num.value = val;
+      appState.leverComp = Number(val);
+      computeLeverRule();
+    }
+
+    function syncLeverFromNumber(val) {
+      var p = LEVER_PRESETS[appState.leverPresetKey];
+      var parsed = parseFloat(val);
+      if (!p || isNaN(parsed)) return;
+      parsed = Math.max(p.min, Math.min(p.max, parsed));
+      var slider = document.getElementById(`lever-slider`);
+      if (slider) slider.value = parsed;
+      appState.leverComp = parsed;
+      computeLeverRule();
+    }
+
+    function computeLeverRule(skipSave) {
+      var p = LEVER_PRESETS[appState.leverPresetKey];
+      if (!p) return;
+      var c = appState.leverComp;
+      var armA = Math.max(0, c - p.min);
+      var armB = Math.max(0, p.max - c);
+      var total = p.max - p.min;
+      var pctLeft = total > 0 ? (armB / total) * 100 : 50;
+      var pctRight = total > 0 ? (armA / total) * 100 : 50;
+
+      var lName = document.getElementById(`lever-left-name`);
+      var rName = document.getElementById(`lever-right-name`);
+      var lPct = document.getElementById(`lever-left-pct`);
+      var rPct = document.getElementById(`lever-right-pct`);
+      var fText = document.getElementById(`lever-formula-text`);
+
+      if (lName) lName.textContent = p.leftLabel;
+      if (rName) rName.textContent = p.rightLabel;
+      if (lPct) lPct.textContent = `${pctLeft.toFixed(1).replace(`.`, `,`)} %`;
+      if (rPct) rPct.textContent = `${pctRight.toFixed(1).replace(`.`, `,`)} %`;
+      if (fText) {
+        fText.textContent = `Q(${p.leftLabel}) = b / (a + b) = (${p.max.toFixed(2).replace(`.`, `,`)} − ${c.toFixed(2).replace(`.`, `,`)}) / (${p.max.toFixed(2).replace(`.`, `,`)} − ${p.min.toFixed(2).replace(`.`, `,`)}) · 100% = ${pctLeft.toFixed(1).replace(`.`, `,`)}%`;
+      }
+
+      var svg = document.getElementById(`svg-lever`);
+      if (svg) {
+        var xL = 46, xR = 374;
+        var ratio = total > 0 ? (c - p.min) / total : 0.5;
+        var xP = xL + ratio * (xR - xL);
+        svg.innerHTML = `
+          <text x="210" y="18" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">${p.note}</text>
+          <!-- Belka dźwigni -->
+          <line x1="${xL}" y1="54" x2="${xP}" y2="54" stroke="var(--data-1)" stroke-width="4"></line>
+          <line x1="${xP}" y1="54" x2="${xR}" y2="54" stroke="var(--data-2)" stroke-width="4"></line>
+          <!-- Punkty graniczne i punkt podparcia -->
+          <circle cx="${xL}" cy="54" r="5" fill="var(--data-1)"></circle>
+          <circle cx="${xR}" cy="54" r="5" fill="var(--data-2)"></circle>
+          <polygon points="${xP},58 ${xP - 8},76 ${xP + 8},76" fill="var(--primary)"></polygon>
+          <!-- Opisy ramion a i b -->
+          <text x="${(xL + xP) / 2}" y="44" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-label)" font-size="11">a = ${armA.toFixed(2).replace(`.`, `,`)}</text>
+          <text x="${(xP + xR) / 2}" y="44" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">b = ${armB.toFixed(2).replace(`.`, `,`)}</text>
+          <!-- Opisy stężeń -->
+          <text x="${xL}" y="96" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">${p.min}%</text>
+          <text x="${xP}" y="96" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">${c.toFixed(2).replace(`.`, `,`)}%</text>
+          <text x="${xR}" y="96" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">${p.max}%</text>
+        `;
+      }
+      if (!skipSave) saveAppState();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, loadAndInit);
+  </script>
+</body>
+</html>

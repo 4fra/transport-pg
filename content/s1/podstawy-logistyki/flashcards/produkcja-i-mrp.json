@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "title": "Logistyka produkcji, BOM, MPS i MRP",
+  "topic": "produkcja-i-mrp",
+  "cards": [
+    {
+      "front": "Jaki jest główny cel logistyki produkcji w przedsiębiorstwie?",
+      "back": "Zapewnienie ciągłości procesu produkcji."
+    },
+    {
+      "front": "Co oznacza skrót MRP I?",
+      "back": "Material Requirements Planning (planowanie potrzeb materiałowych)."
+    },
+    {
+      "front": "Co oznacza skrót MRP II?",
+      "back": "Manufacturing Resources Planning (planowanie zasobów produkcyjnych)."
+    },
+    {
+      "front": "Czym jest lista materiałowa (BOM)?",
+      "back": "Wykaz wszystkich części, podzespołów i surowców wchodzących w skład gotowego produktu wraz z podaniem ich ilości."
+    },
+    {
+      "front": "Który poziom w drzewie struktury produktu odpowiada wyrobowi gotowemu?",
+      "back": "Poziom 0."
+    },
+    {
+      "front": "Na podstawie powyższego schematu struktury wyrobu, ile poziomów zagnieżdżenia (licząc od wyrobu gotowego) posiada ten produkt?",
+      "back": "Trzy poziomy: Poziom 0 (krzesło), Poziom 1 (nogi, siedzenie, oparcie) oraz Poziom 2 (poszczególne elementy składowe)."
+    },
+    {
+      "front": "Na czym polega zasada planowania wstecznego w procedurze MRP?",
+      "back": "Cofaniu się w czasie od planowanej daty ukończenia wyrobu końcowego o czas realizacji dostaw/produkcji poszczególnych komponentów."
+    },
+    {
+      "front": "Czym jest zapotrzebowanie brutto ($ZB$) w metodzie MRP?",
+      "back": "Całkowitą liczbą elementów potrzebnych w danym okresie, bez uwzględniania aktualnego zapasu i planowanych dostaw."
+    },
+    {
+      "front": "Jaki jest wzór na zapotrzebowanie netto ($ZN_t$) w okresie $t$?",
+      "back": "$ZN_t = ZB_t - EI_{t-1} - SR_t$"
+    },
+    {
+      "front": "Co oznacza symbol $EI_{t-1}$ we wzorze na zapotrzebowanie netto w procedurze MRP?",
+      "back": "Zapas końcowy z poprzedniego okresu (tygodnia) $t-1$."
+    },
+    {
+      "front": "Co oznacza symbol $SR_t$ we wzorze na zapotrzebowanie netto w procedurze MRP?",
+      "back": "Uzgodnione dostawy przewidziane do odbioru w okresie $t$."
+    },
+    {
+      "front": "W jakim przypadku zapotrzebowanie netto ($ZN_t$) wynosi $0$?",
+      "back": "Gdy dostępny zapas z poprzedniego okresu oraz uzgodnione dostawy są wystarczające do pokrycia zapotrzebowania brutto."
+    },
+    {
+      "front": "Czym jest czas realizacji (lead time / CR) w kontekście MRP?",
+      "back": "Czas potrzebny na wyprodukowanie lub sprowadzenie danego komponentu od momentu złożenia zamówienia."
+    },
+    {
+      "front": "Co stanowi podstawę do opracowania planu nadrzędnego (MPS)?",
+      "back": "Zamówienia złożone przez klientów, wymagane terminy dostaw oraz prognozy sprzedaży."
+    },
+    {
+      "front": "Co określa plan nadrzędny (MPS) w systemie planowania?",
+      "back": "Dokładny moment wyprodukowania wyrobów gotowych oraz nadrzędne daty realizacji zamówień."
+    },
+    {
+      "front": "Jakie dwa główne systemy służą do sterowania działalnością produkcyjną?",
+      "back": "System KANBAN oraz system Just-in-Time (JIT)."
+    },
+    {
+      "front": "Jaka jest kluczowa idea systemu Just-in-Time (JIT)?",
+      "back": "Dostarczanie potrzebnych materiałów dokładnie wtedy, gdy są potrzebne, bez tworzenia zbędnych zapasów."
+    },
+    {
+      "front": "Czym jest system KANBAN?",
+      "back": "Metodą sterowania produkcją wykorzystującą karty sygnalizacyjne do regulowania przepływu materiałów w systemie ssącym (pull)."
+    },
+    {
+      "front": "Czym różni się system sterowania push od systemu pull?",
+      "back": "System push pcha produkcję na podstawie planu, a system pull uruchamia produkcję w reakcji na realne zapotrzebowanie zgłoszone przez kolejny etap."
+    },
+    {
+      "front": "Na czym polega analiza ABC w zarządzaniu zapasami?",
+      "back": "Na podziale asortymentu na trzy grupy według ich udziału w wartości obrotu lub sprzedaży."
+    },
+    {
+      "front": "Jaka jest charakterystyka grupy A w analizie ABC?",
+      "back": "Niewielka liczba pozycji asortymentowych generująca największy udział w wartości obrotu (zazwyczaj ok. 70–80%)."
+    },
+    {
+      "front": "Jaki jest pierwszy krok formalnej procedury przy wykonywaniu analizy ABC?",
+      "back": "Uporządkowanie (posortowanie) danych malejąco według wartości sprzedaży."
+    },
+    {
+      "front": "Na czym polega analiza XYZ w zarządzaniu zapasami?",
+      "back": "Na podziale towarów według regularności oraz przewidywalności ich popytu."
+    },
+    {
+      "front": "Czym charakteryzuje się asortyment należący do grupy X w analizie XYZ?",
+      "back": "Stałym i regularnym zapotrzebowaniem o bardzo wysokiej przewidywalności popytu."
+    },
+    {
+      "front": "Czym charakteryzuje się asortyment należący do grupy Z w analizie XYZ?",
+      "back": "Nieregularnym, sporadycznym zapotrzebowaniem i brakiem przewidywalności popytu."
+    },
+    {
+      "front": "Jaki wskaźnik statystyczny wyznacza przynależność towaru do grup X, Y lub Z w analizie XYZ?",
+      "back": "Współczynnik zmienności (rozproszenia) $X_z$, bazujący na odchyleniu standardowym populacji."
+    },
+    {
+      "front": "Co charakteryzuje towary zaliczone do połączonej klasy AX?",
+      "back": "Wysoki udział w obrocie przedsiębiorstwa oraz bardzo wysoka regularność i przewidywalność popytu."
+    },
+    {
+      "front": "Co charakteryzuje towary zaliczone do połączonej klasy CZ?",
+      "back": "Niski udział w obrocie oraz sporadyczny, trudny do przewidzenia popyt."
+    },
+    {
+      "front": "Jaki jest wzór na roczny całkowity koszt utrzymania zapasów i zamawiania?",
+      "back": "$(\\frac{Q}{2})H + (\\frac{D}{Q})S$"
+    },
+    {
+      "front": "Co oznacza symbol $Q$ we wzorze na całkowity koszt utrzymania i zamawiania zapasów?",
+      "back": "Wielkość jednorazowego zamówienia."
+    },
+    {
+      "front": "Co oznacza symbol $H$ we wzorze na całkowity koszt zapasów?",
+      "back": "Roczny koszt utrzymania jednostki zapasu."
+    },
+    {
+      "front": "Co oznacza symbol $D$ we wzorze na koszty zapasów i zamawiania?",
+      "back": "Roczny popyt na dany produkt."
+    },
+    {
+      "front": "Co oznacza symbol $S$ we wzorze na koszty zapasów?",
+      "back": "Koszt złożenia jednego zamówienia."
+    },
+    {
+      "front": "Przy jakiej zależności kosztów osiąga się Ekonomiczną Wielkość Zamówienia (EWZ)?",
+      "back": "Gdy roczny koszt utrzymania zapasów równa się rocznemu kosztowi zamawiania: $(\\frac{Q}{2})H = (\\frac{D}{Q})S$."
+    },
+    {
+      "front": "Czym jest logistyka zwrotna?",
+      "back": "Procesem planowania, realizacji i kontroli przepływu towarów i informacji od punktu konsumpcji do punktu pochodzenia w celu odzyskania wartości lub właściwej utylizacji."
+    },
+    {
+      "front": "Jak zwroty towarów wpływają na wyliczenia zapotrzebowania w metodzie MRP?",
+      "back": "Zwroty stanowią dodatkowe źródło zaopatrzenia materiałowego."
+    },
+    {
+      "front": "Dlaczego wysoka niepewność zwrotów wymaga wyższego zapasu bezpieczeństwa?",
+      "back": "Ponieważ zarówno dokładna liczba, jak i stan jakościowy zwracanych produktów są trudne do przewidzenia."
+    },
+    {
+      "front": "Jaka jest funkcja systemu WMS w procesie logistyki zwrotnej?",
+      "back": "Zarządzanie strefą zwrotów w magazynie oraz przydzielanie statusu każdej przyjętej sztuce towaru."
+    },
+    {
+      "front": "Jaka jest funkcja systemu ERP przy obsłudze zwrotu towaru?",
+      "back": "Wystawienie korekty finansowej, obsługa płatności oraz aktualizacja ogólnego stanu zapasów w przedsiębiorstwie."
+    },
+    {
+      "front": "Co oznacza skrót RMA w kontekście procedury zwrotów?",
+      "back": "Return Merchandise Authorization (numer zgłoszenia i autoryzacji zwrotu towaru)."
+    },
+    {
+      "front": "Co oznacza skrót DRP w zarządzaniu łańcuchem dostaw?",
+      "back": "Distribution Requirements Planning (planowanie potrzeb dystrybucyjnych)."
+    },
+    {
+      "front": "Jaki jest główny cel utrzymywania zapasu bezpieczeństwa?",
+      "back": "Zabezpieczenie przed nieprzewidzianymi wahaniami popytu lub opóźnieniami w dostawach."
+    },
+    {
+      "front": "Czym różni się zapas asekuracyjny od zapasu bezpieczeństwa?",
+      "back": "Zapas asekuracyjny to dodatkowy zapas chroniący przed zdarzeniami o bardzo niskim prawdopodobieństwie, lecz trudnych do przewidzenia konsekwencjach."
+    },
+    {
+      "front": "Czym jest punkt obojętności kosztów w analizie systemów logistycznych?",
+      "back": "Wielkością produkcji/obrotu, przy której koszty całkowite dwóch porównywanych systemów logistycznych są sobie równe."
+    },
+    {
+      "front": "Jeśli komponent wchodzi jednocześnie w skład dwóch wyższych podzespołów, jak oblicza się jego zapotrzebowanie brutto?",
+      "back": "Sumuje się zapotrzebowania wynikające z planowanych zamówień obu nadrzędnych podzespołów (uwzględniając mnożniki sztuk)."
+    },
+    {
+      "front": "W jaki sposób rozpisuje się czasowy wykres Gantta dla rozbioru struktury MRP?",
+      "back": "Cofając się na osi czasu od prawej strony (termin ukończenia wyrobu gotowego) w lewo o czasy realizacji poszczególnych komponentów."
+    },
+    {
+      "front": "Jakie trzy główne obszary funkcjonalne wewnątrz firmy integruje logistyka?",
+      "back": "Zaopatrzenie, produkcję/magazynowanie oraz dystrybucję."
+    },
+    {
+      "front": "Dlaczego przy wdrażaniu metody MRP kluczowa jest dyscyplina organizacyjna?",
+      "back": "Ponieważ błędy w danych wyjściowych lub niedotrzymywanie procedur prowadzą do niewłaściwych wyliczeń zapotrzebowania i braku ciągłości produkcji."
+    },
+    {
+      "front": "Co reprezentuje tzw. wykres piły w logistyce zapasów?",
+      "back": "Cykliczne zużywanie zapasu oraz jego gwałtowne uzupełnianie po dostawie nowej partii towaru."
+    },
+    {
+      "front": "Dlaczego zachowanie ciągłości produkcji jest szczególnie krytyczne w przemysłowych procesach ciągłych (np. chemicznych lub spożywczych)?",
+      "back": "Brak choćby jednego komponentu grozi zepsuciem i koniecznością utylizacji całej wytwarzanej partii."
+    },
+    {
+      "front": "Jaki jest cel przeprowadzania analizy przyczyn zwrotów towarów w branży e-commerce?",
+      "back": "Udoskonalenie opisów produktów, poprawa tabel rozmiarowych oraz udoskonalenie opakowań w celu ograniczenia liczby zwrotów."
+    },
+    {
+      "front": "Jeśli czas realizacji zamówienia wynosi $3$ tygodnie, a komponent jest wymagany w tygodniu $6$, w którym tygodniu należy złożyć zamówienie?",
+      "back": "W tygodniu $3$."
+    },
+    {
+      "front": "Czym jest planowanie S&OP w hierarchii systemów przedsiębiorstwa?",
+      "back": "Sales and Operations Planning (planowanie sprzedaży i operacji), ustala ogólną wielkość produkcji, zatrudnienia i zapasów."
+    },
+    {
+      "front": "Jaka jest zaleta stosowania tabel z formułami zamiennie z tabelami przestawnymi w Excelu przy wymianie plików z innymi programami?",
+      "back": "Zwykłe formuły nie ulegają uszkodzeniu ani przeliczeniu przy otwieraniu w alternatywnych pakietach biurowych (np. LibreOffice Calc czy Arkusze Google)."
+    },
+    {
+      "front": "W jakich trzech polach tabeli przestawnej umieszcza się odpowiednio parametry ABC, XYZ oraz nazwy produktów?",
+      "back": "Grupa ABC w polach Wierszy, Grupa XYZ w polach Kolumn, a nazwy/ilości w polach Wartości."
+    }
+  ]
+}

@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Mechanika konstrukcji, prawo budowlane i stany graniczne — Podręcznik interaktywny</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Powierzchnie Nocturne + wymóg ciemnego tła #0a101d */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Tekst (wymóg #e5e7eb) */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Obramowania */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Akcenty */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Kolory semantyczne i fokus */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Serie danych */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Typografia */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Skala typograficzna (forma Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.42rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Skala odstępów */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Kształty */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Efekty Nocturne */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.05);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+
+      /* Ruch */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Reset bazowy */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Nagłówek główny (Hero) */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Spis treści (kotwice śródtekstowe) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+
+    /* Sekcje podręcznika */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .chapter:last-of-type {
+      border-bottom: none;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .chapter-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Panele Nocturne */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Układy dwukolumnowe i siatki */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 440px) {
+      .card-inner-2col {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Odznaki i tagi */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Wzory matematyczne */
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+    .formula-main {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .math-var {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.12em;
+      color: var(--on-surface);
+    }
+
+    /* Listy techniczne */
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clean-list li::marker {
+      color: var(--primary);
+    }
+
+    /* Tabele akademickie */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    table.academic-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    table.academic-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.academic-table tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      text-align: right !important;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Przyciski i kontrolki */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Pola formularzy z etykietą powyżej */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .control-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+      margin: 0;
+    }
+
+    /* Kafelki metryk */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-label);
+      font-size: 1.28rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-value.accent-brass { color: var(--primary); }
+    .metric-value.accent-mint { color: var(--positive); }
+    .metric-value.accent-sky { color: var(--tertiary); }
+    .metric-value.accent-error { color: var(--error); }
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Pasek etapów procesu inwestycyjnego */
+    .stage-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .stage-btn.is-active {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .stage-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+    }
+    .stage-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Wykresy SVG i schematy */
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-text-mono {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface);
+    }
+    .svg-text-muted {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+
+    /* Rozwijane szczegóły definicji */
+    details.inline-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.inline-details[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Stopka */
+    .footer-note {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Animacja wejścia sekcji */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsywność */
+    @media (max-width: 860px) {
+      .split-grid, .split-grid-wide {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+      .control-pair {
+        grid-template-columns: minmax(0, 1fr) 84px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-budownictwa" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy budownictwa</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Prawo budowlane i konstrukcje</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">Podręcznik akademicki · Podstawy budownictwa i mechaniki konstrukcji</div>
+      <h1 class="title">Od ustawy i gruntu do <em>równowagi</em> belki</h1>
+      <p class="deck-brass">Prawo budowlane · Proces inwestycyjny · Obciążenia · Schematy statyczne · SGN i SGU</p>
+      <p class="hero-lede">
+        Kompendium projektowania inżynierskiego łączące ramy prawne oraz zasady mechaniki budowli i geotechniki.
+        Prześledź drogę sił od dachu do podłoża gruntowego i przetestuj zachowanie ustrojów prętowych w interaktywnym laboratorium statyki.
+      </p>
+      <nav class="toc-strip" aria-label="Spis rozdziałów">
+        <a class="toc-link" href="#rozdzial-1">01. Prawo i ekonomiczność</a>
+        <a class="toc-link" href="#rozdzial-2">02. Proces inwestycyjny</a>
+        <a class="toc-link" href="#rozdzial-3">03. Obciążenia i redukcja</a>
+        <a class="toc-link" href="#rozdzial-4">04. Schematy statyczne</a>
+        <a class="toc-link" href="#rozdzial-5">05. Symulator belki</a>
+        <a class="toc-link" href="#rozdzial-6">06. Stany graniczne SGN/SGU</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ROZDZIAŁ 1 -->
+    <section id="rozdzial-1" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 01 · Podstawy formalne i ekonomiczne</div>
+        <h2 class="chapter-title">Prawo budowlane stoi <em>ponad</em> normami analitycznymi</h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <span class="badge badge-brass">Zasada ekonomiczności i zasoby</span>
+          <p class="prose">
+            Każde przedsięwzięcie budowlane funkcjonuje w ramach <strong>gospodarki</strong> — systemu służącego zaspokajaniu potrzeb społeczeństwa poprzez wytwarzanie dóbr materialnych i usług. Obowiązuje w nim fundamentalna <strong>zasada ekonomiczności</strong>: zasoby i działanie każdego podmiotu muszą przynosić <strong>zyski (nabytki) większe od strat (ubytków)</strong>.
+          </p>
+          <p class="prose-muted">
+            W budownictwie użyteczności publicznej lub inżynierii lądowej nabytkiem nie jest wyłącznie bezpośredni przychód finansowy, lecz sam fakt istnienia obiektu trwałego i bezpiecznego, który spełnia określone funkcje społeczne (np. most, budynek mieszkalny, nabrzeże).
+          </p>
+          <div class="observation-well">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Cztery kategorie zasobów potrzebnych do osiągnięcia celu</div>
+            <div class="metric-grid">
+              <div class="metric-tile">
+                <span class="metric-label">01</span>
+                <span class="metric-value accent-brass">Materiały</span>
+                <span class="metric-note">Beton, stal, grunt, kruszywa</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">02</span>
+                <span class="metric-value accent-sky">Narzędzia</span>
+                <span class="metric-note">Sprzęt budowlany i pomiarowy</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">03</span>
+                <span class="metric-value accent-mint">Energia</span>
+                <span class="metric-note">Praca maszyn i transport</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">04</span>
+                <span class="metric-value">Ludzie</span>
+                <span class="metric-note">Kadra projektowa i wykonawcza</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="badge">Hierarchia wymagań w projektowaniu</span>
+          <p class="prose">
+            W praktyce inżynierskiej należy odróżnić dokumenty o randze ustawy od zbiorów reguł obliczeniowych. Kierownicy nadzorujący budowę oraz projektanci w pierwszej kolejności weryfikują zgodność obiektu z <strong>Prawem budowlanym</strong>.
+          </p>
+          <div class="svg-frame">
+            <svg viewBox="0 0 500 280" role="img" aria-label="Hierarchia dokumentów w projektowaniu budowlanym">
+              <!-- Poziom 1 -->
+              <rect x="24" y="16" width="452" height="68" rx="4" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="40" y="40" class="svg-text-mono" fill="var(--primary)" font-weight="600">POZIOM 1 · USTAWA PRAWO BUDOWLANE (NADRZĘDNA)</text>
+              <text x="40" y="62" class="svg-text-muted">Akt prawny najwyższej rangi — bezwzględny obowiązek przestrzegania.</text>
+
+              <line x1="250" y1="84" x2="250" y2="104" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="245,98 255,98 250,106" fill="var(--outline)"/>
+
+              <!-- Poziom 2 -->
+              <rect x="24" y="106" width="452" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.2"/>
+              <text x="40" y="130" class="svg-text-mono" fill="var(--tertiary)" font-weight="600">POZIOM 2 · NORMY PROJEKTOWE (EUROKODY)</text>
+              <text x="40" y="150" class="svg-text-muted">Analityczne reguły obliczeniowe (np. Eurokod 7 w geotechnice);</text>
+              <text x="40" y="166" class="svg-text-muted">zastąpiły wcześniejsze polskie normy budowlane (PNB).</text>
+
+              <line x1="250" y1="178" x2="250" y2="198" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="245,192 255,192 250,200" fill="var(--outline)"/>
+
+              <!-- Poziom 3 -->
+              <rect x="24" y="200" width="452" height="66" rx="4" fill="var(--background)" stroke="var(--positive)" stroke-width="1.2"/>
+              <text x="40" y="224" class="svg-text-mono" fill="var(--positive)" font-weight="600">POZIOM 3 · WARUNKI LOKALNE I ŚRODOWISKOWE</text>
+              <text x="40" y="246" class="svg-text-muted">Posadowienie poniżej głębokości przemarzania h_z oraz ślad węglowy.</text>
+            </svg>
+          </div>
+          <p class="prose-muted">
+            W polskich warunkach klimatycznych posadowienie fundamentu musi znajdować się poniżej <strong>głębokości przemarzania gruntu</strong> (<span class="math-var">h<sub>z</sub></span>), aby wykluczyć wysadziny mrozowe. Współczesne analizy rozszerza się ponadto o ocenę <strong>śladu węglowego</strong> oraz wpływu inwestycji na środowisko i klimat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2 -->
+    <section id="rozdzial-2" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 02 · Proces inwestycyjny i geotechnika</div>
+        <h2 class="chapter-title">Kolejność procesu inwestycyjnego zależy od <em>trójfazowego</em> podłoża</h2>
+        <p class="prose-muted">
+          Kliknij dowolny z sześciu etapów procesu projektowo-inwestycyjnego, aby prześledzić dane wejściowe, kluczowe kryteria decyzyjne i powiązania z podłożem gruntowym.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="stage-rail" role="tablist" aria-label="Etapy procesu inwestycyjnego">
+          <button type="button" class="stage-btn is-active" onclick="selectStage(0)" id="stage-btn-0">
+            <span class="stage-num">ETAP 01</span>
+            <span class="stage-name">Koncepcja i ekonomiczność</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectStage(1)" id="stage-btn-1">
+            <span class="stage-num">ETAP 02</span>
+            <span class="stage-name">Rozpoznanie podłoża</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectStage(2)" id="stage-btn-2">
+            <span class="stage-num">ETAP 03</span>
+            <span class="stage-name">Dobór fundamentu</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectStage(3)" id="stage-btn-3">
+            <span class="stage-num">ETAP 04</span>
+            <span class="stage-name">Obciążenia i schemat</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectStage(4)" id="stage-btn-4">
+            <span class="stage-num">ETAP 05</span>
+            <span class="stage-name">Wymiarowanie SGN/SGU</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectStage(5)" id="stage-btn-5">
+            <span class="stage-num">ETAP 06</span>
+            <span class="stage-name">Realizacja i nadzór</span>
+          </button>
+        </div>
+
+        <div id="stage-detail" class="observation-well">
+          <!-- Wypełniane dynamicznie przez JS -->
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel-low">
+          <span class="badge">Ośrodek trójfazowy i grunty antropogeniczne</span>
+          <p class="prose-muted">
+            Grunt jest <strong>ośrodkiem trójfazowym</strong> (szkielet mineralny, woda w porach, powietrze), w którym układ ziaren zmienia się przestrzennie w każdym kierunku. Komplikuje to precyzyjne wyznaczanie parametrów geotechnicznych.
+          </p>
+          <p class="prose-muted">
+            Szczególną ostrożność zachowuje się wobec <strong>gruntów antropogenicznych</strong> (wytworzonych działalnością człowieka): należy odróżniać <em>nasyp niekontrolowany</em> (niejednorodny, nieprzydatny do bezpośredniego posadowienia) od kontrolowanego <em>nasypu budowlanego</em> zagęszczanego warstwami.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <span class="badge badge-brass">Kiedy fundament bezpośredni, a kiedy palowy?</span>
+          <ul class="clean-list">
+            <li><strong>Fundamenty bezpośrednie</strong> (stopy, ławy, płyty, studnie, kesony): wymagają podłoża nośnego poniżej głębokości przemarzania <span class="math-var">h<sub>z</sub></span> — w gruntach niespoistych dobrze zagęszczonych (<span class="math-var">I<sub>D</sub></span> &gt; 0,65) lub spoistych co najmniej twardoplastycznych (<span class="math-var">I<sub>L</sub></span> ≤ 0,25).</li>
+            <li><strong>Fundamenty pośrednie (pale)</strong>: konieczne przy gruntach organicznych (torfy, namuły), piaskach luźnych lub gruntach spoistych miękkoplastycznych i płynnych (<span class="math-var">I<sub>L</sub></span> &gt; 0,25), a także do wzmocnienia i zagęszczenia podłoża pod nasypy drogowe.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3 -->
+    <section id="rozdzial-3" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 03 · Zbieranie obciążeń i redukcja sił</div>
+        <h2 class="chapter-title">Sprowadzanie obciążeń z dachu do <em>poziomu podstawy</em> fundamentu</h2>
+        <p class="prose-muted">
+          Aby zweryfikować nośność podłoża i stateczność konstrukcji, rozproszone oddziaływania ze wszystkich kondygnacji zbiera się kolejno w dół, aż do uzyskania uproszczonego układu sił w środku podstawy fundamentu.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <span class="badge">Konstrukcje oporowe — cztery podstawowe oddziaływania</span>
+          <div class="svg-frame">
+            <svg viewBox="0 0 520 300" role="img" aria-label="Schemat obciążeń działających na konstrukcję oporową">
+              <!-- Poziom naziomu i gruntu -->
+              <rect x="220" y="75" width="275" height="175" fill="var(--surface-container-low)"/>
+              <line x1="220" y1="75" x2="495" y2="75" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="30" y1="190" x2="180" y2="190" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="30" y="190" width="150" height="60" fill="var(--surface-container-low)"/>
+
+              <!-- Ściana oporowa (kielich L) -->
+              <polygon points="180,55 220,55 220,250 135,250 135,220 180,220" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+
+              <!-- 1. Ciężar konstrukcji -->
+              <line x1="200" y1="115" x2="200" y2="175" stroke="var(--data-1)" stroke-width="2.5"/>
+              <polygon points="195,168 205,168 200,180" fill="var(--data-1)"/>
+              <circle cx="200" cy="100" r="11" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="1"/>
+              <text x="200" y="104" text-anchor="middle" class="svg-text-mono" fill="var(--on-primary)" font-weight="700">1</text>
+
+              <!-- 2. Obciążenie naziomu -->
+              <line x1="255" y1="45" x2="465" y2="45" stroke="var(--data-2)" stroke-width="1.5"/>
+              <line x1="275" y1="45" x2="275" y2="70" stroke="var(--data-2)" stroke-width="2"/>
+              <polygon points="271,65 279,65 275,73" fill="var(--data-2)"/>
+              <line x1="340" y1="45" x2="340" y2="70" stroke="var(--data-2)" stroke-width="2"/>
+              <polygon points="336,65 344,65 340,73" fill="var(--data-2)"/>
+              <line x1="405" y1="45" x2="405" y2="70" stroke="var(--data-2)" stroke-width="2"/>
+              <polygon points="401,65 409,65 405,73" fill="var(--data-2)"/>
+              <line x1="460" y1="45" x2="460" y2="70" stroke="var(--data-2)" stroke-width="2"/>
+              <polygon points="456,65 464,65 460,73" fill="var(--data-2)"/>
+              <circle cx="370" cy="28" r="11" fill="var(--tertiary)" stroke="var(--on-primary)" stroke-width="1"/>
+              <text x="370" y="32" text-anchor="middle" class="svg-text-mono" fill="var(--on-primary)" font-weight="700">2</text>
+
+              <!-- 3. Parcie gruntu (trójkąt po prawej) -->
+              <polygon points="220,75 295,250 220,250" fill="color-mix(in srgb, var(--data-4) 20%, transparent)" stroke="var(--data-4)" stroke-width="1.2"/>
+              <line x1="270" y1="185" x2="225" y2="185" stroke="var(--data-4)" stroke-width="2.2"/>
+              <polygon points="232,180 232,190 221,185" fill="var(--data-4)"/>
+              <line x1="286" y1="225" x2="225" y2="225" stroke="var(--data-4)" stroke-width="2.2"/>
+              <polygon points="232,220 232,230 221,225" fill="var(--data-4)"/>
+              <circle cx="322" cy="185" r="11" fill="var(--data-4)" stroke="var(--on-primary)" stroke-width="1"/>
+              <text x="322" y="189" text-anchor="middle" class="svg-text-mono" fill="var(--on-primary)" font-weight="700">3</text>
+
+              <!-- 4. Odpór gruntu (po lewej przed ścianą) -->
+              <polygon points="180,190 120,250 180,250" fill="color-mix(in srgb, var(--data-3) 20%, transparent)" stroke="var(--data-3)" stroke-width="1.2"/>
+              <line x1="125" y1="236" x2="174" y2="236" stroke="var(--data-3)" stroke-width="2.2"/>
+              <polygon points="168,231 168,241 179,236" fill="var(--data-3)"/>
+              <circle cx="95" cy="228" r="11" fill="var(--positive)" stroke="var(--on-primary)" stroke-width="1"/>
+              <text x="95" y="232" text-anchor="middle" class="svg-text-mono" fill="var(--on-primary)" font-weight="700">4</text>
+
+              <text x="24" y="282" class="svg-text-muted">1: Ciężar własny · 2: Obciążenie naziomu · 3: Parcie gruntu · 4: Odpór gruntu</text>
+            </svg>
+          </div>
+          <ol class="clean-list">
+            <li><strong>Ciężar konstrukcji</strong> — oddziaływanie stałe pionowe stabilizujące układ.</li>
+            <li><strong>Obciążenie naziomu</strong> — obciążenie użytkowe lub komunikacyjne na powierzchni gruntu za ścianą.</li>
+            <li><strong>Parcie gruntu</strong> — parcie czynne, pośrednie lub spoczynkowe napierające na konstrukcję.</li>
+            <li><strong>Odpór gruntu</strong> — odpór graniczny, pośredni lub parcie spoczynkowe przeciwdziałające przesuwowi przed ścianą.</li>
+          </ol>
+        </div>
+
+        <!-- Interaktywny kalkulator redukcji obciążenia do podstawy fundamentu -->
+        <div class="panel">
+          <span class="badge badge-brass">Kalkulator redukcji sił i naprężeń pod stopą</span>
+          <p class="prose-muted">
+            Siła pozioma <span class="math-var">H</span> przyłożona na ramieniu <span class="math-var">r<sub>H</sub></span> generuje w podstawie fundamentu moment obracający <span class="math-var">M = H · r<sub>H</sub></span> oraz nierównomierny rozkład naprężeń pod stopą <span class="math-var">B × L</span>.
+          </p>
+
+          <div class="card-wrapper">
+            <div class="card-inner card-inner-2col">
+              <div class="control-group">
+                <label class="control-label" for="red-V">Siła pionowa V [kN]</label>
+                <input type="number" id="red-V" value="400" min="50" max="3000" step="10" oninput="updateReductionCalc()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="red-H">Siła pozioma H [kN]</label>
+                <input type="number" id="red-H" value="45" min="0" max="500" step="5" oninput="updateReductionCalc()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="red-rH">Ramię siły r_H [m]</label>
+                <input type="number" id="red-rH" value="2.2" min="0" max="10" step="0.1" oninput="updateReductionCalc()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="red-B">Szerokość stopy B [m]</label>
+                <input type="number" id="red-B" value="2.0" min="0.6" max="8" step="0.1" oninput="updateReductionCalc()">
+              </div>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="red-L">Długość stopy L [m]</label>
+            <input type="number" id="red-L" value="2.0" min="0.6" max="8" step="0.1" oninput="updateReductionCalc()">
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Moment M = H·r_H</span>
+              <span class="metric-value accent-brass" id="out-red-M">99,0 kNm</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Mimośród e = M/V</span>
+              <span class="metric-value accent-sky" id="out-red-e">0,248 m</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Średnie q = V/(B·L)</span>
+              <span class="metric-value" id="out-red-q">100,0 kPa</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Krawędziowe σ_max / σ_min</span>
+              <span class="metric-value accent-mint" id="out-red-sigma">174,3 / 25,8 kPa</span>
+            </div>
+          </div>
+
+          <div id="out-red-status" class="observation-well">
+            <!-- Wypełniane dynamicznie przez JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 4 -->
+    <section id="rozdzial-4" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 04 · Idealizacja ustroju nośnego</div>
+        <h2 class="chapter-title">Schematy statyczne: <em>belki, ramy i kratownice</em></h2>
+        <p class="prose-muted">
+          Schemat statyczny zastępuje rzeczywistą konstrukcję modelem osi prętowych i wyidealizowanych więzów podporowych. Wybierz typ ustroju, aby porównać jego pracę, rodzaje podpór oraz dominujące siły wewnętrzne (<span class="math-var">N, T, M</span>).
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="btn-row" role="tablist" aria-label="Wybór schematu statycznego">
+          <button type="button" class="btn btn-active" onclick="selectSystem('beam-simple')" id="sys-btn-beam-simple">Belka swobodnie podparta</button>
+          <button type="button" class="btn" onclick="selectSystem('beam-cantilever')" id="sys-btn-beam-cantilever">Belka wspornikowa</button>
+          <button type="button" class="btn" onclick="selectSystem('frame')" id="sys-btn-frame">Rama płaska</button>
+          <button type="button" class="btn" onclick="selectSystem('truss')" id="sys-btn-truss">Kratownica</button>
+        </div>
+
+        <div class="split-grid-wide">
+          <div class="svg-frame" id="system-svg-box">
+            <!-- Rysowane przez JS -->
+          </div>
+          <div class="observation-well" id="system-info-box">
+            <!-- Wypełniane przez JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th>Rodzaj podpory</th>
+              <th>Odbierane przemieszczenia</th>
+              <th>Nieznane reakcje</th>
+              <th>Swoboda obrotu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Przegubowa przesuwna</strong></td>
+              <td>1 (prostopadłe do płaszczyzny ślizgu)</td>
+              <td class="num-col">1 (R<sub>B</sub>)</td>
+              <td>Tak (M = 0)</td>
+            </tr>
+            <tr>
+              <td><strong>Przegubowa nieprzesuwna</strong></td>
+              <td>2 (pionowe oraz poziome)</td>
+              <td class="num-col">2 (R<sub>A</sub>, H<sub>A</sub>)</td>
+              <td>Tak (M = 0)</td>
+            </tr>
+            <tr>
+              <td><strong>Utwierdzenie (sztywne)</strong></td>
+              <td>3 (pionowe, poziome i obrót)</td>
+              <td class="num-col">3 (R<sub>A</sub>, H<sub>A</sub>, M<sub>A</sub>)</td>
+              <td>Nie (M<sub>A</sub> ≠ 0)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 5: GŁÓWNE NARZĘDZIE INTERAKTYWNE -->
+    <section id="rozdzial-5" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 05 · Laboratorium mechaniki prętów</div>
+        <h2 class="chapter-title">Interaktywny schemat obciążeń i <em>reakcji belki</em></h2>
+        <p class="prose-muted">
+          Dostosuj schemat podparcia, rozpiętość oraz obciążenia skupione i ciągłe. Symulator wyznacza reakcje podporowe z równań równowagi statycznej i rysuje zsynchronizowane wykresy sił tnących <span class="math-var">T(x)</span> oraz momentów zginających <span class="math-var">M(x)</span>.
+        </p>
+      </div>
+
+      <div class="panel">
+        <!-- Pasek trybów i presetów -->
+        <div class="btn-row" style="justify-content: space-between;">
+          <div class="btn-row" role="group" aria-label="Typ podparcia belki">
+            <button type="button" class="btn btn-active" id="beam-mode-simple" onclick="setBeamMode('simple')">Belka swobodnie podparta</button>
+            <button type="button" class="btn" id="beam-mode-cantilever" onclick="setBeamMode('cantilever')">Belka wspornikowa</button>
+          </div>
+          <div class="btn-row" role="group" aria-label="Gotowe przykłady obliczeniowe">
+            <button type="button" class="btn btn-sm" onclick="applyBeamPreset('classic')">Przykład symetryczny (2 m, 100 kN)</button>
+            <button type="button" class="btn btn-sm" onclick="applyBeamPreset('bridge')">Przęsło złożone (8 m)</button>
+            <button type="button" class="btn btn-sm" onclick="applyBeamPreset('cantilever')">Wspornik (3 m)</button>
+          </div>
+        </div>
+
+        <div class="split-grid-wide">
+          <!-- Panel wejść -->
+          <div class="panel-low">
+            <div class="coord-label">Parametry geometryczne i obciążenia</div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-L">Rozpiętość belki L [m]</label>
+              </div>
+              <div class="control-pair">
+                <input type="range" id="slider-L" min="2" max="12" step="0.5" value="2" oninput="syncLFromSlider(this.value)">
+                <input type="number" id="input-L" min="2" max="12" step="0.5" value="2" oninput="syncLFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-q">Obciążenie równomiernie rozłożone q [kN/m]</label>
+              </div>
+              <div class="control-pair">
+                <input type="range" id="slider-q" min="0" max="50" step="1" value="0" oninput="syncQFromSlider(this.value)">
+                <input type="number" id="input-q" min="0" max="50" step="1" value="0" oninput="syncQFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-V">Siła skupiona pionowa V [kN]</label>
+              </div>
+              <div class="control-pair">
+                <input type="range" id="slider-V" min="0" max="250" step="5" value="100" oninput="syncVFromSlider(this.value)">
+                <input type="number" id="input-V" min="0" max="250" step="5" value="100" oninput="syncVFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-a">Położenie siły V od lewej podpory a [m]</label>
+              </div>
+              <div class="control-pair">
+                <input type="range" id="slider-a" min="0" max="2" step="0.1" value="1" oninput="syncAFromSlider(this.value)">
+                <input type="number" id="input-a" min="0" max="2" step="0.1" value="1" oninput="syncAFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-H">Siła pozioma H [kN] (+ w prawo)</label>
+              </div>
+              <div class="control-pair">
+                <input type="range" id="slider-H" min="-80" max="80" step="5" value="0" oninput="syncHFromSlider(this.value)">
+                <input type="number" id="input-H" min="-80" max="80" step="5" value="0" oninput="syncHFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group" style="border-top: var(--hairline); padding-top: var(--space-md);">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-probe">Przekrój kontrolny x [m]</label>
+              </div>
+              <div class="control-pair">
+                <input type="range" id="slider-probe" min="0" max="2" step="0.05" value="1" oninput="syncProbeFromSlider(this.value)">
+                <input type="number" id="input-probe" min="0" max="2" step="0.05" value="1" oninput="syncProbeFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel wizualizacji SVG i wykresów -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-frame" style="min-height: 220px;">
+              <svg id="beam-schematic-svg" viewBox="0 0 820 235" role="img" aria-label="Interaktywny schemat obciążeń i reakcji belki"></svg>
+            </div>
+            <div class="svg-frame" style="min-height: 270px;">
+              <svg id="beam-diagrams-svg" viewBox="0 0 820 275" role="img" aria-label="Wykresy sił tnących T(x) i momentów zginających M(x)"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wyniki reakcji i wartości w przekroju -->
+        <div class="metric-grid">
+          <div class="metric-tile">
+            <span class="metric-label">Reakcja pionowa R_A</span>
+            <span class="metric-value accent-mint" id="res-RA">50,0 kN</span>
+            <span class="metric-note">Podpora A (x = 0 m)</span>
+          </div>
+          <div class="metric-tile" id="tile-RB">
+            <span class="metric-label" id="lbl-RB">Reakcja pionowa R_B</span>
+            <span class="metric-value accent-mint" id="res-RB">50,0 kN</span>
+            <span class="metric-note" id="note-RB">Podpora B (x = L)</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Reakcja pozioma H_A</span>
+            <span class="metric-value accent-sky" id="res-HA">0,0 kN</span>
+            <span class="metric-note">Równoważy składową H</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Ekstremum |M_max|</span>
+            <span class="metric-value accent-brass" id="res-Mmax">50,0 kNm</span>
+            <span class="metric-note" id="note-Mmax">W przekroju x = 1,00 m</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Wartość w przekroju x</span>
+            <span class="metric-value" id="res-probe">T = ±50,0 | M = 50,0</span>
+            <span class="metric-note" id="note-probe">kN / kNm dla x = 1,00 m</span>
+          </div>
+        </div>
+
+        <!-- Równania równowagi na żywo -->
+        <div class="formula-box" id="equilibrium-equations">
+          <!-- Wypełniane dynamicznie przez JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 6 -->
+    <section id="rozdzial-6" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="coord-label">Rozdział 06 · Bezpieczeństwo i eksploatacja</div>
+        <h2 class="chapter-title">Stany graniczne nośności (<em>SGN</em>) i użytkowalności (<em>SGU</em>)</h2>
+        <p class="prose-muted">
+          Projektowanie według Eurokodów wymaga jednoczesnego spełnienia dwóch grup warunków: zachowania bezpieczeństwa przed zniszczeniem (SGN) oraz zapewnienia komfortu i przydatności do użytkowania w okresie eksploatacji (SGU).
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th>Cecha porównawcza</th>
+              <th>SGN — Stan Graniczny Nośności</th>
+              <th>SGU — Stan Graniczny Użytkowalności</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cel sprawdzania</strong></td>
+              <td>Bezpieczeństwo ludzi i obiektu przed zniszczeniem lub utratą stateczności (stany STR i GEO).</td>
+              <td>Prawidłowa eksploatacja obiektu bez uszkodzeń niekonstrukcyjnych i dyskomfortu użytkowników.</td>
+            </tr>
+            <tr>
+              <td><strong>Warunek normowy</strong></td>
+              <td><span class="math-var">E<sub>d</sub> ≤ R<sub>d</sub></span> (efekty obliczeniowe nie większe od obliczeniowej nośności).</td>
+              <td>Przemieszczenia, drgania i osiadania poniżej wartości dopuszczalnych (<span class="math-var">s ≤ s<sub>dop</sub></span>).</td>
+            </tr>
+            <tr>
+              <td><strong>Wartości parametrów</strong></td>
+              <td>Wartości <strong>obliczeniowe</strong> (<span class="math-var">d</span>), uzyskane z wartości charakterystycznych (<span class="math-var">k</span>) przez współczynniki częściowe.</td>
+              <td>Zazwyczaj wartości <strong>charakterystyczne</strong> (<span class="math-var">k</span>), odpowiadające rzeczywistym warunkom pracy.</td>
+            </tr>
+            <tr>
+              <td><strong>Zjawiska w gruncie</strong></td>
+              <td>Wyparcie gruntu spod podstawy, ścięcie skarpy, utrata stateczności na obrót lub poślizg.</td>
+              <td><strong>Osiadania</strong> (pionowe odkształcenia obciążonej warstwy), pęcznienie, drgania, przemarzanie.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <span class="badge">Podejścia obliczeniowe EC7 i parametry gruntu</span>
+          <div class="formula-box">
+            <div class="formula-main">Warunek SGN (STR / GEO): &nbsp; E<sub>d</sub> ≤ R<sub>d</sub></div>
+            <div>E<sub>d</sub> — obliczeniowy efekt oddziaływań &nbsp;|&nbsp; R<sub>d</sub> — obliczeniowy opór lub nośność</div>
+          </div>
+          <p class="prose-muted">
+            W stanach STR (zniszczenie konstrukcji) i GEO (zniszczenie lub nadmierne odkształcenie podłoża) Eurokod 7 wprowadza trzy podejścia obliczeniowe: <strong>DA1, DA2, DA3</strong>. Różnią się one sposobem rozłożenia współczynników częściowych pomiędzy oddziaływania, skutki oddziaływań oraz właściwości gruntu i opory.
+          </p>
+          <details class="inline-details">
+            <summary>Kluczowe parametry geotechniczne (wytrzymałościowe i odkształceniowe)</summary>
+            <ul class="clean-list">
+              <li><span class="math-var">γ</span> oraz <span class="math-var">γ'</span> — ciężar objętościowy gruntu powyżej zwierciadła wody (<span class="math-var">γ</span>) oraz poniżej zwierciadła z uwzględnieniem wyporu hydrostatycznego (<span class="math-var">γ'</span>).</li>
+              <li><span class="math-var">φ'</span> i <span class="math-var">c'</span> — efektywny kąt tarcia wewnętrznego i spójność efektywna (w piaskach i żwirach <span class="math-var">φ'</span> sięga 30–40°+ przy <span class="math-var">c' ≈ 0</span>; w gruntach spoistych <span class="math-var">φ' &lt; 30°</span> przy wyraźnym <span class="math-var">c'</span>).</li>
+              <li><span class="math-var">c<sub>u</sub></span> — wytrzymałość na ścinanie bez odpływu (dla szybkiego obciążania nawodnionych gruntów spoistych).</li>
+              <li><span class="math-var">M<sub>0</sub>, E<sub>0</sub>, ν</span> — edometryczny i pierwotny moduł odkształcenia oraz współczynnik Poissona determinujące wielkość osiadań SGU.</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Interaktywna weryfikacja SGN i SGU -->
+        <div class="panel">
+          <span class="badge badge-mint">Weryfikator SGN (E_d ≤ R_d) i diagnoza SGU podłoża</span>
+          <p class="prose-muted">
+            Przetestuj warunek stanu granicznego nośności dla fundamentu pod obciążeniem osiowym <span class="math-var">V<sub>k</sub></span> i sprawdź zalecenia posadowienia wynikające z rodzaju podłoża.
+          </p>
+
+          <div class="control-group">
+            <label class="control-label" for="sgn-soil">Rodzaj warstwy podłoża pod stopą</label>
+            <select id="sgn-soil" onchange="updateLimitStates()">
+              <option value="sand-dense">Piasek zagęszczony (I_D = 0,72, φ' = 36°)</option>
+              <option value="clay-stiff">Glina twardoplastyczna (I_L = 0,18, φ' = 22°, c' = 18 kPa)</option>
+              <option value="clay-soft">Ił miękkoplastyczny (I_L = 0,48, φ' = 14°)</option>
+              <option value="organic">Grunty organiczne / torfy (wysoka ściśliwość)</option>
+            </select>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="card-inner card-inner-2col">
+              <div class="control-group">
+                <label class="control-label" for="sgn-Vk">Obciążenie charakterystyczne V_k [kN]</label>
+                <input type="number" id="sgn-Vk" value="520" min="50" max="2500" step="20" oninput="updateLimitStates()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sgn-gammaF">Współczynnik oddziaływań γ_F [-]</label>
+                <input type="number" id="sgn-gammaF" value="1.35" min="1.0" max="1.6" step="0.05" oninput="updateLimitStates()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sgn-Rk">Opór charakterystyczny R_k [kN]</label>
+                <input type="number" id="sgn-Rk" value="980" min="100" max="3000" step="20" oninput="updateLimitStates()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sgn-gammaR">Współczynnik oporu γ_R [-]</label>
+                <input type="number" id="sgn-gammaR" value="1.40" min="1.0" max="1.8" step="0.05" oninput="updateLimitStates()">
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Efekt obliczeniowy E_d</span>
+              <span class="metric-value accent-brass" id="out-sgn-Ed">702,0 kN</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Opór obliczeniowy R_d</span>
+              <span class="metric-value accent-sky" id="out-sgn-Rd">700,0 kN</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Wykorzystanie E_d / R_d</span>
+              <span class="metric-value" id="out-sgn-ratio">100,3%</span>
+            </div>
+          </div>
+
+          <div id="out-sgn-verdict" class="observation-well">
+            <!-- Wypełniane dynamicznie przez JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-note">
+    Opracowanie dydaktyczne z zakresu podstaw budownictwa, mechaniki ustrojów prętowych, geotechniki i zasad wymiarowania według Prawa budowlanego oraz Eurokodów. Weryfikacja w symulatorze ma charakter edukacyjny i wspomaga budowanie intuicji inżynierskiej.
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Dane merytoryczne: Etapy procesu inwestycyjnego
+    // =========================================================================
+    const INVESTMENT_STAGES = [
+      {
+        badge: `Etap 01 · Zasada ekonomiczności`,
+        title: `Rozpoznanie potrzeb i analiza ekonomiczności`,
+        body: `Inwestycja rozpoczyna się od określenia potrzeby społecznej lub gospodarczej. Zgodnie z zasadą ekonomiczności przewidywane nabytki (użyteczność, trwałość, wartość użytkowa obiektu) muszą przewyższać ubytki (koszty materiałów, narzędzi, energii i pracy ludzkiej).`,
+        checkpoint: `Kryterium wyjścia: potwierdzona celowość inwestycji oraz wstępna dostępność czterech kategorii zasobów.`
+      },
+      {
+        badge: `Etap 02 · Geotechnika i ośrodek trójfazowy`,
+        title: `Badania podłoża gruntowego (polowe i laboratoryjne)`,
+        body: `Ponieważ grunt jest ośrodkiem trójfazowym o zmiennej strukturze ziaren, wykonuje się wiercenia, sondowania oraz badania laboratoryjne (np. bezpośredniego ścinania). Pozwalają one wyznaczyć ciężary objętościowe γ i γ', parametry wytrzymałościowe (φ', c', c_u) oraz odkształceniowe (M_0, E_0, ν).`,
+        checkpoint: `Uwaga normowa: identyfikacja zwierciadła wody gruntowej oraz obecności gruntów antropogenicznych (nasypów niekontrolowanych).`
+      },
+      {
+        badge: `Etap 03 · Wybór posadowienia`,
+        title: `Dobór rodzaju fundamentu i głębokości h_z`,
+        body: `Na podstawie profilu gruntowego podejmuje się decyzję między posadowieniem bezpośrednim (stopy, ławy, płyty, studnie, kesony) a pośrednim (pale). Podstawę fundamentu bezpośredniego należy zawsze zagłębić poniżej strefy przemarzania gruntu h_z.`,
+        checkpoint: `Granica decyzyjna: grunty organiczne, piaski luźne oraz grunty spoiste o I_L > 0,25 wykluczają bezpieczne posadowienie bezpośrednie.`
+      },
+      {
+        badge: `Etap 04 · Mechanika konstrukcji`,
+        title: `Zbieranie obciążeń i przyjęcie schematu statycznego`,
+        body: `Obciążenia stałe i zmienne (np. śnieg, wiatr, użytkowanie) zbiera się od najwyższych kondygnacji w dół. Konstrukcję idealizuje się do układu belek, ram lub kratownic, wyznaczając reakcje podporowe oraz redukując siły do środka podstawy fundamentów.`,
+        checkpoint: `Wynik etapu: zredukowane siły V, H oraz momenty M w poziomie styku konstrukcji z podłożem.`
+      },
+      {
+        badge: `Etap 05 · Weryfikacja normowa`,
+        title: `Wymiarowanie SGN i SGU według Eurokodów i Prawa budowlanego`,
+        body: `Sprawdza się stan graniczny nośności SGN (warunek E_d ≤ R_d w podejściach DA1/DA2/DA3 dla stanów STR i GEO) oraz stan graniczny użytkowalności SGU (osiadania jako pionowe odkształcenia obciążonej warstwy gruntu, drgania, przemieszczenia).`,
+        checkpoint: `Dokument nadrzędny: projekt musi być w pełni zgodny z przepisami ustawy Prawo budowlane i uwzględniać ślad węglowy.`
+      },
+      {
+        badge: `Etap 06 · Wykonawstwo i eksploatacja`,
+        title: `Realizacja robót, nadzór budowlany i utrzymanie`,
+        body: `Kierownik budowy nadzoruje wykonanie obiektu zgodnie z projektem, technologią (np. właściwą kolejnością wbijania pali od środka na zewnątrz, aby nie zablokować gruntu) i ustawą Prawo budowlane. W fazie eksploatacji monitoruje się osiadania i stan techniczny.`,
+        checkpoint: `Efekt końcowy: obiekt bezpieczny w stanie nośności i komfortowy w stanie użytkowalności przez cały okres życia.`
+      }
+    ];
+
+    // =========================================================================
+    // Dane merytoryczne: Schematy statyczne (Rozdział 04)
+    // =========================================================================
+    const STATIC_SYSTEMS = {
+      'beam-simple': {
+        title: `Belka swobodnie podparta (jednoprzęsłowa)`,
+        analogy: `Typowy model przęsła mostowego lub pojedynczej belki stropowej.`,
+        supports: `Podpora A przegubowa nieprzesuwna (R_A, H_A) + podpora B przegubowa przesuwna (R_B). Układ statycznie wyznaczalny (3 reakcje = 3 równania równowagi).`,
+        forces: `Dominuje zginanie (moment M) oraz ścinanie (siła tnąca T). Pod obciążeniem grawitacyjnym włókna dolne są rozciągane, a górne ściskane.`
+      },
+      'beam-cantilever': {
+        title: `Belka wspornikowa (utwierdzona)`,
+        analogy: `Model balkonu, okapu dachowego, wykusza lub ściany oporowej wspornikowej.`,
+        supports: `Jedno utwierdzenie w punkcie A odbierające wszystkie 3 stopnie swobody (reakcje R_A, H_A oraz moment utwierdzenia M_A); drugi koniec jest swobodny.`,
+        forces: `Największy moment zginający |M_A| oraz siła tnąca występują bezpośrednio w utwierdzeniu. Pod obciążeniem w dół rozciągane są włókna górne.`
+      },
+      'frame': {
+        title: `Rama płaska ze sztywnymi węzłami`,
+        analogy: `Ustrój nośny hali przemysłowej lub żelbetowego/stalowego szkieletu budynku.`,
+        supports: `Słupy połączone są z ryglem sztywno (węzły przenoszą kąt obrotu). Posadowienie na stopach lub utwierdzeniach w podłożu.`,
+        forces: `Sztywne naroża przekazują momenty zginające M z rygla na słupy. W prętach występują łącznie: siły osiowe N, siły tnące T i momenty M.`
+      },
+      'truss': {
+        title: `Kratownica płaska (węzły przegubowe)`,
+        analogy: `Lekki dźwigar dachowy o dużej rozpiętości lub przęsło mostu kratowego.`,
+        supports: `Pręty proste połączone w węzłach za pomocą idealnych przegubów; obciążenia zewnętrzne przyłożone są wyłącznie w węzłach.`,
+        forces: `W prętach nie występują momenty zginające (M = 0) ani siły tnące (T = 0) — każdy pręt pracuje wyłącznie na osiowe rozciąganie (+N) lub ściskanie (-N).`
+      }
+    };
+
+    // =========================================================================
+    // Stan główny aplikacji (synchronizowany z notebookAppApi)
+    // =========================================================================
+    const appState = {
+      stageIdx: 0,
+      systemKey: `beam-simple`,
+      beamMode: `simple`,
+      L: 2.0,
+      q: 0,
+      V: 100,
+      a: 1.0,
+      H: 0,
+      probeX: 1.0,
+      redV: 400,
+      redH: 45,
+      redRH: 2.2,
+      redB: 2.0,
+      redL: 2.0,
+      sgnSoil: `sand-dense`,
+      sgnVk: 520,
+      sgnGammaF: 1.35,
+      sgnRk: 980,
+      sgnGammaR: 1.40
+    };
+
+    function fmt(val, dec = 1) {
+      if (!Number.isFinite(val)) return `0,0`;
+      const fixed = (Math.abs(val) < 1e-9 ? 0 : val).toFixed(dec);
+      return fixed.replace('.', ',');
+    }
+
+    let saveTimer = null;
+    function scheduleSaveState() {
+      if (!window.notebookAppApi) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function() {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Cicha obsługa w trybie podglądu lokalnego
+        }
+      }, 250);
+    }
+
+    // =========================================================================
+    // Rozdział 02: Etapy procesu inwestycyjnego
+    // =========================================================================
+    function selectStage(idx) {
+      appState.stageIdx = idx;
+      for (let i = 0; i < INVESTMENT_STAGES.length; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      const box = document.getElementById('stage-detail');
+      const item = INVESTMENT_STAGES[idx];
+      if (box && item) {
+        box.innerHTML = `
+          <div style="display:grid; gap: var(--space-sm);">
+            <span class="badge badge-brass">${item.badge}</span>
+            <h3 class="subhead">${item.title}</h3>
+            <p class="prose">${item.body}</p>
+            <p class="coord-label" style="color: var(--positive); margin-top: var(--space-xs);">${item.checkpoint}</p>
+          </div>
+        `;
+      }
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // Rozdział 03: Kalkulator redukcji obciążeń pod stopą
+    // =========================================================================
+    function updateReductionCalc() {
+      const elV = document.getElementById('red-V');
+      const elH = document.getElementById('red-H');
+      const elRH = document.getElementById('red-rH');
+      const elB = document.getElementById('red-B');
+      const elL = document.getElementById('red-L');
+      if (!elV || !elH || !elRH || !elB || !elL) return;
+
+      const V = Math.max(1, parseFloat(elV.value) || 0);
+      const H = Math.max(0, parseFloat(elH.value) || 0);
+      const rH = Math.max(0, parseFloat(elRH.value) || 0);
+      const B = Math.max(0.2, parseFloat(elB.value) || 1);
+      const L = Math.max(0.2, parseFloat(elL.value) || 1);
+
+      appState.redV = V;
+      appState.redH = H;
+      appState.redRH = rH;
+      appState.redB = B;
+      appState.redL = L;
+
+      const M = H * rH;
+      const e = M / V;
+      const qAvg = V / (B * L);
+      const coreLimit = B / 6;
+      const sigmaMax = qAvg * (1 + (6 * e) / B);
+      const sigmaMin = qAvg * (1 - (6 * e) / B);
+
+      const outM = document.getElementById('out-red-M');
+      const outE = document.getElementById('out-red-e');
+      const outQ = document.getElementById('out-red-q');
+      const outSig = document.getElementById('out-red-sigma');
+      const outStatus = document.getElementById('out-red-status');
+
+      if (outM) outM.textContent = `${fmt(M, 1)} kNm`;
+      if (outE) outE.textContent = `${fmt(e, 3)} m`;
+      if (outQ) outQ.textContent = `${fmt(qAvg, 1)} kPa`;
+      if (outSig) {
+        outSig.textContent = `${fmt(sigmaMax, 1)} / ${fmt(sigmaMin, 1)} kPa`;
+        outSig.className = e <= coreLimit ? `metric-value accent-mint` : `metric-value accent-error`;
+      }
+
+      if (outStatus) {
+        if (e <= coreLimit) {
+          outStatus.innerHTML = `<span class="badge badge-mint">Brak odrywania podstawy (e ≤ B/6 = ${fmt(coreLimit, 3)} m)</span><p class="prose-muted" style="margin-top: var(--space-xs);">Cała powierzchnia stopy fundamentowej przekazuje naprężenia ściskające na grunt (rozkład trapezowy lub prostokątny).</p>`;
+        } else {
+          outStatus.innerHTML = `<span class="badge badge-error">Uwaga: przekroczony rdzeń przekroju (e &gt; B/6 = ${fmt(coreLimit, 3)} m)</span><p class="prose-muted" style="margin-top: var(--space-xs);">Wypadkowa wychodzi poza środkową trzecią część szerokości B — część krawędzi ulega oderwaniu od podłoża gruntowego (σ_min &lt; 0), co wymaga poszerzenia stopy lub redukcji momentu.</p>`;
+        }
+      }
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // Rozdział 04: Schematy statyczne (belka, wspornik, rama, kratownica)
+    // =========================================================================
+    function selectSystem(key) {
+      appState.systemKey = key;
+      const keys = ['beam-simple', 'beam-cantilever', 'frame', 'truss'];
+      for (let i = 0; i < keys.length; i++) {
+        const b = document.getElementById(`sys-btn-${keys[i]}`);
+        if (b) {
+          if (keys[i] === key) b.classList.add('btn-active');
+          else b.classList.remove('btn-active');
+        }
+      }
+
+      const info = STATIC_SYSTEMS[key];
+      const infoBox = document.getElementById('system-info-box');
+      if (info && infoBox) {
+        infoBox.innerHTML = `
+          <div style="display:grid; gap: var(--space-sm);">
+            <h3 class="subhead" style="color: var(--primary);">${info.title}</h3>
+            <p class="prose"><strong>Analogia inżynierska:</strong> ${info.analogy}</p>
+            <p class="prose-muted"><strong>Więzy i reakcje:</strong> ${info.supports}</p>
+            <p class="prose-muted"><strong>Praca konstrukcji:</strong> ${info.forces}</p>
+          </div>
+        `;
+      }
+
+      const svgBox = document.getElementById('system-svg-box');
+      if (!svgBox) return;
+      let svgMarkup = '';
+      if (key === 'beam-simple') {
+        svgMarkup = `
+          <svg viewBox="0 0 480 220" role="img" aria-label="Schemat belki swobodnie podpartej">
+            <line x1="60" y1="115" x2="420" y2="115" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+            <!-- Podpora A nieprzesuwna -->
+            <polygon points="60,118 44,148 76,148" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="36" y1="148" x2="84" y2="148" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="42" y1="156" x2="50" y2="148" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="56" y1="156" x2="64" y2="148" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="70" y1="156" x2="78" y2="148" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Podpora B przesuwna -->
+            <polygon points="420,118 404,144 436,144" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <circle cx="410" cy="150" r="4" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <circle cx="430" cy="150" r="4" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <line x1="396" y1="156" x2="444" y2="156" stroke="var(--outline)" stroke-width="2"/>
+            <!-- Obciążenie -->
+            <line x1="240" y1="50" x2="240" y2="105" stroke="var(--data-1)" stroke-width="3"/>
+            <polygon points="234,98 246,98 240,112" fill="var(--data-1)"/>
+            <text x="252" y="72" class="svg-text-mono" fill="var(--data-1)">V (zginanie M, ścinanie T)</text>
+            <!-- Reakcje -->
+            <line x1="60" y1="195" x2="60" y2="162" stroke="var(--data-3)" stroke-width="2.5"/>
+            <polygon points="55,168 65,168 60,158" fill="var(--data-3)"/>
+            <text x="68" y="192" class="svg-text-mono" fill="var(--data-3)">R_A</text>
+            <line x1="16" y1="115" x2="48" y2="115" stroke="var(--data-2)" stroke-width="2"/>
+            <polygon points="42,110 42,120 52,115" fill="var(--data-2)"/>
+            <text x="14" y="104" class="svg-text-mono" fill="var(--data-2)">H_A</text>
+            <line x1="420" y1="195" x2="420" y2="164" stroke="var(--data-3)" stroke-width="2.5"/>
+            <polygon points="415,170 425,170 420,160" fill="var(--data-3)"/>
+            <text x="428" y="192" class="svg-text-mono" fill="var(--data-3)">R_B</text>
+          </svg>
+        `;
+      } else if (key === 'beam-cantilever') {
+        svgMarkup = `
+          <svg viewBox="0 0 480 220" role="img" aria-label="Schemat belki wspornikowej utwierdzonej">
+            <!-- Ściana utwierdzenia -->
+            <line x1="78" y1="55" x2="78" y2="175" stroke="var(--tertiary)" stroke-width="3"/>
+            <line x1="64" y1="70" x2="78" y2="60" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="64" y1="92" x2="78" y2="82" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="64" y1="114" x2="78" y2="104" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="64" y1="136" x2="78" y2="126" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="64" y1="158" x2="78" y2="148" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Belka -->
+            <line x1="78" y1="115" x2="395" y2="115" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+            <!-- Obciążenie na końcu -->
+            <line x1="395" y1="50" x2="395" y2="105" stroke="var(--data-1)" stroke-width="3"/>
+            <polygon points="389,98 401,98 395,112" fill="var(--data-1)"/>
+            <text x="275" y="72" class="svg-text-mono" fill="var(--data-1)">Obciążenie V na końcu</text>
+            <!-- Reakcje utwierdzenia -->
+            <line x1="94" y1="195" x2="94" y2="132" stroke="var(--data-3)" stroke-width="2.5"/>
+            <polygon points="89,138 99,138 94,126" fill="var(--data-3)"/>
+            <text x="104" y="185" class="svg-text-mono" fill="var(--data-3)">R_A</text>
+            <!-- Łuk momentu M_A -->
+            <path d="M 110,82 A 34,34 0 0,0 110,148" fill="none" stroke="var(--data-2)" stroke-width="2.2"/>
+            <polygon points="106,88 117,85 112,75" fill="var(--data-2)"/>
+            <text x="128" y="82" class="svg-text-mono" fill="var(--data-2)">M_A (utwierdzenie)</text>
+          </svg>
+        `;
+      } else if (key === 'frame') {
+        svgMarkup = `
+          <svg viewBox="0 0 480 220" role="img" aria-label="Schemat ramy płaskiej">
+            <!-- Słupy i rygiel -->
+            <polyline points="110,170 110,65 370,65 370,170" fill="none" stroke="var(--on-surface)" stroke-width="5" stroke-linejoin="miter"/>
+            <!-- Sztywne naroża -->
+            <path d="M 110,82 L 127,65" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M 353,65 L 370,82" stroke="var(--primary)" stroke-width="2"/>
+            <!-- Utwierdzenia stóp -->
+            <line x1="88" y1="170" x2="132" y2="170" stroke="var(--tertiary)" stroke-width="3"/>
+            <line x1="348" y1="170" x2="392" y2="170" stroke="var(--tertiary)" stroke-width="3"/>
+            <!-- Obciążenie pionowe i poziome -->
+            <line x1="110" y1="36" x2="370" y2="36" stroke="var(--data-2)" stroke-width="1.5"/>
+            <line x1="160" y1="36" x2="160" y2="58" stroke="var(--data-2)" stroke-width="2"/>
+            <polygon points="156,52 164,52 160,62" fill="var(--data-2)"/>
+            <line x1="240" y1="36" x2="240" y2="58" stroke="var(--data-2)" stroke-width="2"/>
+            <polygon points="236,52 244,52 240,62" fill="var(--data-2)"/>
+            <line x1="320" y1="36" x2="320" y2="58" stroke="var(--data-2)" stroke-width="2"/>
+            <polygon points="316,52 324,52 320,62" fill="var(--data-2)"/>
+            <line x1="45" y1="65" x2="100" y2="65" stroke="var(--data-1)" stroke-width="2.5"/>
+            <polygon points="94,60 94,70 106,65" fill="var(--data-1)"/>
+            <text x="40" y="54" class="svg-text-mono" fill="var(--data-1)">H (wiatr)</text>
+            <text x="155" y="198" class="svg-text-muted">Sztywne węzły przenoszą momenty M na słupy (N, T, M)</text>
+          </svg>
+        `;
+      } else {
+        svgMarkup = `
+          <svg viewBox="0 0 480 220" role="img" aria-label="Schemat kratownicy płaskiej">
+            <!-- Pas dolny, pas górny, krzyżulce -->
+            <line x1="70" y1="145" x2="410" y2="145" stroke="var(--data-3)" stroke-width="3"/>
+            <line x1="155" y1="70" x2="325" y2="70" stroke="var(--data-4)" stroke-width="3"/>
+            <line x1="70" y1="145" x2="155" y2="70" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="155" y1="70" x2="240" y2="145" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="240" y1="145" x2="325" y2="70" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="325" y1="70" x2="410" y2="145" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="155" y1="70" x2="155" y2="145" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="325" y1="70" x2="325" y2="145" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Węzły przegubowe -->
+            <circle cx="70" cy="145" r="4.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="155" cy="145" r="4.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="240" cy="145" r="4.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="325" cy="145" r="4.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="410" cy="145" r="4.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="155" cy="70" r="4.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="325" cy="70" r="4.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <!-- Obciążenia wyłącznie w węzłach -->
+            <line x1="155" y1="24" x2="155" y2="62" stroke="var(--data-1)" stroke-width="2.5"/>
+            <polygon points="150,56 160,56 155,65" fill="var(--data-1)"/>
+            <line x1="325" y1="24" x2="325" y2="62" stroke="var(--data-1)" stroke-width="2.5"/>
+            <polygon points="320,56 330,56 325,65" fill="var(--data-1)"/>
+            <!-- Podpory -->
+            <polygon points="70,150 58,172 82,172" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <polygon points="410,150 398,172 422,172" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="88" y="198" class="svg-text-muted">Pas górny ściskany (-N) · Pas dolny rozciągany (+N) · Węzły przegubowe</text>
+          </svg>
+        `;
+      }
+      svgBox.innerHTML = svgMarkup;
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // Rozdział 05: Symulator Statyki Belki (obciążenia, reakcje, T(x), M(x))
+    // =========================================================================
+    function clamp(v, min, max) {
+      return Math.min(max, Math.max(min, v));
+    }
+
+    function setBeamMode(mode) {
+      appState.beamMode = mode;
+      const bSimple = document.getElementById('beam-mode-simple');
+      const bCant = document.getElementById('beam-mode-cantilever');
+      if (bSimple) bSimple.classList.toggle('btn-active', mode === 'simple');
+      if (bCant) bCant.classList.toggle('btn-active', mode === 'cantilever');
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+
+    function applyBeamPreset(preset) {
+      if (preset === 'classic') {
+        appState.beamMode = 'simple';
+        appState.L = 2.0;
+        appState.q = 0;
+        appState.V = 100;
+        appState.a = 1.0;
+        appState.H = 0;
+        appState.probeX = 1.0;
+      } else if (preset === 'bridge') {
+        appState.beamMode = 'simple';
+        appState.L = 8.0;
+        appState.q = 15;
+        appState.V = 80;
+        appState.a = 2.5;
+        appState.H = 20;
+        appState.probeX = 2.5;
+      } else if (preset === 'cantilever') {
+        appState.beamMode = 'cantilever';
+        appState.L = 3.0;
+        appState.q = 12;
+        appState.V = 40;
+        appState.a = 3.0;
+        appState.H = -15;
+        appState.probeX = 0.0;
+      }
+      syncAllBeamControlsFromState();
+      setBeamMode(appState.beamMode);
+    }
+
+    function syncAllBeamControlsFromState() {
+      const pairs = [
+        ['L', appState.L],
+        ['q', appState.q],
+        ['V', appState.V],
+        ['a', appState.a],
+        ['H', appState.H],
+        ['probe', appState.probeX]
+      ];
+      const sA = document.getElementById('slider-a');
+      const iA = document.getElementById('input-a');
+      const sP = document.getElementById('slider-probe');
+      const iP = document.getElementById('input-probe');
+      if (sA) sA.max = appState.L;
+      if (iA) iA.max = appState.L;
+      if (sP) sP.max = appState.L;
+      if (iP) iP.max = appState.L;
+
+      for (let i = 0; i < pairs.length; i++) {
+        const key = pairs[i][0];
+        const val = pairs[i][1];
+        const sl = document.getElementById(`slider-${key}`);
+        const num = document.getElementById(`input-${key}`);
+        if (sl) sl.value = val;
+        if (num) num.value = val;
+      }
+    }
+
+    // Dedykowane handlery dla każdej pary suwak/pole liczbowe (brak przeskoku suwaka)
+    function syncLFromSlider(val) {
+      const L = clamp(parseFloat(val) || 2, 2, 12);
+      appState.L = L;
+      const num = document.getElementById('input-L');
+      if (num) num.value = L;
+      adjustSpanDependentBounds();
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+    function syncLFromNumber(val) {
+      const L = clamp(parseFloat(val) || 2, 2, 12);
+      appState.L = L;
+      const sl = document.getElementById('slider-L');
+      if (sl) sl.value = L;
+      adjustSpanDependentBounds();
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+    function adjustSpanDependentBounds() {
+      const sA = document.getElementById('slider-a');
+      const iA = document.getElementById('input-a');
+      const sP = document.getElementById('slider-probe');
+      const iP = document.getElementById('input-probe');
+      if (sA) sA.max = appState.L;
+      if (iA) iA.max = appState.L;
+      if (sP) sP.max = appState.L;
+      if (iP) iP.max = appState.L;
+      if (appState.a > appState.L) {
+        appState.a = appState.L;
+        if (sA) sA.value = appState.a;
+        if (iA) iA.value = appState.a;
+      }
+      if (appState.probeX > appState.L) {
+        appState.probeX = appState.L;
+        if (sP) sP.value = appState.probeX;
+        if (iP) iP.value = appState.probeX;
+      }
+    }
+
+    function syncQFromSlider(val) {
+      const q = clamp(parseFloat(val) || 0, 0, 50);
+      appState.q = q;
+      const num = document.getElementById('input-q');
+      if (num) num.value = q;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+    function syncQFromNumber(val) {
+      const q = clamp(parseFloat(val) || 0, 0, 50);
+      appState.q = q;
+      const sl = document.getElementById('slider-q');
+      if (sl) sl.value = q;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+
+    function syncVFromSlider(val) {
+      const V = clamp(parseFloat(val) || 0, 0, 250);
+      appState.V = V;
+      const num = document.getElementById('input-V');
+      if (num) num.value = V;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+    function syncVFromNumber(val) {
+      const V = clamp(parseFloat(val) || 0, 0, 250);
+      appState.V = V;
+      const sl = document.getElementById('slider-V');
+      if (sl) sl.value = V;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+
+    function syncAFromSlider(val) {
+      const a = clamp(parseFloat(val) || 0, 0, appState.L);
+      appState.a = a;
+      const num = document.getElementById('input-a');
+      if (num) num.value = a;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+    function syncAFromNumber(val) {
+      const a = clamp(parseFloat(val) || 0, 0, appState.L);
+      appState.a = a;
+      const sl = document.getElementById('slider-a');
+      if (sl) sl.value = a;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+
+    function syncHFromSlider(val) {
+      const H = clamp(parseFloat(val) || 0, -80, 80);
+      appState.H = H;
+      const num = document.getElementById('input-H');
+      if (num) num.value = H;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+    function syncHFromNumber(val) {
+      const H = clamp(parseFloat(val) || 0, -80, 80);
+      appState.H = H;
+      const sl = document.getElementById('slider-H');
+      if (sl) sl.value = H;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+
+    function syncProbeFromSlider(val) {
+      const x = clamp(parseFloat(val) || 0, 0, appState.L);
+      appState.probeX = x;
+      const num = document.getElementById('input-probe');
+      if (num) num.value = x;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+    function syncProbeFromNumber(val) {
+      const x = clamp(parseFloat(val) || 0, 0, appState.L);
+      appState.probeX = x;
+      const sl = document.getElementById('slider-probe');
+      if (sl) sl.value = x;
+      renderBeamSimulator();
+      scheduleSaveState();
+    }
+
+    function computeBeamPhysics() {
+      const L = appState.L;
+      const q = appState.q;
+      const V = appState.V;
+      const a = clamp(appState.a, 0, L);
+      const H = appState.H;
+      const mode = appState.beamMode;
+
+      let RA = 0, RB = 0, HA = -H, MA = 0;
+
+      if (mode === 'simple') {
+        RB = (V * a) / L + (q * L) / 2;
+        RA = V * (1 - a / L) + (q * L) / 2;
+        MA = 0;
+      } else {
+        RA = V + q * L;
+        RB = 0;
+        MA = -(V * a + (q * L * L) / 2);
+      }
+
+      function shearAt(x, sideAfterPointLoad) {
+        let t = RA - q * x;
+        if (V > 0) {
+          if (sideAfterPointLoad ? x >= a : x > a) {
+            t -= V;
+          }
+        }
+        return t;
+      }
+
+      function momentAt(x) {
+        let m = MA + RA * x - (q * x * x) / 2;
+        if (V > 0 && x > a) {
+          m -= V * (x - a);
+        }
+        return m;
+      }
+
+      // Wyznaczanie wartości ekstremalnych M_max
+      const candidates = [0, a, L];
+      if (q > 1e-6) {
+        const x0Left = RA / q;
+        if (x0Left >= 0 && x0Left <= a) candidates.push(x0Left);
+        const x0Right = (RA - V) / q;
+        if (x0Right >= a && x0Right <= L) candidates.push(x0Right);
+      }
+
+      let mExt = 0;
+      let mExtX = 0;
+      for (let i = 0; i < candidates.length; i++) {
+        const cx = candidates[i];
+        const mv = momentAt(cx);
+        if (Math.abs(mv) > Math.abs(mExt)) {
+          mExt = mv;
+          mExtX = cx;
+        }
+      }
+
+      return { L, q, V, a, H, mode, RA, RB, HA, MA, shearAt, momentAt, mExt, mExtX };
+    }
+
+    function renderBeamSimulator() {
+      const p = computeBeamPhysics();
+      const xLeft = 100;
+      const xRight = 720;
+      const spanPx = xRight - xLeft;
+      const mapX = (x) => xLeft + (x / p.L) * spanPx;
+
+      // 1. Schemat belki SVG
+      const beamSvg = document.getElementById('beam-schematic-svg');
+      if (beamSvg) {
+        const beamY = 122;
+        const ax = mapX(p.a);
+        const px = mapX(clamp(appState.probeX, 0, p.L));
+
+        let qMarkup = '';
+        if (p.q > 0) {
+          const arrows = 12;
+          qMarkup += `<line x1="${xLeft}" y1="54" x2="${xRight}" y2="54" stroke="var(--data-2)" stroke-width="2"/>`;
+          for (let i = 0; i <= arrows; i++) {
+            const qx = xLeft + (i / arrows) * spanPx;
+            qMarkup += `<line x1="${qx.toFixed(1)}" y1="54" x2="${qx.toFixed(1)}" y2="108" stroke="var(--data-2)" stroke-width="1.5"/>`;
+            qMarkup += `<polygon points="${(qx - 3.5).toFixed(1)},103 ${(qx + 3.5).toFixed(1)},103 ${qx.toFixed(1)},113" fill="var(--data-2)"/>`;
+          }
+          qMarkup += `<text x="${(xLeft + xRight) / 2}" y="44" text-anchor="middle" class="svg-text-mono" fill="var(--data-2)">q = ${fmt(p.q, 0)} kN/m</text>`;
+        }
+
+        let vMarkup = '';
+        if (p.V > 0) {
+          const topY = p.q > 0 ? 22 : 42;
+          vMarkup += `<line x1="${ax.toFixed(1)}" y1="${topY}" x2="${ax.toFixed(1)}" y2="108" stroke="var(--data-1)" stroke-width="3.2"/>`;
+          vMarkup += `<polygon points="${(ax - 6).toFixed(1)},100 ${(ax + 6).toFixed(1)},100 ${ax.toFixed(1)},115" fill="var(--data-1)"/>`;
+          vMarkup += `<rect x="${(ax - 44).toFixed(1)}" y="${topY - 18}" width="88" height="18" rx="3" fill="var(--background)"/>`;
+          vMarkup += `<text x="${ax.toFixed(1)}" y="${topY - 5}" text-anchor="middle" class="svg-text-mono" fill="var(--data-1)" font-weight="600">V = ${fmt(p.V, 0)} kN</text>`;
+        }
+
+        let hMarkup = '';
+        if (Math.abs(p.H) > 0.01) {
+          if (p.H > 0) {
+            hMarkup += `<line x1="${xRight + 10}" y1="${beamY}" x2="${xRight + 54}" y2="${beamY}" stroke="var(--data-1)" stroke-width="2.6"/>`;
+            hMarkup += `<polygon points="${xRight + 48},${beamY - 5} ${xRight + 48},${beamY + 5} ${xRight + 60},${beamY}" fill="var(--data-1)"/>`;
+            hMarkup += `<text x="${xRight + 35}" y="${beamY - 12}" text-anchor="middle" class="svg-text-mono" fill="var(--data-1)">H = +${fmt(p.H, 0)}</text>`;
+          } else {
+            hMarkup += `<line x1="${xRight + 54}" y1="${beamY}" x2="${xRight + 12}" y2="${beamY}" stroke="var(--data-1)" stroke-width="2.6"/>`;
+            hMarkup += `<polygon points="${xRight + 18},${beamY - 5} ${xRight + 18},${beamY + 5} ${xRight + 6},${beamY}" fill="var(--data-1)"/>`;
+            hMarkup += `<text x="${xRight + 35}" y="${beamY - 12}" text-anchor="middle" class="svg-text-mono" fill="var(--data-1)">H = ${fmt(p.H, 0)}</text>`;
+          }
+        }
+
+        let supportMarkup = '';
+        if (p.mode === 'simple') {
+          supportMarkup += `
+            <!-- Podpora A -->
+            <polygon points="${xLeft},${beamY + 4} ${xLeft - 14},${beamY + 30} ${xLeft + 14},${beamY + 30}" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="${xLeft - 22}" y1="${beamY + 30}" x2="${xLeft + 22}" y2="${beamY + 30}" stroke="var(--outline)" stroke-width="2"/>
+            <!-- Podpora B -->
+            <polygon points="${xRight},${beamY + 4} ${xRight - 14},${beamY + 26} ${xRight + 14},${beamY + 26}" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <circle cx="${xRight - 8}" cy="${beamY + 32}" r="4" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <circle cx="${xRight + 8}" cy="${beamY + 32}" r="4" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <line x1="${xRight - 22}" y1="${beamY + 37}" x2="${xRight + 22}" y2="${beamY + 37}" stroke="var(--outline)" stroke-width="2"/>
+            <!-- Reakcja R_A -->
+            <line x1="${xLeft}" y1="${beamY + 76}" x2="${xLeft}" y2="${beamY + 40}" stroke="var(--data-3)" stroke-width="2.6"/>
+            <polygon points="${xLeft - 5},${beamY + 46} ${xLeft + 5},${beamY + 46} ${xLeft},${beamY + 35}" fill="var(--data-3)"/>
+            <text x="${xLeft + 10}" y="${beamY + 68}" class="svg-text-mono" fill="var(--data-3)">R_A=${fmt(p.RA, 1)}</text>
+            <!-- Reakcja R_B -->
+            <line x1="${xRight}" y1="${beamY + 76}" x2="${xRight}" y2="${beamY + 46}" stroke="var(--data-3)" stroke-width="2.6"/>
+            <polygon points="${xRight - 5},${beamY + 52} ${xRight + 5},${beamY + 52} ${xRight},${beamY + 41}" fill="var(--data-3)"/>
+            <text x="${xRight - 10}" y="${beamY + 68}" text-anchor="end" class="svg-text-mono" fill="var(--data-3)">R_B=${fmt(p.RB, 1)}</text>
+          `;
+        } else {
+          supportMarkup += `
+            <!-- Utwierdzenie A -->
+            <line x1="${xLeft}" y1="${beamY - 52}" x2="${xLeft}" y2="${beamY + 52}" stroke="var(--tertiary)" stroke-width="3"/>
+            <line x1="${xLeft - 14}" y1="${beamY - 40}" x2="${xLeft}" y2="${beamY - 48}" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="${xLeft - 14}" y1="${beamY - 20}" x2="${xLeft}" y2="${beamY - 28}" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="${xLeft - 14}" y1="${beamY}" x2="${xLeft}" y2="${beamY - 8}" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="${xLeft - 14}" y1="${beamY + 20}" x2="${xLeft}" y2="${beamY + 12}" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="${xLeft - 14}" y1="${beamY + 40}" x2="${xLeft}" y2="${beamY + 32}" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Reakcja R_A -->
+            <line x1="${xLeft + 18}" y1="${beamY + 76}" x2="${xLeft + 18}" y2="${beamY + 16}" stroke="var(--data-3)" stroke-width="2.6"/>
+            <polygon points="${xLeft + 13},${beamY + 22} ${xLeft + 23},${beamY + 22} ${xLeft + 18},${beamY + 10}" fill="var(--data-3)"/>
+            <text x="${xLeft + 28}" y="${beamY + 68}" class="svg-text-mono" fill="var(--data-3)">R_A=${fmt(p.RA, 1)} kN</text>
+            <!-- Moment M_A -->
+            <path d="M ${xLeft + 24},${beamY + 26} A 26,26 0 0,0 ${xLeft + 24},${beamY - 26}" fill="none" stroke="var(--data-3)" stroke-width="2.2"/>
+            <polygon points="${xLeft + 28},${beamY - 20} ${xLeft + 29},${beamY - 31} ${xLeft + 17},${beamY - 26}" fill="var(--data-3)"/>
+            <text x="${xLeft + 54}" y="${beamY - 22}" class="svg-text-mono" fill="var(--data-3)">|M_A|=${fmt(Math.abs(p.MA), 1)} kNm</text>
+          `;
+        }
+
+        let haMarkup = '';
+        if (Math.abs(p.HA) > 0.01) {
+          if (p.HA < 0) {
+            haMarkup += `<line x1="${xLeft - 10}" y1="${beamY}" x2="${xLeft - 52}" y2="${beamY}" stroke="var(--data-3)" stroke-width="2.4"/>`;
+            haMarkup += `<polygon points="${xLeft - 46},${beamY - 5} ${xLeft - 46},${beamY + 5} ${xLeft - 58},${beamY}" fill="var(--data-3)"/>`;
+            haMarkup += `<text x="${xLeft - 54}" y="${beamY - 12}" text-anchor="middle" class="svg-text-mono" fill="var(--data-3)">H_A=${fmt(p.HA, 0)}</text>`;
+          } else {
+            haMarkup += `<line x1="${xLeft - 58}" y1="${beamY}" x2="${xLeft - 14}" y2="${beamY}" stroke="var(--data-3)" stroke-width="2.4"/>`;
+            haMarkup += `<polygon points="${xLeft - 20},${beamY - 5} ${xLeft - 20},${beamY + 5} ${xLeft - 8},${beamY}" fill="var(--data-3)"/>`;
+            haMarkup += `<text x="${xLeft - 52}" y="${beamY - 12}" text-anchor="middle" class="svg-text-mono" fill="var(--data-3)">H_A=+${fmt(p.HA, 0)}</text>`;
+          }
+        }
+
+        // Wymiarowanie u dołu
+        const dimY = 218;
+        const dimMarkup = `
+          <line x1="${xLeft}" y1="${dimY}" x2="${xRight}" y2="${dimY}" stroke="var(--outline)" stroke-width="1.2"/>
+          <line x1="${xLeft}" y1="${dimY - 6}" x2="${xLeft}" y2="${dimY + 6}" stroke="var(--outline)" stroke-width="1.2"/>
+          <line x1="${xRight}" y1="${dimY - 6}" x2="${xRight}" y2="${dimY + 6}" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="${(xLeft + xRight) / 2 - 42}" y="${dimY - 9}" width="84" height="18" fill="var(--background)"/>
+          <text x="${(xLeft + xRight) / 2}" y="${dimY + 4}" text-anchor="middle" class="svg-text-muted">L = ${fmt(p.L, 1)} m</text>
+          ${p.V > 0 && p.a > 0 && p.a < p.L ? `
+            <line x1="${xLeft}" y1="${dimY - 22}" x2="${ax.toFixed(1)}" y2="${dimY - 22}" stroke="var(--data-1)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="${((xLeft + ax) / 2).toFixed(1)}" y="${dimY - 26}" text-anchor="middle" class="svg-text-muted" fill="var(--data-1)">a = ${fmt(p.a, 1)} m</text>
+          ` : ''}
+        `;
+
+        beamSvg.innerHTML = `
+          ${qMarkup}
+          <line x1="${xLeft}" y1="${beamY}" x2="${xRight}" y2="${beamY}" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round"/>
+          <!-- Przekrój kontrolny -->
+          <line x1="${px.toFixed(1)}" y1="22" x2="${px.toFixed(1)}" y2="206" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <circle cx="${px.toFixed(1)}" cy="${beamY}" r="4.5" fill="var(--primary)"/>
+          ${vMarkup}
+          ${hMarkup}
+          ${supportMarkup}
+          ${haMarkup}
+          ${dimMarkup}
+        `;
+      }
+
+      // 2. Wykresy T(x) i M(x) SVG
+      const diagSvg = document.getElementById('beam-diagrams-svg');
+      if (diagSvg) {
+        const samples = 100;
+        let maxAbsT = 1;
+        let maxAbsM = 1;
+        for (let i = 0; i <= samples; i++) {
+          const sx = (i / samples) * p.L;
+          maxAbsT = Math.max(maxAbsT, Math.abs(p.shearAt(sx, false)), Math.abs(p.shearAt(sx, true)));
+          maxAbsM = Math.max(maxAbsM, Math.abs(p.momentAt(sx)));
+        }
+
+        // Wykres T(x): oś w y = 68, skala +/- 44 px
+        const tZeroY = 68;
+        const tScale = 44 / maxAbsT;
+        let tPts = `${xLeft},${tZeroY} `;
+        for (let i = 0; i <= samples; i++) {
+          const sx = (i / samples) * p.L;
+          const px = mapX(sx);
+          // obsługa skoku siły V w punkcie a
+          if (p.V > 0 && i > 0 && ((i - 1) / samples) * p.L < p.a && sx >= p.a) {
+            const axPos = mapX(p.a);
+            const tBefore = p.shearAt(p.a, false);
+            const tAfter = p.shearAt(p.a, true);
+            tPts += `${axPos.toFixed(1)},${(tZeroY - tBefore * tScale).toFixed(1)} `;
+            tPts += `${axPos.toFixed(1)},${(tZeroY - tAfter * tScale).toFixed(1)} `;
+          }
+          const tVal = p.shearAt(sx, sx >= p.a);
+          tPts += `${px.toFixed(1)},${(tZeroY - tVal * tScale).toFixed(1)} `;
+        }
+        tPts += `${xRight},${tZeroY}`;
+
+        // Wykres M(x): oś w y = 198, skala +/- 50 px (dodatni moment w dół — po stronie włókien rozciąganych!)
+        const mZeroY = 198;
+        const mScale = 50 / maxAbsM;
+        let mPts = `${xLeft},${mZeroY} `;
+        for (let i = 0; i <= samples; i++) {
+          const sx = (i / samples) * p.L;
+          const px = mapX(sx);
+          const mVal = p.momentAt(sx);
+          mPts += `${px.toFixed(1)},${(mZeroY + mVal * mScale).toFixed(1)} `;
+        }
+        mPts += `${xRight},${mZeroY}`;
+
+        const prX = clamp(appState.probeX, 0, p.L);
+        const prPx = mapX(prX);
+        const prT = p.shearAt(prX, prX > p.a);
+        const prM = p.momentAt(prX);
+        const mExtPx = mapX(p.mExtX);
+        const mExtPy = mZeroY + p.mExt * mScale;
+
+        diagSvg.innerHTML = `
+          <!-- Sekcja T(x) -->
+          <text x="16" y="22" class="svg-text-mono" fill="var(--data-2)" font-weight="600">T(x) [kN] — Siły tnące</text>
+          <text x="804" y="22" text-anchor="end" class="svg-text-muted">+ góra / - dół</text>
+          <line x1="${xLeft}" y1="${tZeroY}" x2="${xRight}" y2="${tZeroY}" stroke="var(--outline)" stroke-width="1.2"/>
+          <polygon points="${tPts}" fill="color-mix(in srgb, var(--data-2) 22%, transparent)" stroke="var(--data-2)" stroke-width="2"/>
+          <circle cx="${prPx.toFixed(1)}" cy="${(tZeroY - prT * tScale).toFixed(1)}" r="4" fill="var(--primary)"/>
+
+          <!-- Sekcja M(x) -->
+          <text x="16" y="142" class="svg-text-mono" fill="var(--data-1)" font-weight="600">M(x) [kNm] — Momenty zginające</text>
+          <text x="804" y="142" text-anchor="end" class="svg-text-muted">wykres po stronie włókien rozciąganych (+ dół / - góra)</text>
+          <line x1="${xLeft}" y1="${mZeroY}" x2="${xRight}" y2="${mZeroY}" stroke="var(--outline)" stroke-width="1.2"/>
+          <polygon points="${mPts}" fill="color-mix(in srgb, var(--data-1) 20%, transparent)" stroke="var(--data-1)" stroke-width="2"/>
+
+          <!-- Ekstremum momentu -->
+          <circle cx="${mExtPx.toFixed(1)}" cy="${mExtPy.toFixed(1)}" r="4.5" fill="var(--data-4)"/>
+          <text x="${mExtPx.toFixed(1)}" y="${(p.mExt >= 0 ? mExtPy + 16 : mExtPy - 10).toFixed(1)}" text-anchor="middle" class="svg-text-mono" fill="var(--data-4)">M_ekstr = ${fmt(p.mExt, 1)} kNm</text>
+
+          <!-- Linia przekroju kontrolnego -->
+          <line x1="${prPx.toFixed(1)}" y1="12" x2="${prPx.toFixed(1)}" y2="265" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="${prPx.toFixed(1)}" cy="${(mZeroY + prM * mScale).toFixed(1)}" r="4" fill="var(--primary)"/>
+        `;
+      }
+
+      // 3. Aktualizacja kafelków wyników
+      const resRA = document.getElementById('res-RA');
+      const resRB = document.getElementById('res-RB');
+      const lblRB = document.getElementById('lbl-RB');
+      const noteRB = document.getElementById('note-RB');
+      const resHA = document.getElementById('res-HA');
+      const resMmax = document.getElementById('res-Mmax');
+      const noteMmax = document.getElementById('note-Mmax');
+      const resProbe = document.getElementById('res-probe');
+      const noteProbe = document.getElementById('note-probe');
+
+      if (resRA) resRA.textContent = `${fmt(p.RA, 1)} kN`;
+      if (p.mode === 'simple') {
+        if (lblRB) lblRB.textContent = `Reakcja pionowa R_B`;
+        if (resRB) resRB.textContent = `${fmt(p.RB, 1)} kN`;
+        if (noteRB) noteRB.textContent = `Podpora B (x = ${fmt(p.L, 1)} m)`;
+      } else {
+        if (lblRB) lblRB.textContent = `Moment utwierdzenia M_A`;
+        if (resRB) resRB.textContent = `${fmt(p.MA, 1)} kNm`;
+        if (noteRB) noteRB.textContent = `Utwierdzenie (x = 0 m)`;
+      }
+      if (resHA) resHA.textContent = `${fmt(p.HA, 1)} kN`;
+      if (resMmax) resMmax.textContent = `${fmt(Math.abs(p.mExt), 1)} kNm`;
+      if (noteMmax) noteMmax.textContent = `W przekroju x = ${fmt(p.mExtX, 2)} m`;
+
+      const pxVal = clamp(appState.probeX, 0, p.L);
+      const tBefore = p.shearAt(pxVal, false);
+      const tAfter = p.shearAt(pxVal, true);
+      const mAtProbe = p.momentAt(pxVal);
+      if (resProbe) {
+        const tLabel = Math.abs(tBefore - tAfter) > 0.05
+          ? `${fmt(tBefore, 1)} / ${fmt(tAfter, 1)}`
+          : `${fmt(tAfter, 1)}`;
+        resProbe.textContent = `T = ${tLabel} | M = ${fmt(mAtProbe, 1)}`;
+      }
+      if (noteProbe) noteProbe.textContent = `kN / kNm dla x = ${fmt(pxVal, 2)} m`;
+
+      // 4. Równania równowagi statycznej z aktualnymi wartościami
+      const eqBox = document.getElementById('equilibrium-equations');
+      if (eqBox) {
+        if (p.mode === 'simple') {
+          eqBox.innerHTML = `
+            <div class="coord-label" style="margin-bottom: var(--space-xs); color: var(--primary);">Równania równowagi statycznej (bieżący stan belki)</div>
+            <div>∑X = 0 &nbsp;⇒&nbsp; H<sub>A</sub> + (${fmt(p.H, 1)}) = 0 &nbsp;⇒&nbsp; <strong>H<sub>A</sub> = ${fmt(p.HA, 1)} kN</strong></div>
+            <div>∑M<sub>A</sub> = 0 &nbsp;⇒&nbsp; V·a + q·L·(L/2) − R<sub>B</sub>·L = 0 &nbsp;⇒&nbsp; R<sub>B</sub> = (${fmt(p.V, 1)}·${fmt(p.a, 1)} + ${fmt(p.q, 1)}·${fmt(p.L, 1)}²/2) / ${fmt(p.L, 1)} = <strong>${fmt(p.RB, 1)} kN</strong></div>
+            <div>∑Y = 0 &nbsp;⇒&nbsp; R<sub>A</sub> + R<sub>B</sub> − V − q·L = 0 &nbsp;⇒&nbsp; R<sub>A</sub> = ${fmt(p.V, 1)} + ${fmt(p.q * p.L, 1)} − ${fmt(p.RB, 1)} = <strong>${fmt(p.RA, 1)} kN</strong></div>
+          `;
+        } else {
+          eqBox.innerHTML = `
+            <div class="coord-label" style="margin-bottom: var(--space-xs); color: var(--primary);">Równania równowagi statycznej (wspornik utwierdzony w A)</div>
+            <div>∑X = 0 &nbsp;⇒&nbsp; H<sub>A</sub> + (${fmt(p.H, 1)}) = 0 &nbsp;⇒&nbsp; <strong>H<sub>A</sub> = ${fmt(p.HA, 1)} kN</strong></div>
+            <div>∑Y = 0 &nbsp;⇒&nbsp; R<sub>A</sub> − V − q·L = 0 &nbsp;⇒&nbsp; R<sub>A</sub> = ${fmt(p.V, 1)} + ${fmt(p.q, 1)}·${fmt(p.L, 1)} = <strong>${fmt(p.RA, 1)} kN</strong></div>
+            <div>∑M<sub>A</sub> = 0 &nbsp;⇒&nbsp; M<sub>A</sub> = −(V·a + q·L²/2) = −(${fmt(p.V, 1)}·${fmt(p.a, 1)} + ${fmt(p.q, 1)}·${fmt(p.L, 1)}²/2) = <strong>${fmt(p.MA, 1)} kNm</strong></div>
+          `;
+        }
+      }
+    }
+
+    // =========================================================================
+    // Rozdział 06: Weryfikator SGN i SGU
+    // =========================================================================
+    function updateLimitStates() {
+      const soilEl = document.getElementById('sgn-soil');
+      const vkEl = document.getElementById('sgn-Vk');
+      const gfEl = document.getElementById('sgn-gammaF');
+      const rkEl = document.getElementById('sgn-Rk');
+      const grEl = document.getElementById('sgn-gammaR');
+      if (!soilEl || !vkEl || !gfEl || !rkEl || !grEl) return;
+
+      const soil = soilEl.value;
+      const Vk = Math.max(0, parseFloat(vkEl.value) || 0);
+      const gf = Math.max(1.0, parseFloat(gfEl.value) || 1.35);
+      const Rk = Math.max(1, parseFloat(rkEl.value) || 1);
+      const gr = Math.max(1.0, parseFloat(grEl.value) || 1.40);
+
+      appState.sgnSoil = soil;
+      appState.sgnVk = Vk;
+      appState.sgnGammaF = gf;
+      appState.sgnRk = Rk;
+      appState.sgnGammaR = gr;
+
+      const Ed = Vk * gf;
+      const Rd = Rk / gr;
+      const ratio = (Ed / Rd) * 100;
+
+      const outEd = document.getElementById('out-sgn-Ed');
+      const outRd = document.getElementById('out-sgn-Rd');
+      const outRatio = document.getElementById('out-sgn-ratio');
+      const outVerdict = document.getElementById('out-sgn-verdict');
+
+      if (outEd) outEd.textContent = `${fmt(Ed, 1)} kN`;
+      if (outRd) outRd.textContent = `${fmt(Rd, 1)} kN`;
+      if (outRatio) {
+        outRatio.textContent = `${fmt(ratio, 1)}%`;
+        outRatio.className = Ed <= Rd ? `metric-value accent-mint` : `metric-value accent-error`;
+      }
+
+      let sguText = '';
+      if (soil === 'sand-dense') {
+        sguText = `Podłoże niespoiste o wysokim stopniu zagęszczenia (I_D &gt; 0,65) i kącie tarcia φ' powyżej 30° — dopuszczalne posadowienie bezpośrednie poniżej h_z, małe osiadania SGU.`;
+      } else if (soil === 'clay-stiff') {
+        sguText = `Grunt spoisty o stopniu plastyczności I_L ≤ 0,25 — dopuszczalne posadowienie bezpośrednie; w analizie SGU należy skontrolować osiadania konsolidacyjne zależne od modułu M_0.`;
+      } else if (soil === 'clay-soft') {
+        sguText = `Grunt spoisty o I_L &gt; 0,25 (plastyczny / miękkoplastyczny) — fundament bezpośredni jest niewskazany ze względu na ryzyko nadmiernych osiadań SGU; należy rozważyć fundament palowy.`;
+      } else {
+        sguText = `Grunty organiczne / torfy — skrajnie wysoka ściśliwość wyklucza posadowienie bezpośrednie; wymagane przeniesienie obciążeń palami do głębszych warstw nośnych.`;
+      }
+
+      if (outVerdict) {
+        const sgnBadge = Ed <= Rd
+          ? `<span class="badge badge-mint">Warunek SGN spełniony: E_d ≤ R_d (${fmt(Ed, 1)} ≤ ${fmt(Rd, 1)} kN)</span>`
+          : `<span class="badge badge-error">Warunek SGN niespełniony: E_d &gt; R_d (${fmt(Ed, 1)} &gt; ${fmt(Rd, 1)} kN)</span>`;
+        outVerdict.innerHTML = `${sgnBadge}<p class="prose-muted" style="margin-top: var(--space-sm);">${sguText}</p>`;
+      }
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // Animacje wejścia sekcji i inicjalizacja stanu
+    // =========================================================================
+    function initScrollReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (let i = 0; i < els.length; i++) obs.observe(els[i]);
+    }
+
+    function restoreControlsFromState() {
+      const elRedV = document.getElementById('red-V');
+      const elRedH = document.getElementById('red-H');
+      const elRedRH = document.getElementById('red-rH');
+      const elRedB = document.getElementById('red-B');
+      const elRedL = document.getElementById('red-L');
+      if (elRedV) elRedV.value = appState.redV;
+      if (elRedH) elRedH.value = appState.redH;
+      if (elRedRH) elRedRH.value = appState.redRH;
+      if (elRedB) elRedB.value = appState.redB;
+      if (elRedL) elRedL.value = appState.redL;
+
+      const elSoil = document.getElementById('sgn-soil');
+      const elVk = document.getElementById('sgn-Vk');
+      const elGf = document.getElementById('sgn-gammaF');
+      const elRk = document.getElementById('sgn-Rk');
+      const elGr = document.getElementById('sgn-gammaR');
+      if (elSoil) elSoil.value = appState.sgnSoil;
+      if (elVk) elVk.value = appState.sgnVk;
+      if (elGf) elGf.value = appState.sgnGammaF;
+      if (elRk) elRk.value = appState.sgnRk;
+      if (elGr) elGr.value = appState.sgnGammaR;
+
+      syncAllBeamControlsFromState();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Brak zapisanego stanu — start na wartościach domyślnych
+      }
+
+      restoreControlsFromState();
+      selectStage(appState.stageIdx || 0);
+      selectSystem(appState.systemKey || 'beam-simple');
+      setBeamMode(appState.beamMode || 'simple');
+      updateReductionCalc();
+      updateLimitStates();
+      initScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

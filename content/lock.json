@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "17a8857fe0a07313238948fe28b5b05defc185d2151af48da3f51fdc8cfd5899",
+      "sha256": "7ceac97adbb0f35d4b50c90c41d8d5d29d89e4f04396a03136940fd339f28103",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 42429
+      "bytes": 54926
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -217,17 +217,23 @@
       "kind": "quiz",
       "bytes": 6014
     },
-    "content/s1/nauka-o-materialach/flashcards/struktura-i-wlasciwosci.json": {
-      "sha256": "6b7dab194a927a0e5a6b5cfe0de433e5231b451ec7b11a456fbafa56178f78ca",
+    "content/s1/nauka-o-materialach/flashcards/cwiczenia-s1.json": {
+      "sha256": "a597bb1edfc6f918db8d92a961efb12b4731e1c765a645887ad77918d8dd10ed",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 21184
+      "bytes": 9060
     },
     "content/s1/nauka-o-materialach/meta/mindmap.json": {
-      "sha256": "c9841bfd41f80fb19108d955d555e761a327ef212503b4b72b3a680ea75c15b4",
+      "sha256": "f03749dd5831db9625ad967a1380f551f7e922da7aeb71b9bc36319309e87541",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 3705
+      "bytes": 12670
+    },
+    "content/s1/nauka-o-materialach/meta/wzory.csv": {
+      "sha256": "87838090afd522db2c3ac4b11866d282ca9367d82df1ed23c1e585f91c4419b3",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 11061
     },
     "content/s1/nauka-o-materialach/problems/badania-mechaniczne.json": {
       "sha256": "d01ef4c308ff66f7956c320cf3c3fdde95746016ed4b4b28398430558ba71b9f",
@@ -241,17 +247,47 @@
       "kind": "problem-set",
       "bytes": 2498
     },
-    "content/s1/nauka-o-materialach/quizzes/struktura-i-wlasciwosci.json": {
-      "sha256": "0231b1c7684c2d4e0dccfc5b4deecafb2905b685d65312a0d45894da510f7aa0",
+    "content/s1/nauka-o-materialach/quizzes/badania-mechaniczne-hb-kcv.json": {
+      "sha256": "230e283e89c4f080bec821b502aee6167733845763a56abecdb1225f8b3ea7d6",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 8545
+      "bytes": 11646
+    },
+    "content/s1/nauka-o-materialach/quizzes/krzywe-chlodzenia-i-wykresy.json": {
+      "sha256": "344cf762921af9556955c27a027896992491b552a8f94c5feb189cbff8d0f2a5",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 10937
+    },
+    "content/s1/nauka-o-materialach/quizzes/uklad-fe-fe3c-i-dzwignia.json": {
+      "sha256": "580476e5d55b097abbe39b38299a02016b2342e7b15eb5aee6c6d80020695620",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 9243
+    },
+    "content/s1/nauka-o-materialach/quizzes/zeliwa-grafityzacja-znakowanie.json": {
+      "sha256": "bced03c6de12a55428d3c96e095d304c3b4acb1f6b2010fa9cdea61d9f863f5c",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 9351
     },
     "content/s1/podstawy-budownictwa/flashcards/fundamenty-ec7.json": {
       "sha256": "958f537451823885c57097116a3e0ff449e6680a8827d859ef8dc3ca117fc7aa",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
       "bytes": 17311
+    },
+    "content/s1/podstawy-budownictwa/meta/mindmap.json": {
+      "sha256": "7d01970ff3b0dce4ee60b3d8743e8cb945f8460eecb6ad6e795683e04d19d5f5",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 7821
+    },
+    "content/s1/podstawy-budownictwa/meta/wzory.csv": {
+      "sha256": "416cac8796c1c7360fe59608e345ac9075d5f9e679cc7687e6ad201ef55d374b",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 12775
     },
     "content/s1/podstawy-budownictwa/problems/fundamenty-i-naciski.json": {
       "sha256": "960f02032afcbf5e672b838615405c55b29dde04d7898d28aef063c91154bbbf",
@@ -265,11 +301,53 @@
       "kind": "problem-set",
       "bytes": 2317
     },
+    "content/s1/podstawy-budownictwa/quizzes/fundamenty-i-parcie.json": {
+      "sha256": "3826c1ca35010f427355fe1ad6a53a309d59ea1869516fa4b94cf51fbd47333b",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8344
+    },
+    "content/s1/podstawy-budownictwa/quizzes/grunty-i-eurokod-7.json": {
+      "sha256": "35dcba7e536d3f32b93322ca8c857bd615aa7bd148fdf45530fa6f1c30b133ad",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8986
+    },
+    "content/s1/podstawy-budownictwa/quizzes/prawo-i-konstrukcje.json": {
+      "sha256": "e0aa685d15764fe59c70f0b65f9e49a45331d7a57fc172043aa28bb9ff65bde5",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8477
+    },
+    "content/s1/podstawy-budownictwa/quizzes/sciany-oporowe-i-mosty.json": {
+      "sha256": "04661d6fc3da5d68375dc50fe9e4d58aea9ae0453ee29016dbbea74e4a257b40",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 10223
+    },
+    "content/s1/podstawy-logistyki/flashcards/dystrybucja-i-zwrotna.json": {
+      "sha256": "51d6bb5cb7b983d1a8a97f5ac7d861be3c3183148c04e69b57b1409a9b00896e",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 11513
+    },
     "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json": {
       "sha256": "f572d6202a4b34af55372c825ab67acebce2efcd537952b855ff406f0ead787b",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
       "bytes": 13836
+    },
+    "content/s1/podstawy-logistyki/flashcards/produkcja-i-mrp.json": {
+      "sha256": "1ee52ba6abdf4bedd4d994ec5bfdfffab84904a3a496402b6dcc28e5f7abdd76",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 11694
+    },
+    "content/s1/podstawy-logistyki/flashcards/zaopatrzenie-i-7w.json": {
+      "sha256": "079888f3737c4dad06615ab8ff9b8058ad90e1cbeefe30b62098f3d9302f9809",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 10785
     },
     "content/s1/podstawy-logistyki/meta/mindmap.json": {
       "sha256": "4fb44e02b9742822628c6f5dc33c3c148a1097c8bb2bc230ee5091e13ed65e54",
@@ -306,6 +384,18 @@
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
       "bytes": 4238
+    },
+    "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-1.json": {
+      "sha256": "7da8a6be5be52fa0581417c7fa0ce291f773b76cd5f553ad8a3d31a62664b4e5",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 8628
+    },
+    "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-2.json": {
+      "sha256": "93b1e1a501149ab09b3c01e1fd159ecb8befca7ea0ea34145223fb368a5f9959",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 9770
     },
     "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json": {
       "sha256": "ae44824be31125596eb9970987d48e152fb44fae88138d4cc7f3485da5e697ca",
@@ -380,10 +470,22 @@
       "bytes": 8119
     },
     "content/s1/srodki-transportu/flashcards/tabor-kolejowy-i-wodny.json": {
-      "sha256": "dc9e38f59233f1b9105e32f0a174bcbee65393cb859bb06f8dfd20f16c8665d2",
+      "sha256": "fe53ab35231d8e6df3c6035a4923d8b9646c2a2dd9175b62fcf8f4fb6149ece1",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 12958
+      "bytes": 10671
+    },
+    "content/s1/srodki-transportu/meta/mindmap.json": {
+      "sha256": "d78d99d80313a2cb3e336e968cb93aee7269ec50233ef05a66a724fecf09cf0a",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 7715
+    },
+    "content/s1/srodki-transportu/meta/wzory.csv": {
+      "sha256": "ae1465aba5f2f8a6edd4c27ab0ee5ec9a3e6305283b6a39dc7f7b27b4a8587f9",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 7517
     },
     "content/s1/srodki-transportu/problems/parametry-statku.json": {
       "sha256": "9a61995708d3ca92dfbaf46404ec6816cd2efea2c95a87ea051dd5ae0303c465",
@@ -392,10 +494,22 @@
       "bytes": 2186
     },
     "content/s1/srodki-transportu/quizzes/tabor-kolejowy-i-wodny.json": {
-      "sha256": "f7b5904bd2dd9724c0d1d732673325d4a000fd346ebed110456de558f5d16056",
+      "sha256": "16272189c0f1924873b8607690061d4db129413642be27443e262f18d391c75c",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 8260
+      "bytes": 9021
+    },
+    "content/s1/srodki-transportu/quizzes/transport-drogowy-i-lotniczy.json": {
+      "sha256": "382af1df1e2d40f94b8d902a8a127fa1f6a1163d9ea15d07dfb51ab9ba32e4f3",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 7775
+    },
+    "content/s1/srodki-transportu/quizzes/transport-wodny-i-statki.json": {
+      "sha256": "e618d5d88724ac16dbd2ea568b74c46bb61916eabf2111bc3fda1809fb1e222f",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 9278
     },
     "public/reports/s1/fizyka/bryla-sztywna.html": {
       "sha256": "6f965521bb56ef2a8d0a3baab946ce445a77b015d9499cd0b0fbbd8a8e6ee199",
@@ -487,17 +601,17 @@
       "kind": "report-html",
       "bytes": 106464
     },
-    "public/reports/s1/nauka-o-materialach/defekty-i-dyfuzja.html": {
-      "sha256": "3706979a9f3c88d372e36e71bc379cf84da3900a3e68cd2084e0cb9b3372c416",
+    "public/reports/s1/nauka-o-materialach/badania-mechaniczne-hb-kcv.html": {
+      "sha256": "a0824d942818a6c8f3a236a0c23d216b418afafe2afed80fae421a9a758c1030",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 140108
+      "bytes": 143037
     },
-    "public/reports/s1/nauka-o-materialach/obrobka-cieplna-i-polimery.html": {
-      "sha256": "689b47283de0b6c9431b1fba22ed78758ef1ddd216b7456a5db1054340f5867a",
+    "public/reports/s1/nauka-o-materialach/krzywe-chlodzenia-i-wykresy.html": {
+      "sha256": "dd13f8f5cee64332fac7726c2bea16cdd905ae05f4469c9f353bd0e5ec3b90ff",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 133909
+      "bytes": 132733
     },
     "public/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html": {
       "sha256": "b0de5fe1e19fee6c8341ed7a044b96ce5c15811a537b14d3d597c3f2dafafe11",
@@ -505,11 +619,11 @@
       "kind": "report-html",
       "bytes": 112031
     },
-    "public/reports/s1/nauka-o-materialach/wiazania-i-krystalografia.html": {
-      "sha256": "8432ed5ee6cbe085439274265c9fd167db74fd33ba96b68ad35a87ed2780432a",
+    "public/reports/s1/nauka-o-materialach/zeliwa-grafityzacja-znakowanie.html": {
+      "sha256": "4e52ff9124ba790680e2b1e29155fd32b2b21be6d3ecf2271fb3163a969344c6",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 149914
+      "bytes": 125333
     },
     "public/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html": {
       "sha256": "8c93bce533b816193dd3f00d1a331cc775d9bcf4c3d06d3b8786ba16e0642c1c",

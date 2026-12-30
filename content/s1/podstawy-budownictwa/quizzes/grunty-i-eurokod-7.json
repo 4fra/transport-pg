@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Grunty i Eurokod 7 - quiz kontrolny",
+  "topic": "grunty-i-eurokod-7",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Zgodnie z normą PN-EN ISO 14688, w polskim zapisie skrótowym nazw gruntów stosuje się symbole pochodzące z języka angielskiego. Jaki rodzaj gruntu opisuje symbol $saCl$?",
+      "options": [
+        "Glina piaszczysta (frakcją dominującą jest ił lub glina, a domieszkę stanowi piasek)",
+        "Piasek gliniasty (frakcją dominującą jest piasek, a domieszkę stanowi ił)",
+        "Pył piaszczysty ze żwirem",
+        "Piasek czysty gruboziarnisty z lepiszczem organicznym"
+      ],
+      "correctIndex": 0,
+      "explanation": "W normowym nazewnictwie wielka litera umieszczona na końcu (Cl - clay) oznacza frakcję dominującą, natomiast mała litera z przodu (sa - sandy) oznacza domieszkę piasku."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jaka jest graniczna średnica zastępcza ziaren gruntu ($0{,}063\\text{ mm}$), poniżej której cząstki wykazują właściwości spoiste na skutek oddziaływań międzycząsteczkowych?",
+      "options": [
+        "$0{,}063\\text{ mm}$",
+        "$2{,}000\\text{ mm}$",
+        "$0{,}002\\text{ mm}$",
+        "$0{,}500\\text{ mm}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Granica $0{,}063\\text{ mm}$ dzieli grunty na gruboziarniste (niespoiste, np. piaski i żwiry) oraz drobnoziarniste (spoiste, np. pyły i iły)."
+    },
+    {
+      "id": "q3",
+      "prompt": "Na podstawie badań laboratoryjnych gruntu niespoistego wyznaczono jego stopień zagęszczenia $I_D = 0{,}72$. Jak należy zaklasyfikować ten grunt pod względem stanu zagęszczenia?",
+      "options": [
+        "Grunt zagęszczony",
+        "Grunt średnio zagęszczony",
+        "Grunt bardzo zagęszczony",
+        "Grunt luźny"
+      ],
+      "correctIndex": 0,
+      "explanation": "Według normy PN-EN ISO 14688-2 przedział $I_D = 0{,}65 \\div 0{,}85$ odpowiada gruntom zagęszczonym, stanowiącym dobre podłoże budowlane."
+    },
+    {
+      "id": "q4",
+      "prompt": "Stan gruntu spoistego ocenia się na podstawie stopnia plastyczności $I_L$. Który z poniższych warunków wskazuje na najlepsze właściwości mechaniczne podłoża spoistego?",
+      "options": [
+        "$I_L \\le 0{,}25$",
+        "$I_L = 0{,}50 \\div 0{,}75$",
+        "$I_L > 0{,}75$",
+        "$I_L > 1{,}00$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Niski stopień plastyczności ($I_L \\le 0{,}25$) oznacza grunt zwarty lub półzwięzły, wykazujący niską ściśliwość i wysoką wytrzymałość na ścinanie."
+    },
+    {
+      "id": "q5",
+      "prompt": "W mechanice gruntów wytrzymałość na ścinanie opisuje prawo Coulomba-Mohra. Jakie parametry wytrzymałościowe charakteryzują grunt gruboziarnisty, taki jak piasek średni?",
+      "options": [
+        "Spójność $c' = 0\\text{ kPa}$, a kąt tarcia wewnętrznego $\\phi'$ osiąga wysokie wartości ($30^\\circ - 40^\\circ$ i więcej)",
+        "Spójność $c' > 50\\text{ kPa}$, a kąt tarcia wewnętrznego $\\phi' = 0^\\circ$",
+        "Kąt tarcia wewnętrznego $\\phi' < 15^\\circ$ oraz spójność $c' = 20\\text{ kPa}$",
+        "Zarówno spójność $c'$, jak i kąt tarcia $\\phi'$ przyjmują wartości równe zero"
+      ],
+      "correctIndex": 0,
+      "explanation": "Grunty niespoistych nie wykazują kohezji ($c' = 0$), a ich wytrzymałość wynika wyłącznie z tarcia i zazębiania się ziaren."
+    },
+    {
+      "id": "q6",
+      "prompt": "Warstwa gruntu o ciężarze objętościowym $\\gamma_{sr} = 20{,}5\\text{ kN/m}^3$ znajduje się poniżej zwierciadła wody gruntowej. Przyjmując ciężar wody $\\gamma_w = 10{,}0\\text{ kN/m}^3$, ile wynosi efektywny ciężar objętościowy tego gruntu z uwzględnieniem wyporu $(\\gamma')$?",
+      "options": [
+        "$10{,}5\\text{ kN/m}^3$",
+        "$30{,}5\\text{ kN/m}^3$",
+        "$20{,}5\\text{ kN/m}^3$",
+        "$2{,}05\\text{ kN/m}^3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Efektywny ciężar objętościowy oblicza się ze wzoru $\\gamma' = \\gamma_{sr} - \\gamma_w$, co daje $20{,}5 - 10{,}0 = 10{,}5\\text{ kN/m}^3$."
+    },
+    {
+      "id": "q7",
+      "prompt": "W badaniu edometrycznym próbkę gruntu poddaje się naciskowi w sztywnym pierścieniu, co zapobiega odkształceniom poprzecznym ($\\varepsilon_x = \\varepsilon_y = 0$). Jaki parametr uzyskuje się z tego badania?",
+      "options": [
+        "Edometryczny moduł ściśliwości pierwotnej $M_0$",
+        "Efektywny kąt tarcia wewnętrznego $\\phi'$",
+        "Wytrzymałość na ścinanie bez odpływu $c_u$",
+        "Wskaźnik konsystencji $I_c$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Badanie w edometrze służy do wyznaczania modułów ściśliwości ($M_0$ i $M$), opisujących odkształcalność gruntu przy jednoosiowym ściskaniu."
+    },
+    {
+      "id": "q8",
+      "prompt": "Grunt jest ośrodkiem trójfazowym. Czym różni się gęstość objętościowa gruntu $\\rho$ od gęstości właściwej szkieletu gruntowego $\\rho_s$?",
+      "options": [
+        "Gęstość właściwa szkieletu $\\rho_s$ dotyczy wyłącznie masy i objętości stałych ziaren gruntu, z pominięciem porów i wody.",
+        "Gęstość objętościowa $\\rho$ uwzględnia wyłącznie masę wody zawartej w porach gruntu.",
+        "Gęstość właściwa szkieletu $\\rho_s$ jest zmienna i zależy bezpośrednio od stopnia wilgotności gruntu.",
+        "Gęstość objętościowa $\\rho$ jest zawsze większa od gęstości właściwej szkieletu $\\rho_s$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gęstość właściwa szkieletu odpowiada gęstości minerałów budujących ziarna (np. kwarc $\\approx 2{,}65\\text{ g/cm}^3$), podczas gdy gęstość objętościowa uwzględnia całą objętość próby wraz z porami."
+    },
+    {
+      "id": "q9",
+      "prompt": "W ramach terenowych badań bezpośrednich podłoża geotechnicznego (in-situ) stosuje się badanie CPT. Jakie wielkości są mierzone w trakcie tego badania?",
+      "options": [
+        "Opór pod stożkiem $q_c$ oraz tarcie na tulei ciernej $f_s$",
+        "Liczba uderzeń młota kafarowego potrzebna do zagłębienia stożka o $10\\text{ cm}$",
+        "Moduł ściśliwości edometrycznej $M_0$ oraz spójność $c'$",
+        "Granica plastyczności $w_p$ oraz granica płynności $w_L$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sondowanie statyczne CPT polega na wciskaniu stożka ze stałą prędkością i ciągłym pomiarze oporu stożka oraz tarcia na tulei."
+    },
+    {
+      "id": "q10",
+      "prompt": "Projektując posadowienie fundamentów na gruntach spoistych w Polsce centralnej (np. w Warszawie lub Łodzi), podstawa fundamentu musi znaleźć się poniżej strefy przemarzania. Ile wynosi normowa głębokość przemarzania $h_z$ dla tej strefy?",
+      "options": [
+        "$1{,}00\\text{ m}$",
+        "$0{,}80\\text{ m}$",
+        "$1{,}20\\text{ m}$",
+        "$1{,}40\\text{ m}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla strefy II, obejmującej Polskę Centralną oraz część Pomorza, głębokość przemarzania gruntu wynosi $h_z = 1{,}00\\text{ m}$."
+    },
+    {
+      "id": "q11",
+      "prompt": "Grunty organiczne (takie jak torfy i namuły) wykazują specyficzne cechy fizyczne. Który zestaw cech prawidłowo charakteryzuje grunty organiczne?",
+      "options": [
+        "Bardzo wysoka wilgotność naturalna, niska gęstość objętościowa oraz wysoka ściśliwość",
+        "Niska wilgotność naturalna, wysoka gęstość objętościowa oraz wysoka nośność",
+        "Wysoki kąt tarcia wewnętrznego ($\\phi' > 40^\\circ$) oraz brak podatności na osiadania",
+        "Znikoma zawartość wody oraz brak wydzielania gazów z rozkładu substancji"
+      ],
+      "correctIndex": 0,
+      "explanation": "Grunty organiczne wiążą znaczne ilości wody (wilgotność sięgająca nawet kilkuset procent), mają masę objętościową $< 17\\text{ kN/m}^3$ i łatwo ulegają odkształceniom."
+    },
+    {
+      "id": "q12",
+      "prompt": "W jednorodnej warstwie gruntu dry (powyżej zwierciadła wody) o ciężarze objętościowym $\\gamma = 18\\text{ kN/m}^3$ wyznacza się pionowe naprężenie geostatyczne (pierwotne) $\\sigma_{zp}$. W jaki sposób wartość tego naprężenia zmienia się wraz ze wzrostem głębokości $z$?",
+      "options": [
+        "Wzrasta liniowo według zależności $\\sigma_{zp} = \\gamma \\cdot z$",
+        "Maleje liniowo wprost proporcjonalnie do głębokości",
+        "Pozostaje stałe na całej grubości warstwy gruntu",
+        "Wzrasta proporcjonalnie do kwadratu głębokości ($z^2$)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Naprężenie geostatyczne pochodzi od ciężaru własnego nadległych warstw gruntu i wzrasta w sposób wprost proporcjonalny do głębokości $z$."
+    }
+  ]
+}

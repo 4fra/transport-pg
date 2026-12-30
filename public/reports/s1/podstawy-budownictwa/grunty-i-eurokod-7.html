@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="nocturne">
+<title>Grunty budowlane i mechanika podłoża — Podręcznik i laboratorium geotechniczne</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Nocturne palette */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  /* 2. User-requested foreground override (#e5e7eb) */
+  --on-surface: #e5e7eb;
+  --on-surface-variant: #9ba8bf;
+
+  /* Borders */
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  /* Accents */
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  /* Data series */
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+
+  /* Fonts */
+  --font-headline: 'EB Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.05);
+  --brass-glow: radial-gradient(circle at 86% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+  --mint-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+  --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+  --sky-border: color-mix(in srgb, var(--tertiary) 36%, transparent);
+  --brass-border: color-mix(in srgb, var(--primary) 38%, transparent);
+  --mint-border: color-mix(in srgb, var(--data-3) 38%, transparent);
+  --coral-border: color-mix(in srgb, var(--data-4) 40%, transparent);
+  --svg-solid-fill: color-mix(in srgb, var(--primary) 26%, var(--background));
+  --svg-water-fill: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+  --svg-gas-fill: color-mix(in srgb, var(--secondary) 14%, var(--background));
+  --svg-clay-fill: color-mix(in srgb, var(--data-4) 20%, var(--background));
+  --svg-footing-fill: color-mix(in srgb, var(--on-surface-variant) 28%, var(--surface-container-high));
+
+  /* 3. Shared semantic, focus, scale, spacing, motion tokens */
+  --positive: #52d19c;
+  --warning: #dfaa5b;
+  --focus: #dfaa5b;
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.4rem);
+  --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.55rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1160px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+  margin: 0;
+}
+.hero-title {
+  font-size: var(--display-size);
+  line-height: 1.07;
+  max-width: 18ch;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+.section-title {
+  font-size: var(--headline-size);
+  line-height: 1.14;
+  margin-top: var(--space-xs);
+}
+.subhead {
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+.prose {
+  max-width: 68ch;
+  color: var(--on-surface);
+  margin: var(--space-md) 0 0;
+}
+.prose + .prose {
+  margin-top: var(--space-md);
+}
+.muted {
+  color: var(--on-surface-variant);
+}
+
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0;
+}
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin: 0;
+}
+.mono-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+/* Hero header */
+.hero-header {
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  border-bottom: var(--hairline);
+  padding: var(--space-xl) 0 var(--space-xl);
+}
+.hero-lede {
+  max-width: 64ch;
+  color: var(--on-surface-variant);
+  margin: var(--space-md) 0 0;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  line-height: 1.58;
+}
+
+.toc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: 0.03em;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out);
+}
+.toc-link:hover {
+  background: var(--surface-container);
+  color: var(--primary);
+  border-color: var(--outline);
+}
+
+/* Sections & Panels */
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--hairline);
+}
+.chapter-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.panel-low {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.observation-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+/* Asymmetric split grid for narrative + anchor visual/formula */
+.split-narrative {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Container-adaptive lab layout */
+.lab-wrapper {
+  container-type: inline-size;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+@container (max-width: 740px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Card grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+/* Formula typography */
+.formula-card {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.formula-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: var(--hairline);
+}
+.formula-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.math-expr {
+  font-family: var(--font-label);
+  font-size: 0.96rem;
+  color: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+.math-sym {
+  color: var(--primary);
+  font-weight: 600;
+}
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 0.85em;
+  line-height: 1.15;
+  margin: 0 var(--space-xs);
+}
+.math-frac > span:first-child {
+  border-bottom: 1px solid var(--on-surface-variant);
+  padding: 0 var(--space-xs) 2px;
+}
+.math-frac > span:last-child {
+  padding: 2px var(--space-xs) 0;
+}
+.formula-note {
+  font-size: 0.86rem;
+  color: var(--on-surface-variant);
+}
+
+/* KPI metric tiles */
+.metric-tile {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.metric-value {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  line-height: 1.15;
+}
+.metric-unit {
+  font-size: 0.82rem;
+  color: var(--tertiary);
+  font-weight: 500;
+}
+.metric-sub {
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  color: var(--on-surface-variant);
+}
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  line-height: 1.3;
+  font-weight: 500;
+}
+.badge-sky {
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid var(--sky-border);
+}
+.badge-brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border: 1px solid var(--brass-border);
+}
+.badge-mint {
+  background: var(--mint-tint);
+  color: var(--data-3);
+  border: 1px solid var(--mint-border);
+}
+.badge-coral {
+  background: var(--coral-tint);
+  color: var(--data-4);
+  border: 1px solid var(--coral-border);
+}
+
+/* Interactive controls */
+.controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  letter-spacing: 0.02em;
+}
+.control-hint {
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  color: var(--on-surface-variant);
+}
+.slider-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container-high);
+  border: var(--hairline);
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--rounded-full);
+  background: var(--primary);
+  border: 2px solid var(--on-primary);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--rounded-full);
+  background: var(--primary);
+  border: 2px solid var(--on-primary);
+  cursor: pointer;
+}
+input[type="number"],
+select {
+  min-height: 44px;
+  background: var(--background);
+  color: var(--on-surface);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+select {
+  padding-right: var(--space-lg);
+  cursor: pointer;
+}
+input[type="number"]:hover,
+select:hover {
+  border-color: var(--tertiary);
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: end;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  cursor: pointer;
+  border: var(--hairline-strong);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover {
+  background: var(--surface-container-high);
+  border-color: var(--tertiary);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: var(--on-primary-container);
+  border-color: var(--on-primary-container);
+  color: var(--on-primary);
+}
+.btn-active {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Inline validation / status callouts */
+.callout {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: var(--hairline);
+  background: var(--surface-container-low);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.callout-mint {
+  background: var(--mint-tint);
+  border-color: var(--mint-border);
+}
+.callout-coral {
+  background: var(--coral-tint);
+  border-color: var(--coral-border);
+}
+.callout-brass {
+  background: var(--brass-tint);
+  border-color: var(--brass-border);
+}
+.callout-error {
+  background: var(--error-tint);
+  border-color: var(--error);
+}
+
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container-low);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline-strong);
+  background: var(--surface-container);
+}
+td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline);
+  color: var(--on-surface);
+  vertical-align: top;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* SVG diagram styling (all colors via CSS tokens) */
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.svg-bg { fill: var(--background); }
+.svg-panel { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1; }
+.svg-solid { fill: var(--svg-solid-fill); stroke: var(--primary); stroke-width: 1.5; }
+.svg-water { fill: var(--svg-water-fill); stroke: var(--tertiary); stroke-width: 1.5; }
+.svg-gas { fill: var(--svg-gas-fill); stroke: var(--secondary); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.svg-clay { fill: var(--svg-clay-fill); stroke: var(--data-4); stroke-width: 1.5; }
+.svg-footing { fill: var(--svg-footing-fill); stroke: var(--on-surface); stroke-width: 1.5; }
+.svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+.svg-axis { stroke: var(--outline); stroke-width: 1.5; }
+.svg-line-brass { fill: none; stroke: var(--data-1); stroke-width: 2.5; }
+.svg-line-sky { fill: none; stroke: var(--data-2); stroke-width: 2; }
+.svg-line-mint { fill: none; stroke: var(--data-3); stroke-width: 2.2; }
+.svg-line-coral { fill: none; stroke: var(--data-4); stroke-width: 2; stroke-dasharray: 5 4; }
+.svg-line-context { fill: none; stroke: var(--data-context); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.svg-text { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; }
+.svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 10px; }
+.svg-text-brass { fill: var(--primary); font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+.svg-text-sky { fill: var(--tertiary); font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+.svg-text-mint { fill: var(--data-3); font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+.svg-text-coral { fill: var(--data-4); font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+.svg-dot-brass { fill: var(--primary); stroke: var(--background); stroke-width: 2; }
+.svg-dot-sky { fill: var(--tertiary); stroke: var(--background); stroke-width: 2; }
+
+/* Collapsible supplementary details */
+details.academic-note {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+details.academic-note summary {
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: 0.03em;
+  color: var(--tertiary);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+details.academic-note[open] summary {
+  border-bottom: var(--hairline);
+  margin-bottom: var(--space-sm);
+}
+
+/* Footer */
+.page-footer {
+  border-top: var(--hairline);
+  padding-top: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.88rem;
+}
+
+/* Mobile adaptation */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-sm) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .split-narrative {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slider-input-row {
+    grid-template-columns: minmax(0, 1fr) 82px;
+  }
+  .panel, .panel-low {
+    padding: var(--space-md);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-budownictwa" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy budownictwa</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Grunty i Eurokod 7</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+<div class="page-grid">
+
+  <!-- HERO -->
+  <header class="hero-header">
+    <p class="deck-brass">Podręcznik akademicki · Eurokod 7 · Laboratorium geotechniczne</p>
+    <h1 class="hero-title">Grunty budowlane i <em>mechanika</em> podłoża</h1>
+    <p class="hero-lede">
+      Opracowanie fizyki ośrodka trójfazowego, klasyfikacji gruntów według normy PN-EN ISO 14688 (Eurokod 7), parametrów wytrzymałościowych i odkształceniowych, metod badania podłoża oraz oddziaływania wody gruntowej i przemarzania na fundamenty.
+    </p>
+    <nav class="toc-nav" aria-label="Spis rozdziałów">
+      <a class="toc-link" href="#rozdzial-1">01 · Ośrodek trójfazowy</a>
+      <a class="toc-link" href="#rozdzial-2">02 · Klasyfikacja EC7</a>
+      <a class="toc-link" href="#rozdzial-3">03 · Wytrzymałość i prosta Coulomba</a>
+      <a class="toc-link" href="#rozdzial-4">04 · Badania laboratoryjne i in situ</a>
+      <a class="toc-link" href="#rozdzial-5">05 · Woda w gruncie i przemarzanie</a>
+      <a class="toc-link" href="#rozdzial-6">06 · Wartości w Eurokodzie 7</a>
+    </nav>
+  </header>
+
+  <!-- ROZDZIAŁ 1 -->
+  <section class="chapter" id="rozdzial-1">
+    <div class="chapter-header">
+      <p class="coord-label">Rozdział 01 · Budowa fizyczna gruntu</p>
+      <h2 class="section-title">Grunt jest anizotropowym ośrodkiem trójfazowym, nie izotropowym blokiem</h2>
+    </div>
+
+    <div class="split-narrative">
+      <div>
+        <p class="prose">
+          W przeciwieństwie do stali czy betonu, których właściwości mechaniczne w próbce sześciennej pozostają zbliżone niezależnie od kierunku obciążenia, grunt jest ośrodkiem porowatym i kierunkowym. Jego ziarna i cząstki mają zróżnicowane kształty — od zaokrąglonych i kanciatych ziaren mineralnych (np. kwarcowych) po mikroskopijne blaszki minerałów ilastych (illit, montmorylonit, kaolinit). W procesie sedymentacji cząstki układają się zazwyczaj dłuższą osią poziomo, co sprawia, że wytrzymałość podłoża w poprzek i wzdłuż uwarstwienia jest odmienna.
+        </p>
+        <p class="prose">
+          Pomiędzy ziarnami tworzą się wolne przestrzenie zwane porami, przez co objętość gruntu współtworzą trzy fazy: <strong>faza stała</strong> (szkielet gruntowy o masie <em>m<sub>s</sub></em> i objętości <em>V<sub>s</sub></em>), <strong>faza ciekła</strong> (woda porowa o masie <em>m<sub>w</sub></em> i objętości <em>V<sub>w</sub></em>) oraz <strong>faza gazowa</strong> (powietrze i gazy o pomijalnej masie, zajmujące objętość <em>V<sub>a</sub></em>). Zmiana zawartości wody w porach bezpośrednio wpływa na ciężar objętościowy gruntu, jego konsystencję oraz nośność podłoża.
+        </p>
+      </div>
+
+      <div class="formula-card" aria-label="Podstawowe zależności fizyczne gruntu">
+        <span class="mono-label">Zależności definicyjne faz gruntu</span>
+        <div class="formula-row">
+          <div class="math-expr">
+            <span class="math-sym">w<sub>n</sub></span> =
+            <span class="math-frac"><span>m<sub>w</sub></span><span>m<sub>s</sub></span></span> · 100%
+          </div>
+          <span class="formula-note">Wilgotność naturalna (mineralne: 5–50%; torfy: nawet do 1500%)</span>
+        </div>
+        <div class="formula-row">
+          <div class="math-expr">
+            <span class="math-sym">n</span> =
+            <span class="math-frac"><span>V<sub>p</sub></span><span>V</span></span> · 100%,
+            &nbsp;<span class="math-sym">e</span> =
+            <span class="math-frac"><span>V<sub>p</sub></span><span>V<sub>s</sub></span></span>
+          </div>
+          <span class="formula-note">Porowatość i wskaźnik porowatości (V<sub>p</sub> = V<sub>w</sub> + V<sub>a</sub>)</span>
+        </div>
+        <div class="formula-row">
+          <div class="math-expr">
+            <span class="math-sym">γ</span> = ρ · g, &nbsp;
+            <span class="math-sym">γ'</span> = γ<sub>sr</sub> − γ<sub>w</sub>
+          </div>
+          <span class="formula-note">Ciężar objętościowy (17–22 kN/m³ mineralne; &lt; 17 kN/m³ organiczne) i efektywny z wyporem (γ<sub>w</sub> ≈ 10 kN/m³)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERAKTYWNE LABORATORIUM 1: KALKULATOR WSKAŹNIKÓW FIZYCZNYCH -->
+    <div class="panel lab-wrapper">
+      <div class="chapter-header">
+        <p class="coord-label">Laboratorium 01 · Symulator fazowy i kalkulator wskaźników fizycznych</p>
+        <h3 class="subhead">Analizator próbki gruntu o objętości całkowitej V = 1000 cm³ (1 dm³)</h3>
+      </div>
+
+      <div class="btn-row" style="margin-top: var(--space-md);">
+        <button type="button" class="btn btn-active" id="preset-sand" onclick="applyPhasePreset('sand')">Piasek średni wilgotny</button>
+        <button type="button" class="btn" id="preset-clay" onclick="applyPhasePreset('clay')">Glina piaszczysta nasycona</button>
+        <button type="button" class="btn" id="preset-peat" onclick="applyPhasePreset('peat')">Torf wysoki nawodniony</button>
+      </div>
+
+      <div class="lab-grid" style="margin-top: var(--space-lg);">
+        <!-- Lewa kolumna: sterowanie -->
+        <div class="controls-stack">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-ms">Masa szkieletu gruntowego m<sub>s</sub> [g]</label>
+              <span class="control-hint">Faza stała</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-ms" min="100" max="2000" step="5" value="1650" oninput="onMsSlider(this.value)">
+              <input type="number" id="input-ms" min="100" max="2000" step="5" value="1650" oninput="onMsInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-mw">Masa wody w porach m<sub>w</sub> [g]</label>
+              <span class="control-hint">Faza ciekła (ρ<sub>w</sub> = 1,0 g/cm³)</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-mw" min="0" max="950" step="1" value="165" oninput="onMwSlider(this.value)">
+              <input type="number" id="input-mw" min="0" max="950" step="1" value="165" oninput="onMwInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-rhos">Gęstość właściwa szkieletu ρ<sub>s</sub> [g/cm³]</label>
+              <span class="control-hint">Kwarc ≈ 2,65 · Organika ≈ 1,55</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-rhos" min="1.40" max="2.80" step="0.01" value="2.65" oninput="onRhosSlider(this.value)">
+              <input type="number" id="input-rhos" min="1.40" max="2.80" step="0.01" value="2.65" oninput="onRhosInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="select-zwg-mode">Położenie próbki względem zwierciadła wody gruntowej</label>
+            <select id="select-zwg-mode" onchange="onZwgModeChange(this.value)">
+              <option value="above">Powyżej zwierciadła wody (grunt częściowo nasycony)</option>
+              <option value="below">Poniżej zwierciadła wody (pełne nasycenie S<sub>r</sub> = 1, działa wypór)</option>
+            </select>
+          </div>
+
+          <div id="phase-validation-msg" class="callout callout-mint" role="status" aria-live="polite">
+            <span class="mono-label">Bilans objętości próbki</span>
+            <span id="phase-validation-text">Układ fizycznie spójny: pory są wypełnione wodą oraz powietrzem.</span>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: diagram SVG + wyniki -->
+        <div class="controls-stack">
+          <div class="observation-well">
+            <svg id="phase-svg" class="diagram-svg" viewBox="0 0 520 220" role="img" aria-label="Schemat proporcji objętościowych i masowych trzech faz gruntu">
+              <rect x="0" y="0" width="520" height="220" class="svg-bg" />
+              <text x="16" y="22" class="svg-text-muted">PODZIAŁ OBJĘTOŚCI PRÓBKI (V = 1000 cm³)</text>
+
+              <!-- Pasek objętości -->
+              <rect id="bar-vs" x="16" y="34" width="300" height="56" rx="3" class="svg-solid" />
+              <rect id="bar-vw" x="316" y="34" width="90" height="56" rx="3" class="svg-water" />
+              <rect id="bar-va" x="406" y="34" width="98" height="56" rx="3" class="svg-gas" />
+
+              <text id="lbl-vs" x="24" y="66" class="svg-text-brass">Vs</text>
+              <text id="lbl-vw" x="322" y="66" class="svg-text-sky">Vw</text>
+              <text id="lbl-va" x="414" y="66" class="svg-text-muted">Va</text>
+
+              <!-- Legenda i rozkład mas -->
+              <text x="16" y="120" class="svg-text-muted">ROZKŁAD MAS SKŁADOWYCH</text>
+              <rect id="bar-ms" x="16" y="132" width="390" height="32" rx="3" class="svg-solid" />
+              <rect id="bar-mw" x="406" y="132" width="60" height="32" rx="3" class="svg-water" />
+
+              <text id="lbl-ms" x="24" y="152" class="svg-text-brass">ms = 1650 g</text>
+              <text id="lbl-mw" x="412" y="152" class="svg-text-sky">mw</text>
+
+              <text id="lbl-summary-svg" x="16" y="198" class="svg-text">Masa całkowita m = 1815 g · Objętość porów Vp = 377 cm³</text>
+            </svg>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="metric-tile">
+              <span class="mono-label">Wilgotność w<sub>n</sub></span>
+              <span class="metric-value" id="out-wn">10,0 <span class="metric-unit">%</span></span>
+              <span class="metric-sub" id="out-wn-note">Zakres gruntów mineralnych</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono-label">Porowatość n / e</span>
+              <span class="metric-value" id="out-n">37,7 <span class="metric-unit">%</span></span>
+              <span class="metric-sub" id="out-e">e = 0,61 [–]</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono-label">Stopień nasycenia S<sub>r</sub></span>
+              <span class="metric-value" id="out-sr">0,44 <span class="metric-unit">–</span></span>
+              <span class="metric-sub" id="out-sr-note">Małowilgotny / wilgotny</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono-label">Ciężar γ / γ'</span>
+              <span class="metric-value" id="out-gamma">17,8 <span class="metric-unit">kN/m³</span></span>
+              <span class="metric-sub" id="out-gamma-eff">ρ = 1,82 g/cm³ · brak wyporu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROZDZIAŁ 2 -->
+  <section class="chapter" id="rozdzial-2">
+    <div class="chapter-header">
+      <p class="coord-label">Rozdział 02 · Klasyfikacja geotechniczna</p>
+      <h2 class="section-title">Granica 0,063 mm i geneza gruntu decydują o klasyfikacji według Eurokodu 7</h2>
+    </div>
+
+    <p class="prose">
+      Norma Eurokod 7 (w powiązaniu z PN-EN ISO 14688) ujednolica nazewnictwo gruntów w całej Europie, wprowadzając symbole wywodzące się z angielskich nazw frakcji głównych i domieszek (np. <strong>Gr</strong> — żwir, <strong>Sa</strong> — piasek, <strong>Si</strong> — pył, <strong>Cl</strong> — ił, <strong>Or</strong> — grunt organiczny). W naturze grunty rzadko występują jako frakcje czyste; najczęściej są przemieszane, a symbol główny uzupełnia się przedrostkiem małych liter oznaczającym frakcję podrzędną (np. <em>siSa</em> — piasek pylasty).
+    </p>
+
+    <div class="card-grid">
+      <article class="panel-low">
+        <span class="badge badge-brass">Kryterium I · Geneza</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Grunty rodzime i antropogeniczne</h3>
+        <p class="prose" style="font-size: 0.96rem;">
+          Grunty rodzime powstają wskutek procesów geologicznych (mineralne oraz organiczne, jak torfy, namuły i czarnoziemy). <strong>Grunty antropogeniczne</strong> są wytworem działalności człowieka i dzielą się na dwa zasadniczo różne typy: <em>nasyp budowlany</em> (w pełni kontrolowany, projektowany i zagęszczany dla osiągnięcia zadanych parametrów) oraz <em>nasyp niekontrolowany</em> (chaotycznie ułożony materiał z przypadkowymi domieszkami, nieprzydatny bez wymiany lub wzmocnienia).
+        </p>
+      </article>
+
+      <article class="panel-low">
+        <span class="badge badge-sky">Kryterium II · Średnica 0,063 mm</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Grunty niespoiste i spoiste</h3>
+        <p class="prose" style="font-size: 0.96rem;">
+          Cząstki większe niż <strong>0,063 mm</strong> (piaski, żwiry) to grunty gruboziarniste / niespoiste: brak tu sił sklejających (spójność efektywna <em>c' = 0</em>), a woda szybko przez nie filtruje. Poniżej 0,063 mm (pyły, gliny, iły) oddziaływania międzycząsteczkowe i blaszkowa budowa iłów wywołują <strong>kohezję (c' &gt; 0)</strong> — cząstki sklejają się, a po zwilżeniu dają się ulepić w bryłkę lub wałeczek.
+        </p>
+      </article>
+
+      <article class="panel-low">
+        <span class="badge badge-mint">Kryterium III · Stan gruntu</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Progi przydatności pod fundamenty</h3>
+        <p class="prose" style="font-size: 0.96rem;">
+          Dla gruntów niespoistych miarą stanu jest <strong>stopień zagęszczenia I<sub>D</sub></strong> — dobre podłoże budowlane ma <em>I<sub>D</sub> &gt; 0,65</em> (zagęszczony), a <em>I<sub>D</sub> &gt; 0,85</em> oznacza grunt bardzo zagęszczony. Dla gruntów spoistych kierunek jest odwrotny: korzystny jest niski <strong>stopień plastyczności I<sub>L</sub> ≤ 0,25</strong> (stan zwarty lub twardoplastyczny). Przy <em>I<sub>L</sub> &gt; 0,25</em>, w piaskach luźnych lub gruntach organicznych fundament bezpośredni wymaga zmiany na posadowienie palowe lub wzmocnienie podłoża.
+        </p>
+      </article>
+    </div>
+
+    <div class="split-narrative">
+      <div class="formula-card">
+        <span class="mono-label">Granice Atterberga (konsystencji) gruntów spoistych</span>
+        <div class="formula-row">
+          <div class="math-expr">
+            <span class="math-sym">I<sub>p</sub></span> = w<sub>L</sub> − w<sub>p</sub>
+          </div>
+          <span class="formula-note">Wskaźnik plastyczności — im większy, tym wyższa spoistość (plastyczność) gruntu</span>
+        </div>
+        <div class="formula-row">
+          <div class="math-expr">
+            <span class="math-sym">I<sub>L</sub></span> =
+            <span class="math-frac"><span>w<sub>n</sub> − w<sub>p</sub></span><span>w<sub>L</sub> − w<sub>p</sub></span></span>
+          </div>
+          <span class="formula-note">Stopień plastyczności: im mniejsze I<sub>L</sub> (a większe I<sub>c</sub>), tym wyższe parametry mechaniczne</span>
+        </div>
+        <div class="formula-row">
+          <div class="math-expr">
+            <span class="math-sym">I<sub>c</sub></span> =
+            <span class="math-frac"><span>w<sub>L</sub> − w<sub>n</sub></span><span>w<sub>L</sub> − w<sub>p</sub></span></span> = 1 − I<sub>L</sub>
+          </div>
+          <span class="formula-note">Wskaźnik konsystencji (w<sub>p</sub> — granica plastyczności, w<sub>L</sub> — granica płynności)</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table aria-label="Symbole podstawowe gruntów według Eurokodu 7">
+          <thead>
+            <tr>
+              <th>Symbol EC7</th>
+              <th>Nazwa polska</th>
+              <th>Zakres uziarnienia</th>
+              <th>Spójność c'</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-brass">Gr</span></td>
+              <td>Żwir (<em>Gravel</em>)</td>
+              <td class="num">2,0 – 63 mm</td>
+              <td>Brak (c' = 0)</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-brass">Sa</span></td>
+              <td>Piasek (<em>Sand</em>)</td>
+              <td class="num">0,063 – 2,0 mm</td>
+              <td>Brak (c' = 0)</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-sky">Si</span></td>
+              <td>Pył (<em>Silt</em>)</td>
+              <td class="num">0,002 – 0,063 mm</td>
+              <td>Występuje (c' &gt; 0)</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-sky">Cl</span></td>
+              <td>Ił (<em>Clay</em>)</td>
+              <td class="num">&lt; 0,002 mm</td>
+              <td>Silna (blaszkowa)</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-coral">Or</span></td>
+              <td>Grunt organiczny</td>
+              <td class="num">Cząstki roślinne</td>
+              <td>Niska nośność</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INTERAKTYWNE LABORATORIUM 2: KLASYFIKATOR EC7 + KALKULATOR ATTERBERGA -->
+    <div class="panel lab-wrapper">
+      <div class="chapter-header">
+        <p class="coord-label">Laboratorium 02 · Interaktywny klasyfikator EC7 i kalkulator granic konsystencji</p>
+        <h3 class="subhead">Identyfikacja gruntu budowlanego oraz ocena przydatności pod fundament</h3>
+      </div>
+
+      <div class="lab-grid" style="margin-top: var(--space-lg);">
+        <!-- Część A: Klasyfikator EC7 -->
+        <div class="controls-stack">
+          <span class="mono-label">A · Klasyfikator makroskopowy i normowy (PN-EN ISO 14688)</span>
+
+          <div class="control-group">
+            <label class="control-label" for="clf-origin">1. Pochodzenie i skład organiczny</label>
+            <select id="clf-origin" onchange="updateClassifier()">
+              <option value="mineral">Grunt rodzimy mineralny (brak szczątków roślinnych)</option>
+              <option value="organic">Grunt rodzimy organiczny (torfy, namuły, zapach gazu, ciemna barwa)</option>
+              <option value="controlled_fill">Grunt antropogeniczny — nasyp budowlany (kontrolowany i zagęszczony)</option>
+              <option value="uncontrolled_fill">Grunt antropogeniczny — nasyp niekontrolowany (chaotyczny, z gruzem)</option>
+            </select>
+          </div>
+
+          <div class="control-group" id="clf-fraction-group">
+            <label class="control-label" for="clf-fraction">2. Frakcja dominująca i zachowanie po zwilżeniu</label>
+            <select id="clf-fraction" onchange="updateClassifier()">
+              <option value="Gr">Ziarna &gt; 2 mm, woda przelatuje swobodnie (żwir — Gr)</option>
+              <option value="Sa" selected>Ziarna 0,063–2 mm, wyraźna chropowatość, rozsypuje się (piasek — Sa)</option>
+              <option value="Si">Cząstki &lt; 0,063 mm, daje się zlepić w bryłkę, umiarkowana plastyczność (pył / glina — Si)</option>
+              <option value="Cl">Cząstki &lt; 0,002 mm, budowa blaszkowa, konsystencja „plasteliny” (ił — Cl)</option>
+            </select>
+          </div>
+
+          <div class="control-group" id="clf-sub-group">
+            <label class="control-label" for="clf-sub">3. Frakcja domieszkowa (drugorzędna)</label>
+            <select id="clf-sub" onchange="updateClassifier()">
+              <option value="">Brak istotnej domieszki (frakcja jednorodna)</option>
+              <option value="gr">Domieszka żwirowa (gr — żwirowaty)</option>
+              <option value="sa">Domieszka piaszczysta (sa — piaszczysty)</option>
+              <option value="si" selected>Domieszka pylasta (si — pylasty)</option>
+              <option value="cl">Domieszka ilasta (cl — ilasty)</option>
+            </select>
+          </div>
+
+          <div class="control-group" id="clf-state-noncohesive-group">
+            <div class="control-label-row">
+              <label class="control-label" for="clf-id">4. Stopień zagęszczenia I<sub>D</sub> [–]</label>
+              <span class="control-hint">Dobre podłoże: I<sub>D</sub> &gt; 0,65</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-clf-id" min="0.10" max="0.98" step="0.01" value="0.72" oninput="onClfIdSlider(this.value)">
+              <input type="number" id="clf-id" min="0.10" max="0.98" step="0.01" value="0.72" oninput="onClfIdInput(this.value)">
+            </div>
+          </div>
+
+          <div class="callout callout-mint" id="clf-result-box" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="badge badge-brass" id="clf-code-badge">siSa</span>
+              <span class="badge badge-mint" id="clf-suitability-badge">Przydatny pod fundament bezpośredni</span>
+            </div>
+            <strong id="clf-title" style="font-size:1.05rem; margin-top:var(--space-xs);">Piasek pylasty (grunt niespoisty, zagęszczony)</strong>
+            <p id="clf-desc" style="margin:0; font-size:0.93rem; color:var(--on-surface-variant);"></p>
+          </div>
+        </div>
+
+        <!-- Część B: Kalkulator Granic Atterberga -->
+        <div class="controls-stack">
+          <span class="mono-label">B · Kalkulator granic Atterberga dla gruntów spoistych</span>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-wp">Granica plastyczności w<sub>p</sub> [%]</label>
+              <span class="control-hint">Przejście ze stanu zwartego w plastyczny</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-wp" min="8" max="45" step="0.5" value="18" oninput="onWpSlider(this.value)">
+              <input type="number" id="input-wp" min="8" max="45" step="0.5" value="18" oninput="onWpInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-wl">Granica płynności w<sub>L</sub> [%]</label>
+              <span class="control-hint">Musi spełniać warunek w<sub>L</sub> &gt; w<sub>p</sub></span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-wl" min="15" max="90" step="0.5" value="42" oninput="onWlSlider(this.value)">
+              <input type="number" id="input-wl" min="15" max="90" step="0.5" value="42" oninput="onWlInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-wn-att">Wilgotność naturalna w<sub>n</sub> [%]</label>
+              <span class="control-hint">Bieżąca wilgotność próbki</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-wn-att" min="5" max="95" step="0.5" value="23" oninput="onWnAttSlider(this.value)">
+              <input type="number" id="input-wn-att" min="5" max="95" step="0.5" value="23" oninput="onWnAttInput(this.value)">
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <svg id="atterberg-svg" class="diagram-svg" viewBox="0 0 500 135" role="img" aria-label="Oś stanów konsystencji gruntu spoistego według stopnia plastyczności IL">
+              <rect x="0" y="0" width="500" height="135" class="svg-bg" />
+              <text x="14" y="20" class="svg-text-muted">SKALA STOPNIA PLASTYCZNOŚCI I_L ORAZ GRANICA PROJEKTOWA I_L = 0,25</text>
+
+              <!-- Strefy na osi (od IL = -0.3 do IL = 1.3 => skala x od 20 do 480, szerokość 460 px, 1.6 jednostki) -->
+              <rect x="20" y="38" width="86" height="32" class="svg-solid" />
+              <rect x="106" y="38" width="72" height="32" class="svg-water" />
+              <rect x="178" y="38" width="72" height="32" class="svg-gas" />
+              <rect x="250" y="38" width="144" height="32" class="svg-clay" />
+              <rect x="394" y="38" width="86" height="32" class="svg-panel" />
+
+              <!-- Linia graniczna IL = 0.25 (x = 178) -->
+              <line x1="178" y1="30" x2="178" y2="86" stroke="var(--data-3)" stroke-width="2" />
+              <text x="178" y="100" text-anchor="middle" class="svg-text-mint">I_L = 0,25</text>
+
+              <text x="63" y="58" text-anchor="middle" class="svg-text-muted">Zwarty</text>
+              <text x="142" y="58" text-anchor="middle" class="svg-text-sky">Twardopl.</text>
+              <text x="214" y="58" text-anchor="middle" class="svg-text-muted">Plast.</text>
+              <text x="322" y="58" text-anchor="middle" class="svg-text-coral">Miękkoplast.</text>
+              <text x="437" y="58" text-anchor="middle" class="svg-text-muted">Płynny</text>
+
+              <!-- Znacznik aktualnej próbki -->
+              <line id="att-marker-line" x1="166" y1="32" x2="166" y2="82" stroke="var(--primary)" stroke-width="2.5" />
+              <circle id="att-marker-dot" cx="166" cy="54" r="6" class="svg-dot-brass" />
+              <text id="att-marker-lbl" x="166" y="122" text-anchor="middle" class="svg-text-brass">I_L = 0,21 (twardoplastyczny)</text>
+            </svg>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="metric-tile">
+              <span class="mono-label">Wskaźnik I<sub>p</sub></span>
+              <span class="metric-value" id="out-ip">24,0 <span class="metric-unit">%</span></span>
+              <span class="metric-sub" id="out-ip-note">Średnio / bardzo spoisty</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono-label">Stopień I<sub>L</sub></span>
+              <span class="metric-value" id="out-il">0,21 <span class="metric-unit">–</span></span>
+              <span class="metric-sub" id="out-il-note">Warunek I<sub>L</sub> ≤ 0,25 spełniony</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono-label">Konsystencja I<sub>c</sub></span>
+              <span class="metric-value" id="out-ic">0,79 <span class="metric-unit">–</span></span>
+              <span class="metric-sub">I<sub>c</sub> = 1 − I<sub>L</sub></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROZDZIAŁ 3 -->
+  <section class="chapter" id="rozdzial-3">
+    <div class="chapter-header">
+      <p class="coord-label">Rozdział 03 · Parametry mechaniczne</p>
+      <h2 class="section-title">Wytrzymałość na ścinanie rozstrzyga prosta Coulomba, a osiadania zależą od modułów M<sub>0</sub> i E<sub>0</sub></h2>
+    </div>
+
+    <div class="split-narrative">
+      <div>
+        <p class="prose">
+          Zniszczenie podłoża pod fundamentem następuje wskutek ścięcia gruntu wzdłuż powierzchni poślizgu. Zależność między naprężeniem normalnym efektywnym <em>σ'</em> a graniczną wytrzymałością na ścinanie <em>τ<sub>f</sub></em> opisuje <strong>prosta Coulomba</strong>: <em>τ<sub>f</sub> = σ' · tan(ϕ') + c'</em>. Kąt nachylenia tej prostej to <strong>efektywny kąt tarcia wewnętrznego ϕ'</strong>, a jej przecięcie z osią pionową stanowi <strong>efektywna spójność c'</strong>.
+        </p>
+        <p class="prose">
+          Rozróżnienie krzywych na wykresie jest jednoznaczne: w gruntach piaszczystych i żwirowych prosta przechodzi przez początek układu współrzędnych (<em>c' = 0</em>), a kąty tarcia wewnętrznego są wysokie — sięgają nawet 40° i więcej. W gruntach spoistych (glinach, pyłach, iłach) drobne ziarna generują mniejsze tarcie (<em>ϕ' &lt; 30°</em>), lecz obecność kohezji przesuwa prostą w górę o wartość <em>c' &gt; 0</em>. W szybkich obciążeniach gruntów spoistych bez możliwości odpływu wody stosuje się ponadto wytrzymałość bez odpływu <em>c<sub>u</sub></em> (przy <em>ϕ ≈ 0</em>).
+        </p>
+        <p class="prose">
+          Równolegle do wytrzymałości projektant kontroluje odkształcalność podłoża (osiadania) za pomocą prawa Hooke'a i modułów: <strong>edometrycznego modułu ściśliwości pierwotnej M<sub>0</sub></strong> (oraz wtórnej <strong>M</strong>), <strong>modułu odkształcenia pierwotnego E<sub>0</sub></strong> oraz <strong>współczynnika Poissona ν</strong>.
+        </p>
+      </div>
+
+      <!-- INTERAKTYWNY WYKRES PROSTEJ COULOMBA -->
+      <div class="panel">
+        <span class="coord-label">Symulator prostej Coulomba · τ<sub>f</sub> = σ' · tan(ϕ') + c'</span>
+
+        <div class="btn-row" style="margin: var(--space-md) 0;">
+          <button type="button" class="btn" onclick="applyCoulombPreset(40, 0, 'gravel')">Żwir (ϕ'=40°, c'=0)</button>
+          <button type="button" class="btn btn-active" onclick="applyCoulombPreset(33, 0, 'sand')">Piasek (ϕ'=33°, c'=0)</button>
+          <button type="button" class="btn" onclick="applyCoulombPreset(21, 18, 'loam')">Glina (ϕ'=21°, c'=18 kPa)</button>
+          <button type="button" class="btn" onclick="applyCoulombPreset(14, 34, 'clay')">Ił (ϕ'=14°, c'=34 kPa)</button>
+        </div>
+
+        <div class="observation-well">
+          <svg id="coulomb-svg" class="diagram-svg" viewBox="0 0 460 270" role="img" aria-label="Wykres prostej Coulomba porównujący grunt niespoisty i spoisty">
+            <rect x="0" y="0" width="460" height="270" class="svg-bg" />
+            <!-- Siatka -->
+            <line x1="55" y1="225" x2="435" y2="225" class="svg-axis" />
+            <line x1="55" y1="25" x2="55" y2="225" class="svg-axis" />
+            <line x1="55" y1="175" x2="435" y2="175" class="svg-grid" />
+            <line x1="55" y1="125" x2="435" y2="125" class="svg-grid" />
+            <line x1="55" y1="75" x2="435" y2="75" class="svg-grid" />
+            <line x1="175" y1="25" x2="175" y2="225" class="svg-grid" />
+            <line x1="295" y1="25" x2="295" y2="225" class="svg-grid" />
+            <line x1="415" y1="25" x2="415" y2="225" class="svg-grid" />
+
+            <!-- Etykiety osi -->
+            <text x="48" y="229" text-anchor="end" class="svg-text-muted">0</text>
+            <text x="48" y="179" text-anchor="end" class="svg-text-muted">60</text>
+            <text x="48" y="129" text-anchor="end" class="svg-text-muted">120</text>
+            <text x="48" y="79" text-anchor="end" class="svg-text-muted">180</text>
+            <text x="175" y="242" text-anchor="middle" class="svg-text-muted">100</text>
+            <text x="295" y="242" text-anchor="middle" class="svg-text-muted">200</text>
+            <text x="415" y="242" text-anchor="middle" class="svg-text-muted">300</text>
+            <text x="245" y="260" text-anchor="middle" class="svg-text-muted">Naprężenie normalne efektywne σ' [kPa]</text>
+            <text x="14" y="130" transform="rotate(-90 14 130)" text-anchor="middle" class="svg-text-muted">Wytrzymałość τ_f [kPa]</text>
+
+            <!-- Linia referencyjna gruntu przeciwnego -->
+            <line id="coulomb-ref-line" x1="55" y1="205" x2="415" y2="118" class="svg-line-context" />
+            <text id="coulomb-ref-lbl" x="315" y="106" class="svg-text-muted">Wzorzec: glina</text>
+
+            <!-- Aktywna prosta Coulomba -->
+            <line id="coulomb-main-line" x1="55" y1="225" x2="415" y2="62" class="svg-line-brass" />
+            <!-- Zaznaczenie c' na osi -->
+            <circle id="coulomb-c-dot" cx="55" cy="225" r="4.5" class="svg-dot-sky" />
+            <!-- Zaznaczenie punktu roboczego (sigma', tau_f) -->
+            <line id="coulomb-proj-v" x1="235" y1="225" x2="235" y2="144" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <line id="coulomb-proj-h" x1="55" y1="144" x2="235" y2="144" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle id="coulomb-pt-dot" cx="235" cy="144" r="5.5" class="svg-dot-brass" />
+            <text id="coulomb-pt-lbl" x="244" y="136" class="svg-text-brass">τ_f = 97,4 kPa</text>
+          </svg>
+        </div>
+
+        <div class="controls-stack" style="margin-top: var(--space-md);">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-phi">Kąt tarcia wewnętrznego ϕ' [°]</label>
+              <span class="control-hint">Niespoiste ≤ 45° · Spoiste &lt; 30°</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-phi" min="5" max="45" step="1" value="33" oninput="onPhiSlider(this.value)">
+              <input type="number" id="input-phi" min="5" max="45" step="1" value="33" oninput="onPhiInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-coh">Spójność efektywna c' [kPa]</label>
+              <span class="control-hint">0 kPa dla piasków i żwirów</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-coh" min="0" max="60" step="1" value="0" oninput="onCohSlider(this.value)">
+              <input type="number" id="input-coh" min="0" max="60" step="1" value="0" oninput="onCohInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-sigma">Naprężenie normalne σ' [kPa]</label>
+              <span class="control-hint">Punkt odczytu na prostej</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-sigma" min="0" max="300" step="10" value="150" oninput="onSigmaSlider(this.value)">
+              <input type="number" id="input-sigma" min="0" max="300" step="10" value="150" oninput="onSigmaInput(this.value)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROZDZIAŁ 4 -->
+  <section class="chapter" id="rozdzial-4">
+    <div class="chapter-header">
+      <p class="coord-label">Rozdział 04 · Rozpoznanie podłoża</p>
+      <h2 class="section-title">Metody pośrednie wyznaczają parametry w laboratorium, a metody bezpośrednie mierzą opór w terenie</h2>
+    </div>
+
+    <p class="prose">
+      Dobór metody badania zależy od etapu projektowania oraz rodzaju fundamentu. <strong>Metody pośrednie</strong> polegają na pobraniu próbki z podłoża, wyznaczeniu jej parametrów fizycznych, wytrzymałościowych i odkształceniowych w laboratorium, a następnie wprowadzeniu tych wartości do wzorów analitycznych. <strong>Metody bezpośrednie</strong> pomijają etap obliczeń na bazie parametrów laboratoryjnych — wykorzystują bezpośrednio wyniki sondowań terenowych lub próbnych obciążeń za pomocą współczynników korelacyjnych.
+    </p>
+
+    <div class="panel-low">
+      <div class="btn-row" role="group" aria-label="Filtrowanie metod badania gruntu">
+        <button type="button" class="btn btn-active" id="flt-all" onclick="filterMethods('all')">Wszystkie metody</button>
+        <button type="button" class="btn" id="flt-macro" onclick="filterMethods('macro')">Makroskopowe</button>
+        <button type="button" class="btn" id="flt-lab" onclick="filterMethods('lab')">Laboratoryjne (pośrednie)</button>
+        <button type="button" class="btn" id="flt-insitu" onclick="filterMethods('insitu')">Terenowe in situ (bezpośrednie)</button>
+      </div>
+
+      <div class="card-grid" id="methods-grid" style="margin-top: var(--space-md);"></div>
+    </div>
+  </section>
+
+  <!-- ROZDZIAŁ 5 -->
+  <section class="chapter" id="rozdzial-5">
+    <div class="chapter-header">
+      <p class="coord-label">Rozdział 05 · Woda gruntowa i przemarzanie</p>
+      <h2 class="section-title">Zwierciadło wody redukuje ciężar do γ', a grunty spoiste wymagają posadowienia poniżej strefy przemarzania h<sub>z</sub></h2>
+    </div>
+
+    <p class="prose">
+      Obecność wody w podłożu działa dwojako. Po pierwsze, poniżej zwierciadła wody gruntowej na szkielet gruntowy działa siła wyporu Archimedesa: zamiast całkowitego ciężaru objętościowego <em>γ</em> do obliczeń naprężeń efektywnych przyjmuje się ciężar z wyporem <em>γ' = γ<sub>sr</sub> − γ<sub>w</sub></em> (gdzie <em>γ<sub>w</sub> ≈ 10 kN/m³</em>). Efektywne naprężenie pionowe wynosi wtedy <em>σ'<sub>z</sub> = σ<sub>z</sub> − u</em>.
+    </p>
+    <p class="prose">
+      Po drugie, woda zatrzymywana w porach drobnoziarnistych gruntów spoistych (glin, pyłów, iłów) podczas zimy zamarza i zwiększa swoją objętość, wywołując wysadziny mrozowe. Czyste piaski i żwiry odprowadzają wodę grawitacyjnie w głąb i nie ulegają przemarzaniu w ten sposób. Aby zabezpieczyć konstrukcję, podstawę fundamentu bezpośredniego w gruntach wysadzinowych należy umieścić poniżej normowej głębokości przemarzania gruntu <strong>h<sub>z</sub></strong>, która w Polsce zależy od czterech stref klimatycznych (od 0,80 m na zachodzie do 1,40 m na Suwalszczyźnie).
+    </p>
+
+    <!-- INTERAKTYWNA SYMULACJA PROFILU GEOTECHNICZNEGO I PRZEMARZANIA -->
+    <div class="panel lab-wrapper">
+      <div class="chapter-header">
+        <p class="coord-label">Laboratorium 03 · Profil geotechniczny, wypór wody i strefy przemarzania w Polsce</p>
+        <h3 class="subhead">Rozkład naprężeń σ<sub>z</sub>, u, σ'<sub>z</sub> oraz kontrola głębokości posadowienia D względem h<sub>z</sub></h3>
+      </div>
+
+      <div class="lab-grid" style="margin-top: var(--space-lg);">
+        <div class="controls-stack">
+          <div class="control-group">
+            <label class="control-label" for="select-frost-zone">Strefa przemarzania gruntu w Polsce (h<sub>z</sub>)</label>
+            <select id="select-frost-zone" onchange="onFrostZoneChange(this.value)">
+              <option value="0.80">Zachód — Szczecin, Poznań, Zielona Góra, Wrocław (h_z = 0,80 m)</option>
+              <option value="1.00" selected>Centrum i Pomorze — Warszawa, Gdańsk, Łódź (h_z = 1,00 m)</option>
+              <option value="1.20">Południe oraz Warmia i Mazury — Kraków, Katowice, Kielce, Olsztyn (h_z = 1,20 m)</option>
+              <option value="1.40">Suwalszczyzna — biegun zimna (h_z = 1,40 m)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-zwg-depth">Poziom zwierciadła wody gruntowej ZWG [m p.p.t.]</label>
+              <span class="control-hint">Zakres 0,0 – 6,0 m</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-zwg-depth" min="0.0" max="6.0" step="0.1" value="2.0" oninput="onZwgDepthSlider(this.value)">
+              <input type="number" id="input-zwg-depth" min="0.0" max="6.0" step="0.1" value="2.0" oninput="onZwgDepthInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-found-depth">Głębokość posadowienia fundamentu D [m p.p.t.]</label>
+              <span class="control-hint">Warstwa 1: 0–2,5 m Sa · Warstwa 2: 2,5–6,0 m Cl/Si</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-found-depth" min="0.5" max="3.5" step="0.1" value="1.2" oninput="onFoundDepthSlider(this.value)">
+              <input type="number" id="input-found-depth" min="0.5" max="3.5" step="0.1" value="1.2" oninput="onFoundDepthInput(this.value)">
+            </div>
+          </div>
+
+          <div id="frost-check-box" class="callout callout-mint" aria-live="polite">
+            <span class="mono-label">Kontrola posadowienia i naprężeń</span>
+            <strong id="frost-check-title">Warunek głębokości przemarzania spełniony</strong>
+            <span id="frost-check-desc" style="font-size:0.93rem; color:var(--on-surface-variant);"></span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="metric-tile">
+              <span class="mono-label">σ<sub>z</sub> na gł. D</span>
+              <span class="metric-value" id="out-sig-tot">22,2 <span class="metric-unit">kPa</span></span>
+              <span class="metric-sub">Naprężenie całkowite</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono-label">Ciśnienie u na D</span>
+              <span class="metric-value" id="out-pore-u">0,0 <span class="metric-unit">kPa</span></span>
+              <span class="metric-sub">Wypór wody porowej</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono-label">σ'<sub>z</sub> na gł. D</span>
+              <span class="metric-value" id="out-sig-eff">22,2 <span class="metric-unit">kPa</span></span>
+              <span class="metric-sub">Naprężenie efektywne</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <svg id="profile-svg" class="diagram-svg" viewBox="0 0 560 320" role="img" aria-label="Przekrój geotechniczny i wykres naprężeń pionowych w funkcji głębokości">
+            <rect x="0" y="0" width="560" height="320" class="svg-bg" />
+            <!-- Nagłówki paneli -->
+            <text x="16" y="20" class="svg-text-muted">PRZEKRÓJ PODŁOŻA (0–6 m)</text>
+            <text x="275" y="20" class="svg-text-muted">ROZKŁAD NAPRĘŻEŃ σ_z, u, σ'_z [kPa]</text>
+
+            <!-- Warstwy geotechniczne (y od 35 do 295 => 260 px dla 6 m => 43.33 px/m) -->
+            <rect x="16" y="35" width="225" height="108.3" class="svg-solid" />
+            <rect x="16" y="143.3" width="225" height="151.7" class="svg-clay" />
+            <text x="24" y="54" class="svg-text-brass">I · Piasek średni (Sa)</text>
+            <text x="24" y="69" class="svg-text-muted">γ=18,5 · γ_sr=20,0 kN/m³</text>
+            <text x="24" y="164" class="svg-text-coral">II · Glina piaszczysta</text>
+            <text x="24" y="179" class="svg-text-muted">γ=20,5 · γ_sr=21,5 kN/m³</text>
+
+            <!-- Fundament -->
+            <rect id="prof-footing" x="96" y="35" width="66" height="52" class="svg-footing" />
+            <text id="prof-footing-lbl" x="129" y="58" text-anchor="middle" class="svg-text">D=1,2m</text>
+
+            <!-- Linia przemarzania hz -->
+            <line id="prof-hz-line" x1="16" y1="78.3" x2="241" y2="78.3" stroke="var(--data-3)" stroke-width="1.6" stroke-dasharray="5 3" />
+            <text id="prof-hz-lbl" x="237" y="74" text-anchor="end" class="svg-text-mint">h_z = 1,00 m</text>
+
+            <!-- Zwierciadło wody gruntowej ZWG -->
+            <line id="prof-zwg-line" x1="16" y1="121.7" x2="540" y2="121.7" stroke="var(--tertiary)" stroke-width="1.8" stroke-dasharray="6 3" />
+            <text id="prof-zwg-lbl" x="237" y="117" text-anchor="end" class="svg-text-sky">ZWG 2,0 m</text>
+
+            <!-- Układ wykresu naprężeń (x od 275 do 535 => 260 px dla 0..140 kPa) -->
+            <line x1="275" y1="35" x2="535" y2="35" class="svg-axis" />
+            <line x1="275" y1="35" x2="275" y2="295" class="svg-axis" />
+            <line x1="349" y1="35" x2="349" y2="295" class="svg-grid" />
+            <line x1="423" y1="35" x2="423" y2="295" class="svg-grid" />
+            <line x1="497" y1="35" x2="497" y2="295" class="svg-grid" />
+
+            <text x="275" y="310" text-anchor="middle" class="svg-text-muted">0</text>
+            <text x="349" y="310" text-anchor="middle" class="svg-text-muted">40</text>
+            <text x="423" y="310" text-anchor="middle" class="svg-text-muted">80</text>
+            <text x="497" y="310" text-anchor="middle" class="svg-text-muted">120 kPa</text>
+
+            <!-- Polilinie wykresów -->
+            <polyline id="line-sig-tot" points="" class="svg-line-coral" />
+            <polyline id="line-pore-u" points="" class="svg-line-sky" />
+            <polyline id="line-sig-eff" points="" class="svg-line-brass" />
+
+            <!-- Legenda wykresu -->
+            <line x1="395" y1="48" x2="413" y2="48" class="svg-line-brass" />
+            <text x="418" y="52" class="svg-text-brass">σ'_z (efekt.)</text>
+            <line x1="395" y1="64" x2="413" y2="64" class="svg-line-coral" />
+            <text x="418" y="68" class="svg-text-coral">σ_z (całk.)</text>
+            <line x1="395" y1="80" x2="413" y2="80" class="svg-line-sky" />
+            <text x="418" y="84" class="svg-text-sky">u (woda)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROZDZIAŁ 6 -->
+  <section class="chapter" id="rozdzial-6">
+    <div class="chapter-header">
+      <p class="coord-label">Rozdział 06 · Przejście od badań do projektowania</p>
+      <h2 class="section-title">Wartości charakterystyczne i podejścia obliczeniowe Eurokodu 7</h2>
+    </div>
+
+    <p class="prose">
+      Parametry wyznaczone w badaniach laboratoryjnych lub polowych są <strong>wartościami charakterystycznymi</strong> (indeks <em>k</em>: <em>X<sub>k</sub>, F<sub>k</sub></em>) — nie zawierają jeszcze marginesu bezpieczeństwa. Aby zweryfikować stan graniczny nośności (SGN), porównuje się obliczeniowy efekt oddziaływań <em>E<sub>d</sub></em> z obliczeniowym oporem podłoża <em>R<sub>d</sub></em>, wymagając spełnienia nierówności <strong>E<sub>d</sub> ≤ R<sub>d</sub></strong>. Wartości obliczeniowe (indeks <em>d</em>) powstają poprzez przemnożenie lub podzielenie przez współczynniki częściowe z trzech grup: <strong>A</strong> (oddziaływania, np. <em>γ<sub>G</sub> = 1,35</em>, <em>γ<sub>Q</sub> = 1,50</em>), <strong>M</strong> (parametry materiałowe gruntu: <em>tan ϕ', c', γ</em>) oraz <strong>R</strong> (opory podłoża i pali).
+    </p>
+
+    <div class="table-scroll">
+      <table aria-label="Porównanie podejść obliczeniowych w Eurokodzie 7">
+        <thead>
+          <tr>
+            <th>Podejście EC7</th>
+            <th>Zestaw współczynników</th>
+            <th>Miejsce przykładania zapasu bezpieczeństwa</th>
+            <th>Zastosowanie</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-sky">DA1</span></td>
+            <td class="num">Komb. 1: A1 + M1 + R1<br>Komb. 2: A2 + M2 + R1</td>
+            <td>Dwie niezależne kombinacje: raz obciążenia (A1), raz parametry gruntu (M2)</td>
+            <td>Sprawdzanie obu kombinacji równolegle (wybrane kraje UE)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-brass">DA2*</span></td>
+            <td class="num">A1 + M1 + R2</td>
+            <td>Współczynniki przykładane do efektów oddziaływań oraz do oporu podłoża (R2)</td>
+            <td>Podejście stosowane w Polsce dla fundamentów bezpośrednich</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-mint">DA3</span></td>
+            <td class="num">(A1 lub A2) + M2 + R3</td>
+            <td>Rozróżnia oddziaływania konstrukcyjne (A1) i geotechniczne (A2) przy osłabieniu gruntu (M2)</td>
+            <td>Stateczność skarp, zboczy i konstrukcji oporowych</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="academic-note">
+      <summary>Uwaga normowa · Obciążenie mimośrodowe i redukcja wymiarów podstawy fundamentu</summary>
+      <p class="prose" style="margin-top:0; font-size:0.95rem;">
+        Gdy oprócz siły pionowej <em>V</em> działa moment zginający <em>M</em> lub siła pozioma <em>H</em>, powstaje mimośród <em>e<sub>B</sub> = M / V</em>. Aby wypadkowa pozostała w rdzeniu przekroju bez odrywania podstawy fundamentu od gruntu, wymagane jest <em>e<sub>B</sub> ≤ B/6</em> (oraz <em>e<sub>L</sub> ≤ L/6</em>). W obliczeniach nośności stosuje się wtedy wymiary zredukowane <em>B' = B − 2e<sub>B</sub></em> oraz <em>L' = L − 2e<sub>L</sub></em>, sprowadzając trapezowy rozkład naprężeń do równoważnego obciążenia osiowego.
+      </p>
+    </details>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <span>Zakres normatywny: Eurokod 7 (PN-EN 1997-1, PN-EN ISO 14688) · Mechanika gruntów i fundamentowanie</span>
+    <button type="button" class="btn" id="btn-reset-state" onclick="handleResetState(this)">Przywróć wartości domyślne laboratoriów</button>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+const DEFAULT_STATE = {
+  ms: 1650,
+  mw: 165,
+  rhos: 2.65,
+  zwgMode: `above`,
+  clfOrigin: `mineral`,
+  clfFraction: `Sa`,
+  clfSub: `si`,
+  clfId: 0.72,
+  wp: 18,
+  wl: 42,
+  wnAtt: 23,
+  phi: 33,
+  coh: 0,
+  sigma: 150,
+  refType: `loam`,
+  methodFilter: `all`,
+  frostZone: `1.00`,
+  zwgDepth: 2.0,
+  foundDepth: 1.2
+};
+
+let appState = Object.assign({}, DEFAULT_STATE);
+
+const METHODS_DATA = [
+  {
+    cat: `macro`,
+    badge: `Makroskopowe`,
+    badgeClass: `badge-brass`,
+    title: `Ocena wizualna, zapach i reakcja na wodę`,
+    params: `Barwa i odcień, obecność części organicznych, zapach rozkładu, spoistość wstępna`,
+    desc: `Podstawowe rozpoznanie terenowe: żwiry i piaski po zwilżeniu rozsypują się (ziarna powyżej 0,2 mm wyczuwalne dotykiem), natomiast pyły i iły dają się ulepić w bryłkę lub wałeczek. Ciemna barwa, widoczne szczątki roślinne i zapach gazu wskazują na grunty organiczne.`
+  },
+  {
+    cat: `lab`,
+    badge: `Laboratoryjne (pośrednie)`,
+    badgeClass: `badge-sky`,
+    title: `Aparat bezpośredniego ścinania (skrzynkowy)`,
+    params: `Efektywny kąt tarcia wewnętrznego ϕ', spójność efektywna c'`,
+    desc: `Prostopadłościenna próbka gruntu umieszczona jest w dwudzielnej ramce (górnej i dolnej), które przesuwają się względem siebie, wymuszając ścięcie w określonej płaszczyźnie poziomej przy zadanym obciążeniu pionowym.`
+  },
+  {
+    cat: `lab`,
+    badge: `Laboratoryjne (pośrednie)`,
+    badgeClass: `badge-sky`,
+    title: `Aparat trójosiowego ściskania`,
+    params: `Parametry ϕ', c' oraz wytrzymałość bez odpływu c_u`,
+    desc: `Walcowa próbka w komorze wypełnionej wodą pod ciśnieniem odwzorowującym naprężenia pierwotne panujące na głębszych poziomach podłoża (np. 10 m). Zniszczenie przez ścięcie zachodzi swobodnie w najsłabszej płaszczyźnie próbki.`
+  },
+  {
+    cat: `lab`,
+    badge: `Laboratoryjne (pośrednie)`,
+    badgeClass: `badge-sky`,
+    title: `Badanie edometryczne`,
+    params: `Edometryczny moduł ściśliwości pierwotnej M_0 i wtórnej M`,
+    desc: `Próbkę umieszcza się w sztywnym pierścieniu uniemożliwiającym odkształcenia boczne (ε_x = ε_y = 0) i poddaje ściskaniu osiowemu. Podczas odciążenia i ponownego obciążenia rejestruje się charakterystyczną pętlę histerezy.`
+  },
+  {
+    cat: `insitu`,
+    badge: `In situ (bezpośrednie)`,
+    badgeClass: `badge-mint`,
+    title: `Sondowanie statyczne CPT / CPTU`,
+    params: `Opór na stożku q_c, tarcie na tulei f_s, ciśnienie porowe u`,
+    desc: `Ciągły pomiar oporów gruntu w trakcie wciskania końcówki stożkowej. Umożliwia bezpośrednie korelowanie oporu podstawy i pobocznicy pala bez pośredniego etapu laboratoryjnego.`
+  },
+  {
+    cat: `insitu`,
+    badge: `In situ (bezpośrednie)`,
+    badgeClass: `badge-mint`,
+    title: `Presjometr Menarda (PMT) i dylatometr (DMT)`,
+    params: `Moduły odkształcalności podłoża in situ, krzywa ciśnienie–odkształcenie`,
+    desc: `W badaniu PMT do otworu wiertniczego wprowadza się elastyczną sondę rozszerzaną ciśnieniem i rejestruje podatność ścian otworu; dylatometr DMT ocenia odkształcalność i stan naprężenia gruntu w warunkach naturalnych.`
+  },
+  {
+    cat: `insitu`,
+    badge: `In situ (bezpośrednie)`,
+    badgeClass: `badge-mint`,
+    title: `Próbne obciążenia statyczne`,
+    params: `Rzeczywista nośność graniczna i krzywa osiadania pala lub obiektu`,
+    desc: `Wykonanie elementu testowego w docelowych warunkach gruntowych i poddanie go stopniowanemu obciążeniu w celu bezpośredniego pomiaru nośności oraz przemieszczeń.`
+  }
+];
+
+function clampNum(val, min, max) {
+  const num = parseFloat(val);
+  if (Number.isNaN(num)) return min;
+  return Math.min(max, Math.max(min, num));
+}
+
+function fmtPl(num, digits) {
+  return num.toFixed(digits).replace(`.`, `,`);
+}
+
+function saveAppState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    window.notebookAppApi.setAppState(appState).catch(function() {});
+  }
+}
+
+/* ============================================================
+   LABORATORIUM 1: OŚRODEK TRÓJFAZOWY I WSKAŹNIKI FIZYCZNE
+   ============================================================ */
+function applyPhasePreset(type) {
+  const btnSand = document.getElementById(`preset-sand`);
+  const btnClay = document.getElementById(`preset-clay`);
+  const btnPeat = document.getElementById(`preset-peat`);
+  [btnSand, btnClay, btnPeat].forEach(function(b) {
+    if (b) b.classList.remove(`btn-active`);
+  });
+
+  if (type === `sand`) {
+    appState.ms = 1650;
+    appState.mw = 165;
+    appState.rhos = 2.65;
+    appState.zwgMode = `above`;
+    if (btnSand) btnSand.classList.add(`btn-active`);
+  } else if (type === `clay`) {
+    appState.ms = 1600;
+    appState.mw = 400;
+    appState.rhos = 2.67;
+    appState.zwgMode = `below`;
+    if (btnClay) btnClay.classList.add(`btn-active`);
+  } else if (type === `peat`) {
+    appState.ms = 180;
+    appState.mw = 880;
+    appState.rhos = 1.55;
+    appState.zwgMode = `below`;
+    if (btnPeat) btnPeat.classList.add(`btn-active`);
+  }
+  syncPhaseControlsFromState();
+  updatePhaseCalculator();
+  saveAppState();
+}
+
+function syncPhaseControlsFromState() {
+  const sMs = document.getElementById(`slider-ms`);
+  const iMs = document.getElementById(`input-ms`);
+  const sMw = document.getElementById(`slider-mw`);
+  const iMw = document.getElementById(`input-mw`);
+  const sRhos = document.getElementById(`slider-rhos`);
+  const iRhos = document.getElementById(`input-rhos`);
+  const selZwg = document.getElementById(`select-zwg-mode`);
+  if (sMs) sMs.value = appState.ms;
+  if (iMs) iMs.value = appState.ms;
+  if (sMw) sMw.value = appState.mw;
+  if (iMw) iMw.value = appState.mw;
+  if (sRhos) sRhos.value = appState.rhos;
+  if (iRhos) iRhos.value = appState.rhos;
+  if (selZwg) selZwg.value = appState.zwgMode;
+}
+
+function onMsSlider(val) {
+  appState.ms = clampNum(val, 100, 2000);
+  const el = document.getElementById(`input-ms`);
+  if (el) el.value = appState.ms;
+  updatePhaseCalculator();
+  saveAppState();
+}
+function onMsInput(val) {
+  appState.ms = clampNum(val, 100, 2000);
+  const el = document.getElementById(`slider-ms`);
+  if (el) el.value = appState.ms;
+  updatePhaseCalculator();
+  saveAppState();
+}
+function onMwSlider(val) {
+  appState.mw = clampNum(val, 0, 950);
+  if (appState.zwgMode === `below`) {
+    appState.zwgMode = `above`;
+    const selZwg = document.getElementById(`select-zwg-mode`);
+    if (selZwg) selZwg.value = `above`;
+  }
+  const el = document.getElementById(`input-mw`);
+  if (el) el.value = appState.mw;
+  updatePhaseCalculator();
+  saveAppState();
+}
+function onMwInput(val) {
+  appState.mw = clampNum(val, 0, 950);
+  if (appState.zwgMode === `below`) {
+    appState.zwgMode = `above`;
+    const selZwg = document.getElementById(`select-zwg-mode`);
+    if (selZwg) selZwg.value = `above`;
+  }
+  const el = document.getElementById(`slider-mw`);
+  if (el) el.value = appState.mw;
+  updatePhaseCalculator();
+  saveAppState();
+}
+function onRhosSlider(val) {
+  appState.rhos = clampNum(val, 1.40, 2.80);
+  const el = document.getElementById(`input-rhos`);
+  if (el) el.value = appState.rhos;
+  updatePhaseCalculator();
+  saveAppState();
+}
+function onRhosInput(val) {
+  appState.rhos = clampNum(val, 1.40, 2.80);
+  const el = document.getElementById(`slider-rhos`);
+  if (el) el.value = appState.rhos;
+  updatePhaseCalculator();
+  saveAppState();
+}
+function onZwgModeChange(val) {
+  appState.zwgMode = val === `below` ? `below` : `above`;
+  if (appState.zwgMode === `below`) {
+    const vp = Math.max(0, 1000 - appState.ms / appState.rhos);
+    appState.mw = Math.round(clampNum(vp, 0, 950));
+    const sMw = document.getElementById(`slider-mw`);
+    const iMw = document.getElementById(`input-mw`);
+    if (sMw) sMw.value = appState.mw;
+    if (iMw) iMw.value = appState.mw;
+  }
+  updatePhaseCalculator();
+  saveAppState();
+}
+
+function updatePhaseCalculator() {
+  const V = 1000;
+  const ms = appState.ms;
+  const rhos = appState.rhos;
+  const vs = ms / rhos;
+  const vp = Math.max(0, V - vs);
+
+  const mw = appState.mw;
+  const vw = appState.zwgMode === `below` ? vp : mw;
+  const overflow = appState.zwgMode === `above` && mw > vp;
+  const effectiveVw = Math.min(vw, vp);
+  const va = Math.max(0, vp - effectiveVw);
+
+  const wn = (effectiveVw / ms) * 100;
+  const n = (vp / V) * 100;
+  const e = vs > 0 ? vp / vs : 0;
+  const sr = vp > 0 ? Math.min(1, effectiveVw / vp) : 1;
+  const rho = (ms + effectiveVw) / V;
+  const gamma = rho * 9.81;
+  const gammaSat = ((ms + vp) / V) * 9.81;
+  const gammaEff = Math.max(0, gammaSat - 9.81);
+
+  const outWn = document.getElementById(`out-wn`);
+  const outWnNote = document.getElementById(`out-wn-note`);
+  const outN = document.getElementById(`out-n`);
+  const outE = document.getElementById(`out-e`);
+  const outSr = document.getElementById(`out-sr`);
+  const outSrNote = document.getElementById(`out-sr-note`);
+  const outGamma = document.getElementById(`out-gamma`);
+  const outGammaEff = document.getElementById(`out-gamma-eff`);
+
+  if (outWn) outWn.innerHTML = `${fmtPl(wn, 1)} <span class="metric-unit">%</span>`;
+  if (outWnNote) {
+    if (wn > 100) outWnNote.textContent = `Bardzo wysoka (typowa dla gruntów organicznych)`;
+    else if (wn > 50) outWnNote.textContent = `Powyżej zakresu typowych gruntów mineralnych`;
+    else outWnNote.textContent = `Typowy przedział mineralny (5–50%)`;
+  }
+  if (outN) outN.innerHTML = `${fmtPl(n, 1)} <span class="metric-unit">%</span>`;
+  if (outE) outE.textContent = `e = ${fmtPl(e, 2)} [–] · Vp = ${Math.round(vp)} cm³`;
+  if (outSr) outSr.innerHTML = `${fmtPl(sr, 2)} <span class="metric-unit">–</span>`;
+  if (outSrNote) {
+    if (sr >= 0.98) outSrNote.textContent = `Pełne nasycenie wodą`;
+    else if (sr >= 0.6) outSrNote.textContent = `Grunt mokry / bardzo wilgotny`;
+    else if (sr >= 0.2) outSrNote.textContent = `Grunt mało wilgotny / wilgotny`;
+    else outSrNote.textContent = `Grunt niemal suchy`;
+  }
+
+  if (outGamma && outGammaEff) {
+    if (appState.zwgMode === `below`) {
+      outGamma.innerHTML = `${fmtPl(gammaEff, 1)} <span class="metric-unit">kN/m³ (γ')</span>`;
+      outGammaEff.textContent = `γ_sr = ${fmtPl(gammaSat, 1)} kN/m³ · wypór −9,81`;
+    } else {
+      outGamma.innerHTML = `${fmtPl(gamma, 1)} <span class="metric-unit">kN/m³ (γ)</span>`;
+      outGammaEff.textContent = `ρ = ${fmtPl(rho, 2)} g/cm³ · powyżej ZWG`;
+    }
+  }
+
+  const valBox = document.getElementById(`phase-validation-msg`);
+  const valTxt = document.getElementById(`phase-validation-text`);
+  if (valBox && valTxt) {
+    valBox.className = `callout`;
+    if (vs > V) {
+      valBox.classList.add(`callout-error`);
+      valTxt.textContent = `Masa szkieletu m_s = ${ms} g przy gęstości ρ_s = ${fmtPl(rhos, 2)} przekracza objętość 1000 cm³ — zmniejsz m_s lub zwiększ ρ_s.`;
+    } else if (overflow) {
+      valBox.classList.add(`callout-coral`);
+      valTxt.textContent = `Woda (${mw} g = ${mw} cm³) przekracza dostępną objętość porów (${Math.round(vp)} cm³). Do obliczeń przyjęto pełne wypełnienie porów (${Math.round(vp)} cm³).`;
+    } else if (appState.zwgMode === `below`) {
+      valBox.classList.add(`callout-brass`);
+      valTxt.textContent = `Próbka poniżej zwierciadła wody: pory w 100% wypełnione wodą (V_w = V_p = ${Math.round(vp)} cm³). Obowiązuje ciężar efektywny γ' = γ_sr − γ_w.`;
+    } else {
+      valBox.classList.add(`callout-mint`);
+      valTxt.textContent = `Układ fizycznie spójny: faza stała ${Math.round(vs)} cm³, woda ${Math.round(effectiveVw)} cm³, powietrze ${Math.round(va)} cm³.`;
+    }
+  }
+
+  const maxW = 488;
+  const xStart = 16;
+  const clampedVs = Math.min(V, vs);
+  const clampedVw = Math.min(V - clampedVs, effectiveVw);
+  const clampedVa = Math.max(0, V - clampedVs - clampedVw);
+
+  const wVs = (clampedVs / V) * maxW;
+  const wVw = (clampedVw / V) * maxW;
+  const wVa = (clampedVa / V) * maxW;
+
+  const rVs = document.getElementById(`bar-vs`);
+  const rVw = document.getElementById(`bar-vw`);
+  const rVa = document.getElementById(`bar-va`);
+  const lVs = document.getElementById(`lbl-vs`);
+  const lVw = document.getElementById(`lbl-vw`);
+  const lVa = document.getElementById(`lbl-va`);
+
+  if (rVs) { rVs.setAttribute(`x`, xStart); rVs.setAttribute(`width`, wVs.toFixed(1)); }
+  if (rVw) { rVw.setAttribute(`x`, (xStart + wVs).toFixed(1)); rVw.setAttribute(`width`, wVw.toFixed(1)); }
+  if (rVa) { rVa.setAttribute(`x`, (xStart + wVs + wVw).toFixed(1)); rVa.setAttribute(`width`, wVa.toFixed(1)); }
+
+  if (lVs) { lVs.setAttribute(`x`, (xStart + 6).toFixed(1)); lVs.textContent = wVs > 55 ? `Vs ${Math.round(clampedVs)}` : ``; }
+  if (lVw) { lVw.setAttribute(`x`, (xStart + wVs + 6).toFixed(1)); lVw.textContent = wVw > 50 ? `Vw ${Math.round(clampedVw)}` : ``; }
+  if (lVa) { lVa.setAttribute(`x`, (xStart + wVs + wVw + 6).toFixed(1)); lVa.textContent = wVa > 50 ? `Va ${Math.round(clampedVa)}` : ``; }
+
+  const mTot = ms + effectiveVw;
+  const mScale = Math.max(2200, mTot);
+  const wMs = (ms / mScale) * maxW;
+  const wMw = (effectiveVw / mScale) * maxW;
+  const rMs = document.getElementById(`bar-ms`);
+  const rMw = document.getElementById(`bar-mw`);
+  const lMs = document.getElementById(`lbl-ms`);
+  const lMw = document.getElementById(`lbl-mw`);
+  const lSum = document.getElementById(`lbl-summary-svg`);
+
+  if (rMs) { rMs.setAttribute(`x`, xStart); rMs.setAttribute(`width`, wMs.toFixed(1)); }
+  if (rMw) { rMw.setAttribute(`x`, (xStart + wMs).toFixed(1)); rMw.setAttribute(`width`, wMw.toFixed(1)); }
+  if (lMs) { lMs.setAttribute(`x`, (xStart + 6).toFixed(1)); lMs.textContent = wMs > 80 ? `ms = ${ms} g` : `${ms} g`; }
+  if (lMw) { lMw.setAttribute(`x`, (xStart + wMs + 6).toFixed(1)); lMw.textContent = wMw > 55 ? `mw = ${Math.round(effectiveVw)} g` : ``; }
+  if (lSum) lSum.textContent = `Masa całkowita m = ${Math.round(mTot)} g · Objętość porów Vp = ${Math.round(vp)} cm³`;
+}
+
+/* ============================================================
+   LABORATORIUM 2: KLASYFIKATOR EC7 + KALKULATOR ATTERBERGA
+   ============================================================ */
+function onClfIdSlider(val) {
+  appState.clfId = clampNum(val, 0.10, 0.98);
+  const el = document.getElementById(`clf-id`);
+  if (el) el.value = appState.clfId;
+  updateClassifier();
+  saveAppState();
+}
+function onClfIdInput(val) {
+  appState.clfId = clampNum(val, 0.10, 0.98);
+  const el = document.getElementById(`slider-clf-id`);
+  if (el) el.value = appState.clfId;
+  updateClassifier();
+  saveAppState();
+}
+function onWpSlider(val) {
+  appState.wp = clampNum(val, 8, 45);
+  const el = document.getElementById(`input-wp`);
+  if (el) el.value = appState.wp;
+  updateAtterberg();
+  updateClassifier();
+  saveAppState();
+}
+function onWpInput(val) {
+  appState.wp = clampNum(val, 8, 45);
+  const el = document.getElementById(`slider-wp`);
+  if (el) el.value = appState.wp;
+  updateAtterberg();
+  updateClassifier();
+  saveAppState();
+}
+function onWlSlider(val) {
+  appState.wl = clampNum(val, 15, 90);
+  const el = document.getElementById(`input-wl`);
+  if (el) el.value = appState.wl;
+  updateAtterberg();
+  updateClassifier();
+  saveAppState();
+}
+function onWlInput(val) {
+  appState.wl = clampNum(val, 15, 90);
+  const el = document.getElementById(`slider-wl`);
+  if (el) el.value = appState.wl;
+  updateAtterberg();
+  updateClassifier();
+  saveAppState();
+}
+function onWnAttSlider(val) {
+  appState.wnAtt = clampNum(val, 5, 95);
+  const el = document.getElementById(`input-wn-att`);
+  if (el) el.value = appState.wnAtt;
+  updateAtterberg();
+  updateClassifier();
+  saveAppState();
+}
+function onWnAttInput(val) {
+  appState.wnAtt = clampNum(val, 5, 95);
+  const el = document.getElementById(`slider-wn-att`);
+  if (el) el.value = appState.wnAtt;
+  updateAtterberg();
+  updateClassifier();
+  saveAppState();
+}
+
+function getAtterbergState() {
+  const wp = appState.wp;
+  const invalidOrder = appState.wl <= wp;
+  const wl = invalidOrder ? wp + 1 : appState.wl;
+  const wn = appState.wnAtt;
+  const ip = wl - wp;
+  const il = (wn - wp) / ip;
+  const ic = 1 - il;
+  let stateName = `zwarty`;
+  if (il > 1.0) stateName = `płynny`;
+  else if (il > 0.50) stateName = `miękkoplastyczny`;
+  else if (il > 0.25) stateName = `plastyczny`;
+  else if (il > 0) stateName = `twardoplastyczny`;
+  return { wp, wl, wn, ip, il, ic, stateName, invalidOrder };
+}
+
+function updateAtterberg() {
+  const st = getAtterbergState();
+
+  const outIp = document.getElementById(`out-ip`);
+  const outIpNote = document.getElementById(`out-ip-note`);
+  const outIl = document.getElementById(`out-il`);
+  const outIlNote = document.getElementById(`out-il-note`);
+  const outIc = document.getElementById(`out-ic`);
+
+  if (outIp) outIp.innerHTML = st.invalidOrder ? `— <span class="metric-unit">%</span>` : `${fmtPl(st.ip, 1)} <span class="metric-unit">%</span>`;
+  if (outIpNote) {
+    if (st.invalidOrder) outIpNote.textContent = `Błąd danych: w_L musi być większe niż w_p`;
+    else if (st.ip > 30) outIpNote.textContent = `Bardzo duża spoistość (typowe iły)`;
+    else if (st.ip > 15) outIpNote.textContent = `Średnia do dużej spoistości`;
+    else outIpNote.textContent = `Mała spoistość (grunty pylaste)`;
+  }
+  if (outIl) outIl.innerHTML = st.invalidOrder ? `— <span class="metric-unit">–</span>` : `${fmtPl(st.il, 2)} <span class="metric-unit">–</span>`;
+  if (outIlNote) {
+    if (st.invalidOrder) {
+      outIlNote.textContent = `Zwiększ granicę płynności w_L powyżej w_p`;
+    } else {
+      outIlNote.textContent = st.il <= 0.25
+        ? `Spełnia I_L ≤ 0,25 (korzystny pod fundament)`
+        : `Przekracza 0,25 — niska nośność pod fundament bezpośredni`;
+    }
+  }
+  if (outIc) outIc.innerHTML = st.invalidOrder ? `— <span class="metric-unit">–</span>` : `${fmtPl(st.ic, 2)} <span class="metric-unit">–</span>`;
+
+  /* Mapowanie IL z przedziału [-0.3, 1.3] na x [20, 480] */
+  const clampedIl = Math.min(1.3, Math.max(-0.3, st.il));
+  const xPos = 20 + ((clampedIl + 0.3) / 1.6) * 460;
+  const line = document.getElementById(`att-marker-line`);
+  const dot = document.getElementById(`att-marker-dot`);
+  const lbl = document.getElementById(`att-marker-lbl`);
+
+  if (line) { line.setAttribute(`x1`, xPos.toFixed(1)); line.setAttribute(`x2`, xPos.toFixed(1)); }
+  if (dot) dot.setAttribute(`cx`, xPos.toFixed(1));
+  if (lbl) {
+    const clampedLblX = Math.min(410, Math.max(90, xPos));
+    lbl.setAttribute(`x`, clampedLblX.toFixed(1));
+    lbl.textContent = `I_L = ${fmtPl(st.il, 2)} (${st.stateName})`;
+  }
+}
+
+function updateClassifier() {
+  const elOrig = document.getElementById(`clf-origin`);
+  const elFrac = document.getElementById(`clf-fraction`);
+  const elSub = document.getElementById(`clf-sub`);
+  if (!elOrig || !elFrac || !elSub) return;
+
+  appState.clfOrigin = elOrig.value;
+  appState.clfFraction = elFrac.value;
+  appState.clfSub = elSub.value;
+
+  const fracGroup = document.getElementById(`clf-fraction-group`);
+  const subGroup = document.getElementById(`clf-sub-group`);
+  const idGroup = document.getElementById(`clf-state-noncohesive-group`);
+
+  const isCohesive = appState.clfFraction === `Si` || appState.clfFraction === `Cl`;
+  const isMineral = appState.clfOrigin === `mineral` || appState.clfOrigin === `controlled_fill`;
+
+  if (fracGroup) fracGroup.style.display = isMineral ? `flex` : `none`;
+  if (subGroup) subGroup.style.display = isMineral ? `flex` : `none`;
+  if (idGroup) idGroup.style.display = (isMineral && !isCohesive) ? `flex` : `none`;
+
+  const box = document.getElementById(`clf-result-box`);
+  const codeBadge = document.getElementById(`clf-code-badge`);
+  const suitBadge = document.getElementById(`clf-suitability-badge`);
+  const titleEl = document.getElementById(`clf-title`);
+  const descEl = document.getElementById(`clf-desc`);
+  if (!box || !codeBadge || !suitBadge || !titleEl || !descEl) return;
+
+  box.className = `callout`;
+  suitBadge.className = `badge`;
+
+  if (appState.clfOrigin === `organic`) {
+    codeBadge.textContent = `Or`;
+    suitBadge.classList.add(`badge-coral`);
+    suitBadge.textContent = `Nieprzydatny pod fundament bezpośredni`;
+    box.classList.add(`callout-coral`);
+    titleEl.textContent = `Grunt organiczny (torf / namuł)`;
+    descEl.textContent = `Wysoka ściśliwość, bardzo mała gęstość szkieletu oraz wilgotność sięgająca setek procent wykluczają bezpieczne posadowienie bezpośrednie. Wymagane posadowienie pośrednie (pale) lub wymiana podłoża.`;
+    saveAppState();
+    return;
+  }
+
+  if (appState.clfOrigin === `uncontrolled_fill`) {
+    codeBadge.textContent = `MG (niekontrolowany)`;
+    suitBadge.classList.add(`badge-coral`);
+    suitBadge.textContent = `Wymaga wymiany lub pali`;
+    box.classList.add(`callout-coral`);
+    titleEl.textContent = `Nasyp niekontrolowany (antropogeniczny)`;
+    descEl.textContent = `Chaotycznie ułożony grunt z przypadkowymi domieszkami nie gwarantuje jednorodnych parametrów wytrzymałościowych ani odkształceniowych. Nie może stanowić bezpośredniego podłoża konstrukcji.`;
+    saveAppState();
+    return;
+  }
+
+  const fracNames = { Gr: `Żwir`, Sa: `Piasek`, Si: `Pył / glina pylasta`, Cl: `Ił` };
+  const subAdj = { '': ``, gr: `żwirowaty`, sa: `piaszczysty`, si: `pylasty`, cl: `ilasty` };
+  const subCode = (appState.clfSub && appState.clfSub.toUpperCase() !== appState.clfFraction) ? appState.clfSub : ``;
+  const symbol = `${subCode}${appState.clfFraction}`;
+  const fullName = `${fracNames[appState.clfFraction]}${subCode ? ` ` + subAdj[subCode] : ``}`;
+
+  const prefix = appState.clfOrigin === `controlled_fill` ? `Nasyp budowlany: ` : ``;
+  codeBadge.textContent = symbol;
+
+  if (!isCohesive) {
+    const id = appState.clfId;
+    let idState = `średnio zagęszczony`;
+    let suitable = false;
+    if (id > 0.85) { idState = `bardzo zagęszczony`; suitable = true; }
+    else if (id > 0.65) { idState = `zagęszczony`; suitable = true; }
+    else if (id <= 0.33) { idState = `luźny`; suitable = false; }
+
+    titleEl.textContent = `${prefix}${fullName} (grunt niespoisty, ${idState})`;
+    if (suitable) {
+      box.classList.add(`callout-mint`);
+      suitBadge.classList.add(`badge-mint`);
+      suitBadge.textContent = `Korzystny pod fundament bezpośredni`;
+      descEl.textContent = `Ziarna powyżej 0,063 mm nie wykazują spójności (c' = 0), lecz przy I_D = ${fmtPl(id, 2)} (> 0,65) wykazują wysoki kąt tarcia wewnętrznego i małe osiadania.`;
+    } else {
+      box.classList.add(`callout-coral`);
+      suitBadge.classList.add(`badge-coral`);
+      suitBadge.textContent = `Wymaga zagęszczenia lub pali`;
+      descEl.textContent = `Stopień zagęszczenia I_D = ${fmtPl(id, 2)} leży poniżej progu 0,65. Piaski luźne wymagają zagęszczenia (walce, zagęszczarki) bądź zastosowania fundamentu palowego.`;
+    }
+  } else {
+    const att = getAtterbergState();
+    titleEl.textContent = `${prefix}${fullName} (grunt spoisty, stan ${att.stateName})`;
+    if (att.il <= 0.25) {
+      box.classList.add(`callout-mint`);
+      suitBadge.classList.add(`badge-mint`);
+      suitBadge.textContent = `Korzystny pod fundament bezpośredni`;
+      descEl.textContent = `Obecność frakcji poniżej 0,063 mm zapewnia spójność efektywną c' > 0, a niski stopień plastyczności I_L = ${fmtPl(att.il, 2)} (≤ 0,25, wg kalkulatora po prawej) daje wysoką nośność podłoża.`;
+    } else {
+      box.classList.add(`callout-coral`);
+      suitBadge.classList.add(`badge-coral`);
+      suitBadge.textContent = `Słabe podłoże — rozważ pale`;
+      descEl.textContent = `Stopień plastyczności z kalkulatora po prawej wynosi I_L = ${fmtPl(att.il, 2)} (> 0,25). W stanach plastycznym, miękkoplastycznym i płynnym posadowienie bezpośrednie jest niewskazane.`;
+    }
+  }
+  saveAppState();
+}
+
+/* ============================================================
+   ROZDZIAŁ 3: SYMULATOR PROSTEJ COULOMBA
+   ============================================================ */
+function applyCoulombPreset(phi, coh, kind) {
+  appState.phi = phi;
+  appState.coh = coh;
+  appState.refType = (kind === `sand` || kind === `gravel`) ? `loam` : `sand`;
+
+  const sPhi = document.getElementById(`slider-phi`);
+  const iPhi = document.getElementById(`input-phi`);
+  const sCoh = document.getElementById(`slider-coh`);
+  const iCoh = document.getElementById(`input-coh`);
+  if (sPhi) sPhi.value = phi;
+  if (iPhi) iPhi.value = phi;
+  if (sCoh) sCoh.value = coh;
+  if (iCoh) iCoh.value = coh;
+
+  updateCoulombChart();
+  saveAppState();
+}
+
+function onPhiSlider(val) {
+  appState.phi = clampNum(val, 5, 45);
+  const el = document.getElementById(`input-phi`);
+  if (el) el.value = appState.phi;
+  updateCoulombChart();
+  saveAppState();
+}
+function onPhiInput(val) {
+  appState.phi = clampNum(val, 5, 45);
+  const el = document.getElementById(`slider-phi`);
+  if (el) el.value = appState.phi;
+  updateCoulombChart();
+  saveAppState();
+}
+function onCohSlider(val) {
+  appState.coh = clampNum(val, 0, 60);
+  const el = document.getElementById(`input-coh`);
+  if (el) el.value = appState.coh;
+  updateCoulombChart();
+  saveAppState();
+}
+function onCohInput(val) {
+  appState.coh = clampNum(val, 0, 60);
+  const el = document.getElementById(`slider-coh`);
+  if (el) el.value = appState.coh;
+  updateCoulombChart();
+  saveAppState();
+}
+function onSigmaSlider(val) {
+  appState.sigma = clampNum(val, 0, 300);
+  const el = document.getElementById(`input-sigma`);
+  if (el) el.value = appState.sigma;
+  updateCoulombChart();
+  saveAppState();
+}
+function onSigmaInput(val) {
+  appState.sigma = clampNum(val, 0, 300);
+  const el = document.getElementById(`slider-sigma`);
+  if (el) el.value = appState.sigma;
+  updateCoulombChart();
+  saveAppState();
+}
+
+function updateCoulombChart() {
+  /* Skala wykresu: sigma' [0..300] -> x [55..415] (1.2 px/kPa)
+     tau_f [0..240] -> y [225..25] (200/240 = 0.8333 px/kPa) */
+  function mapX(s) { return 55 + s * 1.2; }
+  function mapY(t) { return Math.max(20, 225 - t * (200 / 240)); }
+
+  const rad = appState.phi * Math.PI / 180;
+  const tau0 = appState.coh;
+  const tauEnd = 300 * Math.tan(rad) + appState.coh;
+  const tauPt = appState.sigma * Math.tan(rad) + appState.coh;
+
+  const mainLine = document.getElementById(`coulomb-main-line`);
+  const cDot = document.getElementById(`coulomb-c-dot`);
+  const projV = document.getElementById(`coulomb-proj-v`);
+  const projH = document.getElementById(`coulomb-proj-h`);
+  const ptDot = document.getElementById(`coulomb-pt-dot`);
+  const ptLbl = document.getElementById(`coulomb-pt-lbl`);
+  const refLine = document.getElementById(`coulomb-ref-line`);
+  const refLbl = document.getElementById(`coulomb-ref-lbl`);
+
+  if (mainLine) {
+    mainLine.setAttribute(`x1`, mapX(0));
+    mainLine.setAttribute(`y1`, mapY(tau0).toFixed(1));
+    mainLine.setAttribute(`x2`, mapX(300));
+    mainLine.setAttribute(`y2`, mapY(tauEnd).toFixed(1));
+  }
+  if (cDot) {
+    cDot.setAttribute(`cx`, mapX(0));
+    cDot.setAttribute(`cy`, mapY(tau0).toFixed(1));
+  }
+
+  const px = mapX(appState.sigma);
+  const py = mapY(tauPt);
+  if (projV) { projV.setAttribute(`x1`, px.toFixed(1)); projV.setAttribute(`x2`, px.toFixed(1)); projV.setAttribute(`y1`, 225); projV.setAttribute(`y2`, py.toFixed(1)); }
+  if (projH) { projH.setAttribute(`x1`, 55); projH.setAttribute(`x2`, px.toFixed(1)); projH.setAttribute(`y1`, py.toFixed(1)); projH.setAttribute(`y2`, py.toFixed(1)); }
+  if (ptDot) { ptDot.setAttribute(`cx`, px.toFixed(1)); ptDot.setAttribute(`cy`, py.toFixed(1)); }
+  if (ptLbl) {
+    const lblX = px > 300 ? px - 102 : px + 10;
+    const lblY = py < 45 ? py + 18 : py - 10;
+    ptLbl.setAttribute(`x`, lblX.toFixed(1));
+    ptLbl.setAttribute(`y`, lblY.toFixed(1));
+    ptLbl.textContent = `τ_f = ${fmtPl(tauPt, 1)} kPa`;
+  }
+
+  if (refLine && refLbl) {
+    if (appState.coh > 0) {
+      /* Wzorzec niespoisty: piasek phi=35, c=0 */
+      refLine.setAttribute(`x1`, mapX(0));
+      refLine.setAttribute(`y1`, mapY(0).toFixed(1));
+      refLine.setAttribute(`x2`, mapX(300));
+      refLine.setAttribute(`y2`, mapY(300 * Math.tan(35 * Math.PI / 180)).toFixed(1));
+      refLbl.textContent = `Wzorzec niespoisty (c'=0)`;
+      refLbl.setAttribute(`y`, `72`);
+    } else {
+      /* Wzorzec spoisty: glina phi=20, c=22 */
+      refLine.setAttribute(`x1`, mapX(0));
+      refLine.setAttribute(`y1`, mapY(22).toFixed(1));
+      refLine.setAttribute(`x2`, mapX(300));
+      refLine.setAttribute(`y2`, mapY(300 * Math.tan(20 * Math.PI / 180) + 22).toFixed(1));
+      refLbl.textContent = `Wzorzec spoisty (c'>0)`;
+      refLbl.setAttribute(`y`, `140`);
+    }
+  }
+}
+
+/* ============================================================
+   ROZDZIAŁ 4: BADANIA PODŁOŻA
+   ============================================================ */
+function filterMethods(cat) {
+  appState.methodFilter = cat;
+  const ids = { all: `flt-all`, macro: `flt-macro`, lab: `flt-lab`, insitu: `flt-insitu` };
+  Object.keys(ids).forEach(function(k) {
+    const btn = document.getElementById(ids[k]);
+    if (btn) {
+      if (k === cat) btn.classList.add(`btn-active`);
+      else btn.classList.remove(`btn-active`);
+    }
+  });
+  renderMethodsGrid();
+  saveAppState();
+}
+
+function renderMethodsGrid() {
+  const grid = document.getElementById(`methods-grid`);
+  if (!grid) return;
+  const items = METHODS_DATA.filter(function(m) {
+    return appState.methodFilter === `all` || m.cat === appState.methodFilter;
+  });
+  grid.innerHTML = items.map(function(m) {
+    return `
+      <article class="panel">
+        <span class="badge ${m.badgeClass}">${m.badge}</span>
+        <h3 class="subhead" style="margin-top:var(--space-sm);">${m.title}</h3>
+        <p class="mono-label" style="margin-top:var(--space-xs); color:var(--primary); text-transform:none;">${m.params}</p>
+        <p class="prose" style="font-size:0.94rem; margin-top:var(--space-sm); color:var(--on-surface-variant);">${m.desc}</p>
+      </article>
+    `;
+  }).join(``);
+}
+
+/* ============================================================
+   ROZDZIAŁ 5: PROFIL GEOTECHNICZNY, WODA I PRZEMARZANIE
+   ============================================================ */
+function onFrostZoneChange(val) {
+  appState.frostZone = val;
+  updateProfileSimulation();
+  saveAppState();
+}
+function onZwgDepthSlider(val) {
+  appState.zwgDepth = clampNum(val, 0.0, 6.0);
+  const el = document.getElementById(`input-zwg-depth`);
+  if (el) el.value = appState.zwgDepth;
+  updateProfileSimulation();
+  saveAppState();
+}
+function onZwgDepthInput(val) {
+  appState.zwgDepth = clampNum(val, 0.0, 6.0);
+  const el = document.getElementById(`slider-zwg-depth`);
+  if (el) el.value = appState.zwgDepth;
+  updateProfileSimulation();
+  saveAppState();
+}
+function onFoundDepthSlider(val) {
+  appState.foundDepth = clampNum(val, 0.5, 3.5);
+  const el = document.getElementById(`input-found-depth`);
+  if (el) el.value = appState.foundDepth;
+  updateProfileSimulation();
+  saveAppState();
+}
+function onFoundDepthInput(val) {
+  appState.foundDepth = clampNum(val, 0.5, 3.5);
+  const el = document.getElementById(`slider-found-depth`);
+  if (el) el.value = appState.foundDepth;
+  updateProfileSimulation();
+  saveAppState();
+}
+
+function calcStressesAtDepth(z, zwg) {
+  /* Warstwa 1: 0..2.5m (gamma=18.5, gamma_sr=20.0)
+     Warstwa 2: 2.5..6.0m (gamma=20.5, gamma_sr=21.5) */
+  const z1 = Math.min(z, 2.5);
+  const z2 = Math.max(0, z - 2.5);
+
+  const z1Sat = Math.max(0, z1 - Math.min(z1, zwg));
+  const z1Dry = z1 - z1Sat;
+  const z2Sat = Math.max(0, z - Math.max(2.5, zwg));
+  const z2Dry = z2 - z2Sat;
+
+  const sigmaTot = z1Dry * 18.5 + z1Sat * 20.0 + z2Dry * 20.5 + z2Sat * 21.5;
+  const u = Math.max(0, z - zwg) * 9.81;
+  const sigmaEff = sigmaTot - u;
+  return { sigmaTot, u, sigmaEff };
+}
+
+function updateProfileSimulation() {
+  const hz = parseFloat(appState.frostZone) || 1.00;
+  const zwg = appState.zwgDepth;
+  const d = appState.foundDepth;
+
+  const stAtD = calcStressesAtDepth(d, zwg);
+  const outTot = document.getElementById(`out-sig-tot`);
+  const outU = document.getElementById(`out-pore-u`);
+  const outEff = document.getElementById(`out-sig-eff`);
+  if (outTot) outTot.innerHTML = `${fmtPl(stAtD.sigmaTot, 1)} <span class="metric-unit">kPa</span>`;
+  if (outU) outU.innerHTML = `${fmtPl(stAtD.u, 1)} <span class="metric-unit">kPa</span>`;
+  if (outEff) outEff.innerHTML = `${fmtPl(stAtD.sigmaEff, 1)} <span class="metric-unit">kPa</span>`;
+
+  /* Kontrola mrozowa */
+  const frostBox = document.getElementById(`frost-check-box`);
+  const frostTitle = document.getElementById(`frost-check-title`);
+  const frostDesc = document.getElementById(`frost-check-desc`);
+  if (frostBox && frostTitle && frostDesc) {
+    frostBox.className = `callout`;
+    if (d >= hz) {
+      frostBox.classList.add(`callout-mint`);
+      frostTitle.textContent = `Bezpieczne posadowienie poniżej głębokości przemarzania (D = ${fmtPl(d, 1)} m ≥ h_z = ${fmtPl(hz, 2)} m)`;
+      frostDesc.textContent = `Podstawa fundamentu znajduje się poniżej strefy przemarzania. Na głębokości ${fmtPl(d, 1)} m naprężenie efektywne od ciężaru gruntu wynosi σ'_z = ${fmtPl(stAtD.sigmaEff, 1)} kPa.`;
+    } else if (d <= 2.5) {
+      frostBox.classList.add(`callout-brass`);
+      frostTitle.textContent = `D = ${fmtPl(d, 1)} m < h_z = ${fmtPl(hz, 2)} m — fundament w warstwie piaszczystej`;
+      frostDesc.textContent = `Czysty, przepuszczalny piasek nie zatrzymuje wody i nie daje wysadzin, jednak dobrą praktyką projektową przy obecności pyłów lub wahań wód jest zejście poniżej h_z = ${fmtPl(hz, 2)} m.`;
+    } else {
+      frostBox.classList.add(`callout-coral`);
+      frostTitle.textContent = `Zagrożenie wysadzinami (D < h_z w gruncie spoistym)`;
+      frostDesc.textContent = `W gruntach spoistych posadowienie powyżej h_z = ${fmtPl(hz, 2)} m naraża fundament na pęcznienie zamarzającej wody porowej.`;
+    }
+  }
+
+  /* Aktualizacja przekroju SVG: y [35..295] dla z [0..6 m] */
+  function mapDepthY(z) { return 35 + (z / 6.0) * 260; }
+  function mapStressX(val) { return 275 + (val / 140) * 260; }
+
+  const footing = document.getElementById(`prof-footing`);
+  const footingLbl = document.getElementById(`prof-footing-lbl`);
+  const hzLine = document.getElementById(`prof-hz-line`);
+  const hzLbl = document.getElementById(`prof-hz-lbl`);
+  const zwgLine = document.getElementById(`prof-zwg-line`);
+  const zwgLbl = document.getElementById(`prof-zwg-lbl`);
+
+  const dY = mapDepthY(d);
+  if (footing) footing.setAttribute(`height`, (dY - 35).toFixed(1));
+  if (footingLbl) {
+    footingLbl.setAttribute(`y`, Math.max(48, dY - 8).toFixed(1));
+    footingLbl.textContent = `D=${fmtPl(d, 1)}m`;
+  }
+
+  const hzY = mapDepthY(hz);
+  if (hzLine) { hzLine.setAttribute(`y1`, hzY.toFixed(1)); hzLine.setAttribute(`y2`, hzY.toFixed(1)); }
+  if (hzLbl) { hzLbl.setAttribute(`y`, (hzY - 4).toFixed(1)); hzLbl.textContent = `h_z = ${fmtPl(hz, 2)} m`; }
+
+  const zwgY = mapDepthY(zwg);
+  if (zwgLine) { zwgLine.setAttribute(`y1`, zwgY.toFixed(1)); zwgLine.setAttribute(`y2`, zwgY.toFixed(1)); }
+  if (zwgLbl) {
+    zwgLbl.setAttribute(`y`, (zwg < 0.35 ? zwgY + 13 : zwgY - 4).toFixed(1));
+    zwgLbl.textContent = `ZWG ${fmtPl(zwg, 1)} m`;
+  }
+
+  /* Zbieranie węzłów wykresu naprężeń (0, 2.5, zwg, 6.0 posortowane) */
+  const depths = [0, 2.5, zwg, 6.0].sort(function(a, b) { return a - b; });
+  const ptsTot = [];
+  const ptsU = [];
+  const ptsEff = [];
+
+  depths.forEach(function(z) {
+    const st = calcStressesAtDepth(z, zwg);
+    const y = mapDepthY(z).toFixed(1);
+    ptsTot.push(`${mapStressX(st.sigmaTot).toFixed(1)},${y}`);
+    ptsU.push(`${mapStressX(st.u).toFixed(1)},${y}`);
+    ptsEff.push(`${mapStressX(st.sigmaEff).toFixed(1)},${y}`);
+  });
+
+  const lTot = document.getElementById(`line-sig-tot`);
+  const lU = document.getElementById(`line-pore-u`);
+  const lEff = document.getElementById(`line-sig-eff`);
+  if (lTot) lTot.setAttribute(`points`, ptsTot.join(` `));
+  if (lU) lU.setAttribute(`points`, ptsU.join(` `));
+  if (lEff) lEff.setAttribute(`points`, ptsEff.join(` `));
+}
+
+function handleResetState(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Kliknij ponownie, aby zresetować`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = `false`;
+    btn.textContent = `Przywróć wartości domyślne laboratoriów`;
+  }
+  appState = Object.assign({}, DEFAULT_STATE);
+  restoreControlsFromState();
+  saveAppState();
+}
+
+function restoreControlsFromState() {
+  syncPhaseControlsFromState();
+  const elOrig = document.getElementById(`clf-origin`);
+  const elFrac = document.getElementById(`clf-fraction`);
+  const elSub = document.getElementById(`clf-sub`);
+  const sClfId = document.getElementById(`slider-clf-id`);
+  const iClfId = document.getElementById(`clf-id`);
+  const sWp = document.getElementById(`slider-wp`);
+  const iWp = document.getElementById(`input-wp`);
+  const sWl = document.getElementById(`slider-wl`);
+  const iWl = document.getElementById(`input-wl`);
+  const sWnAtt = document.getElementById(`slider-wn-att`);
+  const iWnAtt = document.getElementById(`input-wn-att`);
+  const sPhi = document.getElementById(`slider-phi`);
+  const iPhi = document.getElementById(`input-phi`);
+  const sCoh = document.getElementById(`slider-coh`);
+  const iCoh = document.getElementById(`input-coh`);
+  const sSig = document.getElementById(`slider-sigma`);
+  const iSig = document.getElementById(`input-sigma`);
+  const selFrost = document.getElementById(`select-frost-zone`);
+  const sZwgD = document.getElementById(`slider-zwg-depth`);
+  const iZwgD = document.getElementById(`input-zwg-depth`);
+  const sFoundD = document.getElementById(`slider-found-depth`);
+  const iFoundD = document.getElementById(`input-found-depth`);
+
+  if (elOrig) elOrig.value = appState.clfOrigin;
+  if (elFrac) elFrac.value = appState.clfFraction;
+  if (elSub) elSub.value = appState.clfSub;
+  if (sClfId) sClfId.value = appState.clfId;
+  if (iClfId) iClfId.value = appState.clfId;
+  if (sWp) sWp.value = appState.wp;
+  if (iWp) iWp.value = appState.wp;
+  if (sWl) sWl.value = appState.wl;
+  if (iWl) iWl.value = appState.wl;
+  if (sWnAtt) sWnAtt.value = appState.wnAtt;
+  if (iWnAtt) iWnAtt.value = appState.wnAtt;
+  if (sPhi) sPhi.value = appState.phi;
+  if (iPhi) iPhi.value = appState.phi;
+  if (sCoh) sCoh.value = appState.coh;
+  if (iCoh) iCoh.value = appState.coh;
+  if (sSig) sSig.value = appState.sigma;
+  if (iSig) iSig.value = appState.sigma;
+  if (selFrost) selFrost.value = appState.frostZone;
+  if (sZwgD) sZwgD.value = appState.zwgDepth;
+  if (iZwgD) iZwgD.value = appState.zwgDepth;
+  if (sFoundD) sFoundD.value = appState.foundDepth;
+  if (iFoundD) iFoundD.value = appState.foundDepth;
+
+  updatePhaseCalculator();
+  updateAtterberg();
+  updateClassifier();
+  updateCoulombChart();
+  filterMethods(appState.methodFilter);
+  updateProfileSimulation();
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, DEFAULT_STATE, saved);
+      }
+    } catch (err) {
+      /* Kontynuuj z wartościami domyślnymi */
+    }
+  }
+  restoreControlsFromState();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

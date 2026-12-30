@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Mechanika parcia gruntu i stateczność konstrukcji oporowych</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne midnight palette — background strictly #0a101d, text #e5e7eb */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e8b954;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Typography */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(2.35rem, 1.45rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.06);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --water-tint: color-mix(in srgb, var(--tertiary) 18%, transparent);
+      --soil-fill: #142036;
+      --soil-fill-deep: #0e182a;
+      --wall-fill: #273754;
+      --wall-stroke: #56709e;
+      --brass-fill-12: rgba(223, 170, 91, 0.12);
+      --brass-fill-22: rgba(223, 170, 91, 0.22);
+      --positive-fill-14: rgba(82, 209, 156, 0.14);
+      --positive-fill-20: rgba(82, 209, 156, 0.20);
+      --sky-fill-08: rgba(124, 196, 232, 0.08);
+      --sky-fill-18: rgba(124, 196, 232, 0.18);
+      --sky-fill-22: rgba(124, 196, 232, 0.22);
+      --error-fill-22: rgba(242, 116, 116, 0.22);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .display-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+
+    .formula-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Narrative splits */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Container queries for internal panel layouts */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .kpi-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @container (max-width: 519px) {
+      .kpi-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Buttons & Badges */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      border-color: var(--on-primary-container);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+    }
+    .badge-warning {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    /* KPI Strip */
+    .kpi-grid-4 {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.45rem, 1.25rem + 0.7vw, 1.95rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-value.accent-brass { color: var(--primary); }
+    .kpi-value.accent-sky { color: var(--tertiary); }
+    .kpi-value.accent-pos { color: var(--positive); }
+    .kpi-value.accent-err { color: var(--error); }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Form controls */
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .control-group:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .control-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+      margin: 0;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+    input[type="number"]:hover, select:hover {
+      border-color: var(--tertiary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .validation-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--warning);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Details / collapsible calculation steps */
+    details.steps-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    details.steps-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.steps-drawer summary::-webkit-details-marker { display: none; }
+    .steps-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-line {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* SVG Schematics */
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .svg-well svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Quiz / Self-check */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      border-color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+    .quiz-opt.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Callouts */
+    .callout {
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .callout-brass {
+      border-left-color: var(--primary);
+    }
+
+    /* KaTeX dark mode safety */
+    .katex { color: var(--on-surface); font-size: 1.04em; }
+    .katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-lab {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .slider-number-row {
+        grid-template-columns: minmax(0, 1fr) 80px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/podstawy-budownictwa" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Podstawy budownictwa</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Parcie gruntu, ściany oporowe i mosty</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="container">
+      <h1 class="display-title">Mechanika <em>parcia gruntu</em> i stateczność konstrukcji oporowych</h1>
+      <div class="deck-brass">Podręcznik akademicki · Teoria Rankine’a i Coulomba · Geotechnika komunikacyjna</div>
+      <p class="hero-lede">
+        Każda budowla oporowa pracuje na granicy równowagi między naporem gruntu za ścianą a oporem podłoża i ciężarem własnym konstrukcji. Poznaj mechanikę współczynników $K_a$ i $K_p$, sprawdź wpływ wody gruntowej oraz przetestuj stateczność na poślizg i obrót w interaktywnym laboratorium.
+      </p>
+      <nav class="toc-bar" aria-label="Spis rozdziałów">
+        <a class="toc-link" href="#sekcja-stany">01. Parcie i odpór</a>
+        <a class="toc-link" href="#sekcja-teoria">02. Rankine i Coulomb</a>
+        <a class="toc-link" href="#sekcja-kalkulator">03. Kalkulator $K_a / K_p$</a>
+        <a class="toc-link" href="#sekcja-statecznosc">04. Poślizg, obrót i $B/6$</a>
+        <a class="toc-link" href="#sekcja-infrastruktura">05. Drogi, mosty i nabrzeża</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SEKCJA 1: FIZYKA PARCIA GRANICZNEGO -->
+    <section id="sekcja-stany" class="section-block reveal">
+      <div class="section-header">
+        <p class="coord-label">Rozdział 01 · Kinematyka układu ściana–grunt</p>
+        <h2 class="section-title">Kierunek przemieszczenia ściany decyduje, czy grunt napiera minimalnie, czy stawia maksymalny opór</h2>
+        <p class="section-intro">
+          To samo podłoże gruntowe o kącie tarcia wewnętrznego $\phi'$ generuje skrajnie różne siły poziome w zależności od tego, czy konstrukcja odsuwa się od zasypki, pozostaje nieruchoma, czy wciska się w grunt.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <h3 class="subhead">Trzy stany naprężenia w ośrodku gruntowym</h3>
+          <p>
+            <strong>Parcie czynne ($e_a$, współczynnik $K_a$)</strong> powstaje przy poziomym przemieszczeniu konstrukcji „od gruntu”. Klin odłamu zsuwa się w dół wzdłuż płaszczyzny poślizgu nachylonej pod kątem $45^\circ + \frac{\phi'}{2}$ do poziomu. Tarcie wewnętrzne działa ku górze, częściowo odciążając ścianę — dlatego parcie czynne jest <strong>minimalną</strong> wartością parcia granicznego.
+          </p>
+          <p>
+            <strong>Parcie spoczynkowe ($e_0$, współczynnik $K_0 \approx 1 - \sin\phi'$)</strong> występuje przy braku odkształceń poziomych ściany, typowych dla masywnych przyczółków lub głębokich ścian szczelinowych przed wykopem.
+          </p>
+          <p>
+            <strong>Odpór graniczny / parcie bierne ($e_p$, współczynnik $K_p$)</strong> mobilizuje się przy przemieszczeniu ściany „na grunt”. Konstrukcja musi pokonać ciężar wypychanego klina oraz pełne tarcie na powierzchni poślizgu nachylonej pod kątem $45^\circ - \frac{\phi'}{2}$, co daje siłę <strong>wielokrotnie większą</strong> od parcia czynnego.
+          </p>
+
+          <div class="btn-row" role="group" aria-label="Wybór stanu naprężenia na schemacie">
+            <button type="button" class="btn is-active" id="btn-state-active" onclick="setKinematicsState('active')">Parcie czynne ($K_a$)</button>
+            <button type="button" class="btn" id="btn-state-rest" onclick="setKinematicsState('rest')">Stan spoczynkowy ($K_0$)</button>
+            <button type="button" class="btn" id="btn-state-passive" onclick="setKinematicsState('passive')">Odpór bierny ($K_p$)</button>
+          </div>
+          <div id="kinematics-caption" class="callout callout-brass" style="margin-top: var(--space-md);">
+            <strong>Stan czynny ($K_a \approx 0{,}307$ dla $\phi'=32^\circ$):</strong> Ściana odchyla się od gruntu o ułamek procenta wysokości ($0{,}1\%\text{–}0{,}3\%\,H$). Klin gruntu zsuwa się, mobilizując tarcie przeciwdziałające osunięciu.
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="control-label-row" style="margin-bottom: var(--space-sm);">
+            <span class="coord-label">Schemat kinematyczny klina odłamu</span>
+            <span class="badge badge-brass" id="kinematics-badge">Klin czynny · 45° + φ'/2</span>
+          </div>
+          <div class="svg-well">
+            <svg id="svg-kinematics" viewBox="0 0 560 320" role="img" aria-label="Schemat przemieszczenia ściany oporowej i płaszczyzny poślizgu klina gruntu"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-low">
+        <h3 class="subhead">Parametry wytrzymałościowe gruntów niespoistych i spoistych</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grupa gruntów</th>
+                <th>Graniczna średnica ziaren</th>
+                <th>Spójność efektywna $c'$</th>
+                <th>Typowy kąt $\phi'$</th>
+                <th>Kryterium dobrego stanu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Grunty niespoiste (gruboziarniste)</strong><br><span style="color: var(--on-surface-variant);">Piaski (FSa, MSa, CSa), żwiry (Gr)</span></td>
+                <td class="num-cell">$d &gt; 0{,}063\text{ mm}$</td>
+                <td class="num-cell">$c' = 0\text{ kPa}$</td>
+                <td class="num-cell">$30^\circ\text{–}42^\circ$</td>
+                <td>Stopień zagęszczenia $I_D &gt; 0{,}65$</td>
+              </tr>
+              <tr>
+                <td><strong>Grunty spoiste (drobnoziarniste)</strong><br><span style="color: var(--on-surface-variant);">Pyły (Si), gliny (ClSi), iły (Cl)</span></td>
+                <td class="num-cell">$d &lt; 0{,}063\text{ mm}$</td>
+                <td class="num-cell">$c' &gt; 0\text{ kPa}$</td>
+                <td class="num-cell">$15^\circ\text{–}29^\circ$</td>
+                <td>Stopień plastyczności $I_L \le 0{,}25$</td>
+              </tr>
+              <tr>
+                <td><strong>Grunty organiczne / słabonośne</strong><br><span style="color: var(--on-surface-variant);">Torfy, namuły, gytie, grunty płynne</span></td>
+                <td class="num-cell">Zmienna</td>
+                <td class="num-cell">Niska / zmienna</td>
+                <td class="num-cell">$&lt; 15^\circ$</td>
+                <td>Wykluczone z bezpośredniego posadowienia</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 2: RANKINE I COULOMB -->
+    <section id="sekcja-teoria" class="section-block reveal">
+      <div class="section-header">
+        <p class="coord-label">Rozdział 02 · Modele analityczne parcia granicznego</p>
+        <h2 class="section-title">Teoria Rankine’a jako przypadek szczególny ogólnego wzoru Coulomba–Ponceleta</h2>
+        <p class="section-intro">
+          Model Rankine’a zakłada gładką, pionową ścianę ($\delta = 0$) i poziomy naziom ($\beta = 0$). Ujęcie Coulomba–Ponceleta rozszerza analizę równowagi klina odłamu na dowolne tarcie na styku grunt–ściana oraz nachylenie powierzchni terenu i samej ściany.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <h3 class="subhead">1. Teoria Rankine’a ($\delta = 0$, $\beta = 0$, ściana pionowa)</h3>
+          <div class="formula-box">
+            <div class="formula-caption">Współczynnik parcia czynnego i odporu biernego</div>
+            $$K_a = \tan^2\!\left(45^\circ - \frac{\phi'}{2}\right) = \frac{1 - \sin\phi'}{1 + \sin\phi'}, \qquad K_p = \tan^2\!\left(45^\circ + \frac{\phi'}{2}\right) = \frac{1 + \sin\phi'}{1 - \sin\phi'} = \frac{1}{K_a}$$
+          </div>
+          <p>
+            Zawsze obowiązuje relacja kontrolna <strong>$K_a &lt; 1 &lt; K_p$</strong> (oraz $K_a \cdot K_p = 1$ przy $\delta=0, \beta=0$). Jednostkowe parcie i odpór na głębokości $z$ wynoszą:
+          </p>
+          <div class="formula-box">
+            <div class="formula-caption">Parcie jednostkowe czynne i bierne</div>
+            $$e_a(z) = \sigma'_z(z) \cdot K_a - 2c'\sqrt{K_a} \ge 0, \qquad e_p(z) = \sigma'_z(z) \cdot K_p + 2c'\sqrt{K_p}$$
+          </div>
+          <p>
+            Naprężenie efektywne pionowe $\sigma'_z(z)$ obejmuje obciążenie naziomu $q$ oraz ciężar gruntu: powyżej zwierciadła wody gruntowej przyjmujemy ciężar objętościowy $\gamma$, a poniżej zwierciadła wody ciężar z uwzględnieniem wyporu $\gamma'$ (dodając osobno parcie hydrostatyczne wody $u = \gamma_w z_w$).
+          </p>
+
+          <div class="callout">
+            <strong>Przykład rachunkowy (piasek drobny FSa, $\phi' = 32^\circ$, $c' = 0$):</strong><br>
+            $K_a = \tan^2(45^\circ - 32^\circ/2) = \tan^2(29^\circ) = 0{,}307$, natomiast $K_p = \tan^2(61^\circ) = \frac{1}{0{,}307} = 3{,}255$. Na głębokości $z = 4\text{ m}$ przy $\gamma' = 11\text{ kN/m}^3$ odpór jednostkowy wynosi aż $e_p = 11 \cdot 4 \cdot 3{,}255 = 143{,}2\text{ kPa}$, podczas gdy parcie czynne to zaledwie $13{,}5\text{ kPa}$.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="subhead">2. Teoria Coulomba–Ponceleta ($\delta \ne 0$, $\beta \ne 0$)</h3>
+          <div class="formula-box">
+            <div class="formula-caption">Współczynnik $K_a$ dla ściany pionowej z tarciem $\delta$ i naziomem $\beta$</div>
+            $$K_a = \frac{\cos^2\phi'}{\cos\delta \left[1 + \sqrt{\dfrac{\sin(\phi' + \delta)\sin(\phi' - \beta)}{\cos\delta \cos\beta}}\right]^2}$$
+          </div>
+          <p>
+            Gdy uwzględniamy tarcie na styku gruntu ze ścianą ($\delta &gt; 0$, typowo $\delta = \frac{2}{3}\phi'$ dla betonu wylewanego przy ścianie lub stali), wektor parcia odchyla się od normalnej o kąt $\delta$, a jego składowa pozioma wynosi $e_{ah} = e_a \cos\delta$. Tarcie na ścianie obniża parcie czynne i bardzo silnie podnosi odpór $K_p$.
+          </p>
+
+          <div class="control-label-row" style="margin-top: var(--space-md); margin-bottom: var(--space-xs);">
+            <span class="coord-label">Krzywe $K_a(\phi')$ i $K_p(\phi')$</span>
+            <span class="badge" id="curve-delta-badge">Rankine (δ = 0°) vs Coulomb (δ = 2/3 φ')</span>
+          </div>
+          <div class="svg-well">
+            <svg id="svg-ka-kp-curve" viewBox="0 0 540 280" role="img" aria-label="Wykres zależności współczynników Ka i Kp od kąta tarcia wewnętrznego fi"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 3: INTERAKTYWNY KALKULATOR KA / KP -->
+    <section id="sekcja-kalkulator" class="section-block reveal">
+      <div class="section-header">
+        <p class="coord-label">Rozdział 03 · Laboratorium numeryczne</p>
+        <h2 class="section-title">Interaktywny kalkulator parcia gruntu $K_a / K_p$ i wykres naprężeń</h2>
+        <p class="section-intro">
+          Dobierz parametry geotechniczne gruntu, obciążenie naziomu oraz poziom wody gruntowej, aby natychmiast obliczyć współczynniki parcia, rozkład naprężeń $e_{ah}(z)$, $u(z)$, $e_p(z)$ oraz wypadkowe siły działające na konstrukcję.
+        </p>
+      </div>
+
+      <!-- Presety -->
+      <div class="panel-low">
+        <div class="control-label-row" style="margin-bottom: var(--space-sm);">
+          <span class="coord-label">Gotowe zestawy danych gruntowych (presety)</span>
+          <button type="button" class="btn" id="btn-calc-reset" onclick="resetCalcToDefault(this)">Przywróć domyślne</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn is-active" id="preset-fsa" onclick="applyCalcPreset('fsa')">Piasek drobny FSa (φ'=32°, c'=0)</button>
+          <button type="button" class="btn" id="preset-gravel" onclick="applyCalcPreset('gravel')">Żwir zagęszczony (φ'=38°, c'=0)</button>
+          <button type="button" class="btn" id="preset-clay" onclick="applyCalcPreset('clay')">Glina pylasta (φ'=22°, c'=14 kPa)</button>
+          <button type="button" class="btn" id="preset-water" onclick="applyCalcPreset('water')">Ścianka z wodą gruntową (zw=1,5 m)</button>
+        </div>
+      </div>
+
+      <!-- KPI na górze (Lead with the answer) -->
+      <div class="card-wrapper">
+        <div class="kpi-grid-4">
+          <div class="kpi-tile">
+            <span class="kpi-label">Współczynnik $K_a$ / $K_{ah}$</span>
+            <span class="kpi-value accent-brass" id="out-ka">0,307</span>
+            <span class="kpi-note" id="out-ka-note">Rankine · Ka &lt; 1</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Współczynnik odporu $K_p$</span>
+            <span class="kpi-value accent-pos" id="out-kp">3,255</span>
+            <span class="kpi-note" id="out-kp-note">Kp &gt; 1 · Kp = 1/Ka</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Wypadkowe parcie gruntu $E_{ah}$</span>
+            <span class="kpi-value" id="out-eah">61,4 kN/m</span>
+            <span class="kpi-note" id="out-ew-note">Parcie wody Ew: 0,0 kN/m</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Wypadkowy odpór $E_p$ (przód)</span>
+            <span class="kpi-value accent-sky" id="out-ep">26,0 kN/m</span>
+            <span class="kpi-note" id="out-ep-note">Na zagłębieniu hp = 1,0 m</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kalkulator 2-kolumnowy: wejścia po lewej, diagram + kroki po prawej -->
+      <div class="split-lab">
+        <div class="panel controls-stack">
+          <div class="control-group">
+            <label class="control-label" for="calc-theory">Model obliczeniowy</label>
+            <select id="calc-theory" onchange="onCalcInputChange()">
+              <option value="rankine">Rankine (δ = 0°, β = 0°, ściana pionowa)</option>
+              <option value="coulomb">Coulomb–Poncelet (uwzględnia δ oraz β)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-phi">Kąt tarcia wewnętrznego $\phi'$</label>
+              <span class="control-unit">stopnie [°]</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-phi" min="15" max="45" step="0.5" value="32" oninput="syncCalcFromSlider('phi', this.value)">
+              <input type="number" id="num-phi" min="15" max="45" step="0.5" value="32" oninput="syncCalcFromNumber('phi', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-coh">Spójność efektywna $c'$</label>
+              <span class="control-unit">kPa</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-coh" min="0" max="40" step="1" value="0" oninput="syncCalcFromSlider('coh', this.value)">
+              <input type="number" id="num-coh" min="0" max="40" step="1" value="0" oninput="syncCalcFromNumber('coh', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-gamma">Ciężar objętościowy $\gamma$ (powyżej wody)</label>
+              <span class="control-unit">kN/m³</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-gamma" min="15" max="22" step="0.5" value="18" oninput="syncCalcFromSlider('gamma', this.value)">
+              <input type="number" id="num-gamma" min="15" max="22" step="0.5" value="18" oninput="syncCalcFromNumber('gamma', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-gammap">Ciężar z wyporem $\gamma'$ (poniżej wody)</label>
+              <span class="control-unit">kN/m³</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-gammap" min="8" max="13" step="0.5" value="10" oninput="syncCalcFromSlider('gammap', this.value)">
+              <input type="number" id="num-gammap" min="8" max="13" step="0.5" value="10" oninput="syncCalcFromNumber('gammap', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-q">Obciążenie naziomu $q$</label>
+              <span class="control-unit">kPa</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-q" min="0" max="50" step="1" value="10" oninput="syncCalcFromSlider('q', this.value)">
+              <input type="number" id="num-q" min="0" max="50" step="1" value="10" oninput="syncCalcFromNumber('q', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-h">Wysokość ściany $H$</label>
+              <span class="control-unit">m</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-h" min="2" max="10" step="0.2" value="4.0" oninput="syncCalcFromSlider('h', this.value)">
+              <input type="number" id="num-h" min="2" max="10" step="0.2" value="4.0" oninput="syncCalcFromNumber('h', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-hp">Zasypka przed ścianą (odpór $h_p$)</label>
+              <span class="control-unit">m</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-hp" min="0" max="4" step="0.2" value="1.0" oninput="syncCalcFromSlider('hp', this.value)">
+              <input type="number" id="num-hp" min="0" max="4" step="0.2" value="1.0" oninput="syncCalcFromNumber('hp', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-zw">Głębokość zwierciadła wody $z_w$ ($z_w = H$ brak wody)</label>
+              <span class="control-unit">m</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-zw" min="0" max="10" step="0.2" value="4.0" oninput="syncCalcFromSlider('zw', this.value)">
+              <input type="number" id="num-zw" min="0" max="10" step="0.2" value="4.0" oninput="syncCalcFromNumber('zw', this.value)">
+            </div>
+          </div>
+
+          <div id="coulomb-extra-controls" style="display: none;">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="num-delta">Tarcie ściana–grunt $\delta$ (max $\frac{2}{3}\phi'$)</label>
+                <span class="control-unit">stopnie [°]</span>
+              </div>
+              <div class="slider-number-row">
+                <input type="range" id="rng-delta" min="0" max="28" step="0.5" value="16" oninput="syncCalcFromSlider('delta', this.value)">
+                <input type="number" id="num-delta" min="0" max="28" step="0.5" value="16" oninput="syncCalcFromNumber('delta', this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="num-beta">Nachylenie naziomu $\beta$ ($\beta &lt; \phi'$)</label>
+                <span class="control-unit">stopnie [°]</span>
+              </div>
+              <div class="slider-number-row">
+                <input type="range" id="rng-beta" min="0" max="22" step="0.5" value="0" oninput="syncCalcFromSlider('beta', this.value)">
+                <input type="number" id="num-beta" min="0" max="22" step="0.5" value="0" oninput="syncCalcFromNumber('beta', this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="validation-msg" id="calc-validation-msg" aria-live="polite"></div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="panel">
+            <div class="control-label-row" style="margin-bottom: var(--space-sm);">
+              <span class="coord-label">Wykres rozkładu parcia czynnego $e_{ah}(z)$, wody $u(z)$ i odporu $e_p(z)$</span>
+              <span class="badge" id="diagram-water-badge">Stan suchy ($u = 0$)</span>
+            </div>
+            <div class="svg-well">
+              <svg id="svg-pressure-diagram" viewBox="0 0 600 410" role="img" aria-label="Dynamiczny wykres parcia czynnego gruntu, parcia wody i odporu biernego na ścianę oporową"></svg>
+            </div>
+            <div class="btn-row" style="margin-top: var(--space-sm); font-size: 0.85rem; color: var(--on-surface-variant);">
+              <span class="badge badge-brass">■ Parcie gruntu $e_{ah}$</span>
+              <span class="badge">■ Parcie wody $u$</span>
+              <span class="badge badge-positive">■ Odpór przed ścianą $e_p$</span>
+            </div>
+          </div>
+
+          <details class="steps-drawer" open>
+            <summary>Pokaż obliczenia krok po kroku dla aktualnych danych</summary>
+            <div class="steps-body" id="calc-steps-body"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 4: STATECZNOŚĆ ŚCIAN OPOROWYCH -->
+    <section id="sekcja-statecznosc" class="section-block reveal">
+      <div class="section-header">
+        <p class="coord-label">Rozdział 04 · Stany graniczne nośności i użytkowalności ścian oporowych</p>
+        <h2 class="section-title">Sprawdzenie poślizgu, obrotu oraz warunku mimośrodu $e \le B/6$</h2>
+        <p class="section-intro">
+          Wyznaczenie parcia gruntu to dopiero połowa projektu. Ściana oporowa musi przenieść parcie na podłoże bez przesunięcia po podstawie, bez przewrócenia wokół przedniej krawędzi oraz bez odrywania stopy fundamentowej od gruntu.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel-low">
+          <p class="coord-label">Warunek I · Poślizg</p>
+          <h3 class="subhead">Stateczność na przesunięcie</h3>
+          <p>
+            Siły utrzymujące wynikają z tarcia w podstawie $N \tan\delta_b$ (zwykle $\delta_b = \frac{2}{3}\phi'$) i ewentualnego zredukowanego odporu gruntu przed ścianą:
+          </p>
+          <div class="formula-box">
+            $$SF_{\text{poślizg}} = \frac{N \tan\delta_b + E_{p,\text{red}}}{E_{ah}} \ge 1{,}50$$
+          </div>
+        </div>
+
+        <div class="panel-low">
+          <p class="coord-label">Warunek II · Obrót</p>
+          <h3 class="subhead">Stateczność na przewrócenie</h3>
+          <p>
+            Momenty sił pionowych (ciężaru ściany $G_w$, gruntu na odsadzce $G_s$, składowej $E_{av}$) względem przedniej krawędzi $O$ muszą przewyższać moment wywracający:
+          </p>
+          <div class="formula-box">
+            $$SF_{\text{obrót}} = \frac{\sum M_{\text{utrz},O}}{E_{ah} \cdot z_a} \ge 1{,}50$$
+          </div>
+        </div>
+
+        <div class="panel-low">
+          <p class="coord-label">Warunek III · Podłoże</p>
+          <h3 class="subhead">Mimośród $e \le B/6$ ($0{,}17\,B$)</h3>
+          <p>
+            Wypadkowa sił musi mieścić się w tzw. rdzeniu przekroju podstawy. Przekroczenie $e &gt; B/6$ oznacza brak docisku na tylnej krawędzi i ryzyko przechyłu:
+          </p>
+          <div class="formula-box">
+            $$\sigma_{\max/\min} = \frac{N}{B}\left(1 \pm \frac{6e}{B}\right), \qquad |e| \le \frac{B}{6}$$
+          </div>
+        </div>
+      </div>
+
+      <!-- Interaktywny Symulator Stateczności -->
+      <div class="card-wrapper">
+        <div class="kpi-grid-4">
+          <div class="kpi-tile">
+            <span class="kpi-label">Poślizg $SF_{\text{poślizg}}$</span>
+            <span class="kpi-value" id="stab-sf-slide">1,74</span>
+            <span class="kpi-note" id="stab-slide-status">Wymagane ≥ 1,50</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Obrót $SF_{\text{obrót}}$</span>
+            <span class="kpi-value" id="stab-sf-overturn">2,42</span>
+            <span class="kpi-note" id="stab-overturn-status">Wymagane ≥ 1,50</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Mimośród $e$ vs $B/6$</span>
+            <span class="kpi-value" id="stab-ecc">0,28 m</span>
+            <span class="kpi-note" id="stab-ecc-limit">Limit B/6 = 0,42 m</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Nacisk $\sigma_{\max}$ / $\sigma_{\min}$</span>
+            <span class="kpi-value" id="stab-sigma">138 / 22 kPa</span>
+            <span class="kpi-note" id="stab-sigma-status">Docisk pod całą podstawą</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-lab">
+        <div class="panel controls-stack">
+          <div class="control-group">
+            <label class="control-label" for="stab-type">Typ konstrukcji oporowej</label>
+            <select id="stab-type" onchange="updateStability()">
+              <option value="gravity">Ściana grawitacyjna masywna (beton $\gamma_b = 24\text{ kN/m}^3$)</option>
+              <option value="cantilever">Ściana kątowa żelbetowa typu L (ciężar gruntu na pięcie)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-stab-b">Szerokość fundamentu $B$</label>
+              <span class="control-unit">m</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-stab-b" min="1.4" max="4.8" step="0.1" value="2.5" oninput="syncStabFromSlider('b', this.value)">
+              <input type="number" id="num-stab-b" min="1.4" max="4.8" step="0.1" value="2.5" oninput="syncStabFromNumber('b', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-stab-h">Wysokość ściany $H$</label>
+              <span class="control-unit">m</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-stab-h" min="2.5" max="7.0" step="0.1" value="4.0" oninput="syncStabFromSlider('h', this.value)">
+              <input type="number" id="num-stab-h" min="2.5" max="7.0" step="0.1" value="4.0" oninput="syncStabFromNumber('h', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-stab-phi">Kąt tarcia wewnętrznego zasypki $\phi'$</label>
+              <span class="control-unit">stopnie [°]</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-stab-phi" min="20" max="40" step="1" value="32" oninput="syncStabFromSlider('phi', this.value)">
+              <input type="number" id="num-stab-phi" min="20" max="40" step="1" value="32" oninput="syncStabFromNumber('phi', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="num-stab-hp">Zagłębienie przed ścianą $h_p$</label>
+              <span class="control-unit">m</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="rng-stab-hp" min="0" max="2.0" step="0.1" value="0.8" oninput="syncStabFromSlider('hp', this.value)">
+              <input type="number" id="num-stab-hp" min="0" max="2.0" step="0.1" value="0.8" oninput="syncStabFromNumber('hp', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-stab-passive" checked onchange="updateStability()">
+              <span>Uwzględnij $50\%$ odporu gruntu przed ścianą ($0{,}5\,E_p$)</span>
+            </label>
+          </div>
+
+          <div id="stab-diagnosis" class="callout callout-brass"></div>
+        </div>
+
+        <div class="panel">
+          <div class="control-label-row" style="margin-bottom: var(--space-sm);">
+            <span class="coord-label">Wykres sił i rozkład naprężeń pod podstawą</span>
+            <span class="badge" id="stab-overall-badge">Stateczność zachowana</span>
+          </div>
+          <div class="svg-well">
+            <svg id="svg-stability" viewBox="0 0 600 400" role="img" aria-label="Symulacja stateczności ściany oporowej na poślizg, obrót i rozkład naprężeń w podstawie"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 5: DROGI, MOSTY I NABRZEŻA + SPRAWDZIAN -->
+    <section id="sekcja-infrastruktura" class="section-block reveal">
+      <div class="section-header">
+        <p class="coord-label">Rozdział 05 · Geotechnika w komunikacji i hydrotechnice</p>
+        <h2 class="section-title">Konstrukcje oporowe w budowie dróg, obiektów mostowych i nabrzeży</h2>
+        <p class="section-intro">
+          Zasady parcia i odporu regulują projektowanie kluczowych obiektów liniowych i portowych, gdzie oprócz nośności decydują rygorystyczne granice przemieszczeń oraz oddziaływanie wód gruntowych.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel">
+          <p class="coord-label">Obiekty mostowe</p>
+          <h3 class="subhead">Przyczółki mostowe i próg osiadań $5\text{ mm}$</h3>
+          <p>
+            Przyczółek jest pierwszą i ostatnią podporą mostu — jednocześnie przejmuje obciążenia z przęsła i działa jak ściana oporowa utrzymująca nasyp dojazdowy wraz z obciążeniem od ruchu drogowego ($q$).
+          </p>
+          <p>
+            O ile budynek jednorodzinny może bezpiecznie osiąść nawet o <strong>$50\text{ mm}$ ($5\text{ cm}$)</strong>, o tyle w mostownictwie dopuszczalne przemieszczenie wynosi maksymalnie <strong>$5\text{ mm}$</strong>. Nadmierne osiadanie nasypu względem sztywnego przyczółka wywołuje tzw. <strong>„schodek”</strong> na wjeździe na obiekt, wymuszając stosowanie płyt przejściowych, wzmocnienia podłoża lub posadowienia na palach.
+          </p>
+        </div>
+
+        <div class="panel">
+          <p class="coord-label">Budownictwo drogowe i głębokie</p>
+          <h3 class="subhead">Kiedy zamiast posadowienia bezpośredniego stosujemy pale?</h3>
+          <p>
+            Gdy w podłożu pod ławą lub przyczółkiem zalegają grunty organiczne (torfy, namuły), luźne piaski albo grunty spoiste w stanie plastycznym i miękkoplastycznym o stopniu plastyczności <strong>$I_L &gt; 0{,}25$</strong>, fundament bezpośredni nie spełnia warunku nośności lub osiadań. Konieczne staje się przeniesienie obciążeń na głębsze warstwy nośne za pomocą pali lub kolumn wzmacniających podłoże.
+          </p>
+          <p>
+            Dodatkowo podstawa fundamentów bezpośrednich w drogownictwie musi być posadowiona poniżej strefy przemarzania gruntu $h_z$, która w Polsce wynosi od <strong>$0{,}80\text{ m}$</strong> na zachodzie i <strong>$1{,}00\text{ m}$</strong> w centrum oraz na Pomorzu do <strong>$1{,}40\text{ m}$</strong> na Suwalszczyźnie.
+          </p>
+        </div>
+
+        <div class="panel">
+          <p class="coord-label">Wykopy i budowle morskie</p>
+          <h3 class="subhead">Ścianki szczelne wspornikowe i rozparte</h3>
+          <p>
+            W zabezpieczeniach głębokich wykopów drogowych oraz nabrzeży stosuje się ścianki szczelne (stalowe grodzice lub specjalne żelbetowe elementy szczelne z uszczelnieniem w zamkach). Ścianka przekazuje parcie czynne zza konstrukcji na odpór gruntu poniżej dna wykopu lub akwenu.
+          </p>
+          <p>
+            W obliczeniach statycznych ścianki z jednym poziomem rozpór lub kotew wyznacza się tzw. <strong>wykres sumaryczny parcia i odporu</strong> (różnicę $e_a - e_p$ w warstwach uwarstwionych). Pozwala on określić wymagane zagłębienie ścianki w grunt nośny, siłę w rozporze oraz maksymalny moment zginający w przekroju ścianki.
+          </p>
+        </div>
+      </div>
+
+      <!-- Krótki sprawdzian wiedzy -->
+      <div class="panel-low">
+        <div class="control-label-row" style="margin-bottom: var(--space-md);">
+          <div>
+            <p class="coord-label">Samokontrola zrozumienia</p>
+            <h3 class="subhead" style="margin-bottom: 0;">Sprawdź intuicję inżynierską (4 pytania)</h3>
+          </div>
+          <span class="badge badge-brass" id="quiz-score-badge">Wynik: 0 / 4</span>
+        </div>
+
+        <div class="quiz-grid" id="quiz-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Źródła merytoryczne:</strong> opracowanie na podstawie zasad mechaniki gruntów według teorii Ch. A. Coulomba (1776), J.-V. Ponceleta i W. J. M. Rankine’a (1857), wytycznych projektowania geotechnicznego Eurokod 7 oraz zasad fundamentowania w budownictwie drogowym, mostowym i hydrotechnicznym.
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       STATE & PERSISTENCE
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      kinematics: `active`,
+      calc: {
+        theory: `rankine`,
+        phi: 32,
+        coh: 0,
+        gamma: 18,
+        gammap: 10,
+        q: 10,
+        h: 4.0,
+        hp: 1.0,
+        zw: 4.0,
+        delta: 16,
+        beta: 0,
+        preset: `fsa`
+      },
+      stab: {
+        type: `gravity`,
+        b: 2.5,
+        h: 4.0,
+        phi: 32,
+        hp: 0.8,
+        usePassive: true
+      },
+      quizAnswers: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let saveTimer = null;
+
+    function persistState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (e) {
+            /* ignore host storage error */
+          }
+        }
+      }, 200);
+    }
+
+    function deg2rad(deg) {
+      return (deg * Math.PI) / 180;
+    }
+
+    function fmt(val, dec) {
+      return val.toFixed(dec).replace(`.`, `,`);
+    }
+
+    /* =========================================================================
+       SECTION 1: KINEMATICS DIAGRAM
+       ========================================================================= */
+    function setKinematicsState(mode) {
+      appState.kinematics = mode;
+      const btns = {
+        active: document.getElementById(`btn-state-active`),
+        rest: document.getElementById(`btn-state-rest`),
+        passive: document.getElementById(`btn-state-passive`)
+      };
+      Object.keys(btns).forEach(function(k) {
+        if (btns[k]) {
+          btns[k].classList.toggle(`is-active`, k === mode);
+        }
+      });
+
+      const captionEl = document.getElementById(`kinematics-caption`);
+      const badgeEl = document.getElementById(`kinematics-badge`);
+      if (captionEl && badgeEl) {
+        if (mode === `active`) {
+          badgeEl.textContent = `Klin czynny · 45° + φ'/2`;
+          captionEl.innerHTML = `<strong>Stan czynny ($K_a \\approx 0{,}307$ dla $\\phi'=32^\\circ$):</strong> Ściana odchyla się od gruntu o $0{,}1\\%\\text{–}0{,}3\\%\\,H$. Klin odłamu zsuwa się w dół, a tarcie wzdłuż poślizgu odciąża konstrukcję.`;
+        } else if (mode === `rest`) {
+          badgeEl.textContent = `Spoczynek · brak poślizgu`;
+          captionEl.innerHTML = `<strong>Parcie spoczynkowe ($K_0 = 1 - \\sin\\phi' \\approx 0{,}470$ dla $\\phi'=32^\\circ$):</strong> Konstrukcja sztywna nie przemieszcza się poziomo ($\\Delta x = 0$). Nie powstaje powierzchnia poślizgu granicznego.`;
+        } else {
+          badgeEl.textContent = `Klin bierny · 45° - φ'/2`;
+          captionEl.innerHTML = `<strong>Odpór graniczny ($K_p \\approx 3{,}255$ dla $\\phi'=32^\\circ$):</strong> Ściana napiera na grunt ($2\\%\\text{–}5\\%\\,H$). Klin zostaje wypchnięty w górę wzdłuż łagodniejszego poślizgu, generując ogromny opór.`;
+        }
+        renderMathSafe(captionEl);
+      }
+
+      drawKinematicsSVG(mode);
+      persistState();
+    }
+
+    function drawKinematicsSVG(mode) {
+      const svg = document.getElementById(`svg-kinematics`);
+      if (!svg) return;
+
+      const phi = 32;
+      const wallTopX = mode === `active` ? 174 : (mode === `passive` ? 196 : 185);
+      const wallBotX = 185;
+      const groundY = 70;
+      const baseY = 260;
+      const wallH = baseY - groundY; // 190px
+
+      // Slip line geometry
+      let slipEndX = 295;
+      let slipLabel = ``;
+      let motionArrow = ``;
+      let forceArrow = ``;
+      let wedgeFill = `var(--brass-fill-12)`;
+      let strokeCol = `var(--primary)`;
+
+      if (mode === `active`) {
+        const angleRad = deg2rad(45 + phi / 2); // 61 deg
+        slipEndX = wallBotX + wallH / Math.tan(angleRad);
+        slipLabel = `45° + φ'/2 = 61°`;
+        motionArrow = `
+          <line x1="168" y1="110" x2="122" y2="110" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <polygon points="122,110 132,105 132,115" fill="var(--tertiary)"/>
+          <text x="115" y="98" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" text-anchor="middle">Ruch ściany „od gruntu”</text>
+        `;
+        forceArrow = `
+          <line x1="255" y1="120" x2="232" y2="162" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="232,162 239,155 231,152" fill="var(--primary)"/>
+          <text x="275" y="130" fill="var(--primary)" font-family="var(--font-label)" font-size="11">Ruch klina w dół</text>
+        `;
+      } else if (mode === `passive`) {
+        const angleRad = deg2rad(45 - phi / 2); // 29 deg
+        slipEndX = Math.min(525, wallBotX + wallH / Math.tan(angleRad));
+        slipLabel = `45° - φ'/2 = 29°`;
+        wedgeFill = `var(--positive-fill-14)`;
+        strokeCol = `var(--positive)`;
+        motionArrow = `
+          <line x1="138" y1="110" x2="184" y2="110" stroke="var(--positive)" stroke-width="2.5"/>
+          <polygon points="184,110 174,105 174,115" fill="var(--positive)"/>
+          <text x="118" y="98" fill="var(--positive)" font-family="var(--font-label)" font-size="11" text-anchor="middle">Ruch ściany „na grunt”</text>
+        `;
+        forceArrow = `
+          <line x1="275" y1="190" x2="318" y2="166" stroke="var(--positive)" stroke-width="2"/>
+          <polygon points="318,166 308,167 312,175" fill="var(--positive)"/>
+          <text x="330" y="160" fill="var(--positive)" font-family="var(--font-label)" font-size="11">Wypychanie klina w górę</text>
+        `;
+      } else {
+        slipLabel = `Δx = 0 (brak klina odłamu)`;
+        motionArrow = `
+          <circle cx="158" cy="110" r="5" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"/>
+          <text x="116" y="98" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" text-anchor="middle">Ściana nieruchoma</text>
+        `;
+      }
+
+      const slipPolygon = mode === `rest`
+        ? ``
+        : `<polygon points="${wallBotX},${baseY} ${wallTopX},${groundY} ${slipEndX.toFixed(1)},${groundY}" fill="${wedgeFill}" stroke="${strokeCol}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+
+      const angleArc = mode === `rest`
+        ? ``
+        : `<line x1="${wallBotX}" y1="${baseY}" x2="${slipEndX + 25}" y2="${baseY}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+           <text x="${wallBotX + 16}" y="${baseY - 12}" fill="${strokeCol}" font-family="var(--font-label)" font-size="11">${slipLabel}</text>`;
+
+      // Stress diagram inside soil or beside wall
+      const stressWidth = mode === `active` ? 42 : (mode === `rest` ? 62 : 128);
+      const stressLabel = mode === `active` ? `ea (min)` : (mode === `rest` ? `e0` : `ep (max)`);
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="560" height="320" fill="var(--background)"/>
+        <!-- Soil mass -->
+        <rect x="${wallBotX}" y="${groundY}" width="355" height="${wallH}" fill="var(--soil-fill)"/>
+        <rect x="30" y="${baseY}" width="510" height="45" fill="var(--soil-fill-deep)"/>
+        <line x1="30" y1="${baseY}" x2="540" y2="${baseY}" stroke="var(--outline)" stroke-width="1"/>
+        <line x1="${wallBotX}" y1="${groundY}" x2="540" y2="${groundY}" stroke="var(--outline-variant)" stroke-width="1.5"/>
+
+        ${slipPolygon}
+        ${angleArc}
+        ${forceArrow}
+
+        <!-- Initial wall outline dashed -->
+        <line x1="${wallBotX}" y1="${groundY}" x2="${wallBotX}" y2="${baseY}" stroke="var(--secondary)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Wall -->
+        <polygon points="${wallTopX - 18},${groundY - 10} ${wallTopX},${groundY - 10} ${wallBotX},${baseY} ${wallBotX - 24},${baseY}" fill="var(--wall-fill)" stroke="var(--wall-stroke)" stroke-width="1.5"/>
+
+        ${motionArrow}
+
+        <!-- Relative lateral pressure triangle -->
+        <polygon points="${wallBotX + 4},${groundY} ${wallBotX + 4},${baseY} ${wallBotX + 4 + stressWidth},${baseY}" fill="none" stroke="${strokeCol}" stroke-width="2"/>
+        <text x="${wallBotX + 8 + stressWidth}" y="${baseY - 4}" fill="${strokeCol}" font-family="var(--font-label)" font-size="11">${stressLabel}</text>
+
+        <text x="530" y="60" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" text-anchor="end">Naziom (φ' = 32°)</text>
+      `;
+    }
+
+    /* =========================================================================
+       SECTION 2: KA / KP CURVE PLOT
+       ========================================================================= */
+    function drawKaKpCurve(highlightPhi, deltaRatio) {
+      const svg = document.getElementById(`svg-ka-kp-curve`);
+      if (!svg) return;
+
+      const W = 540, H = 280;
+      const padL = 48, padR = 24, padT = 20, padB = 38;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      function xMap(phi) { return padL + ((phi - 15) / 30) * plotW; }
+      function yMap(val) {
+        const clamped = Math.min(6.5, Math.max(0, val));
+        return padT + plotH - (clamped / 6.5) * plotH;
+      }
+
+      let ptsKaR = [];
+      let ptsKpR = [];
+      let ptsKaC = [];
+      let ptsKpC = [];
+
+      for (let phi = 15; phi <= 45; phi += 1) {
+        const pRad = deg2rad(phi);
+        const kaR = Math.pow(Math.tan(deg2rad(45 - phi / 2)), 2);
+        const kpR = Math.pow(Math.tan(deg2rad(45 + phi / 2)), 2);
+        ptsKaR.push(`${xMap(phi).toFixed(1)},${yMap(kaR).toFixed(1)}`);
+        ptsKpR.push(`${xMap(phi).toFixed(1)},${yMap(kpR).toFixed(1)}`);
+
+        const dRad = deg2rad(phi * deltaRatio);
+        const kaC = (Math.cos(pRad) * Math.cos(pRad)) / (Math.cos(dRad) * Math.pow(1 + Math.sqrt((Math.sin(pRad + dRad) * Math.sin(pRad)) / Math.cos(dRad)), 2));
+        const kpC = (Math.cos(pRad) * Math.cos(pRad)) / (Math.cos(dRad) * Math.pow(1 - Math.sqrt((Math.sin(pRad + dRad) * Math.sin(pRad)) / Math.cos(dRad)), 2));
+        ptsKaC.push(`${xMap(phi).toFixed(1)},${yMap(kaC).toFixed(1)}`);
+        ptsKpC.push(`${xMap(phi).toFixed(1)},${yMap(Math.min(6.5, kpC)).toFixed(1)}`);
+      }
+
+      const hiX = xMap(highlightPhi);
+      const hiKa = Math.pow(Math.tan(deg2rad(45 - highlightPhi / 2)), 2);
+      const hiKp = Math.pow(Math.tan(deg2rad(45 + highlightPhi / 2)), 2);
+
+      let gridLines = ``;
+      [0, 1, 2, 3, 4, 5, 6].forEach(function(yv) {
+        const py = yMap(yv);
+        const isOne = yv === 1;
+        gridLines += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="${isOne ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="1" ${isOne ? `stroke-dasharray="4 4"` : ``}/>`;
+        gridLines += `<text x="${padL - 8}" y="${py + 4}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" text-anchor="end">${yv}</text>`;
+      });
+
+      [15, 20, 25, 30, 35, 40, 45].forEach(function(xv) {
+        const px = xMap(xv);
+        gridLines += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="var(--outline-variant)" stroke-width="0.7"/>`;
+        gridLines += `<text x="${px}" y="${H - 14}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" text-anchor="middle">${xv}°</text>`;
+      });
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="${W}" height="${H}" fill="var(--background)"/>
+        ${gridLines}
+        <text x="${padL + 6}" y="${yMap(1) - 5}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Granica K = 1</text>
+
+        <!-- Coulomb curves (dashed) -->
+        <polyline points="${ptsKpC.join(` `)}" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.8"/>
+        <polyline points="${ptsKaC.join(` `)}" fill="none" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.8"/>
+
+        <!-- Rankine curves (solid) -->
+        <polyline points="${ptsKpR.join(` `)}" fill="none" stroke="var(--positive)" stroke-width="2.2"/>
+        <polyline points="${ptsKaR.join(` `)}" fill="none" stroke="var(--primary)" stroke-width="2.2"/>
+
+        <!-- Current phi marker -->
+        <line x1="${hiX}" y1="${padT}" x2="${hiX}" y2="${padT + plotH}" stroke="var(--on-surface-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="${hiX}" cy="${yMap(hiKa)}" r="4.5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>
+        <circle cx="${hiX}" cy="${yMap(hiKp)}" r="4.5" fill="var(--positive)" stroke="var(--background)" stroke-width="1.5"/>
+
+        <!-- Direct curve annotations -->
+        <text x="${xMap(43)}" y="${yMap(5.2)}" fill="var(--positive)" font-family="var(--font-label)" font-size="10" text-anchor="end">Kp (Rankine)</text>
+        <text x="${xMap(36)}" y="${yMap(5.9)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" text-anchor="end">Kp (Coulomb, δ=⅔φ')</text>
+        <text x="${xMap(43)}" y="${yMap(0.45)}" fill="var(--primary)" font-family="var(--font-label)" font-size="10" text-anchor="end">Ka (Rankine)</text>
+        <text x="${hiX + 6}" y="${padT + 14}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">φ' = ${fmt(highlightPhi, 1)}°</text>
+      `;
+    }
+
+    /* =========================================================================
+       SECTION 3: EARTH PRESSURE CALCULATOR
+       ========================================================================= */
+    const CALC_PRESETS = {
+      fsa:    { theory: `rankine`, phi: 32, coh: 0,  gamma: 18,   gammap: 10,   q: 10, h: 4.0, hp: 1.0, zw: 4.0, delta: 16, beta: 0 },
+      gravel: { theory: `coulomb`, phi: 38, coh: 0,  gamma: 20,   gammap: 11.5, q: 15, h: 4.5, hp: 1.2, zw: 4.5, delta: 24, beta: 0 },
+      clay:   { theory: `rankine`, phi: 22, coh: 14, gamma: 19.5, gammap: 10.5, q: 10, h: 4.0, hp: 0.8, zw: 4.0, delta: 12, beta: 0 },
+      water:  { theory: `rankine`, phi: 30, coh: 0,  gamma: 18,   gammap: 10,   q: 5,  h: 5.0, hp: 1.5, zw: 1.5, delta: 15, beta: 0 }
+    };
+
+    function setCalcControlsFromState() {
+      const c = appState.calc;
+      const map = [
+        [`calc-theory`, c.theory],
+        [`rng-phi`, c.phi], [`num-phi`, c.phi],
+        [`rng-coh`, c.coh], [`num-coh`, c.coh],
+        [`rng-gamma`, c.gamma], [`num-gamma`, c.gamma],
+        [`rng-gammap`, c.gammap], [`num-gammap`, c.gammap],
+        [`rng-q`, c.q], [`num-q`, c.q],
+        [`rng-h`, c.h], [`num-h`, c.h],
+        [`rng-hp`, c.hp], [`num-hp`, c.hp],
+        [`rng-zw`, c.zw], [`num-zw`, c.zw],
+        [`rng-delta`, c.delta], [`num-delta`, c.delta],
+        [`rng-beta`, c.beta], [`num-beta`, c.beta]
+      ];
+      map.forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.value = pair[1];
+      });
+
+      [`fsa`, `gravel`, `clay`, `water`].forEach(function(p) {
+        const btn = document.getElementById(`preset-${p}`);
+        if (btn) btn.classList.toggle(`is-active`, c.preset === p);
+      });
+    }
+
+    function applyCalcPreset(key) {
+      const p = CALC_PRESETS[key];
+      if (!p) return;
+      appState.calc = Object.assign({}, p, { preset: key });
+      setCalcControlsFromState();
+      computeEarthPressure();
+      persistState();
+    }
+
+    function resetCalcToDefault(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Kliknij ponownie, aby zresetować`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Przywróć domyślne`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Przywróć domyślne`;
+      }
+      applyCalcPreset(`fsa`);
+    }
+
+    function syncCalcFromSlider(key, val) {
+      const numEl = document.getElementById(`num-${key}`);
+      if (numEl) numEl.value = val;
+      appState.calc[key] = parseFloat(val);
+      appState.calc.preset = `custom`;
+      onCalcInputChange();
+    }
+
+    function syncCalcFromNumber(key, val) {
+      const rngEl = document.getElementById(`rng-${key}`);
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed)) {
+        if (rngEl) rngEl.value = parsed;
+        appState.calc[key] = parsed;
+      }
+      appState.calc.preset = `custom`;
+      onCalcInputChange();
+    }
+
+    function onCalcInputChange() {
+      const theoryEl = document.getElementById(`calc-theory`);
+      if (theoryEl) appState.calc.theory = theoryEl.value;
+      [`fsa`, `gravel`, `clay`, `water`].forEach(function(p) {
+        const btn = document.getElementById(`preset-${p}`);
+        if (btn) btn.classList.toggle(`is-active`, appState.calc.preset === p);
+      });
+      computeEarthPressure();
+      persistState();
+    }
+
+    function computeEarthPressure() {
+      const c = appState.calc;
+      const msgEl = document.getElementById(`calc-validation-msg`);
+      let warnings = [];
+
+      const phi = Math.min(45, Math.max(15, Number(c.phi) || 32));
+      const coh = Math.min(40, Math.max(0, Number(c.coh) || 0));
+      const gamma = Math.min(22, Math.max(15, Number(c.gamma) || 18));
+      const gammap = Math.min(13, Math.max(8, Number(c.gammap) || 10));
+      const q = Math.min(50, Math.max(0, Number(c.q) || 0));
+      const H = Math.min(10, Math.max(2, Number(c.h) || 4));
+      let hp = Math.min(4, Math.max(0, Number(c.hp) || 0));
+      if (hp > H - 0.5) {
+        hp = Math.max(0, +(H - 0.5).toFixed(1));
+        warnings.push(`Skorygowano hp ≤ H - 0,5 m ze względów geometrycznych.`);
+      }
+      let zw = Math.min(H, Math.max(0, Number(c.zw) !== undefined ? Number(c.zw) : H));
+
+      // Update zw slider max to H
+      const rngZw = document.getElementById(`rng-zw`);
+      const numZw = document.getElementById(`num-zw`);
+      if (rngZw) rngZw.max = H;
+      if (numZw) numZw.max = H;
+      if (zw > H) zw = H;
+
+      const extraBox = document.getElementById(`coulomb-extra-controls`);
+      if (extraBox) {
+        extraBox.style.display = c.theory === `coulomb` ? `block` : `none`;
+      }
+
+      let delta = 0;
+      let beta = 0;
+      if (c.theory === `coulomb`) {
+        const maxDelta = +(2 * phi / 3).toFixed(1);
+        delta = Math.min(maxDelta, Math.max(0, Number(c.delta) || 0));
+        if (Number(c.delta) > maxDelta) {
+          warnings.push(`Wartość δ ograniczono do ⅔φ' = ${fmt(maxDelta, 1)}°.`);
+        }
+        const maxBeta = Math.min(25, +(phi - 1).toFixed(1));
+        beta = Math.min(maxBeta, Math.max(0, Number(c.beta) || 0));
+        if (Number(c.beta) > maxBeta) {
+          warnings.push(`Nachylenie naziomu β musi być mniejsze od φ'.`);
+        }
+      }
+
+      if (msgEl) {
+        msgEl.textContent = warnings.join(` `);
+      }
+
+      const phiRad = deg2rad(phi);
+      const deltaRad = deg2rad(delta);
+      const betaRad = deg2rad(beta);
+
+      let Ka = 0, Kp = 0, Kah = 0;
+      if (c.theory === `rankine`) {
+        Ka = Math.pow(Math.tan(deg2rad(45 - phi / 2)), 2);
+        Kp = Math.pow(Math.tan(deg2rad(45 + phi / 2)), 2);
+        Kah = Ka;
+      } else {
+        const termA = Math.sqrt((Math.sin(phiRad + deltaRad) * Math.sin(phiRad - betaRad)) / (Math.cos(deltaRad) * Math.cos(betaRad)));
+        Ka = (Math.cos(phiRad) * Math.cos(phiRad)) / (Math.cos(deltaRad) * Math.pow(1 + termA, 2));
+        Kah = Ka * Math.cos(deltaRad);
+
+        const termP = Math.sqrt((Math.sin(phiRad + deltaRad) * Math.sin(phiRad + betaRad)) / (Math.cos(deltaRad) * Math.cos(betaRad)));
+        const denomP = Math.max(0.08, 1 - termP);
+        Kp = (Math.cos(phiRad) * Math.cos(phiRad)) / (Math.cos(deltaRad) * Math.pow(denomP, 2));
+      }
+
+      // Compute stress profile at fine steps to handle tension cracks (ea = 0) & water table accurately
+      const nSteps = 100;
+      const dz = H / nSteps;
+      const gammaW = 10.0;
+      let Eah = 0;
+      let M_eah = 0; // moment about wall base
+      let Ew = 0;
+      let M_ew = 0;
+
+      const profileActive = [];
+      const profileWater = [];
+
+      for (let i = 0; i <= nSteps; i++) {
+        const z = i * dz;
+        const sigmaV = z <= zw ? (q + gamma * z) : (q + gamma * zw + gammap * (z - zw));
+        const eaRaw = sigmaV * Kah - 2 * coh * Math.sqrt(Kah);
+        const ea = Math.max(0, eaRaw);
+        const u = z > zw ? gammaW * (z - zw) : 0;
+
+        profileActive.push({ z: z, val: ea });
+        profileWater.push({ z: z, val: u });
+
+        if (i > 0) {
+          const prevEa = profileActive[i - 1].val;
+          const dAreaA = 0.5 * (prevEa + ea) * dz;
+          const zMid = z - 0.5 * dz;
+          Eah += dAreaA;
+          M_eah += dAreaA * (H - zMid);
+
+          const prevU = profileWater[i - 1].val;
+          const dAreaW = 0.5 * (prevU + u) * dz;
+          Ew += dAreaW;
+          M_ew += dAreaW * (H - zMid);
+        }
+      }
+
+      // Passive earth pressure on front (height hp from H - hp to H)
+      const frontGroundZ = H - hp;
+      let Ep = 0;
+      const profilePassive = [];
+      if (hp > 0) {
+        for (let j = 0; j <= 40; j++) {
+          const zp = (j / 40) * hp;
+          const zAbs = frontGroundZ + zp;
+          const useSubmerged = zAbs > zw;
+          const gammaFront = useSubmerged ? gammap : gamma;
+          const epVal = gammaFront * zp * Kp + 2 * coh * Math.sqrt(Kp);
+          profilePassive.push({ zp: zp, val: epVal });
+        }
+        const epTop = profilePassive[0].val;
+        const epBot = profilePassive[profilePassive.length - 1].val;
+        Ep = 0.5 * (epTop + epBot) * hp;
+      }
+
+      // Critical tension crack depth z0 if coh > 0
+      const z0 = coh > 0 ? Math.max(0, (2 * coh / Math.sqrt(Kah) - q) / gamma) : 0;
+
+      // Update KPI values
+      const elKa = document.getElementById(`out-ka`);
+      const elKaNote = document.getElementById(`out-ka-note`);
+      const elKp = document.getElementById(`out-kp`);
+      const elKpNote = document.getElementById(`out-kp-note`);
+      const elEah = document.getElementById(`out-eah`);
+      const elEwNote = document.getElementById(`out-ew-note`);
+      const elEp = document.getElementById(`out-ep`);
+      const elEpNote = document.getElementById(`out-ep-note`);
+      const waterBadge = document.getElementById(`diagram-water-badge`);
+
+      if (elKa) elKa.textContent = c.theory === `rankine` ? fmt(Ka, 3) : `${fmt(Ka, 3)} / ${fmt(Kah, 3)}`;
+      if (elKaNote) elKaNote.textContent = c.theory === `rankine` ? `Rankine · Ka < 1` : `Coulomb · Ka / Kah (δ=${fmt(delta,1)}°)`;
+      if (elKp) elKp.textContent = fmt(Kp, 3);
+      if (elKpNote) elKpNote.textContent = c.theory === `rankine` ? `Kp > 1 · Kp = 1/Ka` : `Coulomb · z tarciem δ`;
+      if (elEah) elEah.textContent = `${fmt(Eah, 1)} kN/m`;
+      if (elEwNote) elEwNote.textContent = `Parcie wody Ew: ${fmt(Ew, 1)} kN/m`;
+      if (elEp) elEp.textContent = `${fmt(Ep, 1)} kN/m`;
+      if (elEpNote) elEpNote.textContent = `Na zagłębieniu hp = ${fmt(hp, 1)} m`;
+
+      if (waterBadge) {
+        if (zw < H - 0.05) {
+          waterBadge.textContent = `Zwierciadło wody zw = ${fmt(zw, 1)} m`;
+          waterBadge.className = `badge`;
+        } else {
+          waterBadge.textContent = `Stan suchy (u = 0)`;
+          waterBadge.className = `badge badge-brass`;
+        }
+      }
+
+      drawPressureDiagramSVG({
+        H, hp, zw, q, phi, coh, gamma, gammap, beta,
+        Ka, Kah, Kp, Eah, Ew, Ep,
+        zArmA: Eah > 0.01 ? M_eah / Eah : 0,
+        zArmW: Ew > 0.01 ? M_ew / Ew : 0,
+        profileActive, profileWater, profilePassive
+      });
+
+      renderCalcSteps({
+        theory: c.theory, phi, delta, beta, coh, gamma, gammap, q, H, hp, zw,
+        Ka, Kah, Kp, Eah, Ew, Ep, z0,
+        eaTop: profileActive[0].val,
+        eaBot: profileActive[profileActive.length - 1].val,
+        uBot: profileWater[profileWater.length - 1].val
+      });
+
+      drawKaKpCurve(phi, c.theory === `coulomb` ? (delta / phi) : (2 / 3));
+    }
+
+    function drawPressureDiagramSVG(d) {
+      const svg = document.getElementById(`svg-pressure-diagram`);
+      if (!svg) return;
+
+      const W = 600, Hsvg = 410;
+      const wallX = 240;
+      const wallW = 24;
+      const topY = 56;
+      const botY = 355;
+      const pxPerM = (botY - topY) / d.H;
+
+      function yAt(z) { return topY + z * pxPerM; }
+
+      const maxEa = Math.max(20, ...d.profileActive.map(function(p) { return p.val; }), ...d.profileWater.map(function(p) { return p.val; }));
+      const maxEp = d.profilePassive.length ? Math.max(20, ...d.profilePassive.map(function(p) { return p.val; })) : 40;
+      const maxStressScale = Math.max(maxEa, maxEp * 0.7);
+      const scaleActive = 180 / maxStressScale;
+      const scalePassive = 140 / Math.max(maxEp, maxStressScale);
+
+      // Active polygon points (to the right of wall)
+      const rightFace = wallX + wallW;
+      let activePoly = [`${rightFace},${topY}`];
+      d.profileActive.forEach(function(p) {
+        activePoly.push(`${(rightFace + p.val * scaleActive).toFixed(1)},${yAt(p.z).toFixed(1)}`);
+      });
+      activePoly.push(`${rightFace},${botY}`);
+
+      // Water polygon points
+      let waterPoly = ``;
+      if (d.Ew > 0.05) {
+        const yZw = yAt(d.zw);
+        const uMax = d.profileWater[d.profileWater.length - 1].val;
+        waterPoly = `<polygon points="${rightFace},${yZw.toFixed(1)} ${(rightFace + uMax * scaleActive).toFixed(1)},${botY} ${rightFace},${botY}" fill="var(--sky-fill-22)" stroke="var(--tertiary)" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+      }
+
+      // Passive polygon points (to the left of wall)
+      let passivePoly = ``;
+      let passiveSoil = ``;
+      if (d.hp > 0) {
+        const yFront = yAt(d.H - d.hp);
+        passiveSoil = `<rect x="25" y="${yFront.toFixed(1)}" width="${wallX - 25}" height="${(botY - yFront).toFixed(1)}" fill="var(--soil-fill)"/>
+                       <line x1="25" y1="${yFront.toFixed(1)}" x2="${wallX}" y2="${yFront.toFixed(1)}" stroke="var(--outline)" stroke-width="1.2"/>`;
+        let pts = [`${wallX},${yFront.toFixed(1)}`];
+        d.profilePassive.forEach(function(p) {
+          pts.push(`${(wallX - p.val * scalePassive).toFixed(1)},${yAt(d.H - d.hp + p.zp).toFixed(1)}`);
+        });
+        pts.push(`${wallX},${botY}`);
+        passivePoly = `<polygon points="${pts.join(` `)}" fill="var(--positive-fill-20)" stroke="var(--positive)" stroke-width="2"/>`;
+      }
+
+      // Water table line in backfill
+      let waterTableLine = ``;
+      if (d.zw < d.H - 0.05) {
+        const yZw = yAt(d.zw);
+        waterTableLine = `
+          <rect x="${rightFace}" y="${yZw.toFixed(1)}" width="315" height="${(botY - yZw).toFixed(1)}" fill="var(--sky-fill-08)"/>
+          <line x1="${rightFace}" y1="${yZw.toFixed(1)}" x2="555" y2="${yZw.toFixed(1)}" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="550" y="${yZw - 6}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" text-anchor="end">ZW (zw=${fmt(d.zw,1)} m)</text>
+        `;
+      }
+
+      // Backfill surface with optional slope beta
+      const slopeRise = Math.tan(deg2rad(d.beta)) * 315 * 0.25;
+      const surchargeArrows = d.q > 0 ? `
+        <line x1="${rightFace + 10}" y1="${topY - 22}" x2="545" y2="${topY - 22}" stroke="var(--warning)" stroke-width="1.5"/>
+        <line x1="${rightFace + 30}" y1="${topY - 22}" x2="${rightFace + 30}" y2="${topY - 4}" stroke="var(--warning)" stroke-width="1.2"/>
+        <polygon points="${rightFace + 30},${topY - 3} ${rightFace + 26},${topY - 10} ${rightFace + 34},${topY - 10}" fill="var(--warning)"/>
+        <line x1="${rightFace + 120}" y1="${topY - 22}" x2="${rightFace + 120}" y2="${topY - 4}" stroke="var(--warning)" stroke-width="1.2"/>
+        <polygon points="${rightFace + 120},${topY - 3} ${rightFace + 116},${topY - 10} ${rightFace + 124},${topY - 10}" fill="var(--warning)"/>
+        <text x="${rightFace + 145}" y="${topY - 10}" fill="var(--warning)" font-family="var(--font-label)" font-size="10">q = ${fmt(d.q, 0)} kPa</text>
+      ` : ``;
+
+      // Resultant arrow Eah
+      const yEah = botY - d.zArmA * pxPerM;
+      const eaBotVal = d.profileActive[d.profileActive.length - 1].val;
+      const uBotVal = d.profileWater[d.profileWater.length - 1].val;
+      const epBotVal = d.profilePassive.length ? d.profilePassive[d.profilePassive.length - 1].val : 0;
+
+      const eahArrow = d.Eah > 0.1 ? `
+        <line x1="${rightFace + 55}" y1="${yEah.toFixed(1)}" x2="${rightFace + 4}" y2="${yEah.toFixed(1)}" stroke="var(--primary)" stroke-width="2.4"/>
+        <polygon points="${rightFace + 3},${yEah.toFixed(1)} ${rightFace + 13},${(yEah - 5).toFixed(1)} ${rightFace + 13},${(yEah + 5).toFixed(1)}" fill="var(--primary)"/>
+        <text x="${rightFace + 62}" y="${(yEah + 4).toFixed(1)}" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">Eah = ${fmt(d.Eah, 1)} kN/m</text>
+      ` : ``;
+
+      const epArrow = d.Ep > 0.1 ? `
+        <line x1="${wallX - 50}" y1="${(botY - (d.hp / 3) * pxPerM).toFixed(1)}" x2="${wallX - 4}" y2="${(botY - (d.hp / 3) * pxPerM).toFixed(1)}" stroke="var(--positive)" stroke-width="2.2"/>
+        <polygon points="${wallX - 3},${(botY - (d.hp / 3) * pxPerM).toFixed(1)} ${wallX - 13},${(botY - (d.hp / 3) * pxPerM - 5).toFixed(1)} ${wallX - 13},${(botY - (d.hp / 3) * pxPerM + 5).toFixed(1)}" fill="var(--positive)"/>
+        <text x="${wallX - 56}" y="${(botY - (d.hp / 3) * pxPerM + 4).toFixed(1)}" fill="var(--positive)" font-family="var(--font-label)" font-size="11" text-anchor="end">Ep = ${fmt(d.Ep, 1)}</text>
+      ` : ``;
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="${W}" height="${Hsvg}" fill="var(--background)"/>
+
+        <!-- Backfill soil -->
+        <polygon points="${rightFace},${topY} 555,${(topY - slopeRise).toFixed(1)} 555,${botY} ${rightFace},${botY}" fill="var(--soil-fill)"/>
+        ${waterTableLine}
+        ${passiveSoil}
+
+        <!-- Base soil -->
+        <rect x="25" y="${botY}" width="530" height="40" fill="var(--soil-fill-deep)"/>
+        <line x1="25" y1="${botY}" x2="555" y2="${botY}" stroke="var(--outline)" stroke-width="1"/>
+
+        <!-- Wall -->
+        <rect x="${wallX}" y="${topY - 6}" width="${wallW}" height="${botY - topY + 6}" fill="var(--wall-fill)" stroke="var(--wall-stroke)" stroke-width="1.5"/>
+
+        <!-- Stress diagrams -->
+        <polygon points="${activePoly.join(` `)}" fill="var(--brass-fill-22)" stroke="var(--primary)" stroke-width="2"/>
+        ${waterPoly}
+        ${passivePoly}
+
+        ${surchargeArrows}
+        ${eahArrow}
+        ${epArrow}
+
+        <!-- Stress value callouts at base -->
+        <text x="${(rightFace + eaBotVal * scaleActive + 6).toFixed(1)}" y="${botY - 6}" fill="var(--primary)" font-family="var(--font-label)" font-size="10">eah=${fmt(eaBotVal, 1)} kPa</text>
+        ${d.Ew > 0.05 ? `<text x="${(rightFace + uBotVal * scaleActive + 6).toFixed(1)}" y="${botY + 14}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">u=${fmt(uBotVal, 1)} kPa</text>` : ``}
+        ${d.hp > 0 ? `<text x="${(wallX - epBotVal * scalePassive - 6).toFixed(1)}" y="${botY + 14}" fill="var(--positive)" font-family="var(--font-label)" font-size="10" text-anchor="end">ep=${fmt(epBotVal, 1)} kPa</text>` : ``}
+
+        <!-- Height dimension H -->
+        <line x1="218" y1="${topY}" x2="218" y2="${botY}" stroke="var(--on-surface-variant)" stroke-width="1"/>
+        <text x="212" y="${(topY + botY) / 2}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" text-anchor="end">H=${fmt(d.H, 1)} m</text>
+      `;
+    }
+
+    function renderCalcSteps(s) {
+      const container = document.getElementById(`calc-steps-body`);
+      if (!container) return;
+
+      const kFormula = s.theory === `rankine`
+        ? `Ka = tan²(45° - ${fmt(s.phi,1)}°/2) = ${fmt(s.Ka, 3)} &nbsp;|&nbsp; Kp = tan²(45° + ${fmt(s.phi,1)}°/2) = ${fmt(s.Kp, 3)}`
+        : `Coulomb (δ = ${fmt(s.delta,1)}°, β = ${fmt(s.beta,1)}°): Ka = ${fmt(s.Ka, 3)}, Kah = Ka·cos(δ) = ${fmt(s.Kah, 3)}, Kp = ${fmt(s.Kp, 3)}`;
+
+      const crackLine = s.z0 > 0.01
+        ? `<div class="step-line"><strong>3. Strefa spękań rozciągających (c' &gt; 0):</strong> Do głębokości z₀ = ${fmt(s.z0, 2)} m naprężenie obliczeniowe jest ujemne, dlatego przyjmujemy ea(z) = 0 kPa.</div>`
+        : `<div class="step-line"><strong>3. Parcie w koronie ściany (z = 0):</strong> ea(0) = ${fmt(s.eaTop, 2)} kPa (brak strefy rozciągania).</div>`;
+
+      const waterLine = s.zw < s.H - 0.05
+        ? `<div class="step-line"><strong>4. Wpływ wody gruntowej (zw = ${fmt(s.zw, 1)} m):</strong> Poniżej zwierciadła przyjęto γ' = ${fmt(s.gammap, 1)} kN/m³. Parcie hydrostatyczne u(H) = 10 · (${fmt(s.H, 1)} - ${fmt(s.zw, 1)}) = ${fmt(s.uBot, 1)} kPa, co daje wypadkową wody Ew = ${fmt(s.Ew, 1)} kN/m.</div>`
+        : `<div class="step-line"><strong>4. Woda gruntowa:</strong> Zwierciadło poniżej podstawy ściany — w obliczeniach użyto pełnego ciężaru γ = ${fmt(s.gamma, 1)} kN/m³ (Ew = 0).</div>`;
+
+      container.innerHTML = `
+        <div class="step-line"><strong>1. Współczynniki graniczne:</strong> ${kFormula}</div>
+        <div class="step-line"><strong>2. Naprężenie pionowe efektywne w podstawie (z = ${fmt(s.H, 1)} m):</strong> σ'z = ${fmt(s.q, 1)} + ${fmt(s.gamma, 1)}·${fmt(s.zw, 1)}${s.zw < s.H ? ` + ${fmt(s.gammap, 1)}·${fmt(s.H - s.zw, 1)}` : ``} = ${fmt(s.q + s.gamma * s.zw + s.gammap * Math.max(0, s.H - s.zw), 1)} kPa → eah(H) = ${fmt(s.eaBot, 2)} kPa.</div>
+        ${crackLine}
+        ${waterLine}
+        <div class="step-line"><strong>5. Siły wypadkowe na 1 mb ściany:</strong> Eah = ${fmt(s.Eah, 1)} kN/m, Ew = ${fmt(s.Ew, 1)} kN/m, łączne parcie poziome = ${fmt(s.Eah + s.Ew, 1)} kN/m; odpór przed ścianą Ep = ${fmt(s.Ep, 1)} kN/m.</div>
+      `;
+    }
+
+    /* =========================================================================
+       SECTION 4: RETAINING WALL STABILITY SIMULATOR
+       ========================================================================= */
+    function setStabControlsFromState() {
+      const st = appState.stab;
+      const pairs = [
+        [`stab-type`, st.type],
+        [`rng-stab-b`, st.b], [`num-stab-b`, st.b],
+        [`rng-stab-h`, st.h], [`num-stab-h`, st.h],
+        [`rng-stab-phi`, st.phi], [`num-stab-phi`, st.phi],
+        [`rng-stab-hp`, st.hp], [`num-stab-hp`, st.hp]
+      ];
+      pairs.forEach(function(p) {
+        const el = document.getElementById(p[0]);
+        if (el) el.value = p[1];
+      });
+      const chk = document.getElementById(`chk-stab-passive`);
+      if (chk) chk.checked = !!st.usePassive;
+    }
+
+    function syncStabFromSlider(key, val) {
+      const numEl = document.getElementById(`num-stab-${key}`);
+      if (numEl) numEl.value = val;
+      appState.stab[key] = parseFloat(val);
+      updateStability();
+    }
+
+    function syncStabFromNumber(key, val) {
+      const rngEl = document.getElementById(`rng-stab-${key}`);
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed)) {
+        if (rngEl) rngEl.value = parsed;
+        appState.stab[key] = parsed;
+      }
+      updateStability();
+    }
+
+    function updateStability() {
+      const typeEl = document.getElementById(`stab-type`);
+      const chkEl = document.getElementById(`chk-stab-passive`);
+      if (typeEl) appState.stab.type = typeEl.value;
+      if (chkEl) appState.stab.usePassive = chkEl.checked;
+
+      const st = appState.stab;
+      const B = Math.min(4.8, Math.max(1.4, Number(st.b) || 2.5));
+      const H = Math.min(7.0, Math.max(2.5, Number(st.h) || 4.0));
+      const phi = Math.min(40, Math.max(20, Number(st.phi) || 32));
+      const hp = Math.min(2.0, Math.max(0, Number(st.hp) || 0.8));
+
+      const gammaSoil = 18.5;
+      const gammaConc = 24.0;
+      const qSur = 10.0;
+
+      const Ka = Math.pow(Math.tan(deg2rad(45 - phi / 2)), 2);
+      const Kp = Math.pow(Math.tan(deg2rad(45 + phi / 2)), 2);
+
+      // Active thrust on back face
+      const eaTop = qSur * Ka;
+      const eaBot = (qSur + gammaSoil * H) * Ka;
+      const Eah = 0.5 * (eaTop + eaBot) * H;
+      // Line of action above toe O
+      const zEah = (eaTop * H * (H / 2) + 0.5 * (eaBot - eaTop) * H * (H / 3)) / Eah;
+      const M_overturn = Eah * zEah;
+
+      // Passive resistance (50% if enabled)
+      const EpFull = 0.5 * gammaSoil * hp * hp * Kp;
+      const EpRed = st.usePassive ? 0.5 * EpFull : 0;
+      const M_passive = EpRed * (hp / 3);
+
+      // Wall self weight and backfill on heel
+      let N = 0;
+      let M_stabilizing = 0;
+      let Gw = 0, Gs = 0;
+
+      if (st.type === `gravity`) {
+        // Trapezoidal gravity wall: vertical back face at x=B, top width bt = min(0.6, 0.3*B)
+        const bt = Math.min(0.65, 0.35 * B);
+        // Rectangle part from x = B - bt to B
+        const W_rect = bt * H * gammaConc;
+        const x_rect = B - bt / 2;
+        // Triangle front part from x = 0 to B - bt
+        const bw_tri = Math.max(0, B - bt);
+        const W_tri = 0.5 * bw_tri * H * gammaConc;
+        const x_tri = (2 / 3) * bw_tri;
+
+        Gw = W_rect + W_tri;
+        N = Gw;
+        M_stabilizing = W_rect * x_rect + W_tri * x_tri + M_passive;
+      } else {
+        // Cantilever L-wall: toe 0.35m, stem 0.35m, footing 0.45m, heel takes backfill
+        const toe = Math.min(0.45, 0.18 * B);
+        const tStem = 0.35;
+        const tFoot = 0.45;
+        const heel = Math.max(0.2, B - toe - tStem);
+
+        const W_foot = B * tFoot * gammaConc;
+        const x_foot = B / 2;
+        const W_stem = tStem * (H - tFoot) * gammaConc;
+        const x_stem = toe + tStem / 2;
+        Gw = W_foot + W_stem;
+
+        // Soil and surcharge on heel
+        Gs = heel * (H - tFoot) * gammaSoil;
+        const Gq = heel * qSur;
+        const x_heel = toe + tStem + heel / 2;
+
+        N = Gw + Gs + Gq;
+        M_stabilizing = W_foot * x_foot + W_stem * x_stem + (Gs + Gq) * x_heel + M_passive;
+      }
+
+      // Base friction
+      const deltaBase = deg2rad((2 / 3) * phi);
+      const R_slide = N * Math.tan(deltaBase) + EpRed;
+      const SF_slide = R_slide / Eah;
+      const SF_overturn = M_stabilizing / M_overturn;
+
+      // Eccentricity e from base center B/2
+      const xR = (M_stabilizing - M_overturn) / N;
+      const ecc = B / 2 - xR;
+      const eccLimit = B / 6;
+
+      let sigmaMax = 0, sigmaMin = 0;
+      let uplift = false;
+      if (xR <= 0) {
+        uplift = true;
+        sigmaMax = 999;
+        sigmaMin = 0;
+      } else if (Math.abs(ecc) <= eccLimit) {
+        sigmaMax = (N / B) * (1 + (6 * ecc) / B);
+        sigmaMin = (N / B) * (1 - (6 * ecc) / B);
+      } else {
+        uplift = true;
+        sigmaMax = (2 * N) / (3 * xR);
+        sigmaMin = 0;
+      }
+
+      // Update UI KPIs
+      const elSlide = document.getElementById(`stab-sf-slide`);
+      const elSlideSt = document.getElementById(`stab-slide-status`);
+      const elOver = document.getElementById(`stab-sf-overturn`);
+      const elOverSt = document.getElementById(`stab-overturn-status`);
+      const elEcc = document.getElementById(`stab-ecc`);
+      const elEccLim = document.getElementById(`stab-ecc-limit`);
+      const elSig = document.getElementById(`stab-sigma`);
+      const elSigSt = document.getElementById(`stab-sigma-status`);
+      const elDiag = document.getElementById(`stab-diagnosis`);
+      const elBadge = document.getElementById(`stab-overall-badge`);
+
+      const passSlide = SF_slide >= 1.5;
+      const passOver = SF_overturn >= 1.5;
+      const passEcc = Math.abs(ecc) <= eccLimit && xR > 0;
+      const allPass = passSlide && passOver && passEcc;
+
+      if (elSlide) {
+        elSlide.textContent = fmt(SF_slide, 2);
+        elSlide.className = `kpi-value ${passSlide ? `accent-pos` : `accent-err`}`;
+      }
+      if (elSlideSt) elSlideSt.textContent = passSlide ? `Spełniony (≥ 1,50)` : `Niespełniony (< 1,50)`;
+
+      if (elOver) {
+        elOver.textContent = fmt(SF_overturn, 2);
+        elOver.className = `kpi-value ${passOver ? `accent-pos` : `accent-err`}`;
+      }
+      if (elOverSt) elOverSt.textContent = passOver ? `Spełniony (≥ 1,50)` : `Niespełniony (< 1,50)`;
+
+      if (elEcc) {
+        elEcc.textContent = `${fmt(ecc, 2)} m`;
+        elEcc.className = `kpi-value ${passEcc ? `accent-sky` : `accent-err`}`;
+      }
+      if (elEccLim) elEccLim.textContent = `Limit B/6 = ${fmt(eccLimit, 2)} m`;
+
+      if (elSig) {
+        elSig.textContent = xR <= 0 ? `Przewrót!` : `${fmt(sigmaMax, 0)} / ${fmt(sigmaMin, 0)} kPa`;
+        elSig.className = `kpi-value ${!uplift ? `` : `accent-err`}`;
+      }
+      if (elSigSt) {
+        elSigSt.textContent = !uplift ? `Docisk pod całą ławą` : `Oderwanie tylnej krawędzi!`;
+      }
+
+      if (elBadge) {
+        if (allPass) {
+          elBadge.textContent = `Wszystkie warunki spełnione`;
+          elBadge.className = `badge badge-positive`;
+        } else {
+          elBadge.textContent = `Przekroczony stan graniczny`;
+          elBadge.className = `badge badge-error`;
+        }
+      }
+
+      if (elDiag) {
+        if (allPass) {
+          elDiag.innerHTML = `<strong>Ocena układu:</strong> Wypadkowa działa w obrębie rdzenia ($|e| = ${fmt(Math.abs(ecc), 2)} \\le ${fmt(eccLimit, 2)}\\text{ m}$), zapas na poślizg ($${fmt(SF_slide, 2)}$) oraz obrót ($${fmt(SF_overturn, 2)}$) jest bezpieczny.`;
+        } else {
+          let reasons = [];
+          if (!passSlide) reasons.push(`zbyt niski zapas na poślizg`);
+          if (!passOver) reasons.push(`niewystarczający moment utrzymujący na obrót`);
+          if (!passEcc) reasons.push(`mimośród poza rdzeniem $B/6$ (częściowe odrywanie podstawy)`);
+          elDiag.innerHTML = `<strong>Wymagana korekta:</strong> ${reasons.join(`, `)}. Zwiększ szerokość fundamentu $B$ lub zastosuj ścianę kątową typu L, która wykorzystuje ciężar zasypki na pięcie.`;
+        }
+        renderMathSafe(elDiag);
+      }
+
+      drawStabilitySVG({
+        type: st.type, B, H, hp, Eah, zEah, EpRed, Gw, Gs, N, xR, ecc, eccLimit, sigmaMax, sigmaMin, uplift, allPass
+      });
+
+      persistState();
+    }
+
+    function drawStabilitySVG(s) {
+      const svg = document.getElementById(`svg-stability`);
+      if (!svg) return;
+
+      const W = 600, Hsvg = 400;
+      const baseY = 275;
+      const scale = Math.min(46, 200 / s.H);
+      const pxH = s.H * scale;
+      const pxB = s.B * scale;
+      const toeX = 210;
+      const heelX = toeX + pxB;
+      const topY = baseY - pxH;
+
+      // Wall shape
+      let wallShape = ``;
+      let soilOnHeel = ``;
+      if (s.type === `gravity`) {
+        const bt = Math.min(0.65, 0.35 * s.B) * scale;
+        wallShape = `<polygon points="${heelX - bt},${topY} ${heelX},${topY} ${heelX},${baseY} ${toeX},${baseY}" fill="var(--wall-fill)" stroke="var(--wall-stroke)" stroke-width="1.5"/>`;
+      } else {
+        const toePx = Math.min(0.45, 0.18 * s.B) * scale;
+        const stemPx = 0.35 * scale;
+        const footPx = 0.45 * scale;
+        const stemLeft = toeX + toePx;
+        const stemRight = stemLeft + stemPx;
+        soilOnHeel = `<rect x="${stemRight}" y="${topY}" width="${(heelX - stemRight).toFixed(1)}" height="${(pxH - footPx).toFixed(1)}" fill="var(--brass-fill-12)"/>`;
+        wallShape = `<polygon points="${stemLeft},${topY} ${stemRight},${topY} ${stemRight},${baseY - footPx} ${heelX},${baseY - footPx} ${heelX},${baseY} ${toeX},${baseY} ${toeX},${baseY - footPx} ${stemLeft},${baseY - footPx}" fill="var(--wall-fill)" stroke="var(--wall-stroke)" stroke-width="1.5"/>`;
+      }
+
+      // Front passive soil
+      const pxHp = s.hp * scale;
+      const frontSoil = s.hp > 0 ? `<rect x="40" y="${(baseY - pxHp).toFixed(1)}" width="${toeX - 40}" height="${pxHp.toFixed(1)}" fill="var(--soil-fill)"/>
+        <line x1="40" y1="${(baseY - pxHp).toFixed(1)}" x2="${toeX}" y2="${(baseY - pxHp).toFixed(1)}" stroke="var(--outline)" stroke-width="1.2"/>` : ``;
+
+      // Active thrust arrow
+      const yEah = baseY - s.zEah * scale;
+      const thrustArrow = `
+        <line x1="${heelX + 58}" y1="${yEah.toFixed(1)}" x2="${heelX + 4}" y2="${yEah.toFixed(1)}" stroke="var(--primary)" stroke-width="2.5"/>
+        <polygon points="${heelX + 3},${yEah.toFixed(1)} ${heelX + 13},${(yEah - 5).toFixed(1)} ${heelX + 13},${(yEah + 5).toFixed(1)}" fill="var(--primary)"/>
+        <text x="${heelX + 64}" y="${(yEah + 4).toFixed(1)}" fill="var(--primary)" font-family="var(--font-label)" font-size="11">Eah=${fmt(s.Eah,1)} kN/m</text>
+      `;
+
+      // Base pressure diagram under footing
+      const maxSigVis = 68;
+      const refSig = Math.max(120, s.sigmaMax);
+      const hMax = Math.min(maxSigVis, (s.sigmaMax / refSig) * maxSigVis);
+      const hMin = Math.max(0, (s.sigmaMin / refSig) * maxSigVis);
+
+      let stressPoly = ``;
+      const sigColor = s.uplift ? `var(--error)` : `var(--tertiary)`;
+      const sigFill = s.uplift ? `var(--error-fill-22)` : `var(--sky-fill-18)`;
+
+      if (s.xR <= 0) {
+        stressPoly = `<text x="${toeX + pxB / 2}" y="${baseY + 34}" fill="var(--error)" font-family="var(--font-label)" font-size="11" text-anchor="middle">Wypadkowa poza podstawą!</text>`;
+      } else if (!s.uplift) {
+        stressPoly = `
+          <polygon points="${toeX},${baseY} ${toeX},${(baseY + hMax).toFixed(1)} ${heelX},${(baseY + hMin).toFixed(1)} ${heelX},${baseY}" fill="${sigFill}" stroke="${sigColor}" stroke-width="1.8"/>
+          <text x="${toeX}" y="${(baseY + hMax + 15).toFixed(1)}" fill="${sigColor}" font-family="var(--font-label)" font-size="10">σmax=${fmt(s.sigmaMax,0)} kPa</text>
+          <text x="${heelX}" y="${(baseY + hMin + 15).toFixed(1)}" fill="${sigColor}" font-family="var(--font-label)" font-size="10" text-anchor="end">σmin=${fmt(s.sigmaMin,0)} kPa</text>
+        `;
+      } else {
+        const compLen = Math.min(pxB, 3 * s.xR * scale);
+        stressPoly = `
+          <polygon points="${toeX},${baseY} ${toeX},${(baseY + hMax).toFixed(1)} ${(toeX + compLen).toFixed(1)},${baseY}" fill="${sigFill}" stroke="${sigColor}" stroke-width="1.8"/>
+          <text x="${toeX}" y="${(baseY + hMax + 15).toFixed(1)}" fill="${sigColor}" font-family="var(--font-label)" font-size="10">σmax=${fmt(s.sigmaMax,0)} kPa (oderwanie!)</text>
+        `;
+      }
+
+      // Kern B/3 marker centered at B/2
+      const kernLeft = toeX + (s.B / 2 - s.eccLimit) * scale;
+      const kernRight = toeX + (s.B / 2 + s.eccLimit) * scale;
+      const xRpx = Math.max(toeX - 18, Math.min(heelX + 18, toeX + s.xR * scale));
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="${W}" height="${Hsvg}" fill="var(--background)"/>
+
+        <!-- Backfill -->
+        <rect x="${heelX}" y="${topY}" width="${W - 30 - heelX}" height="${pxH}" fill="var(--soil-fill)"/>
+        <line x1="${heelX}" y1="${topY}" x2="${W - 30}" y2="${topY}" stroke="var(--outline-variant)" stroke-width="1.5"/>
+        ${frontSoil}
+
+        <!-- Subgrade -->
+        <rect x="30" y="${baseY}" width="${W - 60}" height="115" fill="var(--soil-fill-deep)"/>
+        <line x1="30" y1="${baseY}" x2="${W - 30}" y2="${baseY}" stroke="var(--outline)" stroke-width="1"/>
+
+        ${soilOnHeel}
+        ${wallShape}
+        ${thrustArrow}
+
+        <!-- Kern B/6 indicator -->
+        <line x1="${kernLeft.toFixed(1)}" y1="${baseY - 4}" x2="${kernRight.toFixed(1)}" y2="${baseY - 4}" stroke="var(--positive)" stroke-width="3"/>
+        <circle cx="${xRpx.toFixed(1)}" cy="${baseY}" r="4.5" fill="${s.uplift ? `var(--error)` : `var(--positive)`}" stroke="var(--background)" stroke-width="1.5"/>
+        <text x="${(toeX + pxB / 2).toFixed(1)}" y="${baseY - 11}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" text-anchor="middle">Rdzeń (e ≤ B/6)</text>
+
+        <!-- Pivot O -->
+        <circle cx="${toeX}" cy="${baseY}" r="3.5" fill="var(--warning)"/>
+        <text x="${toeX - 8}" y="${baseY - 8}" fill="var(--warning)" font-family="var(--font-label)" font-size="11" text-anchor="end">O</text>
+
+        ${stressPoly}
+
+        <!-- Dimension B -->
+        <text x="${(toeX + pxB / 2).toFixed(1)}" y="${Hsvg - 12}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" text-anchor="middle">Szerokość B = ${fmt(s.B, 1)} m · Wysokość H = ${fmt(s.H, 1)} m</text>
+      `;
+    }
+
+    /* =========================================================================
+       SECTION 5: SELF-CHECK QUIZ
+       ========================================================================= */
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `Dla piasku drobnego o kącie tarcia wewnętrznego $\\phi' = 32^\\circ$ i zerowej spójności ($c'=0$) współczynniki Rankine’a spełniają zależność:`,
+        options: [
+          `$K_a = 0{,}307 < 1$ oraz $K_p = 3{,}255 > 1$`,
+          `$K_a = 3{,}255 > 1$ oraz $K_p = 0{,}307 < 1$`,
+          `$K_a = K_p = 1{,}000$`
+        ],
+        correct: 0,
+        explanation: `Współczynnik parcia czynnego jest zawsze mniejszy od jedności ($K_a = \\tan^2(45^\\circ - 16^\\circ) = 0{,}307$), a współczynnik odporu większy od jedności ($K_p = 1/K_a = 3{,}255$).`
+      },
+      {
+        id: `q2`,
+        question: `Jaki warunek musi spełniać mimośród $e$ wypadkowej sił w podstawie ściany oporowej o szerokości $B$, aby pod całą ławą występowały wyłącznie naprężenia ściskające?`,
+        options: [
+          `$|e| \\le B / 2$`,
+          `$|e| \\le B / 6$ (ok. $0{,}17\\,B$)`,
+          `$|e| \\ge B / 3$`
+        ],
+        correct: 1,
+        explanation: `Krytyczną wartością mimośrodu dla rozkładu trapezowego lub trójkątnego bez odrywania podstawy jest $B/6$ ($0{,}17\\,B$). Powyżej tej wartości tylna krawędź odrywa się od gruntu.`
+      },
+      {
+        id: `q3`,
+        question: `Jaką wartość dopuszczalnych osiadań przyjmuje się jako typowe kryterium dla obiektów mostowych w porównaniu z budynkami jednorodzinnymi?`,
+        options: [
+          `Do $50\\text{ mm}$ dla mostów i do $5\\text{ mm}$ dla domów jednorodzinnych`,
+          `Do $5\\text{ mm}$ dla obiektów mostowych (wobec ok. $50\\text{ mm}$ dla domów jednorodzinnych)`,
+          `Wartość osiadań w mostach nie jest ograniczana dzięki płytom przejściowym`
+        ],
+        correct: 1,
+        explanation: `Obiekty mostowe wymagają wyjątkowo sztywnego posadowienia (maks. ok. $5\\text{ mm}$), aby nie powstał tzw. „schodek” między osiadającym nasypem drogowym a konstrukcją mostu.`
+      },
+      {
+        id: `q4`,
+        question: `Które parametry podłoża wykluczają zastosowanie fundamentu bezpośredniego pod przyczółek i nakazują przejście na pale lub wzmocnienie podłoża?`,
+        options: [
+          `Piasek gruby zagęszczony ($I_D > 0{,}65$) oraz twardoplastyczna glina o $I_L = 0{,}10$`,
+          `Grunty organiczne (torfy, namuły), piaski luźne oraz grunty spoiste o $I_L > 0{,}25$`,
+          `Wszystkie grunty niespoiste o ziarnach powyżej $0{,}063\\text{ mm}$`
+        ],
+        correct: 1,
+        explanation: `W gruntach organicznych, luźnych piaskach lub gruntach spoistych o stopniu plastyczności $I_L > 0{,}25$ posadowienie bezpośrednie nie zapewnia wymaganej nośności ani sztywności.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map(function(q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        const optsHtml = q.options.map(function(opt, oi) {
+          let cls = `quiz-opt`;
+          if (chosen !== undefined) {
+            if (oi === q.correct) cls += ` is-correct`;
+            else if (oi === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oi})">${opt}</button>`;
+        }).join(``);
+
+        const fbHtml = chosen !== undefined
+          ? `<div class="quiz-feedback">${chosen === q.correct ? `<strong>Poprawnie.</strong> ` : `<strong>Wskazówka:</strong> `}${q.explanation}</div>`
+          : ``;
+
+        return `
+          <div class="quiz-card">
+            <div class="coord-label">Pytanie ${idx + 1} z ${QUIZ_DATA.length}</div>
+            <div>${q.question}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join(``);
+
+      updateQuizScore();
+      renderMathSafe(container);
+    }
+
+    function answerQuiz(qid, optionIdx) {
+      appState.quizAnswers[qid] = optionIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizScore() {
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (!badge) return;
+      let score = 0;
+      QUIZ_DATA.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correct) score++;
+      });
+      badge.textContent = `Wynik: ${score} / ${QUIZ_DATA.length}`;
+      badge.className = score === QUIZ_DATA.length ? `badge badge-positive` : `badge badge-brass`;
+    }
+
+    /* =========================================================================
+       MATH & REVEAL UTILITIES
+       ========================================================================= */
+    function renderMathSafe(rootEl) {
+      if (typeof renderMathInElement === `function`) {
+        try {
+          renderMathInElement(rootEl || document.body, {
+            delimiters: [
+              { left: `$$`, right: `$$`, display: true },
+              { left: `$`, right: `$`, display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          /* ignore katex error */
+        }
+      }
+    }
+
+    function setupRevealObserver() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    /* =========================================================================
+       BOOTSTRAPPING
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.kinematics) appState.kinematics = saved.kinematics;
+            if (saved.calc) appState.calc = Object.assign({}, appState.calc, saved.calc);
+            if (saved.stab) appState.stab = Object.assign({}, appState.stab, saved.stab);
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          /* fallback to defaults */
+        }
+      }
+
+      setKinematicsState(appState.kinematics);
+      setCalcControlsFromState();
+      computeEarthPressure();
+      setStabControlsFromState();
+      updateStability();
+      renderQuiz();
+      setupRevealObserver();
+
+      // Render KaTeX once scripts finish loading
+      if (typeof renderMathInElement === `function`) {
+        renderMathSafe(document.body);
+      } else {
+        window.addEventListener(`load`, function() {
+          renderMathSafe(document.body);
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

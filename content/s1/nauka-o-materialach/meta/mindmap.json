@@ -1,136 +1,419 @@
 {
-  "name": "Wymiary defektów i ich wpływ na zachowanie metali",
+  "name": "Metaloznawstwo i Stopy Żelaza",
   "children": [
     {
-      "name": "Defekty zerowymiarowe (0D / punktowe)",
+      "name": "Badania i Właściwości Materiałów",
       "children": [
         {
-          "name": "Rodzaje defektów punktowych",
+          "name": "Pomiary Twardości",
           "children": [
             {
-              "name": "Wakans: puste miejsce w sieci"
+              "name": "Metody Statyczne",
+              "children": [
+                {
+                  "name": "Brinella (HB/HBW) - kulka stalowa lub z węglików"
+                },
+                {
+                  "name": "Vickersa (HV) - ostrosłup diamentowy 136°"
+                },
+                {
+                  "name": "Rockwella (HR) - stożek diamentowy lub kulka"
+                },
+                {
+                  "name": "Knoopa i Grodzińskiego"
+                }
+              ]
             },
             {
-              "name": "Atom międzywęzłowy: atom w pozycji międzywęzłowej"
+              "name": "Metody Dynamiczne i Zarysowania",
+              "children": [
+                {
+                  "name": "Młotek Poldi"
+                },
+                {
+                  "name": "Metoda Shore'a"
+                }
+              ]
             },
             {
-              "name": "Atom substytucyjny: obcy atom w sieci"
-            },
-            {
-              "name": "Pary defektów Frenkla i Schottky'ego"
+              "name": "Klasyfikacja Obciążenia",
+              "children": [
+                {
+                  "name": "Makrotwardość (10 N - 29420 N)"
+                },
+                {
+                  "name": "Mikrotwardość (< 10 N)"
+                }
+              ]
             }
           ]
         },
         {
-          "name": "Wpływ na właściwości i procesy",
+          "name": "Badania Metalograficzne",
           "children": [
             {
-              "name": "Wzrost stężenia termicznego ze temperaturą"
+              "name": "Makroskopowe",
+              "children": [
+                {
+                  "name": "Obserwacja przełomów (kruchy, plastyczny, zmęczeniowy)"
+                },
+                {
+                  "name": "Badanie przekrojów (nieciągłości, budowa włóknista, złącza spawane)"
+                }
+              ]
             },
             {
-              "name": "Przyspieszanie procesów dyfuzji"
+              "name": "Mikroskopowe",
+              "children": [
+                {
+                  "name": "Zgłady nietrawione (wtrącenia niemetaliczne, grafit)"
+                },
+                {
+                  "name": "Zgłady wytrawione (mikrostruktura, ziarno, warstwy utwardzone)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Analiza Cieplna i Wykresy Równowagi",
+          "children": [
+            {
+              "name": "Krzywe chłodzenia i punkty krytyczne"
             },
             {
-              "name": "Wpływ mechaniczny w niskich temperaturach"
+              "name": "Stanowisko z termoparą (efekt Seebecka)"
+            },
+            {
+              "name": "Reguła faz Gibbsa (S = m - f + 1)"
+            },
+            {
+              "name": "Reguła dźwigni (udział faz i składników)"
             }
           ]
         }
       ]
     },
     {
-      "name": "Defekty jednowymiarowe (1D / liniowe)",
+      "name": "Układ Równowagi Fazowej Fe-Fe3C",
       "children": [
         {
-          "name": "Rodzaje dyslokacji",
+          "name": "Fazy i Składniki Strukturalne",
           "children": [
             {
-              "name": "Dyslokacja krawędziowa: dodatkowa półpłaszczyzna"
+              "name": "Ferryt (α) - roztwór stały C w Feα (max 0,022% C)"
             },
             {
-              "name": "Dyslokacja śrubowa: przesunięcie wokół osi"
+              "name": "Austenit (γ) - roztwór stały C w Feγ (max 2,14% C)"
             },
             {
-              "name": "Dyslokacja mieszana: cechy obu typów"
+              "name": "Cementyt (Fe3C) - węglik żelaza (6,67% C; I, II, III-rzędowy)"
+            },
+            {
+              "name": "Perlit - eutektoid (ferryt + cementyt, 0,76% C)"
+            },
+            {
+              "name": "Ledeburyt - eutektyka (austenit + cementyt, 4,3% C)"
+            },
+            {
+              "name": "Ledeburyt Przemieniony - perlit + cementyt (poniżej 727°C)"
             }
           ]
         },
         {
-          "name": "Wpływ na zachowanie metali",
+          "name": "Podział Stopów Żelaza wg Zawartości C",
           "children": [
             {
-              "name": "Umożliwianie poślizgu i odkształcenia plastycznego"
+              "name": "Stopy czystego żelaza (< 0,022% C)"
             },
             {
-              "name": "Gęstość dyslokacji: suma linii w objętości"
+              "name": "Stale (0,022% - 2,14% C)",
+              "children": [
+                {
+                  "name": "Podeutektoidalne (0,022% - 0,76% C) -> Ferryt + Perlit"
+                },
+                {
+                  "name": "Eutektoidalne (~0,76% C) -> Perlit"
+                },
+                {
+                  "name": "Nadeutektoidalne (0,76% - 2,14% C) -> Perlit + Cementyt II"
+                }
+              ]
             },
             {
-              "name": "Celowe generowanie do umacniania metali"
+              "name": "Żeliwa Białe (2,14% - 6,67% C)",
+              "children": [
+                {
+                  "name": "Podeutektyczne (2,14% - 4,3% C) -> Perlit + Fe3CII + Ledeburyt przem."
+                },
+                {
+                  "name": "Eutektyczne (4,3% C) -> Ledeburyt przemieniony"
+                },
+                {
+                  "name": "Nadeutektyczne (> 4,3% C) -> Fe3CI + Ledeburyt przemieniony"
+                }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "name": "Defekty dwuwymiarowe (2D / powierzchniowe)",
+      "name": "Stale Węglowe i Stopowe",
       "children": [
         {
-          "name": "Rodzaje powierzchni i granic",
+          "name": "Stale Węglowe (Niestopowe)",
           "children": [
             {
-              "name": "Granice ziaren: styk obszarów o różnej orientacji"
+              "name": "Konstrukcyjne (ogólnego i określonego przeznaczenia)"
             },
             {
-              "name": "Bliźniaki: lustrzane odbicie struktury"
+              "name": "Narzędziowe (np. N5-N13, płytko i głęboko hartujące się)"
             },
             {
-              "name": "Błędy ułożenia płaszczyzn krystalograficznych"
+              "name": "O szczególnych właściwościach (np. łatwo skrawalne)"
+            },
+            {
+              "name": "Wpływ C: wzrost Re, Rm, twardości; spadek A, Z, KV, spawalności"
             }
           ]
         },
         {
-          "name": "Wpływ na pękanie i strukturę",
+          "name": "Stale Stopowe Konstrukcyjne",
           "children": [
             {
-              "name": "Przełom kruchy: pękanie wzdłuż wiązań"
+              "name": "Do ulepszania cieplnego (np. 40HM, 30HGS, 30H2N2M)"
             },
             {
-              "name": "Linie zmęczeniowe: przełom muszlowy"
+              "name": "Do utwardzania powierzchniowego (nawęglanie, azotowanie)"
             },
             {
-              "name": "Drogi łatwej dyfuzji w materiale"
+              "name": "Sprężynowe (wysoka granica sprężystości)"
+            },
+            {
+              "name": "Rola mikrododatków (V, Ti, Nb, Mo, B)"
+            }
+          ]
+        },
+        {
+          "name": "Stale o Szczególnych Właściwościach",
+          "children": [
+            {
+              "name": "Nierdzewne i Kwasoodporne (ferrytyczne OH13, martenzytyczne, austenityczne 1H18N9)"
+            },
+            {
+              "name": "Żaroodporne i Żarowytrzymałe (np. H25T, H23N13, zaworowe H9S2)"
+            },
+            {
+              "name": "Odporne na ścieranie (np. stal Hadfielda 110G12)"
+            }
+          ]
+        },
+        {
+          "name": "Stale Narzędziowe Stopowe",
+          "children": [
+            {
+              "name": "Do pracy na zimno (wysoka odporność na ścieranie)"
+            },
+            {
+              "name": "Do pracy na gorąco (np. WNL, WLB, odporność na odpuszczanie)"
+            },
+            {
+              "name": "Szybkotnące (np. SW18, SW7M, SK10V - twardość w podwyższonej temp.)"
             }
           ]
         }
       ]
     },
     {
-      "name": "Defekty trójwymiarowe (3D / objętościowe)",
+      "name": "Żeliwa",
       "children": [
         {
-          "name": "Rodzaje defektów objętościowych",
+          "name": "Żeliwa Białe",
           "children": [
             {
-              "name": "Pory: puste przestrzenie z gazem"
+              "name": "Węgiel związany w Fe3C"
             },
             {
-              "name": "Wtrącenia obcych faz i cząstek"
+              "name": "Wysoka twardość i kruchość, brak obróbki skrawaniem"
             },
             {
-              "name": "Makroskopowe szczeliny i pęknięcia"
+              "name": "Zastosowanie: elementy odporne na ścieranie, kule młynów"
             }
           ]
         },
         {
-          "name": "Wpływ na zastosowanie i modyfikację",
+          "name": "Żeliwa z Grafitem",
           "children": [
             {
-              "name": "Widoczność defektów gołym okiem"
+              "name": "Szare (grafit płatkowy)",
+              "children": [
+                {
+                  "name": "Dobre tłumienie drgań, skrawalność, właściwości odlewnicze"
+                },
+                {
+                  "name": "Oznaczenie np. Zl200"
+                }
+              ]
             },
             {
-              "name": "Stopy umacniane wydzieleniowo"
+              "name": "Sferoidalne (grafit kulkowy)",
+              "children": [
+                {
+                  "name": "Modyfikowane Mg/Ce"
+                },
+                {
+                  "name": "Wysokie właściwości mechaniczne i ciągliwość (np. Zs40012)"
+                }
+              ]
             },
             {
-              "name": "Osłabienie właściwości przy braku kontroli"
+              "name": "Ciągliwe (grafit postrzępiony / węgiel żarzenia)",
+              "children": [
+                {
+                  "name": "Wyżarzanie odlewów z żeliwa białego"
+                },
+                {
+                  "name": "Czarne (ferrytyczne B 30-06), Perlityczne (P 45-06), Białe (odwęglone W 35-04)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rola Osnowy i Grafitu",
+          "children": [
+            {
+              "name": "Osnowa: ferrytyczna, perlityczna lub mieszana"
+            },
+            {
+              "name": "Grafit jako wewnętrzny karb (obniża wytrzymałość, poprawia smarowanie)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Obróbka Cieplna i Cieplno-Chemiczna",
+      "children": [
+        {
+          "name": "Obróbka Cieplna Stali",
+          "children": [
+            {
+              "name": "Wyżarzanie",
+              "children": [
+                {
+                  "name": "Ujednolicające, Normalizujące, Zmiękczające (sferoidyzacja)"
+                },
+                {
+                  "name": "Odprężające, Rekrystalizujące"
+                }
+              ]
+            },
+            {
+              "name": "Hartowanie",
+              "children": [
+                {
+                  "name": "Przemiana martenzytyczna (bezdyfuzyjna, sieć tetragonalna)"
+                },
+                {
+                  "name": "Przemiana bainityczna (bainit górny i dolny)"
+                },
+                {
+                  "name": "Wykresy CTPi oraz CTPc"
+                }
+              ]
+            },
+            {
+              "name": "Odpuszczanie",
+              "children": [
+                {
+                  "name": "Niskie (150-250°C) - martenzyt odpuszczony"
+                },
+                {
+                  "name": "Średnie (350-500°C) - troostyt odpuszczony"
+                },
+                {
+                  "name": "Wysokie (500-Ac1) - sorbit odpuszczony (ulepszanie cieplne = hartowanie + wysokie odpuszczanie)"
+                }
+              ]
+            },
+            {
+              "name": "Hartowność (kryterium doboru, próbka Jominy'ego, D0)"
+            }
+          ]
+        },
+        {
+          "name": "Obróbka Cieplno-Chemiczna",
+          "children": [
+            {
+              "name": "Mechanizmy: Dyfuzja atomowa i reakcyjna (I i II prawo Ficka)"
+            },
+            {
+              "name": "Nawęglanie (ośrodek stały, gazowy, ciekły, jonowe; stale 0,1-0,25% C)"
+            },
+            {
+              "name": "Azotowanie (konwencjonalne NH3, antykorozyjne, jonowe; stale z Al, Cr, Mo, V)"
+            },
+            {
+              "name": "Inne (nawęglanie dyspersyjne, utwardzanie wydzieleniowe stopów Al)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stopy Metali Nieżelaznych",
+      "children": [
+        {
+          "name": "Stopy Miedzi (Cu)",
+          "children": [
+            {
+              "name": "Mosiądze (Cu + Zn)",
+              "children": [
+                {
+                  "name": "Odlewnicze i do przeróbki plastycznej"
+                },
+                {
+                  "name": "Dwuskładnikowe (faza α, α+β) i wieloskładnikowe (z Pb, Al, Mn, Si)"
+                }
+              ]
+            },
+            {
+              "name": "Brązy (Cu + inny główny dodatek)",
+              "children": [
+                {
+                  "name": "Cynowe (np. CuSn10), Aluminiowe (np. CuAl10Fe3Mn2), Krzemowe, Berylowe"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Stopy Aluminium (Al)",
+          "children": [
+            {
+              "name": "Odlewnicze - Siluminy (układ Al-Si, eutektyka 12,6% Si, modyfikacja Na)"
+            },
+            {
+              "name": "Do przeróbki plastycznej - Durale (Al-Cu-Mg, np. PA6), Alumen (Al-Mn1)"
+            },
+            {
+              "name": "Obróbka cieplna: przesycanie i starzenie (naturalne/sztuczne, strefy G-P)"
+            }
+          ]
+        },
+        {
+          "name": "Stopy Łożyskowe",
+          "children": [
+            {
+              "name": "Zasada Charpy'ego (miękka osnowa + twarde kryształy nośne)"
+            },
+            {
+              "name": "Stopy cynowe (np. Ł83) i ołowiowe (np. Ł16, Ł10As)"
+            },
+            {
+              "name": "Brązy ołowiowe i siatkowe stopy Al-Sn20 (odwrócona zasada Charpy'ego)"
             }
           ]
         }

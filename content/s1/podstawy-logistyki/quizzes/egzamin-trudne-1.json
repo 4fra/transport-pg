@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Zaliczenie - część 1 (7W, ABC-XYZ, EOQ, ROP)",
+  "topic": "podstawy-i-zapasy",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Przedsiębiorstwo produkcyjne zgłasza stałe miesięczne zapotrzebowanie na surowiec w wysokości $d_{m} = 400$ sztuk (rok liczy 12 miesięcy). Koszt złożenia jednego zamówienia wynosi $S = 50\\text{ zł}$, a roczny koszt utrzymania jednej sztuki w magazynie wynosi $H = 12\\text{ zł}$. Ile wynosi ekonomiczna wielkość zamówienia (EWZ)?",
+      "options": [
+        "200 sztuk",
+        "58 sztuk",
+        "400 sztuk",
+        "141 sztuk"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prawidłowe obliczenie wymaga wyznaczenia popytu rocznego $D = 400 \\cdot 12 = 4800$ sztuk, a następnie zastosowania wzoru $EWZ = \\sqrt{\\frac{2DS}{H}} = \\sqrt{\\frac{2 \\cdot 4800 \\cdot 50}{12}} = \\sqrt{40000} = 200$ sztuk."
+    },
+    {
+      "id": "q2",
+      "prompt": "Przedsiębiorstwo handlowe odnotowuje średnie dzienne zużycie produktu na poziomie $d = 20$ sztuk. Czas realizacji zamówienia przez dostawcę wynosi $L = 5$ dni. Ze względu na ryzyko opóźnień zdecydowano o utrzymaniu zapasu bezpieczeństwa $SS = 40$ sztuk. Przy jakim poziomie zapasu ($ROP$) należy złożyć kolejne zamówienie?",
+      "options": [
+        "140 sztuk",
+        "100 sztuk",
+        "60 sztuk",
+        "200 sztuk"
+      ],
+      "correctIndex": 0,
+      "explanation": "Punkt ponownego zamawiania z uwzględnieniem zapasu bezpieczeństwa wylicza się ze wzoru $ROP = (d \\cdot L) + SS = (20 \\cdot 5) + 40 = 140$ sztuk."
+    },
+    {
+      "id": "q3",
+      "prompt": "Dla danej grupy towarowej wielkość pojedynczego zamówienia wynosi $Q = 500$ sztuk, roczny popyt wynosi $D = 10\\ 000$ sztuk, koszt złożenia zamówienia to $S = 100\\text{ zł}$, a roczny koszt utrzymania sztuki w magazynie to $H = 4\\text{ zł}$. Ile wynosi całkowity roczny koszt utrzymania zapasów i zamawiania?",
+      "options": [
+        "3000 zł",
+        "2000 zł",
+        "1000 zł",
+        "5000 zł"
+      ],
+      "correctIndex": 0,
+      "explanation": "Całkowity koszt jest sumą kosztów utrzymania i zamawiania: $\\left(\\frac{Q}{2}\\right)H + \\left(\\frac{D}{Q}\\right)S = \\left(\\frac{500}{2}\\right) \\cdot 4 + \\left(\\frac{10000}{500}\\right) \\cdot 100 = 1000 + 2000 = 3000\\text{ zł}$."
+    },
+    {
+      "id": "q4",
+      "prompt": "W dwukryteriowej analizie zapasów połączenie metod ABC i XYZ pozwala na precyzyjny podział asortymentu. Na jakich parametrach opierają się odpowiednio klasyfikacja ABC oraz klasyfikacja XYZ?",
+      "options": [
+        "Klasyfikacja ABC bazuje na skumulowanej wartości sprzedaży/zużycia, natomiast XYZ opisuje dynamikę oraz regularność zużycia towaru.",
+        "Klasyfikacja ABC mierzy wyłącznie fizyczną masę produktów, podczas gdy XYZ określa marżę jednostkową.",
+        "Klasyfikacja ABC dotyczy czasu dostawy, a XYZ opiera się na liczbie dostawców.",
+        "Klasyfikacja ABC służy ocenie dostawców, a XYZ określa koszt transportu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Metoda ABC dzieli asortyment według kryterium wartościowego (np. udziału w wartości sprzedaży), a metoda XYZ według dynamiki zużycia i dokładności prognozowania."
+    },
+    {
+      "id": "q5",
+      "prompt": "Firma logistyczna dostarczyła towar dokładnie pod wskazany adres klienta, o wyznaczonej godzinie, zachowując uzgodniony koszt oraz wymagany stan techniczny (jakość) i wolumen dostawy. Okazało się jednak, że dostarczono inny model urządzenia niż zamawiany. Który element zasady 7W został naruszony?",
+      "options": [
+        "Właściwy produkt",
+        "Właściwa jakość",
+        "Właściwe miejsce",
+        "Właściwa ilość"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mimo zachowania czasu, miejsca, ilości, jakości technicznej i kosztu, dostarczenie niewłaściwego indeksu asortymentowego narusza warunek dostarczenia właściwego produktu."
+    },
+    {
+      "id": "q6",
+      "prompt": "Zarządzanie logistyczne ewoluowało od prostego transferu dóbr do zintegrowanych łańcuchów dostaw. Co stanowi kluczową cechę odróżniającą logistykę w obrębie jednego przedsiębiorstwa od zarządzania łańcuchem dostaw (SCM)?",
+      "options": [
+        "Logistyka wewnątrzfirmowa koncentruje się na koordynacji zaopatrzenia, produkcji i dystrybucji w granicach jednego podmiotu, podczas gdy łańcuch dostaw integruje przepływy między wieloma niezależnymi partnerami rynkowymi.",
+        "Logistyka wewnątrzfirmowa dotyczy wyłącznie transportu międzynarodowego, podczas gdy łańcuch dostaw ogranicza się do pracy magazynu lokalnego.",
+        "Łańcuch dostaw obejmuje wyłącznie relacje z dostawcami surowców, nie uwzględniając klientów końcowych.",
+        "Logistyka wewnątrzfirmowa eliminuje potrzebę prognozowania popytu i planowania dystrybucji."
+      ],
+      "correctIndex": 0,
+      "explanation": "Łańcuch dostaw rozszerza zakres integracji poza wewnętrzne struktury firmy, obejmując koordynację procesów od dostawców surowców po ostatecznych konsumentów."
+    },
+    {
+      "id": "q7",
+      "prompt": "Przedsiębiorstwo zamawiające produkcję opakowań podało w zapytaniu ofertowym dokładny skład chemiczny tworzywa, grubość ścianek oraz wytyczne dotyczące parametrów procesu wytłaczania. Jaki sposób opisu zamówienia zastosowano?",
+      "options": [
+        "Opis według specyfikacji",
+        "Opis według charakterystyki wyniku",
+        "Opis według punktu ROP",
+        "Opis według wskaźnika DRP"
+      ],
+      "correctIndex": 0,
+      "explanation": "Opis według specyfikacji definiuje konkretne cechy produktu, materiały oraz technologię i wymagane etapy procesu produkcyjnego."
+    },
+    {
+      "id": "q8",
+      "prompt": "Sieć handlowa z sektora e-commerce wprowadziła opłatę za zwroty realizowane za pośrednictwem kuriera, pozostawiając opcję bezpłatnego zwrotu w sklepach stacjonarnych. Jaki jest główny cel logistyczny takiego działania?",
+      "options": [
+        "Skierowanie strumienia zwrotów do własnych węzłów stacjonarnych w celu obniżenia kosztów transportu i przyspieszenia ponownego wprowadzenia towaru do sprzedaży.",
+        "Całkowite wyeliminowanie możliwości dokonywania zwrotów przez klientów detalicznych.",
+        "Zwiększenie liczby odrzuconych zwrotów ze względów formalnych.",
+        "Rezygnacja z konieczności dokonywania oceny stanu technicznego zwracanego towaru."
+      ],
+      "correctIndex": 0,
+      "explanation": "Optymalizacja logistyki odzysku zmierza do kontroli kanału i czasu zwrotu, co obniża koszty wykonawcze i skraca cykl odnawiania zapasu."
+    },
+    {
+      "id": "q9",
+      "prompt": "Przedsiębiorstwo podjęło decyzję o podwojeniu wielkości wielkości zamówienia $Q$ przy zachowaniu stałego rocznego popytu $D$. Jak zmiana ta wpłynie na średni stan zapasu cyklicznego $\\frac{Q}{2}$ oraz roczną liczbę składanych zamówień $\\frac{D}{Q}$?",
+      "options": [
+        "Średni stan zapasu cyklicznego wzrośnie dwukrotnie, a roczna liczba zamówień spadnie o połowę.",
+        "Zarówno średni stan zapasu, jak i liczba zamówień wzrosną dwukrotnie.",
+        "Średni stan zapasu spadnie o połowę, a liczba zamówień wzrośnie dwukrotnie.",
+        "Średni stan zapasu i liczba zamówień pozostaną bez zmian."
+      ],
+      "correctIndex": 0,
+      "explanation": "Średni zapas cykliczny wynosi $\\frac{Q}{2}$, więc podwojenie $Q$ podwaja zapas. Liczba zamówień to $\\frac{D}{Q}$, więc zwiększenie mianownika $Q$ dwukrotnie zmniejsza ich liczbę o połowę."
+    },
+    {
+      "id": "q10",
+      "prompt": "Zgodnie z zasadami logistyki zaopatrzenia, od czego w pierwszej kolejności powinien zależeć stopień złożoności i rozbudowania procedur oceny dostawców?",
+      "options": [
+        "Od złożoności i wartości produktu lub usługi oraz planowanego charakteru relacji z dostawcą.",
+        "Od odległości geograficznej magazynu firmy od najbliższego węzła kolejowego.",
+        "Wyłącznie od liczby zatrudnionych pracowników w dziale marketingu dostawcy.",
+        "Od wysokości stawki podatku od nieruchomości opłacanej przez dostawcę."
+      ],
+      "correctIndex": 0,
+      "explanation": "Stopień skomplikowania systemu oceny dostawców rośnie proporcjonalnie do wartości przedmiotu zakupu, jego złożoności technicznej oraz strategicznego wymiaru współpracy."
+    }
+  ]
+}

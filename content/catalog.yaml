@@ -360,36 +360,111 @@ semesters:
       - slug: podstawy-budownictwa
         title: "Podstawy budownictwa"
         shortTitle: "Budownictwo"
+        mindMapPath: "content/s1/podstawy-budownictwa/meta/mindmap.json"
+        dataTablePath: "content/s1/podstawy-budownictwa/meta/wzory.csv"
+        audioPath: "/media/audio/s1/podstawy-budownictwa.opus"
+        audioTitle: "Przegląd semestru - Podstawy budownictwa"
+        audioDurationMin: 7
         modules:
-          - slug: fundamenty-i-parcie
-            title: "Fundamenty, grunty i Eurokod 7"
+          - slug: prawo-i-konstrukcje
+            title: "Prawo budowlane, obciążenia i stany SGN/SGU"
             order: 1
+            tier: "A"
+            estMinutes: 25
+            summary: "Proces inwestycyjny, obciążenia konstrukcji, schematy statyczne oraz stany graniczne SGN i SGU."
+            cheatSheet:
+              coreFormulas:
+                - "$E_d \\le R_d \\quad (\\text{SGN: nośność})$"
+                - "$E_d \\le C_d \\quad (\\text{SGU: ugięcia, rysy, drgania})$"
+              algorithmSteps:
+                - "Rozpoznaj uczestników procesu inwestycyjnego i wymagane decyzje administracyjne."
+                - "Sklasyfikuj obciążenia jako stałe ($G$), zmienne ($Q$) lub wyjątkowe ($A$)."
+                - "Oddziel sprawdzenie bezpieczeństwa konstrukcji (SGN) od komfortu użytkowania (SGU)."
+              pitfalls:
+                - "Mylenie SGU (nadmierne ugięcie lub zarysowanie) z awarią konstrukcyjną (SGN)."
+                - "Pomijanie współczynników częściowych bezpieczeństwa w kombinacjach obliczeniowych."
+            interactiveReportPath: "/reports/s1/podstawy-budownictwa/prawo-i-konstrukcje.html"
+            quizPath: "content/s1/podstawy-budownictwa/quizzes/prawo-i-konstrukcje.json"
+            updatedAt: "2026-12-30"
+          - slug: grunty-i-eurokod-7
+            title: "Grunty budowlane i klasyfikacja Eurokod 7"
+            order: 2
+            tier: "S"
+            estMinutes: 30
+            summary: "Parametry geotechniczne, porowatość, spójność, kąt tarcia wewnętrznego i symbole wg Eurokodu 7."
+            cheatSheet:
+              coreFormulas:
+                - "$e = \\frac{n}{1 - n}, \\quad n = \\frac{e}{1 + e}$"
+                - "$\\tau_f = c' + \\sigma' \\tan\\varphi' \\quad (\\text{Coulomb-Mohr})$"
+              algorithmSteps:
+                - "Odczytaj symbol gruntu wg Eurokodu 7 od końca (frakcja główna wielką literą na końcu)."
+                - "Rozróżnij grunty niespoiste (piaski, żwiry) od spoistych (pyły, gliny, iły)."
+                - "Sprawdź wpływ zwierciadła wody gruntowej na naprężenia efektywne $\\sigma'$."
+              pitfalls:
+                - "Czytanie symbolu np. `saCl` od lewej zamiast od prawej (to glina z domieszką piasku)."
+                - "Mylenie porowatości $n$ (stosunek do objętości całkowitej) ze wskaźnikiem porowatości $e$ (do szkieletu)."
+            interactiveReportPath: "/reports/s1/podstawy-budownictwa/grunty-i-eurokod-7.html"
+            quizPath: "content/s1/podstawy-budownictwa/quizzes/grunty-i-eurokod-7.json"
+            flashcardsPath: "content/s1/podstawy-budownictwa/flashcards/fundamenty-ec7.json"
+            updatedAt: "2026-12-30"
+          - slug: fundamenty-i-parcie
+            title: "Fundamenty bezpośrednie i naciski krawędziowe"
+            order: 3
             tier: "S"
             estMinutes: 35
-            summary: "Fundamenty bezpośrednie i pośrednie, stany SGN/SGU, parcie gruntu i naciski krawędziowe."
+            summary: "Ławy, stopy, płyty i pale, mimośród, warunek rdzenia B/6 oraz naciski pod podstawą."
             cheatSheet:
               coreFormulas:
                 - "$e_B = \\frac{M}{V}, \\quad |e_B| \\le \\frac{B}{6} \\implies \\text{cała podstawa ściskana}$"
                 - "$q_{1,2} = \\frac{V}{B\\cdot L}\\left(1 \\pm \\frac{6e_B}{B}\\right)$"
-                - "$K_a = \\tan^2\\left(45^\\circ - \\frac{\\varphi}{2}\\right)$"
               algorithmSteps:
                 - "Sprawdź jednostki wszystkich sił ($\\text{kN}$) i wymiarów ($\\text{m}$) - naprężenia podawaj w $\\text{kPa}$."
                 - "Zsumuj siły pionowe $V$ i zredukuj momenty do środka podstawy fundamentu."
                 - "Oblicz mimośród $e_B = M/V$ i sprawdź warunek rdzenia $B/6$ przed użyciem wzoru trapezowego."
               pitfalls:
                 - "Wzór trapezowy na $q_1, q_2$ obowiązuje tylko wtedy, gdy wypadkowa leży w rdzeniu ($|e_B| \\le B/6$)."
-                - "W symbolach gruntów wg Eurokodu 7 frakcję główną zapisuje się na końcu oznaczenia."
+                - "Gdy $|e_B| > B/6$, część podstawy odrywa się i rozkład naprężeń jest trójkątny."
             interactiveReportPath: "/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html"
-            flashcardsPath: "content/s1/podstawy-budownictwa/flashcards/fundamenty-ec7.json"
+            problemSetPath: "content/s1/podstawy-budownictwa/problems/fundamenty-i-naciski.json"
+            quizPath: "content/s1/podstawy-budownictwa/quizzes/fundamenty-i-parcie.json"
+            updatedAt: "2026-12-30"
+          - slug: sciany-oporowe-i-mosty
+            title: "Parcie gruntu, ściany oporowe i obiekty mostowe"
+            order: 4
+            tier: "S"
+            estMinutes: 30
+            summary: "Parcie czynne i bierne Rankine'a/Coulomba, stateczność ścian oporowych oraz podstawy dróg i mostów."
+            cheatSheet:
+              coreFormulas:
+                - "$K_a = \\tan^2\\left(45^\\circ - \\frac{\\varphi}{2}\\right), \\quad K_p = \\tan^2\\left(45^\\circ + \\frac{\\varphi}{2}\\right)$"
+                - "$E_a = \\frac{1}{2} \\gamma H^2 K_a$"
+              algorithmSteps:
+                - "Ustal, czy ściana odchodzi od gruntu (parcie czynne $K_a$) czy naciska na grunt (odpór bierny $K_p$)."
+                - "Policz wypadkową parcia $E_a$ na wysokości $H/3$ od podstawy (dla gruntu niespoistego)."
+                - "Sprawdź 3 warunki stateczności: poślizg, obrót (wywrócenie) i nośność podłoża."
+              pitfalls:
+                - "Zamiana znaków minus i plus we wzorach na $K_a$ i $K_p$."
+                - "Stawianie siły wypadkowej parcia trójkątnego w połowie wysokości $H/2$ zamiast w $H/3$."
+            interactiveReportPath: "/reports/s1/podstawy-budownictwa/sciany-oporowe-i-mosty.html"
+            problemSetPath: "content/s1/podstawy-budownictwa/problems/parcie-i-sciany-oporowe.json"
+            quizPath: "content/s1/podstawy-budownictwa/quizzes/sciany-oporowe-i-mosty.json"
             updatedAt: "2026-12-30"
       - slug: podstawy-logistyki
         title: "Podstawy logistyki"
         shortTitle: "Logistyka"
         mindMapPath: "content/s1/podstawy-logistyki/meta/mindmap.json"
         dataTablePath: "content/s1/podstawy-logistyki/meta/wzory.csv"
+        infographicPath: "/images/s1/podstawy-logistyki-plansza.webp"
         audioPath: "/media/audio/s1/podstawy-logistyki.opus"
         audioTitle: "Przegląd semestru - Podstawy logistyki"
         audioDurationMin: 6
+        extraAudio:
+          - path: "/media/audio/s1/podstawy-logistyki-quiz-show.opus"
+            title: "Quiz Show (10 pytań z zaliczenia)"
+            durationMin: 6
+        extraQuizPaths:
+          - "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-1.json"
+          - "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-2.json"
         modules:
           - slug: zaopatrzenie-i-dystrybucja
             title: "Zasada 7W, łańcuch dostaw i logistyka zaopatrzenia"
@@ -411,7 +486,7 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/zaopatrzenie-ocena-dostawcow.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json"
-            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
+            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/zaopatrzenie-i-7w.json"
             updatedAt: "2026-12-30"
           - slug: podstawy-i-zapasy
             title: "Zarządzanie zapasami: ABC-XYZ, EOQ i ROP"
@@ -434,6 +509,7 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json"
+            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
             updatedAt: "2026-12-30"
           - slug: produkcja-i-mrp
             title: "Logistyka produkcji, struktura BOM i metoda MRP"
@@ -455,6 +531,7 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/produkcja-i-mrp.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/produkcja-mrp.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json"
+            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/produkcja-i-mrp.json"
             updatedAt: "2026-12-30"
           - slug: transport-i-logistyka-zwrotna
             title: "Dystrybucja, DRP i logistyka zwrotna"
@@ -476,6 +553,7 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html"
             problemSetPath: "content/s1/podstawy-logistyki/problems/dystrybucja-i-magazyn.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json"
+            flashcardsPath: "content/s1/podstawy-logistyki/flashcards/dystrybucja-i-zwrotna.json"
             updatedAt: "2026-12-30"
       - slug: podstawy-systemow-transportowych
         title: "Podstawy systemów transportowych"
@@ -570,53 +648,159 @@ semesters:
       - slug: srodki-transportu
         title: "Środki transportu"
         shortTitle: "Środki transp."
+        mindMapPath: "content/s1/srodki-transportu/meta/mindmap.json"
+        dataTablePath: "content/s1/srodki-transportu/meta/wzory.csv"
+        audioPath: "/media/audio/s1/srodki-transportu.opus"
+        audioTitle: "Przegląd semestru - Środki transportu lądowego i wodnego"
+        audioDurationMin: 7
         modules:
-          - slug: tabor-kolejowy-i-wodny
-            title: "Tabor kolejowy oraz statki morskie i śródlądowe"
+          - slug: transport-drogowy-i-lotniczy
+            title: "Środki transportu lądowego i drogowego"
             order: 1
             tier: "S"
+            estMinutes: 35
+            summary: "Pojazdy drogowe, klasyfikacja, wymiary, masy, naciski osi, układy napędowe, normy emisji i intermodalność."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{DMC: dopuszczalna masa całkowita; nacisk osi } P_i \\le P_{\\text{dop}}$"
+                - "$\\text{Ładowność} = \\text{DMC} - \\text{masa własna pojazdu}$"
+              algorithmSteps:
+                - "Rozróżnij kategorie pojazdów (M1-M3 osobowe, N1-N3 ciężarowe, O1-O4 przyczepy)."
+                - "Sprawdź dopuszczalne wymiary zestawu drogowego oraz maksymalne naciski na oś pojedynczą i wielokrotną."
+                - "Porównaj sprawność układów napędowych (spalinowe, hybrydowe, elektryczne) oraz normy Euro."
+              pitfalls:
+                - "Przekroczenie dopuszczalnego nacisku osi niszczy nawierzchnię nawet przy zachowaniu całkowitego DMC."
+                - "Mylenie masy własnej pojazdu z DMC albo naczepy z przyczepą."
+            interactiveReportPath: "/reports/s1/srodki-transportu/transport-drogowy-i-lotniczy.html"
+            quizPath: "content/s1/srodki-transportu/quizzes/transport-drogowy-i-lotniczy.json"
+            flashcardsPath: "content/s1/srodki-transportu/flashcards/tabor-kolejowy-i-wodny.json"
+            updatedAt: "2026-12-30"
+          - slug: tabor-kolejowy-i-wodny
+            title: "Tabor kolejowy i oznakowanie UIC"
+            order: 2
+            tier: "A"
             estMinutes: 30
-            summary: "Budowa i oznakowanie wagonów, wózki, hamulce, zderzaki oraz parametry eksploatacyjne statków."
+            summary: "Budowa wagonów, podwozia i wózki, łożyska toczne, hamulce, zderzaki i 12-cyfrowy numer UIC."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Numer UIC: 12 cyfr (wymiana, kraj, seria, numer porządkowy, cyfra kontrolna)}$"
+              algorithmSteps:
+                - "Oddziel układ biegowy (zestawy kołowe, łożyska, wózki) od hamulców i urządzeń cięgłowo-zderznych."
+                - "Odczytaj podstawowe serie wagonów towarowych i logikę cyfry kontrolnej UIC."
+              pitfalls:
+                - "Mylenie roli resorów/sprężyn z rolą zderzaków pochłaniających energię podłużną."
+            interactiveReportPath: "/reports/s1/srodki-transportu/tabor-kolejowy-i-wodny.html"
+            quizPath: "content/s1/srodki-transportu/quizzes/tabor-kolejowy-i-wodny.json"
+            updatedAt: "2026-12-30"
+          - slug: transport-wodny-i-statki
+            title: "Statki morskie i śródlądowe"
+            order: 3
+            tier: "A"
+            estMinutes: 30
+            summary: "Parametry eksploatacyjne statków (L, B, T, H, DWT, DWCC, LDT, GT, NT, CB), stateczność i porty."
             cheatSheet:
               coreFormulas:
                 - "$D = DWT + LDT \\quad (\\text{wyporność = nośność + masa statku pustego})$"
                 - "$\\nabla = C_B \\cdot L \\cdot B \\cdot T \\quad (\\text{objętość podwodzia})$"
               algorithmSteps:
-                - "W taborze kolejowym oddziel układ biegowy (zestawy kołowe, łożyska, wózki) od hamulców i urządzeń cięgłowo-zderznych."
-                - "Sprawdź logikę 12-cyfrowego numeru UIC oraz podstawowych serii wagonów."
-                - "W transporcie wodnym odróżnij nośność całkowitą $DWT$, ładowność $DWCC$ i pojemność brutto $GT$."
+                - "Odróżnij nośność całkowitą $DWT$, ładowność $DWCC$ i pojemność brutto $GT$."
+                - "Oblicz objętość podwodzia $\\nabla$ i wyporność masową $D = \\nabla \\cdot \\rho$."
               pitfalls:
                 - "Mylenie wyporności (masa wody wypartej) z nośnością $DWT$ (ładunek + zapasy)."
                 - "Brak rozróżnienia między zanurzeniem $T$ a wysokością boczną $H$."
-            interactiveReportPath: "/reports/s1/srodki-transportu/tabor-kolejowy-i-wodny.html"
-            quizPath: "content/s1/srodki-transportu/quizzes/tabor-kolejowy-i-wodny.json"
-            flashcardsPath: "content/s1/srodki-transportu/flashcards/tabor-kolejowy-i-wodny.json"
+            interactiveReportPath: "/reports/s1/srodki-transportu/transport-wodny-i-statki.html"
+            problemSetPath: "content/s1/srodki-transportu/problems/parametry-statku.json"
+            quizPath: "content/s1/srodki-transportu/quizzes/transport-wodny-i-statki.json"
             updatedAt: "2026-12-30"
       - slug: nauka-o-materialach
-        title: "Nauka o materiałach"
-        shortTitle: "Materiały"
+        title: "Nauka o materiałach (ćwiczenia)"
+        shortTitle: "Materiały (ćw.)"
+        mindMapPath: "content/s1/nauka-o-materialach/meta/mindmap.json"
+        dataTablePath: "content/s1/nauka-o-materialach/meta/wzory.csv"
+        audioPath: "/media/audio/s1/nauka-o-materialach.opus"
+        audioTitle: "Przegląd ćwiczeń - Nauka o materiałach"
+        audioDurationMin: 5
         modules:
-          - slug: struktura-i-wlasciwosci
-            title: "Wiązania, struktura krystaliczna, defekty i układ Fe–Fe₃C"
+          - slug: krzywe-chlodzenia-i-wykresy
+            title: "Analiza cieplna, krzywe chłodzenia i wykresy fazowe"
             order: 1
             tier: "S"
-            estMinutes: 35
-            summary: "Sieci Bravais'go, defekty punktowe/liniowe, układ równowagi żelazo–cementyt, stale i żeliwa."
+            estMinutes: 25
+            summary: "Wyznaczanie krzywych chłodzenia, punktów krytycznych i konstrukcja wykresów równowagi fazowej."
             cheatSheet:
               coreFormulas:
-                - "$\\text{Stal: } C \\le 2{,}11\\%; \\quad \\text{Żeliwo: } C > 2{,}11\\%$"
-                - "$\\text{Eutektoid (perlit): } 0{,}77\\%\\text{ C},\\ 727^\\circ\\text{C}$"
-                - "$\\text{Eutektyka (ledeburyt): } 4{,}3\\%\\text{ C},\\ 1147^\\circ\\text{C}$"
+                - "$S = k - f + 1 \\quad (\\text{reguła faz Gibbsa przy stałym ciśnieniu})$"
               algorithmSteps:
-                - "Odczytaj rodzaj fazy na wykresie $\\text{Fe–Fe}_3\\text{C}$ dla podanego stężenia węgla i temperatury."
-                - "Powiąż rodzaj wiązania atomowego i defektów sieciowych z właściwościami mechanicznymi (wytrzymałość, plastyczność)."
-                - "Stosuj regułę dźwigni do wyznaczania udziałów procentowych faz w obszarach dwufazowych."
+                - "Odczytaj przystanki izotermiczne (poziome odcinki) i załamania nachylenia na krzywej chłodzenia."
+                - "Przenieś temperatury punktów krytycznych na wykres równowagi dla kolejnych składów stopu."
+                - "Wyznacz liczbę stopni swobody $S$ w obszarach jednofazowych i dwufazowych."
               pitfalls:
-                - "Mylenie punktu eutektoidalnego (przemiana w stanie stałym) z eutektycznym (ciecz → fazy stałe)."
-                - "Zaniedbywanie różnicy między siecią regularną przestrzennie centrowaną (A2 / BCC) a ściennie centrowaną (A1 / FCC)."
+                - "Mylenie załamania krzywej (początek/koniec krystalizacji roztworu) z poziomym przystankiem (eutektyka/czysty metal)."
+            interactiveReportPath: "/reports/s1/nauka-o-materialach/krzywe-chlodzenia-i-wykresy.html"
+            quizPath: "content/s1/nauka-o-materialach/quizzes/krzywe-chlodzenia-i-wykresy.json"
+            flashcardsPath: "content/s1/nauka-o-materialach/flashcards/cwiczenia-s1.json"
+            updatedAt: "2026-12-30"
+          - slug: uklad-fe-fe3c-i-dzwignia
+            title: "Układ równowagi Fe-Fe3C i reguła dźwigni"
+            order: 2
+            tier: "S"
+            estMinutes: 35
+            summary: "Stale, staliwa i żeliwa, ferryt, austenit, cementyt, perlit, ledeburyt oraz obliczenia z reguły dźwigni."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Stal/staliwo: } C \\le 2{,}14\\%; \\quad \\text{Żeliwo: } C > 2{,}14\\%$"
+                - "$\\text{Eutektoid (perlit): } 0{,}77\\%\\text{ C},\\ 727^\\circ\\text{C}; \\quad \\text{Eutektyka (ledeburyt): } 4{,}3\\%\\text{ C},\\ 1147^\\circ\\text{C}$"
+                - "$u_\\alpha = \\frac{C_\\beta - C_0}{C_\\beta - C_\\alpha} \\cdot 100\\% \\quad (\\text{reguła dźwigni})$"
+              algorithmSteps:
+                - "Zaznacz punkt $(C_0, T)$ na wykresie $\\text{Fe-Fe}_3\\text{C}$ i poprowadź poziomą izotermę."
+                - "W regule dźwigni dziel długość przeciwległego ramienia przez długość całej izotermy."
+                - "Powiąż wzrost udziału węgla ze wzrostem twardości/wytrzymałości i spadkiem plastyczności."
+              pitfalls:
+                - "Używanie bliższego zamiast przeciwległego ramienia w regule dźwigni."
+                - "Mylenie przemiany eutektoidalnej (stan stały) z eutektyczną (ciecz do faz stałych)."
             interactiveReportPath: "/reports/s1/nauka-o-materialach/struktura-i-wlasciwosci.html"
-            quizPath: "content/s1/nauka-o-materialach/quizzes/struktura-i-wlasciwosci.json"
-            flashcardsPath: "content/s1/nauka-o-materialach/flashcards/struktura-i-wlasciwosci.json"
+            problemSetPath: "content/s1/nauka-o-materialach/problems/uklad-fe-fe3c.json"
+            quizPath: "content/s1/nauka-o-materialach/quizzes/uklad-fe-fe3c-i-dzwignia.json"
+            updatedAt: "2026-12-30"
+          - slug: badania-mechaniczne-hb-kcv
+            title: "Badania mechaniczne: HB, próba rozciągania i udarność"
+            order: 3
+            tier: "S"
+            estMinutes: 30
+            summary: "Twardość Brinella HB, wyznaczanie Re, Rm, A, Z, udarność KCU/KCV oraz ocena przełomów."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{HB} = 0{,}102 \\cdot \\frac{2F}{\\pi D \\left(D - \\sqrt{D^2 - d^2}\\right)}$"
+                - "$R_e = \\frac{F_e}{S_0}, \\quad R_m = \\frac{F_m}{S_0}, \\quad \\text{KCV} = \\frac{K}{S_0}$"
+                - "$A = \\frac{L_u - L_0}{L_0} \\cdot 100\\%, \\quad Z = \\frac{S_0 - S_u}{S_0} \\cdot 100\\%$"
+              algorithmSteps:
+                - "W twardości HB zmierz średnicę odcisku $d$ (nie głębokość!) i podstaw w $\\text{mm}$ oraz siłę $F$ w $\\text{N}$."
+                - "W próbie rozciągania pamiętaj: $1\\text{ MPa} = 1\\text{ N/mm}^2$."
+                - "W udarności przelicz pole przekroju pod karbem $S_0$ na $\\text{cm}^2$, aby dostać $\\text{J/cm}^2$."
+              pitfalls:
+                - "Im większa średnica odcisku $d$ kulki Brinella, tym materiał jest bardziej miękki (mniejsza wartość HB)."
+                - "Mylenie jednostek $\\text{mm}^2$ i $\\text{cm}^2$ przy liczeniu KCU/KCV."
+            interactiveReportPath: "/reports/s1/nauka-o-materialach/badania-mechaniczne-hb-kcv.html"
+            problemSetPath: "content/s1/nauka-o-materialach/problems/badania-mechaniczne.json"
+            quizPath: "content/s1/nauka-o-materialach/quizzes/badania-mechaniczne-hb-kcv.json"
+            updatedAt: "2026-12-30"
+          - slug: zeliwa-grafityzacja-znakowanie
+            title: "Żeliwa, grafityzacja i znakowanie Zl/Zs"
+            order: 4
+            tier: "S"
+            estMinutes: 25
+            summary: "Wpływ szybkości chłodzenia i grubości ścianki, wykresy Maurera, kształty grafitu i oznaczenia żeliw."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Płatek: żeliwo szare (Zl)} \\quad | \\quad \\text{Kulka: sferoidalne (Zs)} \\quad | \\quad \\text{Postrzępiony: ciągliwe}$"
+              algorithmSteps:
+                - "Oceń grubość ścianki odlewu i zawartość C+Si: szybsze chłodzenie sprzyja żeliwu białemu (warstwa zabielona)."
+                - "Połącz kształt wydzieleń grafitu z własnościami (grafit kulkowy najmniej osłabia osnowę)."
+                - "Odczytaj rodzaj osnowy (ferrytyczna, perlityczno-ferrytyczna, perlityczna) i znakowanie normowe."
+              pitfalls:
+                - "Cienka ścianka odlewu chłodzi się szybciej i daje twardą, kruchą strukturę białą zamiast szarej."
+            interactiveReportPath: "/reports/s1/nauka-o-materialach/zeliwa-grafityzacja-znakowanie.html"
+            quizPath: "content/s1/nauka-o-materialach/quizzes/zeliwa-grafityzacja-znakowanie.json"
             updatedAt: "2026-12-30"
 essentials:
   - title: "eNauczanie PG"

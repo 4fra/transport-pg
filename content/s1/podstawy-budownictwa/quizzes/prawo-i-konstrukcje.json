@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Prawo budowlane i konstrukcje - quiz kontrolny",
+  "topic": "prawo-i-konstrukcje",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Jaka jest relacja prawna i hierarchiczna między Prawem budowlanym a normami projektowymi (takimi jak Eurokody) w polskim procesie budowlanym?",
+      "options": [
+        "Prawo budowlane jest nadrzędnym aktem prawnym rangi ustawowej, z którym zgodność muszą zachowywać wszystkie rozwiązania projektowe i wykonawcze.",
+        "Eurokody mają wyższą rangę prawną niż Prawo budowlane, gdyż są dokumentami europejskimi i automatycznie uchylają polskie ustawy.",
+        "Normy projektowe i Prawo budowlane są równorzędnymi aktami wykonawczymi wydawanymi przez właściwego ministra.",
+        "Przestrzeganie norm technicznych jest opcjonalne i nie wymaga sprawdzania zgodności projektu z przepisami Prawa budowlanego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Prawo budowlane stanowi podstawowy akt prawny regulujący proces budowlany, podczas gdy normy określają szczegółowe zasady i procedury obliczeniowe."
+    },
+    {
+      "id": "q2",
+      "prompt": "Który etap robót budowlanych obejmuje wykonanie fundamentów, ścian piwnic oraz elementów konstrukcyjnych znajdujących się poniżej poziomu terenu?",
+      "options": [
+        "Stan zerowy.",
+        "Stan surowy otwarty.",
+        "Stan wykończeniowy.",
+        "Stan wyposażeniowy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Stan zerowy dotyczy robót podziemnych oraz wykonania elementów konstrukcyjnych poniżej poziomu terenu, w tym fundamentów."
+    },
+    {
+      "id": "q3",
+      "prompt": "Czym różni się kombinacja obliczeniowa obciążeń od kombinacji charakterystycznej przy projektowaniu konstrukcji według Eurokodów?",
+      "options": [
+        "Kombinacja obliczeniowa uwzględnia częściowe współczynniki bezpieczeństwa zwiększające wartości obciążeń (np. $1{,}35$ dla obciążeń stałych i $1{,}5$ dla obciążeń zmiennych).",
+        "Kombinacja obliczeniowa uwzględnia wyłącznie obciążenia stałe, całkowicie pomijając obciążenia zmienne.",
+        "Kombinacja obliczeniowa stosuje mniejsze wartości obciążeń niż charakterystyczna, uwzględniając korzystny wpływ ciężaru własnego.",
+        "Kombinacja obliczeniowa służy wyłącznie do sprawdzania ugięć i drgań w stanie granicznym użytkowalności."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kombinacja obliczeniowa służy do weryfikacji stanów granicznych nośności i zwiększa obciążenia charakterystyczne o odpowiednie współczynniki bezpieczeństwa."
+    },
+    {
+      "id": "q4",
+      "prompt": "W prostej belce mostowej opartej na podporze przesuwnej, jak zachowuje się ta podpora pod wpływem działania poziomej siły zewnętrznej?",
+      "options": [
+        "Podpora pozwala na swobodny przesuw i nie generuje reakcji poziomej, chyba że uwzględnia się opór tarcia w łożysku.",
+        "Podpora przesuwna sztywno blokuje ruch i przenosi pełną reakcję poziomą równą przyłożonej sile zewnętrznej.",
+        "Podpora przesuwna generuje moment utwierdzenia równoważący siłę poziomą.",
+        "Podpora przesuwna natychmiast ulega usterce i traci zdolność przenoszenia obciążeń pionowych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Podpora przesuwna blokuje jedynie przemieszczenie pionowe, pozostawiając swobodę ruchu w kierunku poziomym."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jaki warunek musi być spełniony w stanach granicznych nośności (SGN), takich jak STR czy GEO, zgodnie z normą Eurokod 7?",
+      "options": [
+        "Obliczeniowa wartość efektów oddziaływań $E_d$ nie może przekraczać obliczeniowej wartości nośności lub oporu $R_d$ ($E_d \\le R_d$).",
+        "Charakterystyczna wartość obciążeń $E_k$ musi być równa charakterystycznej wartości odporności $R_k$ ($E_k = R_k$).",
+        "Wartość nośności $R_d$ musi być co najmniej dwukrotnie większa od sumy modułów odkształcenia gruntów.",
+        "Wartość ugięcia konstrukcji musi być mniejsza od dopuszczalnej wartości osiadania określonej w projekcie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Podstawowy warunek stanu granicznego nośności wymaga, aby wywołane wytężenie (skutek oddziaływań) było mniejsze lub równe nośności układu."
+    },
+    {
+      "id": "q6",
+      "prompt": "Zgodnie z zasadami mechaniki gruntów, w jaki sposób moduły ściśliwości gruntu ($M_0, E_0$) wpływają na wielkość osiadań posadowionego fundamentu?",
+      "options": [
+        "Osiadania są odwrotnie proporcjonalne do wartości modułów ściśliwości gruntu.",
+        "Osiadania są wprost proporcjonalne do wartości modułów ściśliwości gruntu.",
+        "Moduł ściśliwości gruntu wpływa wyłącznie na nośność obwodową, nie mając wpływu na osiadania pionowe.",
+        "Osiadania zależą wyłącznie od głębokości przemarzania gruntu $h_z$ i są niezależne od modułów $M_0$ i $E_0$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wyższy moduł ściśliwości oznacza sztywniejszy grunt, co skutkuje mniejszymi odkształceniami i osiadaniami pod tym samym obciążeniem."
+    },
+    {
+      "id": "q7",
+      "prompt": "Dlaczego poziom posadowienia fundamentu bezpośredniego musi znajdować się poniżej głębokości przemarzania gruntu ($h_z$)?",
+      "options": [
+        "Aby zapobiec uszkodzeniom konstrukcji wywołanym przez pęcznienie mrozowe oraz wysadziny podczas zamarzania wody w gruncie.",
+        "Aby zwiększyć kąt tarcia wewnętrznego gruntu $\\phi'$ do wartości maksymalnej.",
+        "Aby wyeliminować konieczność stosowania częściowych współczynników bezpieczeństwa dla obciążeń stałych.",
+        "Aby przekształcić fundament bezpośredni w strukturę głęboką posadowioną na palach."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zamarzanie wody w gruncie powyżej poziomu posadowienia powoduje pęcznienie i nierównomierne unoszenie lub osiadanie fundamentu."
+    },
+    {
+      "id": "q8",
+      "prompt": "Które z poniższych zjawisk jest weryfikowane w ramach oceny Stanu Granicznego Użytkowalności (SGU) obiektu budowlanego?",
+      "options": [
+        "Nadmierne ugięcia i osiadania konstrukcji utrudniające jej prawidłową eksploatację.",
+        "Katastrofalne wywrócenie muru oporowego wskutek utraty stateczności ogólnej.",
+        "Zniszczenie przekroju żelbetowego przez przekroczenie maksymalnej nośności na ścinanie.",
+        "Przekroczenie nośności podłoża gruntowego pod stopą fundamentową prowadzące do przebicia."
+      ],
+      "correctIndex": 0,
+      "explanation": "SGU dotyczy zapewnienia prawidłowych warunków użytkowania obiektu, w tym ograniczenia ugięć, drgań czy pęknięć."
+    },
+    {
+      "id": "q9",
+      "prompt": "Podczas zbierania obciążeń ze złożonej konstrukcji (np. filara mostowego) na fundament, do jakiej postaci dąży się w schemacie uproszczonym przed weryfikacją nośności?",
+      "options": [
+        "Do wypadkowej siły pionowej $V$ oraz wypadkowej siły poziomej $H$ (oraz ewentualnego momentu $M$) sprowadzonych do poziomu posadowienia.",
+        "Do zestawu pojedynczych obciążeń jednostkowych bez uwzględniania ich sumowania.",
+        "Do pominięcia sił poziomych i uwzględnienia wyłącznie obciążenia wiatrem.",
+        "Do zastąpienia obciążeń stałych wyłącznie obciążeniami zmiennymi o wartości maksymalnej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Uproszczony schemat obciążeń sprowadza liczne siły składowe do zredukowanego układu sił wypadkowych działających na fundament."
+    },
+    {
+      "id": "q10",
+      "prompt": "Co oznacza litera \"B\" w oznaczeniu dawnych polskich norm budowlanych oznaczanych symbolem PN-B?",
+      "options": [
+        "Dziedzinę normalizacji obejmującą m.in. budownictwo i obiekty budowlane.",
+        "Klasę betonu zastosowanego w elemencie konstrukcyjnym.",
+        "Wskaźnik bezpiecznego poziomu posadowienia fundamentu.",
+        "Bezpośredni typ posadowienia budowli na gruncie nieodkształcalnym."
+      ],
+      "correctIndex": 0,
+      "explanation": "Litera B w systemie Polskich Norm wyznaczała sektor/dziedzinę budownictwa i konstrukcji budowlanych."
+    }
+  ]
+}

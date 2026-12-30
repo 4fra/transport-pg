@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "title": "Nauka o materiałach (ćwiczenia S1)",
+  "topic": "krzywe-chlodzenia-i-wykresy",
+  "cards": [
+    {
+      "front": "Jaki jest zakres zawartości węgla w stali węglowej?",
+      "back": "Od $0,008\\%$ do $2,14\\%\\text{ C}$."
+    },
+    {
+      "front": "Czym różni się staliwo od stali pod względem przeznaczenia?",
+      "back": "Stal przeznaczona jest do przeróbki plastycznej, a staliwo to materiał odlewniczy."
+    },
+    {
+      "front": "Jaki jest zakres zawartości węgla w żeliwie białym?",
+      "back": "Od $2,14\\%$ do $6,67\\%\\text{ C}$."
+    },
+    {
+      "front": "Czym jest ferryt ($\\alpha$) w układzie $\\text{Fe–Fe}_3\\text{C}$?",
+      "back": "Międzywęzłowym roztworem stałym węgla w żelazie $\\alpha$, miękkim i plastycznym."
+    },
+    {
+      "front": "Jaka jest maksymalna rozpuszczalność węgla w ferrycie $\\alpha$ w temperaturze otoczenia?",
+      "back": "Wynosi zaledwie $0,008\\%\\text{ C}$ (praktycznie czyste żelazo)."
+    },
+    {
+      "front": "Czym jest cementyt ($\\text{Fe}_3\\text{C}$)?",
+      "back": "Fazą międzymetaliczną (węglikiem żelaza) o bardzo wysokiej twardości i kruchości."
+    },
+    {
+      "front": "Ile wynosi zawartość węgla w perlicie ($P$)?",
+      "back": "Dokładnie $0,76\\%\\text{ C}$."
+    },
+    {
+      "front": "Z jakich dwóch faz składa się perlit?",
+      "back": "Z płytkowego układu ferrytu ($\\alpha$) i cementytu ($\\text{Fe}_3\\text{C}$)."
+    },
+    {
+      "front": "Z jakich składników strukturalnych składa się stal podeutektoidalna?",
+      "back": "Z ziaren ferrytu i perlitu."
+    },
+    {
+      "front": "Z jakich składników strukturalnych składa się stal eutektoidalna?",
+      "back": "Wyłącznie z ziaren perlitu."
+    },
+    {
+      "front": "Z jakich składników strukturalnych składa się stal nadeutektoidalna?",
+      "back": "Z ziaren perlitu oraz wydzieleń cementytu wtórnego ($\\text{Fe}_3\\text{C}_{\\text{II}}$)."
+    },
+    {
+      "front": "Czym jest austenit ($\\gamma$)?",
+      "back": "Międzywęzłowym roztworem stałym węgla w żelazie $\\gamma$ o sieci RSC."
+    },
+    {
+      "front": "Ile wynosi maksymalna rozpuszczalność węgla w austenicie w temperaturze $1147^\\circ\\text{C}$?",
+      "back": "Wynosi $2,14\\%\\text{ C}$."
+    },
+    {
+      "front": "Czym jest ledeburyt?",
+      "back": "Mieszaniną eutektyczną austenitu i cementytu o zawartości $4,3\\%\\text{ C}$ powstałą w temperaturze $1147^\\circ\\text{C}$."
+    },
+    {
+      "front": "Co to jest ledeburyt przemieniony?",
+      "back": "Mieszanina perlitu i cementytu powstała z ledeburytu po przejściu przez temperaturę eutektoidalną $727^\\circ\\text{C}$."
+    },
+    {
+      "front": "Do jakiego celu służy analiza cieplna w metalografii?",
+      "back": "Do wyznaczania punktów krytycznych przemian fazowych na podstawie pomiaru temperatury w czasie chłodzenia lub nagrzewania."
+    },
+    {
+      "front": "Co oznacza przystanek temperaturowy na krzywej chłodzenia?",
+      "back": "Oznacza stan niezmienny układu ($S = 0$), w którym przemiana fazowa zachodzi w stałej temperaturze."
+    },
+    {
+      "front": "Jak brzmi wzór na regułę faz Gibbsa przy stałym ciśnieniu?",
+      "back": "$S = m - f + 1$, gdzie $S$ to liczba stopni swobody, $m$ to liczba składników, a $f$ to liczba faz."
+    },
+    {
+      "front": "Do czego służy reguła dźwigni w analizie wykresów fazowych?",
+      "back": "Do ilościowego określania udziału procentowego faz lub składników strukturalnych w danej temperaturze."
+    },
+    {
+      "front": "Jaki wgłębnik stosuje się w statycznej próbie twardości Brinella?",
+      "back": "Kulkę stalową hartowaną (HBS) lub z węglików spiekanych (HBW)."
+    },
+    {
+      "front": "Co mierzy się po odciążeniu w próbie twardości Brinella?",
+      "back": "Średnicę trwałego odcisku ($d$) powstałego na powierzchni próbki."
+    },
+    {
+      "front": "Jaka jest zależność między wielkością odcisku a twardością Brinella przy stałej sile obciążającej?",
+      "back": "Im mniejsza średnica odcisku, tym wyższa twardość materiału."
+    },
+    {
+      "front": "Rozwiń skrót symbolu twardości HBS.",
+      "back": "Twardość Brinella mierzona kulką stalową."
+    },
+    {
+      "front": "Rozwiń skrót symbolu twardości HBW.",
+      "back": "Twardość Brinella mierzona kulką z węglików spiekanych (Hardness Brinell Wolfram)."
+    },
+    {
+      "front": "Co oznacza symbol $R_e$ w próbie rozciągania?",
+      "back": "Granicę plastyczności."
+    },
+    {
+      "front": "Jaka jest definicja granicy plastyczności ($R_e$)?",
+      "back": "Naprężenie oddzielające obszar odkształceń sprężystych od obszaru odkształceń plastycznych (trwałych)."
+    },
+    {
+      "front": "Dlaczego w konstrukcji inżynierskiej naprężenia nie mogą przekraczać $R_e$?",
+      "back": "Ponieważ element uległby trwałemu odkształceniu i stracił swój kształt."
+    },
+    {
+      "front": "Co oznacza symbol $R_m$ w próbie rozciągania?",
+      "back": "Wytrzymałość na rozciąganie."
+    },
+    {
+      "front": "Jak wyznacza się wytrzymałość na rozciąganie ($R_m$)?",
+      "back": "Jako stosunek maksymalnej siły uzyskanej podczas próby do początkowego pola przekroju próbki."
+    },
+    {
+      "front": "Co oznacza parametr $A$ w statycznej próbie rozciągania?",
+      "back": "Wydłużenie procentowe próbki przed zerwaniem."
+    },
+    {
+      "front": "Co oznacza parametr $Z$ w statycznej próbie rozciągania?",
+      "back": "Przewężenie procentowe pola przekroju próbki w miejscu zerwania."
+    },
+    {
+      "front": "Czym jest udarność materiału?",
+      "back": "Odpornością materiału na pękanie przy obciążeniach dynamicznych (uderzeniowych)."
+    },
+    {
+      "front": "Jaka jest różnica między próbą udarności KCU a KCV?",
+      "back": "W próbie KCU karb ma kształt litery U, a w próbie KCV ma kształt litery V."
+    },
+    {
+      "front": "W jakiej postaci występuje węgiel w żeliwie białym?",
+      "back": "Wyłącznie w postaci związanej jako cementyt ($\\text{Fe}_3\\text{C}$)."
+    },
+    {
+      "front": "Na czym polega proces grafityzacji w żeliwach?",
+      "back": "Na krystalizacji lub wydzielaniu węgla w postaci czystej fazy stałej (grafitu)."
+    },
+    {
+      "front": "Jakie dwa główne czynniki sprzyjają zachodzeniu grafityzacji?",
+      "back": "Wolne chłodzenie oraz dodatek krzemu (Si)."
+    },
+    {
+      "front": "W jakiej postaci występuje grafit w żeliwie szarym?",
+      "back": "W postaci płatkowej."
+    },
+    {
+      "front": "W jakiej postaci występuje grafit w żeliwie sferoidalnym?",
+      "back": "W postaci kulkowej (sferoidalnej)."
+    },
+    {
+      "front": "W jakiej postaci występuje grafit w żeliwie ciągliwym?",
+      "back": "W postaci zwartej (postrzępionej/kłaczkowatej)."
+    },
+    {
+      "front": "Co to jest żeliwo połowiczne (pstre)?",
+      "back": "Żeliwo, w którym część węgla występuje w postaci cementytu, a część w postaci grafitu."
+    },
+    {
+      "front": "Jak oznacza się żeliwo szare wg polskiej normy?",
+      "back": "Literami Zl oraz liczbą określającą minimalną wytrzymałość na rozciąganie $R_m$ w MPa (np. Zl200)."
+    },
+    {
+      "front": "Co oznacza symbol Zl200?",
+      "back": "Żeliwo szare o minimalnej wytrzymałości na rozciąganie $R_m = 200\\text{ MPa}$."
+    },
+    {
+      "front": "Jak oznacza się żeliwo sferoidalne wg polskiej normy?",
+      "back": "Literami Zs oraz dwoma liczbami określającymi $R_m$ [MPa] i wydłużenie $A_5$ [\\%] (np. Zs40012)."
+    },
+    {
+      "front": "Co oznacza symbol Zs40012?",
+      "back": "Żeliwo sferoidalne o $R_m = 400\\text{ MPa}$ oraz wydłużeniu $A_5 = 12\\%$."
+    },
+    {
+      "front": "Dlaczego żeliwo szare charakteryzuje się bardzo dobrym tłumieniem drgań?",
+      "back": "Dzięki obecności płatków grafitu, które rozpraszają energię naprężeń sprężystych."
+    },
+    {
+      "front": "Jak obecność grafitu wpływa na obrabialność skrawaniem żeliwa?",
+      "back": "Polepsza obrabialność, powodując łatwe łamanie się wióra."
+    },
+    {
+      "front": "Jak grubość ścianki odlewu wpływa na mikrostrukturę żeliwa?",
+      "back": "Cieńsza ścianka szybsze chłodzenie żeliwo białe; grubsza ścianka wolniejsze chłodzenie żeliwo szare."
+    },
+    {
+      "front": "Jak zmiana zawartości węgla wpływa na twardość stali wyżarzonej?",
+      "back": "Wzrost zawartości węgla powoduje liniowy wzrost twardości stali."
+    },
+    {
+      "front": "Jak zmiana zawartości węgla wpływa na plastyczność ($A$, $Z$) stali?",
+      "back": "Wzrost zawartości węgla obniża właściwości plastyczne stali."
+    },
+    {
+      "front": "Jakie osnowy metaliczne mogą występować w żeliwach z grafitem?",
+      "back": "Ferrytyczna, ferrytyczno-perlityczna lub perlityczna."
+    }
+  ]
+}

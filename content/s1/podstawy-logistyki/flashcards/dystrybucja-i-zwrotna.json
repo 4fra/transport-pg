@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "title": "Dystrybucja, DRP i logistyka zwrotna",
+  "topic": "transport-i-logistyka-zwrotna",
+  "cards": [
+    {
+      "front": "Czym jest dystrybucja w logistyce?",
+      "back": "Dystrybucja służy udostępnieniu produktu w czasie i miejscu odpowiadającym potrzebom nabywców."
+    },
+    {
+      "front": "Co to jest kanał dystrybucji?",
+      "back": "Droga towarów oraz sposób powiązań pomiędzy podmiotami w łańcuchu logistycznym."
+    },
+    {
+      "front": "Jaki jest cel strategii dystrybucji intensywnej?",
+      "back": "Szeroka dostępność prostych i tanich produktów powszechnego użytku."
+    },
+    {
+      "front": "Czym charakteryzuje się strategia dystrybucji selektywnej?",
+      "back": "Oferowaniem produktów do wybranych punktów dla niewielkiej liczby nabywców o średnich wymaganiach."
+    },
+    {
+      "front": "Jaki jest główny cel stosowania dystrybucji wyłącznej?",
+      "back": "Podkreślenie prestiżu nabywania drogich produktów kupowanych sporadycznie."
+    },
+    {
+      "front": "Na czym polega dropshipping?",
+      "back": "Detalista nie posiada własnego zapasu, a wysyłka towaru realizowana jest bezpośrednio z magazynu producenta."
+    },
+    {
+      "front": "Na czym polega koncepcja merge-in-transit w sieci dystrybucji?",
+      "back": "Części zamówienia od kilku dostawców są łączone w jeden transport tuż przed doręczeniem do klienta."
+    },
+    {
+      "front": "Jakie są główne poziomy sieci dystrybucyjnej przedstawione na schemacie?",
+      "back": "Centrum dystrybucyjne, cross-dock/sortownia, mikrohub/dark store, punkt odbioru oraz klient."
+    },
+    {
+      "front": "Jaka jest główna rola centrum dystrybucyjnego w sieci logistycznej?",
+      "back": "Utrzymywanie zapasu głównego oraz kompletacja zamówień dla sklepów i e-commerce."
+    },
+    {
+      "front": "Czym różni się magazyn cross-dockingowy od tradycyjnego magazynu?",
+      "back": "Cross-docking polega na przeładunku i sortowaniu przesyłek bez ich składowania."
+    },
+    {
+      "front": "Czym jest mikrohub w logistyce dystrybucji miejskiej?",
+      "back": "Lokalnym węzłem realizującym szybkie dostawy, utrzymującym mały zapas blisko klienta w mieście."
+    },
+    {
+      "front": "Co oznacza skrót PUDO w kontekście punktów odbioru przesyłek?",
+      "back": "Pick-Up Drop-Off (punkt odbioru i nadawania paczek)."
+    },
+    {
+      "front": "Dlaczego ostatnia mila jest uważana za najtrudniejszy etap dostawy?",
+      "back": "Charakteryzuje się wysokimi kosztami, rozproszeniem adresów, nieudanymi próbami doręczeń i kongestią miejską."
+    },
+    {
+      "front": "Jakie rozwiązania usprawniają obsługę ostatniej mili w miastach?",
+      "back": "Automaty paczkowe, punkty PUDO, mikrohuby, rowery cargo oraz konsolidacja przesyłek."
+    },
+    {
+      "front": "Czym zajmuje się logistyka zwrotna?",
+      "back": "Przepływem towarów od konsumenta do producenta w celu odzysku wartości, naprawy lub utylizacji."
+    },
+    {
+      "front": "Jakie są możliwe warianty zagospodarowania zwróconego towaru po ocenie jego stanu?",
+      "back": "Ponowna sprzedaż, outlet, naprawa, recykling lub utylizacja."
+    },
+    {
+      "front": "Co oznacza skrót DRP w logistyce?",
+      "back": "Distribution Requirements Planning (Planowanie Potrzeb Dystrybucyjnych)."
+    },
+    {
+      "front": "Na czym polega zasada pull w systemie DRP?",
+      "back": "Rzeczywiste zapotrzebowanie z końcowych punktów dystrybucji wymusza uzupełnianie zapasów na wyższych poziomach sieci."
+    },
+    {
+      "front": "W jakim kierunku przepływają prognozy potrzeb w DRP?",
+      "back": "Potrzeby są kumulowane hierarchicznie z końcowych punktów dystrybucji w górę sieci do magazynu centralnego i produkcji."
+    },
+    {
+      "front": "Jakie są kluczowe dane wejściowe do funkcjonowania DRP?",
+      "back": "Prognozy popytu, czas cyklu dostawy, zapas początkowy, zapas bezpieczeństwa oraz wielkość zamówienia."
+    },
+    {
+      "front": "Jaka jest zasadnicza różnica między systemem MRP a DRP?",
+      "back": "MRP planuje zapotrzebowanie na materiały w produkcji, a DRP planuje zapotrzebowanie w sieci dystrybucji."
+    },
+    {
+      "front": "Jaki jest wzór na całkowity roczny koszt utrzymania zapasów i zamawiania?",
+      "back": "$K_c = (\\frac{Q}{2}) \\cdot H + (\\frac{D}{Q}) \\cdot S$"
+    },
+    {
+      "front": "We wzorze na koszty zapasów symbol $H$ oznacza _____.",
+      "back": "roczny koszt utrzymania jednostki zapasu"
+    },
+    {
+      "front": "We wzorze na koszty zapasów symbol $S$ oznacza _____.",
+      "back": "koszt złożenia jednego zamówienia"
+    },
+    {
+      "front": "Co przedstawia wyrażenie $(\\frac{Q}{2}) \\cdot H$ we wzorze na koszty całkowite zapasów?",
+      "back": "Roczny koszt utrzymania zapasu średniego (cyklicznego)."
+    },
+    {
+      "front": "Co przedstawia wyrażenie $(\\frac{D}{Q}) \\cdot S$ we wzorze na koszty całkowite zapasów?",
+      "back": "Roczny koszt składania zamówień."
+    },
+    {
+      "front": "Jaki warunek równowagi kosztów wyznacza Ekonomiczną Wielkość Zamówienia (EWZ)?",
+      "back": "Równość rocznego kosztu utrzymania zapasów i rocznego kosztu zamawiania: $(\\frac{Q}{2}) \\cdot H = (\\frac{D}{Q}) \\cdot S$."
+    },
+    {
+      "front": "Jaki jest wzór na Ekonomiczną Wielkość Zamówienia ($EWZ$)?",
+      "back": "$EWZ = \\sqrt{\\frac{2DS}{H}}$"
+    },
+    {
+      "front": "Co oznacza skrót ROP w zarządzaniu zapasami?",
+      "back": "Reorder Point (Punkt Ponownego Zamawiania)."
+    },
+    {
+      "front": "Jaki jest podstawowy wzór na punkt ponownego zamawiania (ROP) przy stałym popycie i stałym czasie dostawy?",
+      "back": "$ROP = d \\cdot L$, gdzie $d$ to popyt dzienny, a $L$ to czas realizacji zamówienia."
+    },
+    {
+      "front": "Dlaczego w praktyce poziom ROP ustala się wyżej niż wartość $d \\cdot L$?",
+      "back": "Aby uwzględnić zapas bezpieczeństwa ($SS$) chroniący przed zmiennością popytu i czasu realizacji."
+    },
+    {
+      "front": "Czym jest zapas bezpieczeństwa ($SS$)?",
+      "back": "Dodatkową ilością zapasu utrzymywaną w celu ochrony przed brakiem towaru w sytuacjach nieprzewidzianych."
+    },
+    {
+      "front": "Na czym polega klasyfikacja ABC w zarządzaniu zapasami?",
+      "back": "Podziale asortymentu według wartości sprzedaży na trzy grupy: A, B i C."
+    },
+    {
+      "front": "Która grupa w analizie ABC generuje zazwyczaj największą część wartości obrotu?",
+      "back": "Grupa A (około 80% wartości obrotu generowane przez około 20% towarów)."
+    },
+    {
+      "front": "Jaki jest cel stosowania analizy XYZ w logistyce?",
+      "back": "Ocena regularności i przewidywalności popytu na poszczególne produkty."
+    },
+    {
+      "front": "Czym charakteryzują się towary z grupy X w analizie XYZ?",
+      "back": "Regularnym zużyciem i wysoką przewidywalnością popytu."
+    },
+    {
+      "front": "Czym charakteryzują się towary z grupy Z w analizie XYZ?",
+      "back": "Nieregularnym, sporadycznym zużyciem i dużą zmiennością."
+    },
+    {
+      "front": "Jaki wskaźnik statystyczny decyduje o przypisaniu towaru do grupy X, Y lub Z?",
+      "back": "Współczynnik rozproszenia (współczynnik zmienności $X_z$)."
+    },
+    {
+      "front": "Jak oblicza się współczynnik rozproszenia $X_z$?",
+      "back": "Jako stosunek odchylenia standardowego popytu do średniego popytu: $X_z = \\frac{\\sigma}{\\bar{x}}$."
+    },
+    {
+      "front": "Co oznacza połączona klasa AX w macierzy ABC-XYZ?",
+      "back": "Towar o wysokiej wartości obrotu (klasa A) oraz stabilnym i przewidywalnym popycie (klasa X)."
+    },
+    {
+      "front": "Jakie podejście do zarządzania zapasami stosuje się dla produktów z grupy CZ?",
+      "back": "Zamawianie na indywidualne życzenie klienta lub utrzymywanie minimalnych zapasów."
+    },
+    {
+      "front": "Czym różni się magazynowanie od zarządzania zapasami?",
+      "back": "Magazynowanie to fizyczna obsługa towaru, a zarządzanie zapasami to funkcja planistyczna określająca ile i kiedy zamówić."
+    },
+    {
+      "front": "Kiedy najbardziej opłaca się stosować stałe okresy zamawiania?",
+      "back": "Przy stałym, cyklicznym i łatwo prognozowalnym zużyciu zapasów."
+    },
+    {
+      "front": "Jakie są trzy podstawowe fazy w logistyce przedsiębiorstwa?",
+      "back": "Zaopatrzenie, produkcja (magazynowanie) oraz dystrybucja."
+    },
+    {
+      "front": "Co to jest system Kanban?",
+      "back": "Metoda sterowania przepływem materiałów oparta na sygnalizowaniu zapotrzebowania według zasady pull."
+    },
+    {
+      "front": "Na czym polega rabat ilościowy przy zakupie towaru?",
+      "back": "Obniżce ceny jednostkowej przy zakupie większych partii towaru."
+    },
+    {
+      "front": "Jaki jest cel obliczania całkowitego kosztu przy decydowaniu o skorzystaniu z rabatu ilościowego?",
+      "back": "Sprawdzenie, czy oszczędność na cenie zakupu nie zostanie przewyższona przez wyższy koszt utrzymania większego zapasu."
+    },
+    {
+      "front": "Co oznacza pojęcie Ostatnia Mila w logistyce dystrybucji?",
+      "back": "Końcowy etap transportu z punktu przeładunkowego lub magazynu bezpośrednio do odbiorcy docelowego."
+    },
+    {
+      "front": "W analizie ABC towary sortuje się w pierwszej kolejności według _____.",
+      "back": "wartości sprzedaży lub udziału w obrocie w sposób malejący"
+    },
+    {
+      "front": "Jakie wyzwanie niesie ze sobą realizacja modelu Omnichannel w dystrybucji?",
+      "back": "Integrację stanów magazynowych oraz procesów obsługi zamówień i zwrotów ze wszystkich kanałów sprzedaży."
+    },
+    {
+      "front": "Czym różni się model D2C od tradycyjnego kanału dystrybucji?",
+      "back": "W D2C (Direct-to-Consumer) producent sprzedaje wyroby bezpośrednio konsumentom z pominięciem pośredników."
+    },
+    {
+      "front": "Co to jest centrum e-fulfillment?",
+      "back": "Magazyn dedykowany kompleksowej obsłudze e-commerce, w tym składowaniu, pakowaniu, wysyłce i zwrotom."
+    },
+    {
+      "front": "Co to jest punkt PUDO?",
+      "back": "Stacjonarny punkt partnerski (np. sklep osiedlowy), w którym klient może odebrać lub nadać przesyłkę."
+    },
+    {
+      "front": "Jaka jest zaleta stosowania automatycznych szafek paczkowych w doręczeniach?",
+      "back": "Obniżenie kosztów ostatniej mili dzięki konsolidacji przesyłek w jednym miejscu."
+    },
+    {
+      "front": "Jaki wpływ na planowanie zapasów ma niski współczynnik rozproszenia $X_z$?",
+      "back": "Pozwala na dokładniejsze prognozowanie i utrzymywanie niższego zapasu bezpieczeństwa."
+    },
+    {
+      "front": "Jak wpływa czas realizacji zamówienia ($L$) na poziom punktu ponownego zamawiania ($ROP$)?",
+      "back": "Dłuższy czas realizacji zamówienia zwiększa wymagany poziom $ROP$."
+    },
+    {
+      "front": "Jak wprowadzanie opłat za zwroty kurierskie wpływa na logistykę e-commerce?",
+      "back": "Przesuwa zwroty do sklepów stacjonarnych, zmniejszając koszty transportu i obsługi zwrotów w sieci."
+    },
+    {
+      "front": "Czym jest dark store w dystrybucji miejskiej?",
+      "back": "Magazynem zamkniętym dla klientów detalicznych, przeznaczonym wyłącznie do szybkiej kompletacji zamówień internetowych."
+    }
+  ]
+}

@@ -1,103 +1,127 @@
 {
   "schemaVersion": 1,
-  "title": "Środki transportu - quiz kontrolny",
+  "title": "Tabor kolejowy i oznakowanie UIC - quiz kontrolny",
   "topic": "tabor-kolejowy-i-wodny",
   "questions": [
     {
       "id": "q1",
-      "prompt": "Under international and national railway marking regulations, passenger car technical characteristics use specific letter-and-index conventions. If a passenger car is categorized as a specialized bar or conference coach, how is its technical characteristic lettering formatted regarding compartment count indicators?",
+      "prompt": "Jaka jest podstawowa cecha konstrukcyjno-funkcjonalna trybu hamowania nagłego w pojazdach kolejowych z punktu widzenia zapewnienia maksymalnego poziomu bezpieczeństwa?",
       "options": [
-        "The superscript compartment count indicator is omitted entirely following the series designation.",
-        "A superscript compartment count indicator is mandatory immediately following the lowercase structural index.",
-        "A superscript compartment count indicator must be placed before the main capital series letter.",
-        "A standard non-superscript integer is appended at the end of the lowercase index string."
+        "Działa w zasadniczym zakresie czysto mechanicznie, gdzie spadek ciśnienia powietrza wywołuje hamowanie bez konieczności zasilania elektrycznego.",
+        "Wymaga stałego zasilania elektrycznego sterowników mikroprocesorowych, aby utrzymać odpowiednie ciśnienie w cylindrach.",
+        "Jest uruchamiany wyłącznie ręcznie przez maszynistę za pomocą przekładni korbowej umieszczonej w nadwoziu.",
+        "Aktywuje się automatycznie dopiero przy prędkościach poniżej 5 km/h w celu czasowego unieruchomienia składu."
       ],
       "correctIndex": 0,
-      "explanation": "Regulations explicitly state that the compartment count superscript index immediately following the series letter is placed on standard passenger cars, but is specifically omitted for special-purpose cars such as bar, salon, conference, restaurant, or mail coaches."
+      "explanation": "Zasada działania hamulca nagłego opiera się na rozwiązaniu pneumatycznym, w którym spadek ciśnienia sprężonego powietrza wyzwala siłę hamowania w sposób mechaniczny, eliminując ryzyko awarii z powodu braku zasilania."
     },
     {
       "id": "q2",
-      "prompt": "Consider a standard railway wheelset running on a straight, level track in its centered position. According to standard wheel-rail interface geometry, what is the nominal lateral clearance between the wheel flange and the rail head, and where is this clearance measured?",
+      "prompt": "Zgodnie z przepisami o oznakowaniu pojazdów kolejowych, co oznacza cyfra w postaci indeksu górnego umieszczona bezpośrednio po literowym oznaczeniu serii wagonu pasażerskiego?",
       "options": [
-        "$5\\text{ mm}$, measured $10\\text{ mm}$ below the running circle level.",
-        "$10\\text{ mm}$, measured $5\\text{ mm}$ below the running circle level.",
-        "$5\\text{ mm}$, measured directly at the top contact point $A$ of the rail crown.",
-        "$10\\text{ mm}$, measured at the bottom base of the rail web."
+        "Liczbę przedziałów znajdujących się w wagonie pasażerskim.",
+        "Maksymalną dopuszczalną prędkość eksploatacyjną wyrażoną w dziesiątkach km/h.",
+        "Liczbę osi zainstalowanych w wózkach podwozia danej jednostki.",
+        "Klasę linii kolejowej, do której wagon został dopuszczony."
       ],
       "correctIndex": 0,
-      "explanation": "On straight horizontal track with non-worn wheel and rail profiles, single-point tread contact occurs at point $A$, while lateral flange clearance is defined as $5\\text{ mm}$ measured $10\\text{ mm}$ below the running circle."
+      "explanation": "Indeks górny umieszczany bezpośrednio po literowym oznaczeniu serii wagonu pasażerskiego precyzuje liczbę znajdujących się w nim przedziałów."
     },
     {
       "id": "q3",
-      "prompt": "A railway operator is evaluating replacing traditional cast iron brake shoes with composite brake shoes across its freight fleet. Which of the following technical trade-offs accurately reflect the operational characteristics of composite brake shoes?",
+      "prompt": "W stanie niezużytych powierzchni tocznych obrzeża i główki szyny na torze prostym, jak charakteryzuje się nominalny styk koła z szyną oraz ile wynosi luz między tymi powierzchniami mierzony 10 mm poniżej okręgu tocznego?",
       "options": [
-        "Composite shoes dissipate significantly less thermal energy (~5%) than cast iron (~30–40%), transferring greater thermal loads to the wheel body.",
-        "Composite shoes eliminate high-frequency squealing during the final stage of braking and eliminate sparking.",
-        "Composite shoes provide superior wheel-cleaning action compared to cast iron, thereby improving wheel-rail adhesion in wet weather.",
-        "Composite shoes offer lower overall wear rates and higher abrasion resistance compared to cast iron."
+        "Styk jednopunktowy z luzem wynoszącym 5 mm.",
+        "Styk dwupunktowy z luzem wynoszącym 10 mm.",
+        "Styk liniowy na całej szerokości główki szyny z brakiem luzu.",
+        "Styk powierzchniowy z luzem wynoszącym 2,5 mm."
       ],
       "correctIndex": 0,
-      "explanation": "Cast iron shoes conduct roughly 30–40% of generated heat away from the wheel, whereas composite materials conduct only about 5%, subjecting the steel wheel to increased thermal stress."
+      "explanation": "Nominalne ustawienie nowego zestawu kołowego na szynie tworzy styk jednopunktowy przenoszący obciążenie pionowe, z zachowaniem 5 mm luzu na mierzonej wysokości."
+    },
+    {
+      "id": "q4",
+      "prompt": "Zderzaki kolejowe o skoku 110 mm są według normy EN 15551 stosowane praktycznie wyłącznie w jednym typie taboru. O jaki tabor chodzi?",
+      "options": [
+        "Wagony pasażerskie.",
+        "Lokomotywy manewrowe.",
+        "Wagony cysterny przeznaczone do przewozu gazów.",
+        "Pojazdy techniczne i utrzymaniowe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zderzaki o skoku 110 mm projektuje się i zabudowuje niemal wyłącznie w wagonach pasażerskich w celu zagwarantowania wymaganego poziomu komfortu i tłumienia drgań wzdłużnych."
+    },
+    {
+      "id": "q5",
+      "prompt": "W jaki sposób następuje odhamowanie sprężynowego hamulca postojowego stosowanego we współczesnych pojazdach kolejowych?",
+      "options": [
+        "Poprzez wtłoczenie sprężonego powietrza do cylindra, co powoduje pokonanie siły naporu sprężyny.",
+        "Poprzez obracanie mechanicznej korby umieszczonej w wnętrzu nadwozia pojazdu.",
+        "Poprzez całkowite odpowietrzenie cylindra hamulcowego do atmosfery.",
+        "Poprzez podanie napięcia elektrycznego na cewkę elektrozaworu luzującego bez udziału powietrza."
+      ],
+      "correctIndex": 0,
+      "explanation": "Doprowadzenie sprężonego powietrza do cylindra napiera na toczysko i przeciwstawia się sile wewnętrznej sprężyny, odhamowując pojazd."
     },
     {
       "id": "q6",
-      "prompt": "Under the European Agreement on Main Inland Waterways of International Importance (AGN), how are inland waterways primarily categorized and designated?",
+      "prompt": "Na czym polega zasada działania zderzaków wyrównawczych montowanych na wózkach wagonów pasażerskich podczas ruchu po łuku?",
       "options": [
-        "Waterways of international importance are assigned the letter 'E' (Class IV and above), distinguishing them from regional or local routes.",
-        "Waterways are strictly divided into private industrial canals and public municipal rivers without international designations.",
-        "All navigable waterways are uniformly classified as Class I regardless of vessel tonnage or lock dimensions.",
-        "Waterways are categorized exclusively by maximum seasonal current velocity rather than vessel capacity or network significance."
+        "Podczas ściskania jednego zderzaka na łuku, drugi zderzak po tej samej stronie wagonu wysuwa się o taką samą długość.",
+        "Obydwa zderzaki ulegają stałemu zablokowaniu w położeniu maksymalnego wsunięcia pod wpływem siły odśrodkowej.",
+        "Zderzaki odłączają się od ramy i wykonują swobodny obrót wokół osi pionowej wózka.",
+        "Całość siły ściskającej jest przekazywana bezpośrednio na pneumatyczne poduszki usprężynowania drugiego stopnia."
       ],
       "correctIndex": 0,
-      "explanation": "The AGN framework establishes a standardized European network by designating main international arterial routes with the letter 'E' (Class IV or higher), separate from local or regional networks."
+      "explanation": "Wyrównywanie pracy zderzaków polega na mechatronicznym lub mechanicznym sprzężeniu, gdzie wciśnięcie jednego zderzaka wymusza równoważne wysunięcie drugiego, co pozwala zachować stały kontakt tarcz."
     },
     {
       "id": "q7",
-      "prompt": "During electrodynamic (ED) braking in electric traction vehicles, traction motors operate in generator mode. What happens to the electrical energy in modern rolling stock equipped with energy recuperation when another train is accelerating nearby on the same catenary section?",
+      "prompt": "Zgodnie z wymaganiami technicznymi, jakimi cechami musi odznaczać się pismo użyte do wykonania identyfikatora pojazdu kolejowego oraz gdzie znajduje się limit wysokości jego górnej krawędzi?",
       "options": [
-        "The generated electrical energy is fed back into the catenary network to power the adjacent vehicle, reducing net network energy consumption by up to ~30%.",
-        "The energy is automatically redirected to mechanical friction pads to increase stopping force.",
-        "The energy is permanently lost as radiant heat through roof-mounted braking resistors regardless of catenary receptivity.",
-        "The energy is stored exclusively in trackside grounding mats to prevent rail overvoltage."
+        "Pismo proste, jednoelementowe i bezszeryfowe, wysokość min. 80 mm, górna krawędź nie wyżej niż 2000 mm nad główką szyny.",
+        "Pismo szeryfowe o wysokości min. 100 mm, z górną krawędzią położoną maksymalnie 2500 mm nad główką szyny.",
+        "Pismo pochyłe (kursywa) o wysokości min. 50 mm, z górną krawędzią położoną dokładnie na wysokości 1500 mm nad szyną.",
+        "Pismo ozdobne o wysokości min. 120 mm, bez wyznaczonej górnej granicy wysokości od główki szyny."
       ],
       "correctIndex": 0,
-      "explanation": "Recuperative ED braking returns generated power to the overhead line; if a nearby consumer is drawing current, it absorbs this power, yielding overall energy savings up to ~30%."
+      "explanation": "Przepisy precyzują czytelność identyfikatora poprzez wymóg pisma prostego, bezszeryfowego, o minimalnej wysokości znaków 80 mm i górnej krawędzi poniżej 2000 mm nad szyną."
     },
     {
       "id": "q8",
-      "prompt": "When designing a commercial cargo vessel, naval architects must balance operational-project assumptions against technical-operational parameters. Which of the following factors fall under the category of operational-project assumptions (założenia eksploatacyjno-projektowe)?",
+      "prompt": "Który zestaw parametrów technicznych poprawnie opisuje wózki stosowane w wagonach kolei podziemnej (metra)?",
       "options": [
-        "Vessel specialization and intended cargo batch size.",
-        "Area of operation (rejon pływania) and navigation restrictions.",
-        "Hull geometric dimensions ($L, B, T$) and deadweight capacity.",
-        "Operating costs and terminal/port infrastructure compatibility."
+        "Średnice kół nieprzekraczające 860 mm, naciski osi do 80 kN, zasilanie silników z trzeciej szyny.",
+        "Średnice kół wynoszące min. 1200 mm, naciski osi powyżej 220 kN, zasilanie z sieci górnej napowietrznej.",
+        "Stosowanie wyłącznie jednego stopnia usprężynowania oraz nacisk osi wynoszący 150 kN.",
+        "Sztywne osadzenie silników na osiach z kółkami bezobręczowymi o średnicy mniejszej niż 400 mm."
       ],
       "correctIndex": 0,
-      "explanation": "Specialization and cargo batch requirements are fundamental operational inputs defined during initial project planning."
+      "explanation": "Specyfika wózków metra obejmuje niewielkie średnice kół (max 860 mm), ograniczone naciski osi (do 80 kN) oraz jednostronnie zawieszone silniki zasilane z 3. szyny."
+    },
+    {
+      "id": "q9",
+      "prompt": "W celu zapobiegania uszkodzeniom wywołanym przepływem prądu elektrycznego przez łożyska toczne silników trakcyjnych stosuje się specjalne powłoki izolacyjne. Z jakiego materiału jest wykonana ta warstwa oraz na jakie napięcie przebicia jest odporna?",
+      "options": [
+        "Z tlenku glinu, zapewniająca odporność na napięcie przebicia wynoszące 500 V oraz 1000 V.",
+        "Z miedzi elektrolitycznej, zapewniająca odporność na napięcia w granicach od 24 V do 110 V.",
+        "Z tworzywa teflonowego, z odpornością ograniczoną do napięć stałych nieprzekraczających 50 V.",
+        "Z żeliwa sferoidalnego, zapobiegająca przebiciom elektrycznym przy napięciach do 3000 V."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zewnętrzna powierzchnia pierścienia łożyska izolowanego pokrywana jest warstwą tlenku glinu charakteryzującą się wytrzymałością na napięcia 500 V lub 1000 V."
     },
     {
       "id": "q10",
-      "prompt": "What is the primary operational purpose of maintaining a minimum under-keel clearance (zapas wody pod stępką)-typically specified as at least $0.5\\text{ mm}$ (or $0.5\\text{ m}$) in regional navigation guidelines-when operating vessels in shallow or inland waterways?",
+      "prompt": "W jaki sposób generowana jest siła hamująca w pasywnych hamulcach tarczowych stosowanych w tramwajach oraz w jaki sposób realizowane jest ich odhamowanie?",
       "options": [
-        "To prevent the vessel's hull from grounding or striking the riverbed due to dynamic squat effect, water level changes, or bed irregularities.",
-        "To ensure sufficient water flow to cool the main diesel engine radiators through side hull intakes.",
-        "To allow ballast water to be discharged directly underneath the keel during high-speed maneuvering.",
-        "To maintain maximum wave height generated behind the vessel for bank erosion control."
+        "Siłę generuje sprężyna w zacisku, a odhamowanie następuje poprzez zwiększenie ciśnienia oleju hydraulicznego lub zasilenie cewki.",
+        "Siłę generuje ciśnienie oleju hydraulicznego, a odhamowanie następuje poprzez całkowity spust płynu z obwodu.",
+        "Siłę generuje wyłącznie silnik trakcyjny pracujący prądnicowo, a odhamowanie wymaga podłączenia baterii akumulatorów.",
+        "Siłę generuje elektromagnes przyciągany do główki szyny, a odhamowanie polega na uniesieniu płozy siłownikiem pneumatycznym."
       ],
       "correctIndex": 0,
-      "explanation": "Under-keel clearance ensures a physical safety margin beneath the ship's bottom, preventing grounding caused by vessel hydrodynamic squat, wave motions, and bathymetric variations."
-    },
-    {
-      "id": "q12",
-      "prompt": "How does a standard pontoon (ponton) differ from a motor barge (barka motorowa) in inland water transport classification?",
-      "options": [
-        "A pontoon is a flat-bottomed vessel without its own propulsion system, whereas a motor barge possesses an internal power plant for self-propulsion.",
-        "A pontoon is equipped with an integrated hopper bottom for dumping mud, while a motor barge cannot carry bulk goods.",
-        "A pontoon is exclusively designed for passenger excursion routes, whereas a motor barge carries containerized liquid fuels.",
-        "A pontoon requires a deep V-shaped maritime hull profile, whereas a motor barge is strictly amphibious."
-      ],
-      "correctIndex": 0,
-      "explanation": "By definition, a motor barge has its own engine and propeller for independent movement, whereas a pontoon is a flat-bottomed non-self-propelled vessel moved by tugs or pushers."
+      "explanation": "Pasywne hamulce tarczowe utrzymują stan zahamowany dzięki napięciu sprężyny mechanicznym, natomiast ciśnienie płynu (lub prąd cewki) ściska sprężynę i luzuje okładziny."
     }
   ]
 }

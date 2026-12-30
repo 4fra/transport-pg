@@ -1,0 +1,3172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Badania właściwości mechanicznych i plastycznych metali — Podręcznik i laboratorium</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne palette + wymagania użytkownika (#0a101d / #e5e7eb) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Tekst */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Obramowania */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Akcenty kontrastowe */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Serie danych */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantyczne */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonty */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Kształty */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Efekty i odcienie */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --sky-border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+      --mint-border: 1px solid color-mix(in srgb, var(--positive) 38%, transparent);
+      --error-border: 1px solid color-mix(in srgb, var(--error) 42%, transparent);
+
+      /* Skala typograficzna (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.425rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Skala odstępów */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Ruch */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Spis treści — nawigacja kotwicowa */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .chapter-link .num {
+      color: var(--primary);
+    }
+
+    /* Sekcje podręcznika */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Układy i panele (Nocturne Treatment 1 & 5) */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Układy siatek */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Container queries dla komponentów lab */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    @container (max-width: 780px) {
+      .lab-grid, .split-editorial {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Bloki wzorów */
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-render {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+    .formula-legend {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Kafelki metryk */
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-tile.accent-brass {
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+      background: linear-gradient(180deg, var(--brass-tint), var(--background));
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .metric-value.hero-stat {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Kontrolki formularza */
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .input-control:hover, .select-control:hover {
+      border-color: var(--tertiary);
+    }
+    .input-control:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Przyciski */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+    .btn-chip.active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-chip-sky.active {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .btn-danger-armed {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Tagi / Odznaki */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: var(--sky-border);
+      border-radius: var(--rounded);
+      padding: 3px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: var(--mint-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: var(--error-border);
+    }
+
+    /* Paski diagnostyczne */
+    .status-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border: var(--hairline);
+    }
+    .status-banner.ok {
+      background: var(--mint-tint);
+      border: var(--mint-border);
+      color: var(--positive);
+    }
+    .status-banner.warn {
+      background: var(--brass-tint);
+      border: var(--brass-border);
+      color: var(--primary);
+    }
+    .status-banner.err {
+      background: var(--error-tint);
+      border: var(--error-border);
+      color: var(--error);
+    }
+    .status-banner p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Schematy SVG */
+    .viz-dual {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-md);
+    }
+    @container (max-width: 540px) {
+      .viz-dual {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .viz-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 240px;
+    }
+    .viz-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    svg.lab-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Listy i wywołania */
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+    .clean-list li::marker {
+      color: var(--primary);
+    }
+
+    .callout-rule {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-rule.sky {
+      border-left-color: var(--tertiary);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .callout-rule.sky .callout-title {
+      color: var(--tertiary);
+    }
+
+    /* Rozwijane szczegóły (normy i tablice pomocnicze) */
+    details.handbook-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.handbook-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.handbook-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .details-body {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Tabele akademickie */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    table.academic-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+    table.academic-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    table.academic-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.academic-table th.num,
+    table.academic-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pasek udziału mikrostruktury węgla */
+    .phase-bar {
+      height: 22px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      border: var(--hairline);
+      background: var(--background);
+    }
+    .phase-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .phase-ferrite { background: var(--tertiary); }
+    .phase-pearlite { background: var(--primary); }
+    .phase-cementite { background: var(--data-4); }
+
+    /* Quiz / sprawdzian */
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover {
+      border-color: var(--tertiary);
+      background: var(--surface-container-high);
+    }
+    .quiz-option.correct {
+      border-color: var(--positive);
+      background: var(--mint-tint);
+      color: var(--on-surface);
+    }
+    .quiz-option.wrong {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--on-surface);
+    }
+
+    /* Stopka */
+    .page-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsywność */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .control-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .slider-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/nauka-o-materialach" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Nauka o materiałach (ćwiczenia)</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Badania mechaniczne HB, Re, Rm, KCV</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">Ćwiczenia laboratoryjne · Nauka o materiałach</p>
+      <h1 class="hero-title">Badania właściwości mechanicznych i plastycznych <em>metali</em></h1>
+      <p class="hero-lede">
+        Kompendium akademickie i interaktywne laboratorium obejmujące pomiar twardości metodą Brinella,
+        statyczną próbę jednoosiowego rozciągania, próbę udarności z oceną przełomów oraz wpływ zawartości
+        węgla na właściwości stali niestopowych.
+      </p>
+      <nav class="chapter-nav" aria-label="Spis rozdziałów">
+        <a class="chapter-link" href="#rozdzial-brinell"><span class="num">01</span> Twardość Brinella (HB)</a>
+        <a class="chapter-link" href="#rozdzial-rozciaganie"><span class="num">02</span> Próba rozciągania</a>
+        <a class="chapter-link" href="#rozdzial-udarnosc"><span class="num">03</span> Udarność i przełomy</a>
+        <a class="chapter-link" href="#rozdzial-wegiel"><span class="num">04</span> Wpływ węgla (% C)</a>
+        <a class="chapter-link" href="#rozdzial-dziennik"><span class="num">05</span> Dziennik i sprawdzian</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ===================================================================== -->
+    <!-- ROZDZIAŁ 1: POMIAR TWARDOŚCI METODĄ BRINELLA                          -->
+    <!-- ===================================================================== -->
+    <section id="rozdzial-brinell" class="chapter-section lab-wrapper" aria-labelledby="h-brinell">
+      <div class="section-head">
+        <p class="coord-label">Rozdział 01 · Pomiar makrotwardości statycznej</p>
+        <h2 id="h-brinell" class="section-title">Twardość metodą Brinella (<em>HB</em>)</h2>
+      </div>
+
+      <div class="split-editorial">
+        <div class="controls-stack">
+          <p class="prose">
+            <strong>Twardość</strong> określa zdolność materiału do przeciwstawienia się trwałym odkształceniom
+            plastycznym pod działaniem siły skupionej. W metodzie Brinella (<em>Hardness Brinell</em>, <strong>HB</strong>)
+            w płaską, przygotowaną powierzchnię próbki wciska się prostopadle ze stałą siłą <strong>F</strong>
+            twardą kulkę stalową hartowaną (<strong>HBS / HB</strong>) lub kulkę z węglików spiekanych (<strong>HBW</strong>)
+            o znormalizowanej średnicy <strong>D</strong>.
+          </p>
+          <p class="prose">
+            Po odciążeniu na powierzchni pozostaje kulisty, trwały odcisk plastyczny. W układzie pomiarowym
+            (widok „z góry”) mierzy się jego średnicę <strong>d</strong>. Wartość twardości wyraża stosunek obciążenia
+            do pola powierzchni kulistej czaszy odcisku <strong>S</strong>: im <strong>mniejsza średnica odcisku</strong>
+            przy tej samej sile, tym <strong>wyższa twardość</strong> badanego materiału.
+          </p>
+          <div class="formula-box">
+            <div class="metric-label">Wzór definicyjny i warunek geometryczny</div>
+            <div class="formula-render" id="katex-hb-main">
+              HB = (0,102 · F) / S = (2 · 0,102 · F) / [π · D · (D − √(D² − d²))]
+            </div>
+            <div class="formula-render" id="katex-hb-force">
+              F = 9,807 · K · D² [N] &nbsp;&nbsp;|&nbsp;&nbsp; 0,24 · D &lt; d &lt; 0,6 · D
+            </div>
+            <p class="formula-legend">
+              Gdzie: F – siła obciążająca [N], D – średnica kulki [mm], d – średnica trwałego odcisku [mm],
+              S – pole powierzchni czaszy kulistej odcisku [mm²], K – stała obciążenia (30; 15; 10; 5; 2,5; 1,25; 1).
+              Czynnik 0,102 = 1 / 9,807 przelicza niutony na kilogram-siłę.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel-low controls-stack">
+          <div class="callout-title">Zasady poprawnego wykonania próby</div>
+          <ul class="clean-list">
+            <li><strong>Dobór kulki:</strong> kulki stalowe hartowane stosuje się do <strong>450 HB</strong>; powyżej (do <strong>650 HB</strong>) wymagane są kulki z węglików spiekanych (<strong>HBW</strong>), aby uniknąć sprężystego spłaszczenia kulki i zaniżenia wyniku.</li>
+            <li><strong>Granice średnicy d:</strong> zbyt mały odcisk (<em>d ≤ 0,24 D</em>) daje nieostrą krawędź pomiarową, a zbyt duży (<em>d ≥ 0,6 D</em>) powoduje płynięcie materiału na boki.</li>
+            <li><strong>Rozmieszczenie i podparcie:</strong> na próbce wykonuje się co najmniej 3 pomiary; odstęp środków odcisków &gt; 4d, od krawędzi &gt; 2,5d. Próbka musi być sztywno podparta (pryzma, stolik).</li>
+            <li><strong>Zasada zapisu:</strong> <code>220 HB</code> oznacza wynik w warunkach standardowych (D = 10 mm, F = 29 420 N, t = 10–15 s). Inne warunki podaje się w zapisie pełnym, np. <code>540 HBW/5/750</code> (0,102·F = 750).</li>
+          </ul>
+          <div class="callout-rule sky">
+            <p class="callout-title">Powiązanie z wytrzymałością stali</p>
+            <p class="prose-muted">
+              Dla stali węglowych podeutektoidalnych obowiązuje przybliżona zależność
+              <strong>Rm ≈ α · HB</strong> [kG/mm²], gdzie <strong>α = 0,34–0,36</strong> (w MPa ok. 3,33–3,53 · HB).
+              Nie należy jej stosować dla stali hartowanych powierzchniowo, nawęglonych ani po zgniocie na zimno.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNY KALKULATOR I SYMULATOR BRINELLA -->
+      <div class="panel controls-stack">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+          <div>
+            <p class="coord-label">Laboratorium 01 · Kalkulator normowy i wizualizacja geometryczna</p>
+            <h3 class="subhead" style="margin:0;">Kalkulator twardości Brinella (HB / HBS / HBW)</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Przykłady pomiarowe">
+            <button type="button" class="btn btn-chip" onclick="applyBrinellPreset('steel_std')">Stal (29 420 N)</button>
+            <button type="button" class="btn btn-chip" onclick="applyBrinellPreset('hard_hbw')">Stal twarda (HBW)</button>
+            <button type="button" class="btn btn-chip" onclick="applyBrinellPreset('copper')">Miedź / brąz</button>
+            <button type="button" class="btn btn-chip" onclick="applyBrinellPreset('aluminum')">Stop Al</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Panel wejść -->
+          <div class="observation-well controls-stack">
+            <div class="control-row">
+              <div class="field">
+                <label for="hb-ball-d">Średnica kulki D [mm]</label>
+                <select id="hb-ball-d" class="select-control" onchange="onBrinellDiameterOrKChange()">
+                  <option value="10">10 mm (zalecana)</option>
+                  <option value="5">5 mm</option>
+                  <option value="2.5">2,5 mm</option>
+                  <option value="2">2 mm</option>
+                  <option value="1">1 mm</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hb-const-k">Stała obciążenia K</label>
+                <select id="hb-const-k" class="select-control" onchange="onBrinellDiameterOrKChange()">
+                  <option value="30">K = 30 (stale, żeliwa &gt;140 HB)</option>
+                  <option value="15">K = 15 (stopy Cu, metale lekkie)</option>
+                  <option value="10">K = 10 (żeliwa &lt;140 HB, Cu)</option>
+                  <option value="5">K = 5 (metale lekkie, Cu miękka)</option>
+                  <option value="2.5">K = 2,5 (stopy łożyskowe, Al)</option>
+                  <option value="1.25">K = 1,25 (Pb, Sn, miękkie)</option>
+                  <option value="1">K = 1 (bardzo miękkie)</option>
+                  <option value="custom">Własna siła F [N]</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="field">
+                <label for="hb-force-f">Siła obciążająca F [N]</label>
+                <input id="hb-force-f" type="number" class="input-control" step="1" min="5" max="30000" value="29420" oninput="onBrinellForceInput(this.value)">
+              </div>
+              <div class="field">
+                <label for="hb-indenter-type">Materiał kulki</label>
+                <select id="hb-indenter-type" class="select-control" onchange="updateBrinellCalculator()">
+                  <option value="HB">Kulka stalowa (HB / HBS · do 450 HB)</option>
+                  <option value="HBW">Węglik spiekany (HBW · do 650 HB)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hb-indent-slider">Średnica odcisku d [mm] (pomiar „z góry”)</label>
+              <div class="slider-pair">
+                <input id="hb-indent-slider" type="range" min="1.0" max="7.5" step="0.05" value="4.10" oninput="syncBrinellDFromSlider(this.value)">
+                <input id="hb-indent-number" type="number" class="input-control" min="0.1" max="9.9" step="0.05" value="4.10" aria-label="Średnica odcisku d w milimetrach" oninput="syncBrinellDFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div id="hb-status-banner" class="status-banner ok" role="status" aria-live="polite">
+              <p id="hb-status-text">Pomiar prawidłowy: średnica odcisku mieści się w przedziale normowym 0,24 D &lt; d &lt; 0,6 D.</p>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="saveCurrentBrinellToLog()">Zapisz pomiar do dziennika</button>
+              <span id="hb-save-feedback" class="coord-label" style="color: var(--positive);" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Panel wyników i schematów -->
+          <div class="controls-stack">
+            <div class="metrics-row">
+              <div class="metric-tile accent-brass">
+                <span class="metric-label">Zapis normowy</span>
+                <span id="hb-out-notation" class="metric-value hero-stat">217 HB</span>
+                <span id="hb-out-exact" class="metric-note">216,7 jednostek HB</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Pole czaszy S</span>
+                <span id="hb-out-area" class="metric-value">13,85 mm²</span>
+                <span id="hb-out-depth" class="metric-note">głębokość h = 0,44 mm</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Stosunek d / D</span>
+                <span id="hb-out-ratio" class="metric-value">0,410</span>
+                <span id="hb-out-time" class="metric-note">czas t: 10–15 s</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Szacowane Rm (stal)</span>
+                <span id="hb-out-rm" class="metric-value">~744 MPa</span>
+                <span class="metric-note">dla α = 0,35 (orientacyjnie)</span>
+              </div>
+            </div>
+
+            <div class="viz-dual">
+              <div class="viz-box">
+                <div class="viz-caption">
+                  <span>Widok z boku (przekrój)</span>
+                  <span id="hb-svg-side-meta">D = 10 mm · h = 0,44 mm</span>
+                </div>
+                <svg id="svg-brinell-side" class="lab-svg" viewBox="0 0 320 200" role="img" aria-label="Schemat wciskania kulki Brinella w próbkę – widok z boku"></svg>
+              </div>
+              <div class="viz-box">
+                <div class="viz-caption">
+                  <span>Widok „Z GÓRY”</span>
+                  <span id="hb-svg-top-meta">d = 4,10 mm</span>
+                </div>
+                <svg id="svg-brinell-top" class="lab-svg" viewBox="0 0 240 200" role="img" aria-label="Schemat odcisku Brinella widzianego z góry"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="handbook-details">
+        <summary>
+          <span>Tablice normowe (dobór K, czas obciążenia), wady i zalety oraz porównanie z metodą Vickersa i Rockwella</span>
+          <span class="badge">Rozwiń dane normowe</span>
+        </summary>
+        <div class="details-body">
+          <div class="split-editorial">
+            <div>
+              <h4 class="subhead">Dobór stałej obciążenia K (Tablica pomiarowa)</h4>
+              <div class="table-wrap">
+                <table class="academic-table">
+                  <thead>
+                    <tr>
+                      <th class="num">Stała K</th>
+                      <th class="num">Zakres HB</th>
+                      <th>Rodzaj badanego materiału</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="num">30</td><td class="num">96–650</td><td>Stal; żeliwo i stopy Ni, Ti, Co &gt; 140 HB; Cu i stopy &gt; 200 HB</td></tr>
+                    <tr><td class="num">15</td><td class="num">50–325</td><td>Miedź i stopy 50–300 HB; metale lekkie i stopy łożyskowe &gt; 50 HB</td></tr>
+                    <tr><td class="num">10</td><td class="num">32–200</td><td>Żeliwo &lt; 140 HB; miedź 35–200 HB; metale lekkie &gt; 80 HB</td></tr>
+                    <tr><td class="num">5</td><td class="num">16–100</td><td>Miedź &lt; 35 HB; metale lekkie i stopy łożyskowe 35–80 HB</td></tr>
+                    <tr><td class="num">2,5</td><td class="num">8–50</td><td>Metale lekkie i stopy łożyskowe poniżej 35 HB</td></tr>
+                    <tr><td class="num">1,25 / 1</td><td class="num">3,2–25</td><td>Ołów, cyna, stopy łożyskowe i metale poniżej 20 HB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="controls-stack">
+              <div>
+                <h4 class="subhead">Czas działania całkowitej siły obciążającej</h4>
+                <div class="table-wrap">
+                  <table class="academic-table">
+                    <thead>
+                      <tr><th>Twardość Brinella</th><th class="num">Czas T [s]</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>do 10 HB</td><td class="num">180 s</td></tr>
+                      <tr><td>powyżej 10 do 35 HB</td><td class="num">120 s</td></tr>
+                      <tr><td>powyżej 35 do 100 HB</td><td class="num">30 s</td></tr>
+                      <tr><td>powyżej 100 HB</td><td class="num">10–15 s</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4 class="subhead">Zalety, wady i odniesienie do metod HV oraz HR</h4>
+                <p class="prose-muted">
+                  <strong>Zalety HB:</strong> jedna skala dla wszystkich materiałów; duży odcisk uśrednia twardość wszystkich składników
+                  strukturalnych w stopach wielofazowych (np. żeliwach i stopach łożyskowych); powiązanie z R<sub>m</sub> dla materiałów ciągliwych.
+                  <strong>Wady:</strong> duża pracochłonność, brak możliwości badania cienkich warstw powierzchniowych, drobnych i bardzo twardych wyrobów,
+                  ryzyko uszkodzenia powierzchni.
+                </p>
+                <p class="prose-muted" style="margin-top: var(--space-xs);">
+                  <strong>Vickers (HV):</strong> ostrosłup diamentowy o kącie 136° (odpowiada stycznym przy d/D = 0,375), zgodny z HB do ok. 300 HV; do warstw cienkich i precyzyjnych pomiarów.
+                  <strong>Rockwell (HR):</strong> pomiar przyrostu głębokości odcisku w obciążeniu dwustopniowym F₀ + F₁ (skale HRC, HRB).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ROZDZIAŁ 2: STATYCZNA PRÓBA JEDNOOSIOWEGO ROZCIĄGANIA                -->
+    <!-- ===================================================================== -->
+    <section id="rozdzial-rozciaganie" class="chapter-section lab-wrapper" aria-labelledby="h-tensile">
+      <div class="section-head">
+        <p class="coord-label">Rozdział 02 · Krzywa rozciągania i wielkości wytrzymałościowe oraz plastyczne</p>
+        <h2 id="h-tensile" class="section-title">Statyczna próba jednoosiowego <em>rozciągania</em></h2>
+      </div>
+
+      <p class="prose">
+        Specjalnie przygotowaną, ustandaryzowaną próbkę w kształcie <strong>„wiosełka”</strong> (o początkowej długości
+        pomiarowej <strong>L₀</strong> i początkowym przekroju poprzecznym <strong>S₀</strong>) mocuje się w szczękach
+        maszyny wytrzymałościowej i rozciąga osiowo aż do zerwania. Maszyna rejestruje zależność siły
+        <strong>F [kN]</strong> od odkształcenia względnego <strong>ε [%]</strong>.
+      </p>
+
+      <div class="card-grid">
+        <article class="panel-low">
+          <div class="badge badge-brass">Właściwość wytrzymałościowa · !</div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">R<sub>e</sub> — Granica plastyczności</h3>
+          <p class="prose-muted">
+            Oddziela obszar odkształceń <strong>sprężystych</strong> (wykres jest linią prostą – po odciążeniu materiał
+            wraca do pierwotnych wymiarów) od obszaru odkształceń <strong>plastycznych</strong> (trwałych).
+            <strong>W praktyce inżynierskiej nigdy nie wolno przekraczać naprężeń R<sub>e</sub></strong>, ponieważ element ulegnie trwałemu odkształceniu i straci swój kształt.
+          </p>
+        </article>
+        <article class="panel-low">
+          <div class="badge badge-brass">Właściwość wytrzymałościowa</div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">R<sub>m</sub> — Wytrzymałość na rozciąganie</h3>
+          <p class="prose-muted">
+            Wyznaczana dla <strong>maksymalnej siły F<sub>max</sub></strong> osiągniętej w trakcie próby jako stosunek
+            <em>R<sub>m</sub> = F<sub>max</sub> / S₀</em>. Po osiągnięciu R<sub>m</sub> na próbce tworzy się lokalne
+            przewężenie (szyjka), siła rejestrowana spada i następuje zerwanie próbki.
+          </p>
+        </article>
+        <article class="panel-low">
+          <div class="badge">Właściwość plastyczna</div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">A — Wydłużenie [%]</h3>
+          <p class="prose-muted">
+            Określa procentowy przyrost długości pomiarowej próbki przed zerwaniem względem długości początkowej
+            <em>L₀</em>: <em>A = [(L<sub>u</sub> − L₀) / L₀] · 100%</em>. Miara zdolności metalu do trwałego wydłużania się bez pęknięcia.
+          </p>
+        </article>
+        <article class="panel-low">
+          <div class="badge">Właściwość plastyczna</div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Z — Przewężenie [%]</h3>
+          <p class="prose-muted">
+            Określa procentowe zmniejszenie pola przekroju poprzecznego próbki w miejscu zerwania:
+            <em>Z = [(S₀ − S<sub>u</sub>) / S₀] · 100%</em>. Im bardziej materiał jest plastyczny i mocniej się wydłuża,
+            tym wyraźniejsze przewężenie (szyjka) powstaje przed zerwaniem.
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM 2: KRZYWA ROZCIĄGANIA + PRÓBKA WIOSEŁKO -->
+      <div class="panel controls-stack">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+          <div>
+            <p class="coord-label">Laboratorium 02 · Symulacja maszyny wytrzymałościowej</p>
+            <h3 class="subhead" style="margin:0;">Wykres F(ε) i deformacja próbki „wiosełka” na żywo</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Wybór gatunku stali do próby rozciągania">
+            <button type="button" id="btn-mat-low" class="btn btn-chip active" onclick="selectTensileMaterial('low')">Stal niskowęglowa (0,15% C)</button>
+            <button type="button" id="btn-mat-med" class="btn btn-chip" onclick="selectTensileMaterial('med')">Stal średniowęglowa (0,45% C)</button>
+            <button type="button" id="btn-mat-high" class="btn btn-chip" onclick="selectTensileMaterial('high')">Stal wysokowęglowa (0,85% C)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Wykres F(eps) -->
+          <div class="viz-box" style="min-height: 310px;">
+            <div class="viz-caption">
+              <span>Wykres siły F [kN] od odkształcenia ε [%]</span>
+              <span id="tensile-chart-meta">S₀ = 50 mm² · L₀ = 50 mm</span>
+            </div>
+            <svg id="svg-tensile-curve" class="lab-svg" viewBox="0 0 480 285" role="img" aria-label="Wykres statycznej próby jednoosiowego rozciągania z zaznaczonymi punktami Re i Rm"></svg>
+          </div>
+
+          <!-- Próbka + sterowanie -->
+          <div class="controls-stack">
+            <div class="viz-box" style="min-height: 175px;">
+              <div class="viz-caption">
+                <span>Próbka „wiosełko” w szczękach maszyny</span>
+                <span id="tensile-stage-badge" class="badge badge-mint">Obszar sprężysty</span>
+              </div>
+              <svg id="svg-tensile-specimen" class="lab-svg" viewBox="0 0 440 130" role="img" aria-label="Wizualizacja rozciąganej próbki metalowej z tworzeniem szyjki"></svg>
+            </div>
+
+            <div class="observation-well controls-stack">
+              <div class="field">
+                <label for="tensile-eps-slider">Postęp próby — odkształcenie ε [%]</label>
+                <div class="slider-pair">
+                  <input id="tensile-eps-slider" type="range" min="0" max="100" step="0.5" value="18" oninput="onTensileSliderChange(this.value)">
+                  <input id="tensile-eps-number" type="number" class="input-control" min="0" max="30" step="0.1" value="4.7" aria-label="Odkształcenie w procentach" oninput="onTensileNumberChange(this.value)">
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="btn-tensile-play" class="btn btn-primary" onclick="toggleTensileAuto()">Rozciągaj próbkę</button>
+                <button type="button" class="btn" onclick="unloadTensileSpecimen()">Odciąż próbkę teraz</button>
+                <button type="button" class="btn" onclick="jumpTensileStage('re')">Skocz do R<sub>e</sub> (!)</button>
+                <button type="button" class="btn" onclick="jumpTensileStage('rm')">Skocz do R<sub>m</sub></button>
+                <button type="button" class="btn" onclick="jumpTensileStage('break')">Zerwanie</button>
+              </div>
+
+              <div id="tensile-unload-msg" class="status-banner ok" role="status" aria-live="polite">
+                <p id="tensile-unload-text">Przesuń suwak lub uruchom próbę. Poniżej R<sub>e</sub> materiał wraca do wymiarów początkowych po odciążeniu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-tile">
+            <span class="metric-label">Aktualna siła F</span>
+            <span id="tensile-out-f" class="metric-value">13,5 kN</span>
+            <span id="tensile-out-sigma" class="metric-note">σ = 270 MPa</span>
+          </div>
+          <div class="metric-tile accent-brass">
+            <span class="metric-label">Granica plastyczności R<sub>e</sub></span>
+            <span id="tensile-out-re" class="metric-value">275 MPa</span>
+            <span class="metric-note">próg bezpieczny konstrukcji (!)</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Wytrzymałość R<sub>m</sub></span>
+            <span id="tensile-out-rm" class="metric-value">430 MPa</span>
+            <span id="tensile-out-fmax" class="metric-note">F<sub>max</sub> = 21,5 kN</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Wydłużenie A / Przewężenie Z</span>
+            <span id="tensile-out-az" class="metric-value">A = 26% · Z = 58%</span>
+            <span id="tensile-out-neck" class="metric-note">przekrój bieżący S = 48,1 mm²</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ROZDZIAŁ 3: PRÓBA UDARNOŚCI (KCU/KCV) I OCENA PRZEŁOMÓW               -->
+    <!-- ===================================================================== -->
+    <section id="rozdzial-udarnosc" class="chapter-section lab-wrapper" aria-labelledby="h-impact">
+      <div class="section-head">
+        <p class="coord-label">Rozdział 03 · Obciążenia dynamiczne i badania makroskopowe</p>
+        <h2 id="h-impact" class="section-title">Próba udarności (<em>KCU / KCV</em>) i ocena przełomów</h2>
+      </div>
+
+      <div class="split-editorial">
+        <div class="controls-stack">
+          <p class="prose">
+            <strong>Udarność</strong> to odporność materiału na pękanie przy obciążeniach dynamicznych (nagłym uderzeniu).
+            W próbie udarnościowej ustandaryzowaną prostopadłościenną próbkę z wyciętym pośrodku <strong>karbem</strong>
+            (w kształcie litery <strong>U</strong> — próba <strong>KCU</strong>, lub ostrzejszym w kształcie litery <strong>V</strong> — próba <strong>KCV</strong>)
+            układa się poziomo na podporach.
+          </p>
+          <p class="prose">
+            Młot wahadłowy spuszczony z określonej wysokości uderza w próbkę po stronie przeciwnej do karbu.
+            Karb powoduje lokalną <strong>koncentrację naprężeń</strong> i wymusza pęknięcie w ustalonym przekroju.
+            Miarą udarności jest energia pochłonięta na złamanie próbki (różnica energii potencjalnej młota przed i po uderzeniu).
+          </p>
+        </div>
+
+        <div class="callout-rule">
+          <p class="callout-title">Czynniki decydujące o rodzaju przełomu</p>
+          <ul class="clean-list">
+            <li><strong>Temperatura pracy:</strong> spadek temperatury obniża udarność i sprzyja przejściu w stan kruchy.</li>
+            <li><strong>Charakter obciążenia:</strong> obciążenia udarowe (dynamiczne) i cykliczne sprzyjają pękaniu kruchemu lub zmęczeniowemu.</li>
+            <li><strong>Geometria karbu i mikrostruktura:</strong> ostry karb V oraz gruboziarnista struktura zwiększają ryzyko przełomu kruchego.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM 3: MŁOT WAHADŁOWY + ATLAS PRZEŁOMÓW -->
+      <div class="lab-grid">
+        <!-- Symulator młota wahadłowego -->
+        <div class="panel controls-stack">
+          <div>
+            <p class="coord-label">Laboratorium 03A · Próba dynamiczna</p>
+            <h3 class="subhead" style="margin:0;">Stanowisko młota wahadłowego</h3>
+          </div>
+
+          <div class="control-row">
+            <div class="field">
+              <label for="impact-notch">Kształt karbu</label>
+              <select id="impact-notch" class="select-control" onchange="resetImpactPendulum()">
+                <option value="KCV">Karb V (KCV — ostrzejsza koncentracja)</option>
+                <option value="KCU">Karb U (KCU — łagodniejszy karb)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="impact-temp">Temperatura próby</label>
+              <select id="impact-temp" class="select-control" onchange="resetImpactPendulum()">
+                <option value="20">+20°C (otoczenia)</option>
+                <option value="-40">−40°C (obniżona)</option>
+                <option value="100">+100°C (podwyższona)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="impact-steel">Badany materiał</label>
+            <select id="impact-steel" class="select-control" onchange="resetImpactPendulum()">
+              <option value="low">Stal niskowęglowa (0,15% C · duża plastyczność)</option>
+              <option value="med">Stal średniowęglowa (0,45% C · zbalansowana)</option>
+              <option value="high">Stal wysokowęglowa (0,90% C · wysoka twardość)</option>
+            </select>
+          </div>
+
+          <div class="viz-box" style="min-height: 235px;">
+            <div class="viz-caption">
+              <span>Ruch młota wahadłowego (E₀ = 300 J)</span>
+              <span id="impact-svg-meta">Gotowy do uderzenia</span>
+            </div>
+            <svg id="svg-impact-pendulum" class="lab-svg" viewBox="0 0 360 215" role="img" aria-label="Symulator młota wahadłowego do próby udarności KCU i KCV"></svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-impact-drop" class="btn btn-primary" onclick="dropImpactPendulum()">Spuść młot wahadłowy</button>
+            <button type="button" class="btn" onclick="resetImpactPendulum()">Ustaw nową próbkę</button>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-tile accent-brass">
+              <span class="metric-label">Energia łamania</span>
+              <span id="impact-out-energy" class="metric-value">—</span>
+              <span id="impact-out-type" class="metric-note">spuść młot, aby zmierzyć</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Spodziewany przełom</span>
+              <span id="impact-out-fracture" class="metric-value" style="font-size:1.05rem;">—</span>
+              <span id="impact-out-angle" class="metric-note">kąt wzniosu po uderzeniu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atlas makroskopowych przełomów -->
+        <div class="panel controls-stack">
+          <div>
+            <p class="coord-label">Laboratorium 03B · Badania makroskopowe</p>
+            <h3 class="subhead" style="margin:0;">Inspektor rodzajów przełomów</h3>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Wybór rodzaju przełomu makroskopowego">
+            <button type="button" id="btn-frac-ductile" class="btn btn-chip active" onclick="selectFractureType('ductile')">Przełom plastyczny</button>
+            <button type="button" id="btn-frac-brittle" class="btn btn-chip" onclick="selectFractureType('brittle')">Przełom kruchy</button>
+            <button type="button" id="btn-frac-fatigue" class="btn btn-chip" onclick="selectFractureType('fatigue')">Przełom zmęczeniowy</button>
+          </div>
+
+          <div class="viz-box" style="min-height: 215px;">
+            <div class="viz-caption">
+              <span id="frac-viz-title">Przekrój i powierzchnia przełomu plastycznego</span>
+              <span id="frac-risk-badge" class="badge badge-mint">Ostrzeżenie przed zniszczeniem</span>
+            </div>
+            <svg id="svg-fracture-inspector" class="lab-svg" viewBox="0 0 380 185" role="img" aria-label="Schemat makroskopowy powierzchni przełomu"></svg>
+          </div>
+
+          <div class="observation-well controls-stack" id="frac-details-box">
+            <h4 id="frac-name" class="subhead" style="margin:0;">Przełom plastyczny (ciągliwy, włóknisty)</h4>
+            <p id="frac-desc" class="prose-muted">
+              Poprzedzony wyraźnym makroskopowym odkształceniem plastycznym (wygięciem, przewężeniem na krawędziach).
+              Powierzchnia przełomu jest matowa i włóknista. Zniszczenie zachodzi stopniowo, dając widoczne sygnały ostrzegawcze i czas na reakcję.
+            </p>
+            <div class="metrics-row">
+              <div class="metric-tile">
+                <span class="metric-label">Wygląd makroskopowy</span>
+                <span id="frac-appearance" class="metric-note" style="color: var(--on-surface);">Matowy, włóknisty, odkształcone krawędzie</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Bezpieczeństwo eksploatacji</span>
+                <span id="frac-safety" class="metric-note" style="color: var(--positive);">Bezpieczniejszy — wykazuje odkształcenie wstępne</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ROZDZIAŁ 4: WPŁYW ZAWARTOŚCI WĘGLA (% C) NA WŁAŚCIWOŚCI STALI         -->
+    <!-- ===================================================================== -->
+    <section id="rozdzial-wegiel" class="chapter-section lab-wrapper" aria-labelledby="h-carbon">
+      <div class="section-head">
+        <p class="coord-label">Rozdział 04 · Zależności skład–mikrostruktura–właściwości</p>
+        <h2 id="h-carbon" class="section-title">Wpływ zawartości węgla (<em>% C</em>) na właściwości stali</h2>
+      </div>
+
+      <div class="split-editorial">
+        <p class="prose">
+          W stalach niestopowych (węglowych) zmiana zawartości węgla — nawet rzędu ułamka procenta — zasadniczo
+          przekształca mikrostrukturę. W stalach podeutektoidalnych (poniżej <strong>0,76% C</strong>) wzrost ilości
+          węgla zwiększa udział twardszego <strong>perlitu</strong> kosztem miękkiego i ciągliwego <strong>ferrytu</strong>.
+          Powyżej <strong>0,76% C</strong> (stale nadeutektoidalne) pojawia się twardy, lecz kruchy <strong>cementyt wtórny (Fe₃C)</strong>.
+        </p>
+
+        <div class="callout-rule">
+          <p class="callout-title">Złota zasada właściwości metali</p>
+          <p class="prose">
+            <strong>Twardość i plastyczność nigdy nie rosną jednocześnie</strong> — albo materiał staje się twardszy,
+            sztywniejszy i bardziej odporny na ścieranie (więcej węgla, większa skłonność do kruchego pękania), albo
+            bardziej plastyczny i udarny (mniej węgla).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE LABORATORIUM 4: EKSPLORATOR % C + TABELA STRZAŁKOWA -->
+      <div class="panel controls-stack">
+        <div class="lab-grid">
+          <div class="controls-stack">
+            <div class="observation-well controls-stack">
+              <div class="field">
+                <label for="carbon-slider">Zawartość węgla w stali [% mas. C]</label>
+                <div class="slider-pair">
+                  <input id="carbon-slider" type="range" min="0.05" max="1.40" step="0.01" value="0.45" oninput="syncCarbonFromSlider(this.value)">
+                  <input id="carbon-number" type="number" class="input-control" min="0.05" max="1.40" step="0.01" value="0.45" aria-label="Zawartość węgla w procentach" oninput="syncCarbonFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="metrics-row">
+                <div class="metric-tile">
+                  <span class="metric-label">Klasyfikacja stali</span>
+                  <span id="carbon-class" class="metric-value" style="font-size:1.05rem;">Podeutektoidalna</span>
+                  <span id="carbon-micro" class="metric-note">Ferryt + Perlit (59%)</span>
+                </div>
+                <div class="metric-tile accent-brass">
+                  <span class="metric-label">Orientacyjne HB / R<sub>m</sub></span>
+                  <span id="carbon-hb-rm" class="metric-value" style="font-size:1.05rem;">~195 HB · ~665 MPa</span>
+                  <span id="carbon-ductility" class="metric-note">Wydłużenie A ≈ 17%</span>
+                </div>
+              </div>
+
+              <div style="display:grid; gap: var(--space-xs);">
+                <div class="viz-caption">
+                  <span>Udział składników struktury w temperaturze otoczenia</span>
+                  <span id="carbon-phase-pct">41% Ferryt · 59% Perlit</span>
+                </div>
+                <div class="phase-bar" aria-label="Proporcje faz w mikrostrukturze stali">
+                  <div id="seg-ferrite" class="phase-seg phase-ferrite" style="width:41%;"></div>
+                  <div id="seg-pearlite" class="phase-seg phase-pearlite" style="width:59%;"></div>
+                  <div id="seg-cementite" class="phase-seg phase-cementite" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="viz-box" style="min-height: 235px;">
+              <div class="viz-caption">
+                <span>Krzywe zmian właściwości w funkcji % C</span>
+                <span>Punkt eutektoidalny: 0,76% C</span>
+              </div>
+              <svg id="svg-carbon-trends" class="lab-svg" viewBox="0 0 460 220" role="img" aria-label="Wykres zmian twardości, wytrzymałości, wydłużenia i udarności stali w zależności od zawartości węgla"></svg>
+            </div>
+          </div>
+
+          <!-- Tabela strzałkowa -->
+          <div class="controls-stack">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+              <h3 class="subhead" style="margin:0;">Kierunek zmian właściwości stali</h3>
+              <div class="btn-row" role="group" aria-label="Tryb tabeli zależności od węgla">
+                <button type="button" id="btn-c-both" class="btn btn-chip active" onclick="setCarbonTableMode('both')">Obie kolumny</button>
+                <button type="button" id="btn-c-up" class="btn btn-chip" onclick="setCarbonTableMode('up')">Wzrost % C (↑)</button>
+                <button type="button" id="btn-c-down" class="btn btn-chip" onclick="setCarbonTableMode('down')">Spadek % C (↓)</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="academic-table" id="carbon-arrow-table">
+                <thead>
+                  <tr>
+                    <th>Właściwość / parametr</th>
+                    <th class="col-up">Wzrost węgla (↑ % C)</th>
+                    <th class="col-down">Spadek węgla (↓ % C)</th>
+                  </tr>
+                </thead>
+                <tbody id="carbon-table-body">
+                  <!-- Wypełniane dynamicznie -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="status-banner warn">
+              <p>
+                <strong>Uwaga strukturalna:</strong> powyżej ok. <strong>0,76–1,0% C</strong> dalszy wzrost twardości HB trwa,
+                natomiast wytrzymałość <strong>R<sub>m</sub></strong> i granica plastyczności <strong>R<sub>e</sub></strong>
+                wyhamowują i mogą spadać wskutek wydzielania kruchej siatki cementytu wtórnego na granicach ziarn.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ROZDZIAŁ 5: DZIENNIK POMIARÓW I SPRAWDZIAN WIEDZY                      -->
+    <!-- ===================================================================== -->
+    <section id="rozdzial-dziennik" class="chapter-section lab-wrapper" aria-labelledby="h-log">
+      <div class="section-head">
+        <p class="coord-label">Rozdział 05 · Dokumentacja serii pomiarowej i weryfikacja wiedzy</p>
+        <h2 id="h-log" class="section-title">Dziennik laboratoryjny i <em>sprawdzian</em></h2>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Dziennik Brinella -->
+        <div class="panel controls-stack">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+            <div>
+              <p class="coord-label">Seria pomiarów HB</p>
+              <h3 class="subhead" style="margin:0;">Zapisane pomiary z kalkulatora</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="exportLogCsv()">Eksportuj CSV</button>
+              <button type="button" id="btn-clear-log" class="btn" onclick="clearBrinellLog(this)">Wyczyść dziennik</button>
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-tile">
+              <span class="metric-label">Liczba pomiarów (norma ≥ 3)</span>
+              <span id="log-count" class="metric-value">0</span>
+              <span id="log-norm-status" class="metric-note">brak pomiarów w serii</span>
+            </div>
+            <div class="metric-tile accent-brass">
+              <span class="metric-label">Średnia serii HB</span>
+              <span id="log-avg-hb" class="metric-value">—</span>
+              <span id="log-range-hb" class="metric-note">rozrzut min–max</span>
+            </div>
+          </div>
+
+          <div id="log-empty-state" class="observation-well">
+            <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+              Dziennik serii pomiarowej jest pusty. Zgodnie z wymogami próby Brinella na każdej próbce wykonuje się co najmniej 3 pomiary w odstępach &gt; 4d.
+            </p>
+            <a href="#rozdzial-brinell" class="btn btn-primary" style="text-decoration:none;">Przejdź do kalkulatora HB</a>
+          </div>
+
+          <div id="log-table-wrap" class="table-wrap" style="display:none;">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th>Zapis</th>
+                  <th class="num">D [mm]</th>
+                  <th class="num">F [N]</th>
+                  <th class="num">d [mm]</th>
+                  <th class="num">Stan</th>
+                </tr>
+              </thead>
+              <tbody id="log-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sprawdzian wiedzy -->
+        <div class="quiz-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+            <div>
+              <p class="coord-label">Samokontrola</p>
+              <h3 class="subhead" style="margin:0;">Pytania sprawdzające z ćwiczeń</h3>
+            </div>
+            <span id="quiz-score-badge" class="badge badge-brass">Wynik: 0 / 6</span>
+          </div>
+
+          <div id="quiz-container" class="controls-stack">
+            <p id="quiz-q-counter" class="coord-label" style="color:var(--on-surface-variant);">Pytanie 1 z 6</p>
+            <p id="quiz-q-text" class="prose" style="font-weight:600;"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="status-banner ok" style="display:none;" role="status" aria-live="polite">
+              <p id="quiz-feedback-text"></p>
+            </div>
+            <div class="btn-row" style="justify-content:space-between;">
+              <button type="button" class="btn" onclick="prevQuizQuestion()">Poprzednie</button>
+              <button type="button" id="btn-quiz-reset" class="btn" onclick="resetQuiz(this)">Zeruj wynik</button>
+              <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">Następne pytanie</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <span>Opracowanie dydaktyczne i interaktywne laboratorium na podstawie materiałów z ćwiczeń z nauki o materiałach.</span>
+    <span>Skala wartości HB, próba rozciągania, próba udarności KCU/KCV oraz wpływ zawartości węgla w stalach niestopowych.</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STAN APLIKACJI I PERSYSTENCJA
+    // =========================================================================
+    const APP_STATE = {
+      brinell: {
+        D: 10,
+        K: '30',
+        F: 29420,
+        d: 4.10,
+        indenter: 'HB'
+      },
+      tensile: {
+        material: 'low',
+        progressPct: 18
+      },
+      impact: {
+        notch: 'KCV',
+        temp: '20',
+        steel: 'low',
+        dropped: false
+      },
+      fracture: 'ductile',
+      carbon: 0.45,
+      carbonTableMode: 'both',
+      log: [],
+      quiz: {
+        current: 0,
+        answers: {}
+      }
+    };
+
+    let tensileTimer = null;
+    let impactAnimId = null;
+
+    function scheduleSaveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        window.notebookAppApi.setAppState(JSON.parse(JSON.stringify(APP_STATE)));
+      } catch (e) {
+        // Ignoruj błąd zapisu w trybie podglądu
+      }
+    }
+
+    // =========================================================================
+    // WZORY KATEX (Z BEZPIECZNYM FALLBACKIEM)
+    // =========================================================================
+    function renderAllFormulas() {
+      if (typeof window.katex === 'undefined') return;
+      const f1 = document.getElementById('katex-hb-main');
+      const f2 = document.getElementById('katex-hb-force');
+      try {
+        if (f1) {
+          window.katex.render(
+            `\\text{HB} = \\frac{0{,}102 \\cdot F}{S} = \\frac{2 \\cdot 0{,}102 \\cdot F}{\\pi D \\left(D - \\sqrt{D^2 - d^2}\\right)}`,
+            f1,
+            { displayMode: true, throwOnError: false }
+          );
+        }
+        if (f2) {
+          window.katex.render(
+            `F = 9{,}807 \\cdot K \\cdot D^2\\ [\\text{N}] \\qquad 0{,}24\\,D < d < 0{,}6\\,D`,
+            f2,
+            { displayMode: false, throwOnError: false }
+          );
+        }
+      } catch (err) {
+        // Zachowaj czytelny tekst fallback
+      }
+    }
+
+    // =========================================================================
+    // MODUŁ 1: KALKULATOR I WIZUALIZACJA BRINELLA
+    // =========================================================================
+    function roundStandardForce(K, D) {
+      return Math.round(9.807 * K * D * D);
+    }
+
+    function applyBrinellPreset(presetKey) {
+      const presets = {
+        steel_std: { D: 10, K: '30', F: 29420, d: 4.10, indenter: 'HB' },
+        hard_hbw:  { D: 5,  K: '30', F: 7355,  d: 1.32, indenter: 'HBW' },
+        copper:    { D: 10, K: '10', F: 9807,  d: 3.55, indenter: 'HB' },
+        aluminum:  { D: 5,  K: '5',  F: 1226,  d: 2.15, indenter: 'HB' }
+      };
+      const p = presets[presetKey];
+      if (!p) return;
+
+      APP_STATE.brinell = { ...p };
+      const elD = document.getElementById('hb-ball-d');
+      const elK = document.getElementById('hb-const-k');
+      const elF = document.getElementById('hb-force-f');
+      const elInd = document.getElementById('hb-indenter-type');
+      const elS = document.getElementById('hb-indent-slider');
+      const elN = document.getElementById('hb-indent-number');
+
+      if (elD) elD.value = String(p.D);
+      if (elK) elK.value = String(p.K);
+      if (elF) elF.value = String(p.F);
+      if (elInd) elInd.value = p.indenter;
+      syncBrinellSliderBounds(p.D);
+      if (elS) elS.value = String(p.d);
+      if (elN) elN.value = String(p.d.toFixed(2));
+
+      updateBrinellCalculator();
+      scheduleSaveState();
+    }
+
+    function syncBrinellSliderBounds(D) {
+      const elS = document.getElementById('hb-indent-slider');
+      const elN = document.getElementById('hb-indent-number');
+      const minD = +(0.12 * D).toFixed(2);
+      const maxD = +(0.75 * D).toFixed(2);
+      const step = D <= 2.5 ? 0.01 : 0.05;
+      if (elS) {
+        elS.min = String(minD);
+        elS.max = String(maxD);
+        elS.step = String(step);
+      }
+      if (elN) {
+        elN.min = String(+(0.05 * D).toFixed(2));
+        elN.max = String(+(0.95 * D).toFixed(2));
+        elN.step = String(step);
+      }
+    }
+
+    function onBrinellDiameterOrKChange() {
+      const elD = document.getElementById('hb-ball-d');
+      const elK = document.getElementById('hb-const-k');
+      const elF = document.getElementById('hb-force-f');
+      if (!elD || !elK || !elF) return;
+
+      const oldD = APP_STATE.brinell.D;
+      const newD = parseFloat(elD.value) || 10;
+      APP_STATE.brinell.D = newD;
+      APP_STATE.brinell.K = elK.value;
+
+      if (elK.value !== 'custom') {
+        const kNum = parseFloat(elK.value);
+        const fVal = roundStandardForce(kNum, newD);
+        APP_STATE.brinell.F = fVal;
+        elF.value = String(fVal);
+      }
+
+      if (oldD !== newD) {
+        const scaledD = +(APP_STATE.brinell.d * (newD / oldD)).toFixed(2);
+        APP_STATE.brinell.d = Math.min(+(0.9 * newD).toFixed(2), Math.max(+(0.1 * newD).toFixed(2), scaledD));
+        syncBrinellSliderBounds(newD);
+        const elS = document.getElementById('hb-indent-slider');
+        const elN = document.getElementById('hb-indent-number');
+        if (elS) elS.value = String(APP_STATE.brinell.d);
+        if (elN) elN.value = String(APP_STATE.brinell.d.toFixed(2));
+      }
+
+      updateBrinellCalculator();
+      scheduleSaveState();
+    }
+
+    function onBrinellForceInput(val) {
+      const elK = document.getElementById('hb-const-k');
+      const fVal = parseFloat(val);
+      if (elK) elK.value = 'custom';
+      APP_STATE.brinell.K = 'custom';
+      if (!isNaN(fVal) && fVal > 0) {
+        APP_STATE.brinell.F = fVal;
+      }
+      updateBrinellCalculator();
+      scheduleSaveState();
+    }
+
+    function syncBrinellDFromSlider(val) {
+      const num = parseFloat(val);
+      const elN = document.getElementById('hb-indent-number');
+      if (elN && !isNaN(num)) elN.value = num.toFixed(2);
+      if (!isNaN(num)) APP_STATE.brinell.d = num;
+      updateBrinellCalculator();
+      scheduleSaveState();
+    }
+
+    function syncBrinellDFromNumber(val) {
+      const num = parseFloat(val);
+      const elS = document.getElementById('hb-indent-slider');
+      if (!isNaN(num) && num > 0) {
+        APP_STATE.brinell.d = num;
+        if (elS) elS.value = String(num);
+      }
+      updateBrinellCalculator();
+      scheduleSaveState();
+    }
+
+    function computeBrinellMetrics(D, F, d, indenter) {
+      if (!(D > 0) || !(F > 0) || !(d > 0) || d >= D) {
+        return { validGeometry: false };
+      }
+      const underRoot = D * D - d * d;
+      if (underRoot <= 0) return { validGeometry: false };
+      const h = (D - Math.sqrt(underRoot)) / 2;
+      const S = Math.PI * D * h;
+      const hb = (0.102 * F) / S;
+      const ratio = d / D;
+      const inRange = ratio > 0.24 && ratio < 0.6;
+      const isStandard = Math.abs(D - 10) < 0.01 && Math.abs(F - 29420) < 30 && indenter === 'HB';
+
+      let recTime = '10–15 s';
+      if (hb <= 10) recTime = '180 s';
+      else if (hb <= 35) recTime = '120 s';
+      else if (hb <= 100) recTime = '30 s';
+
+      const loadKgf = Math.round(0.102 * F);
+      const notation = isStandard
+        ? `${Math.round(hb)} HB`
+        : `${Math.round(hb)} ${indenter}/${D}/${loadKgf}`;
+
+      const rmMpa = Math.round(hb * 0.35 * 9.807);
+
+      return {
+        validGeometry: true,
+        h, S, hb, ratio, inRange,
+        tooSmall: ratio <= 0.24,
+        tooLarge: ratio >= 0.6,
+        ballFlattening: indenter === 'HB' && hb > 450,
+        overMaxHbw: hb > 650,
+        recTime,
+        notation,
+        rmMpa
+      };
+    }
+
+    function updateBrinellCalculator() {
+      const elD = document.getElementById('hb-ball-d');
+      const elF = document.getElementById('hb-force-f');
+      const elInd = document.getElementById('hb-indenter-type');
+
+      const D = elD ? parseFloat(elD.value) : APP_STATE.brinell.D;
+      const F = elF ? parseFloat(elF.value) : APP_STATE.brinell.F;
+      const d = APP_STATE.brinell.d;
+      const indenter = elInd ? elInd.value : APP_STATE.brinell.indenter;
+
+      APP_STATE.brinell.D = D;
+      if (!isNaN(F) && F > 0) APP_STATE.brinell.F = F;
+      APP_STATE.brinell.indenter = indenter;
+
+      const m = computeBrinellMetrics(D, F, d, indenter);
+
+      const outNotation = document.getElementById('hb-out-notation');
+      const outExact = document.getElementById('hb-out-exact');
+      const outArea = document.getElementById('hb-out-area');
+      const outDepth = document.getElementById('hb-out-depth');
+      const outRatio = document.getElementById('hb-out-ratio');
+      const outTime = document.getElementById('hb-out-time');
+      const outRm = document.getElementById('hb-out-rm');
+      const banner = document.getElementById('hb-status-banner');
+      const bannerText = document.getElementById('hb-status-text');
+
+      if (!m.validGeometry) {
+        if (outNotation) outNotation.textContent = 'Błąd d ≥ D';
+        if (outExact) outExact.textContent = 'Średnica d musi być mniejsza od D';
+        if (outArea) outArea.textContent = '—';
+        if (outDepth) outDepth.textContent = '—';
+        if (outRatio) outRatio.textContent = '—';
+        if (outTime) outTime.textContent = '—';
+        if (outRm) outRm.textContent = '—';
+        if (banner) banner.className = 'status-banner err';
+        if (bannerText) bannerText.textContent = `Nieprawidłowe dane: średnica odcisku d musi być większa od 0 i mniejsza od średnicy kulki D (${D} mm).`;
+        renderBrinellSvgs(D, Math.min(d, D * 0.9), F, m);
+        return;
+      }
+
+      if (outNotation) outNotation.textContent = m.notation;
+      if (outExact) outExact.textContent = `${m.hb.toFixed(1).replace('.', ',')} jednostek ${indenter}`;
+      if (outArea) outArea.textContent = `${m.S.toFixed(2).replace('.', ',')} mm²`;
+      if (outDepth) outDepth.textContent = `głębokość h = ${m.h.toFixed(2).replace('.', ',')} mm`;
+      if (outRatio) outRatio.textContent = m.ratio.toFixed(3).replace('.', ',');
+      if (outTime) outTime.textContent = `czas T: ${m.recTime}`;
+      if (outRm) outRm.textContent = m.hb <= 450 ? `~${m.rmMpa} MPa` : `poza zakresem`;
+
+      if (banner && bannerText) {
+        if (m.overMaxHbw) {
+          banner.className = 'status-banner err';
+          bannerText.textContent = `Twardość ${Math.round(m.hb)} przekracza zakres metody Brinella (max 650 HBW). Do tak twardych wyrobów stosuje się metody Vickersa (HV) lub Rockwella (HRC).`;
+        } else if (m.ballFlattening) {
+          banner.className = 'status-banner warn';
+          bannerText.textContent = `Powyżej 450 HB kulka stalowa ulega sprężystemu spłaszczeniu, co daje płytszy odcisk o większej średnicy i zaniża wynik. Zmień wgłębnik na węglik spiekany (HBW).`;
+        } else if (m.tooSmall) {
+          banner.className = 'status-banner warn';
+          bannerText.textContent = `Odcisk zbyt mały (d/D = ${m.ratio.toFixed(2)} ≤ 0,24): krawędź będzie nieostra i utrudni dokładny pomiar. Zwiększ stałą K lub użyj mniejszej kulki.`;
+        } else if (m.tooLarge) {
+          banner.className = 'status-banner warn';
+          bannerText.textContent = `Odcisk zbyt duży (d/D = ${m.ratio.toFixed(2)} ≥ 0,60): materiał próbki zaczyna płynąć na boki, zakłócając pomiar. Zmniejsz stałą obciążenia K.`;
+        } else {
+          banner.className = 'status-banner ok';
+          bannerText.textContent = `Pomiar normowy poprawny: d/D = ${m.ratio.toFixed(2)} mieści się w granicach 0,24 < d/D < 0,60. Zalecany czas obciążenia: ${m.recTime}.`;
+        }
+      }
+
+      const sideMeta = document.getElementById('hb-svg-side-meta');
+      const topMeta = document.getElementById('hb-svg-top-meta');
+      if (sideMeta) sideMeta.textContent = `D = ${D} mm · h = ${m.h.toFixed(2).replace('.', ',')} mm`;
+      if (topMeta) topMeta.textContent = `d = ${d.toFixed(2).replace('.', ',')} mm`;
+
+      renderBrinellSvgs(D, d, F, m);
+    }
+
+    function renderBrinellSvgs(D, d, F, m) {
+      const svgSide = document.getElementById('svg-brinell-side');
+      const svgTop = document.getElementById('svg-brinell-top');
+      const safeRatio = Math.min(0.88, Math.max(0.12, d / D));
+      const Rpx = 46;
+      const dHalfPx = Rpx * safeRatio;
+      const hPx = Rpx - Math.sqrt(Math.max(1, Rpx * Rpx - dHalfPx * dHalfPx));
+      const surfaceY = 122;
+      const cx = 160;
+      const ballCy = surfaceY + hPx - Rpx;
+
+      if (svgSide) {
+        const strokeColor = m.inRange ? 'var(--data-3)' : 'var(--data-1)';
+        svgSide.innerHTML = `
+          <defs>
+            <linearGradient id="specimenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--surface-container-high)"/>
+              <stop offset="100%" stop-color="var(--surface-container-low)"/>
+            </linearGradient>
+          </defs>
+          <!-- Strzałka siły F -->
+          <line x1="${cx}" y1="12" x2="${cx}" y2="${Math.max(24, ballCy - Rpx - 8)}" stroke="var(--primary)" stroke-width="2.5"/>
+          <polygon points="${cx - 5},${Math.max(20, ballCy - Rpx - 12)} ${cx + 5},${Math.max(20, ballCy - Rpx - 12)} ${cx},${Math.max(28, ballCy - Rpx - 4)}" fill="var(--primary)"/>
+          <text x="${cx + 10}" y="24" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">F = ${Math.round(F)} N</text>
+
+          <!-- Trzpień obciążający -->
+          <rect x="${cx - 12}" y="${Math.max(26, ballCy - Rpx - 4)}" width="24" height="12" rx="2" fill="var(--secondary)" opacity="0.65"/>
+
+          <!-- Badany materiał z trwałym odciskiem -->
+          <path d="M 32 ${surfaceY} L ${cx - dHalfPx} ${surfaceY} A ${Rpx} ${Rpx} 0 0 0 ${cx + dHalfPx} ${surfaceY} L 288 ${surfaceY} L 288 182 L 32 182 Z"
+                fill="url(#specimenGrad)" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- Linia poziomu powierzchni początkowej -->
+          <line x1="24" y1="${surfaceY}" x2="296" y2="${surfaceY}" stroke="var(--outline-variant)" stroke-dasharray="4 3" stroke-width="1"/>
+
+          <!-- Kulka wgłębnika -->
+          <circle cx="${cx}" cy="${ballCy}" r="${Rpx}" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="${cx}" y="${ballCy + 4}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">D = ${D}</text>
+
+          <!-- Wymiarowanie średnicy odcisku d -->
+          <line x1="${cx - dHalfPx}" y1="${surfaceY + hPx + 18}" x2="${cx + dHalfPx}" y2="${surfaceY + hPx + 18}" stroke="${strokeColor}" stroke-width="1.6"/>
+          <line x1="${cx - dHalfPx}" y1="${surfaceY}" x2="${cx - dHalfPx}" y2="${surfaceY + hPx + 23}" stroke="${strokeColor}" stroke-width="1" stroke-dasharray="2 2"/>
+          <line x1="${cx + dHalfPx}" y1="${surfaceY}" x2="${cx + dHalfPx}" y2="${surfaceY + hPx + 23}" stroke="${strokeColor}" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="${cx}" y="${surfaceY + hPx + 33}" text-anchor="middle" fill="${strokeColor}" font-family="var(--font-label)" font-size="11" font-weight="600">d = ${d.toFixed(2).replace('.', ',')} mm</text>
+
+          <!-- Oznaczenie wymagania krawędzi -->
+          <text x="36" y="172" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">min. od krawędzi: &gt; 2,5d = ${(2.5 * d).toFixed(1)} mm</text>
+        `;
+      }
+
+      if (svgTop) {
+        const tcx = 120;
+        const tcy = 96;
+        const outerR = 64; // reprezentuje średnicę kulki D
+        const minR = outerR * 0.24;
+        const maxR = outerR * 0.60;
+        const indentR = outerR * safeRatio;
+        const fillCol = m.inRange ? 'var(--mint-tint)' : 'var(--brass-tint)';
+        const strokeCol = m.inRange ? 'var(--data-3)' : 'var(--data-1)';
+
+        svgTop.innerHTML = `
+          <!-- Blacha / próbka -->
+          <rect x="24" y="16" width="192" height="160" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"/>
+          <!-- Osie celownika optycznego -->
+          <line x1="34" y1="${tcy}" x2="206" y2="${tcy}" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="${tcx}" y1="26" x2="${tcx}" y2="166" stroke="var(--outline-variant)" stroke-width="1"/>
+
+          <!-- Pierścienie graniczne 0.24D i 0.60D -->
+          <circle cx="${tcx}" cy="${tcy}" r="${maxR}" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>
+          <circle cx="${tcx}" cy="${tcy}" r="${minR}" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+
+          <!-- Trwały odcisk z góry -->
+          <circle cx="${tcx}" cy="${tcy}" r="${indentR}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.2"/>
+
+          <!-- Wymiar średnicy d -->
+          <line x1="${tcx - indentR}" y1="${tcy}" x2="${tcx + indentR}" y2="${tcy}" stroke="${strokeCol}" stroke-width="1.5"/>
+          <circle cx="${tcx - indentR}" cy="${tcy}" r="2.5" fill="${strokeCol}"/>
+          <circle cx="${tcx + indentR}" cy="${tcy}" r="2.5" fill="${strokeCol}"/>
+
+          <text x="${tcx}" y="189" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">
+            Strefa normowa: 0,24D – 0,60D (przerywana)
+          </text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // MODUŁ 2: STATYCZNA PRÓBA JEDNOOSIOWEGO ROZCIĄGANIA
+    // =========================================================================
+    const TENSILE_MATERIALS = {
+      low: {
+        name: 'Stal niskowęglowa (0,15% C)',
+        Re: 275,
+        Rm: 430,
+        A: 26,
+        Z: 58,
+        epsY: 0.4,
+        epsM: 15.5,
+        epsMax: 26
+      },
+      med: {
+        name: 'Stal średniowęglowa (0,45% C)',
+        Re: 410,
+        Rm: 670,
+        A: 16,
+        Z: 40,
+        epsY: 0.6,
+        epsM: 10.5,
+        epsMax: 16
+      },
+      high: {
+        name: 'Stal wysokowęglowa (0,85% C)',
+        Re: 590,
+        Rm: 910,
+        A: 8,
+        Z: 18,
+        epsY: 0.9,
+        epsM: 6.2,
+        epsMax: 8
+      }
+    };
+
+    function evalTensileForceKN(matKey, eps) {
+      const m = TENSILE_MATERIALS[matKey];
+      const S0 = 50; // mm2 -> F[kN] = sigma[MPa] * 50 / 1000 = sigma * 0.05
+      const Fe = m.Re * 0.05;
+      const Fm = m.Rm * 0.05;
+      const Fbreak = Fm * 0.78;
+
+      if (eps <= 0) return 0;
+      if (eps <= m.epsY) {
+        return Fe * (eps / m.epsY);
+      }
+      if (eps <= m.epsM) {
+        const t = (eps - m.epsY) / (m.epsM - m.epsY);
+        // Wklęsła krzywa umocnienia plastycznego do maksimum Rm
+        const shaped = Math.sin(t * Math.PI * 0.5);
+        return Fe + (Fm - Fe) * Math.pow(shaped, 0.72);
+      }
+      if (eps <= m.epsMax) {
+        const t = (eps - m.epsM) / (m.epsMax - m.epsM);
+        return Fm - (Fm - Fbreak) * Math.pow(t, 1.45);
+      }
+      return 0;
+    }
+
+    function selectTensileMaterial(matKey) {
+      stopTensileAuto();
+      APP_STATE.tensile.material = matKey;
+      ['low', 'med', 'high'].forEach(k => {
+        const btn = document.getElementById(`btn-mat-${k}`);
+        if (btn) btn.classList.toggle('active', k === matKey);
+      });
+      updateTensileLab();
+      scheduleSaveState();
+    }
+
+    function onTensileSliderChange(val) {
+      stopTensileAuto();
+      const pct = parseFloat(val);
+      APP_STATE.tensile.progressPct = isNaN(pct) ? 0 : pct;
+      updateTensileLab();
+      scheduleSaveState();
+    }
+
+    function onTensileNumberChange(val) {
+      stopTensileAuto();
+      const m = TENSILE_MATERIALS[APP_STATE.tensile.material];
+      const eps = parseFloat(val);
+      if (!isNaN(eps)) {
+        const clamped = Math.max(0, Math.min(m.epsMax, eps));
+        APP_STATE.tensile.progressPct = (clamped / m.epsMax) * 100;
+      }
+      updateTensileLab();
+      scheduleSaveState();
+    }
+
+    function jumpTensileStage(stage) {
+      stopTensileAuto();
+      const m = TENSILE_MATERIALS[APP_STATE.tensile.material];
+      let targetEps = 0;
+      if (stage === 're') targetEps = m.epsY;
+      else if (stage === 'rm') targetEps = m.epsM;
+      else if (stage === 'break') targetEps = m.epsMax;
+      APP_STATE.tensile.progressPct = (targetEps / m.epsMax) * 100;
+      updateTensileLab();
+      scheduleSaveState();
+    }
+
+    function toggleTensileAuto() {
+      if (tensileTimer) {
+        stopTensileAuto();
+        return;
+      }
+      if (APP_STATE.tensile.progressPct >= 99.5) {
+        APP_STATE.tensile.progressPct = 0;
+      }
+      const btn = document.getElementById('btn-tensile-play');
+      if (btn) btn.textContent = 'Zatrzymaj próbę';
+
+      tensileTimer = setInterval(() => {
+        APP_STATE.tensile.progressPct = Math.min(100, APP_STATE.tensile.progressPct + 1.2);
+        updateTensileLab();
+        if (APP_STATE.tensile.progressPct >= 100) {
+          stopTensileAuto();
+          scheduleSaveState();
+        }
+      }, 60);
+    }
+
+    function stopTensileAuto() {
+      if (tensileTimer) {
+        clearInterval(tensileTimer);
+        tensileTimer = null;
+      }
+      const btn = document.getElementById('btn-tensile-play');
+      if (btn) btn.textContent = 'Rozciągaj próbkę';
+    }
+
+    function unloadTensileSpecimen() {
+      stopTensileAuto();
+      const m = TENSILE_MATERIALS[APP_STATE.tensile.material];
+      const eps = (APP_STATE.tensile.progressPct / 100) * m.epsMax;
+      const banner = document.getElementById('tensile-unload-msg');
+      const msg = document.getElementById('tensile-unload-text');
+      if (!banner || !msg) return;
+
+      if (eps <= m.epsY + 0.02) {
+        APP_STATE.tensile.progressPct = 0;
+        updateTensileLab();
+        banner.className = 'status-banner ok';
+        msg.textContent = `Odciążenie w obszarze sprężystym: próbka wróciła całkowicie do pierwotnej długości L₀ = 50,0 mm bez trwałego odkształcenia.`;
+      } else if (eps < m.epsMax) {
+        const permEps = Math.max(0, eps - m.epsY);
+        const permLen = 50 * (1 + permEps / 100);
+        banner.className = 'status-banner warn';
+        msg.textContent = `Przekroczono granicę plastyczności Rₑ! Po odciążeniu pozostaje trwałe wydłużenie (długość po odciążeniu ≈ ${permLen.toFixed(2).replace('.', ',')} mm zamiast 50,00 mm).`;
+      } else {
+        banner.className = 'status-banner err';
+        msg.textContent = `Próbka uległa już zerwaniu w przewężeniu (szyjce).`;
+      }
+      scheduleSaveState();
+    }
+
+    function updateTensileLab() {
+      const m = TENSILE_MATERIALS[APP_STATE.tensile.material];
+      const pct = Math.max(0, Math.min(100, APP_STATE.tensile.progressPct));
+      const eps = (pct / 100) * m.epsMax;
+      const F = evalTensileForceKN(APP_STATE.tensile.material, eps);
+      const sigma = F / 0.05; // MPa przy S0 = 50 mm2
+
+      const slider = document.getElementById('tensile-eps-slider');
+      const numInput = document.getElementById('tensile-eps-number');
+      if (slider) slider.value = String(pct);
+      if (numInput) {
+        numInput.max = String(m.epsMax);
+        numInput.value = eps.toFixed(1);
+      }
+
+      const outF = document.getElementById('tensile-out-f');
+      const outSigma = document.getElementById('tensile-out-sigma');
+      const outRe = document.getElementById('tensile-out-re');
+      const outRm = document.getElementById('tensile-out-rm');
+      const outFmax = document.getElementById('tensile-out-fmax');
+      const outAz = document.getElementById('tensile-out-az');
+      const outNeck = document.getElementById('tensile-out-neck');
+      const stageBadge = document.getElementById('tensile-stage-badge');
+      const banner = document.getElementById('tensile-unload-msg');
+      const msg = document.getElementById('tensile-unload-text');
+
+      // Przekrój chwilowy S
+      let neckFactor = 0;
+      if (eps > m.epsM) {
+        neckFactor = Math.min(1, (eps - m.epsM) / (m.epsMax - m.epsM));
+      }
+      const currentS = 50 * (1 - (m.Z / 100) * (0.25 * Math.min(1, eps / m.epsM) + 0.75 * neckFactor));
+
+      if (outF) outF.textContent = eps >= m.epsMax ? '0,0 kN (zerwana)' : `${F.toFixed(1).replace('.', ',')} kN`;
+      if (outSigma) outSigma.textContent = eps >= m.epsMax ? 'koniec próby' : `σ = ${Math.round(sigma)} MPa`;
+      if (outRe) outRe.textContent = `${m.Re} MPa`;
+      if (outRm) outRm.textContent = `${m.Rm} MPa`;
+      if (outFmax) outFmax.textContent = `Fmax = ${(m.Rm * 0.05).toFixed(1).replace('.', ',')} kN`;
+      if (outAz) outAz.textContent = `A = ${m.A}% · Z = ${m.Z}%`;
+      if (outNeck) outNeck.textContent = `przekrój bieżący S = ${currentS.toFixed(1).replace('.', ',')} mm²`;
+
+      if (stageBadge && banner && msg) {
+        if (eps <= m.epsY + 0.02) {
+          stageBadge.className = 'badge badge-mint';
+          stageBadge.textContent = 'Obszar sprężysty';
+          banner.className = 'status-banner ok';
+          msg.textContent = `Naprężenie poniżej granicy plastyczności Rₑ (${m.Re} MPa). Odkształcenie odwracalne — bezpieczny zakres pracy konstrukcji.`;
+        } else if (eps <= m.epsM) {
+          stageBadge.className = 'badge badge-brass';
+          stageBadge.textContent = 'Odkształcenie plastyczne';
+          banner.className = 'status-banner warn';
+          msg.textContent = `Przekroczono Rₑ (!). Materiał odkształca się trwale i równomiernie wydłuża na całej długości pomiarowej.`;
+        } else if (eps < m.epsMax) {
+          stageBadge.className = 'badge badge-error';
+          stageBadge.textContent = 'Tworzenie szyjki (po Rm)';
+          banner.className = 'status-banner err';
+          msg.textContent = `Przekroczono wytrzymałość Rₘ (${m.Rm} MPa). W próbce lokalizuje się przewężenie (szyjka), a siła spada aż do zerwania.`;
+        } else {
+          stageBadge.className = 'badge badge-error';
+          stageBadge.textContent = 'Próbka zerwana';
+          banner.className = 'status-banner err';
+          msg.textContent = `Zerwanie w miejscu szyjki przy wydłużeniu A = ${m.A}% i przewężeniu Z = ${m.Z}%.`;
+        }
+      }
+
+      renderTensileCurveSvg(m, eps, F);
+      renderTensileSpecimenSvg(m, eps, neckFactor);
+    }
+
+    function renderTensileCurveSvg(m, curEps, curF) {
+      const svg = document.getElementById('svg-tensile-curve');
+      if (!svg) return;
+
+      const padL = 48, padR = 24, padT = 24, padB = 40;
+      const W = 480 - padL - padR;
+      const H = 285 - padT - padB;
+      const maxX = 28; // skala stała dla łatwego porównywania stali!
+      const maxY = 50; // kN
+
+      const xOf = e => padL + (e / maxX) * W;
+      const yOf = f => padT + H - (f / maxY) * H;
+
+      // Punkty krzywej pełnej
+      const pts = [];
+      const steps = 90;
+      for (let i = 0; i <= steps; i++) {
+        const e = (i / steps) * m.epsMax;
+        const f = evalTensileForceKN(APP_STATE.tensile.material, e);
+        pts.push(`${xOf(e).toFixed(1)},${yOf(f).toFixed(1)}`);
+      }
+
+      // Punkty do aktualnego postępu
+      const activePts = [];
+      const activeSteps = Math.max(1, Math.round((curEps / m.epsMax) * steps));
+      for (let i = 0; i <= activeSteps; i++) {
+        const e = (i / steps) * m.epsMax;
+        if (e > curEps) break;
+        const f = evalTensileForceKN(APP_STATE.tensile.material, e);
+        activePts.push(`${xOf(e).toFixed(1)},${yOf(f).toFixed(1)}`);
+      }
+      activePts.push(`${xOf(curEps).toFixed(1)},${yOf(curF).toFixed(1)}`);
+
+      const Fe = m.Re * 0.05;
+      const Fm = m.Rm * 0.05;
+      const xRe = xOf(m.epsY), yRe = yOf(Fe);
+      const xRm = xOf(m.epsM), yRm = yOf(Fm);
+      const xCur = xOf(curEps), yCur = yOf(curF);
+
+      svg.innerHTML = `
+        <!-- Siatka -->
+        ${[10, 20, 30, 40, 50].map(y => `
+          <line x1="${padL}" y1="${yOf(y)}" x2="${padL + W}" y2="${yOf(y)}" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="${padL - 8}" y="${yOf(y) + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${y}</text>
+        `).join('')}
+        ${[0, 5, 10, 15, 20, 25].map(x => `
+          <line x1="${xOf(x)}" y1="${padT}" x2="${xOf(x)}" y2="${padT + H}" stroke="var(--outline-variant)" stroke-width="1" opacity="0.5"/>
+          <text x="${xOf(x)}" y="${padT + H + 16}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${x}%</text>
+        `).join('')}
+
+        <!-- Podział strefowy: sprężysta vs plastyczna -->
+        <rect x="${padL}" y="${padT}" width="${Math.max(2, xRe - padL)}" height="${H}" fill="var(--mint-tint)" opacity="0.7"/>
+
+        <!-- Osie -->
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + H}" stroke="var(--outline)" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="${padL - 6}" y="${padT - 8}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">F [kN]</text>
+        <text x="${padL + W}" y="${padT + H + 30}" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">ε [%]</text>
+
+        <!-- Krzywa referencyjna (cała) -->
+        <polyline points="${pts.join(' ')}" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+        <!-- Krzywa aktywna -->
+        <polyline points="${activePts.join(' ')}" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+
+        <!-- Oznaczenie Re (!) -->
+        <line x1="${padL}" y1="${yRe}" x2="${xRe}" y2="${yRe}" stroke="var(--positive)" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="${xRe}" cy="${yRe}" r="4.5" fill="var(--background)" stroke="var(--positive)" stroke-width="2"/>
+        <text x="${xRe + 8}" y="${yRe + 4}" fill="var(--positive)" font-family="var(--font-label)" font-size="11" font-weight="600">Re (!)</text>
+
+        <!-- Oznaczenie Rm -->
+        <line x1="${padL}" y1="${yRm}" x2="${xRm}" y2="${yRm}" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="${xRm}" cy="${yRm}" r="4.5" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+        <text x="${xRm}" y="${yRm - 10}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">Rm (${Fm.toFixed(1)} kN)</text>
+
+        <!-- Punkt bieżący -->
+        <line x1="${xCur}" y1="${yCur}" x2="${xCur}" y2="${padT + H}" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="${xCur}" cy="${yCur}" r="5.5" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>
+      `;
+    }
+
+    function renderTensileSpecimenSvg(m, eps, neckFactor) {
+      const svg = document.getElementById('svg-tensile-specimen');
+      if (!svg) return;
+
+      const broken = eps >= m.epsMax - 0.05;
+      const stretchPx = (eps / 26) * 70; // wizualne wydłużenie wiosełka
+      const leftHeadX = 24;
+      const gripW = 44;
+      const gaugeStart = leftHeadX + gripW + 18;
+      const baseGaugeLen = 175;
+      const gaugeEnd = gaugeStart + baseGaugeLen + stretchPx;
+      const rightHeadEnd = gaugeEnd + 18 + gripW;
+      const midX = (gaugeStart + gaugeEnd) / 2;
+      const cy = 65;
+
+      const halfH = 12 - 2.2 * Math.min(1, eps / m.epsM);
+      const neckMinH = Math.max(4.5, halfH * (1 - 0.62 * neckFactor));
+      const gripHalfH = 21;
+
+      if (!broken) {
+        svg.innerHTML = `
+          <!-- Szczęki maszyny -->
+          <rect x="${leftHeadX - 6}" y="${cy - gripHalfH - 6}" width="${gripW + 6}" height="${(gripHalfH + 6) * 2}" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="${gaugeEnd + 18}" y="${cy - gripHalfH - 6}" width="${gripW + 6}" height="${(gripHalfH + 6) * 2}" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+
+          <!-- Próbka wiosełko z gładkim przewężeniem pośrodku -->
+          <path d="M ${leftHeadX} ${cy - gripHalfH}
+                   L ${leftHeadX + gripW} ${cy - gripHalfH}
+                   Q ${gaugeStart - 6} ${cy - gripHalfH} ${gaugeStart} ${cy - halfH}
+                   L ${midX - 24} ${cy - halfH}
+                   Q ${midX} ${cy - neckMinH} ${midX + 24} ${cy - halfH}
+                   L ${gaugeEnd} ${cy - halfH}
+                   Q ${gaugeEnd + 6} ${cy - gripHalfH} ${gaugeEnd + 18} ${cy - gripHalfH}
+                   L ${rightHeadEnd} ${cy - gripHalfH}
+                   L ${rightHeadEnd} ${cy + gripHalfH}
+                   L ${gaugeEnd + 18} ${cy + gripHalfH}
+                   Q ${gaugeEnd + 6} ${cy + gripHalfH} ${gaugeEnd} ${cy + halfH}
+                   L ${midX + 24} ${cy + halfH}
+                   Q ${midX} ${cy + neckMinH} ${midX - 24} ${cy + halfH}
+                   L ${gaugeStart} ${cy + halfH}
+                   Q ${gaugeStart - 6} ${cy + gripHalfH} ${leftHeadX + gripW} ${cy + gripHalfH}
+                   L ${leftHeadX} ${cy + gripHalfH} Z"
+                fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.8"/>
+
+          <!-- Znaczniki długości pomiarowej L -->
+          <line x1="${gaugeStart}" y1="${cy + 30}" x2="${gaugeEnd}" y2="${cy + 30}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <text x="${midX}" y="${cy + 46}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">
+            L = ${(50 * (1 + eps / 100)).toFixed(1).replace('.', ',')} mm (ε = ${eps.toFixed(1).replace('.', ',')}%)
+          </text>
+        `;
+      } else {
+        const gap = 8;
+        svg.innerHTML = `
+          <rect x="${leftHeadX - 6}" y="${cy - gripHalfH - 6}" width="${gripW + 6}" height="${(gripHalfH + 6) * 2}" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="${gaugeEnd + 18}" y="${cy - gripHalfH - 6}" width="${gripW + 6}" height="${(gripHalfH + 6) * 2}" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+
+          <!-- Lewa część zerwana -->
+          <path d="M ${leftHeadX} ${cy - gripHalfH}
+                   L ${leftHeadX + gripW} ${cy - gripHalfH}
+                   Q ${gaugeStart - 6} ${cy - gripHalfH} ${gaugeStart} ${cy - halfH}
+                   L ${midX - 20} ${cy - halfH}
+                   L ${midX - gap} ${cy - neckMinH}
+                   L ${midX - gap - 2} ${cy}
+                   L ${midX - gap} ${cy + neckMinH}
+                   L ${midX - 20} ${cy + halfH}
+                   L ${gaugeStart} ${cy + halfH}
+                   Q ${gaugeStart - 6} ${cy + gripHalfH} ${leftHeadX + gripW} ${cy + gripHalfH}
+                   L ${leftHeadX} ${cy + gripHalfH} Z"
+                fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.8"/>
+
+          <!-- Prawa część zerwana -->
+          <path d="M ${midX + gap} ${cy - neckMinH}
+                   L ${midX + 20} ${cy - halfH}
+                   L ${gaugeEnd} ${cy - halfH}
+                   Q ${gaugeEnd + 6} ${cy - gripHalfH} ${gaugeEnd + 18} ${cy - gripHalfH}
+                   L ${rightHeadEnd} ${cy - gripHalfH}
+                   L ${rightHeadEnd} ${cy + gripHalfH}
+                   L ${gaugeEnd + 18} ${cy + gripHalfH}
+                   Q ${gaugeEnd + 6} ${cy + gripHalfH} ${gaugeEnd} ${cy + halfH}
+                   L ${midX + 20} ${cy + halfH}
+                   L ${midX + gap} ${cy + neckMinH}
+                   L ${midX + gap - 2} ${cy} Z"
+                fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.8"/>
+
+          <text x="${midX}" y="22" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="600">
+            ZERWANIE W SZYJCE · A = ${m.A}% · Z = ${m.Z}%
+          </text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // MODUŁ 3: UDARNOŚĆ (KCU/KCV) I ATLAS PRZEŁOMÓW
+    // =========================================================================
+    function computeImpactData() {
+      const notch = document.getElementById('impact-notch')?.value || APP_STATE.impact.notch;
+      const temp = document.getElementById('impact-temp')?.value || APP_STATE.impact.temp;
+      const steel = document.getElementById('impact-steel')?.value || APP_STATE.impact.steel;
+
+      APP_STATE.impact.notch = notch;
+      APP_STATE.impact.temp = temp;
+      APP_STATE.impact.steel = steel;
+
+      const baseEnergy = steel === 'low' ? 145 : steel === 'med' ? 78 : 22;
+      const notchFactor = notch === 'KCU' ? 1.25 : 1.0;
+      const tempFactor = temp === '-40' ? (steel === 'low' ? 0.42 : 0.35) : temp === '100' ? 1.15 : 1.0;
+
+      const energy = Math.min(285, Math.max(8, Math.round(baseEnergy * notchFactor * tempFactor)));
+      let fractureKind = 'Plastyczny (włóknisty)';
+      if (energy < 35) fractureKind = 'Kruchy (krystaliczny)';
+      else if (energy < 75) fractureKind = 'Mieszany (krucho-plastyczny)';
+
+      // Kąt startowy 145 deg, po uderzeniu w drugą stronę max 145 deg minus energia
+      const startDeg = -140;
+      const fracLost = energy / 300;
+      const endDeg = Math.round(140 * (1 - fracLost));
+
+      return { notch, temp, steel, energy, fractureKind, startDeg, endDeg };
+    }
+
+    function resetImpactPendulum() {
+      if (impactAnimId) {
+        cancelAnimationFrame(impactAnimId);
+        impactAnimId = null;
+      }
+      APP_STATE.impact.dropped = false;
+      const data = computeImpactData();
+      const outE = document.getElementById('impact-out-energy');
+      const outT = document.getElementById('impact-out-type');
+      const outF = document.getElementById('impact-out-fracture');
+      const outA = document.getElementById('impact-out-angle');
+      const meta = document.getElementById('impact-svg-meta');
+      if (outE) outE.textContent = '—';
+      if (outT) outT.textContent = `próba ${data.notch} (${data.temp}°C)`;
+      if (outF) outF.textContent = '—';
+      if (outA) outA.textContent = 'gotowy na wysokości H₀';
+      if (meta) meta.textContent = `Gotowy do uderzenia (${data.notch})`;
+
+      drawPendulumFrame(data.startDeg, false, data);
+      scheduleSaveState();
+    }
+
+    function dropImpactPendulum() {
+      if (impactAnimId) cancelAnimationFrame(impactAnimId);
+      const data = computeImpactData();
+      APP_STATE.impact.dropped = true;
+
+      const start = performance.now();
+      const duration = 950;
+      const startDeg = data.startDeg;
+      const endDeg = data.endDeg;
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        // Płynne przejście wahadła od startDeg przez 0 (uderzenie) do endDeg
+        const eased = 1 - Math.pow(1 - t, 2.2);
+        const angle = startDeg + (endDeg - startDeg) * eased;
+        const broken = angle >= 0;
+        drawPendulumFrame(angle, broken, data);
+
+        if (t < 1) {
+          impactAnimId = requestAnimationFrame(step);
+        } else {
+          impactAnimId = null;
+          const outE = document.getElementById('impact-out-energy');
+          const outT = document.getElementById('impact-out-type');
+          const outF = document.getElementById('impact-out-fracture');
+          const outA = document.getElementById('impact-out-angle');
+          const meta = document.getElementById('impact-svg-meta');
+          if (outE) outE.textContent = `${data.energy} J`;
+          if (outT) outT.textContent = `próba ${data.notch} · ${data.temp}°C`;
+          if (outF) outF.textContent = data.fractureKind;
+          if (outA) outA.textContent = `wznios do +${data.endDeg}° (strata ${Math.round((data.energy / 300) * 100)}% E₀)`;
+          if (meta) meta.textContent = `Pochłonięto ${data.energy} J`;
+          scheduleSaveState();
+        }
+      }
+
+      impactAnimId = requestAnimationFrame(step);
+    }
+
+    function drawPendulumFrame(deg, broken, data) {
+      const svg = document.getElementById('svg-impact-pendulum');
+      if (!svg) return;
+
+      const px = 180, py = 54, L = 122;
+      const rad = (deg * Math.PI) / 180;
+      const hx = px + L * Math.sin(rad);
+      const hy = py + L * Math.cos(rad);
+      const baseY = py + L;
+
+      const notchPath = data.notch === 'KCV'
+        ? `M 176 ${baseY + 8} L 180 ${baseY + 14} L 184 ${baseY + 8}`
+        : `M 176 ${baseY + 8} L 176 ${baseY + 12} A 4 4 0 0 0 184 ${baseY + 12} L 184 ${baseY + 8}`;
+
+      svg.innerHTML = `
+        <!-- Podstawa i podpory próbki -->
+        <rect x="44" y="192" width="272" height="10" rx="2" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+        <rect x="150" y="${baseY + 12}" width="12" height="16" fill="var(--outline)"/>
+        <rect x="198" y="${baseY + 12}" width="12" height="16" fill="var(--outline)"/>
+        <line x1="${px}" y1="22" x2="${px}" y2="${py}" stroke="var(--outline)" stroke-width="3"/>
+
+        <!-- Łuk toru młota -->
+        <path d="M ${px - L * Math.sin((140 * Math.PI) / 180)} ${py + L * Math.cos((140 * Math.PI) / 180)} A ${L} ${L} 0 1 0 ${px + L * Math.sin((140 * Math.PI) / 180)} ${py + L * Math.cos((140 * Math.PI) / 180)}"
+              fill="none" stroke="var(--outline-variant)" stroke-dasharray="4 3" stroke-width="1"/>
+
+        <!-- Próbka z karbem -->
+        ${!broken ? `
+          <rect x="150" y="${baseY + 2}" width="60" height="10" rx="1" fill="var(--tertiary)" opacity="0.85"/>
+          <path d="${notchPath}" fill="var(--background)" stroke="var(--background)" stroke-width="1"/>
+        ` : `
+          <rect x="144" y="${baseY + 2}" width="26" height="10" rx="1" transform="rotate(-14 155 ${baseY + 7})" fill="var(--error)" opacity="0.85"/>
+          <rect x="190" y="${baseY + 2}" width="26" height="10" rx="1" transform="rotate(14 205 ${baseY + 7})" fill="var(--error)" opacity="0.85"/>
+        `}
+
+        <!-- Ramię i bijak młota -->
+        <line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="var(--primary)" stroke-width="2.5"/>
+        <circle cx="${px}" cy="${py}" r="5" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="2"/>
+        <circle cx="${hx}" cy="${hy}" r="11" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2.5"/>
+
+        <text x="20" y="28" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">H₀ (E₀ = 300 J)</text>
+        <text x="340" y="28" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">H₁ (energia resztkowa)</text>
+      `;
+    }
+
+    const FRACTURE_DATA = {
+      ductile: {
+        vizTitle: 'Przekrój i powierzchnia przełomu plastycznego',
+        badgeClass: 'badge badge-mint',
+        badgeText: 'Ostrzeżenie przed zniszczeniem',
+        name: 'Przełom plastyczny (ciągliwy, włóknisty)',
+        desc: `Poprzedzony wyraźnym makroskopowym odkształceniem plastycznym (wygięciem, przewężeniem na krawędziach). Powierzchnia przełomu jest matowa i włóknista. Zniszczenie zachodzi stopniowo, dając widoczne sygnały ostrzegawcze i czas na reakcję.`,
+        appearance: 'Matowy, włóknisty, odkształcone krawędzie',
+        safety: 'Bezpieczniejszy — wykazuje odkształcenie wstępne',
+        safetyColor: 'var(--positive)'
+      },
+      brittle: {
+        vizTitle: 'Przekrój i powierzchnia przełomu kruchego',
+        badgeClass: 'badge badge-error',
+        badgeText: 'Najbardziej niebezpieczny',
+        name: 'Przełom kruchy (krystaliczny, ziarnisty)',
+        desc: `Zachodzi nagle bez makroskopowych odkształceń plastycznych, gdy obciążenie przekroczy spójność materiału. Powierzchnia jest płaska, błyszcząca i krystaliczna (przebieg wzdłuż płaszczyzn łupliwości lub granic ziarn). Brak czasu na reakcję.`,
+        appearance: 'Płaski, błyszczący, krystaliczny (ziarnisty)',
+        safety: 'Krytycznie niebezpieczny — pęka nagle i w całym przekroju',
+        safetyColor: 'var(--error)'
+      },
+      fatigue: {
+        vizTitle: 'Powierzchnia przełomu zmęczeniowego',
+        badgeClass: 'badge badge-brass',
+        badgeText: 'Obciążenia cykliczne',
+        name: 'Przełom zmęczeniowy (muszlowy)',
+        desc: `Powstaje pod wpływem wielokrotnych obciążeń zmiennych (cyklicznych). Tworzą się dwie wyraźne strefy: gładka strefa rozwoju pęknięcia z falami linii zmęczeniowych (przełom muszlowy) oraz chropowata strefa doraźnego zerwania resztkowego przekroju.`,
+        appearance: 'Fale/linie zmęczeniowe (muszlowe) + strefa resztkowa',
+        safety: 'Rozwija się etapowo — wymaga kontroli pęknięć zmęczeniowych',
+        safetyColor: 'var(--primary)'
+      }
+    };
+
+    function selectFractureType(kind) {
+      APP_STATE.fracture = kind;
+      ['ductile', 'brittle', 'fatigue'].forEach(k => {
+        const btn = document.getElementById(`btn-frac-${k}`);
+        if (btn) btn.classList.toggle('active', k === kind);
+      });
+
+      const d = FRACTURE_DATA[kind];
+      const title = document.getElementById('frac-viz-title');
+      const badge = document.getElementById('frac-risk-badge');
+      const name = document.getElementById('frac-name');
+      const desc = document.getElementById('frac-desc');
+      const app = document.getElementById('frac-appearance');
+      const saf = document.getElementById('frac-safety');
+
+      if (title) title.textContent = d.vizTitle;
+      if (badge) {
+        badge.className = d.badgeClass;
+        badge.textContent = d.badgeText;
+      }
+      if (name) name.textContent = d.name;
+      if (desc) desc.textContent = d.desc;
+      if (app) app.textContent = d.appearance;
+      if (saf) {
+        saf.textContent = d.safety;
+        saf.style.color = d.safetyColor;
+      }
+
+      renderFractureSvg(kind);
+      scheduleSaveState();
+    }
+
+    function renderFractureSvg(kind) {
+      const svg = document.getElementById('svg-fracture-inspector');
+      if (!svg) return;
+
+      if (kind === 'ductile') {
+        svg.innerHTML = `
+          <!-- Widok boczny próbki z wygięciem i odkształceniem krawędzi -->
+          <text x="16" y="22" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">WIDOK Z BOKU (ODKSZTAŁCENIE PLASTYCZNE)</text>
+          <path d="M 22 60 L 82 60 Q 108 60 116 74 L 112 96 Q 100 106 82 106 L 22 106 Z"
+                fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1.8"/>
+          <path d="M 184 60 L 138 60 Q 124 60 120 74 L 124 96 Q 134 106 146 106 L 184 106 Z"
+                fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1.8"/>
+          <text x="103" y="132" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Widoczne przewężenie krawędzi</text>
+
+          <!-- Powierzchnia czołowa włóknista -->
+          <text x="292" y="22" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">POWIERZCHNIA PRZEŁOMU</text>
+          <path d="M 244 46 Q 292 40 340 46 Q 348 92 336 130 Q 292 140 248 130 Q 236 92 244 46 Z"
+                fill="var(--surface-container-high)" stroke="var(--positive)" stroke-width="1.8"/>
+          <path d="M 255 64 Q 292 70 328 62 M 252 84 Q 292 92 332 82 M 256 104 Q 292 110 326 102"
+                fill="none" stroke="var(--positive)" stroke-width="1.3" opacity="0.75"/>
+          <text x="292" y="160" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="10">Struktura włóknista, matowa</text>
+        `;
+      } else if (kind === 'brittle') {
+        svg.innerHTML = `
+          <text x="16" y="22" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">WIDOK Z BOKU (BRAK ODKSZTAŁCEŃ)</text>
+          <rect x="22" y="58" width="84" height="48" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.8"/>
+          <rect x="116" y="58" width="68" height="48" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.8"/>
+          <line x1="106" y1="54" x2="106" y2="112" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="103" y="132" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Płaskie powierzchnie pasują do siebie</text>
+
+          <text x="292" y="22" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">POWIERZCHNIA PRZEŁOMU</text>
+          <rect x="242" y="44" width="100" height="88" fill="var(--surface-container-high)" stroke="var(--error)" stroke-width="1.8"/>
+          <!-- Kryształki / płaszczyzny łupliwości -->
+          <polygon points="256,56 274,64 264,78" fill="var(--error)" opacity="0.45"/>
+          <polygon points="286,54 308,60 296,80" fill="var(--on-surface)" opacity="0.4"/>
+          <polygon points="312,68 332,76 320,96" fill="var(--error)" opacity="0.45"/>
+          <polygon points="260,92 284,88 276,112" fill="var(--on-surface)" opacity="0.4"/>
+          <polygon points="292,98 318,104 304,122" fill="var(--error)" opacity="0.45"/>
+          <text x="292" y="160" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="10">Płaski, błyszczący, krystaliczny</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <text x="16" y="22" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">ETAPY ROZWOJU PĘKNIĘCIA</text>
+          <rect x="22" y="50" width="162" height="72" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="34" y="72" fill="var(--primary)" font-family="var(--font-label)" font-size="10">1. Ognisko (inicjacja pęknięcia)</text>
+          <text x="34" y="90" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">2. Postęp linii zmęczeniowych</text>
+          <text x="34" y="108" fill="var(--error)" font-family="var(--font-label)" font-size="10">3. Strefa doraźnego zerwania</text>
+
+          <text x="292" y="22" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PRZEŁOM MUSZLOWY (PRZEKRÓJ)</text>
+          <circle cx="292" cy="92" r="46" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.8"/>
+          <!-- Ognisko i fale zmęczeniowe -->
+          <circle cx="250" cy="92" r="3.5" fill="var(--primary)"/>
+          <path d="M 258 72 Q 268 92 258 112" fill="none" stroke="var(--primary)" stroke-width="1.2"/>
+          <path d="M 268 60 Q 282 92 268 124" fill="none" stroke="var(--primary)" stroke-width="1.2"/>
+          <path d="M 280 51 Q 298 92 280 133" fill="none" stroke="var(--primary)" stroke-width="1.2"/>
+          <path d="M 294 47 Q 314 92 294 137" fill="none" stroke="var(--tertiary)" stroke-width="1.3"/>
+          <!-- Strefa resztkowa -->
+          <path d="M 310 50 A 46 46 0 0 1 310 134 Q 320 92 310 50 Z" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.3"/>
+          <text x="292" y="160" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">Linie zmęczeniowe + strefa resztkowa</text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // MODUŁ 4: WPŁYW ZAWARTOŚCI WĘGLA (% C)
+    // =========================================================================
+    const CARBON_ROWS = [
+      { prop: 'Twardość (HB)', up: '↑ rośnie', down: '↓ maleje', upTone: 'up', downTone: 'down' },
+      { prop: 'Wytrzymałość na rozciąganie (Rm)', up: '↑ rośnie*', down: '↓ maleje', upTone: 'up', downTone: 'down' },
+      { prop: 'Granica plastyczności (Re)', up: '↑ rośnie*', down: '↓ maleje', upTone: 'up', downTone: 'down' },
+      { prop: 'Odporność na zużycie ścierne', up: '↑ rośnie', down: '↓ maleje', upTone: 'up', downTone: 'down' },
+      { prop: 'Moduł Younga (E – sztywność)', up: '↑ rośnie', down: '↓ maleje', upTone: 'up', downTone: 'down' },
+      { prop: 'Wydłużenie (A)', up: '↓ maleje', down: '↑ rośnie', upTone: 'down', downTone: 'up' },
+      { prop: 'Przewężenie (Z)', up: '↓ maleje', down: '↑ rośnie', upTone: 'down', downTone: 'up' },
+      { prop: 'Udarność (KCU / KCV)', up: '↓ maleje', down: '↑ rośnie', upTone: 'down', downTone: 'up' }
+    ];
+
+    function syncCarbonFromSlider(val) {
+      const num = parseFloat(val);
+      const elN = document.getElementById('carbon-number');
+      if (elN && !isNaN(num)) elN.value = num.toFixed(2);
+      if (!isNaN(num)) APP_STATE.carbon = num;
+      updateCarbonExplorer();
+      scheduleSaveState();
+    }
+
+    function syncCarbonFromNumber(val) {
+      const num = parseFloat(val);
+      const elS = document.getElementById('carbon-slider');
+      if (!isNaN(num)) {
+        const clamped = Math.max(0.05, Math.min(1.40, num));
+        APP_STATE.carbon = clamped;
+        if (elS) elS.value = String(clamped);
+      }
+      updateCarbonExplorer();
+      scheduleSaveState();
+    }
+
+    function setCarbonTableMode(mode) {
+      APP_STATE.carbonTableMode = mode;
+      ['both', 'up', 'down'].forEach(m => {
+        const btn = document.getElementById(`btn-c-${m}`);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+      renderCarbonArrowTable();
+      scheduleSaveState();
+    }
+
+    function renderCarbonArrowTable() {
+      const tbody = document.getElementById('carbon-table-body');
+      const table = document.getElementById('carbon-arrow-table');
+      if (!tbody || !table) return;
+
+      const mode = APP_STATE.carbonTableMode;
+      const thUp = table.querySelector('th.col-up');
+      const thDown = table.querySelector('th.col-down');
+      if (thUp) thUp.style.display = mode === 'down' ? 'none' : '';
+      if (thDown) thDown.style.display = mode === 'up' ? 'none' : '';
+
+      tbody.innerHTML = CARBON_ROWS.map(r => {
+        const upColor = r.upTone === 'up' ? 'var(--primary)' : 'var(--tertiary)';
+        const downColor = r.downTone === 'up' ? 'var(--primary)' : 'var(--tertiary)';
+        return `
+          <tr>
+            <td><strong>${r.prop}</strong></td>
+            <td class="col-up" style="display:${mode === 'down' ? 'none' : ''}; font-family:var(--font-label); font-weight:600; color:${upColor};">${r.up}</td>
+            <td class="col-down" style="display:${mode === 'up' ? 'none' : ''}; font-family:var(--font-label); font-weight:600; color:${downColor};">${r.down}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateCarbonExplorer() {
+      const c = APP_STATE.carbon;
+
+      // Proporcje fazowe w równowadze Fe-Fe3C (reguła dźwigni z 0.02% i 0.76% i 6.67%)
+      let ferrite = 0, pearlite = 0, cementite = 0;
+      let cls = 'Podeutektoidalna';
+      let microDesc = '';
+
+      if (c < 0.74) {
+        pearlite = Math.min(100, Math.max(0, ((c - 0.02) / (0.76 - 0.02)) * 100));
+        ferrite = 100 - pearlite;
+        cls = 'Podeutektoidalna';
+        microDesc = `Ferryt + Perlit (${Math.round(pearlite)}%)`;
+      } else if (c <= 0.78) {
+        pearlite = 100;
+        cls = 'Eutektoidalna';
+        microDesc = `100% Perlit (punkt S)`;
+      } else {
+        cementite = ((c - 0.76) / (6.67 - 0.76)) * 100;
+        pearlite = 100 - cementite;
+        cls = 'Nadeutektoidalna';
+        microDesc = `Perlit + Cementyt wtórny (${cementite.toFixed(1).replace('.', ',')}%)`;
+      }
+
+      // Orientacyjne właściwości stali wyżarzonej/normalizowanej
+      const hb = Math.round(90 + c * 235);
+      const rm = c <= 0.85
+        ? Math.round(330 + c * 740)
+        : Math.round(959 - (c - 0.85) * 260);
+      const aPct = Math.max(3, Math.round(34 - c * 26));
+
+      const elCls = document.getElementById('carbon-class');
+      const elMicro = document.getElementById('carbon-micro');
+      const elHbRm = document.getElementById('carbon-hb-rm');
+      const elDuc = document.getElementById('carbon-ductility');
+      const elPct = document.getElementById('carbon-phase-pct');
+      const sF = document.getElementById('seg-ferrite');
+      const sP = document.getElementById('seg-pearlite');
+      const sC = document.getElementById('seg-cementite');
+
+      if (elCls) elCls.textContent = cls;
+      if (elMicro) elMicro.textContent = microDesc;
+      if (elHbRm) elHbRm.textContent = `~${hb} HB · ~${rm} MPa`;
+      if (elDuc) elDuc.textContent = `Wydłużenie A ≈ ${aPct}%`;
+      if (elPct) {
+        elPct.textContent = cementite > 0
+          ? `${pearlite.toFixed(1).replace('.', ',')}% Perlit · ${cementite.toFixed(1).replace('.', ',')}% Cementyt`
+          : `${Math.round(ferrite)}% Ferryt · ${Math.round(pearlite)}% Perlit`;
+      }
+      if (sF) sF.style.width = `${ferrite.toFixed(1)}%`;
+      if (sP) sP.style.width = `${pearlite.toFixed(1)}%`;
+      if (sC) sC.style.width = `${cementite.toFixed(1)}%`;
+
+      renderCarbonTrendsSvg(c);
+    }
+
+    function renderCarbonTrendsSvg(curC) {
+      const svg = document.getElementById('svg-carbon-trends');
+      if (!svg) return;
+
+      const padL = 38, padR = 18, padT = 20, padB = 34;
+      const W = 460 - padL - padR;
+      const H = 220 - padT - padB;
+      const minC = 0.05, maxC = 1.40;
+
+      const xOf = c => padL + ((c - minC) / (maxC - minC)) * W;
+      const yOf = norm => padT + H - norm * H; // norm 0..1
+
+      const hbPts = [];
+      const rmPts = [];
+      const aPts = [];
+
+      for (let i = 0; i <= 54; i++) {
+        const c = minC + (i / 54) * (maxC - minC);
+        const hbNorm = Math.min(0.95, 0.18 + (c / 1.4) * 0.72);
+        const rmNorm = c <= 0.85
+          ? 0.25 + (c / 0.85) * 0.65
+          : 0.90 - ((c - 0.85) / 0.55) * 0.22;
+        const aNorm = Math.max(0.08, 0.88 - Math.pow(c / 1.4, 0.75) * 0.78);
+        hbPts.push(`${xOf(c).toFixed(1)},${yOf(hbNorm).toFixed(1)}`);
+        rmPts.push(`${xOf(c).toFixed(1)},${yOf(rmNorm).toFixed(1)}`);
+        aPts.push(`${xOf(c).toFixed(1)},${yOf(aNorm).toFixed(1)}`);
+      }
+
+      const xEu = xOf(0.76);
+      const xCur = xOf(curC);
+
+      svg.innerHTML = `
+        <!-- Siatka -->
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="var(--outline)" stroke-width="1.2"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + H}" stroke="var(--outline)" stroke-width="1.2"/>
+
+        ${[0.1, 0.4, 0.76, 1.0, 1.3].map(c => `
+          <line x1="${xOf(c)}" y1="${padT}" x2="${xOf(c)}" y2="${padT + H}" stroke="var(--outline-variant)" stroke-width="1" opacity="0.6"/>
+          <text x="${xOf(c)}" y="${padT + H + 14}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${c.toFixed(2).replace('.', ',')}%</text>
+        `).join('')}
+
+        <!-- Linia eutektoidalna 0.76% -->
+        <line x1="${xEu}" y1="${padT}" x2="${xEu}" y2="${padT + H}" stroke="var(--on-surface-variant)" stroke-dasharray="4 3" stroke-width="1.2"/>
+
+        <!-- Linie trendów -->
+        <polyline points="${hbPts.join(' ')}" fill="none" stroke="var(--data-1)" stroke-width="2.2"/>
+        <polyline points="${rmPts.join(' ')}" fill="none" stroke="var(--data-2)" stroke-width="2.2"/>
+        <polyline points="${aPts.join(' ')}" fill="none" stroke="var(--data-3)" stroke-width="2.2"/>
+
+        <!-- Etykiety serii -->
+        <text x="${xOf(1.36)}" y="${yOf(0.91)}" text-anchor="end" fill="var(--data-1)" font-family="var(--font-label)" font-size="10" font-weight="600">HB ↑</text>
+        <text x="${xOf(1.36)}" y="${yOf(0.62)}" text-anchor="end" fill="var(--data-2)" font-family="var(--font-label)" font-size="10" font-weight="600">Rm (spadek &gt;0,85%)</text>
+        <text x="${xOf(0.18)}" y="${yOf(0.84)}" fill="var(--data-3)" font-family="var(--font-label)" font-size="10" font-weight="600">A, Z, KC ↓</text>
+
+        <!-- Kursor aktualnego % C -->
+        <line x1="${xCur}" y1="${padT}" x2="${xCur}" y2="${padT + H}" stroke="var(--primary)" stroke-width="1.5"/>
+        <circle cx="${xCur}" cy="${padT + 4}" r="3.5" fill="var(--primary)"/>
+      `;
+    }
+
+    // =========================================================================
+    // MODUŁ 5: DZIENNIK POMIARÓW I SPRAWDZIAN
+    // =========================================================================
+    function saveCurrentBrinellToLog() {
+      const { D, F, d, indenter } = APP_STATE.brinell;
+      const m = computeBrinellMetrics(D, F, d, indenter);
+      const fb = document.getElementById('hb-save-feedback');
+      if (!m.validGeometry) {
+        if (fb) {
+          fb.style.color = 'var(--error)';
+          fb.textContent = 'Nie zapisano — popraw d < D.';
+        }
+        return;
+      }
+
+      APP_STATE.log.push({
+        notation: m.notation,
+        hb: +m.hb.toFixed(1),
+        D,
+        F: Math.round(F),
+        d: +d.toFixed(2),
+        ok: m.inRange && !m.ballFlattening && !m.overMaxHbw
+      });
+
+      if (fb) {
+        fb.style.color = 'var(--positive)';
+        fb.textContent = `Dodano: ${m.notation}`;
+      }
+      renderBrinellLog();
+      scheduleSaveState();
+    }
+
+    function renderBrinellLog() {
+      const log = APP_STATE.log;
+      const countEl = document.getElementById('log-count');
+      const statusEl = document.getElementById('log-norm-status');
+      const avgEl = document.getElementById('log-avg-hb');
+      const rangeEl = document.getElementById('log-range-hb');
+      const emptyEl = document.getElementById('log-empty-state');
+      const tableWrap = document.getElementById('log-table-wrap');
+      const tbody = document.getElementById('log-table-body');
+
+      if (countEl) countEl.textContent = String(log.length);
+      if (statusEl) {
+        statusEl.textContent = log.length === 0
+          ? 'brak pomiarów w serii'
+          : log.length < 3
+            ? `dodaj jeszcze ${3 - log.length} pomiary do normy`
+            : 'wymóg min. 3 pomiarów spełniony';
+        statusEl.style.color = log.length >= 3 ? 'var(--positive)' : 'var(--tertiary)';
+      }
+
+      if (log.length === 0) {
+        if (avgEl) avgEl.textContent = '—';
+        if (rangeEl) rangeEl.textContent = 'rozrzut min–max';
+        if (emptyEl) emptyEl.style.display = 'block';
+        if (tableWrap) tableWrap.style.display = 'none';
+        return;
+      }
+
+      const vals = log.map(item => item.hb);
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+
+      if (avgEl) avgEl.textContent = `${avg.toFixed(1).replace('.', ',')} HB`;
+      if (rangeEl) rangeEl.textContent = `${minV.toFixed(1).replace('.', ',')} – ${maxV.toFixed(1).replace('.', ',')}`;
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (tableWrap) tableWrap.style.display = 'block';
+
+      if (tbody) {
+        tbody.innerHTML = log.map((item, idx) => `
+          <tr>
+            <td class="num">${idx + 1}</td>
+            <td style="font-family:var(--font-label); font-weight:600;">${item.notation}</td>
+            <td class="num">${item.D}</td>
+            <td class="num">${item.F}</td>
+            <td class="num">${item.d.toFixed(2).replace('.', ',')}</td>
+            <td class="num" style="color:${item.ok ? 'var(--positive)' : 'var(--primary)'};">${item.ok ? 'Norma OK' : 'Uwaga'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function clearBrinellLog(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = 'Potwierdź wyczyszczenie';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = 'Wyczyść dziennik';
+      APP_STATE.log = [];
+      renderBrinellLog();
+      scheduleSaveState();
+    }
+
+    function exportLogCsv() {
+      if (APP_STATE.log.length === 0) return;
+      const header = 'Lp;Zapis;HB;D_mm;F_N;d_mm;Status\n';
+      const rows = APP_STATE.log.map((r, i) =>
+        `${i + 1};${r.notation};${r.hb};${r.D};${r.F};${r.d};${r.ok ? 'OK' : 'Uwaga'}`
+      ).join('\n');
+      const csv = header + rows;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'pomiary_brinella.csv'
+        });
+      }
+    }
+
+    // Sprawdzian wiedzy
+    const QUIZ_QUESTIONS = [
+      {
+        q: `W próbie twardości Brinella przy tej samej sile F na próbce A otrzymano odcisk o średnicy d = 3,1 mm, a na próbce B odcisk o średnicy d = 4,6 mm. Który materiał ma wyższą twardość?`,
+        options: [
+          `Próbka A — mniejszy odcisk oznacza większy opór przed trwałym odkształceniem plastycznym.`,
+          `Próbka B — większy odcisk świadczy o wyższej twardości materiału.`,
+          `Oba materiały mają identyczną twardość, bo siła F była taka sama.`
+        ],
+        correct: 0,
+        explain: `Twardość HB jest odwrotnie proporcjonalna do pola czaszy odcisku S. Im mniejszy odcisk przy tej samej sile F, tym twardszy jest materiał.`
+      },
+      {
+        q: `Dlaczego powyżej 450 HB w metodzie Brinella zamiast kulki stalowej należy zastosować kulkę z węglików spiekanych (HBW)?`,
+        options: [
+          `Aby uzyskać większą średnicę odcisku d > 0,6 D.`,
+          `Ponieważ kulka stalowa ulega odkształceniu sprężystemu (spłaszczeniu), co zawyża średnicę odcisku i zaniża wynik.`,
+          `Ponieważ kulka stalowa nie przewodzi siły prostopadle do próbki.`
+        ],
+        correct: 1,
+        explain: `Powyżej 450 HB kulka stalowa sama zaczyna się sprężyście spłaszczać, tworząc płytszy odcisk o większej średnicy i zaniżając odczyt HB.`
+      },
+      {
+        q: `Której wielkości ze statycznej próby rozciągania nigdy nie wolno przekroczyć w projektowanych konstrukcjach inżynierskich, aby element nie stracił kształtu?`,
+        options: [
+          `Wytrzymałości na rozciąganie Rm`,
+          `Wydłużenia A`,
+          `Granicy plastyczności Re`
+        ],
+        correct: 2,
+        explain: `Granica plastyczności Re oddziela obszar sprężysty od plastycznego. Przekroczenie Re powoduje trwałą zmianę kształtu elementu po odciążeniu.`
+      },
+      {
+        q: `Która para wielkości z próby rozciągania opisuje właściwości plastyczne (a nie wytrzymałościowe) metalu?`,
+        options: [
+          `Granica plastyczności Re oraz wytrzymałość Rm`,
+          `Wydłużenie A oraz przewężenie Z`,
+          `Moduł Younga E oraz granica plastyczności Re`
+        ],
+        correct: 1,
+        explain: `Mimo nazwy, granica plastyczności Re jest właściwością wytrzymałościową. Właściwości plastyczne określają wydłużenie A [%] i przewężenie Z [%].`
+      },
+      {
+        q: `Który rodzaj przełomu jest najbardziej niebezpieczny w eksploatacji elementów konstrukcyjnych?`,
+        options: [
+          `Przełom plastyczny (włóknisty) — poprzedzony wyraźnym wygięciem materiału.`,
+          `Przełom kruchy (krystaliczny) — następuje nagle w całym przekroju bez wcześniejszych odkształceń plastycznych.`,
+          `Przełom zmęczeniowy — rozwija się stopniowo pod obciążeniem cyklicznym.`
+        ],
+        correct: 1,
+        explain: `Przełom kruchy zachodzi nagle bez ostrzeżenia w postaci trwałych odkształceń, nie pozostawiając czasu na reakcję.`
+      },
+      {
+        q: `Co dzieje się z właściwościami stali niestopowej przy wzroście zawartości węgla (↑ % C)?`,
+        options: [
+          `Rośnie twardość HB, wytrzymałość Rm i granica plastyczności Re, a maleje wydłużenie A, przewężenie Z i udarność KC.`,
+          `Wszystkie właściwości (twardość, wytrzymałość, wydłużenie i udarność) rosną jednocześnie.`,
+          `Maleje twardość HB i wytrzymałość Rm, a rośnie udarność KCV.`
+        ],
+        correct: 0,
+        explain: `Zgodnie ze złotą zasadą twardość i plastyczność nigdy nie rosną jednocześnie: wzrost % C zwiększa HB, Re, Rm, E i odporność na ścieranie, obniżając A, Z oraz udarność.`
+      }
+    ];
+
+    function renderQuiz() {
+      const idx = APP_STATE.quiz.current;
+      const item = QUIZ_QUESTIONS[idx];
+      if (!item) return;
+
+      const counterEl = document.getElementById('quiz-q-counter');
+      const textEl = document.getElementById('quiz-q-text');
+      const optsEl = document.getElementById('quiz-options');
+      const fbBox = document.getElementById('quiz-feedback');
+      const fbText = document.getElementById('quiz-feedback-text');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+
+      const chosen = APP_STATE.quiz.answers[idx];
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((qItem, i) => {
+        if (APP_STATE.quiz.answers[i] === qItem.correct) score++;
+      });
+
+      if (scoreBadge) scoreBadge.textContent = `Wynik: ${score} / ${QUIZ_QUESTIONS.length}`;
+      if (counterEl) counterEl.textContent = `Pytanie ${idx + 1} z ${QUIZ_QUESTIONS.length}`;
+      if (textEl) textEl.textContent = item.q;
+
+      if (optsEl) {
+        optsEl.innerHTML = item.options.map((opt, optIdx) => {
+          let cls = 'quiz-option';
+          if (chosen !== undefined) {
+            if (optIdx === item.correct) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${optIdx})">${opt}</button>`;
+        }).join('');
+      }
+
+      if (fbBox && fbText) {
+        if (chosen === undefined) {
+          fbBox.style.display = 'none';
+        } else {
+          fbBox.style.display = 'flex';
+          fbBox.className = chosen === item.correct ? 'status-banner ok' : 'status-banner err';
+          fbText.textContent = (chosen === item.correct ? 'Poprawnie. ' : 'Błędna odpowiedź. ') + item.explain;
+        }
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      APP_STATE.quiz.answers[APP_STATE.quiz.current] = optIdx;
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    function nextQuizQuestion() {
+      APP_STATE.quiz.current = (APP_STATE.quiz.current + 1) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    function prevQuizQuestion() {
+      APP_STATE.quiz.current = (APP_STATE.quiz.current - 1 + QUIZ_QUESTIONS.length) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = 'Potwierdź zerowanie';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = 'Zeruj wynik';
+      APP_STATE.quiz = { current: 0, answers: {} };
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // INICJALIZACJA APLIKACJI
+    // =========================================================================
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.brinell) {
+        APP_STATE.brinell = { ...APP_STATE.brinell, ...saved.brinell };
+        const elD = document.getElementById('hb-ball-d');
+        const elK = document.getElementById('hb-const-k');
+        const elF = document.getElementById('hb-force-f');
+        const elInd = document.getElementById('hb-indenter-type');
+        const elS = document.getElementById('hb-indent-slider');
+        const elN = document.getElementById('hb-indent-number');
+        if (elD) elD.value = String(APP_STATE.brinell.D);
+        if (elK) elK.value = String(APP_STATE.brinell.K);
+        if (elF) elF.value = String(APP_STATE.brinell.F);
+        if (elInd) elInd.value = APP_STATE.brinell.indenter;
+        syncBrinellSliderBounds(APP_STATE.brinell.D);
+        if (elS) elS.value = String(APP_STATE.brinell.d);
+        if (elN) elN.value = Number(APP_STATE.brinell.d).toFixed(2);
+      }
+      if (saved.tensile) {
+        APP_STATE.tensile = { ...APP_STATE.tensile, ...saved.tensile };
+      }
+      if (saved.impact) {
+        APP_STATE.impact = { ...APP_STATE.impact, ...saved.impact };
+        const elN = document.getElementById('impact-notch');
+        const elT = document.getElementById('impact-temp');
+        const elS = document.getElementById('impact-steel');
+        if (elN) elN.value = APP_STATE.impact.notch;
+        if (elT) elT.value = APP_STATE.impact.temp;
+        if (elS) elS.value = APP_STATE.impact.steel;
+      }
+      if (saved.fracture) APP_STATE.fracture = saved.fracture;
+      if (typeof saved.carbon === 'number') {
+        APP_STATE.carbon = saved.carbon;
+        const cS = document.getElementById('carbon-slider');
+        const cN = document.getElementById('carbon-number');
+        if (cS) cS.value = String(APP_STATE.carbon);
+        if (cN) cN.value = APP_STATE.carbon.toFixed(2);
+      }
+      if (saved.carbonTableMode) APP_STATE.carbonTableMode = saved.carbonTableMode;
+      if (Array.isArray(saved.log)) APP_STATE.log = saved.log;
+      if (saved.quiz) APP_STATE.quiz = saved.quiz;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applyRestoredState(saved);
+        } catch (e) {
+          // Kontynuuj ze stanem domyślnym
+        }
+      }
+
+      syncBrinellSliderBounds(APP_STATE.brinell.D);
+      updateBrinellCalculator();
+      selectTensileMaterial(APP_STATE.tensile.material);
+      resetImpactPendulum();
+      selectFractureType(APP_STATE.fracture);
+      setCarbonTableMode(APP_STATE.carbonTableMode);
+      updateCarbonExplorer();
+      renderBrinellLog();
+      renderQuiz();
+
+      renderAllFormulas();
+      setTimeout(renderAllFormulas, 250);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

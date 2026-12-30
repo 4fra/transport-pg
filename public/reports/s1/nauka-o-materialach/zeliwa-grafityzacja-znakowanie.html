@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Żeliwa i proces grafityzacji — Podręcznik i Laboratorium Interaktywne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e8b954;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-5: #a78bfa;
+      --data-context: #4a5d80;
+
+      /* Metallographic SVG palette (dark-adapted) */
+      --micro-ferrite: #17243c;
+      --micro-ferrite-grain: #283c60;
+      --micro-pearlite: #1f304d;
+      --micro-pearlite-lamella: #4d6794;
+      --micro-graphite: #05080f;
+      --micro-graphite-rim: #7cc4e8;
+      --micro-cementite: #9fb0c9;
+      --micro-ledeburite: #22324f;
+      --zone-white: #3b4f73;
+      --zone-mottled: #5b6e8f;
+      --zone-pearlitic: #3d7599;
+      --zone-ferr-pearl: #3b8d7a;
+      --zone-ferritic: #8a6d3b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .lead {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      line-height: 1.58;
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.94em;
+    }
+
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xl);
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+
+    /* Sections */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .chapter-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Panels & Wells (Nocturne treatments 1 & 5) */
+    .panel {
+      container-type: inline-size;
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    @container (max-width: 520px) {
+      .sliders-3,
+      .dual-charts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .callout-brass {
+      background: var(--primary-container);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .callout-brass p {
+      color: var(--on-primary-container);
+    }
+
+    .callout-sky {
+      background: var(--sky-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 32%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.25;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons & Controls */
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-toggle {
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      text-align: left;
+    }
+
+    .btn-toggle.active {
+      background: var(--primary-container);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Inputs & Sliders */
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .field-value {
+      color: var(--primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+    }
+
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Grids for tools & comparisons */
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .dual-charts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .stat-tile .coord-label {
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .stat-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.highlight-row {
+      background: var(--brass-tint);
+    }
+
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Lists */
+    ul.academic-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    ul.academic-list li {
+      color: var(--on-surface);
+    }
+
+    /* SVG containers */
+    .svg-frame {
+      width: 100%;
+      min-height: 260px;
+      display: block;
+    }
+
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      min-height: 300px;
+      display: block;
+    }
+
+    .interactive-svg {
+      cursor: crosshair;
+    }
+
+    /* Controls stack */
+    .control-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .control-row-inline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .sliders-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Details progressive disclosure */
+    details.panel-disclosure {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.panel-disclosure summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+
+    details.panel-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.panel-disclosure[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Classifier cards */
+    .grade-result-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .grade-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .grade-card.matched {
+      border-color: var(--primary);
+      box-shadow: inset 0 1px 0 rgba(223, 170, 91, 0.16);
+    }
+
+    .form-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--error);
+      min-height: 1.4em;
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .chapter-intro,
+      .lab-split,
+      .dual-charts,
+      .sliders-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+
+      .control-row-inline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/nauka-o-materialach" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Nauka o materiałach (ćwiczenia)</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Żeliwa, grafityzacja i znakowanie Zl/Zs</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+  <div class="page-grid">
+    <!-- HERO -->
+    <header class="hero-header">
+      <div class="coord-label">Metaloznawstwo · Stopy żelaza z węglem powyżej 2,14% C</div>
+      <h1>Żeliwa i proces <em>grafityzacji</em></h1>
+      <div class="deck-brass">Mikrostruktura, szybkość chłodzenia, wykresy równowagi strukturalnej oraz klasyfikacja normowa</div>
+      <p class="lead">
+        Żeliwa to stopy odlewnicze żelaza z węglem o zawartości przekraczającej graniczną rozpuszczalność w austenicie (ponad 2,14% C, w praktyce 2,5–4,5% C), wzbogacone w krzem, mangan, fosfor i siarkę. O tym, czy odlew będzie skrajnie twardy i kruchy, czy też przeciwnie — tłumiący drgania, samosmarny lub ciągliwo-plastyczny — decyduje <strong>postać wydzieleń węgla</strong> (cementyt albo grafit) oraz <strong>rodzaj osnowy metalicznej</strong>.
+      </p>
+      <nav class="toc-strip" aria-label="Nawigacja po rozdziałach">
+        <a class="toc-link" href="#rozdzial-1">1. Postać węgla i osnowy</a>
+        <a class="toc-link" href="#rozdzial-2">2. Grafityzacja i grubość ścianki</a>
+        <a class="toc-link" href="#rozdzial-3">3. Wykresy Greinera–Klingensteina i Maurera</a>
+        <a class="toc-link" href="#rozdzial-4">4. Właściwości i wyżarzanie ciągliwych</a>
+        <a class="toc-link" href="#rozdzial-5">5. Znakowanie i Klasyfikator Żeliw</a>
+      </nav>
+    </header>
+
+    <!-- ROZDZIAŁ 1 -->
+    <section id="rozdzial-1" class="chapter">
+      <div class="chapter-intro">
+        <div>
+          <span class="coord-label">Rozdział 01 · Podstawy klasyfikacji</span>
+          <h2>Postać węgla i osnowa metaliczna kształtują właściwości odlewu</h2>
+          <p>
+            Zgodnie z normą PN-80/H-01552 żeliwa dzieli się ze względu na postać węgla występującego w strukturze. Gdy cały węgiel pozostaje związany chemicznie jako węglik żelaza (cementyt Fe<sub>3</sub>C), powstaje <strong>żeliwo białe</strong>. Gdy przeważająca część węgla wydziela się w stanie wolnym jako <strong>grafit</strong>, uzyskuje się żeliwa <strong>szare</strong>, <strong>sferoidalne</strong> lub <strong>ciągliwe</strong>. Występowanie obu postaci w różnych strefach jednego odlewu tworzy <strong>żeliwo połowiczne (pstre)</strong>.
+          </p>
+          <p>
+            W żeliwach z grafitem osnowa metaliczna zachowuje się analogicznie do mikrostruktury stali nisko- i średniowęglowych: może być <strong>ferrytyczna</strong> (miękka, plastyczna, niemal pozbawiona węgla), <strong>ferrytyczno-perlityczna</strong> lub <strong>perlityczna</strong> (ok. 0,76% C w ziarnach perlitu — najwyższa wytrzymałość na rozciąganie i odporność na zużycie ścierne). W żeliwach z grafitem nie występuje wolny cementyt wtórny, ponieważ węgiel zawarty w węgliku ulega grafityzacji.
+          </p>
+        </div>
+
+        <aside class="panel-low">
+          <div class="coord-label">Skład żeliw niestopowych</div>
+          <h3>Granice domieszek technologicznych</h3>
+          <ul class="academic-list">
+            <li><strong>Węgiel (C):</strong> praktycznie 2,5–4,5% (teoretycznie &gt;2,14%; punkt eutektyczny 4,3% C).</li>
+            <li><strong>Krzem (Si):</strong> do 3,5% — silny pierwiastek grafityzujący.</li>
+            <li><strong>Mangan (Mn):</strong> do 1,0% — przeciwdziała szkodliwemu wpływowi siarki.</li>
+            <li><strong>Fosfor (P):</strong> poniżej 0,8% — poprawia lejność cienkościennych odlewów.</li>
+            <li><strong>Siarka (S):</strong> poniżej 0,3%, w praktyce ograniczana do <strong>0,15%</strong>, gdyż siarczki zwiększają skłonność do pęcherzy gazowych, jam skurczowych i gęstopłynności.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERAKTYWNY ATLAS MIKROSTRUKTUR -->
+      <div class="panel">
+        <div class="coord-label">Laboratorium 01 · Interaktywny Atlas Mikrostruktur</div>
+        <h3>Porównaj wpływ kształtu grafitu i rodzaju osnowy na rozkład naprężeń</h3>
+        <div class="lab-split">
+          <div class="control-stack">
+            <div>
+              <div class="field-label">1. Postać wydzieleń węgla</div>
+              <div class="btn-group" role="group" aria-label="Postać wydzieleń węgla">
+                <button type="button" class="btn btn-toggle" id="btn-form-white" onclick="setMicroForm('white')">Cementyt (białe)</button>
+                <button type="button" class="btn btn-toggle active" id="btn-form-gray" onclick="setMicroForm('gray')">Płatkowy (szare)</button>
+                <button type="button" class="btn btn-toggle" id="btn-form-ductile" onclick="setMicroForm('ductile')">Kulkowy (sferoidalne)</button>
+                <button type="button" class="btn btn-toggle" id="btn-form-malleable" onclick="setMicroForm('malleable')">Postrzępiony (ciągliwe)</button>
+              </div>
+            </div>
+
+            <div id="matrix-selector-wrap">
+              <div class="field-label" id="matrix-selector-label">2. Osnowa metaliczna (lub zakres C)</div>
+              <div class="btn-group" role="group" aria-label="Osnowa metaliczna">
+                <button type="button" class="btn btn-toggle" id="btn-mat-ferrite" onclick="setMicroMatrix('ferrite')">Ferrytyczna</button>
+                <button type="button" class="btn btn-toggle" id="btn-mat-mixed" onclick="setMicroMatrix('mixed')">Ferrytyczno-perlityczna</button>
+                <button type="button" class="btn btn-toggle active" id="btn-mat-pearlite" onclick="setMicroMatrix('pearlite')">Perlityczna</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label">3. Tryb obserwacji w okularze</div>
+              <div class="btn-group" role="group" aria-label="Tryb obserwacji">
+                <button type="button" class="btn btn-toggle active" id="btn-view-micro" onclick="setMicroView('micro')">Zgład metalograficzny</button>
+                <button type="button" class="btn btn-toggle" id="btn-view-stress" onclick="setMicroView('stress')">Rozkład naprężeń rozciągających</button>
+              </div>
+            </div>
+
+            <div class="callout-sky" id="micro-interpretation">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); flex-wrap: wrap;">
+              <span class="coord-label" id="micro-well-title">Żeliwo szare · osnowa perlityczna</span>
+              <span class="badge badge-brass" id="micro-well-badge">Grafit płatkowy</span>
+            </div>
+            <svg id="micro-svg" class="svg-frame" viewBox="0 0 440 250" role="img" aria-label="Schemat mikrostruktury żeliwa"></svg>
+            <div class="stat-grid" style="margin-top: var(--space-md);">
+              <div class="stat-tile">
+                <span class="coord-label">Wytrzymałość R<sub>m</sub></span>
+                <div class="stat-val" id="micro-rm">300–400 MPa</div>
+              </div>
+              <div class="stat-tile">
+                <span class="coord-label">Wydłużenie A</span>
+                <div class="stat-val" id="micro-el">ok. 0,2%</div>
+              </div>
+              <div class="stat-tile">
+                <span class="coord-label">Twardość HB</span>
+                <div class="stat-val" id="micro-hb">200–280</div>
+              </div>
+              <div class="stat-tile">
+                <span class="coord-label">Tłumienie / Skrawalność</span>
+                <div class="stat-val" id="micro-tech" style="font-size: 1.1rem;">Bardzo dobre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 2 -->
+    <section id="rozdzial-2" class="chapter">
+      <div class="chapter-intro">
+        <div>
+          <span class="coord-label">Rozdział 02 · Kinetyka krzepnięcia</span>
+          <h2>Proces grafityzacji zależy od szybkości chłodzenia i grubości ścianki</h2>
+          <p>
+            Grafityzacja to proces wydzielania się węgla w postaci termodynamicznie trwałego grafitu z roztworu ciekłego, austenitu lub wskutek rozpadu cementytu. Wymaga ona dyfuzji atomów węgla, dlatego przebiega tym pełniej, im wolniej spada temperatura i im dłużej odlew przebywa w wysokich temperaturach.
+          </p>
+          <p>
+            W rzeczywistym odlewie szybkość chłodzenia nie jest jednakowa na całym przekroju. Warstwy zewnętrzne stykające się z chłodną formą odprowadzają ciepło gwałtownie, co sprzyja krzepnięciu metastabilnemu (<strong>żeliwo białe</strong>). Rdzeń stygnie znacznie wolniej, dając czas na dyfuzję i powstanie <strong>grafitu</strong>. Zjawisko to wykorzystuje się świadomie w odlewach utwardzanych powierzchniowo (<strong>zabielanych</strong>): wstawienie metalowych ochładzalników przy ściance formy zapewnia twardą, odporną na ścieranie warstwę żeliwa białego na powierzchni (np. bieżnia koła wagonowego lub walca młyńskiego) przy zachowaniu tłumiącego drgania rdzenia z żeliwa szarego.
+          </p>
+        </div>
+
+        <aside class="panel-low">
+          <div class="coord-label">Rola technologiczna grafitu</div>
+          <h3>Pięć korzystnych właściwości użytkowych</h3>
+          <ul class="academic-list">
+            <li><strong>Dobra skrawalność:</strong> kruche wydzielenia grafitu łamią wiór podczas obróbki.</li>
+            <li><strong>Tłumienie drgań i wibracji:</strong> szczególnie grafit płatkowy skutecznie rozprasza energię odkształceń sprężystych (łoża obrabiarek).</li>
+            <li><strong>Dobre właściwości odlewnicze:</strong> mały skurcz objętościowy podczas krystalizacji oraz bardzo dobre wypełnianie formy.</li>
+            <li><strong>Mała wrażliwość na karby zewnętrzne:</strong> obecność licznych karbów wewnętrznych ogranicza wpływ drobnych wad powierzchniowych.</li>
+            <li><strong>Właściwości przeciwcierne:</strong> wykruszony grafit miesza się ze smarem, a powstałe mikropory tworzą awaryjne zbiorniki smaru (tuleje cylindrowe, pierścienie tłokowe, panewki).</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- SYMULATOR PRZEKROJU ODLEWU -->
+      <div class="panel">
+        <div class="coord-label">Laboratorium 02 · Symulator Przekroju Ścianki Odlewu</div>
+        <h3>Jak grubość ścianki, skład C + Si i ochładzalniki kształtują strefy odlewu</h3>
+        <div class="lab-split">
+          <div class="control-stack">
+            <div>
+              <label class="field-label" for="wall-slider">
+                <span>Grubość ścianki odlewu</span>
+                <span class="field-value" id="wall-val">24 mm</span>
+              </label>
+              <input type="range" id="wall-slider" min="6" max="60" step="1" value="24" oninput="updateCastingSim()">
+            </div>
+
+            <div>
+              <label class="field-label" for="csi-sim-slider">
+                <span>Łączna zawartość C + Si</span>
+                <span class="field-value" id="csi-sim-val">4,5%</span>
+              </label>
+              <input type="range" id="csi-sim-slider" min="3.8" max="7.5" step="0.1" value="4.5" oninput="updateCastingSim()">
+            </div>
+
+            <div>
+              <div class="field-label">Warunki odprowadzania ciepła przy powierzchni</div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-toggle active" id="btn-mold-sand" onclick="setMoldType('sand')">Forma piaskowa (standardowa)</button>
+                <button type="button" class="btn btn-toggle" id="btn-mold-chill" onclick="setMoldType('chill')">Metalowy ochładzalnik (odlew zabielony)</button>
+              </div>
+            </div>
+
+            <div class="callout-brass" id="casting-summary">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); flex-wrap: wrap;">
+              <span class="coord-label">Przekrój odlewu: powierzchnia formy → rdzeń → powierzchnia</span>
+              <span class="badge badge-mint" id="casting-core-badge">Rdzeń: żeliwo szare</span>
+            </div>
+            <svg id="casting-svg" class="svg-frame" viewBox="0 0 500 260" role="img" aria-label="Symulacja rozkładu stref na przekroju ścianki odlewu"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 3 -->
+    <section id="rozdzial-3" class="chapter">
+      <div>
+        <span class="coord-label">Rozdział 03 · Wykresy strukturalne odlewu</span>
+        <h2>Wykres Greinera–Klingensteina oraz wykres Maurera</h2>
+        <p>
+          Do prognozowania mikrostruktury żeliwa w warunkach przemysłowych służą dwa klasyczne wykresy dwuwymiarowe. Mimo zbliżonych nazw pól fazowych odpowiadają one na inne pytania inżynierskie i nie należy ich utożsamiać:
+        </p>
+      </div>
+
+      <div class="dual-charts">
+        <div class="panel-low">
+          <span class="badge badge-brass">Zmienna grubość ścianki</span>
+          <h3 style="margin-top: var(--space-sm);">Wykres Greinera–Klingensteina</h3>
+          <p class="muted">
+            Ukazuje łączny wpływ <strong>grubości ścianki odlewu [mm]</strong> (oś pozioma — zastępcza miara szybkości chłodzenia) oraz <strong>sumy węgla i krzemu C + Si [%]</strong> (oś pionowa). Pozwala przewidzieć, czy w cienkim żebrze i w grubym korpusie tego samego odlewu powstaną różne struktury. Przy zawartości C + Si około 7–8% nawet bardzo cienkie ścianki dają żeliwo szare ferrytyczne.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <span class="badge">Stała grubość ścianki (50 mm)</span>
+          <h3 style="margin-top: var(--space-sm);">Wykres Maurera</h3>
+          <p class="muted">
+            Ukazuje wyłącznie wpływ <strong>składu chemicznego</strong> — zawartości <strong>krzemu Si [%]</strong> (oś pozioma) i <strong>węgla C [%]</strong> (oś pionowa) — przy zachowaniu <strong>stałej grubości ścianki formy odlewniczej wynoszącej 50 mm</strong> (czyli przy stałej szybkości chłodzenia). Jest punktem odniesienia przy projektowaniu wsadu metalowego.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNE WYKRESY GK + MAURER -->
+      <div class="panel">
+        <div class="coord-label">Laboratorium 03 · Sprzężony Eksplorator Wykresów Strukturalnych</div>
+        <h3>Przesuwaj suwaki lub kliknij bezpośrednio na dowolny wykres</h3>
+
+        <div class="sliders-3" style="margin-bottom: var(--space-md);">
+          <div>
+            <label class="field-label" for="gk-c-slider">
+              <span>Zawartość węgla (C)</span>
+              <span class="field-value" id="gk-c-val">3,20%</span>
+            </label>
+            <input type="range" id="gk-c-slider" min="2.2" max="4.3" step="0.05" value="3.20" oninput="updateDiagramsFromSliders()">
+          </div>
+          <div>
+            <label class="field-label" for="gk-si-slider">
+              <span>Zawartość krzemu (Si)</span>
+              <span class="field-value" id="gk-si-val">1,80%</span>
+            </label>
+            <input type="range" id="gk-si-slider" min="0.4" max="3.6" step="0.05" value="1.80" oninput="updateDiagramsFromSliders()">
+          </div>
+          <div>
+            <label class="field-label" for="gk-wall-slider">
+              <span>Grubość ścianki (g)</span>
+              <span class="field-value" id="gk-wall-val">25 mm</span>
+            </label>
+            <input type="range" id="gk-wall-slider" min="5" max="60" step="1" value="25" oninput="updateDiagramsFromSliders()">
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-bottom: var(--space-lg);">
+          <button type="button" class="btn" onclick="applyDiagramPreset(2.80, 0.80, 10)">Cienka ścianka, mało C+Si (białe)</button>
+          <button type="button" class="btn" onclick="applyDiagramPreset(3.10, 0.90, 22)">Obszar przejściowy (połowiczne)</button>
+          <button type="button" class="btn" onclick="applyDiagramPreset(3.30, 1.70, 30)">Żeliwo szare perlityczne</button>
+          <button type="button" class="btn" onclick="applyDiagramPreset(3.70, 3.20, 12)">Wysokie C+Si &gt; 6,8% (zawsze ferrytyczne)</button>
+          <button type="button" class="btn" onclick="applyDiagramPreset(3.20, 1.80, 50)">Warunek porównawczy g = 50 mm</button>
+        </div>
+
+        <div class="dual-charts">
+          <div class="observation-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs); gap: var(--space-xs); flex-wrap: wrap;">
+              <span class="coord-label">Wykres Greinera–Klingensteina</span>
+              <span class="badge badge-brass" id="gk-badge">Szare perlityczne</span>
+            </div>
+            <svg id="svg-gk" class="svg-diagram interactive-svg" viewBox="0 0 460 320" role="img" aria-label="Interaktywny wykres Greinera-Klingensteina"></svg>
+          </div>
+
+          <div class="observation-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs); gap: var(--space-xs); flex-wrap: wrap;">
+              <span class="coord-label">Wykres Maurera (stała ścianka 50 mm)</span>
+              <span class="badge" id="maurer-badge">Szare ferrytyczno-perlityczne</span>
+            </div>
+            <svg id="svg-maurer" class="svg-diagram interactive-svg" viewBox="0 0 460 320" role="img" aria-label="Interaktywny wykres Maurera"></svg>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="margin-top: var(--space-md);">
+          <div class="stat-tile">
+            <span class="coord-label">Suma C + Si</span>
+            <div class="stat-val" id="diag-sum-csi">5,00%</div>
+            <div class="stat-sub">Decyduje o tendencji do grafityzacji</div>
+          </div>
+          <div class="stat-tile">
+            <span class="coord-label">Prognoza Greinera–Klingensteina</span>
+            <div class="stat-val" id="diag-gk-out" style="font-size: 1.25rem;">Szare perlityczne</div>
+            <div class="stat-sub" id="diag-gk-sub">Dla ścianki g = 25 mm</div>
+          </div>
+          <div class="stat-tile">
+            <span class="coord-label">Prognoza Maurera (50 mm)</span>
+            <div class="stat-val" id="diag-maurer-out" style="font-size: 1.25rem;">Ferrytyczno-perlityczne</div>
+            <div class="stat-sub">Odniesienie dla grubości 50 mm</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 4 -->
+    <section id="rozdzial-4" class="chapter">
+      <div>
+        <span class="coord-label">Rozdział 04 · Właściwości mechaniczne i obróbka cieplna</span>
+        <h2>Porównanie żeliw białych, szarych, sferoidalnych i ciągliwych</h2>
+        <p>
+          W żeliwach białych mikrostruktura zależy bezpośrednio od zawartości węgla względem punktu eutektycznego 4,3% C: żeliwa <strong>podeutektyczne</strong> (2,14–4,3% C) składają się z ledeburytu przemienionego, perlitu i cementytu wtórnego, <strong>eutektyczne</strong> (4,3% C) zawierają 100% ledeburytu przemienionego (ok. 450 HB), a <strong>nadeutektyczne</strong> (&gt;4,3% C) tworzą ledeburyt przemieniony i pierwotne kryształy cementytu. Ze względu na ekstremalną twardość i kruchość żeliwa białe nie poddają się obróbce plastycznej ani skrawaniem, lecz służą m.in. na walce drogowe, kule do młynów oraz jako półprodukt do wytwarzania żeliw ciągliwych.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Grupa żeliwa</th>
+              <th>Postać węgla / grafitu</th>
+              <th>Osnowa metaliczna</th>
+              <th class="num">R<sub>m</sub> [MPa]</th>
+              <th class="num">Wydłużenie [%]</th>
+              <th class="num">Twardość HB</th>
+              <th>Kluczowe cechy i zastosowania</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Żeliwo białe</strong></td>
+              <td>Cementyt Fe<sub>3</sub>C (brak grafitu)</td>
+              <td>Ledeburyt przemieniony + perlit / Fe<sub>3</sub>C</td>
+              <td class="num">kruche</td>
+              <td class="num">~0</td>
+              <td class="num">~450</td>
+              <td>Odporne na ścieranie, nieskrawalne; kule młyńskie, okładziny, ślimaki, półprodukt na żeliwa ciągliwe</td>
+            </tr>
+            <tr>
+              <td><strong>Żeliwo szare</strong></td>
+              <td>Grafit płatkowy</td>
+              <td>Ferrytyczna</td>
+              <td class="num">100–200</td>
+              <td class="num">0,5 (A<sub>5</sub>)</td>
+              <td class="num">120–150</td>
+              <td>Świetne tłumienie drgań i skrawalność; mało obciążone korpusy, pokrywy, rury</td>
+            </tr>
+            <tr>
+              <td><strong>Żeliwo szare</strong></td>
+              <td>Grafit płatkowy</td>
+              <td>Perlityczna</td>
+              <td class="num">300–400</td>
+              <td class="num">0,2 (A<sub>5</sub>)</td>
+              <td class="num">200–280</td>
+              <td>Żeliwa modyfikowane wysokiej jakości; tuleje cylindrowe, tłoki, łoża obrabiarek</td>
+            </tr>
+            <tr>
+              <td><strong>Żeliwo sferoidalne</strong></td>
+              <td>Grafit kulkowy (Mg / Ce)</td>
+              <td>Ferrytyczna</td>
+              <td class="num">400–500</td>
+              <td class="num">10–15 (A<sub>5</sub>)</td>
+              <td class="num">140–170</td>
+              <td>Wysoka plastyczność, dobra odporność na korozję i obrabialność; zamiennik staliwa</td>
+            </tr>
+            <tr>
+              <td><strong>Żeliwo sferoidalne</strong></td>
+              <td>Grafit kulkowy (Mg / Ce)</td>
+              <td>Perlityczna / ulepszona</td>
+              <td class="num">600–900</td>
+              <td class="num">2–5 (A<sub>5</sub>)</td>
+              <td class="num">230–300</td>
+              <td>Bardzo wysokie obciążenia dynamiczne i ścieranie; wały korbowe, koła zębate (konkurencyjne dla odkuwek)</td>
+            </tr>
+            <tr>
+              <td><strong>Żeliwo ciągliwe czarne</strong></td>
+              <td>Węgiel żarzenia (postrzępiony)</td>
+              <td>Ferrytyczna</td>
+              <td class="num">300–350</td>
+              <td class="num">6–10 (A<sub>3</sub>)</td>
+              <td class="num">maks. 150</td>
+              <td>Skomplikowane odlewy cienkościenne o dobrej obrabialności; kartery, skrzynki biegów</td>
+            </tr>
+            <tr>
+              <td><strong>Żeliwo ciągliwe perlityczne</strong></td>
+              <td>Węgiel żarzenia (postrzępiony)</td>
+              <td>Perlityczna</td>
+              <td class="num">450–600</td>
+              <td class="num">1–6 (A<sub>3</sub>)</td>
+              <td class="num">150–260</td>
+              <td>Odlewy obciążone i odporne na ścieranie; koła zębate, wały korbowe, korbowody, łańcuchy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERAKTYWNY WYKRES WYŻARZANIA ŻELIW CIĄGLIWYCH -->
+      <div class="panel">
+        <div class="coord-label">Laboratorium 04 · Wyżarzanie grafityzujące żeliw ciągliwych</div>
+        <h3>Przebieg obróbki cieplnej żeliwa białego prowadzący do węgla żarzenia</h3>
+        <p class="muted" style="margin-bottom: var(--space-md);">
+          Wyjściowy odlew z żeliwa białego podeutektycznego (ledeburyt przemieniony + perlit + cementyt wtórny) poddaje się wielogodzinnemu wyżarzaniu w 950–1000°C. Wybierz wariant procesu oraz kliknij wybrany etap (1–8), aby prześledzić przemiany fazowe.
+        </p>
+
+        <div class="btn-group" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-toggle active" id="btn-mal-black" onclick="setMalleableMode('black')">Ciągliwe czarne (B) — atmosfera obojętna</button>
+          <button type="button" class="btn btn-toggle" id="btn-mal-pearl" onclick="setMalleableMode('pearlitic')">Ciągliwe perlityczne (P) — atmosfera obojętna</button>
+          <button type="button" class="btn btn-toggle" id="btn-mal-white" onclick="setMalleableMode('white')">Ciągliwe białe (W) — atmosfera odwęglająca</button>
+        </div>
+
+        <div class="lab-split">
+          <div class="observation-well">
+            <svg id="svg-anneal" class="svg-diagram" viewBox="0 0 520 270" role="img" aria-label="Wykres wyżarzania żeliwa białego w celu uzyskania żeliwa ciągliwego"></svg>
+          </div>
+
+          <div class="control-stack">
+            <div>
+              <div class="field-label">Etap wyżarzania i chłodzenia (kliknij punkt)</div>
+              <div class="btn-group" id="anneal-step-buttons">
+                <button type="button" class="btn btn-toggle active" id="btn-step-1" onclick="setAnnealStep(1)">1. Stan wyjściowy</button>
+                <button type="button" class="btn btn-toggle" id="btn-step-2" onclick="setAnnealStep(2)">2. Nagrzewanie 950–1000°C</button>
+                <button type="button" class="btn btn-toggle" id="btn-step-3" onclick="setAnnealStep(3)">3. I stadium grafityzacji</button>
+                <button type="button" class="btn btn-toggle" id="btn-step-5" onclick="setAnnealStep(5)">5. Chłodzenie do ~760°C</button>
+                <button type="button" class="btn btn-toggle" id="btn-step-6" onclick="setAnnealStep(6)">6. II stadium (czarne ~679°C)</button>
+                <button type="button" class="btn btn-toggle" id="btn-step-8" onclick="setAnnealStep(8)">8. Wariant perlityczny / odwęglony</button>
+              </div>
+            </div>
+
+            <div class="panel-low" id="anneal-step-detail">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ 5 -->
+    <section id="rozdzial-5" class="chapter">
+      <div>
+        <span class="coord-label">Rozdział 05 · Normy i identyfikacja gatunków</span>
+        <h2>Zasady znakowania (Zl, Zs, B/P/W) oraz Interaktywny Klasyfikator</h2>
+        <p>
+          W dokumentacji technicznej i rysunkach konstrukcyjnych nie zapisuje się pełnych nazw opisowych stopów, lecz ich znormalizowane symbole:
+        </p>
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <div class="panel-low">
+            <span class="badge badge-brass">PN-86/H-83101</span>
+            <h3 style="margin-top: var(--space-sm);">Żeliwo szare (<span class="mono">Zl</span>)</h3>
+            <p class="muted">
+              Po symbolu <strong class="mono">Zl</strong> podaje się minimalną wytrzymałość na rozciąganie R<sub>m</sub> w MPa co 50 MPa (od 100 do 350), np. <strong class="mono">Zl200</strong>. Symbol <strong class="mono">ZlX</strong> oznacza żeliwo handlowe bez gwarantowanej wytrzymałości; <strong class="mono">Zl300</strong> i <strong class="mono">Zl350</strong> to żeliwa modyfikowane wysokojakościowe.
+            </p>
+          </div>
+          <div class="panel-low">
+            <span class="badge badge-mint">PN-86/H-83123</span>
+            <h3 style="margin-top: var(--space-sm);">Żeliwo sferoidalne (<span class="mono">Zs</span>)</h3>
+            <p class="muted">
+              Po symbolu <strong class="mono">Zs</strong> występują trzy cyfry określające minimalne R<sub>m</sub> w MPa oraz dwie cyfry oznaczające minimalne wydłużenie A<sub>5</sub> w procentach, np. <strong class="mono">Zs40015</strong> (R<sub>m min</sub> = 400 MPa, A<sub>5 min</sub> = 15%).
+            </p>
+          </div>
+          <div class="panel-low">
+            <span class="badge">PN-92/H-83221</span>
+            <h3 style="margin-top: var(--space-sm);">Żeliwo ciągliwe (<span class="mono">B</span>, <span class="mono">P</span>, <span class="mono">W</span>)</h3>
+            <p class="muted">
+              Litera określa rodzaj: <strong class="mono">B</strong> (czarne), <strong class="mono">P</strong> (perlityczne), <strong class="mono">W</strong> (białe). Kolejna liczba oznacza <strong>R<sub>m min</sub> w MPa podzielone przez 10</strong>, a po myślniku podaje się A<sub>3 min</sub> w %, np. <strong class="mono">B 30-06</strong> (30 × 10 = 300 MPa, 6%).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNY KLASYFIKATOR -->
+      <div class="panel">
+        <div class="coord-label">Narzędzie Inżynierskie · Dekoder i Klasyfikator Żeliw</div>
+        <h3>Rozszyfruj oznaczenie normowe lub dobierz gatunek do wymagań</h3>
+
+        <div class="lab-split">
+          <!-- LEWA STRONA: DEKODER -->
+          <div class="control-stack">
+            <div class="panel-low">
+              <div class="coord-label" style="margin-bottom: var(--space-sm);">Tryb A · Dekoder symbolu normowego</div>
+              <form onsubmit="handleDecodeSubmit(event)">
+                <label class="field-label" for="grade-input">Wpisz symbol żeliwa (np. Zl250, Zs40015, B 30-06, P 55-04, W 40-05)</label>
+                <div class="control-row-inline">
+                  <input type="text" id="grade-input" value="Zs50007" autocomplete="off" spellcheck="false">
+                  <button type="submit" class="btn btn-primary">Rozszyfruj</button>
+                </div>
+              </form>
+              <div id="decode-error" class="form-feedback" aria-live="polite"></div>
+
+              <div class="field-label" style="margin-top: var(--space-sm);">Przykłady normowe</div>
+              <div class="btn-group">
+                <button type="button" class="btn" onclick="quickDecode('ZlX')">ZlX</button>
+                <button type="button" class="btn" onclick="quickDecode('Zl200')">Zl200</button>
+                <button type="button" class="btn" onclick="quickDecode('Zl350')">Zl350</button>
+                <button type="button" class="btn" onclick="quickDecode('Zs35022')">Zs35022</button>
+                <button type="button" class="btn" onclick="quickDecode('Zs50007')">Zs50007</button>
+                <button type="button" class="btn" onclick="quickDecode('Zs70002')">Zs70002</button>
+                <button type="button" class="btn" onclick="quickDecode('B 30-06')">B 30-06</button>
+                <button type="button" class="btn" onclick="quickDecode('P 65-02')">P 65-02</button>
+                <button type="button" class="btn" onclick="quickDecode('W 40-05')">W 40-05</button>
+              </div>
+            </div>
+
+            <div class="observation-well" id="decode-output">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- PRAWA STRONA: DOBÓR WG WYMAGAŃ -->
+          <div class="control-stack">
+            <div class="panel-low">
+              <div class="coord-label" style="margin-bottom: var(--space-sm);">Tryb B · Klasyfikator doboru gatunku</div>
+              <div class="sliders-3" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md);">
+                <div>
+                  <label class="field-label" for="req-rm-slider">
+                    <span>Min. wytrzymałość R<sub>m</sub></span>
+                    <span class="field-value" id="req-rm-val">300 MPa</span>
+                  </label>
+                  <input type="range" id="req-rm-slider" min="100" max="900" step="50" value="300" oninput="updateClassifierFilter()">
+                </div>
+                <div>
+                  <label class="field-label" for="req-el-slider">
+                    <span>Min. wydłużenie A</span>
+                    <span class="field-value" id="req-el-val">2%</span>
+                  </label>
+                  <input type="range" id="req-el-slider" min="0" max="22" step="1" value="2" oninput="updateClassifierFilter()">
+                </div>
+              </div>
+
+              <div style="margin-top: var(--space-sm);">
+                <label class="field-label" for="req-priority">Priorytet użytkowy lub technologiczny</label>
+                <select id="req-priority" onchange="updateClassifierFilter()">
+                  <option value="all">Dowolne zastosowanie (wszystkie grupy)</option>
+                  <option value="damping">Maksymalne tłumienie drgań i dobra skrawalność (łoża, tuleje)</option>
+                  <option value="ductile">Odkształcalność plastyczna i odporność dynamiczna</option>
+                  <option value="wear">Wysoka wytrzymałość i odporność na zużycie ścierne</option>
+                  <option value="thin">Złożone odlewy cienkościenne (do 20–25 mm)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="observation-well">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="coord-label">Pasujące gatunki normowe</span>
+                <span class="badge badge-mint" id="filter-count-badge">0 dopasowań</span>
+              </div>
+              <div id="filter-results" class="grade-result-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZESTAWIENIE NORMOWE -->
+      <details class="panel-disclosure">
+        <summary>Rozwiń pełną tablicę referencyjną gatunków z norm PN-86/H-83101, PN-86/H-83123 i PN-92/H-83221</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Rodzaj żeliwa</th>
+                <th class="num">R<sub>m min</sub> [MPa]</th>
+                <th class="num">A<sub>min</sub> [%]</th>
+                <th class="num">Twardość HB</th>
+                <th>Struktura osnowy</th>
+                <th>Typowe zastosowania</th>
+              </tr>
+            </thead>
+            <tbody id="ref-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer-note">
+      Opracowanie dydaktyczne z zakresu metaloznawstwa stopów żelaza z węglem: klasyfikacja żeliw (PN-80/H-01552), mechanizm grafityzacji, wykresy Greinera–Klingensteina i Maurera, wyżarzanie żeliw ciągliwych oraz normy znakowania PN-86/H-83101, PN-86/H-83123 i PN-92/H-83221.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DANE BAZOWE (wyłącznie z materiału źródłowego)
+    // =========================================================================
+    const MICRO_DATA = {
+      white: {
+        name: `Żeliwo białe`,
+        badge: `Cementyt Fe₃C`,
+        matrixLabels: {
+          ferrite: `Podeutektyczne (2,14–4,3% C)`,
+          mixed: `Eutektyczne (4,3% C)`,
+          pearlite: `Nadeutektyczne (>4,3% C)`
+        },
+        specs: {
+          ferrite: {
+            title: `Żeliwo białe podeutektyczne (2,14–4,3% C)`,
+            rm: `Kruche (niskie Rₘ)`,
+            el: `~0%`,
+            hb: `380–450 HB`,
+            tech: `Nieskrawalne`,
+            desc: `Strukturę tworzą ciemne pola perlitu, jasne wydzielenia cementytu wtórnego oraz ledeburyt przemieniony (mieszanina perlitu i cementytu powstała w 727°C). Odporne na ścieranie, niemożliwe do przeróbki plastycznej.`
+          },
+          mixed: {
+            title: `Żeliwo białe eutektyczne (4,3% C)`,
+            rm: `Kruche`,
+            el: `~0%`,
+            hb: `ok. 450 HB`,
+            tech: `Nieskrawalne`,
+            desc: `100% ledeburytu przemienionego. Cały stop krzepnie w temperaturze eutektycznej 1147°C jako ledeburyt, który w 727°C przemienia się w ledeburyt przemieniony. Bardzo wysoka twardość i kruchość.`
+          },
+          pearlite: {
+            title: `Żeliwo białe nadeutektyczne (>4,3% C)`,
+            rm: `Skrajnie kruche`,
+            el: `~0%`,
+            hb: `>450 HB`,
+            tech: `Nieskrawalne`,
+            desc: `Na tle ledeburytu przemienionego występują duże, iglaste kryształy cementytu pierwotnego. Najwyższa twardość i odporność na zużycie ścierne (walce drogowe, kule młyńskie, okładziny).`
+          }
+        }
+      },
+      gray: {
+        name: `Żeliwo szare`,
+        badge: `Grafit płatkowy`,
+        matrixLabels: {
+          ferrite: `Osnowa ferrytyczna`,
+          mixed: `Osnowa ferrytyczno-perlityczna`,
+          pearlite: `Osnowa perlityczna`
+        },
+        specs: {
+          ferrite: {
+            title: `Żeliwo szare o osnowie ferrytycznej`,
+            rm: `100–200 MPa`,
+            el: `0,5%`,
+            hb: `120–150 HB`,
+            tech: `Świetna skrawalność`,
+            desc: `Cały węgiel znajduje się w płatkach grafitu, a osnowa jest miękkim, niemal czystym ferrytem. Ostre końce płatków grafitu działają jak wewnętrzne karby, inicjując pęknięcia przy małym naprężeniu.`
+          },
+          mixed: {
+            title: `Żeliwo szare o osnowie ferrytyczno-perlitycznej`,
+            rm: `200–300 MPa`,
+            el: `0,2–0,4%`,
+            hb: `150–220 HB`,
+            tech: `Znakomite tłumienie`,
+            desc: `Osnowa składa się z jasnych ziaren ferrytu oraz płytek perlitu (0,76% C). Łączy bardzo dobre właściwości odlewnicze i tłumienie drgań z umiarkowaną wytrzymałością (gatunki Zl150–Zl250).`
+          },
+          pearlite: {
+            title: `Żeliwo szare o osnowie perlitycznej`,
+            rm: `300–400 MPa`,
+            el: `0,2%`,
+            hb: `200–280 HB`,
+            tech: `Odporne na ścieranie`,
+            desc: `Najwytrzymalsza odmiana żeliwa szarego (modyfikowane gatunki Zl300 i Zl350). Rozdrobnione płatki grafitu w osnowie perlitycznej zapewniają odporność na zużycie ścierne, samosmarność i tłumienie drgań.`
+          }
+        }
+      },
+      ductile: {
+        name: `Żeliwo sferoidalne`,
+        badge: `Grafit kulkowy (Mg / Ce)`,
+        matrixLabels: {
+          ferrite: `Osnowa ferrytyczna`,
+          mixed: `Osnowa ferrytyczno-perlityczna`,
+          pearlite: `Osnowa perlityczna`
+        },
+        specs: {
+          ferrite: {
+            title: `Żeliwo sferoidalne o osnowie ferrytycznej`,
+            rm: `400–500 MPa`,
+            el: `10–15%`,
+            hb: `140–170 HB`,
+            tech: `Plastyczne, obrabialne`,
+            desc: `Kulisty kształt grafitu uzyskany modyfikacją magnezem (Fe-Si-Mg) lub cerem drastycznie obniża koncentrację naprężeń. Osnowa ferrytyczna zapewnia wysokie wydłużenie (do 15–22% w gatunku Zs35022).`
+          },
+          mixed: {
+            title: `Żeliwo sferoidalne ferrytyczno-perlityczne`,
+            rm: `500–650 MPa`,
+            el: `3–7%`,
+            hb: `153–280 HB`,
+            tech: `Konkurent staliwa`,
+            desc: `Mieszana osnowa ferrytu i perlitu pozwala precyzyjnie równoważyć wytrzymałość z odkształcalnością (np. Zs50007, Zs60003). Niższa temperatura topnienia i mniejszy skurcz niż w staliwie.`
+          },
+          pearlite: {
+            title: `Żeliwo sferoidalne o osnowie perlitycznej`,
+            rm: `600–900 MPa`,
+            el: `2–5%`,
+            hb: `230–300 HB`,
+            tech: `Wysoka wytrzymałość`,
+            desc: `Kulki grafitu w twardej osnowie perlitycznej (lub ulepszonej cieplnie). Wytrzymałość dorównuje stalom i odkuwkom (wały korbowe, koła zębate, części silnie obciążone).`
+          }
+        }
+      },
+      malleable: {
+        name: `Żeliwo ciągliwe`,
+        badge: `Węgiel żarzenia (postrzępiony)`,
+        matrixLabels: {
+          ferrite: `Osnowa ferrytyczna (czarne B)`,
+          mixed: `Strefowa (białe W)`,
+          pearlite: `Osnowa perlityczna (perlityczne P)`
+        },
+        specs: {
+          ferrite: {
+            title: `Żeliwo ciągliwe czarne (osnowa ferrytyczna)`,
+            rm: `300–350 MPa`,
+            el: `6–10% (A₃)`,
+            hb: `maks. 150 HB`,
+            tech: `Dobra skrawalność`,
+            desc: `Zwarte, postrzępione skupiska węgla żarzenia w miękkim ferrycie (np. B 30-06). Umożliwia wytwarzanie cienkościennych, skomplikowanych odlewów o dobrej plastyczności.`
+          },
+          mixed: {
+            title: `Żeliwo ciągliwe białe (wyżarzanie odwęglające)`,
+            rm: `350–450 MPa`,
+            el: `4–12% (A₃)`,
+            hb: `140–210 HB`,
+            tech: `Odlewy ≤ 20–25 mm`,
+            desc: `Struktura zmienna na przekroju: przy powierzchni warstwa odwęglonego ferrytu (do ok. 6 mm), głębiej ferryt z węglem żarzenia, w rdzeniu perlit z węglem żarzenia.`
+          },
+          pearlite: {
+            title: `Żeliwo ciągliwe perlityczne (P)`,
+            rm: `450–600 MPa`,
+            el: `1–6% (A₃)`,
+            hb: `150–260 HB`,
+            tech: `Odporne na ścieranie`,
+            desc: `Postrzępiony węgiel żarzenia w osnowie perlitycznej (np. P 55-04, P 70-02). Stosowane na koła zębate, wały korbowe, korbowody i łańcuchy transporterów.`
+          }
+        }
+      }
+    };
+
+    const ANNEAL_STEPS = {
+      1: {
+        title: `Punkt 1 · Materiał wyjściowy (żeliwo białe podeutektyczne)`,
+        desc: `Odlew wykonany z żeliwa białego podeutektycznego o strukturze złożonej z ledeburytu przemienionego, perlitu oraz cementytu wtórnego. Stan wyjściowy przed obróbką cieplną jest twardy i kruchy.`
+      },
+      2: {
+        title: `Punkt 2 · Nagrzanie powyżej A₁ (950–1000°C)`,
+        desc: `Po przekroczeniu temperatury przemiany A₁ perlit przechodzi w austenit, ledeburyt przemieniony odtwarza ledeburyt, a w wyższej temperaturze część cementytu rozpuszcza się w austenicie.`
+      },
+      3: {
+        title: `Punkt 3 · I stadium grafityzacji (wytrzymanie 10–15 h w 950–1000°C)`,
+        desc: `Cementyt (zarówno wtórny, jak i zawarty w ledeburycie) ulega rozkładowi na austenit oraz zwarte skupiska grafitu zwane węglem żarzenia. Po dostatecznie długim czasie stop zawiera wyłącznie austenit i węgiel żarzenia.`
+      },
+      5: {
+        title: `Punkt 5 · Chłodzenie do ok. 760°C (nieco powyżej A₁)`,
+        desc: `Stop chłodzi się do temperatury nieco powyżej linii A₁ (ok. 760°C), co powoduje wydzielanie i grafityzację cementytu wtórnego z austenitu w miarę spadku rozpuszczalności węgla.`
+      },
+      6: {
+        title: `Punkt 6 · II stadium grafityzacji (powolne chłodzenie do ~679°C — wariant czarny B)`,
+        desc: `W wariancie żeliwa ciągliwego czarnego bardzo powolne chłodzenie przez zakres przemiany eutektoidalnej (ok. 15 h do ~679°C) pozwala na całkowity rozkład cementytu z perlitu na ferryt i węgiel żarzenia. Końcowa struktura to ferryt + węgiel żarzenia.`
+      },
+      8: {
+        title: `Punkt 8 · Chłodzenie przyspieszone (perlityczne P) lub atmosfera odwęglająca (białe W)`,
+        desc: `W wariancie perlitycznym (P) czas przejścia przez zakres przemiany jest zbyt krótki na grafityzację cementytu perlitycznego — powstaje perlit i węgiel żarzenia. W wariancie białym (W) atmosfera odwęglająca usuwa węgiel z warstwy powierzchniowej (czysty ferryt do ok. 6 mm), zostawiając perlit z węglem żarzenia w rdzeniu.`
+      }
+    };
+
+    const GRADES_DB = [
+      { symbol: `ZlX`, group: `szare`, norm: `PN-86/H-83101`, rm: 0, el: 0, hb: `niegwarant.`, matrix: `zmienna (zależna od ścianki)`, priority: [`damping`], apps: `Żeliwo handlowe: kraty ogrodzeniowe, rury kanalizacyjne, odważniki, zasuwy, pokrywy kanałowe, płyty kuchenne` },
+      { symbol: `Zl100`, group: `szare`, norm: `PN-86/H-83101`, rm: 100, el: 0.5, hb: `120–150`, matrix: `ferrytyczna`, priority: [`damping`], apps: `Części mało odpowiedzialne o grubości ścianek poniżej 15 mm, armatura, elementy maszyn rolniczych` },
+      { symbol: `Zl150`, group: `szare`, norm: `PN-86/H-83101`, rm: 150, el: 0.4, hb: `140–180`, matrix: `ferrytyczno-perlityczna`, priority: [`damping`], apps: `Odlewy o grubości ścianek poniżej 15 mm, armatura, elementy maszyn rolniczych i kolejnictwa` },
+      { symbol: `Zl200`, group: `szare`, norm: `PN-86/H-83101`, rm: 200, el: 0.3, hb: `160–210`, matrix: `ferrytyczno-perlityczna`, priority: [`damping`], apps: `Odpowiedzialne odlewy o grubości ścianek 10–20 mm, mniej odpowiedzialne przy większych grubościach` },
+      { symbol: `Zl250`, group: `szare`, norm: `PN-86/H-83101`, rm: 250, el: 0.2, hb: `180–240`, matrix: `perlityczno-ferrytyczna`, priority: [`damping`, `wear`], apps: `Odpowiedzialne odlewy maszynowe o grubości ścianek 20–40 mm, łoża obrabiarek` },
+      { symbol: `Zl300`, group: `szare`, norm: `PN-86/H-83101`, rm: 300, el: 0.2, hb: `200–260`, matrix: `perlityczna (modyfikowana)`, priority: [`damping`, `wear`], apps: `Obciążone odlewy o grubości ścianek 20–100 mm, tuleje cylindrowe, małe wały korbowe` },
+      { symbol: `Zl350`, group: `szare`, norm: `PN-86/H-83101`, rm: 350, el: 0.2, hb: `220–280`, matrix: `perlityczna (modyfikowana)`, priority: [`damping`, `wear`], apps: `Poważnie obciążone odlewy o grubości ścianek ≥ 20 mm, duże grubościenne tuleje, tłoki, duże wały korbowe` },
+
+      { symbol: `Zs35022`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 350, el: 22, hb: `140–170`, matrix: `ferrytyczna`, priority: [`ductile`], apps: `Elementy wymagające maksymalnej udarności i plastyczności, zamiennik staliwa niskowęglowego` },
+      { symbol: `Zs40015`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 400, el: 15, hb: `140–202`, matrix: `ferrytyczna`, priority: [`ductile`], apps: `Korpusy pomp i zaworów, elementy układów kierowniczych, obciążone odlewy odporne na uderzenia` },
+      { symbol: `Zs45010`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 450, el: 10, hb: `140–225`, matrix: `ferrytyczna`, priority: [`ductile`], apps: `Części maszyn rolniczych, elementy konstrukcyjne i armatura wysokociśnieniowa` },
+      { symbol: `Zs50007`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 500, el: 7, hb: `153–245`, matrix: `ferrytyczno-perlityczna`, priority: [`ductile`, `wear`], apps: `Korpusy przekładni, wsporniki, piasty, odlewy pracujące przy obciążeniach zmiennych` },
+      { symbol: `Zs60003`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 600, el: 3, hb: `192–277`, matrix: `perlityczno-ferrytyczna`, priority: [`wear`], apps: `Koła zębate, wałki rozrządu, obciążone elementy maszyn i pojazdów` },
+      { symbol: `Zs65003`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 650, el: 3, hb: `180–280`, matrix: `perlityczno-ferrytyczna`, priority: [`wear`], apps: `Silnie obciążone koła zębate, dźwignie, korpusy o podwyższonej odporności na zużycie` },
+      { symbol: `Zs70002`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 700, el: 2, hb: `228–302`, matrix: `perlityczna`, priority: [`wear`], apps: `Wały korbowe, koła zębate, walce i elementy silnie obciążone na ścieranie` },
+      { symbol: `Zs80002`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 800, el: 2, hb: `228–302`, matrix: `perlityczna lub struktury odpuszczenia`, priority: [`wear`], apps: `Odlewy wysokowytrzymałe zastępujące odkuwki stalowe, silnie obciążone koła zębate` },
+      { symbol: `Zs90002`, group: `sferoidalne`, norm: `PN-86/H-83123`, rm: 900, el: 2, hb: `280–360`, matrix: `bainit lub martenzyt po odpuszczeniu`, priority: [`wear`], apps: `Ekstremalnie obciążone części maszyn poddane obróbce cieplnej (hartowanie z odpuszczaniem / izotermiczne)` },
+
+      { symbol: `B 30-06`, group: `ciągliwe czarne`, norm: `PN-92/H-83221`, rm: 300, el: 6, hb: `maks. 150`, matrix: `ferryt z węglem żarzenia`, priority: [`ductile`, `thin`], apps: `Części maszyn do szycia, sprzętu domowego, samochodów i maszyn rolniczych (kartery silnika, skrzynki biegów)` },
+      { symbol: `P 45-06`, group: `ciągliwe perlityczne`, norm: `PN-92/H-83221`, rm: 450, el: 6, hb: `150–210`, matrix: `perlit z węglem żarzenia`, priority: [`ductile`, `wear`, `thin`], apps: `Koła zębate, koła rozrządu, elementy napędów o złożonym kształcie` },
+      { symbol: `P 55-04`, group: `ciągliwe perlityczne`, norm: `PN-92/H-83221`, rm: 550, el: 4, hb: `170–230`, matrix: `perlit z węglem żarzenia`, priority: [`wear`, `thin`], apps: `Łańcuchy transporterów, korbowody, wały korbowe, przeguby` },
+      { symbol: `P 65-02`, group: `ciągliwe perlityczne`, norm: `PN-92/H-83221`, rm: 650, el: 2, hb: `200–250`, matrix: `perlit z węglem żarzenia`, priority: [`wear`], apps: `Tłoki i pierścienie tłokowe, korbowody, przewody Cardana` },
+      { symbol: `P 70-02`, group: `ciągliwe perlityczne`, norm: `PN-92/H-83221`, rm: 700, el: 2, hb: `210–260`, matrix: `perlit z węglem żarzenia`, priority: [`wear`], apps: `Najwyżej obciążone odlewy z żeliwa ciągliwego o wysokiej odporności na ścieranie` },
+      { symbol: `W 35-04`, group: `ciągliwe białe`, norm: `PN-92/H-83221`, rm: 350, el: 4, hb: `140–190`, matrix: `brzeg: ferryt; głębiej: ferryt + węgiel żarzenia → perlit`, priority: [`thin`], apps: `Odlewy cienkościenne ≤ 20–25 mm: łączniki do rur, części zamków, klucze` },
+      { symbol: `W 38-12`, group: `ciągliwe białe`, norm: `PN-92/H-83221`, rm: 380, el: 12, hb: `140–190`, matrix: `brzeg: ferryt; głębiej: ferryt + węgiel żarzenia`, priority: [`ductile`, `thin`], apps: `Cienkościenne piasty kół, pedały, części przewodów hamulcowych, armatura kolejowa` },
+      { symbol: `W 40-05`, group: `ciągliwe białe`, norm: `PN-92/H-83221`, rm: 400, el: 5, hb: `150–200`, matrix: `brzeg: ferryt; rdzeń: perlit + węgiel żarzenia`, priority: [`thin`], apps: `Armatura taboru kolejowego (główki łącznikowe, korpusy zaworów), łączniki rur` },
+      { symbol: `W 45-07`, group: `ciągliwe białe`, norm: `PN-92/H-83221`, rm: 450, el: 7, hb: `160–210`, matrix: `brzeg: ferryt; rdzeń: perlit + węgiel żarzenia`, priority: [`ductile`, `thin`], apps: `Wytrzymałe odlewy cienkościenne nie przekraczające 20–25 mm grubości` }
+    ];
+
+    // =========================================================================
+    // STAN APLIKACJI
+    // =========================================================================
+    const state = {
+      microForm: 'gray',
+      microMatrix: 'pearlite',
+      microView: 'micro',
+      moldType: 'sand',
+      diagC: 3.20,
+      diagSi: 1.80,
+      diagWall: 25,
+      malMode: 'black',
+      annealStep: 1
+    };
+
+    // =========================================================================
+    // POMOCNICZE FUNKCJE KOLORÓW I SVG
+    // =========================================================================
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+      }
+      return el;
+    }
+
+    function clearEl(el) {
+      if (!el) return;
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function fmtNum(val, dec) {
+      return Number(val).toFixed(dec).replace('.', ',');
+    }
+
+    // =========================================================================
+    // SEKCJA 1: ATLAS MIKROSTRUKTUR
+    // =========================================================================
+    function setMicroForm(form) {
+      state.microForm = form;
+      ['white', 'gray', 'ductile', 'malleable'].forEach((f) => {
+        const b = document.getElementById(`btn-form-${f}`);
+        if (b) b.classList.toggle('active', f === form);
+      });
+      const data = MICRO_DATA[form];
+      const lblF = document.getElementById('btn-mat-ferrite');
+      const lblM = document.getElementById('btn-mat-mixed');
+      const lblP = document.getElementById('btn-mat-pearlite');
+      if (lblF) lblF.textContent = data.matrixLabels.ferrite;
+      if (lblM) lblM.textContent = data.matrixLabels.mixed;
+      if (lblP) lblP.textContent = data.matrixLabels.pearlite;
+      renderMicroView();
+    }
+
+    function setMicroMatrix(mat) {
+      state.microMatrix = mat;
+      ['ferrite', 'mixed', 'pearlite'].forEach((m) => {
+        const b = document.getElementById(`btn-mat-${m}`);
+        if (b) b.classList.toggle('active', m === mat);
+      });
+      renderMicroView();
+    }
+
+    function setMicroView(view) {
+      state.microView = view;
+      ['micro', 'stress'].forEach((v) => {
+        const b = document.getElementById(`btn-view-${v}`);
+        if (b) b.classList.toggle('active', v === view);
+      });
+      renderMicroView();
+    }
+
+    function renderMicroView() {
+      const formData = MICRO_DATA[state.microForm];
+      const spec = formData.specs[state.microMatrix];
+
+      const titleEl = document.getElementById('micro-well-title');
+      const badgeEl = document.getElementById('micro-well-badge');
+      const rmEl = document.getElementById('micro-rm');
+      const elEl = document.getElementById('micro-el');
+      const hbEl = document.getElementById('micro-hb');
+      const techEl = document.getElementById('micro-tech');
+      const interpEl = document.getElementById('micro-interpretation');
+      const svg = document.getElementById('micro-svg');
+
+      if (titleEl) titleEl.textContent = spec.title;
+      if (badgeEl) badgeEl.textContent = formData.badge;
+      if (rmEl) rmEl.textContent = spec.rm;
+      if (elEl) elEl.textContent = spec.el;
+      if (hbEl) hbEl.textContent = spec.hb;
+      if (techEl) techEl.textContent = spec.tech;
+      if (interpEl) interpEl.innerHTML = `<strong>Interpretacja metaloznawcza:</strong> ${spec.desc}`;
+      if (!svg) return;
+
+      clearEl(svg);
+
+      // Tło zgładu
+      svg.appendChild(createSvgEl('rect', {
+        x: 0, y: 0, width: 440, height: 250,
+        fill: 'var(--background)'
+      }));
+
+      if (state.microView === 'stress') {
+        drawStressSvg(svg, state.microForm);
+        return;
+      }
+
+      // Rysowanie osnowy
+      drawMatrixBackground(svg, state.microForm, state.microMatrix);
+
+      // Rysowanie wydzieleń węgla / grafitu
+      if (state.microForm === 'gray') {
+        const flakes = [
+          'M 48,55 Q 88,36 128,70 Q 94,58 48,55 Z',
+          'M 155,35 Q 190,72 225,48 Q 192,85 155,35 Z',
+          'M 275,65 Q 325,38 380,62 Q 328,55 275,65 Z',
+          'M 65,130 Q 112,112 152,155 Q 108,136 65,130 Z',
+          'M 185,120 Q 245,98 282,148 Q 234,124 185,120 Z',
+          'M 305,130 Q 348,162 402,126 Q 350,174 305,130 Z',
+          'M 42,205 Q 92,178 136,216 Q 90,196 42,205 Z',
+          'M 188,200 Q 242,172 292,218 Q 240,195 188,200 Z',
+          'M 328,195 Q 368,215 408,192 Q 368,228 328,195 Z'
+        ];
+        flakes.forEach((d) => {
+          svg.appendChild(createSvgEl('path', {
+            d,
+            fill: 'var(--micro-graphite)',
+            stroke: 'var(--micro-graphite-rim)',
+            'stroke-width': 0.8
+          }));
+        });
+      } else if (state.microForm === 'ductile') {
+        const nodules = [
+          [75, 58, 17], [182, 48, 15], [295, 62, 18], [385, 52, 14],
+          [115, 138, 19], [235, 128, 16], [352, 142, 18],
+          [68, 206, 15], [190, 204, 17], [310, 208, 16], [398, 202, 14]
+        ];
+        nodules.forEach(([cx, cy, r]) => {
+          if (state.microMatrix === 'mixed') {
+            svg.appendChild(createSvgEl('circle', {
+              cx, cy, r: r + 9,
+              fill: 'var(--micro-ferrite)',
+              stroke: 'var(--micro-ferrite-grain)',
+              'stroke-width': 0.9
+            }));
+          }
+          svg.appendChild(createSvgEl('circle', {
+            cx, cy, r,
+            fill: 'var(--micro-graphite)',
+            stroke: 'var(--micro-graphite-rim)',
+            'stroke-width': 1.2
+          }));
+        });
+      } else if (state.microForm === 'malleable') {
+        const clusters = [
+          [85, 62], [220, 58], [355, 68],
+          [135, 145], [285, 140], [392, 152],
+          [80, 205], [225, 208], [350, 205]
+        ];
+        clusters.forEach(([cx, cy], idx) => {
+          if (state.microMatrix === 'mixed' && cy < 95) {
+            // Strefa przybrzeżna odwęglona dla W
+            return;
+          }
+          const d = `M ${cx - 14},${cy - 4} L ${cx - 6},${cy - 14} L ${cx + 4},${cy - 8} L ${cx + 15},${cy - 13} L ${cx + 11},${cy - 1} L ${cx + 17},${cy + 9} L ${cx + 5},${cy + 13} L ${cx - 5},${cy + 7} L ${cx - 15},${cy + 12} L ${cx - 10},${cy + 2} Z`;
+          svg.appendChild(createSvgEl('path', {
+            d,
+            fill: 'var(--micro-graphite)',
+            stroke: 'var(--micro-graphite-rim)',
+            'stroke-width': 0.9,
+            transform: `rotate(${(idx * 37) % 360} ${cx} ${cy})`
+          }));
+        });
+      } else if (state.microForm === 'white') {
+        drawWhiteIronFeatures(svg, state.microMatrix);
+      }
+
+      // Podpis na dole okularu
+      const legendBg = createSvgEl('rect', {
+        x: 10, y: 218, width: 420, height: 24, rx: 3,
+        fill: 'var(--surface-container)',
+        stroke: 'var(--outline-variant)',
+        'stroke-width': 1
+      });
+      svg.appendChild(legendBg);
+      const legendTxt = createSvgEl('text', {
+        x: 20, y: 234,
+        fill: 'var(--on-surface-variant)',
+        'font-family': 'var(--font-label)',
+        'font-size': 11
+      });
+      legendTxt.textContent = state.microForm === 'white'
+        ? `Jasnosrebrzysty: cementyt Fe₃C · Ciemne pola: perlit · Kropkowane: ledeburyt przemieniony`
+        : `Ciemne wydzielenia: grafit · Jasne pola: ferryt · Prążkowane ziarna: perlit (0,76% C)`;
+      svg.appendChild(legendTxt);
+    }
+
+    function drawMatrixBackground(svg, form, matrix) {
+      if (form === 'white') {
+        svg.appendChild(createSvgEl('rect', {
+          x: 0, y: 0, width: 440, height: 250,
+          fill: 'var(--micro-ledeburite)'
+        }));
+        return;
+      }
+
+      // Siatka ziaren Wielokątów
+      const polys = [
+        { p: '0,0 110,0 95,75 0,82', type: 'f' },
+        { p: '110,0 230,0 210,85 95,75', type: 'p' },
+        { p: '230,0 340,0 325,80 210,85', type: 'f' },
+        { p: '340,0 440,0 440,78 325,80', type: 'p' },
+        { p: '0,82 95,75 130,160 0,168', type: 'p' },
+        { p: '95,75 210,85 245,162 130,160', type: 'f' },
+        { p: '210,85 325,80 338,165 245,162', type: 'p' },
+        { p: '325,80 440,78 440,168 338,165', type: 'f' },
+        { p: '0,168 130,160 118,250 0,250', type: 'f' },
+        { p: '130,160 245,162 252,250 118,250', type: 'p' },
+        { p: '245,162 338,165 352,250 252,250', type: 'f' },
+        { p: '338,165 440,168 440,250 352,250', type: 'p' }
+      ];
+
+      const defs = createSvgEl('defs');
+      const pat = createSvgEl('pattern', {
+        id: 'pearlite-pat', width: 8, height: 8,
+        patternUnits: 'userSpaceOnUse',
+        patternTransform: 'rotate(32)'
+      });
+      pat.appendChild(createSvgEl('rect', { width: 8, height: 8, fill: 'var(--micro-pearlite)' }));
+      pat.appendChild(createSvgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: 'var(--micro-pearlite-lamella)', 'stroke-width': 2 }));
+      defs.appendChild(pat);
+      svg.appendChild(defs);
+
+      polys.forEach((g, idx) => {
+        let isPearlite = false;
+        if (matrix === 'pearlite') isPearlite = true;
+        else if (matrix === 'ferrite') isPearlite = false;
+        else if (form === 'malleable' && matrix === 'mixed') {
+          // Żeliwo ciągliwe białe: warstwa przypowierzchniowa (góra) ferryt, głębiej mieszana, dół perlit
+          isPearlite = idx >= 8;
+        } else {
+          isPearlite = g.type === 'p';
+        }
+        svg.appendChild(createSvgEl('polygon', {
+          points: g.p,
+          fill: isPearlite ? 'url(#pearlite-pat)' : 'var(--micro-ferrite)',
+          stroke: 'var(--micro-ferrite-grain)',
+          'stroke-width': 1.1
+        }));
+      });
+    }
+
+    function drawWhiteIronFeatures(svg, matrix) {
+      // Kropki perlitu w ledeburycie przemienionym
+      for (let x = 18; x < 430; x += 22) {
+        for (let y = 18; y < 215; y += 20) {
+          svg.appendChild(createSvgEl('circle', {
+            cx: x + ((y * 7) % 9),
+            cy: y + ((x * 3) % 7),
+            r: 3.2,
+            fill: 'var(--background)',
+            stroke: 'var(--micro-cementite)',
+            'stroke-width': 0.5
+          }));
+        }
+      }
+      if (matrix === 'ferrite') {
+        // Podeutektyczne: duże ciemne pola dendrytyczne perlitu + jasny cementyt wtórny
+        const dend = [
+          [95, 70, 34, 20], [225, 62, 38, 22], [355, 84, 30, 18],
+          [145, 160, 40, 24], [305, 165, 36, 22]
+        ];
+        dend.forEach(([cx, cy, rx, ry]) => {
+          svg.appendChild(createSvgEl('ellipse', {
+            cx, cy, rx: rx + 5, ry: ry + 4,
+            fill: 'none', stroke: 'var(--micro-cementite)', 'stroke-width': 3
+          }));
+          svg.appendChild(createSvgEl('ellipse', {
+            cx, cy, rx, ry,
+            fill: 'var(--background)', stroke: 'var(--outline)', 'stroke-width': 1
+          }));
+        });
+      } else if (matrix === 'pearlite') {
+        // Nadeutektyczne: długie jasne igły/listwy cementytu pierwotnego
+        const plates = [
+          [40, 35, 165, 115], [140, 22, 260, 155], [275, 30, 395, 130],
+          [60, 140, 210, 205], [235, 120, 385, 205]
+        ];
+        plates.forEach(([x1, y1, x2, y2]) => {
+          svg.appendChild(createSvgEl('line', {
+            x1, y1, x2, y2,
+            stroke: 'var(--micro-cementite)',
+            'stroke-width': 7,
+            'stroke-linecap': 'round'
+          }));
+        });
+      }
+    }
+
+    function drawStressSvg(svg, form) {
+      // Wizualizacja linii sił rozciągających wokół wydzielenia
+      svg.appendChild(createSvgEl('rect', {
+        x: 0, y: 0, width: 440, height: 250, fill: 'var(--surface-container-low)'
+      }));
+
+      // Strzałki siły rozciągającej F na górze i na dole
+      const arrowTxtTop = createSvgEl('text', {
+        x: 220, y: 22, 'text-anchor': 'middle',
+        fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 12
+      });
+      arrowTxtTop.textContent = '↑   Naprężenia rozciągające σ   ↑';
+      svg.appendChild(arrowTxtTop);
+
+      const arrowTxtBot = createSvgEl('text', {
+        x: 220, y: 238, 'text-anchor': 'middle',
+        fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 12
+      });
+      arrowTxtBot.textContent = '↓   Naprężenia rozciągające σ   ↓';
+      svg.appendChild(arrowTxtBot);
+
+      if (form === 'white') {
+        svg.appendChild(createSvgEl('polygon', {
+          points: '110,125 220,104 330,125 220,146',
+          fill: 'var(--micro-cementite)', stroke: 'var(--error)', 'stroke-width': 2
+        }));
+        const t = createSvgEl('text', {
+          x: 220, y: 176, 'text-anchor': 'middle',
+          fill: 'var(--error)', 'font-family': 'var(--font-label)', 'font-size': 12
+        });
+        t.textContent = 'Sztywna, krucha sieć Fe₃C — brak odkształcenia plastycznego';
+        svg.appendChild(t);
+        return;
+      }
+
+      const isSharp = form === 'gray';
+      const isMedium = form === 'malleable';
+
+      // Linie strumienia naprężeń
+      const offsets = [-140, -105, -75, -48, -24, 24, 48, 75, 105, 140];
+      offsets.forEach((dx) => {
+        const x = 220 + dx;
+        const bend = Math.abs(dx) < 85 ? (dx < 0 ? -36 : 36) : 0;
+        const d = `M ${x},36 C ${x},86 ${x + bend},100 ${x + bend},125 C ${x + bend},150 ${x},164 ${x},214`;
+        svg.appendChild(createSvgEl('path', {
+          d, fill: 'none',
+          stroke: Math.abs(dx) < 55 ? (isSharp ? 'var(--error)' : isMedium ? 'var(--warning)' : 'var(--positive)') : 'var(--tertiary)',
+          'stroke-width': Math.abs(dx) < 55 ? 2.2 : 1.3,
+          'stroke-opacity': 0.85
+        }));
+      });
+
+      if (isSharp) {
+        svg.appendChild(createSvgEl('path', {
+          d: 'M 135,125 Q 220,113 305,125 Q 220,137 135,125 Z',
+          fill: 'var(--micro-graphite)', stroke: 'var(--error)', 'stroke-width': 1.8
+        }));
+        [135, 305].forEach((cx) => {
+          svg.appendChild(createSvgEl('circle', {
+            cx, cy: 125, r: 12,
+            fill: 'none', stroke: 'var(--error)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3'
+          }));
+        });
+        const t = createSvgEl('text', {
+          x: 220, y: 175, 'text-anchor': 'middle',
+          fill: 'var(--error)', 'font-family': 'var(--font-label)', 'font-size': 12
+        });
+        t.textContent = 'Silna koncentracja naprężeń na ostrych krawędziach płatka (inicjacja pęknięć)';
+        svg.appendChild(t);
+      } else if (isMedium) {
+        svg.appendChild(createSvgEl('path', {
+          d: 'M 178,120 L 195,96 L 222,106 L 250,94 L 262,124 L 248,148 L 218,142 L 190,150 Z',
+          fill: 'var(--micro-graphite)', stroke: 'var(--warning)', 'stroke-width': 1.6
+        }));
+        const t = createSvgEl('text', {
+          x: 220, y: 180, 'text-anchor': 'middle',
+          fill: 'var(--warning)', 'font-family': 'var(--font-label)', 'font-size': 12
+        });
+        t.textContent = 'Umiarkowane spiętrzenie naprężeń wokół zwartego węgla żarzenia';
+        svg.appendChild(t);
+      } else {
+        svg.appendChild(createSvgEl('circle', {
+          cx: 220, cy: 125, r: 34,
+          fill: 'var(--micro-graphite)', stroke: 'var(--positive)', 'stroke-width': 2
+        }));
+        const t = createSvgEl('text', {
+          x: 220, y: 184, 'text-anchor': 'middle',
+          fill: 'var(--positive)', 'font-family': 'var(--font-label)', 'font-size': 12
+        });
+        t.textContent = 'Łagodne opływanie kulki grafitu — minimalna koncentracja naprężeń';
+        svg.appendChild(t);
+      }
+    }
+
+    // =========================================================================
+    // SEKCJA 2: SYMULATOR ŚCIANKI ODLEWU
+    // =========================================================================
+    function setMoldType(type) {
+      state.moldType = type;
+      const bSand = document.getElementById('btn-mold-sand');
+      const bChill = document.getElementById('btn-mold-chill');
+      if (bSand) bSand.classList.toggle('active', type === 'sand');
+      if (bChill) bChill.classList.toggle('active', type === 'chill');
+      updateCastingSim();
+    }
+
+    function classifyZone(localCoolingFactor, csi) {
+      // Efektywna grubość lokalna [mm] równoważna wykresowi Greinera-Klingensteina
+      const gEff = localCoolingFactor;
+      const bWhite = 4.9 - 0.036 * gEff + 0.00018 * gEff * gEff;
+      const bMottled = bWhite + 0.5;
+      const bPearl = bMottled + 0.85;
+      const bMixed = bPearl + 0.85;
+
+      if (csi < bWhite) return { key: 'white', label: `Żeliwo białe`, color: 'var(--zone-white)', hb: 450 };
+      if (csi < bMottled) return { key: 'mottled', label: `Żeliwo połowiczne`, color: 'var(--zone-mottled)', hb: 330 };
+      if (csi < bPearl) return { key: 'pearlitic', label: `Szare perlityczne`, color: 'var(--zone-pearlitic)', hb: 240 };
+      if (csi < bMixed) return { key: 'mixed', label: `Szare ferrytyczno-perlityczne`, color: 'var(--zone-ferr-pearl)', hb: 180 };
+      return { key: 'ferritic', label: `Szare ferrytyczne`, color: 'var(--zone-ferritic)', hb: 135 };
+    }
+
+    function updateCastingSim() {
+      const wallEl = document.getElementById('wall-slider');
+      const csiEl = document.getElementById('csi-sim-slider');
+      const wallValEl = document.getElementById('wall-val');
+      const csiValEl = document.getElementById('csi-sim-val');
+      const svg = document.getElementById('casting-svg');
+      const sumEl = document.getElementById('casting-summary');
+      const badgeEl = document.getElementById('casting-core-badge');
+
+      if (!wallEl || !csiEl || !svg) return;
+      const wall = parseFloat(wallEl.value);
+      const csi = parseFloat(csiEl.value);
+
+      if (wallValEl) wallValEl.textContent = `${wall} mm`;
+      if (csiValEl) csiValEl.textContent = `${fmtNum(csi, 1)}%`;
+
+      clearEl(svg);
+
+      const x0 = 55;
+      const wBox = 390;
+      const yTop = 34;
+      const hBox = 128;
+      const slices = 36;
+      const sliceW = wBox / slices;
+      const chillFactor = state.moldType === 'chill' ? 0.36 : 0.72;
+
+      const zoneResults = [];
+      for (let i = 0; i < slices; i++) {
+        const u = (i + 0.5) / slices; // 0 na lewej ściance, 0.5 w rdzeniu, 1 na prawej ściance
+        const distFromEdge = 1 - Math.abs(2 * u - 1); // 0 przy ściance, 1 w rdzeniu
+        const localGEff = wall * (chillFactor + (1.35 - chillFactor) * Math.pow(distFromEdge, 0.85));
+        const res = classifyZone(localGEff, csi);
+        zoneResults.push(res);
+
+        svg.appendChild(createSvgEl('rect', {
+          x: x0 + i * sliceW,
+          y: yTop,
+          width: sliceW + 0.6,
+          height: hBox,
+          fill: res.color
+        }));
+      }
+
+      // Ścianki formy / ochładzalniki
+      const moldFill = state.moldType === 'chill' ? 'var(--tertiary)' : 'var(--outline)';
+      svg.appendChild(createSvgEl('rect', { x: x0 - 18, y: yTop - 6, width: 18, height: hBox + 12, fill: moldFill, rx: 2 }));
+      svg.appendChild(createSvgEl('rect', { x: x0 + wBox, y: yTop - 6, width: 18, height: hBox + 12, fill: moldFill, rx: 2 }));
+
+      // Ramka przekroju
+      svg.appendChild(createSvgEl('rect', {
+        x: x0, y: yTop, width: wBox, height: hBox,
+        fill: 'none', stroke: 'var(--on-surface-variant)', 'stroke-width': 1.2
+      }));
+
+      // Wykres krzywej twardości / szybkości chłodzenia pod przekrojem
+      const py0 = 185;
+      const ph = 52;
+      svg.appendChild(createSvgEl('rect', {
+        x: x0, y: py0, width: wBox, height: ph,
+        fill: 'var(--surface-container-low)', stroke: 'var(--outline-variant)', 'stroke-width': 1
+      }));
+
+      let pts = '';
+      for (let i = 0; i < slices; i++) {
+        const px = x0 + (i + 0.5) * sliceW;
+        const hbNorm = (zoneResults[i].hb - 110) / 360;
+        const py = py0 + ph - 6 - Math.max(0, Math.min(1, hbNorm)) * (ph - 12);
+        pts += `${px.toFixed(1)},${py.toFixed(1)} `;
+      }
+      svg.appendChild(createSvgEl('polyline', {
+        points: pts.trim(),
+        fill: 'none',
+        stroke: 'var(--primary)',
+        'stroke-width': 2.2
+      }));
+
+      // Podpisy
+      const lblTop = createSvgEl('text', {
+        x: 250, y: 20, 'text-anchor': 'middle',
+        fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': 11
+      });
+      lblTop.textContent = state.moldType === 'chill'
+        ? `Ścianka ${wall} mm · Metalowy ochładzalnik po bokach (intensywne odprowadzanie ciepła)`
+        : `Ścianka ${wall} mm · Forma piaskowa (standardowe chłodzenie)`;
+      svg.appendChild(lblTop);
+
+      const surfaceZone = zoneResults[0];
+      const coreZone = zoneResults[Math.floor(slices / 2)];
+
+      const lblEdge = createSvgEl('text', {
+        x: x0 + 8, y: yTop + 20,
+        fill: 'var(--on-surface)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600
+      });
+      lblEdge.textContent = `Brzeg: ${surfaceZone.label}`;
+      svg.appendChild(lblEdge);
+
+      const lblCore = createSvgEl('text', {
+        x: 250, y: yTop + hBox / 2 + 4, 'text-anchor': 'middle',
+        fill: 'var(--on-surface)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600
+      });
+      lblCore.textContent = `Rdzeń: ${coreZone.label}`;
+      svg.appendChild(lblCore);
+
+      const lblPlot = createSvgEl('text', {
+        x: x0 + 6, y: py0 + 14,
+        fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 10
+      });
+      lblPlot.textContent = `Profil twardości: brzeg ~${surfaceZone.hb} HB → rdzeń ~${coreZone.hb} HB`;
+      svg.appendChild(lblPlot);
+
+      if (badgeEl) badgeEl.textContent = `Rdzeń: ${coreZone.label}`;
+
+      if (sumEl) {
+        if (surfaceZone.key === 'white' && coreZone.key !== 'white' && coreZone.key !== 'mottled') {
+          sumEl.innerHTML = `<p><strong>Efekt zabielenia odlewu:</strong> Przy powierzchni szybkie chłodzenie blokuje grafityzację — powstaje twarda warstwa <em>żeliwa białego</em> (~450 HB), natomiast wolno stygnący rdzeń tworzy <em>${coreZone.label.toLowerCase()}</em> tłumiące drgania.</p>`;
+        } else if (surfaceZone.key === coreZone.key) {
+          sumEl.innerHTML = `<p><strong>Jednorodna struktura przekroju:</strong> Na całej grubości ${wall} mm powstaje <em>${coreZone.label.toLowerCase()}</em>. ${csi >= 6.8 ? 'Wysoka zawartość C + Si zapewnia pełną grafityzację nawet przy szybkim chłodzeniu.' : 'Zmniejsz C + Si lub włącz ochładzalnik, aby uzyskać warstwę zabieloną.'}</p>`;
+        } else {
+          sumEl.innerHTML = `<p><strong>Gradient strukturalny:</strong> Warstwa przypowierzchniowa stygnie szybciej (<em>${surfaceZone.label.toLowerCase()}</em>), a rdzeń przebywa dłużej w wysokiej temperaturze, osiągając wyższy stopień grafityzacji (<em>${coreZone.label.toLowerCase()}</em>).</p>`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SEKCJA 3: WYKRES GREINERA-KLINGENSTEINA + MAURERA
+    // =========================================================================
+    function evalGreiner(wall, csi) {
+      // Krzywe graniczne dla g in [5..60], C+Si in [3.4..7.5]
+      const b1 = 4.9 - 0.036 * wall + 0.00018 * wall * wall; // Białe | Połowiczne
+      const b2 = b1 + 0.50;                                  // Połowiczne | Perlityczne
+      const b3 = b2 + 0.85;                                  // Perlityczne | Ferrytyczno-perlityczne
+      const b4 = b3 + 0.85;                                  // Ferrytyczno-perlityczne | Ferrytyczne
+
+      if (csi < b1) return { name: `Żeliwo białe`, badge: `badge-coral` };
+      if (csi < b2) return { name: `Żeliwo połowiczne`, badge: `badge-brass` };
+      if (csi < b3) return { name: `Szare perlityczne`, badge: `badge` };
+      if (csi < b4) return { name: `Szare ferrytyczno-perlityczne`, badge: `badge-mint` };
+      return { name: `Szare ferrytyczne`, badge: `badge-brass` };
+    }
+
+    function evalMaurer(si, c) {
+      // Wykres Maurera dla stałej grubości 50 mm: Si [0..4], C [1.8..4.5]
+      // Nachylone linie w płaszczyźnie (Si, C)
+      const val = c + 1.15 * si;
+      if (val < 3.95) return { name: `Żeliwo białe`, badge: `badge-coral` };
+      if (val < 4.55) return { name: `Żeliwo połowiczne`, badge: `badge-brass` };
+      if (val < 5.55) return { name: `Szare perlityczne`, badge: `badge` };
+      if (val < 6.45) return { name: `Szare ferrytyczno-perlityczne`, badge: `badge-mint` };
+      return { name: `Szare ferrytyczne`, badge: `badge-brass` };
+    }
+
+    function updateDiagramsFromSliders() {
+      const cEl = document.getElementById('gk-c-slider');
+      const siEl = document.getElementById('gk-si-slider');
+      const wEl = document.getElementById('gk-wall-slider');
+      if (!cEl || !siEl || !wEl) return;
+
+      state.diagC = parseFloat(cEl.value);
+      state.diagSi = parseFloat(siEl.value);
+      state.diagWall = parseFloat(wEl.value);
+      renderBothDiagrams();
+    }
+
+    function applyDiagramPreset(c, si, wall) {
+      state.diagC = c;
+      state.diagSi = si;
+      state.diagWall = wall;
+      const cEl = document.getElementById('gk-c-slider');
+      const siEl = document.getElementById('gk-si-slider');
+      const wEl = document.getElementById('gk-wall-slider');
+      if (cEl) cEl.value = c.toFixed(2);
+      if (siEl) siEl.value = si.toFixed(2);
+      if (wEl) wEl.value = wall;
+      renderBothDiagrams();
+    }
+
+    function renderBothDiagrams() {
+      const c = state.diagC;
+      const si = state.diagSi;
+      const wall = state.diagWall;
+      const csi = c + si;
+
+      const cVal = document.getElementById('gk-c-val');
+      const siVal = document.getElementById('gk-si-val');
+      const wVal = document.getElementById('gk-wall-val');
+      const sumEl = document.getElementById('diag-sum-csi');
+
+      if (cVal) cVal.textContent = `${fmtNum(c, 2)}%`;
+      if (siVal) siVal.textContent = `${fmtNum(si, 2)}%`;
+      if (wVal) wVal.textContent = `${wall} mm`;
+      if (sumEl) sumEl.textContent = `${fmtNum(csi, 2)}%`;
+
+      const gkRes = evalGreiner(wall, csi);
+      const mRes = evalMaurer(si, c);
+
+      const gkBadge = document.getElementById('gk-badge');
+      const mBadge = document.getElementById('maurer-badge');
+      const gkOut = document.getElementById('diag-gk-out');
+      const gkSub = document.getElementById('diag-gk-sub');
+      const mOut = document.getElementById('diag-maurer-out');
+
+      if (gkBadge) { gkBadge.textContent = gkRes.name; gkBadge.className = `badge ${gkRes.badge}`; }
+      if (mBadge) { mBadge.textContent = mRes.name; mBadge.className = `badge ${mRes.badge}`; }
+      if (gkOut) gkOut.textContent = gkRes.name;
+      if (gkSub) gkSub.textContent = `Dla ścianki g = ${wall} mm`;
+      if (mOut) mOut.textContent = mRes.name;
+
+      drawGreinerChart(wall, csi);
+      drawMaurerChart(si, c);
+    }
+
+    function drawGreinerChart(wall, csi) {
+      const svg = document.getElementById('svg-gk');
+      if (!svg) return;
+      clearEl(svg);
+
+      const pad = { l: 52, r: 18, t: 22, b: 44 };
+      const W = 460 - pad.l - pad.r;
+      const H = 320 - pad.t - pad.b;
+
+      const xMin = 5, xMax = 60;
+      const yMin = 3.2, yMax = 7.6;
+      const toX = (g) => pad.l + ((g - xMin) / (xMax - xMin)) * W;
+      const toY = (v) => pad.t + H - ((v - yMin) / (yMax - yMin)) * H;
+
+      svg.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 460, height: 320, fill: 'var(--background)' }));
+
+      // Funkcje granic
+      const curveB1 = (g) => 4.9 - 0.036 * g + 0.00018 * g * g;
+      const bands = [
+        { lower: () => yMin, upper: (g) => Math.min(yMax, curveB1(g)), fill: 'var(--zone-white)', label: 'Białe', lx: 11, ly: 3.55 },
+        { lower: (g) => curveB1(g), upper: (g) => curveB1(g) + 0.50, fill: 'var(--zone-mottled)', label: 'Połowiczne', lx: 16, ly: 4.35 },
+        { lower: (g) => curveB1(g) + 0.50, upper: (g) => curveB1(g) + 1.35, fill: 'var(--zone-pearlitic)', label: 'Szare perlityczne', lx: 25, ly: 4.85 },
+        { lower: (g) => curveB1(g) + 1.35, upper: (g) => curveB1(g) + 2.20, fill: 'var(--zone-ferr-pearl)', label: 'Ferryt.-perlit.', lx: 34, ly: 5.35 },
+        { lower: (g) => curveB1(g) + 2.20, upper: () => yMax, fill: 'var(--zone-ferritic)', label: 'Szare ferrytyczne', lx: 38, ly: 6.85 }
+      ];
+
+      const steps = 28;
+      bands.forEach((b) => {
+        let d = '';
+        for (let i = 0; i <= steps; i++) {
+          const g = xMin + (i / steps) * (xMax - xMin);
+          const yVal = Math.max(yMin, Math.min(yMax, b.upper(g)));
+          d += `${i === 0 ? 'M' : 'L'} ${toX(g).toFixed(1)},${toY(yVal).toFixed(1)} `;
+        }
+        for (let i = steps; i >= 0; i--) {
+          const g = xMin + (i / steps) * (xMax - xMin);
+          const yVal = Math.max(yMin, Math.min(yMax, b.lower(g)));
+          d += `L ${toX(g).toFixed(1)},${toY(yVal).toFixed(1)} `;
+        }
+        d += 'Z';
+        svg.appendChild(createSvgEl('path', {
+          d, fill: b.fill, 'fill-opacity': 0.55,
+          stroke: 'var(--outline)', 'stroke-width': 1
+        }));
+
+        const txt = createSvgEl('text', {
+          x: toX(b.lx), y: toY(b.ly),
+          'text-anchor': 'middle',
+          fill: 'var(--on-surface)',
+          'font-family': 'var(--font-label)',
+          'font-size': 10.5,
+          'pointer-events': 'none'
+        });
+        txt.textContent = b.label;
+        svg.appendChild(txt);
+      });
+
+      // Osie i siatka
+      [10, 20, 30, 40, 50, 60].forEach((g) => {
+        svg.appendChild(createSvgEl('line', {
+          x1: toX(g), y1: pad.t, x2: toX(g), y2: pad.t + H,
+          stroke: 'var(--outline-variant)', 'stroke-dasharray': '3 3', 'stroke-width': 0.8
+        }));
+        const t = createSvgEl('text', {
+          x: toX(g), y: pad.t + H + 16, 'text-anchor': 'middle',
+          fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': 10
+        });
+        t.textContent = g;
+        svg.appendChild(t);
+      });
+
+      [4, 5, 6, 7].forEach((v) => {
+        svg.appendChild(createSvgEl('line', {
+          x1: pad.l, y1: toY(v), x2: pad.l + W, y2: toY(v),
+          stroke: 'var(--outline-variant)', 'stroke-dasharray': '3 3', 'stroke-width': 0.8
+        }));
+        const t = createSvgEl('text', {
+          x: pad.l - 8, y: toY(v) + 4, 'text-anchor': 'end',
+          fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': 10
+        });
+        t.textContent = `${v}%`;
+        svg.appendChild(t);
+      });
+
+      // Etykiety osi
+      const xTitle = createSvgEl('text', {
+        x: pad.l + W / 2, y: 310, 'text-anchor': 'middle',
+        fill: 'var(--tertiary)', 'font-family': 'var(--font-label)', 'font-size': 11
+      });
+      xTitle.textContent = 'Grubość ścianki odlewu g [mm]';
+      svg.appendChild(xTitle);
+
+      const yTitle = createSvgEl('text', {
+        x: 14, y: pad.t + H / 2, 'text-anchor': 'middle',
+        transform: `rotate(-90 14 ${pad.t + H / 2})`,
+        fill: 'var(--tertiary)', 'font-family': 'var(--font-label)', 'font-size': 11
+      });
+      yTitle.textContent = 'Zawartość C + Si [%]';
+      svg.appendChild(yTitle);
+
+      // Ramka i punkt roboczy
+      svg.appendChild(createSvgEl('rect', {
+        x: pad.l, y: pad.t, width: W, height: H,
+        fill: 'none', stroke: 'var(--outline)', 'stroke-width': 1.2
+      }));
+
+      const clampedY = Math.max(yMin, Math.min(yMax, csi));
+      const px = toX(wall);
+      const py = toY(clampedY);
+
+      svg.appendChild(createSvgEl('line', { x1: px, y1: pad.t, x2: px, y2: pad.t + H, stroke: 'var(--primary)', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }));
+      svg.appendChild(createSvgEl('line', { x1: pad.l, y1: py, x2: pad.l + W, y2: py, stroke: 'var(--primary)', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }));
+      svg.appendChild(createSvgEl('circle', { cx: px, cy: py, r: 6.5, fill: 'var(--primary)', stroke: 'var(--background)', 'stroke-width': 2, 'pointer-events': 'none' }));
+    }
+
+    function drawMaurerChart(si, c) {
+      const svg = document.getElementById('svg-maurer');
+      if (!svg) return;
+      clearEl(svg);
+
+      const pad = { l: 52, r: 18, t: 22, b: 44 };
+      const W = 460 - pad.l - pad.r;
+      const H = 320 - pad.t - pad.b;
+
+      const siMin = 0.2, siMax = 3.8;
+      const cMin = 2.0, cMax = 4.5;
+      const toX = (s) => pad.l + ((s - siMin) / (siMax - siMin)) * W;
+      const toY = (v) => pad.t + H - ((v - cMin) / (cMax - cMin)) * H;
+
+      svg.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 460, height: 320, fill: 'var(--background)' }));
+
+      const bands = [
+        { kLow: -10, kHigh: 3.95, fill: 'var(--zone-white)', label: 'Białe', lx: 0.72, ly: 2.55 },
+        { kLow: 3.95, kHigh: 4.55, fill: 'var(--zone-mottled)', label: 'Połowiczne', lx: 1.05, ly: 3.05 },
+        { kLow: 4.55, kHigh: 5.55, fill: 'var(--zone-pearlitic)', label: 'Szare perlityczne', lx: 1.65, ly: 3.20 },
+        { kLow: 5.55, kHigh: 6.45, fill: 'var(--zone-ferr-pearl)', label: 'Ferryt.-perlit.', lx: 2.35, ly: 3.30 },
+        { kLow: 6.45, kHigh: 20, fill: 'var(--zone-ferritic)', label: 'Szare ferrytyczne', lx: 3.05, ly: 3.90 }
+      ];
+
+      const steps = 28;
+      bands.forEach((b) => {
+        let d = '';
+        for (let i = 0; i <= steps; i++) {
+          const s = siMin + (i / steps) * (siMax - siMin);
+          const cUp = Math.max(cMin, Math.min(cMax, b.kHigh - 1.15 * s));
+          d += `${i === 0 ? 'M' : 'L'} ${toX(s).toFixed(1)},${toY(cUp).toFixed(1)} `;
+        }
+        for (let i = steps; i >= 0; i--) {
+          const s = siMin + (i / steps) * (siMax - siMin);
+          const cLo = Math.max(cMin, Math.min(cMax, b.kLow - 1.15 * s));
+          d += `L ${toX(s).toFixed(1)},${toY(cLo).toFixed(1)} `;
+        }
+        d += 'Z';
+        svg.appendChild(createSvgEl('path', {
+          d, fill: b.fill, 'fill-opacity': 0.55,
+          stroke: 'var(--outline)', 'stroke-width': 1
+        }));
+
+        const txt = createSvgEl('text', {
+          x: toX(b.lx), y: toY(b.ly),
+          'text-anchor': 'middle',
+          fill: 'var(--on-surface)',
+          'font-family': 'var(--font-label)',
+          'font-size': 10.5,
+          'pointer-events': 'none'
+        });
+        txt.textContent = b.label;
+        svg.appendChild(txt);
+      });
+
+      [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].forEach((s) => {
+        svg.appendChild(createSvgEl('line', {
+          x1: toX(s), y1: pad.t, x2: toX(s), y2: pad.t + H,
+          stroke: 'var(--outline-variant)', 'stroke-dasharray': '3 3', 'stroke-width': 0.8
+        }));
+        const t = createSvgEl('text', {
+          x: toX(s), y: pad.t + H + 16, 'text-anchor': 'middle',
+          fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': 10
+        });
+        t.textContent = fmtNum(s, 1);
+        svg.appendChild(t);
+      });
+
+      [2.5, 3.0, 3.5, 4.0, 4.5].forEach((v) => {
+        svg.appendChild(createSvgEl('line', {
+          x1: pad.l, y1: toY(v), x2: pad.l + W, y2: toY(v),
+          stroke: 'var(--outline-variant)', 'stroke-dasharray': '3 3', 'stroke-width': 0.8
+        }));
+        const t = createSvgEl('text', {
+          x: pad.l - 8, y: toY(v) + 4, 'text-anchor': 'end',
+          fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': 10
+        });
+        t.textContent = `${fmtNum(v, 1)}%`;
+        svg.appendChild(t);
+      });
+
+      const xTitle = createSvgEl('text', {
+        x: pad.l + W / 2, y: 310, 'text-anchor': 'middle',
+        fill: 'var(--tertiary)', 'font-family': 'var(--font-label)', 'font-size': 11
+      });
+      xTitle.textContent = 'Zawartość krzemu Si [%] (ścianka stała 50 mm)';
+      svg.appendChild(xTitle);
+
+      const yTitle = createSvgEl('text', {
+        x: 14, y: pad.t + H / 2, 'text-anchor': 'middle',
+        transform: `rotate(-90 14 ${pad.t + H / 2})`,
+        fill: 'var(--tertiary)', 'font-family': 'var(--font-label)', 'font-size': 11
+      });
+      yTitle.textContent = 'Zawartość węgla C [%]';
+      svg.appendChild(yTitle);
+
+      svg.appendChild(createSvgEl('rect', {
+        x: pad.l, y: pad.t, width: W, height: H,
+        fill: 'none', stroke: 'var(--outline)', 'stroke-width': 1.2
+      }));
+
+      const px = toX(Math.max(siMin, Math.min(siMax, si)));
+      const py = toY(Math.max(cMin, Math.min(cMax, c)));
+
+      svg.appendChild(createSvgEl('line', { x1: px, y1: pad.t, x2: px, y2: pad.t + H, stroke: 'var(--tertiary)', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }));
+      svg.appendChild(createSvgEl('line', { x1: pad.l, y1: py, x2: pad.l + W, y2: py, stroke: 'var(--tertiary)', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }));
+      svg.appendChild(createSvgEl('circle', { cx: px, cy: py, r: 6.5, fill: 'var(--tertiary)', stroke: 'var(--background)', 'stroke-width': 2, 'pointer-events': 'none' }));
+    }
+
+    function bindInteractiveChartClicks() {
+      const svgGk = document.getElementById('svg-gk');
+      if (svgGk) {
+        svgGk.addEventListener('click', (evt) => {
+          const rect = svgGk.getBoundingClientRect();
+          const vbX = ((evt.clientX - rect.left) / rect.width) * 460;
+          const vbY = ((evt.clientY - rect.top) / rect.height) * 320;
+          const pad = { l: 52, r: 18, t: 22, b: 44 };
+          const W = 460 - pad.l - pad.r;
+          const H = 320 - pad.t - pad.b;
+          if (vbX < pad.l || vbX > pad.l + W || vbY < pad.t || vbY > pad.t + H) return;
+
+          const newWall = Math.round(5 + ((vbX - pad.l) / W) * 55);
+          const targetCsi = 3.2 + (1 - (vbY - pad.t) / H) * 4.4;
+          // Rozdzielamy C+Si proporcjonalnie lub zmieniając głównie Si w zakresie 0.4..3.6
+          let newC = Math.max(2.2, Math.min(4.3, targetCsi * 0.62));
+          let newSi = Math.max(0.4, Math.min(3.6, targetCsi - newC));
+          newC = Math.max(2.2, Math.min(4.3, targetCsi - newSi));
+          applyDiagramPreset(Number(newC.toFixed(2)), Number(newSi.toFixed(2)), newWall);
+        });
+      }
+
+      const svgMaurer = document.getElementById('svg-maurer');
+      if (svgMaurer) {
+        svgMaurer.addEventListener('click', (evt) => {
+          const rect = svgMaurer.getBoundingClientRect();
+          const vbX = ((evt.clientX - rect.left) / rect.width) * 460;
+          const vbY = ((evt.clientY - rect.top) / rect.height) * 320;
+          const pad = { l: 52, r: 18, t: 22, b: 44 };
+          const W = 460 - pad.l - pad.r;
+          const H = 320 - pad.t - pad.b;
+          if (vbX < pad.l || vbX > pad.l + W || vbY < pad.t || vbY > pad.t + H) return;
+
+          const newSi = Math.max(0.4, Math.min(3.6, 0.2 + ((vbX - pad.l) / W) * 3.6));
+          const newC = Math.max(2.2, Math.min(4.3, 2.0 + (1 - (vbY - pad.t) / H) * 2.5));
+          applyDiagramPreset(Number(newC.toFixed(2)), Number(newSi.toFixed(2)), state.diagWall);
+        });
+      }
+    }
+
+    // =========================================================================
+    // SEKCJA 4: WYŻARZANIE ŻELIW CIĄGLIWYCH
+    // =========================================================================
+    function setMalleableMode(mode) {
+      state.malMode = mode;
+      ['black', 'pearlitic', 'white'].forEach((m) => {
+        const b = document.getElementById(`btn-mal-${m}`);
+        if (b) b.classList.toggle('active', m === mode);
+      });
+      if (mode === 'black' && state.annealStep === 8) state.annealStep = 6;
+      if ((mode === 'pearlitic' || mode === 'white') && state.annealStep === 6) state.annealStep = 8;
+      setAnnealStep(state.annealStep);
+    }
+
+    function setAnnealStep(step) {
+      state.annealStep = step;
+      [1, 2, 3, 5, 6, 8].forEach((s) => {
+        const b = document.getElementById(`btn-step-${s}`);
+        if (b) b.classList.toggle('active', s === step);
+      });
+      renderAnnealChart();
+      const detailEl = document.getElementById('anneal-step-detail');
+      const info = ANNEAL_STEPS[step];
+      if (detailEl && info) {
+        let modeNote = '';
+        if (state.malMode === 'white') {
+          modeNote = `<p class="muted" style="margin-top: var(--space-sm);"><strong>Atmosfera odwęglająca (W):</strong> Dyfuzja węgla do powierzchni odlewu usuwa go z warstwy ok. 6 mm (czysty ferryt), dlatego wyżarzanie odwęglające stosuje się dla odlewów cienkościennych (do 20–25 mm).</p>`;
+        } else if (state.malMode === 'pearlitic') {
+          modeNote = `<p class="muted" style="margin-top: var(--space-sm);"><strong>Wariant perlityczny (P):</strong> Po punkcie 5 chłodzenie przebiega szybciej (krzywa b), pomijając rozkład cementytu z perlitu. Struktura końcowa: perlit + węgiel żarzenia.</p>`;
+        } else {
+          modeNote = `<p class="muted" style="margin-top: var(--space-sm);"><strong>Wariant czarny (B):</strong> Powolne chłodzenie do 679°C (krzywa a) w atmosferze obojętnej daje jedwabisty, czarny przełom o strukturze ferrytu i węgla żarzenia.</p>`;
+        }
+        detailEl.innerHTML = `<div class="coord-label">${info.title}</div><p style="margin-top: var(--space-xs);">${info.desc}</p>${modeNote}`;
+      }
+    }
+
+    function renderAnnealChart() {
+      const svg = document.getElementById('svg-anneal');
+      if (!svg) return;
+      clearEl(svg);
+
+      const pad = { l: 50, r: 22, t: 24, b: 38 };
+      const W = 520 - pad.l - pad.r;
+      const H = 270 - pad.t - pad.b;
+      const toX = (h) => pad.l + (h / 70) * W;
+      const toY = (t) => pad.t + H - ((t - 100) / 1000) * H;
+
+      svg.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 520, height: 270, fill: 'var(--background)' }));
+
+      // Linie krytyczne A1
+      [
+        { temp: 727, label: 'A₁ (Fe–Fe₃C) ~727°C', col: 'var(--outline)' },
+        { temp: 738, label: 'A₁ (Fe–grafit)', col: 'var(--tertiary)' }
+      ].forEach((ln, idx) => {
+        svg.appendChild(createSvgEl('line', {
+          x1: pad.l, y1: toY(ln.temp), x2: pad.l + W, y2: toY(ln.temp),
+          stroke: ln.col, 'stroke-dasharray': '4 3', 'stroke-width': 1
+        }));
+        const tx = createSvgEl('text', {
+          x: pad.l + W - 4, y: toY(ln.temp) + (idx === 0 ? 12 : -5), 'text-anchor': 'end',
+          fill: ln.col, 'font-family': 'var(--font-label)', 'font-size': 9.5
+        });
+        tx.textContent = ln.label;
+        svg.appendChild(tx);
+      });
+
+      // Osie T
+      [200, 400, 600, 800, 1000].forEach((t) => {
+        svg.appendChild(createSvgEl('line', {
+          x1: pad.l, y1: toY(t), x2: pad.l + W, y2: toY(t),
+          stroke: 'var(--outline-variant)', 'stroke-width': 0.7
+        }));
+        const tx = createSvgEl('text', {
+          x: pad.l - 8, y: toY(t) + 4, 'text-anchor': 'end',
+          fill: 'var(--on-surface-variant)', 'font-family': 'var(--font-label)', 'font-size': 10
+        });
+        tx.textContent = `${t}°C`;
+        svg.appendChild(tx);
+      });
+
+      // Punkty krzywej a (czarne) i b (perlityczne)
+      // 1:(0,200) -> 2:(10,975) -> 3:(25,975) -> 5:(31,760) -> 6:(46,679) -> 7:(56,200)
+      // lub wariant b: 5:(31,760) -> 8:(38,200)
+      const pathA = `M ${toX(0)},${toY(180)} L ${toX(10)},${toY(975)} L ${toX(25)},${toY(975)} L ${toX(31)},${toY(760)} L ${toX(46)},${toY(679)} L ${toX(56)},${toY(180)}`;
+      const pathB = `M ${toX(31)},${toY(760)} L ${toX(39)},${toY(180)}`;
+
+      svg.appendChild(createSvgEl('path', {
+        d: pathA, fill: 'none',
+        stroke: state.malMode === 'pearlitic' ? 'var(--data-context)' : 'var(--primary)',
+        'stroke-width': state.malMode === 'pearlitic' ? 1.8 : 2.6
+      }));
+
+      svg.appendChild(createSvgEl('path', {
+        d: pathB, fill: 'none',
+        stroke: state.malMode === 'pearlitic' ? 'var(--tertiary)' : 'var(--data-context)',
+        'stroke-width': state.malMode === 'pearlitic' ? 2.6 : 1.8,
+        'stroke-dasharray': state.malMode === 'pearlitic' ? 'none' : '4 3'
+      }));
+
+      const pts = [
+        { id: 1, x: 0, y: 180, lbl: '1' },
+        { id: 2, x: 10, y: 975, lbl: '2' },
+        { id: 3, x: 25, y: 975, lbl: '3' },
+        { id: 5, x: 31, y: 760, lbl: '5' },
+        { id: 6, x: 46, y: 679, lbl: '6 (a)' },
+        { id: 8, x: 39, y: 180, lbl: '8 (b)' }
+      ];
+
+      pts.forEach((p) => {
+        const isActive = state.annealStep === p.id;
+        const g = createSvgEl('g', { style: 'cursor: pointer;' });
+        g.addEventListener('click', () => setAnnealStep(p.id));
+        g.appendChild(createSvgEl('circle', {
+          cx: toX(p.x), cy: toY(p.y), r: isActive ? 7 : 4.5,
+          fill: isActive ? 'var(--primary)' : 'var(--surface-container-high)',
+          stroke: isActive ? 'var(--on-surface)' : 'var(--tertiary)',
+          'stroke-width': 1.8
+        }));
+        const tx = createSvgEl('text', {
+          x: toX(p.x) + 6, y: toY(p.y) - 8,
+          fill: isActive ? 'var(--primary)' : 'var(--on-surface-variant)',
+          'font-family': 'var(--font-label)', 'font-size': 10.5, 'font-weight': isActive ? 600 : 400
+        });
+        tx.textContent = p.lbl;
+        g.appendChild(tx);
+        svg.appendChild(g);
+      });
+
+      const xLbl = createSvgEl('text', {
+        x: pad.l + W / 2, y: 260, 'text-anchor': 'middle',
+        fill: 'var(--tertiary)', 'font-family': 'var(--font-label)', 'font-size': 11
+      });
+      xLbl.textContent = 'Czas wyżarzania i chłodzenia [h]';
+      svg.appendChild(xLbl);
+    }
+
+    // =========================================================================
+    // SEKCJA 5: DEKODER I KLASYFIKATOR ŻELIW
+    // =========================================================================
+    function quickDecode(symbol) {
+      const inp = document.getElementById('grade-input');
+      if (inp) inp.value = symbol;
+      decodeSymbol(symbol);
+    }
+
+    function handleDecodeSubmit(evt) {
+      evt.preventDefault();
+      const inp = document.getElementById('grade-input');
+      if (!inp) return;
+      decodeSymbol(inp.value);
+    }
+
+    function decodeSymbol(raw) {
+      const errEl = document.getElementById('decode-error');
+      const outEl = document.getElementById('decode-output');
+      if (!outEl) return;
+
+      const clean = raw.trim().replace(/\s+/g, ' ').toUpperCase();
+      if (errEl) errEl.textContent = '';
+
+      // Sprawdź najpierw dokładne dopasowanie w bazie (ignorując spacje dla wygody)
+      const normKey = clean.replace(/[\s-]/g, '');
+      const dbMatch = GRADES_DB.find((g) => g.symbol.toUpperCase().replace(/[\s-]/g, '') === normKey);
+
+      let parsed = null;
+
+      if (dbMatch) {
+        parsed = {
+          symbol: dbMatch.symbol,
+          group: dbMatch.group,
+          norm: dbMatch.norm,
+          rmText: dbMatch.rm > 0 ? `${dbMatch.rm} MPa` : `niegwarantowana`,
+          elText: dbMatch.el > 0 ? `${fmtNum(dbMatch.el, 1)}%` : `bliskie zeru`,
+          hb: dbMatch.hb,
+          matrix: dbMatch.matrix,
+          apps: dbMatch.apps,
+          note: dbMatch.symbol.startsWith('B') || dbMatch.symbol.startsWith('P') || dbMatch.symbol.startsWith('W')
+            ? `W żeliwach ciągliwych pierwszą liczbę (${dbMatch.rm / 10}) mnoży się przez 10, aby uzyskać Rₘ w MPa.`
+            : dbMatch.symbol === 'ZlX'
+            ? `Litera X oznacza żeliwo handlowe bez gwarantowanej wytrzymałości.`
+            : `Wartość Rₘ odczytuje się bezpośrednio w MPa.`
+        };
+      } else {
+        // Parser regułowy
+        const mZl = clean.match(/^ZL(\d{3})$/);
+        const mZs = clean.match(/^ZS(\d{3})(\d{2})$/);
+        const mMal = clean.match(/^([BPW])\s*(\d{2})[-\s]?(\d{2})$/);
+
+        if (mZl) {
+          const rm = parseInt(mZl[1], 10);
+          parsed = {
+            symbol: `Zl${rm}`,
+            group: `żeliwo szare (grafit płatkowy)`,
+            norm: `PN-86/H-83101`,
+            rmText: `${rm} MPa`,
+            elText: `bliskie zeru (~0,2–0,5%)`,
+            hb: rm >= 300 ? `200–280 HB` : `120–210 HB`,
+            matrix: rm >= 300 ? `perlityczna (modyfikowana)` : rm >= 200 ? `ferrytyczno-perlityczna` : `ferrytyczna`,
+            apps: `Odlewy maszynowe o dobrym tłumieniu drgań i skrawalności (symbol rozpoznany na podstawie reguły normy PN-86/H-83101).`,
+            note: `Prefiks Zl = żeliwo szare; liczba ${rm} = minimalne Rₘ w MPa.`
+          };
+        } else if (mZs) {
+          const rm = parseInt(mZs[1], 10);
+          const el = parseInt(mZs[2], 10);
+          parsed = {
+            symbol: `Zs${mZs[1]}${mZs[2]}`,
+            group: `żeliwo sferoidalne (grafit kulkowy)`,
+            norm: `PN-86/H-83123`,
+            rmText: `${rm} MPa`,
+            elText: `${el}% (A₅)`,
+            hb: rm >= 700 ? `228–360 HB` : rm >= 500 ? `153–280 HB` : `140–225 HB`,
+            matrix: rm >= 700 ? `perlityczna lub ulepszona` : rm >= 500 ? `ferrytyczno-perlityczna` : `ferrytyczna`,
+            apps: `Odlewy o wysokiej wytrzymałości i podwyższonej ciągliwości dzięki kulkowemu grafitowi.`,
+            note: `Prefiks Zs = żeliwo sferoidalne; ${rm} = Rₘ min [MPa]; ${el} = minimalne wydłużenie A₅ [%].`
+          };
+        } else if (mMal) {
+          const kind = mMal[1];
+          const rm10 = parseInt(mMal[2], 10);
+          const el = parseInt(mMal[3], 10);
+          const kindMap = {
+            B: `żeliwo ciągliwe czarne (ferrytyczne)`,
+            P: `żeliwo ciągliwe perlityczne`,
+            W: `żeliwo ciągliwe białe (odwęglane)`
+          };
+          parsed = {
+            symbol: `${kind} ${mMal[2]}-${mMal[3]}`,
+            group: kindMap[kind],
+            norm: `PN-92/H-83221`,
+            rmText: `${rm10 * 10} MPa`,
+            elText: `${el}% (A₃)`,
+            hb: kind === 'B' ? `maks. 150 HB` : `150–260 HB`,
+            matrix: kind === 'B' ? `ferryt z węglem żarzenia` : kind === 'P' ? `perlit z węglem żarzenia` : `strefa odwęglonego ferrytu → perlit`,
+            apps: `Odlewy o skomplikowanych kształtach poddane wyżarzaniu grafityzującemu.`,
+            note: `Litera ${kind} = rodzaj żeliwa ciągliwego; ${rm10} × 10 = ${rm10 * 10} MPa; ${el} = minimalne wydłużenie A₃ [%].`
+          };
+        }
+      }
+
+      if (!parsed) {
+        if (errEl) {
+          errEl.textContent = `Nie rozpoznano symbolu „${raw}”. Podaj np. Zl200, Zs40015, B 30-06, P 55-04 lub W 40-05.`;
+        }
+        return;
+      }
+
+      outEl.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-sm);">
+          <span class="mono" style="font-size: 1.35rem; color: var(--primary); font-weight: 600;">${parsed.symbol}</span>
+          <span class="badge">${parsed.norm}</span>
+        </div>
+        <p style="margin-bottom: var(--space-sm);"><strong>Klasyfikacja:</strong> Żeliwo ${parsed.group}</p>
+        <div class="stat-grid" style="margin-bottom: var(--space-sm);">
+          <div class="stat-tile">
+            <span class="coord-label">R<sub>m min</sub></span>
+            <div class="stat-val" style="font-size: 1.25rem;">${parsed.rmText}</div>
+          </div>
+          <div class="stat-tile">
+            <span class="coord-label">Wydłużenie A<sub>min</sub></span>
+            <div class="stat-val" style="font-size: 1.25rem;">${parsed.elText}</div>
+          </div>
+          <div class="stat-tile">
+            <span class="coord-label">Twardość HB</span>
+            <div class="stat-val" style="font-size: 1.15rem;">${parsed.hb}</div>
+          </div>
+        </div>
+        <p class="muted" style="margin-bottom: var(--space-xs);"><strong>Osnowa:</strong> ${parsed.matrix}</p>
+        <p class="muted" style="margin-bottom: var(--space-xs);"><strong>Rozkład symbolu:</strong> ${parsed.note}</p>
+        <p class="muted"><strong>Zastosowanie:</strong> ${parsed.apps}</p>
+      `;
+    }
+
+    function updateClassifierFilter() {
+      const rmSlider = document.getElementById('req-rm-slider');
+      const elSlider = document.getElementById('req-el-slider');
+      const prioSel = document.getElementById('req-priority');
+      const rmVal = document.getElementById('req-rm-val');
+      const elVal = document.getElementById('req-el-val');
+      const resBox = document.getElementById('filter-results');
+      const countBadge = document.getElementById('filter-count-badge');
+
+      if (!rmSlider || !elSlider || !prioSel || !resBox) return;
+
+      const reqRm = parseInt(rmSlider.value, 10);
+      const reqEl = parseInt(elSlider.value, 10);
+      const prio = prioSel.value;
+
+      if (rmVal) rmVal.textContent = `${reqRm} MPa`;
+      if (elVal) elVal.textContent = `${reqEl}%`;
+
+      const matches = GRADES_DB.filter((g) => {
+        if (g.rm < reqRm) return false;
+        if (g.el < reqEl) return false;
+        if (prio !== 'all' && !g.priority.includes(prio)) return false;
+        return true;
+      });
+
+      if (countBadge) countBadge.textContent = `${matches.length} dopasowań`;
+
+      clearEl(resBox);
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'grade-card';
+        empty.innerHTML = `<strong style="color: var(--warning);">Brak gatunku spełniającego wszystkie kryteria</strong><p class="muted">Zauważ ograniczenia fizyczne: żeliwa szare osiągają do 350–400 MPa przy znikomym wydłużeniu (&lt;1%), natomiast bardzo wysokie wydłużenie (≥15%) wymaga osnowy ferrytycznej (Rₘ ≤ 400 MPa).</p>`;
+        resBox.appendChild(empty);
+        return;
+      }
+
+      matches.slice(0, 6).forEach((g) => {
+        const card = document.createElement('div');
+        card.className = 'grade-card matched';
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+            <span class="mono" style="color: var(--primary); font-weight: 600;">${g.symbol}</span>
+            <span class="badge">${g.group}</span>
+          </div>
+          <div class="mono" style="font-size: 0.85rem; color: var(--tertiary);">R<sub>m</sub> ≥ ${g.rm} MPa · A ≥ ${fmtNum(g.el, 1)}% · ${g.hb} HB</div>
+          <p class="muted" style="font-size: 0.86rem;">Osnowa: ${g.matrix}. ${g.apps}</p>
+        `;
+        resBox.appendChild(card);
+      });
+    }
+
+    function populateReferenceTable() {
+      const tbody = document.getElementById('ref-table-body');
+      if (!tbody) return;
+      clearEl(tbody);
+      GRADES_DB.forEach((g) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="mono" style="color: var(--primary); font-weight: 600;">${g.symbol}</td>
+          <td>Żeliwo ${g.group}</td>
+          <td class="num">${g.rm > 0 ? g.rm : '—'}</td>
+          <td class="num">${g.el > 0 ? fmtNum(g.el, 1) : '—'}</td>
+          <td class="num">${g.hb}</td>
+          <td>${g.matrix}</td>
+          <td class="muted">${g.apps}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // INICJALIZACJA
+    // =========================================================================
+    function initPage() {
+      setMicroForm('gray');
+      updateCastingSim();
+      renderBothDiagrams();
+      bindInteractiveChartClicks();
+      setMalleableMode('black');
+      decodeSymbol('Zs50007');
+      updateClassifierFilter();
+      populateReferenceTable();
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>

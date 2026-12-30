@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Układ Fe-Fe3C i reguła dźwigni (ćwiczenia)",
+  "topic": "uklad-fe-fe3c-i-dzwignia",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Czym różni się stal węglowa od staliwa o dokładnie takiej samej zawartości węgla (np. 0,5% C)?",
+      "options": [
+        "Przeznaczeniem technologicznym: stal przeznaczona jest do przeróbki plastycznej, a staliwo to materiał odlewniczy.",
+        "Zawartością węgla: stal zawiera poniżej 0,008% C, natomiast staliwo powyżej 2,14% C.",
+        "Składem fazowym w temperaturze otoczenia: stal składa się z austenitu, a staliwo z ledeburytu przemienionego.",
+        "Temperaturą krystalizacji: stal krzepnie w stałej temperaturze 1147°C, a staliwo w 727°C."
+      ],
+      "correctIndex": 0,
+      "explanation": "Stal i staliwo dzielą ten sam zakres zawartości węgla (0,008% do 2,14% C), jednak stal kształtuje się plastycznie (np. walcowanie), a staliwo wlewa bezpośrednio do form odlewniczych."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jak wzrost zawartości węgla ($+\\text{\\% C}$) wpływa na właściwości mechaniczne i plastyczne stali węglowej w stanie równowagowym?",
+      "options": [
+        "Zwiększa twardość, granicę plastyczności i wytrzymałość na rozciąganie, zmniejszając wydłużenie, przewężenie oraz udarność.",
+        "Zmniejsza twardość i wytrzymałość, jednocześnie zwiększając wydłużenie i odporność na zużycie ścierne.",
+        "Powoduje jednoczesny wzrost twardości, udarności i przewężenia stali.",
+        "Nie wpływa na twardość ani wytrzymałość, a powoduje jedynie spadek sztywności (modułu Younga)."
+      ],
+      "correctIndex": 0,
+      "explanation": "Większy udział węgla zwiększa ilość twardej fazy cementytu (w perlicie lub jako wydzielenia wtórne), co podnosi wytrzymałość i twardość, ale obniża zdolność do odkształceń plastycznych i pochłaniania energii uderzeń."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaka mikrostruktura występuje w stanie równowagi w stali eutektoidalnej (zawierającej dokładnie 0,76% C) w temperaturze otoczenia?",
+      "options": [
+        "Wyłącznie perlit.",
+        "Mieszanina ziaren ferrytu i siatki cementytu wtórnego.",
+        "Ledeburyt przemieniony z austenitem.",
+        "Ferryt z wydzieleniami cementytu pierwotnego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przy zawartości 0,76% C cały austenit ulega przemianie eutektoidalnej w temperaturze 727°C, tworząc w 100% mikrostrukturę perlityczną."
+    },
+    {
+      "id": "q4",
+      "prompt": "Z jakich faz krystalicznych składa się perlit i jaka jest jego budowa wewnętrzna?",
+      "options": [
+        "Składa się z naprzemiennie ułożonych płytkowych wydzieleń ferrytu ($\\alpha$) i cementytu ($Fe_3C$).",
+        "Składa się z roztworu stałego austenitu ($\\gamma$) oraz cząstek grafitu kulkowego.",
+        "Składa się z ledeburytu oraz cementytu wtórnego o budowie dendrytycznej.",
+        "Składa się wyłącznie z jednolitej fazy roztworu stałego węgla w żelazie $\\alpha$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Perlit jest dwufazową mieszaniną eutektoidalną, w której w obrębie jednego ziarna układają się równolegle cienkie płytki miękkiego ferrytu i twardego cementytu."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jaka jest maksymalna rozpuszczalność węgla w ferrycie (roztworze stałym $\\alpha$) w stanie równowagi w temperaturze otoczenia?",
+      "options": [
+        "Maksymalnie około 0,008% C.",
+        "Dokładnie 0,76% C.",
+        "Około 2,14% C.",
+        "Dokładnie 6,67% C."
+      ],
+      "correctIndex": 0,
+      "explanation": "W temperaturze otoczenia sieć przestrzennie centrowana żelaza $\\alpha$ mieści znikome ilości węgla, maksymalnie do 0,008% C (w temp. 727°C wynosi ona 0,022% C)."
+    },
+    {
+      "id": "q6",
+      "prompt": "Jak wygląda mikrostruktura stali nadeutektoidalnej (np. o zawartości 1,2% C) w stanie równowagowym w temperaturze otoczenia?",
+      "options": [
+        "Ziarna perlitu są otoczone siatką twardego cementytu wtórnego ($Fe_3C_{II}$).",
+        "Jasne ziarna ferrytu są oddzielone ciemnymi obszarami perlitu.",
+        "Struktura składa się z ledeburytu przemienionego i igieł cementytu pierwotnego.",
+        "Struktura zawiera wyłącznie jednorodne ziarna czystego ferrytu z wtrąceniami grafitu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Podczas chłodzenia austenitu o zawartości 1,2% C w zakresie temperatur od linii $A_{cm}$ do $A_1$, na granicach ziaren wydziela się nadmiar węgla jako cementyt wtórny, po czym pozostały austenit przemienia się w perlit."
+    },
+    {
+      "id": "q7",
+      "prompt": "Do czego służy reguła dźwigni (odcinków) stosowana w analizie wykresu równowagi fazowej $Fe-Fe_3C$?",
+      "options": [
+        "Do wyznaczania przybliżonego udziału procentowego (ilościowego) faz lub składników strukturalnych w danym stopie w wybranej temperaturze.",
+        "Do obliczania dokładnej twardości Brinella (HB) materiału na podstawie średnicy odcisku kulki.",
+        "Do określania liczby stopni swobody układu na podstawie wzoru Gibbsa.",
+        "Do pomiaru szybkości chłodzenia stopu podczas rejestracji krzywych analizy cieplnej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Reguła dźwigni pozwala na podstawie stosunku długości odpowiednich odcinków izotermy obliczyć udział wagowy/objętościowy poszczególnych faz lub składników struktury."
+    },
+    {
+      "id": "q8",
+      "prompt": "Czym jest ledeburyt przemieniony i w jakiej temperaturze następuje jego ostateczne ukształtowanie?",
+      "options": [
+        "Jest to mieszanina perlitu i cementytu powstająca w temperaturze 727°C w wyniku przemiany austenitu wchodzącego w skład ledeburytu.",
+        "Jest to mieszanina ferrytu i austenitu powstająca bezpośrednio z ciekłego roztworu w temperaturze 1493°C.",
+        "Jest to faza międzymetaliczna o zawartości 6,67% C krystalizująca w temperaturze 1252°C.",
+        "Jest to miękka mieszanina ferrytu i grafitu powstająca podczas grafityzacji stali w 230°C."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ledeburyt pierwotny krystalizujący przy 1147°C składa się z austenitu i cementytu; po schłodzeniu do 727°C austenit ten przemienia się w perlit, tworząc ledeburyt przemieniony."
+    },
+    {
+      "id": "q9",
+      "prompt": "Jaka graniczna zawartość węgla w układzie $Fe-Fe_3C$ stanowi teoretyczną granicę podziału między stalami/staliwami a żeliwami białymi?",
+      "options": [
+        "2,14% C (punkt E).",
+        "0,76% C (punkt S).",
+        "4,30% C (punkt C).",
+        "0,022% C (punkt P)."
+      ],
+      "correctIndex": 0,
+      "explanation": "Punkt E (2,14% C) wyznacza maksymalną rozpuszczalność węgla w austenicie; stopy o niższej zawartości to stale/staliwa, a o wyższej (do 6,67% C) to żeliwa."
+    },
+    {
+      "id": "q10",
+      "prompt": "Jaki jest wzór chemiczny, zawartość węgla oraz podstawowe właściwości mechaniczne cementytu?",
+      "options": [
+        "$Fe_3C$, zawiera 6,67% C, jest fazą wyjątkowo twardą (700-750 HB) i kruchą.",
+        "$FeC_2$, zawiera 2,14% C, jest fazą miękką i ciągliwą o twardości 50 HB.",
+        "$Fe_2C$, zawiera 4,30% C, jest roztworem ciekłym trwałym powyżej 1538°C.",
+        "$Fe_3C_2$, zawiera 0,76% C, wykazuje wysokie wydłużenie i udarność."
+      ],
+      "correctIndex": 0,
+      "explanation": "Cementyt jest węglikiem żelaza o ściśle określonym składzie stężeń (6,67% C), który nadaje stopom twardość, lecz drastycznie obniża ich ciągliwość."
+    },
+    {
+      "id": "q11",
+      "prompt": "Stosując regułę dźwigni dla stali podeutektoidalnej o zawartości 0,3% C w temperaturze otoczenia (przyjmując dla uproszczenia skład ferrytu jako 0% C, a perlitu jako 0,8% C), ile wynosi przybliżony udział procentowy perlitu w mikrostrukturze?",
+      "options": [
+        "Około 37,5% - 40%.",
+        "Dokładnie 75%.",
+        "Około 12,5%.",
+        "Dokładnie 80%."
+      ],
+      "correctIndex": 0,
+      "explanation": "Długość ramienia odpowiadającego perlitowi to $0,3 / 0,8 = 0,375$, co daje 37,5% (lub przy przybliżeniu ramy wykresu ok. 40% perlitu i 60% ferrytu)."
+    },
+    {
+      "id": "q12",
+      "prompt": "Z jakich składników strukturalnych w temperaturze otoczenia składa się żeliwo białe nadeutektyczne (np. o zawartości 5,0% C)?",
+      "options": [
+        "Z ledeburytu przemienionego oraz igieł cementytu pierwotnego ($Fe_3C_I$).",
+        "Wyłącznie z czystych ziaren perlitu oraz siatki ferrytu.",
+        "Z perlitu, ferrytu oraz wydzieleń czystego grafitu płatkowego.",
+        "Z austenitu pierwotnego i ledeburytu przemienionego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przy krzepnięciu stopu o zawartości powyżej 4,3% C z cieczy najpierw krystalizuje cementyt pierwotny w postaci dużych igieł, a pozostała ciecz przy 1147°C krzepnie jako ledeburyt (przemieniający się przy 727°C)."
+    }
+  ]
+}

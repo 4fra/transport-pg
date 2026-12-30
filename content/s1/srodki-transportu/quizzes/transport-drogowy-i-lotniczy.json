@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Środki transportu lądowego i drogowego - quiz kontrolny",
+  "topic": "transport-drogowy-i-lotniczy",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Zgodnie z zestawieniem dotyczącym bilansu pokonanego dystansu i zużycia paliwa w transporcie towarowym, jaką masę ładunku na dystansie 1 km pozwala przewieźć 1 liter paliwa w transporcie drogowym (samochodowym)?",
+      "options": [
+        "50 ton",
+        "97 ton",
+        "127 ton",
+        "30 ton"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zgodnie z bilansem jednostkowym, w transporcie drogowym samochodowym 1 liter paliwa umożliwia przemieszczenie 50 ton ładunku na odległość 1 km."
+    },
+    {
+      "id": "q2",
+      "prompt": "Do szacowania liczby pojazdów $N$ na długości pasów ładunkowych $L$ stosuje się wzór $N = \\frac{L}{l + s}$. Jakie wartości długości pojazdu ($l$) oraz odstępu ($s$) przyjmuje się standardowo w tym wzorze dla samochodów ciężarowych?",
+      "options": [
+        "$l = 17\\text{ m}$ oraz $s = 1,0\\text{ m}$",
+        "$l = 4,5\\text{ m}$ oraz $s = 0,5\\text{ m}$",
+        "$l = 17\\text{ m}$ oraz $s = 0,5\\text{ m}$",
+        "$l = 12\\text{ m}$ oraz $s = 1,0\\text{ m}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla samochodów ciężarowych do obliczeń szacunkowych przyjmuje się długość jednostki wynoszącą 17 m oraz bezpieczny odstęp 1,0 m."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaka jest główna zaleta operacyjna wykorzystania pojazdów szynowo-drogowych (dwudrogowych) w pracach utrzymaniowych i remontowych na liniach kolejowych?",
+      "options": [
+        "Możliwość dojazdu drogą publiczną do najbliższego przejazdu i bezpośredniego wkolejenia się na zamknięty tor.",
+        "Osiąganie znacznie większych prędkości maksymalnych na szynach niż standardowe lokomotywy.",
+        "Zwolnienie z konieczności posiadania silnika spalinowego lub elektrycznego.",
+        "Brak konieczności stosowania układów hamulcowych przy jeździe po szynach."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pojazdy dwudrogowe mogą dotrzeć do miejsca prowadzenia prac siecią drogową i wjechać na tor w miejscu przejazdu, eliminując konieczność jazdy po szynach z odległych stacji."
+    },
+    {
+      "id": "q4",
+      "prompt": "Która z poniższych cech stanowi podstawową przewagę transportu drogowego w porównaniu z transportem kolejowym oraz wodnym?",
+      "options": [
+        "Najwyższa elastyczność i dostępność przestrzenna umożliwiająca realizację przewozów w relacji bezpośredniej (od drzwi do drzwi).",
+        "Najniższy jednostkowy koszt przewozu masowego na duże odległości.",
+        "Największa jednorazowa ładowność spośród wszystkich gałęzi transportu.",
+        "Całkowita odporność na niekorzystne warunki atmosferyczne i zatory drogowe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozbudowana sieć dróg pozwala samochodom ciężarowym docierać bezpośrednio do punktów nadania i odbioru bez konieczności przeładunku."
+    },
+    {
+      "id": "q5",
+      "prompt": "Zgodnie z celami w zakresie redukcji emisji $CO_2$ w transporcie, jaki procent towarowego ruchu drogowego ma zostać przeniesiony na inne gałęzie (np. kolej lub transport wodny) do 2030 roku?",
+      "options": [
+        "30%",
+        "50%",
+        "15%",
+        "75%"
+      ],
+      "correctIndex": 0,
+      "explanation": "W wyznaczonych celach środowiskowych zakłada się zastąpienie 30% towarowego ruchu drogowego innymi gałęziami transportu do 2030 r."
+    },
+    {
+      "id": "q6",
+      "prompt": "Jaki problem eksploatacyjny ciężkich pojazdów drogowych nasila się szczególnie w okresie zimowym na trasach dojazdowych o znacznym nachyleniu podłużnym?",
+      "options": [
+        "Utrata przyczepności załadowanych ciężarówek na podjazdach, prowadząca do powstawania zatorów drogowych (kongestii).",
+        "Gwałtowny wzrost prędkości maksymalnej pojazdów w wyniku zaniku oporów toczenia.",
+        "Automatyczna blokada mechanizmów różnicowych wykluczająca możliwość skrętu kół.",
+        "Konieczność całkowitego opróżniania zbiorników paliwa ze względu na krystalizację w temperaturach ujemnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Śliska nawierzchnia w połączeniu z dużym obciążeniem i spadkiem terenu utrudnia podjazd samochodom ciężarowym, stanowiąc kluczową przyczynę kongestii."
+    },
+    {
+      "id": "q7",
+      "prompt": "Na czym polega koncepcja pociągu bimodalnego wykorzystującego specjalne wózki szynowe z adapterami środkowymi (np. typu 6TN)?",
+      "options": [
+        "Bezpośrednim spięciu naczep drogowych za pomocą wózków szynowych w zwarty skład bez użycia tradycyjnych wagonów-platform.",
+        "Wjeżdżaniu całych zestawów drogowych (ciągnik wraz z naczepą) na niskopodwoziowe wagony kryte.",
+        "Mocowaniu kontenerów morskich na platformach samochodowych ciągniętych przez lokomotywę.",
+        "Przewożeniu wagonów kolejowych na naczepach samochodowych po drogach ekspresowych."
+      ],
+      "correctIndex": 0,
+      "explanation": "W systemie bimodalnym przystosowane naczepy samochodowe opierają się bezpośrednio na specjalnych wózkach kolejowych, tworząc ciągły pociąg towarowy."
+    },
+    {
+      "id": "q8",
+      "prompt": "Do której kwatery strukturalnej systemu transportowego zalicza się tabor samochodowy (np. ciężarówki, ciągniki siodłowe, naczepy)?",
+      "options": [
+        "Suprastruktura",
+        "Infrastruktura liniowa",
+        "Infrastruktura punktowa",
+        "Otoczenie regulacyjno-finansowe"
+      ],
+      "correctIndex": 0,
+      "explanation": "Środki transportu poruszające się po sieci infrastrukturalnej tworzą suprastrukturę systemu transportowego."
+    },
+    {
+      "id": "q9",
+      "prompt": "Jaka jest główna cecha i przeznaczenie wagonów platform budowy specjalnej oznaczanych literą serii S?",
+      "options": [
+        "Konstrukcyjne przystosowanie do przewozu kontenerów intermodalnych, pojazdów oraz ładunków długich (np. szyn).",
+        "Wyposażenie w szczelne pudło z izotermiczną instalacją do przewozu świeżej żywności.",
+        "Posiadanie otwartej skrzyni z urządzeniami do grawitacyjnego wyładunku materiałów sypkich.",
+        "Zastosowanie ciśnieniowych zbiorników metalowych przeznaczonych do przewozu gazów skroplonych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wagony platformy specjalne serii S są przeznaczone do przewozu jednostek intermodalnych (kontenerów), pojazdów drogowych i szyn."
+    },
+    {
+      "id": "q10",
+      "prompt": "Które z poniższych rozwiązań infrastruktury drogowej i węzłowej wpisuje się w wyzwania technologiczne dążenia do zeroemisyjności (NET ZERO 2050) w transporcie ciężkim?",
+      "options": [
+        "Rozbudowa dedykowanej infrastruktury ładowania elektrycznego oraz stacji tankowania paliw alternatywnych (wodór, metanol) dla zeroemisyjnych pojazdów ciężarowych.",
+        "Rezygnacja z napędów alternatywnych i powrót do tradycyjnych paliw ciężkich o wysokiej zawartości siarki.",
+        "Zaprzestanie budowy stacji paliw alternatywnych na rzecz rozbudowy wyłącznie klasycznych rurociągów naftowych.",
+        "Wyłączenie wszystkich urządzeń elektrycznych na terenach terminali w celu redukcji obciążenia sieci."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dekarbonizacja floty pojazdów ciężarowych wymaga zapewnienia w węzłach logistycznych i portowych punktów szybkiego ładowania oraz tankowania wodoru i metanolu."
+    }
+  ]
+}

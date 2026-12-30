@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Statki morskie i śródlądowe — parametry eksploatacyjne, stateczność i porty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne — głębokie tło #0a101d i tekst #e5e7eb zgodnie z wymaganiami */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', ui-monospace, monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 color-mix(in srgb, var(--on-surface) 6%, transparent);
+      --brass-glow: radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 46%);
+      --water-wash: linear-gradient(180deg, color-mix(in srgb, var(--tertiary) 12%, transparent) 0%, color-mix(in srgb, var(--background) 92%, var(--tertiary)) 100%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Skala typograficzna (forma Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.6rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Skala odstępów (baza 4pt) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Ruch */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Nagłówek główny (Hero) */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Nawigacja wewnątrz rozdziałów */
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      text-decoration: none;
+    }
+
+    /* Panele i karty Nocturne */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Sekcje narracyjne */
+    .chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chapter-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .tabular {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Siatki adaptacyjne */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .kpi-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 440px) {
+      .card-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    @container (max-width: 439px) {
+      .card-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Karty kluczowych metryk */
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-value-mono {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tagi i statusy */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    /* Przyciski */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Kontrolki formularza */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .field-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-right: var(--space-lg);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Tabele akademickie */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Wzory i definicje */
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .formula-expr {
+      font-family: var(--font-label);
+      font-size: 1.02rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interaktywne etykiety schematu statku */
+    .dim-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .dim-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .dim-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .dim-pill[aria-pressed="true"] {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Pasek podziału wyporności */
+    .mass-bar-track {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline-strong);
+      background: var(--background);
+    }
+
+    .mass-seg-ldt {
+      background: var(--data-context);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .mass-seg-stores {
+      background: var(--data-4);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .mass-seg-dwcc {
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .swatch-ldt { background: var(--data-context); }
+    .swatch-stores { background: var(--data-4); }
+    .swatch-dwcc { background: var(--data-1); }
+    .swatch-sky { background: var(--data-2); }
+    .swatch-mint { background: var(--data-3); }
+
+    /* Kontenery SVG */
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 280px;
+      display: grid;
+      align-items: center;
+    }
+
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Powiadomienia i statusy obliczeń */
+    .status-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .status-ok {
+      background: var(--mint-tint);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+      color: var(--on-surface);
+    }
+
+    .status-warn {
+      background: var(--brass-tint);
+      border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+      color: var(--on-surface);
+    }
+
+    .status-danger {
+      background: var(--error-tint);
+      border-color: color-mix(in srgb, var(--error) 50%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Karty floty */
+    .fleet-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      box-shadow: var(--panel-highlight);
+    }
+
+    .fleet-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.875rem;
+    }
+
+    /* Szczegóły rozwijane (secondary detail) */
+    details.academic-note {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.academic-note summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    details.academic-note[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Stopka */
+    .footer-note {
+      border-top: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Animacje pojawiania */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-hidden {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-pair-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .panel, .panel-low {
+        padding: var(--space-md);
+      }
+      .field-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/srodki-transportu" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Środki transportu</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Statki morskie i śródlądowe</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">Podręcznik inżynierii transportu wodnego · Geometria · Hydrostatyka · Eksploatacja</p>
+      <h1 class="hero-title">Statki morskie i śródlądowe — <em>parametry</em> eksploatacyjne, stateczność i porty</h1>
+      <p class="hero-lede">
+        Złożoną bryłę kadłuba w projektowaniu portów redukuje się do prostopadłościanu zastępczego <strong>L<sub>pp</sub> &times; B &times; T</strong>, ale o zdolności przewozowej decyduje dopiero rozróżnienie między masą wypartej wody (<strong>&Delta;</strong>, <strong>DWT</strong>, <strong>DWCC</strong>) a kubaturą pomieszczeń ładunkowych (<strong>GT</strong>, <strong>NT</strong>, <strong>V<sub>ład</sub></strong>) oraz zachowanie bezpiecznej stateczności poprzecznej.
+      </p>
+
+      <nav class="toc-bar" aria-label="Spis rozdziałów">
+        <a class="toc-link" href="#rozdzial-1">I. Geometria i C<sub>B</sub></a>
+        <a class="toc-link" href="#rozdzial-2">II. Wyporność vs pojemność</a>
+        <a class="toc-link" href="#rozdzial-3">III. Kalkulator DWT i &Delta;</a>
+        <a class="toc-link" href="#rozdzial-4">IV. Stateczność poprzeczna</a>
+        <a class="toc-link" href="#rozdzial-5">V. Flota i porty</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Przegląd podstawowych zależności -->
+    <section aria-label="Kluczowe zależności inżynierskie">
+      <div class="card-grid">
+        <article class="kpi-card">
+          <span class="coord-label">Prawo Archimedesa</span>
+          <div class="kpi-value-mono">&Delta; = L<sub>pp</sub> &middot; B &middot; T &middot; C<sub>B</sub> &middot; &rho;</div>
+          <p class="kpi-note">Wyporność pełna [t] równa się masie wypartej wody przez podwodną część kadłuba.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="coord-label">Bilans masowy statku</span>
+          <div class="kpi-value-mono">DWT = &Delta; &minus; LDT</div>
+          <p class="kpi-note">Nośność całkowita obejmuje ładunek, paliwo, wodę, smary, zapasy i balast.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="coord-label">Realna ładowność</span>
+          <div class="kpi-value-mono">DWCC &approx; 90&ndash;95% DWT</div>
+          <p class="kpi-note">Nośność netto to faktyczna masa towaru handlowego po odjęciu zapasów rejsowych.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="coord-label">Bezpieczeństwo dna</span>
+          <div class="kpi-value-mono">UKC<sub>min</sub> = 0,50 m</div>
+          <p class="kpi-note">Minimalny zapas wody pod stępką przyjmowany standardowo na śródlądowych drogach wodnych w Polsce.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ I: GEOMETRIA KADŁUBA I PROSTOPADŁOŚCIAN ZASTĘPCZY -->
+    <section id="rozdzial-1" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="deck-brass">Rozdział I · Geometria kadłuba i nawigacja przy nabrzeżu</p>
+        <h2 class="chapter-title">Wymiary główne (L, B, T, H) i <em>współczynnik</em> pełnotliwości C<sub>B</sub></h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <span class="coord-label">Interaktywny schemat geometryczny kadłuba</span>
+            <span class="badge badge-brass" id="schema-cb-badge">C<sub>B</sub> = 0,80</span>
+          </div>
+
+          <div class="svg-well">
+            <svg id="hull-svg" class="svg-diagram" viewBox="0 0 760 390" role="img" aria-label="Schemat wymiarów głównych statku i prostopadłościanu zastępczego">
+              <defs>
+                <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--tertiary)" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="var(--background)" stop-opacity="0.55" />
+                </linearGradient>
+              </defs>
+
+              <!-- Tło wody i dno akwenu -->
+              <rect id="svg-water-rect" x="20" y="185" width="720" height="145" fill="url(#waterGrad)" />
+              <line id="svg-waterline" x1="20" y1="185" x2="740" y2="185" stroke="var(--tertiary)" stroke-width="2" />
+              <line id="svg-seabed" x1="20" y1="330" x2="740" y2="330" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="28" y="348" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">DNO AKWENU (h)</text>
+              <text x="28" y="177" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">WODNICA (POZIOM LUSTRA WODY)</text>
+
+              <!-- Prostopadłościan zastępczy Lpp x T (cień konstrukcyjny) -->
+              <rect id="svg-block-rect" x="145" y="185" width="465" height="90" fill="var(--primary)" fill-opacity="0.09" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="5 4" />
+
+              <!-- Kadłub profil boczny -->
+              <path id="svg-hull-body" d="M 118 115 L 620 115 Q 675 115 695 145 L 675 245 Q 665 275 610 275 L 145 275 Q 115 275 110 230 L 118 115 Z"
+                    fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+
+              <!-- Nadbudówka rufowa i dziobowa strefa zderzeniowa -->
+              <rect x="140" y="75" width="95" height="40" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+              <rect x="160" y="55" width="42" height="20" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+
+              <!-- Piony PR/AP i PD/FP -->
+              <line id="svg-ap-line" x1="145" y1="95" x2="145" y2="295" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <line id="svg-fp-line" x1="610" y1="95" x2="610" y2="295" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="145" y="310" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">PR / AP</text>
+              <text x="610" y="310" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">PD / FP</text>
+
+              <!-- Linia wymiarowa Lc / LOA -->
+              <g id="dim-group-loa">
+                <line x1="110" y1="28" x2="695" y2="28" stroke="var(--primary)" stroke-width="1.8" />
+                <line x1="110" y1="20" x2="110" y2="120" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="695" y1="20" x2="695" y2="145" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="402" y="21" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="600">Lc / LOA (Długość całkowita)</text>
+              </g>
+
+              <!-- Linia wymiarowa Lpp / LBP -->
+              <g id="dim-group-lpp">
+                <line x1="145" y1="368" x2="610" y2="368" stroke="var(--data-2)" stroke-width="1.8" />
+                <text x="378" y="384" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="12" font-weight="600">Lpp / LBP (Długość między pionami)</text>
+              </g>
+
+              <!-- Linia wymiarowa H / D (wysokość boczna) -->
+              <g id="dim-group-h">
+                <line x1="78" y1="115" x2="78" y2="275" stroke="var(--data-3)" stroke-width="2" />
+                <line x1="70" y1="115" x2="118" y2="115" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="70" y1="275" x2="145" y2="275" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="68" y="198" text-anchor="end" fill="var(--data-3)" font-family="var(--font-label)" font-size="12" font-weight="600">H / D</text>
+              </g>
+
+              <!-- Linia wymiarowa T (zanurzenie) i F (wolna burta) -->
+              <g id="dim-group-tf">
+                <line id="svg-f-line" x1="712" y1="115" x2="712" y2="185" stroke="var(--data-3)" stroke-width="2" />
+                <text id="svg-f-label" x="720" y="155" fill="var(--data-3)" font-family="var(--font-label)" font-size="12" font-weight="600">F</text>
+
+                <line id="svg-t-line" x1="712" y1="185" x2="712" y2="275" stroke="var(--primary)" stroke-width="2.5" />
+                <text id="svg-t-label" x="720" y="232" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="600">T</text>
+
+                <line id="svg-ukc-line" x1="712" y1="275" x2="712" y2="330" stroke="var(--data-4)" stroke-width="2.5" />
+                <text id="svg-ukc-label" x="720" y="307" fill="var(--data-4)" font-family="var(--font-label)" font-size="12" font-weight="600">UKC</text>
+              </g>
+
+              <!-- Opis prostopadłościanu zastępczego -->
+              <text id="svg-cb-text" x="378" y="234" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="12">
+                &nabla; = Lpp &middot; B &middot; T &middot; CB
+              </text>
+            </svg>
+          </div>
+
+          <!-- Suwaki schematu -->
+          <div class="control-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="schema-draft-slider">
+                <span>Zanurzenie T</span>
+                <span class="tabular" id="schema-draft-readout">10,0 m</span>
+              </label>
+              <input type="range" id="schema-draft-slider" min="4.0" max="15.5" step="0.2" value="10.0" oninput="updateHullSchematic(this.value, null)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="schema-cb-slider">
+                <span>Pełnotliwość C<sub>B</sub></span>
+                <span class="tabular" id="schema-cb-readout">0,80</span>
+              </label>
+              <input type="range" id="schema-cb-slider" min="0.52" max="0.88" step="0.01" value="0.80" oninput="updateHullSchematic(null, this.value)">
+            </div>
+          </div>
+
+          <div class="observation-well" style="margin-top: var(--space-md);" id="schema-live-summary">
+            <span class="mono-label">Stan przekroju referencyjnego (H = 18,0 m, h = 14,5 m)</span>
+            <p class="prose" style="margin-top: var(--space-xs);" id="schema-live-text">
+              Przy zanurzeniu <strong>T = 10,0 m</strong> wolna burta wynosi <strong>F = 8,0 m</strong>, a zapas wody pod stępką to <strong>UKC = 4,5 m</strong>. Kadłub wypełnia <strong>80%</strong> objętości prostopadłościanu zastępczego.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: klikalne definicje wymiarów -->
+        <div class="panel-low">
+          <p class="coord-label" style="margin: 0 0 var(--space-sm) 0;">Wybierz parametr, aby zobaczyć definicję i znaczenie portowe</p>
+          <div class="dim-pill-grid" id="dim-selector" role="group" aria-label="Wybór wymiaru statku">
+            <button type="button" class="dim-pill" data-dim="loa" aria-pressed="true" onclick="selectDimension('loa')">L<sub>c</sub> / LOA</button>
+            <button type="button" class="dim-pill" data-dim="lpp" aria-pressed="false" onclick="selectDimension('lpp')">L<sub>pp</sub> / LBP</button>
+            <button type="button" class="dim-pill" data-dim="b" aria-pressed="false" onclick="selectDimension('b')">B (Szerokość)</button>
+            <button type="button" class="dim-pill" data-dim="h" aria-pressed="false" onclick="selectDimension('h')">H / D</button>
+            <button type="button" class="dim-pill" data-dim="t" aria-pressed="false" onclick="selectDimension('t')">T (Zanurzenie)</button>
+            <button type="button" class="dim-pill" data-dim="f" aria-pressed="false" onclick="selectDimension('f')">F (Wolna burta)</button>
+            <button type="button" class="dim-pill" data-dim="ukc" aria-pressed="false" onclick="selectDimension('ukc')">Zap / UKC</button>
+            <button type="button" class="dim-pill" data-dim="cb" aria-pressed="false" onclick="selectDimension('cb')">C<sub>B</sub> (Pełnotliwość)</button>
+          </div>
+
+          <div class="observation-well" style="margin-top: var(--space-md);" id="dim-detail-box">
+            <span class="badge badge-brass" id="dim-detail-code">L<sub>c</sub> / LOA</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);" id="dim-detail-title">Długość całkowita (Length Overall)</h3>
+            <p class="prose" id="dim-detail-desc">
+              Odległość pozioma między skrajnymi punktami kadłuba na dziobie i rufie. Decyduje bezpośrednio o tym, czy jednostka zmieści się wzdłuż wyznaczonego nabrzeża, w śluzie oraz czy obróci się bezpiecznie na portowej obrotnicy.
+            </p>
+            <div class="formula-box" style="margin-top: var(--space-md);">
+              <span class="mono-label">Relacja projektowa</span>
+              <span class="formula-expr" id="dim-detail-formula">L<sub>pp</sub> &approx; 0,90 &middot; L<sub>c</sub></span>
+            </div>
+          </div>
+
+          <details class="academic-note" style="margin-top: var(--space-md);">
+            <summary>Dlaczego w obliczeniach zastępujemy statek prostopadłościanem?</summary>
+            <p class="prose-muted">
+              Każdy statek ma inny kształt dziobnicy i nawisu rufowego, natomiast nabrzeża, dalby cumownicze i urządzenia odbojowe projektuje się jako uniwersalne stanowiska dla wielu jednostek. Odcięcie skrajnych stref zderzeniowych pionem dziobowym (PD/FP) i pionem rufowym (PR/AP) redukuje statek do długości <strong>L<sub>pp</sub></strong>, szerokości <strong>B</strong> (na śródokręciu) i zanurzenia <strong>T</strong>. Części skrajne mogą ulec uszkodzeniu przy kolizji bez utraty pływalności i stateczności głównego kadłuba.
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Czynniki wpływające na zanurzenie T -->
+      <div class="panel-low">
+        <h3 class="subhead">Warianty zanurzenia (T) oraz wpływ zasolenia i temperatury</h3>
+        <div class="split-equal">
+          <p class="prose">
+            W dokumentacji statkowej <strong>zanurzenie (T)</strong> nie jest wartością stałą. Odróżnia się zanurzenie konstrukcyjne (maksymalne w wodzie słonej w warunkach letnich, wyznaczane na marce Plimsolla) od <strong>zanurzenia pod balastem</strong> (jednostka bez ładunku handlowego, z napełnionymi zbiornikami balastowymi dla zachowania stateczności i zanurzenia śruby). Podczas załadunku zbiorniki balastowe są opróżniane.
+          </p>
+          <p class="prose-muted">
+            O głębokości zanurzenia decydują także warunki hydrometeorologiczne: <strong>zasolenie</strong> (gęstość wody morskiej &approx; 1,025&nbsp;t/m&sup3; vs słodkiej 1,000&nbsp;t/m&sup3;) oraz <strong>temperatura i zlodzenie</strong> (zimowa linia ładunkowa dopuszcza mniejsze zanurzenie niż letnia). Eksploatacyjnie utrzymuje się również lekkie <strong>przegłębienie na rufę</strong>, które poprawia sprawność pędnika i relację zużycia paliwa do prędkości.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ II: PARAMETRY WYPORNOŚCIOWE VS POJEMNOŚCIOWE -->
+    <section id="rozdzial-2" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="deck-brass">Rozdział II · Bilans masowy a objętościowy statku towarowego</p>
+        <h2 class="chapter-title">Wyporność i nośność (<em>&Delta;, DWT, DWCC</em>) a pojemność (<em>GT, NT, SF</em>)</h2>
+      </div>
+
+      <p class="prose">
+        Jedną z najważniejszych umiejętności w planowaniu przewozów morskich jest bezbłędne rozdzielenie parametrów <strong>wypornościowych (masowych, w tonach)</strong> od parametrów <strong>pojemnościowych (kubaturowych, objętościowych)</strong>. Zbyt ciężki ładunek wyczerpie najpierw nośność (<em>DWT/DWCC</em>) zanim zapełni ładownię; ładunek lekki i przestrzenny zapełni kubaturę ładowni (<em>V<sub>ład</sub></em>), zanim statek osiągnie maksymalne zanurzenie.
+      </p>
+
+      <div class="split-equal">
+        <article class="panel">
+          <span class="badge badge-brass">Grupa I · Parametry wypornościowe (masowe)</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Ile waży statek i ile masy może przyjąć?</h3>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Parametr</th>
+                  <th>Zakres definicyjny</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tabular"><strong>LDT</strong></td>
+                  <td>Wyporność lekka (bezładunkowa)</td>
+                  <td>Masa samego „pustego” statku: kadłub, maszynownia, stałe wyposażenie bez paliwa i ładunku.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>&Delta;</strong></td>
+                  <td>Wyporność pełna (ciężka / ładunkowa)</td>
+                  <td>Całkowita masa załadowanego statku do letniej wodnicy ładunkowej: <code>&Delta; = LDT + DWT</code>.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>DWT</strong></td>
+                  <td>Nośność brutto (całkowita)</td>
+                  <td>Maksymalna masa wszystkich obciążeń zmiennych: ładunek + bunkier + woda + zapasy + balast.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>DWCC</strong></td>
+                  <td>Nośność netto (ładowność)</td>
+                  <td>Realna masa samego towaru handlowego: <code>DWCC = DWT &minus; zapasy i paliwo</code> (ok. 90&ndash;95% DWT).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <span class="badge">Grupa II · Parametry pojemnościowe (kubaturowe)</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Ile przestrzeni zajmuje kadłub i ładunek?</h3>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Parametr</th>
+                  <th>Zakres definicyjny</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tabular"><strong>GT / BRT</strong></td>
+                  <td>Pojemność rejestrowa brutto</td>
+                  <td>Całkowita objętość wszystkich zamkniętych przestrzeni statku; miernik wielkości do statystyk i taryf.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>NT / NRT</strong></td>
+                  <td>Pojemność rejestrowa netto</td>
+                  <td>Objętość przestrzeni przeznaczonych bezpośrednio na ładunek lub pasażerów (zarobkowanie); podstawa opłat portowych.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>V<sub>ład</sub></strong></td>
+                  <td>Pojemność ładunkowa</td>
+                  <td>Objętość ładowni (ziarnowa, belowa), pojemność zbiorników [m&sup3;] lub długość linii ładunkowej [m] na promach Ro-Ro.</td>
+                </tr>
+                <tr>
+                  <td class="tabular"><strong>SF</strong></td>
+                  <td>Współczynnik sztauerski</td>
+                  <td>Objętość zajmowana przez 1 tonę ładunku wraz ze szczelinami sztauerskimi [m&sup3;/t]. Wskazuje limit masowy vs objętościowy.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- Przykład rzeczywisty: M/T Bow Star -->
+      <div class="panel-low">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+          <h3 class="subhead" style="margin: 0;">Przykład referencyjny: bilans masowy zbiornikowca M/T Bow Star</h3>
+          <span class="badge badge-mint">Różnica: DWT &ne; masa samego towaru</span>
+        </div>
+        <p class="prose-muted" style="margin-bottom: var(--space-md);">
+          Gdy specyfikacja statku podaje wyporność pełną <strong>63 959 t</strong> oraz nośność brutto <strong>DWT = 49 487 t</strong>, wyporność lekka (sama konstrukcja statku) wynosi dokładnie <code>63 959 &minus; 49 487 = 14 472 t</code>. Wartość 49 487 t obejmuje również bunkier (paliwo statkowe), wodę słodką, smary i zapasy załogi — dlatego realna masa przewożonego paliwa płynnego (<strong>DWCC</strong>) wynosi ok. <strong>45 000&ndash;47 000 t</strong>.
+        </p>
+
+        <div class="mass-bar-track" aria-hidden="true">
+          <div class="mass-seg-ldt" style="width: 22.6%;"></div>
+          <div class="mass-seg-stores" style="width: 5.5%;"></div>
+          <div class="mass-seg-dwcc" style="width: 71.9%;"></div>
+        </div>
+        <div class="legend-row" style="margin-top: var(--space-sm);">
+          <span class="legend-item"><span class="swatch swatch-ldt"></span> Wyporność lekka LDT: 14 472 t (22,6%)</span>
+          <span class="legend-item"><span class="swatch swatch-stores"></span> Bunkier, woda, zapasy i balast: ~3 500 t (5,5%)</span>
+          <span class="legend-item"><span class="swatch swatch-dwcc"></span> Ładowność netto DWCC: ~45 987 t (71,9%)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ III: INTERAKTYWNY KALKULATOR WYPORNOŚCI I NOŚNOŚCI -->
+    <section id="rozdzial-3" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="deck-brass">Rozdział III · Narzędzie inżynierskie</p>
+        <h2 class="chapter-title">Interaktywny kalkulator <em>wyporności</em> i nośności statku</h2>
+      </div>
+
+      <p class="prose">
+        Wybierz gotowy profil jednostki lub wprowadź własne parametry geometryczne, masowe i hydrologiczne. Kalkulator wyznacza objętość wypartej wody (<strong>&nabla;</strong>), wyporność (<strong>&Delta;</strong>), nośność brutto (<strong>DWT</strong>), ładowność netto (<strong>DWCC</strong>), wolną burtę (<strong>F</strong>), zapas wody pod stępką (<strong>UKC</strong>) oraz weryfikuje ograniczenia zanurzenia przy zmianie zasolenia wody.
+      </p>
+
+      <div class="panel">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div class="btn-row" role="group" aria-label="Gotowe profile statków">
+            <button type="button" class="btn btn-active" id="preset-tanker" onclick="loadVesselPreset('tanker')">Zbiornikowiec (Bow Star)</button>
+            <button type="button" class="btn" id="preset-container" onclick="loadVesselPreset('container')">Kontenerowiec Bałtycki</button>
+            <button type="button" class="btn" id="preset-bulker" onclick="loadVesselPreset('bulker')">Masowiec Handysize</button>
+            <button type="button" class="btn" id="preset-barge" onclick="loadVesselPreset('barge')">Barka śródlądowa (Kl. IV)</button>
+          </div>
+          <button type="button" class="btn" id="calc-reset-btn" onclick="resetCalculator(this)">Przywróć domyślne</button>
+        </div>
+
+        <div class="split-layout">
+          <!-- Panel wejść -->
+          <div class="panel-low">
+            <span class="coord-label">Parametry geometryczne i masowe</span>
+
+            <div class="control-grid" style="margin-top: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="num-lpp"><span>Długość L<sub>pp</sub> [m]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-lpp" min="40" max="320" step="1" value="174" aria-label="Suwak długości między pionami" oninput="syncLppFromSlider(this.value)">
+                  <input type="number" id="num-lpp" min="40" max="320" step="1" value="174" oninput="syncLppFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-b"><span>Szerokość B [m]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-b" min="6" max="54" step="0.2" value="32.2" aria-label="Suwak szerokości" oninput="syncBFromSlider(this.value)">
+                  <input type="number" id="num-b" min="6" max="54" step="0.2" value="32.2" oninput="syncBFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-t"><span>Zanurzenie T [m]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-t" min="1.2" max="18.0" step="0.1" value="13.2" aria-label="Suwak zanurzenia" oninput="syncTFromSlider(this.value)">
+                  <input type="number" id="num-t" min="1.2" max="18.0" step="0.1" value="13.2" oninput="syncTFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-h"><span>Wysokość boczna H [m]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-h" min="2.5" max="28.0" step="0.1" value="19.1" aria-label="Suwak wysokości bocznej" oninput="syncHFromSlider(this.value)">
+                  <input type="number" id="num-h" min="2.5" max="28.0" step="0.1" value="19.1" oninput="syncHFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-cb"><span>Pełnotliwość C<sub>B</sub> [-]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-cb" min="0.48" max="0.90" step="0.01" value="0.84" aria-label="Suwak współczynnika pełnotliwości" oninput="syncCbFromSlider(this.value)">
+                  <input type="number" id="num-cb" min="0.48" max="0.90" step="0.01" value="0.84" oninput="syncCbFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-ldt"><span>Wyporność lekka LDT [t]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-ldt" min="200" max="35000" step="50" value="14472" aria-label="Suwak wyporności lekkiej" oninput="syncLdtFromSlider(this.value)">
+                  <input type="number" id="num-ldt" min="200" max="35000" step="50" value="14472" oninput="syncLdtFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-stores"><span>Rezerwa zapasów [% DWT]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-stores" min="2" max="15" step="0.5" value="7" aria-label="Suwak rezerwy zapasów" oninput="syncStoresFromSlider(this.value)">
+                  <input type="number" id="num-stores" min="2" max="15" step="0.5" value="7" oninput="syncStoresFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="num-depth"><span>Głębokość akwenu h [m]</span></label>
+                <div class="field-pair">
+                  <input type="range" id="slider-depth" min="2.0" max="22.0" step="0.1" value="15.0" aria-label="Suwak głębokości akwenu" oninput="syncDepthFromSlider(this.value)">
+                  <input type="number" id="num-depth" min="2.0" max="22.0" step="0.1" value="15.0" oninput="syncDepthFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="select-rho"><span>Gęstość wody &rho; [t/m&sup3;]</span></label>
+                <select id="select-rho" onchange="updateCalculator()">
+                  <option value="1.025">Woda oceaniczna letnia (1,025 t/m&sup3;)</option>
+                  <option value="1.028">Woda słona zimowa (1,028 t/m&sup3;)</option>
+                  <option value="1.007">Woda słonawa — Bałtyk (1,007 t/m&sup3;)</option>
+                  <option value="1.000">Woda słodka śródlądowa (1,000 t/m&sup3;)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="select-sf"><span>Ładunek (współczynnik SF)</span></label>
+                <select id="select-sf" onchange="updateCalculator()">
+                  <option value="0.45">Ruda żelaza (SF = 0,45 m&sup3;/t)</option>
+                  <option value="1.18" selected>Paliwo płynne (SF = 1,18 m&sup3;/t)</option>
+                  <option value="1.35">Zboże / ziarno (SF = 1,35 m&sup3;/t)</option>
+                  <option value="2.10">Drobnica / kontenery (SF = 2,10 m&sup3;/t)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel wyników na żywo -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="kpi-pair-grid">
+              <div class="kpi-card">
+                <span class="coord-label">Wyporność pełna (&Delta;)</span>
+                <div class="kpi-value-mono" id="out-disp">63 727 t</div>
+                <span class="kpi-note" id="out-vol">&nabla; = 62 173 m&sup3;</span>
+              </div>
+              <div class="kpi-card">
+                <span class="coord-label">Nośność brutto (DWT)</span>
+                <div class="kpi-value-mono" style="color: var(--primary);" id="out-dwt">49 255 t</div>
+                <span class="kpi-note" id="out-dwt-ratio">77,3% wyporności &Delta;</span>
+              </div>
+              <div class="kpi-card">
+                <span class="coord-label">Ładowność netto (DWCC)</span>
+                <div class="kpi-value-mono" style="color: var(--positive);" id="out-dwcc">45 807 t</div>
+                <span class="kpi-note" id="out-stores">Zapasy i bunkier: 3 448 t</span>
+              </div>
+              <div class="kpi-card">
+                <span class="coord-label">Wymagana kubatura V<sub>ład</sub></span>
+                <div class="kpi-value-mono" id="out-cargo-vol">54 052 m&sup3;</div>
+                <span class="kpi-note" id="out-freeboard">Wolna burta F = 5,9 m</span>
+              </div>
+            </div>
+
+            <!-- Wykres dekompozycji wyporności -->
+            <div class="observation-well">
+              <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+                <span class="mono-label">Struktura masy wypornościowej (&Delta;)</span>
+                <span class="tabular" style="font-size: 0.85rem; color: var(--tertiary);" id="out-loa-est">Szacowane L<sub>c</sub> &approx; 193 m</span>
+              </div>
+              <div class="mass-bar-track" aria-hidden="true">
+                <div class="mass-seg-ldt" id="calc-bar-ldt" style="width: 22.7%;"></div>
+                <div class="mass-seg-stores" id="calc-bar-stores" style="width: 5.4%;"></div>
+                <div class="mass-seg-dwcc" id="calc-bar-dwcc" style="width: 71.9%;"></div>
+              </div>
+              <div class="legend-row" style="margin-top: var(--space-sm);">
+                <span class="legend-item"><span class="swatch swatch-ldt"></span> LDT (<span id="pct-ldt">22,7%</span>)</span>
+                <span class="legend-item"><span class="swatch swatch-stores"></span> Zapasy (<span id="pct-stores">5,4%</span>)</span>
+                <span class="legend-item"><span class="swatch swatch-dwcc"></span> DWCC (<span id="pct-dwcc">71,9%</span>)</span>
+              </div>
+            </div>
+
+            <!-- Ostrzeżenia nawigacyjne i marka Plimsolla -->
+            <div id="calc-status-banner" class="status-banner status-ok" role="status" aria-live="polite">
+              <strong id="calc-status-title">Warunki nawigacyjne i załadunkowe prawidłowe</strong>
+              <span id="calc-status-desc">Zapas wody pod stępką UKC = 1,80 m przekracza bezpieczne minimum.</span>
+            </div>
+
+            <div class="observation-well">
+              <span class="mono-label">Efekt przejścia do wody słodkiej (&rho; = 1,000 t/m&sup3;)</span>
+              <p class="prose-muted" style="margin-top: var(--space-xs);" id="out-freshwater-note">
+                Przy tej samej masie &Delta; wejście z oceanu do ujścia rzeki o wodzie słodkiej zwiększy zanurzenie o <strong>+0,33 m</strong> (do <strong>13,53 m</strong>), co zmniejszy UKC.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ IV: STATECZNOŚĆ POPRZECZNA -->
+    <section id="rozdzial-4" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="deck-brass">Rozdział IV · Mechanika równowagi na fali</p>
+        <h2 class="chapter-title">Stateczność <em>poprzeczna</em> — G, B, metacentrum M i moment prostujący</h2>
+      </div>
+
+      <p class="prose">
+        Statek towarowy zachowuje bezpieczeństwo na morzu tylko wtedy, gdy po przechyle bocznym (wywołanym falą, wiatrem lub przesunięciem ładunku) wraca samoczynnie do położenia równowagi. Warunkuje to wzajemne położenie dwóch punktów: <strong>środka ciężkości (G)</strong> oraz <strong>metacentrum poprzecznego (M)</strong>, wokół którego obraca się linia działania siły wyporu z przesuniętego <strong>środka wyporu (B<sub>&phi;</sub>)</strong>.
+      </p>
+
+      <div class="split-layout">
+        <!-- Symulator SVG przekroju poprzecznego -->
+        <div class="panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <span class="coord-label">Symulator przechyłu i ramienia prostującego GZ</span>
+            <span class="badge badge-mint" id="stab-state-badge">Stateczność dodatnia (GM &gt; 0)</span>
+          </div>
+
+          <div class="svg-well">
+            <svg id="stability-svg" class="svg-diagram" viewBox="0 0 740 360" role="img" aria-label="Symulacja stateczności poprzecznej statku">
+              <!-- Tło wody -->
+              <rect x="10" y="190" width="440" height="160" fill="var(--tertiary)" fill-opacity="0.11" />
+              <line x1="10" y1="190" x2="450" y2="190" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="18" y="182" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">LINIA WODY (WL)</text>
+
+              <!-- Przechylony przekrój kadłuba -->
+              <g id="stab-hull-group" transform="translate(230, 190) rotate(12)">
+                <!-- Kadłub -->
+                <path d="M -110 -85 L 110 -85 L 102 45 Q 98 78 65 82 L -65 82 Q -98 78 -102 45 Z"
+                      fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+                <!-- Oś symetrii -->
+                <line x1="0" y1="-150" x2="0" y2="95" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 3" />
+
+                <!-- Punkt K (stępka) -->
+                <circle cx="0" cy="82" r="4" fill="var(--on-surface-variant)" />
+                <text x="8" y="95" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">K</text>
+
+                <!-- Punkt B0 (środek wyporu w pionie) -->
+                <circle cx="0" cy="40" r="3.5" fill="var(--data-context)" />
+
+                <!-- Punkt M (metacentrum) -->
+                <circle id="stab-pt-m" cx="0" cy="-42" r="5" fill="var(--data-2)" />
+                <text id="stab-lbl-m" x="10" y="-42" fill="var(--data-2)" font-family="var(--font-label)" font-size="12" font-weight="600">M</text>
+
+                <!-- Punkt G (środek ciężkości) -->
+                <circle id="stab-pt-g" cx="0" cy="-12" r="5.5" fill="var(--primary)" />
+                <text id="stab-lbl-g" x="-22" y="-12" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="600">G</text>
+              </g>
+
+              <!-- Przesunięty środek wyporu B_phi i wektory sił w układzie globalnym -->
+              <g id="stab-vectors-group">
+                <line id="stab-buoyancy-line" x1="255" y1="220" x2="255" y2="85" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 3" />
+                <circle id="stab-pt-bphi" cx="255" cy="225" r="5" fill="var(--data-3)" />
+                <text id="stab-lbl-bphi" x="264" y="232" fill="var(--data-3)" font-family="var(--font-label)" font-size="12" font-weight="600">B&#x03C6;</text>
+
+                <!-- Wektor ciężaru z G w dół -->
+                <line id="stab-weight-vec" x1="230" y1="178" x2="230" y2="255" stroke="var(--primary)" stroke-width="2.5" />
+                <!-- Ramię prostujące GZ -->
+                <line id="stab-gz-line" x1="230" y1="178" x2="255" y2="178" stroke="var(--data-4)" stroke-width="3" />
+                <text id="stab-gz-label" x="242" y="169" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11" font-weight="600">GZ</text>
+              </g>
+
+              <!-- Prawa część SVG: Krzywa ramienia prostującego GZ(φ) -->
+              <g transform="translate(475, 45)">
+                <rect x="0" y="0" width="245" height="275" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="12" y="22" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">KRZYWA RAMIENIA GZ(&phi;)</text>
+                <!-- Osie wykresu -->
+                <line x1="25" y1="150" x2="230" y2="150" stroke="var(--outline)" stroke-width="1" />
+                <line x1="25" y1="45" x2="25" y2="250" stroke="var(--outline)" stroke-width="1" />
+                <text x="225" y="164" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">&phi; [0&deg;&ndash;45&deg;]</text>
+                <text x="30" y="55" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">+GZ</text>
+                <text x="30" y="248" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">&minus;GZ</text>
+
+                <!-- Ścieżka krzywej GZ -->
+                <path id="gz-curve-path" d="M 25 150 Q 120 75 215 110" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+                <!-- Aktualny punkt -->
+                <circle id="gz-curve-dot" cx="85" cy="112" r="5" fill="var(--data-4)" stroke="var(--background)" stroke-width="1.5" />
+                <text id="gz-curve-readout" x="12" y="266" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">GZ = 0,25 m</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="control-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="stab-heel-slider">
+                <span>Kąt przechyłu &phi;</span>
+                <span class="tabular" id="stab-heel-readout">+12&deg;</span>
+              </label>
+              <input type="range" id="stab-heel-slider" min="-30" max="30" step="1" value="12" oninput="updateStabilitySim(this.value, null)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="stab-gm-slider">
+                <span>Wysokość metacentryczna GM</span>
+                <span class="tabular" id="stab-gm-readout">+1,20 m</span>
+              </label>
+              <input type="range" id="stab-gm-slider" min="-1.0" max="2.6" step="0.1" value="1.2" oninput="updateStabilitySim(null, this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Wyjaśnienie stanów równowagi -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="formula-box">
+            <span class="mono-label">Zależności stateczności początkowej</span>
+            <span class="formula-expr">GM = KM &minus; KG = KB + BM &minus; KG</span>
+            <span class="formula-expr">GZ &approx; GM &middot; sin(&phi;) &nbsp;|&nbsp; M<sub>p</sub> = &Delta; &middot; g &middot; GZ</span>
+          </div>
+
+          <div class="panel-low" style="display: grid; gap: var(--space-sm);">
+            <h3 class="subhead" style="margin: 0;">Trzy stany równowagi statku</h3>
+            <div class="observation-well">
+              <span class="badge badge-mint">GM &gt; 0 &middot; Stateczność dodatnia</span>
+              <p class="prose-muted" style="margin-top: var(--space-xs);">
+                Punkt <strong>M</strong> leży powyżej <strong>G</strong>. Powstaje para sił wyporu i ciężaru tworząca <strong>moment prostujący</strong>, który po przejściu fali przywraca jednostkę do pionu. Zbyt duża wartość GM wywołuje jednak gwałtowne, niekomfortowe kołysanie.
+              </p>
+            </div>
+            <div class="observation-well">
+              <span class="badge badge-brass">GM = 0 &middot; Równowaga obojętna</span>
+              <p class="prose-muted" style="margin-top: var(--space-xs);">
+                Punkt <strong>G</strong> pokrywa się z <strong>M</strong>. Przy niewielkim przechyle ramię GZ wynosi zero — brak siły przywracającej statek do pionu.
+              </p>
+            </div>
+            <div class="observation-well">
+              <span class="badge badge-error">GM &lt; 0 &middot; Stateczność ujemna</span>
+              <p class="prose-muted" style="margin-top: var(--space-xs);">
+                Środek ciężkości <strong>G</strong> uniósł się powyżej <strong>M</strong> (np. przez zbyt ciężki ładunek pokładowy lub zalodzenie nadbudówek). Powstaje <strong>moment wywracający</strong> prowadzący do trwałego przechyłu lub przewrócenia statku.
+              </p>
+            </div>
+          </div>
+
+          <div class="kpi-card" id="stab-moment-card">
+            <span class="coord-label">Bieżący moment prostujący (przy &Delta; z kalkulatora)</span>
+            <div class="kpi-value-mono" id="stab-moment-val">+155,7 MN&middot;m</div>
+            <span class="kpi-note" id="stab-moment-desc">Moment dodatni przeciwdziała przechyłowi i prostuje kadłub.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ V: RODZAJE STATKÓW, ŻEGLUGA ŚRÓDLĄDOWA I PORTY -->
+    <section id="rozdzial-5" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="deck-brass">Rozdział V · Taksonomia floty i wymagania infrastruktury portowej</p>
+        <h2 class="chapter-title">Rodzaje statków <em>morskich</em>, żegluga śródlądowa i obsługa portowa</h2>
+      </div>
+
+      <p class="prose">
+        Specjalizacja konstrukcyjna floty zależy od akwenu oraz technologii przeładunku. W żegludze morskiej jednostki dzieli się według kryterium <strong>funkcjonalnego</strong> (towarowe, pasażerskie, rybackie, specjalne, pomocnicze), <strong>środowiskowego</strong> (morskie, morsko-śródlądowe, śródlądowe) i <strong>konstrukcyjnego</strong> (liczba kadłubów, rodzaj wyporności, napęd, typ pędnika, materiał). W żegludze śródlądowej obowiązuje uproszczony podział na jednostki towarowe, flotę pomocniczą oraz jednostki techniczne.
+      </p>
+
+      <!-- Interaktywny filtr klas statków -->
+      <div class="panel">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <span class="coord-label">Eksplorator klas statków i terminali portowych</span>
+          <div class="btn-row" role="group" aria-label="Filtruj typy statków">
+            <button type="button" class="btn btn-active" id="flt-all" onclick="filterFleet('all')">Wszystkie (6)</button>
+            <button type="button" class="btn" id="flt-sea" onclick="filterFleet('sea')">Morskie towarowe</button>
+            <button type="button" class="btn" id="flt-spec" onclick="filterFleet('spec')">Rybackie i pomocnicze</button>
+            <button type="button" class="btn" id="flt-inland" onclick="filterFleet('inland')">Śródlądowe</button>
+          </div>
+        </div>
+
+        <div class="card-grid" id="fleet-grid">
+          <article class="fleet-card" data-cat="sea">
+            <span class="badge">Morski · Zbiornikowiec</span>
+            <h3 class="subhead" style="margin: 0;">Tankowiec / Chemikaliowiec / Gazowiec / Bunkierka</h3>
+            <p class="prose-muted">
+              Jednostki do ładunków masowych płynnych (ropa, produkty naftowe, chemikalia, gaz skroplony). Bunkierki zaopatrują inne statki w paliwo na redach i w portach.
+            </p>
+            <div class="fleet-meta">
+              <div><span class="mono-label">Typowe C<sub>B</sub></span><br><strong class="tabular">0,80&ndash;0,86</strong></div>
+              <div><span class="mono-label">Przeładunek</span><br><strong>Rurociągi, ramiona, pompy</strong></div>
+            </div>
+          </article>
+
+          <article class="fleet-card" data-cat="sea">
+            <span class="badge">Morski · Kontenerowy</span>
+            <h3 class="subhead" style="margin: 0;">Kontenerowiec (komórkowy) i Con-Ro</h3>
+            <p class="prose-muted">
+              Kontenerowiec przewozi wyłącznie kontenery w prowadnicach komórkowych i na pokładzie; hybrydowy <strong>Con-Ro</strong> łączy przeładunek kontenerów z pokładami tocznymi Ro-Ro.
+            </p>
+            <div class="fleet-meta">
+              <div><span class="mono-label">Typowe C<sub>B</sub></span><br><strong class="tabular">0,60&ndash;0,70</strong></div>
+              <div><span class="mono-label">Ograniczenie</span><br><strong>Pojemność TEU i stateczność</strong></div>
+            </div>
+          </article>
+
+          <article class="fleet-card" data-cat="sea">
+            <span class="badge">Morski · Masowiec i Drobnicowiec</span>
+            <h3 class="subhead" style="margin: 0;">Masowiec / Rudowęglowiec / Drobnicowiec</h3>
+            <p class="prose-muted">
+              Masowce i rudowce przewożą suche ładunki sypkie (zboże, węgiel, rudy metali); drobnicowce i chłodniowce przystosowano do ładunków jednostkowych i wymagających regulowanej temperatury.
+            </p>
+            <div class="fleet-meta">
+              <div><span class="mono-label">Typowe C<sub>B</sub></span><br><strong class="tabular">0,78&ndash;0,85</strong></div>
+              <div><span class="mono-label">Limit</span><br><strong>DWT (ruda) vs V<sub>ład</sub> (zboże)</strong></div>
+            </div>
+          </article>
+
+          <article class="fleet-card" data-cat="sea">
+            <span class="badge">Morski · Przeładunek poziomy</span>
+            <h3 class="subhead" style="margin: 0;">Rorowiec, Samochodowiec (PCC) i Prom</h3>
+            <p class="prose-muted">
+              Ładunki kołowe wtaczane po rampach przez wrota i furty dziobowe lub rufowe. Zdolność przewozową opisuje długość linii ładunkowej [m] oraz liczba miejsc pasażerskich.
+            </p>
+            <div class="fleet-meta">
+              <div><span class="mono-label">Typowe C<sub>B</sub></span><br><strong class="tabular">0,55&ndash;0,66</strong></div>
+              <div><span class="mono-label">Urządzenia</span><br><strong>Rampy, wrota, pokłady</strong></div>
+            </div>
+          </article>
+
+          <article class="fleet-card" data-cat="spec">
+            <span class="badge badge-brass">Rybacki / Pomocniczy</span>
+            <h3 class="subhead" style="margin: 0;">Trawler, Kuter i Holownik portowy</h3>
+            <p class="prose-muted">
+              Trawler (połowy siecią ciągnioną — włokiem) i kuter (mniejszy statek rybacki) to statki rybackie. Holownik należy do floty pomocniczej (asysta manewrowa w portach).
+            </p>
+            <div class="fleet-meta">
+              <div><span class="mono-label">Typowe C<sub>B</sub></span><br><strong class="tabular">0,50&ndash;0,62</strong></div>
+              <div><span class="mono-label">Wyposażenie</span><br><strong>Wciągarki, windy kotwiczne</strong></div>
+            </div>
+          </article>
+
+          <article class="fleet-card" data-cat="inland">
+            <span class="badge badge-mint">Śródlądowy</span>
+            <h3 class="subhead" style="margin: 0;">Barki towarowe, pchacze i flota techniczna</h3>
+            <p class="prose-muted">
+              Jednostki o pełnych kształtach kadłuba i małym zanurzeniu (np. 1,6&ndash;2,5 m) dostosowane do klasy drogi wodnej. Nie mogą wychodzić na otwarte zatoki przy fali powyżej ok. 0,5&ndash;1,0 m (3&ndash;3,5&deg; B).
+            </p>
+            <div class="fleet-meta">
+              <div><span class="mono-label">Typowe C<sub>B</sub></span><br><strong class="tabular">0,85&ndash;0,90</strong></div>
+              <div><span class="mono-label">Wymóg UKC</span><br><strong>Min. 0,5 m w Polsce</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Infrastruktura portowa i zasady żeglugi śródlądowej -->
+      <div class="split-equal">
+        <article class="panel-low">
+          <span class="coord-label">Urządzenia statkowe i przeładunkowe</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Wyposażenie nabrzeżowe i pokładowe</h3>
+          <p class="prose-muted">
+            Bezpieczne utrzymanie jednostki przy nabrzeżu lub na kotwicowisku zapewniają cztery grupy urządzeń: <strong>kotwiczne</strong> (kotwice, łańcuchy, kluzy, kabestany, windy, stopery), <strong>cumownicze</strong> (liny, polery, pachołki, wciągarki), <strong>ratownicze</strong> (łodzie, tratwy pneumatyczne, sygnalizacja alarmowa) oraz <strong>przeładunkowe</strong>.
+          </p>
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            W terminalach paliwowych załadunek realizują pompy terminalowe, a wyładunek — pompy ładunkowe statku poprzez kolektory, ramiona przeładunkowe i rurociągi (bezpośredni transfer między portami morskimi, np. relacja Gdańsk Naftoport &rarr; terminal paliwowy HaminaKotka). Jeżeli głębokość w porcie docelowym jest mniejsza niż zanurzenie statku (np. ograniczenia na podejściu do Szanghaju względem Rotterdamu), konieczna jest redukcja ilości zabieranego ładunku lub zmiana technologii przewozu na kontenery-cysterny.
+          </p>
+        </article>
+
+        <article class="panel-low">
+          <span class="coord-label">Drogi wodne i pierwszeństwo ruchu</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Eksploatacja na drogach śródlądowych</h3>
+          <p class="prose-muted">
+            Europejska klasyfikacja dróg wodnych (EKG ONZ) określa maksymalne wymiary jednostek dla danej klasy szlaku. W Polsce urzędy żeglugi śródlądowej przyjmują minimalny zapas wody pod stępką <strong>UKC = 0,5 m</strong> niezależnie od typu jednostki: przy dopuszczalnym zanurzeniu 1,6 m (klasa II) wymagana głębokość szlaku to min. 2,1 m, a przy 2,5 m — minimum 3,0 m.
+          </p>
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            Niskie stany wód w miesiącach letnich (szczególnie w sierpniu) ograniczają ładowność barek. Jednocześnie na całym świecie obowiązuje reguła, że <strong>statki pracujące i pasażerskie mają pierwszeństwo przed transportem drogowym i kolejowym</strong> na mostach zwodzonych — ruch lądowy jest wstrzymywany na żądanie jednostki pływającej.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PODSUMOWANIE I GLOSARIUSZ WZORÓW -->
+    <footer class="footer-note">
+      <h3 class="subhead" style="margin: 0;">Zestawienie podstawowych oznaczeń i wzorów</h3>
+      <p class="prose-muted">
+        <strong>L<sub>c</sub> / LOA</strong> &mdash; długość całkowita; <strong>L<sub>pp</sub> / LBP</strong> &mdash; długość między pionami (PR/AP i PD/FP); <strong>B</strong> &mdash; szerokość na śródokręciu; <strong>H / D</strong> &mdash; wysokość boczna; <strong>T</strong> &mdash; zanurzenie; <strong>F = H &minus; T</strong> &mdash; wolna burta; <strong>UKC = h &minus; T</strong> &mdash; zapas wody pod stępką; <strong>C<sub>B</sub> = &nabla; / (L<sub>pp</sub>&middot;B&middot;T)</strong> &mdash; współczynnik pełnotliwości; <strong>&Delta; = LDT + DWT</strong> &mdash; wyporność pełna; <strong>DWCC</strong> &mdash; nośność netto (ładowność); <strong>GT, NT</strong> &mdash; pojemności rejestrowe; <strong>SF</strong> &mdash; współczynnik sztauerski [m&sup3;/t]; <strong>GM = KM &minus; KG</strong> &mdash; wysokość metacentryczna; <strong>GZ</strong> &mdash; ramię prostujące.
+      </p>
+      <p class="mono-label">
+        Opracowanie dydaktyczne z zakresu inżynierii i eksploatacji środków transportu wodnego. Wartości referencyjne wyznaczone na podstawie klasycznych zależności hydrostatyki okrętowej oraz standardów europejskich dróg wodnych.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DANE REFERENCYJNE I PRESETY (z użyciem backticków wg zasad defensive_js)
+       ========================================================================= */
+    const DIMENSION_DATA = {
+      loa: {
+        code: `L<sub>c</sub> / LOA`,
+        title: `Długość całkowita (Length Overall)`,
+        desc: `Odległość pozioma między skrajnymi punktami kadłuba na dziobie i rufie. Decyduje bezpośrednio o tym, czy jednostka zmieści się wzdłuż wyznaczonego nabrzeża, w śluzie oraz czy bezpiecznie obróci się na portowej obrotnicy.`,
+        formula: `L<sub>pp</sub> &approx; 0,90 &middot; L<sub>c</sub>`
+      },
+      lpp: {
+        code: `L<sub>pp</sub> / LBP`,
+        title: `Długość między pionami (Length Between Perpendiculars)`,
+        desc: `Odległość mierzona na letniej wodnicy między pionem rufowym (PR/AP) a pionem dziobowym (PD/FP). Służy jako podstawowa długość w obliczeniach hydrostatycznych oraz w modelu prostopadłościanu zastępczego portu.`,
+        formula: `&nabla; = L<sub>pp</sub> &middot; B &middot; T &middot; C<sub>B</sub>`
+      },
+      b: {
+        code: `B`,
+        title: `Szerokość statku (Breadth)`,
+        desc: `Maksymalna szerokość kadłuba mierzona w najszerszym miejscu statku — zazwyczaj na śródokręciu. Razem z długością wyznacza rozstaw żurawi nabrzeżowych oraz szerokość komory śluzy lub kanału.`,
+        formula: `B<sub>max</sub> na śródokręciu`
+      },
+      h: {
+        code: `H / D`,
+        title: `Wysokość boczna / głębokość konstrukcyjna (Moulded Depth)`,
+        desc: `Pionowa odległość od stępki do pokładu głównego. W dokumentacji bywa oznaczana literą D (Depth) — zawsze należy sprawdzić legendę, by nie pomylić jej z zanurzeniem T (Draught) ani wypornością.`,
+        formula: `H = T + F`
+      },
+      t: {
+        code: `T`,
+        title: `Zanurzenie statku (Draught)`,
+        desc: `Odległość pionowa od najbardziej wysuniętego punktu dna (stępki) do aktualnej linii wodnej. Zmienia się wraz z ilością ładunku, balastem, zasoleniem i temperaturą wody.`,
+        formula: `T = H &minus; F = &Delta; / (L<sub>pp</sub> &middot; B &middot; C<sub>B</sub> &middot; &rho;)`
+      },
+      f: {
+        code: `F`,
+        title: `Wolna burta (Freeboard)`,
+        desc: `Pionowa wysokość burty ponad linią wodną mierzona do pokładu głównego. Stanowi rezerwę pływalności statku na wypadek zalania falami lub częściowego przegłębienia.`,
+        formula: `F = H &minus; T`
+      },
+      ukc: {
+        code: `Zap / UKC`,
+        title: `Zapas wody pod stępką (Under Keel Clearance)`,
+        desc: `Odległość pionowa między stępką statku a dnem akwenu lub drogi wodnej. W Polsce na drogach śródlądowych przyjmuje się bezpieczne minimum wynoszące 0,50 m.`,
+        formula: `UKC = h<sub>akwenu</sub> &minus; T &ge; 0,50 m`
+      },
+      cb: {
+        code: `C<sub>B</sub>`,
+        title: `Współczynnik pełnotliwości podwodzia (Block Coefficient)`,
+        desc: `Stosunek rzeczywistej objętości zanurzonej części kadłuba (&nabla;) do objętości prostopadłościanu opisującego (L<sub>pp</sub> &middot; B &middot; T). Wartość bliska 0,55 cechuje szybkie promy i kontenerowce, a 0,80&ndash;0,88 pełne masowce, tankowce i barki.`,
+        formula: `C<sub>B</sub> = &nabla; / (L<sub>pp</sub> &middot; B &middot; T)`
+      }
+    };
+
+    const VESSEL_PRESETS = {
+      tanker: {
+        id: `tanker`,
+        lpp: 174,
+        b: 32.2,
+        t: 13.2,
+        h: 19.1,
+        cb: 0.84,
+        ldt: 14472,
+        stores: 7,
+        depth: 15.0,
+        rho: `1.025`,
+        sf: `1.18`
+      },
+      container: {
+        id: `container`,
+        lpp: 152,
+        b: 24.5,
+        t: 9.2,
+        h: 14.0,
+        cb: 0.66,
+        ldt: 7400,
+        stores: 8,
+        depth: 11.2,
+        rho: `1.007`,
+        sf: `2.10`
+      },
+      bulker: {
+        id: `bulker`,
+        lpp: 170,
+        b: 28.4,
+        t: 10.4,
+        h: 15.2,
+        cb: 0.80,
+        ldt: 8900,
+        stores: 5.5,
+        depth: 12.0,
+        rho: `1.025`,
+        sf: `1.35`
+      },
+      barge: {
+        id: `barge`,
+        lpp: 80,
+        b: 9.5,
+        t: 2.5,
+        h: 3.8,
+        cb: 0.86,
+        ldt: 420,
+        stores: 4,
+        depth: 3.0,
+        rho: `1.000`,
+        sf: `1.35`
+      }
+    };
+
+    let appState = {
+      activePreset: `tanker`,
+      activeDim: `loa`,
+      schemaDraft: 10.0,
+      schemaCb: 0.80,
+      lpp: 174,
+      b: 32.2,
+      t: 13.2,
+      h: 19.1,
+      cb: 0.84,
+      ldt: 14472,
+      stores: 7,
+      depth: 15.0,
+      rho: `1.025`,
+      sf: `1.18`,
+      heel: 12,
+      gm: 1.2,
+      fleetFilter: `all`
+    };
+
+    let currentDisplacementTonnes = 63727;
+
+    function formatPl(num, decimals) {
+      if (!Number.isFinite(num)) return `0`;
+      const fixed = num.toFixed(decimals);
+      const parts = fixed.split(`.`);
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ` `);
+      return parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ I: SCHEMAT WYMIARÓW STATKU
+       ========================================================================= */
+    function selectDimension(dimKey) {
+      const data = DIMENSION_DATA[dimKey];
+      if (!data) return;
+      appState.activeDim = dimKey;
+
+      const pills = document.querySelectorAll(`.dim-pill`);
+      pills.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.dim === dimKey ? `true` : `false`);
+      });
+
+      const codeEl = document.getElementById(`dim-detail-code`);
+      const titleEl = document.getElementById(`dim-detail-title`);
+      const descEl = document.getElementById(`dim-detail-desc`);
+      const formulaEl = document.getElementById(`dim-detail-formula`);
+
+      if (codeEl) codeEl.innerHTML = data.code;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.innerHTML = data.desc;
+      if (formulaEl) formulaEl.innerHTML = data.formula;
+
+      persistState();
+    }
+
+    function updateHullSchematic(newDraft, newCb) {
+      if (newDraft !== null && newDraft !== undefined) {
+        appState.schemaDraft = parseFloat(newDraft);
+      }
+      if (newCb !== null && newCb !== undefined) {
+        appState.schemaCb = parseFloat(newCb);
+      }
+
+      const T = appState.schemaDraft;
+      const Cb = appState.schemaCb;
+      const H = 18.0;
+      const depth = 14.5;
+      const F = Math.max(0, H - T);
+      const UKC = depth - T;
+
+      const draftReadout = document.getElementById(`schema-draft-readout`);
+      const cbReadout = document.getElementById(`schema-cb-readout`);
+      const cbBadge = document.getElementById(`schema-cb-badge`);
+      if (draftReadout) draftReadout.textContent = `${formatPl(T, 1)} m`;
+      if (cbReadout) cbReadout.textContent = formatPl(Cb, 2);
+      if (cbBadge) cbBadge.innerHTML = `C<sub>B</sub> = ${formatPl(Cb, 2)}`;
+
+      // Odwzorowanie wysokości w SVG (pokład y=115, stępka y=275 => skala 160px na H=18m => ~8.89px/m)
+      const pxPerM = 160 / H;
+      const keelY = 275;
+      const waterY = keelY - T * pxPerM;
+      const seabedY = keelY + Math.max(-10, UKC * pxPerM);
+
+      const waterRect = document.getElementById(`svg-water-rect`);
+      const waterline = document.getElementById(`svg-waterline`);
+      const seabed = document.getElementById(`svg-seabed`);
+      const blockRect = document.getElementById(`svg-block-rect`);
+      const fLine = document.getElementById(`svg-f-line`);
+      const fLabel = document.getElementById(`svg-f-label`);
+      const tLine = document.getElementById(`svg-t-line`);
+      const tLabel = document.getElementById(`svg-t-label`);
+      const ukcLine = document.getElementById(`svg-ukc-line`);
+      const ukcLabel = document.getElementById(`svg-ukc-label`);
+      const cbText = document.getElementById(`svg-cb-text`);
+
+      if (waterline) {
+        waterline.setAttribute(`y1`, waterY.toFixed(1));
+        waterline.setAttribute(`y2`, waterY.toFixed(1));
+      }
+      if (waterRect) {
+        waterRect.setAttribute(`y`, waterY.toFixed(1));
+        waterRect.setAttribute(`height`, Math.max(10, seabedY - waterY).toFixed(1));
+      }
+      if (seabed) {
+        seabed.setAttribute(`y1`, seabedY.toFixed(1));
+        seabed.setAttribute(`y2`, seabedY.toFixed(1));
+      }
+      if (blockRect) {
+        blockRect.setAttribute(`y`, waterY.toFixed(1));
+        blockRect.setAttribute(`height`, (keelY - waterY).toFixed(1));
+        blockRect.setAttribute(`fill-opacity`, (0.04 + (Cb - 0.5) * 0.35).toFixed(2));
+      }
+      if (fLine && fLabel) {
+        fLine.setAttribute(`y2`, waterY.toFixed(1));
+        fLabel.setAttribute(`y`, ((115 + waterY) / 2 + 4).toFixed(1));
+      }
+      if (tLine && tLabel) {
+        tLine.setAttribute(`y1`, waterY.toFixed(1));
+        tLabel.setAttribute(`y`, ((waterY + keelY) / 2 + 4).toFixed(1));
+      }
+      if (ukcLine && ukcLabel) {
+        ukcLine.setAttribute(`y2`, Math.max(keelY + 4, seabedY).toFixed(1));
+        ukcLabel.setAttribute(`y`, ((keelY + seabedY) / 2 + 4).toFixed(1));
+      }
+      if (cbText) {
+        cbText.setAttribute(`y`, ((waterY + keelY) / 2 + 4).toFixed(1));
+      }
+
+      const summaryEl = document.getElementById(`schema-live-text`);
+      if (summaryEl) {
+        const ukcStr = UKC < 0 ? `kolizja z dnem (${formatPl(UKC, 1)} m)` : `UKC = ${formatPl(UKC, 1)} m`;
+        summaryEl.innerHTML = `Przy zanurzeniu <strong>T = ${formatPl(T, 1)} m</strong> wolna burta wynosi <strong>F = ${formatPl(F, 1)} m</strong>, a zapas pod stępką to <strong>${ukcStr}</strong>. Podwodzie wypełnia <strong>${Math.round(Cb * 100)}%</strong> prostopadłościanu zastępczego.`;
+      }
+
+      persistState();
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ III: KALKULATOR WYPORNOŚCI I NOŚNOŚCI (DEDYKOWANE HANDLERY)
+       ========================================================================= */
+    function syncLppFromSlider(val) {
+      const el = document.getElementById(`num-lpp`);
+      if (el) el.value = val;
+      appState.lpp = parseFloat(val);
+      updateCalculator();
+    }
+    function syncLppFromNumber(val) {
+      const el = document.getElementById(`slider-lpp`);
+      if (el) el.value = val;
+      appState.lpp = parseFloat(val);
+      updateCalculator();
+    }
+
+    function syncBFromSlider(val) {
+      const el = document.getElementById(`num-b`);
+      if (el) el.value = val;
+      appState.b = parseFloat(val);
+      updateCalculator();
+    }
+    function syncBFromNumber(val) {
+      const el = document.getElementById(`slider-b`);
+      if (el) el.value = val;
+      appState.b = parseFloat(val);
+      updateCalculator();
+    }
+
+    function syncTFromSlider(val) {
+      const el = document.getElementById(`num-t`);
+      if (el) el.value = val;
+      appState.t = parseFloat(val);
+      updateCalculator();
+    }
+    function syncTFromNumber(val) {
+      const el = document.getElementById(`slider-t`);
+      if (el) el.value = val;
+      appState.t = parseFloat(val);
+      updateCalculator();
+    }
+
+    function syncHFromSlider(val) {
+      const el = document.getElementById(`num-h`);
+      if (el) el.value = val;
+      appState.h = parseFloat(val);
+      updateCalculator();
+    }
+    function syncHFromNumber(val) {
+      const el = document.getElementById(`slider-h`);
+      if (el) el.value = val;
+      appState.h = parseFloat(val);
+      updateCalculator();
+    }
+
+    function syncCbFromSlider(val) {
+      const el = document.getElementById(`num-cb`);
+      if (el) el.value = val;
+      appState.cb = parseFloat(val);
+      updateCalculator();
+    }
+    function syncCbFromNumber(val) {
+      const el = document.getElementById(`slider-cb`);
+      if (el) el.value = val;
+      appState.cb = parseFloat(val);
+      updateCalculator();
+    }
+
+    function syncLdtFromSlider(val) {
+      const el = document.getElementById(`num-ldt`);
+      if (el) el.value = val;
+      appState.ldt = parseFloat(val);
+      updateCalculator();
+    }
+    function syncLdtFromNumber(val) {
+      const el = document.getElementById(`slider-ldt`);
+      if (el) el.value = val;
+      appState.ldt = parseFloat(val);
+      updateCalculator();
+    }
+
+    function syncStoresFromSlider(val) {
+      const el = document.getElementById(`num-stores`);
+      if (el) el.value = val;
+      appState.stores = parseFloat(val);
+      updateCalculator();
+    }
+    function syncStoresFromNumber(val) {
+      const el = document.getElementById(`slider-stores`);
+      if (el) el.value = val;
+      appState.stores = parseFloat(val);
+      updateCalculator();
+    }
+
+    function syncDepthFromSlider(val) {
+      const el = document.getElementById(`num-depth`);
+      if (el) el.value = val;
+      appState.depth = parseFloat(val);
+      updateCalculator();
+    }
+    function syncDepthFromNumber(val) {
+      const el = document.getElementById(`slider-depth`);
+      if (el) el.value = val;
+      appState.depth = parseFloat(val);
+      updateCalculator();
+    }
+
+    function applyInputsFromState() {
+      const pairs = [
+        [`lpp`, appState.lpp],
+        [`b`, appState.b],
+        [`t`, appState.t],
+        [`h`, appState.h],
+        [`cb`, appState.cb],
+        [`ldt`, appState.ldt],
+        [`stores`, appState.stores],
+        [`depth`, appState.depth]
+      ];
+      pairs.forEach(function(item) {
+        const s = document.getElementById(`slider-${item[0]}`);
+        const n = document.getElementById(`num-${item[0]}`);
+        if (s) s.value = item[1];
+        if (n) n.value = item[1];
+      });
+      const rhoEl = document.getElementById(`select-rho`);
+      const sfEl = document.getElementById(`select-sf`);
+      if (rhoEl) rhoEl.value = appState.rho;
+      if (sfEl) sfEl.value = appState.sf;
+    }
+
+    function loadVesselPreset(key) {
+      const preset = VESSEL_PRESETS[key];
+      if (!preset) return;
+
+      appState.activePreset = key;
+      appState.lpp = preset.lpp;
+      appState.b = preset.b;
+      appState.t = preset.t;
+      appState.h = preset.h;
+      appState.cb = preset.cb;
+      appState.ldt = preset.ldt;
+      appState.stores = preset.stores;
+      appState.depth = preset.depth;
+      appState.rho = preset.rho;
+      appState.sf = preset.sf;
+
+      [`tanker`, `container`, `bulker`, `barge`].forEach(function(id) {
+        const btn = document.getElementById(`preset-${id}`);
+        if (btn) {
+          btn.classList.toggle(`btn-active`, id === key);
+        }
+      });
+
+      applyInputsFromState();
+      updateCalculator();
+    }
+
+    function resetCalculator(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Kliknij ponownie, aby przywrócić`;
+        btn.classList.add(`btn-danger`);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Przywróć domyślne`;
+        btn.classList.remove(`btn-danger`);
+      }
+      loadVesselPreset(`tanker`);
+    }
+
+    function updateCalculator() {
+      const rhoEl = document.getElementById(`select-rho`);
+      const sfEl = document.getElementById(`select-sf`);
+      if (rhoEl) appState.rho = rhoEl.value;
+      if (sfEl) appState.sf = sfEl.value;
+
+      const lpp = Math.max(10, parseFloat(appState.lpp) || 174);
+      const b = Math.max(3, parseFloat(appState.b) || 32.2);
+      const t = Math.max(0.5, parseFloat(appState.t) || 13.2);
+      const h = Math.max(1, parseFloat(appState.h) || 19.1);
+      const cb = Math.min(0.95, Math.max(0.3, parseFloat(appState.cb) || 0.84));
+      const ldt = Math.max(50, parseFloat(appState.ldt) || 14472);
+      const storesPct = Math.min(40, Math.max(0, parseFloat(appState.stores) || 7)) / 100;
+      const depth = Math.max(1, parseFloat(appState.depth) || 15.0);
+      const rho = parseFloat(appState.rho) || 1.025;
+      const sf = parseFloat(appState.sf) || 1.18;
+
+      const vol = lpp * b * t * cb;
+      const disp = vol * rho;
+      currentDisplacementTonnes = disp;
+
+      const dwt = disp - ldt;
+      const safeDwt = Math.max(0, dwt);
+      const storesMass = safeDwt * storesPct;
+      const dwcc = Math.max(0, safeDwt - storesMass);
+      const cargoVol = dwcc * sf;
+      const freeboard = h - t;
+      const ukc = depth - t;
+      const loaEst = lpp / 0.9;
+
+      const outDisp = document.getElementById(`out-disp`);
+      const outVol = document.getElementById(`out-vol`);
+      const outDwt = document.getElementById(`out-dwt`);
+      const outDwtRatio = document.getElementById(`out-dwt-ratio`);
+      const outDwcc = document.getElementById(`out-dwcc`);
+      const outStores = document.getElementById(`out-stores`);
+      const outCargoVol = document.getElementById(`out-cargo-vol`);
+      const outFreeboard = document.getElementById(`out-freeboard`);
+      const outLoaEst = document.getElementById(`out-loa-est`);
+
+      if (outDisp) outDisp.textContent = `${formatPl(disp, 0)} t`;
+      if (outVol) outVol.innerHTML = `&nabla; = ${formatPl(vol, 0)} m&sup3;`;
+      if (outDwt) outDwt.textContent = `${formatPl(dwt, 0)} t`;
+      if (outDwtRatio) outDwtRatio.textContent = `${formatPl((safeDwt / Math.max(1, disp)) * 100, 1)}% wyporności \u0394`;
+      if (outDwcc) outDwcc.textContent = `${formatPl(dwcc, 0)} t`;
+      if (outStores) outStores.textContent = `Zapasy i bunkier: ${formatPl(storesMass, 0)} t`;
+      if (outCargoVol) outCargoVol.textContent = `${formatPl(cargoVol, 0)} m\u00B3`;
+      if (outFreeboard) outFreeboard.textContent = `Wolna burta F = ${formatPl(freeboard, 2)} m`;
+      if (outLoaEst) outLoaEst.innerHTML = `Szacowane L<sub>c</sub> &approx; ${formatPl(loaEst, 0)} m`;
+
+      // Pasek procentowy podziału wyporności
+      const ldtShare = Math.min(100, (ldt / Math.max(1, disp)) * 100);
+      const storesShare = Math.max(0, (storesMass / Math.max(1, disp)) * 100);
+      const dwccShare = Math.max(0, 100 - ldtShare - storesShare);
+
+      const barLdt = document.getElementById(`calc-bar-ldt`);
+      const barStores = document.getElementById(`calc-bar-stores`);
+      const barDwcc = document.getElementById(`calc-bar-dwcc`);
+      const pctLdt = document.getElementById(`pct-ldt`);
+      const pctStores = document.getElementById(`pct-stores`);
+      const pctDwcc = document.getElementById(`pct-dwcc`);
+
+      if (barLdt) barLdt.style.width = `${ldtShare.toFixed(1)}%`;
+      if (barStores) barStores.style.width = `${storesShare.toFixed(1)}%`;
+      if (barDwcc) barDwcc.style.width = `${dwccShare.toFixed(1)}%`;
+      if (pctLdt) pctLdt.textContent = `${formatPl(ldtShare, 1)}%`;
+      if (pctStores) pctStores.textContent = `${formatPl(storesShare, 1)}%`;
+      if (pctDwcc) pctDwcc.textContent = `${formatPl(dwccShare, 1)}%`;
+
+      // Status nawigacyjny i załadunkowy
+      const banner = document.getElementById(`calc-status-banner`);
+      const stTitle = document.getElementById(`calc-status-title`);
+      const stDesc = document.getElementById(`calc-status-desc`);
+
+      if (banner && stTitle && stDesc) {
+        banner.classList.remove(`status-ok`, `status-warn`, `status-danger`);
+        if (dwt <= 0 || freeboard <= 0.1 || ukc <= 0) {
+          banner.classList.add(`status-danger`);
+          stTitle.textContent = `Krytyczne przekroczenie parametrów bezpiecznych`;
+          if (dwt <= 0) {
+            stDesc.textContent = `Wyporność pełna (${formatPl(disp, 0)} t) nie równoważy masy własnej statku LDT (${formatPl(ldt, 0)} t). Zwiększ zanurzenie lub wymiary kadłuba.`;
+          } else if (ukc <= 0) {
+            stDesc.textContent = `Zanurzenie T (${formatPl(t, 2)} m) osiąga lub przekracza głębokość akwenu h (${formatPl(depth, 2)} m) — wejście do portu niemożliwe bez odciążenia ładunku.`;
+          } else {
+            stDesc.textContent = `Wolna burta F (${formatPl(freeboard, 2)} m) jest zbyt mała — pokład główny znajduje się na poziomie lustra wody.`;
+          }
+        } else if (ukc < 0.5) {
+          banner.classList.add(`status-warn`);
+          stTitle.textContent = `Ostrzeżenie o małym zapasie wody pod stępką`;
+          stDesc.textContent = `UKC = ${formatPl(ukc, 2)} m jest niższe niż standardowe bezpieczne minimum 0,50 m. Konieczna jest redukcja przewożonego ładunku lub oczekiwanie na wyższy stan wody.`;
+        } else {
+          banner.classList.add(`status-ok`);
+          stTitle.textContent = `Warunki nawigacyjne i wypornościowe prawidłowe`;
+          stDesc.textContent = `Zapas wody pod stępką UKC = ${formatPl(ukc, 2)} m oraz wolna burta F = ${formatPl(freeboard, 2)} m spełniają wymogi bezpiecznego podejścia.`;
+        }
+      }
+
+      // Efekt przejścia do wody słodkiej
+      const fwNote = document.getElementById(`out-freshwater-note`);
+      if (fwNote) {
+        if (rho > 1.001) {
+          const tFresh = disp / (lpp * b * cb * 1.000);
+          const deltaT = tFresh - t;
+          fwNote.innerHTML = `Przy niezmienionej masie statku (&Delta; = ${formatPl(disp, 0)} t) wpłynięcie do wody słodkiej (&rho; = 1,000 t/m&sup3;) zwiększy zanurzenie o <strong>+${formatPl(deltaT, 2)} m</strong> (do <strong>${formatPl(tFresh, 2)} m</strong>) i zmniejszy UKC do <strong>${formatPl(depth - tFresh, 2)} m</strong>.`;
+        } else {
+          const tSalt = disp / (lpp * b * cb * 1.025);
+          const deltaTSalt = t - tSalt;
+          fwNote.innerHTML = `Statek znajduje się w wodzie słodkiej. Po wyjściu na pełne morze (&rho; = 1,025 t/m&sup3;) przy tej samej masie zanurzenie zmaleje o <strong>&minus;${formatPl(deltaTSalt, 2)} m</strong> (do <strong>${formatPl(tSalt, 2)} m</strong>).`;
+        }
+      }
+
+      // Odśwież moment prostujący w symulatorze stateczności
+      updateStabilitySim(null, null);
+      persistState();
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ IV: SYMULATOR STATECZNOŚCI POPRZECZNEJ
+       ========================================================================= */
+    function updateStabilitySim(newHeel, newGm) {
+      if (newHeel !== null && newHeel !== undefined) {
+        appState.heel = parseFloat(newHeel);
+      }
+      if (newGm !== null && newGm !== undefined) {
+        appState.gm = parseFloat(newGm);
+      }
+
+      const heel = appState.heel;
+      const gm = appState.gm;
+      const rad = (heel * Math.PI) / 180;
+
+      const heelReadout = document.getElementById(`stab-heel-readout`);
+      const gmReadout = document.getElementById(`stab-gm-readout`);
+      if (heelReadout) heelReadout.textContent = `${heel > 0 ? `+` : ``}${heel}\u00B0`;
+      if (gmReadout) gmReadout.textContent = `${gm > 0 ? `+` : ``}${formatPl(gm, 2)} m`;
+
+      // Aktualizacja przechylonego kadłuba SVG
+      const hullGroup = document.getElementById(`stab-hull-group`);
+      if (hullGroup) {
+        hullGroup.setAttribute(`transform`, `translate(230, 190) rotate(${heel})`);
+      }
+
+      // Położenie M (stałe w -42) oraz G względem M na podstawie GM (skala 26 px/m)
+      const mY = -42;
+      const gY = mY + gm * 26;
+      const ptG = document.getElementById(`stab-pt-g`);
+      const lblG = document.getElementById(`stab-lbl-g`);
+      if (ptG) ptG.setAttribute(`cy`, gY.toFixed(1));
+      if (lblG) lblG.setAttribute(`y`, gY.toFixed(1));
+
+      // Globalne współrzędne G po obrocie wokół (230, 190)
+      const gx = 230 - gY * Math.sin(rad);
+      const gy = 190 + gY * Math.cos(rad);
+
+      // Środek wyporu przesuwa się w stronę przechylonej burty
+      const bLocalY = 40;
+      const bLocalX = Math.sin(rad) * 48;
+      const bx = 230 + bLocalX * Math.cos(rad) - bLocalY * Math.sin(rad);
+      const by = 190 + bLocalX * Math.sin(rad) + bLocalY * Math.cos(rad);
+
+      const ptBphi = document.getElementById(`stab-pt-bphi`);
+      const lblBphi = document.getElementById(`stab-lbl-bphi`);
+      const buoyLine = document.getElementById(`stab-buoyancy-line`);
+      const weightVec = document.getElementById(`stab-weight-vec`);
+      const gzLine = document.getElementById(`stab-gz-line`);
+      const gzLabel = document.getElementById(`stab-gz-label`);
+
+      if (ptBphi) {
+        ptBphi.setAttribute(`cx`, bx.toFixed(1));
+        ptBphi.setAttribute(`cy`, by.toFixed(1));
+      }
+      if (lblBphi) {
+        lblBphi.setAttribute(`x`, (bx + 10).toFixed(1));
+        lblBphi.setAttribute(`y`, (by + 6).toFixed(1));
+      }
+      if (buoyLine) {
+        buoyLine.setAttribute(`x1`, bx.toFixed(1));
+        buoyLine.setAttribute(`y1`, by.toFixed(1));
+        buoyLine.setAttribute(`x2`, bx.toFixed(1));
+        buoyLine.setAttribute(`y2`, `75`);
+      }
+      if (weightVec) {
+        weightVec.setAttribute(`x1`, gx.toFixed(1));
+        weightVec.setAttribute(`y1`, gy.toFixed(1));
+        weightVec.setAttribute(`x2`, gx.toFixed(1));
+        weightVec.setAttribute(`y2`, (gy + 65).toFixed(1));
+      }
+      if (gzLine && gzLabel) {
+        gzLine.setAttribute(`x1`, gx.toFixed(1));
+        gzLine.setAttribute(`y1`, gy.toFixed(1));
+        gzLine.setAttribute(`x2`, bx.toFixed(1));
+        gzLine.setAttribute(`y2`, gy.toFixed(1));
+        gzLabel.setAttribute(`x`, ((gx + bx) / 2).toFixed(1));
+        gzLabel.setAttribute(`y`, (gy - 8).toFixed(1));
+      }
+
+      // Obliczenie GZ i momentu prostującego
+      const gz = gm * Math.sin(rad) - 0.12 * Math.pow(Math.sin(rad), 3);
+      const gzDisplay = gm * Math.sin(Math.abs(rad));
+      const momentMNm = currentDisplacementTonnes * 9.81 * gz / 1000;
+
+      // Rysowanie krzywej GZ(φ) w zakresie 0..45°
+      const curvePts = [];
+      for (let a = 0; a <= 45; a += 5) {
+        const ar = (a * Math.PI) / 180;
+        const val = gm * Math.sin(ar) * (1 - 0.28 * Math.pow(a / 45, 2));
+        const px = 25 + (a / 45) * 195;
+        const py = 150 - val * 55;
+        curvePts.push(`${a === 0 ? `M` : `L`} ${px.toFixed(1)} ${Math.max(40, Math.min(250, py)).toFixed(1)}`);
+      }
+      const curvePath = document.getElementById(`gz-curve-path`);
+      const curveDot = document.getElementById(`gz-curve-dot`);
+      const curveReadout = document.getElementById(`gz-curve-readout`);
+
+      if (curvePath) curvePath.setAttribute(`d`, curvePts.join(` `));
+
+      const absHeel = Math.min(45, Math.abs(heel));
+      const absRad = (absHeel * Math.PI) / 180;
+      const dotVal = gm * Math.sin(absRad) * (1 - 0.28 * Math.pow(absHeel / 45, 2));
+      const dotX = 25 + (absHeel / 45) * 195;
+      const dotY = Math.max(40, Math.min(250, 150 - dotVal * 55));
+
+      if (curveDot) {
+        curveDot.setAttribute(`cx`, dotX.toFixed(1));
+        curveDot.setAttribute(`cy`, dotY.toFixed(1));
+      }
+      if (curveReadout) {
+        curveReadout.textContent = `|GZ| = ${formatPl(dotVal, 2)} m (dla ${absHeel}\u00B0)`;
+      }
+
+      // Etykieta stanu i karta momentu
+      const badge = document.getElementById(`stab-state-badge`);
+      const momVal = document.getElementById(`stab-moment-val`);
+      const momDesc = document.getElementById(`stab-moment-desc`);
+
+      if (badge) {
+        badge.classList.remove(`badge-mint`, `badge-brass`, `badge-error`);
+        if (gm > 0.05) {
+          badge.classList.add(`badge-mint`);
+          badge.textContent = `Stateczność dodatnia (GM > 0)`;
+        } else if (gm < -0.05) {
+          badge.classList.add(`badge-error`);
+          badge.textContent = `Stateczność ujemna (GM < 0)`;
+        } else {
+          badge.classList.add(`badge-brass`);
+          badge.textContent = `Równowaga obojętna (GM ≈ 0)`;
+        }
+      }
+
+      if (momVal && momDesc) {
+        const absM = Math.abs(momentMNm);
+        if (heel === 0) {
+          momVal.textContent = `0,0 MN\u00B7m`;
+          momDesc.textContent = `W położeniu wyprostowanym (\u03C6 = 0\u00B0) siła wyporu i ciężar leżą w jednej linii.`;
+        } else if (gm > 0.05) {
+          momVal.textContent = `${formatPl(absM, 1)} MN\u00B7m (prostujący)`;
+          momDesc.textContent = `Ramię GZ = ${formatPl(gzDisplay, 2)} m tworzy moment przywracający kadłub do pionu.`;
+        } else if (gm < -0.05) {
+          momVal.textContent = `${formatPl(absM, 1)} MN\u00B7m (wywracający)`;
+          momDesc.textContent = `Środek ciężkości G znajduje się powyżej M — para sił pogłębia przechył!`;
+        } else {
+          momVal.textContent = `~0,0 MN\u00B7m`;
+          momDesc.textContent = `Brak momentu prostującego — statek pozostaje w każdym nadanym przechyle.`;
+        }
+      }
+
+      persistState();
+    }
+
+    /* =========================================================================
+       ROZDZIAŁ V: FILTROWANIE FLOTY
+       ========================================================================= */
+    function filterFleet(category) {
+      appState.fleetFilter = category;
+      [`all`, `sea`, `spec`, `inland`].forEach(function(key) {
+        const btn = document.getElementById(`flt-${key}`);
+        if (btn) btn.classList.toggle(`btn-active`, key === category);
+      });
+
+      const cards = document.querySelectorAll(`.fleet-card`);
+      cards.forEach(function(card) {
+        const show = category === `all` || card.dataset.cat === category;
+        card.style.display = show ? `grid` : `none`;
+      });
+
+      persistState();
+    }
+
+    /* =========================================================================
+       INICJALIZACJA I OBSŁUGA STANU SHIM API
+       ========================================================================= */
+    function setupRevealObserver() {
+      if (!(`IntersectionObserver` in window)) return;
+      const items = document.querySelectorAll(`.reveal`);
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-hidden`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function(el) {
+        observer.observe(el);
+      });
+    }
+
+    async function initApp() {
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Kontynuuj z wartościami domyślnymi
+        }
+      }
+
+      // Przywróć suwaki i selektory po załadowaniu stanu
+      const sDraft = document.getElementById(`schema-draft-slider`);
+      const sCb = document.getElementById(`schema-cb-slider`);
+      if (sDraft) sDraft.value = appState.schemaDraft;
+      if (sCb) sCb.value = appState.schemaCb;
+
+      const sHeel = document.getElementById(`stab-heel-slider`);
+      const sGm = document.getElementById(`stab-gm-slider`);
+      if (sHeel) sHeel.value = appState.heel;
+      if (sGm) sGm.value = appState.gm;
+
+      [`tanker`, `container`, `bulker`, `barge`].forEach(function(id) {
+        const btn = document.getElementById(`preset-${id}`);
+        if (btn) btn.classList.toggle(`btn-active`, id === appState.activePreset);
+      });
+
+      applyInputsFromState();
+      selectDimension(appState.activeDim || `loa`);
+      updateHullSchematic(appState.schemaDraft, appState.schemaCb);
+      updateCalculator();
+      updateStabilitySim(appState.heel, appState.gm);
+      filterFleet(appState.fleetFilter || `all`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

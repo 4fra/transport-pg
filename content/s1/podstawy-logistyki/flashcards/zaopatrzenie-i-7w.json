@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "title": "Zasada 7W, łańcuch dostaw i zaopatrzenie",
+  "topic": "zaopatrzenie-i-dystrybucja",
+  "cards": [
+    {
+      "front": "Jaki jest podstawowy cel logistyki opisywany zasadą 7W?",
+      "back": "Dostarczenie właściwego produktu, we właściwej ilości, we właściwym stanie, we właściwe miejsce, we właściwym czasie, właściwemu klientowi i po właściwym koszcie."
+    },
+    {
+      "front": "Czym jest łańcuch dostaw?",
+      "back": "Siecią współpracujących ze sobą producentów i usługodawców, którzy przetwarzają i przemieszczają dobra od fazy surowca do ostatecznego nabywcy."
+    },
+    {
+      "front": "Jakie trzy główne strumienie łączą uczestników łańcucha dostaw?",
+      "back": "Przepływy dóbr fizycznych, informacji oraz pieniędzy."
+    },
+    {
+      "front": "Którzy uczestnicy tworzą górną część łańcucha dostaw (upstream)?",
+      "back": "Dostawcy I oraz II rzędu."
+    },
+    {
+      "front": "Którzy uczestnicy tworzą dolną część łańcucha dostaw (downstream)?",
+      "back": "Dystrybutorzy, detaliści oraz ostateczni nabywcy."
+    },
+    {
+      "front": "Czym różni się łańcuch logistyczny od łańcucha dostaw?",
+      "back": "Łańcuch logistyczny jest ujęciem fizycznym (układem magazynowo-transportowym), natomiast łańcuch dostaw to ogólna sieć organizacyjna i biznesowa."
+    },
+    {
+      "front": "Czym jest łańcuch logistyczny?",
+      "back": "Układem magazynowo-transportowym, stanowiącym fizyczne połączenie punktów magazynowych i przeładunkowych drogami przewozu."
+    },
+    {
+      "front": "Jakie są trzy zakresy złożoności przepływów logistycznych od najwęższego do najszerszego?",
+      "back": "Przemieszczanie (transport), organizacja przepływów wewnątrz firmy oraz łańcuch dostaw."
+    },
+    {
+      "front": "Na czym polega wewnętrzna integracja logistyczna w przedsiębiorstwie?",
+      "back": "Na koordynacji procesów i planów pomiędzy obszarami zaopatrzenia, produkcji/magazynowania oraz dystrybucji."
+    },
+    {
+      "front": "Jaką rolę pełni logistyka zaopatrzenia w przedsiębiorstwie?",
+      "back": "Łączy logistykę dystrybucji dostawców z logistyką produkcji odbiorcy, udostępniając niezbędne towary i materiały."
+    },
+    {
+      "front": "Jakie są główne typy dóbr będące przedmiotem logistyki zaopatrzenia?",
+      "back": "Surowce, materiały pomocnicze i eksploatacyjne oraz towary do dalszego obrotu handlowego."
+    },
+    {
+      "front": "Jakie są trzy podstawowe fazy przepływu materiałów w logistyce zaopatrzenia?",
+      "back": "Dopływ towarów do firmy, odbiór i składowanie w magazynach zaopatrzeniowych oraz przekazanie do produkcji lub zbytu."
+    },
+    {
+      "front": "Jakie są kluczowe kryteria stosowane przy wyborze dostawcy?",
+      "back": "Cena, jakość produktów, terminowość dostaw, warunki płatności, elastyczność oraz obsługa reklamacji."
+    },
+    {
+      "front": "Na czym polega metoda oceny punktowej dostawców?",
+      "back": "Na przypisaniu wag poszczególnym kryteriom i przyznaniu ocen dostawcom, a następnie obliczeniu ważonej sumy punktów."
+    },
+    {
+      "front": "Dlaczego precyzyjne sformułowanie wymagań wobec dostawcy jest konieczne?",
+      "back": "Brak precyzji skutkuje otrzymaniem towaru lub usługi odpowiadającej wyłącznie uznaniu dostawcy, a nie potrzebom zamawiającego."
+    },
+    {
+      "front": "Co oznacza skrót TCO w kontekście zakupów logistycznych?",
+      "back": "Total Cost of Ownership (Całkowity Koszt Posiadania)."
+    },
+    {
+      "front": "Czym różni się podejście TCO od wyboru dostawcy wyłącznie na podstawie ceny zakupu?",
+      "back": "TCO uwzględnia cenę zakupu oraz wszystkie koszty towarzyszące: transport, zamawianie, magazynowanie, eksploatację, jakość i utylizację."
+    },
+    {
+      "front": "Z jakich dwóch głównych składników kosztowych składa się roczny model kosztów zapasów w koncepcji EWZ?",
+      "back": "Z rocznego kosztu utrzymania zapasów oraz rocznego kosztu zamawiania."
+    },
+    {
+      "front": "Jaki jest wzór na całkowity roczny koszt utrzymania zapasów i zamawiania?",
+      "back": "$\\left(\\frac{Q}{2}\\right)H + \\left(\\frac{D}{Q}\\right)S$"
+    },
+    {
+      "front": "Co oznacza zmienna $Q$ we wzorze na roczny koszt zapasów?",
+      "back": "Wielkość pojedynczego zamówienia."
+    },
+    {
+      "front": "Co oznacza zmienna $H$ we wzorze na roczny koszt zapasów?",
+      "back": "Roczny koszt utrzymania jednostki zapasu."
+    },
+    {
+      "front": "Co oznacza zmienna $D$ we wzorze na koszty zapasów?",
+      "back": "Roczny popyt (zapotrzebowanie) na dany produkt."
+    },
+    {
+      "front": "Co oznacza zmienna $S$ we wzorze na koszty zapasów?",
+      "back": "Koszt złożenia jednego zamówienia."
+    },
+    {
+      "front": "Jak wyznacza się punkt Ekonomicznej Wielkości Zamówienia (EWZ) w graficznym modelu kosztów?",
+      "back": "Jako punkt przecięcia krzywej kosztów utrzymania zapasów i krzywej kosztów zamawiania, gdzie obie wartości są równe."
+    },
+    {
+      "front": "Jaki jest wzór na Ekonomiczną Wielkość Zamówienia (EWZ)?",
+      "back": "$EWZ = \\sqrt{\\frac{2DS}{H}}$"
+    },
+    {
+      "front": "Jak reaguje roczny koszt utrzymania zapasów na wzrost wielkości zamówienia $Q$?",
+      "back": "Liniowo rośnie, ponieważ wzrasta średni stan zapasu w magazynie równy $\\frac{Q}{2}$."
+    },
+    {
+      "front": "Jak reaguje roczny koszt zamawiania na wzrost wielkości zamówienia $Q$?",
+      "back": "Spada, ponieważ maleje roczna liczba koniecznych zamówień równa $\\frac{D}{Q}$."
+    },
+    {
+      "front": "Na czym polega kryterium podziału produktów w analizie ABC?",
+      "back": "Na klasyfikacji asortymentu według udziału w wartości sprzedaży lub obrotu (zgodnie z zasadą Pareto)."
+    },
+    {
+      "front": "Na czym polega kryterium podziału produktów w analizie XYZ?",
+      "back": "Na klasyfikacji produktów według regularności popytu i stopnia dokładności prognozowania."
+    },
+    {
+      "front": "Czym charakteryzują się produkty z grupy X w analizie XYZ?",
+      "back": "Stałym zapotrzebowaniem i bardzo wysoką dokładnością prognoz."
+    },
+    {
+      "front": "Czym charakteryzują się produkty z grupy Z w analizie XYZ?",
+      "back": "Nieregularnym zapotrzebowaniem i bardzo niską przewidywalnością popytu."
+    },
+    {
+      "front": "Jakie produkty trafiają do grupy AX w łączeniu analiz ABC i XYZ?",
+      "back": "Towary o najwyższym udziale w wartości sprzedaży i jednocześnie bardzo stabilnym, przewidywalnym popycie."
+    },
+    {
+      "front": "Jaki miernik statystyczny wyznacza współczynnik zmienności $X_z$ stosowany w analizie XYZ?",
+      "back": "Iloraz odchylenia standardowego populacji i średniej wartości popytu."
+    },
+    {
+      "front": "Czym jest zamówienie bezbłędne (zamówienie doskonałe)?",
+      "back": "Zamówieniem zrealizowanym punktualnie, w pełni kompletnym, nieuszkodzonym i poprawnie zfakturowanym."
+    },
+    {
+      "front": "Jak oblicza się wskaźnik zamówień doskonałych (Perfect Order Index)?",
+      "back": "Jako iloczyn procentowych wskaźników bezbłędności dla punktualności, kompletności, braku uszkodzeń i prawidłowego fakturowania."
+    },
+    {
+      "front": "Na czym polega metoda odnawiania zapasów o stałym okresie zamawiania?",
+      "back": "Zamówienia składane są w stałych interwałach czasowych, a wielkość zamówienia dopasowuje się do bieżącego poziomu zużycia."
+    },
+    {
+      "front": "Dla jakiego typu zapasów najbardziej odpowiednia jest metoda stałego okresu zamawiania?",
+      "back": "Dla zapasu cyklicznego o regularnym i łatwo prognozowalnym zużyciu."
+    },
+    {
+      "front": "Czym jest MRP w logistyce zaopatrzenia i produkcji?",
+      "back": "Systemem planowania potrzeb materiałowych (Material Requirements Planning)."
+    },
+    {
+      "front": "Jakie trzy główne dane wejściowe są potrzebne do funkcjonowania systemu MRP?",
+      "back": "Główny harmonogram produkcji, aktualny stan zapasów oraz struktura wyrobu (lista materiałowa BOM)."
+    },
+    {
+      "front": "Czym jest punkt indywidualizacji (punkt rozdzielający / CODP) w łańcuchu dostaw?",
+      "back": "Miejscem w procesie, od którego produkcja przechodzi z wytwarzania na zapas do dostosowywania pod konkretne zamówienie klienta."
+    },
+    {
+      "front": "Jak wpływa przesunięcie magazynów bliżej klienta końcowego na koszt utrzymania zapasów?",
+      "back": "Zwiększa całkowity koszt utrzymania zapasów ze względu na rozproszenie towaru i konieczność utrzymywania większych zapasów bezpieczeństwa."
+    },
+    {
+      "front": "Jakie zadanie pełni logistyka utylizacji w przedsiębiorstwie?",
+      "back": "Gromadzenie, selektywne składowanie oraz organizację wysyłki odpadów i opakowań wielokrotnego użytku."
+    },
+    {
+      "front": "Co oznacza skrót BOM w kontekście MRP?",
+      "back": "Bill of Materials (spis materiałowy / struktura wyrobu)."
+    },
+    {
+      "front": "Czym jest zapas bezpieczeństwa?",
+      "back": "Dodatkową ilością zapasu utrzymywaną w celu ochrony przed opóźnieniami w dostawach lub nagłym wzrostem popytu."
+    },
+    {
+      "front": "Jak wylicza się roczną liczbę zamówień w modelu EWZ?",
+      "back": "Jako iloraz rocznego popytu $D$ i wielkości zamówienia $Q$, czyli $\\frac{D}{Q}$."
+    },
+    {
+      "front": "Jak wylicza się średni stan zapasu w cyklu odnawiania przy równomiernym zużyciu?",
+      "back": "Jako połowę wielkości zamówienia, czyli $\\frac{Q}{2}$."
+    },
+    {
+      "front": "Czym charakteryzuje się prosta tabela przestawna w Excelu w kontekście analizy ABC/XYZ?",
+      "back": "Umożliwia szybkie zestawienie grup ABC w wierszach oraz XYZ w kolumnach w celu wyznaczenia liczby produktów i ich udziału % w obrocie."
+    },
+    {
+      "front": "Jakie są główne obszary decyzyjne w logistyce dystrybucji?",
+      "back": "Wybór kanału dystrybucji, sterowanie przepływami w magazynach oraz obsługa zamówień i zwrotów."
+    },
+    {
+      "front": "Dlaczego w praktyce dąży się do równowagi między kosztami utrzymania zapasów a kosztami braku zapasu?",
+      "back": "Zbyt wysoki zapas generuje koszty zamrożonego kapitału i magazynowania, a brak zapasu prowadzi do utraty sprzedaży i klientów."
+    },
+    {
+      "front": "Jaki jest główny cel integrowania planów zakupu z planami sprzedaży?",
+      "back": "Zapewnienie ciągłości materiałowej dla realizowanych zamówień bez tworzenia nadmiernych zapasów."
+    }
+  ]
+}

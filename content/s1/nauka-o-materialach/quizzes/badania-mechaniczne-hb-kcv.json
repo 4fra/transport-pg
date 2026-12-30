@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Badania mechaniczne HB, Re, Rm, KCV (ćwiczenia)",
+  "topic": "badania-mechaniczne-hb-kcv",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Na czym polega zasada pomiaru twardości sposobem Brinella oraz w jaki sposób wymiar odcisku przekłada się na wyznaczoną wartość twardości przy stałej sile obciążającej $F$?",
+      "options": [
+        "W powierzchnię materiału wciska się kulisty wgłębnik; mniejsza średnica trwałego odcisku świadczy o wyższej twardości badanego materiału.",
+        "W powierzchnię materiału wciska się diamentowy stożek; mniejsza głębokość wcięcia świadczy o niższej twardości materiału.",
+        "W powierzchnię wciska się kulkę z węglików spiekanych; większa średnica odcisku oznacza mniejsze odkształcenie plastyczne i wyższą twardość.",
+        "W próbkę wciska się czworokątną piramidę; twardość wyznacza się wyłącznie na podstawie powrotu sprężystego po odciążeniu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Metoda Brinella wykorzystuje kulisty wgłębnik wywierający stałą siłę $F$, przy czym mniejszy odcisk oznacza mniejsze odkształcenie plastyczne i wyższą odporność materiału na odkształcenie."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jaka jest górna zalecana granica stosowania hartowanych kulek stalowych w metodzie Brinella i dlaczego powyżej tego zakresu stosuje się kulki z węglików spiekanych?",
+      "options": [
+        "Granica wynosi $450\\text{ HB}$; powyżej tej twardości spłaszczenie sprężyste kulki stalowej zakłóca pomiar i zaniża wynik.",
+        "Granica wynosi $250\\text{ HB}$; powyżej tej twardości kulka stalowa ulega trwałemu rozkruszeniu pod wpływem obciążenia.",
+        "Granica wynosi $650\\text{ HB}$; powyżej tej wartości kulki z węglików spiekanych ulegają płynięciu plastycznemu.",
+        "Granica wynosi $1000\\text{ HB}$; wyższa twardość wymaga pomiaru dynamicznego metodą Poldi."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przy twardościach powyżej $450\\text{ HB}$ kulka stalowa sama ulega odkształceniu sprężystemu (spłaszczeniu), tworząc płytszy odcisk o większej średnicy, co zaniża odczyt twardości."
+    },
+    {
+      "id": "q3",
+      "prompt": "W próbie Brinella średnica odcisku $d$ uzyskana przy użyciu kulki o średnicy $D$ powinna mieścić się w ściśle określonym przedziale $0{,}24 D < d < 0{,}6 D$. Jakie konsekwencje niesie nieprzekraczalne przekroczenie tych granic?",
+      "options": [
+        "Zbyt mały odcisk powoduje nieostrość krawędzi uniemożliwiającą dokładny pomiar, a przy zbyt dużym materiał próbki płynie na boki.",
+        "Zbyt mały odcisk niszczy kulkę stalową, natomiast zbyt duży odcisk uniemożliwia wyznaczenie wytrzymałości $R_m$.",
+        "Przy zbyt małym odcisku materiał ulega natychmiastowemu pęknięciu, a zbyt duży odcisk powoduje wyzerowanie siły $F$.",
+        "Przekroczenie granic zmienia wartość stałej obciążenia $K$ z wartości 30 na wartość 1."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wymóg ten zapewnia poprawność geometryczną odcisku - zbyt małe wgniecenie uniemożliwia precyzyjny pomiar optyczny $d$, a zbyt głębokie wywołuje boczny wypływ plastyczny materiału."
+    },
+    {
+      "id": "q4",
+      "prompt": "W statycznej próbie jednoosiowego rozciągania wyznacza się granicę plastyczności ($R_e$). Dlaczego ten parametr ma fundamentalne znaczenie w praktyce inżynierskiej przy projektowaniu konstrukcji?",
+      "options": [
+        "Oddziela zakres odkształceń sprężystych od trwałym odkształceń plastycznych, których przekroczenie niszczy użytkowy kształt elementu.",
+        "Wyznacza moment całkowitego rozdzielenia próbki na dwie części w wyniku utworzenia się szyjki.",
+        "Określa maksymalną energię dynamiczną, jaką element jest w stanie pochłonąć podczas uderzenia młotem.",
+        "Wskazuje punkt, w którym stopień odkształcenia plastycznego zaczyna być wprost proporcjonalny do przyłożonej siły $F$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Naprężenia przekraczające $R_e$ wywołują trwałe zmiany wymiarów i kształtu elementów konstrukcyjnych, co dyskwalifikuje je z dalszej bezpiecznej eksploatacji."
+    },
+    {
+      "id": "q5",
+      "prompt": "Co dzieje się z rozciąganą próbką po osiągnięciu naprężenia odpowiadającego wytrzymałości na rozciąganie ($R_m$)?",
+      "options": [
+        "Na próbce zaczyna tworzyć się lokalne przewężenie (szyjka), mierzona siła spada i następuje zerwanie.",
+        "Próbka powraca sprężysto-plastycznie do swoich pierwotnych wymiarów sprzed rozpoczęcia badania.",
+        "Wartość siły rozciągającej gwałtownie wzrasta bez dalszego przyrostu wydłużenia próbki.",
+        "Następuje natychmiastowe przejście materiału ze stanu plastycznego w stan całkowicie sprężysty."
+      ],
+      "correctIndex": 0,
+      "explanation": "Osiągnięcie maksymalnej siły odpowiadającej $R_m$ inicjuje lokalizację odkształcenia w postaci szyjki, co prowadzi do spadku nosności nośnej i zniszczenia."
+    },
+    {
+      "id": "q6",
+      "prompt": "W statycznej próbie jednoosiowego rozciągania wyznacza się właściwości plastyczne $A$ (wydłużenie) i $Z$ (przewężenie). Jak definicyjnie opisuje się te parametry?",
+      "options": [
+        "Parametr $A$ oznacza procentowy przyrost długości próbki przed zerwaniem, a $Z$ to procentowe zmniejszenie pola przekroju w miejscu zerwania.",
+        "Parametr $A$ to współczynnik sztywności sprężystej materiału, a $Z$ wyznacza próg odporności na pękanie zmęczeniowe.",
+        "Parametr $A$ określa stosunek siły maksymalnej do pola przekroju, a $Z$ jest średnicą odcisku wgłębnika.",
+        "Parametr $A$ odnosi się do pracy złamania próbki z karbem, a $Z$ mierzy czas trwania obciążenia statycznego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wydłużenie $A$ odnosi się do względnej zmiany długości pomiarowej próby, zaś przewężenie $Z$ charakteryzuje stopień lokalnego zmniejszenia przekroju poprzecznego."
+    },
+    {
+      "id": "q7",
+      "prompt": "Jaka jest główna rola karbu (w kształcie litery $U$ lub $V$) wykonanego w próbce stosowanej podczas próby udarności ($KCU / KCV$)?",
+      "options": [
+        "Karb powoduje spiętrzenie (koncentrację) naprężeń i wymusza pęknięcie materiału w ściśle określonym miejscu.",
+        "Karb zwiększa plastyczność próbki, pozwalając na wyznaczenie granic odkształceń sprężystych.",
+        "Karb zmniejsza prędkość uderzenia młota wahadłowego w chwili zetknięcia z próbką.",
+        "Karb służy do przyłożenia obciążenia statycznego za pomocą stożka diamentowego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zastosowanie karbu ma na celu stymulowanie jednoznacznego miejsca inicjacji pęknięcia poprzez lokalną koncentrację naprężeń przy obciążeniu dynamicznym."
+    },
+    {
+      "id": "q8",
+      "prompt": "Jakie cechy makroskopowe powierzchni przełomu są charakterystyczne dla przełomu kruchego?",
+      "options": [
+        "Brak makroskopowych odkształceń plastycznych, płaska, błyszcząca i krystaliczna (ziarnista) powierzchnia.",
+        "Obecność wyraźnego przewężenia krawędzi, powierzchnia matowa, włóknista i silnie odkształcona.",
+        "Gładka, muszlowa powierzchnia pokryta widocznymi liniami zmęczeniowymi wokół ogniska pęknięcia.",
+        "Geometria stożkowa wykazująca duże wydłużenie krawędzi próby z obecnością głębokiej szyjki."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przełom kruchy występuje po przekroczeniu spójności materiału bez widocznych deformacji plastycznych, dając jasną, krystaliczną powierzchnię."
+    },
+    {
+      "id": "q9",
+      "prompt": "Czym różni się przełom plastyczny (ciągliwy) od przełomu kruchego pod względem mechanizmu niszczenia i wyglądu powierzchni zniszczenia?",
+      "options": [
+        "Przełom plastyczny jest poprzedzony trwałym odkształceniem materiału, ma wygląd włóknisty i charakteryzuje się matową powierzchnią.",
+        "Przełom plastyczny przebiega wzdłuż płaszczyzn łupliwości ziarn i nie wywołuje żadnych zmian geometrii próbki.",
+        "Przełom plastyczny powstaje wyłącznie przy obciążeniach udarowych przy użyciu próbki z karbem $V$.",
+        "Przełom plastyczny cechuje się całkowitym brakiem strefy resztkowej i błyszczącą strukturą krystaliczną."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pękanie plastyczne absorbuję znaczną energię na odkształcenie plastyczne, co nadaje przełomowi włóknisty, matowy charakter."
+    },
+    {
+      "id": "q10",
+      "prompt": "W jakich warunkach obciążenia powstaje przełom zmęczeniowy i jaki jest najbardziej charakterystyczny element wyglądu strefy zmęczeniowej na tym przełomie?",
+      "options": [
+        "Powstaje pod wpływem obciążeń cyklicznie zmiennych, a jego strefa zmęczeniowa charakteryzuje się muszlową powierzchnią z liniami zmęczeniowymi.",
+        "Powstaje przy pojedynczym uderzeniu dynamicznym, tworząc wyłącznie jednorodną strefę przyogniskową.",
+        "Powstaje w stanie statycznego rozciągania, tworząc krystaliczny przełom ziarnisty na całej powierzchni.",
+        "Powstaje podczas długotrwałego ścierania powierzchni i składa się wyłącznie ze strefy resztkowej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zmienne obciążenia cykliczne powodują stopniowy rozwój pęknięcia, co pozostawia gładką powierzchnię z koncentrycznymi liniami zmęczeniowymi."
+    },
+    {
+      "id": "q11",
+      "prompt": "Jaka cecha pomiaru twardości sposobem Brinella sprawia, że jest to metoda szczególnie przydatna do badania stopów wielofazowych, takich jak żeliwa?",
+      "options": [
+        "Duża powierzchnia odcisku kulki obejmuje wszystkie składniki strukturalne stopu, dając średnią wartość ich twardości.",
+        "Zastosowanie ostrego wgłębnika pozwala wcisnąć się precyzyjnie w pojedyncze wydzielenia węglików.",
+        "Możliwość całkowitego wyeliminowania odkształceń plastycznych w trakcie próby.",
+        "Pomiar przebiega bez konieczności przyłożenia siły prostopadłej do powierzchni próbki."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ze względu na duży rozmiar odcisku, badanie Brinella nie reaguje na lokalne mikroheterogeniczności struktury, uśredniając twardość całej mozaiki faz."
+    },
+    {
+      "id": "q12",
+      "prompt": "Jak zmiana zawartości węgla ($\\%\\text{ C}$) w stali niestopowej wpływa na jej twardość ($HB$) oraz udarność ($KCU / KCV$)?",
+      "options": [
+        "Ze wzrostem zawartości węgla twardość ($HB$) rośnie, natomiast udarność ($KCU / KCV$) maleje.",
+        "Ze wzrostem zawartości węgla twardość ($HB$) maleje, natomiast udarność ($KCU / KCV$) rośnie.",
+        "Zarówno twardość ($HB$), jak i udarność ($KCU / KCV$) rosną jednocześnie wraz ze wzrostem zawartości węgla.",
+        "Zawartość węgla wpływa wyłącznie na granicę plastyczności $R_e$, nie zmieniając twardości ani udarności."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wzrost udziału węgla podnosi twardość i wytrzymałość stali, powodując jednocześnie spadek właściwości plastycznych i odporności na pękanie dynamiczne."
+    }
+  ]
+}

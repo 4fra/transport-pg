@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "title": "Żeliwa, grafityzacja i znakowanie Zl/Zs (ćwiczenia)",
+  "topic": "zeliwa-grafityzacja-znakowanie",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Co decyduje o zaklasyfikowaniu stopu żelaza z węglem jako żeliwa białego?",
+      "options": [
+        "Występowanie całego węgla w postaci związanej w cementycie przy braku wolnego grafitu.",
+        "Wydzielanie się w strukturze obfitych płatków grafitu o osnowie ferrytycznej.",
+        "Poddanie odlewu procesowi długotrwałego wyżarzania w atmosferze odwęglającej.",
+        "Powstanie krystalicznej struktury złożonej wyłącznie z czystego żelaza alfa."
+      ],
+      "correctIndex": 0,
+      "explanation": "Krystalizacja w układzie metatrwałym Fe-Fe3C powoduje wiązanie całego węgla w węglik żelaza, co nadaje przełomowi jasną barwę oraz wysokie właściwości twardościowe."
+    },
+    {
+      "id": "q2",
+      "prompt": "W jaki sposób oznaczenie żeliwa szarego wg normy, takiego jak Zl200, definiuje jego podstawowe właściwości mechaniczne?",
+      "options": [
+        "Liczba po symbolu Zl określa minimalną wytrzymałość na rozciąganie $R_m$ wyrażoną w megapaskalach (MPa).",
+        "Liczba ta reprezentuje minimalne wydłużenie względne $A_5$ wyrażone w procentach.",
+        "Wartość ta wskazuje twardość Brinella HB zmierzoną na rdzeniu odlewu.",
+        "Cyfry te informują o sumarycznej zawartości procentowej węgla i krzemu we wsadzie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Norma dla żeliw szarych klasyfikuje gatunki według minimalnej wytrzymałości na rozciąganie podawanej bezpośrednio po oznaczeniu literowym Zl."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaki zabieg technologiczny jest niezbędny do otrzymania żeliwa sferoidalnego z płynnego wsadu?",
+      "options": [
+        "Wprowadzenie do stopu zaprawy zawierającej magnez lub cer w celu skłonienia grafitu do krystalizacji w postaci kulkowej.",
+        "Długotrwałe wyżarzanie zakrzepniętego odlewu z żeliwa białego w piecu próżniowym.",
+        "Szybkie chłodzenie odlewu za pomocą metalowych ochładzalników umieszczonych w formie.",
+        "Dodanie znacznej ilości siarki do kadzi w celu obniżenia temperatury topnienia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dodatek pierwiastków takich jak magnez lub cer zmienia napięcie powierzchniowe na granicy faz i wymusza wzrost grafitu w kształcie kulek."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jakie oznaczenie stosuje się dla niestopowego żeliwa sferoidalnego o minimalnej wytrzymałości na rozciąganie $400\\text{ MPa}$ i minimalnym wydłużeniu $15\\%$?",
+      "options": [
+        "Zs40015",
+        "Zl400-15",
+        "B 40-15",
+        "Zs15400"
+      ],
+      "correctIndex": 0,
+      "explanation": "Oznaczenie żeliwa sferoidalnego składa się z symbolu Zs oraz następujących po nim wartości minimalnej wytrzymałości na rozciąganie w MPa i wydłużenia w procentach."
+    },
+    {
+      "id": "q5",
+      "prompt": "Z jakiego materiału wyjściowego wytwarza się odlewy z żeliwa ciągliwego?",
+      "options": [
+        "Z odlewów z żeliwa białego poddawanych odpowiedniej obróbce cieplnej wyżarzania.",
+        "Z ciekłego żeliwa szarego modyfikowanego stopem żelazokrzemu w kadzi.",
+        "Z drobnoziarnistego staliwa niskowęglowego poddanego nawęglaniu powierzchniowemu.",
+        "Z odlewów z żeliwa sferoidalnego wyżarzanych w atmosferze utleniającej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Żeliwo ciągliwe powstaje w wyniku rozpadu cementytu (grafityzacji) w uprzednio zakrzepniętym odlewie z żeliwa białego."
+    },
+    {
+      "id": "q6",
+      "prompt": "Czym różni się proces technologiczny otrzymywania żeliwa ciągliwego czarnego od żeliwa ciągliwego białego?",
+      "options": [
+        "Żeliwo czarne powstaje w wyniku wyżarzania w atmosferze obojętnej, natomiast białe w atmosferze odwęglającej.",
+        "Żeliwo czarne wymaga modyfikacji magnezowej w kadzi, a żeliwo białe hartowania w oleju.",
+        "Żeliwo czarne wyżarza się w atmosferze utleniającej, a żeliwo białe w zasypce neutralnej.",
+        "Żeliwo czarne odlewa się do form piaskowych, podczas gdy żeliwo białe wymaga form metalowych z ochładzalnikami."
+      ],
+      "correctIndex": 0,
+      "explanation": "Atmosfera obojętna umożliwia samą grafityzację cementytu na węgiel żarzenia, podczas gdy atmosfera odwęglająca dodatkowo usuwa węgiel z powierzchniowej warstwy odlewu."
+    },
+    {
+      "id": "q7",
+      "prompt": "W jaki sposób grubość ścianki odlewu wpływa na szybkość chłodzenia i strukturę żeliwa zgodnie z wykresem Greinera-Klingensteina?",
+      "options": [
+        "Cieńsza ścianka odlewu zwiększa szybkość chłodzenia, co sprzyja krystalizacji cementytu i powstaniu żeliwa białego lub połowicznego.",
+        "Cieńsza ścianka odlewu spowalnia odprowadzanie ciepła, powodując powstanie czysto ferrytycznej osnowy z grafitem.",
+        "Grubsza ścianka odlewu drastycznie przyspiesza chłodzenie, wymuszając powstanie ledeburytu przemienionego w rdzeniu.",
+        "Grubość ścianki odlewu wpływa wyłącznie na wymiary ziarna, nie zmieniając postaci węgla w stopie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Szybkie odprowadzanie ciepła w cienkich przekrojach uniemożliwia zajście procesu grafityzacji, utrwalając strukturę metatrwałą z cementytem."
+    },
+    {
+      "id": "q8",
+      "prompt": "Jaki wpływ na tendencję do grafityzacji żeliwa wywiera podwyższona zawartość węgla oraz krzemu?",
+      "options": [
+        "Zwiększa skłonność stopu do rozpadu cementytu i wydzielania grafitu.",
+        "Silnie stabilizuje cementyt, uniemożliwiając powstawanie jakichkolwiek wydzieleń wolnego węgla.",
+        "Powoduje powstawanie wyłącznie osnowy martenzytycznej bezpośrednio po odlaniu.",
+        "Obniża płynność ciekłego stopu i uniemożliwia dokładne wypełnianie form odlewniczych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zarówno węgiel, jak i krzem są pierwiastkami grafityzującymi, które obniżają trwałość cementytu i sprzyjają powstawaniu żeliw szarych."
+    },
+    {
+      "id": "q9",
+      "prompt": "Do czego służy wykres Maurera w technologii odlewnictwa żeliwa?",
+      "options": [
+        "Do orientacyjnego określania struktury żeliwa w zależności od zawartości węgla i krzemu przy określonej grubości ścianki odlewu.",
+        "Do wyznaczania optymalnej temperatury hartowania i odpuszczania staliwnych elementów maszyn.",
+        "Do pomiaru makrotwardości metodą Brinella w zależności od zastosowanego obciążenia.",
+        "Do analizy kinetyki przemian izotermicznych austenitu podczas chłodzenia ciągłego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wykres Maurera przedstawia zakresy występowania poszczególnych odmian strukturalnych żeliwa w funkcji składu chemicznego (C i Si) dla ustalonej grubości ścianki."
+    },
+    {
+      "id": "q10",
+      "prompt": "Dlaczego żeliwo szare z grafitem płatkowym wykazuje wyjątkowo dobrą zdolność do tłumienia drgań i wibracji?",
+      "options": [
+        "Płatkowa postać wydzieleń grafitu przerywa ciągłość osnowy i sprzyja mikrodeformacjom plastycznym pochłaniającym energię drgań.",
+        "Wysoki udział twardego ledeburytu przemienionego nadaje strukturze idealną sprężystość.",
+        "Grafit płatkowy tworzy ciśnieniowe pęcherze gazowe amortyzujące uderzenia mechaniczne.",
+        "Osnowa metaliczna żeliwa szarego składa się wyłącznie z plastycznego bainitu dolnego."
+      ],
+      "correctIndex": 0,
+      "explanation": "Liczne, zwarte wewnątrz osnowy płatki grafitu działają jak wewnętrzne karby i tłumiki przeciwdziałające przenoszeniu fal sprężystych."
+    },
+    {
+      "id": "q11",
+      "prompt": "Co oznacza symbol ZlX w normatywnej klasyfikacji żeliw szarych?",
+      "options": [
+        "Żeliwo handlowe bez gwarantowanych właściwości wytrzymałościowych, przeznaczone na nieodpowiedzialne odlewy.",
+        "Żeliwo modyfikowane o najwyższej wytrzymałości na rozciąganie przekraczającej $400\\text{ MPa}$.",
+        "Żeliwo sferoidalne przeznaczone do pracy w warunkach korozyjnych.",
+        "Żeliwo ciągliwe perlityczne po specjalnej obróbce cieplnej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Oznaczenie ZlX stosuje się dla żeliwa szarego bez zagwarantowanej minimalnej wytrzymałości na rozciąganie, używanego na elementy poddawane minimalnym obciążeniom."
+    },
+    {
+      "id": "q12",
+      "prompt": "Który rodzaj osnowy metalicznej zapewnia żeliwom z grafitem najwyższe właściwości wytrzymałościowe i najwyższą twardość?",
+      "options": [
+        "Osnowa perlityczna.",
+        "Osnowa czysto ferrytyczna.",
+        "Osnowa ledeburytyczna.",
+        "Osnowa austenityczna nieprzemieniona."
+      ],
+      "correctIndex": 0,
+      "explanation": "Perlit, będący drobnodyspersyjną mieszaniną ferrytu i cementytu, zapewnia najwyższą wytrzymałość na rozciąganie oraz twardość spośród podstawowych osnów żeliw z grafitem."
+    }
+  ]
+}

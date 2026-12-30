@@ -205,8 +205,8 @@ async function main(): Promise<number> {
     const a = cmdVerifyRepoClean();
     const b = cmdVerifyLock();
     const c = await cmdVerifySanitize(rest.includes("--semantic"));
-    const d = rest.includes("--strict") ? cmdVerifyDarkTheme() : 0;
-    const e = rest.includes("--strict") ? cmdVerifyCoverage(true) : 0;
+    const d = cmdVerifyDarkTheme();
+    const e = cmdVerifyCoverage(true);
     return a === 0 && b === 0 && c === 0 && d === 0 && e === 0 ? 0 : 1;
   }
   if (cmd === "discover") return cmdDiscover();

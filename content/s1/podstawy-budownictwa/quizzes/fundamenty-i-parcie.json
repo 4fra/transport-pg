@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Fundamenty i naciski - quiz kontrolny",
+  "topic": "fundamenty-i-parcie",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Czym charakteryzuje się fundament bezpośredni w kontekście mechanizmu przekazywania obciążeń na podłoże gruntowe?",
+      "options": [
+        "Przekazuje obciążenia od konstrukcji na podłoże nośne wyłącznie poprzez swoją dolną podstawę, przy braku oporu tarcia na ścianach bocznych.",
+        "Przekazuje obciążenia głęboko do podłoża głównie poprzez tarcie na pobocznicy, z pominięciem oporu pod podstawą.",
+        "Wymaga zawsze zastosowania elementów pośrednich sięgających do warstw skalistych pod powierzchnią terenu.",
+        "Przenosi obciążenia wyłącznie poprzez układ podparcia sprężystego bez kontaktu spodu fundamentu z gruntem."
+      ],
+      "correctIndex": 0,
+      "explanation": "Fundament bezpośredni opiera się bezpośrednio dolną powierzchnią na gruncie nośnym, a w jego schemacie pracy przyjmuje się brak udziału tarcia na pobocznicy."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jaki warunek geometryczny dotyczący proporcji spodu fundamentu odróżnia stopę fundamentową od ławy fundamentowej?",
+      "options": [
+        "Dla stopy fundamentowej długość spełnia warunek $L \\le 5B$, natomiast dla ławy zachodzi $L > 5B$.",
+        "Stopa fundamentowa musi mieć wysokość $H$ większą od szerokości $B$, a ława wysokość mniejszą od szerokości.",
+        "Stopa fundamentowa charakteryzuje się warunkiem $L > 10B$, a ława warunkiem $L < 2B$.",
+        "Ława fundamentowa ma zawsze przekrój kwadratowy, podczas gdy stopa jest elementem pasmowym."
+      ],
+      "correctIndex": 0,
+      "explanation": "Stopa fundamentowa ma zbliżone wymiary w obu kierunkach ($L \\le 5B$), natomiast ława jest elementem wydłużonym ($L > 5B$), analizowanym jako wycinek $1\\text{ mb}$."
+    },
+    {
+      "id": "q3",
+      "prompt": "W których z poniższych warunków gruntowych posadowienie bezpośrednie jest niedopuszczalne ze względu na ryzyko przekroczenia stanów granicznych?",
+      "options": [
+        "Występowanie gruntów spoistych o wskaźniku plastyczności $I_L > 0,25$.",
+        "Zaleganie gruntów niespoistych o stopniu zagęszczenia $I_D > 0,65$.",
+        "Obecność gruntów zwartych o wskaźniku plastyczności $I_L = 0,00$.",
+        "Położenie zwierciadła wody gruntowej znacznie poniżej poziomu posadowienia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Grunty spoiste o $I_L > 0,25$ (stany plastyczne i miękkoplastyczne) nie zapewniają odpowiedniej nośności i prowadzą do nadmiernych osiadań, co wymusza zastosowanie pali."
+    },
+    {
+      "id": "q4",
+      "prompt": "Stopa fundamentowa o szerokości $B = 3{,}0\\text{ m}$ jest obciążona siłą pionową $\\sum V = 1200\\text{ kN}$ oraz momentem $\\sum M_0 = 180\\text{ kNm}$. Ile wynosi mimośród obciążenia $e_B$?",
+      "options": [
+        "$0,15\\text{ m}$",
+        "$0,50\\text{ m}$",
+        "$6,67\\text{ m}$",
+        "$0,30\\text{ m}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mimośród oblicza się jako iloraz modułu momentu i sumy sił pionowych: $e_B = \\frac{|M_0|}{\\sum V} = \\frac{180}{1200} = 0,15\\text{ m}$."
+    },
+    {
+      "id": "q5",
+      "prompt": "Co oznacza spełnienie warunku rdzenia przekroju ($e_B \\le \\frac{B}{6}$) pod podstawą fundamentu bezpośredniego?",
+      "options": [
+        "Wypadkowa obciążeń mieści się w rdzeniu przekroju, a pod całą powierzchnią spodu fundamentu występują naprężenia ściskające.",
+        "Następuje częściowe odrywanie podstawy fundamentu od podłoża gruntowego.",
+        "Nacisk krawędziowy $q_1$ po stronie przesunięcia siły przyjmuje wartość równą zero.",
+        "Siła pionowa działa idealnie w geometrycznym środku ciężkości stopy."
+      ],
+      "correctIndex": 0,
+      "explanation": "Warunek $e_B \\le B/6$ gwarantuje brak strefy odrywania fundamentu od gruntu - cały spód dociska podłoże."
+    },
+    {
+      "id": "q6",
+      "prompt": "Dla kwadratowej stopy o wymiarach $B = 2{,}0\\text{ m}$ i $L = 2{,}0\\text{ m}$, przy obciążeniu pionowym $\\sum V = 800\\text{ kN}$ oraz mimośrodzie $e_B = 0,10\\text{ m}$, ile wynosi maksymalny nacisk krawędziowy $q_{\\max}$ ($q_1$)?",
+      "options": [
+        "$260\\text{ kPa}$",
+        "$200\\text{ kPa}$",
+        "$140\\text{ kPa}$",
+        "$320\\text{ kPa}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Podstawiając do wzoru $q_1 = \\frac{\\sum V}{B \\cdot L} \\left(1 + \\frac{6 \\cdot e_B}{B}\\right) = \\frac{800}{4} \\left(1 + \\frac{6 \\cdot 0,10}{2,0}\\right) = 200 \\cdot (1 + 0,3) = 260\\text{ kPa}$."
+    },
+    {
+      "id": "q7",
+      "prompt": "W jaki sposób przelicza się osiową siłę skupioną $V = 1600\\text{ kN}$ na równomierny nacisk powierzchniowy $q$ pod kwadratową stopą o wymiarach $2{,}0\\text{ m} \\times 2{,}0\\text{ m}$?",
+      "options": [
+        "Dzieląc wartość siły $V$ przez pole powierzchni podstawy $A = B \\cdot L$, co daje $q = 400\\text{ kPa}$.",
+        "Mnożąc siłę $V$ przez szerokość stopy $B$, co daje $q = 3200\\text{ kPa}$.",
+        "Dzieląc siłę $V$ przez obwód stopy $2B + 2L$, co daje $q = 200\\text{ kPa}$.",
+        "Dzieląc siłę $V$ przez wysokość stopy $H$, co daje $q = 800\\text{ kPa}$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Nacisk powierzchniowy uzyskuje się poprzez podzielenie siły skupionej w $\\text{kN}$ przez pole powierzchni spodu $A = 2,0 \\cdot 2,0 = 4,0\\text{ m}^2$."
+    },
+    {
+      "id": "q8",
+      "prompt": "Jakie zjawisko mechaniczne zachodzi pod spodem fundamentu w sytuacji, gdy mimośród obciążenia przekroczy granicę rdzenia przekroju ($e_B > \\frac{B}{6}$)?",
+      "options": [
+        "Występuje odrywanie spodu fundamentu od podłoża gruntowego i zmniejszenie efektywnej powierzchni docisku.",
+        "Rozkład nacisków pod całą podstawą staje się idealnie równomierny.",
+        "Nacisk $q_2$ po stronie przeciwległej przybiera wartości ściągające i wyciąga grunt do góry.",
+        "Nośność podłoża gruntowego rośnie liniowo wraz ze wzrostem mimośrodu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przy $e_B > B/6$ wykres nacisków osiąga wartość zerową przed krawędzią, co powoduje powstawanie strefy braku docisku (odrywania)."
+    },
+    {
+      "id": "q9",
+      "prompt": "Z jakiego powodu studnie fundamentowe i kesony klasyfikuje się jako fundamenty hybrydowe (na pograniczu posadowień bezpośrednich i pośrednich)?",
+      "options": [
+        "Są zagłębiane od poziomu terenu jak konstrukcje bezpośrednie, jednak ze względu na dużą głębokość w ich pracy zaczyna uczestniczyć tarcie na ścianach bocznych.",
+        "Wykonuje się je wyłącznie z połączenia elementów drewnianych i stali sprężonej.",
+        "Przenoszą obciążenia budynku w 100% przez poduszkę powietrzną wytworzoną w środku konstrukcji.",
+        "Są to klasyczne stopy fundamentowe połaskowane na siatce mikropali iniekcyjnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ich gabaryty i sposób opuszczania przypominają fundamenty bezpośrednie, ale przy znacznej głębokości pojawiają się naprężenia geostatyczne wywołujące tarcie boczne jak na palach."
+    },
+    {
+      "id": "q10",
+      "prompt": "Jaki wpływ na ustalenie minimalnej głębokości posadowienia fundamentu bezpośredniego $D$ ma strefa przemarzania gruntu $h_z$?",
+      "options": [
+        "Spód fundamentu bezpośredniego musi zostać posadowiony poniżej głębokości przemarzania gruntu ($D > h_z$).",
+        "Głębokość posadowienia przyjmuje się zawsze jako równą połowie głębokości przemarzania ($D = 0,5 h_z$).",
+        "Strefa przemarzania określa jedynie minimalną grubość podkładu z chudego betonu, bez wpływu na rzędną $D$.",
+        "Fundament należy opierać bezpośrednio w strefie przemarzania, aby wykorzystać zwiększoną nośność zmarzliny."
+      ],
+      "correctIndex": 0,
+      "explanation": "Oparcie fundamentu poniżej strefy przemarzania chroni konstrukcję przed wysadzinami mrozowymi i uszkodzeniami struktury podłoża."
+    }
+  ]
+}

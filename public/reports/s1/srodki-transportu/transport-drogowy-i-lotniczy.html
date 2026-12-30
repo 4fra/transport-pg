@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Środki transportu drogowego i powietrznego — Podręcznik akademicki</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne surfaces (ciemny motyw bazowy #0a101d) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* 2. Tekst (#e5e7eb zgodnie z wymaganiem) */
+      --on-surface: #e5e7eb;
+      --on-surface-variant: #9ba8bf;
+
+      /* Obramowania */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Akcenty kontrastowe */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Kolory semantyczne i fokus */
+      --positive: #52d19c;
+      --warning: #e8b954;
+      --focus: #dfaa5b;
+
+      /* Serie danych */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Typografia */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Kształt */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Efekty */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(229, 231, 235, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+
+      /* Skala odstępów */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Ruch */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reset formularzy do dziedziczenia fontu */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-md);
+    }
+    .hero-lede {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+      font-size: var(--body-size);
+    }
+
+    /* Nawigacja po rozdziałach */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    /* Sekcje i nagłówki rozdziałów */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Panele Nocturne */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Asymetryczne i adaptacyjne siatki */
+    .split-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Kontenery z zapytaniami container */
+    .card-wrapper { container-type: inline-size; }
+    .lab-grid-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 540px) {
+      .lab-grid-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Kafelki metryk i odznaki */
+    .metric-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-ok {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-warn {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .badge-err {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    /* Tabele akademickie */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+      font-weight: 500;
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Przyciski i kontrolki */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary-active {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Pola formularza i suwaki */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-unit {
+      color: var(--tertiary);
+    }
+    .dual-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Bloki wzorów i adnotacji */
+    .formula-box {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+    }
+    .formula-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Kontenery wizualizacji */
+    .chart-box {
+      position: relative;
+      min-height: 340px;
+      height: 360px;
+      width: 100%;
+    }
+    .canvas-box {
+      position: relative;
+      min-height: 340px;
+      height: 360px;
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    #aero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Punkty klikalne na schemacie samolotu */
+    .hotspot-btn {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .hotspot-btn:hover .hotspot-ring {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    /* Collapsible details dla definicji uzupełniających */
+    details.note-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    details.note-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.note-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Listy techniczne */
+    .tech-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .tech-list li strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Stopka */
+    .page-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+    }
+
+    /* Animacja wejścia dla sekcji */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsywność */
+    @media (max-width: 900px) {
+      .split-narrative, .split-lab {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .dual-input {
+        grid-template-columns: minmax(0, 1fr) 84px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/srodki-transportu" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Środki transportu</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Transport drogowy i lotniczy</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <h1 class="title">Środki transportu drogowego i <em>powietrznego</em></h1>
+      <p class="deck-brass">Podręcznik akademicki · Układy napędowe, normatywy masy i wymiarów, aerodynamika oraz symulator obciążeń i zasięgu</p>
+      <p class="hero-lede">
+        Opracowanie obejmuje techniczne, eksploatacyjne i regulacyjne podstawy dwóch gałęzi o największej elastyczności przestrzennej oraz najwyższej prędkości przemieszczania. W kolejnych rozdziałach przedstawiono budowę układów napędowych, dopuszczalne masy i naciski osi, normy emisji spalin Euro, organizację przewozów intermodalnych, mechanikę lotu statków powietrznych oraz zintegrowane laboratorium obliczeniowe.
+      </p>
+      <nav class="chapter-nav" aria-label="Nawigacja po rozdziałach">
+        <a class="chapter-link" href="#rozdzial-0">System transportowy</a>
+        <a class="chapter-link" href="#rozdzial-1">I. Pojazdy i napędy</a>
+        <a class="chapter-link" href="#rozdzial-2">II. Masy, wymiary i Euro</a>
+        <a class="chapter-link" href="#rozdzial-3">III. Intermodalność</a>
+        <a class="chapter-link" href="#rozdzial-4">IV. Budowa i siła nośna</a>
+        <a class="chapter-link" href="#rozdzial-5">V. Parametry lotnicze</a>
+        <a class="chapter-link" href="#rozdzial-6">VI. Kalkulator osi i zasięgu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- WPROWADZENIE -->
+    <section id="rozdzial-0" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Wprowadzenie · Struktura systemu transportowego</span>
+        <h2 class="section-title">Żaden środek transportu nie funkcjonuje w oderwaniu od infrastruktury</h2>
+      </div>
+
+      <div class="split-narrative">
+        <div>
+          <p class="prose">
+            Środek transportu stanowi maszynę lub urządzenie techniczne umożliwiające przemieszczanie ludzi albo ładunków, jednak jego praca przewozowa jest możliwa dopiero w ramach spójnego <strong>systemu transportowego</strong>. System ten tworzą cztery współzależne filary: infrastruktura liniowa i punktowa (drogi, place ładunkowe, porty lotnicze), środki transportu dostosowane gabarytowo do ładunków (np. palet i kontenerów), zasoby ludzkie (kierowcy, piloci, dyspozytorzy) oraz systemy organizacji, zarządzania i sterowania bezpieczeństwem ruchu.
+          </p>
+          <p class="prose">
+            Wybór gałęzi wynika z kompromisu między prędkością przewozu, ładownością jednostkową, elastycznością dostępu do punktu nadania i odbioru oraz kosztem jednostkowym. Transport drogowy oferuje największą elastyczność (przewóz „od drzwi do drzwi”) kosztem niższej ładowności jednostkowej, natomiast transport lotniczy dominuje pod względem prędkości na długich dystansach przy wysokiej cenie jednostki ładunku.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gałąź</th>
+                <th>Prędkość</th>
+                <th>Ładowność</th>
+                <th>Elastyczność</th>
+                <th>Koszt jedn.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Drogowy</strong></td>
+                <td>Średnia–wysoka</td>
+                <td>Mała–średnia</td>
+                <td><span class="badge badge-ok">Najwyższa</span></td>
+                <td>Średni</td>
+              </tr>
+              <tr>
+                <td><strong>Kolejowy</strong></td>
+                <td>Średnia</td>
+                <td>Duża</td>
+                <td>Ograniczona siecią</td>
+                <td>Niski–średni</td>
+              </tr>
+              <tr>
+                <td><strong>Wodny</strong></td>
+                <td>Niska</td>
+                <td><span class="badge badge-sky">Największa</span></td>
+                <td>Niska (akweny)</td>
+                <td>Najniższy</td>
+              </tr>
+              <tr>
+                <td><strong>Lotniczy</strong></td>
+                <td><span class="badge badge-brass">Najwyższa</span></td>
+                <td>Niewielka</td>
+                <td>Punktowa (lotniska)</td>
+                <td>Najwyższy</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ I: POJAZDY DROGOWE -->
+    <section id="rozdzial-1" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział I · Klasyfikacja i układy napędowe pojazdów drogowych</span>
+        <h2 class="section-title">Konfiguracja osi i dobór napędu determinują masę użyteczną pojazdu</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel">
+          <span class="data-label">Kategorie homologacyjne (UE)</span>
+          <h3 class="subhead">Podział pojazdów drogowych</h3>
+          <ul class="tech-list">
+            <li><strong>Kategoria M:</strong> pojazdy do przewozu osób (M1 osobowe do 8 miejsc poza kierowcą; M2 autobusy o \(DMC \le 5\text{ t}\); M3 autobusy o \(DMC > 5\text{ t}\)).</li>
+            <li><strong>Kategoria N:</strong> pojazdy do przewozu ładunków (N1 do \(3{,}5\text{ t}\); N2 od \(3{,}5\) do \(12\text{ t}\); N3 powyżej \(12\text{ t}\), w tym ciągniki siodłowe i balastowe).</li>
+            <li><strong>Kategoria O:</strong> przyczepy i naczepy (O1 do \(0{,}75\text{ t}\); O2 do \(3{,}5\text{ t}\); O3 do \(10\text{ t}\); O4 powyżej \(10\text{ t}\)).</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <span class="data-label">Źródła energii i przeniesienie napędu</span>
+          <h3 class="subhead">Ewolucja układów napędowych</h3>
+          <ul class="tech-list">
+            <li><strong>Spalinowe (ZI / ZS):</strong> w transporcie ciężkim dominują turbodoładowane silniki o zapłonie samoczynnym (ZS) o wysokiej sprawności cieplnej (\(\approx 43\text{–}46\%\)).</li>
+            <li><strong>Hybrydowe (MHEV, HEV, PHEV):</strong> odzysk energii hamowania i wspomaganie rozruchu w ruchu miejskim oraz dystrybucyjnym.</li>
+            <li><strong>Elektryczne (BEV) i wodorowe (FCEV):</strong> bezemisyjne w miejscu użytkowania; BEV ogranicza masa baterii, FCEV łączy szybkie tankowanie wodoru z ogniwem paliwowym.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="chapter-head">
+          <span class="coord-label">Interaktywny schemat · Oznaczenia układów osiowych</span>
+          <h3 class="subhead">Jak czytać zapis \(A \times B\) oraz rozkład osi skrętnych i napędowych</h3>
+          <p class="prose muted">
+            Pierwsza liczba oznacza łączną liczbę końców osi (kół/półosi pojedynczych lub bliźniaczych), druga — liczbę końców osi napędzanych. Wybierz konfigurację poniżej, aby zobaczyć rolę poszczególnych osi i dopuszczalną masę całkowitą w ruchu drogowym.
+          </p>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+          <button type="button" class="btn active" id="cfg-btn-4x2" onclick="selectAxleSchema('4x2')">Ciężarówka 4×2</button>
+          <button type="button" class="btn" id="cfg-btn-6x2" onclick="selectAxleSchema('6x2')">Ciężarówka 6×2</button>
+          <button type="button" class="btn" id="cfg-btn-4x2_o4" onclick="selectAxleSchema('4x2_o4')">Zestaw 4×2 + Naczepa 3-os.</button>
+          <button type="button" class="btn" id="cfg-btn-8x4" onclick="selectAxleSchema('8x4')">Wywrotka 8×4</button>
+        </div>
+
+        <div class="split-narrative">
+          <div class="svg-stage" id="axle-schema-svg-wrap" aria-live="polite"></div>
+          <div class="observation-well" id="axle-schema-info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ II: MASY, WYMIARY, NACISKI I EURO -->
+    <section id="rozdzial-2" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział II · Normatywy techniczne i środowiskowe</span>
+        <h2 class="section-title">Prawo czwartej potęgi oraz redukcja emisji tlenków azotu i cząstek stałych</h2>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-tile">
+          <span class="data-label">Szerokość maksymalna</span>
+          <span class="metric-value">2,55 m</span>
+          <span class="metric-note">2,60 m dla nadwozi izotermicznych</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Wysokość maksymalna</span>
+          <span class="metric-value">4,00 m</span>
+          <span class="metric-note">W Polsce i większości państw UE</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Długość zestawu członowego</span>
+          <span class="metric-value">16,50 m</span>
+          <span class="metric-note">Ciągnik + przyczepa: 18,75 m</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Oś napędowa pojedyncza</span>
+          <span class="metric-value">11,5 t</span>
+          <span class="metric-note">Oś pojedyncza nienapędzana: 10,0 t</span>
+        </div>
+      </div>
+
+      <div class="split-narrative">
+        <div>
+          <h3 class="subhead">Pojęcia masowe i zużycie nawierzchni</h3>
+          <p class="prose">
+            W eksploatacji pojazdów rozróżnia się <strong>masę własną (\(MW\))</strong> pojazdu gotowego do jazdy, <strong>rzeczywistą masę całkowitą (\(RMC\))</strong> stanowiącą sumę masy własnej i aktualnie przewożonego ładunku z załogą oraz <strong>dopuszczalną masę całkowitą (\(DMC\))</strong> wyznaczającą granicę administracyjną. Maksymalną ładowność nominalną określa różnica \(Q = DMC - MW\).
+          </p>
+          <p class="prose">
+            O trwałości dróg decyduje nie tyle całkowita masa pojazdu, ile nacisk pojedynczej osi na nawierzchnię. Zgodnie z empirycznym <strong>prawem czwartej potęgi (reguła AASHO)</strong>, względna agresywność oddziaływania osi rośnie z czwartą potęgą stosunku nacisku rzeczywistego \(P\) do nacisku odniesienia \(P_0\):
+          </p>
+          <div class="formula-box" style="margin-top: var(--space-md);">
+            \[ W_{\text{destr}} = \left(\frac{P}{P_0}\right)^4 \]
+            <div class="formula-caption">Przeciążenie osi o 20% (\(P / P_0 = 1{,}2\)) powoduje ponad dwukrotny wzrost zużycia nawierzchni (\(1{,}2^4 \approx 2{,}07\)), a przeciążenie o 50% — ponad pięciokrotny (\(1{,}5^4 \approx 5{,}06\)).</div>
+          </div>
+
+          <details class="note-drawer" style="margin-top: var(--space-md);">
+            <summary>Systemy oczyszczania spalin w normach Euro V i Euro VI</summary>
+            <p class="prose muted">
+              Aby spełnić restrykcyjne limity Euro VI dla silników o zapłonie samoczynnym, stosuje się wielostopniowy układ obróbki spalin: zawór recyrkulacji spalin (<strong>EGR</strong>) obniżający temperaturę spalania i powstawanie \(NO_x\), katalizator utleniający (<strong>DOC</strong>) redukujący \(CO\) i węglowodory \(HC\), filtr cząstek stałych (<strong>DPF</strong>) wychwytujący sadzę oraz układ selektywnej redukcji katalitycznej (<strong>SCR</strong>) z wtryskiem wodnego roztworu mocznika (AdBlue), przekształcający \(NO_x\) w azot i parę wodną.
+            </p>
+          </details>
+        </div>
+
+        <div class="panel">
+          <div class="chapter-head">
+            <span class="coord-label">Wykres porównawczy · Redukcja limitów emisji</span>
+            <h3 class="subhead">Ewolucja norm Euro</h3>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+            <button type="button" class="btn active" id="euro-btn-hdv" onclick="updateEuroChart('hdv')">Pojazdy ciężkie (Euro I–VI)</button>
+            <button type="button" class="btn" id="euro-btn-ldv" onclick="updateEuroChart('ldv')">Osobowe / Dostawcze ZS (Euro 1–6)</button>
+          </div>
+          <div class="chart-box">
+            <canvas id="euro-chart" aria-label="Wykres dopuszczalnych emisji NOx i cząstek stałych dla kolejnych norm Euro"></canvas>
+          </div>
+          <p class="formula-caption" id="euro-chart-caption">
+            Jednostki: g/kWh w ustalonych i przejściowych cyklach hamownianych silników ciężarowych (HDV). Od Euro I do Euro VI limit \(NO_x\) spadł o 95%, a \(PM\) o 97%.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ III: TRANSPORT INTERMODALNY -->
+    <section id="rozdzial-3" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział III · Integracja gałęzi transportu</span>
+        <h2 class="section-title">Transport intermodalny eliminuje przeładunek samego towaru</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel-low">
+          <span class="badge badge-sky">Pojęcie nadrzędne</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Transport multimodalny</h3>
+          <p class="prose muted">
+            Przewóz ładunków lub osób realizowany z wykorzystaniem co najmniej dwóch różnych gałęzi transportu, koordynowany przez jednego organizatora przewozu i objęty jedną umową przewozową. Dopuszcza fizyczne przeładowanie samego towaru (przewóz łamany).
+          </p>
+        </article>
+        <article class="panel-low">
+          <span class="badge badge-brass">Jedna jednostka ładunkowa</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Transport intermodalny</h3>
+          <p class="prose muted">
+            Przewóz ładunków w tej samej jednostce transportowej (kontener ISO, nadwozie wymienne <em>swap body</em>, naczepa siodłowa) kolejno różnymi gałęziami bez manipulacji samym towarem podczas zmiany środka transportu.
+          </p>
+        </article>
+        <article class="panel-low">
+          <span class="badge badge-ok">Priorytet kolei i wody</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Transport kombinowany</h3>
+          <p class="prose muted">
+            Szczególna forma transportu intermodalnego, w której główny odcinek trasy odbywa się koleją, żeglugą śródlądową lub morską, natomiast transport drogowy ogranicza się do najkrótszych odcinków dowozowych i odwozowych.
+          </p>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="chapter-head">
+          <span class="coord-label">Porównanie technologii przeładunku · Praktyka eksploatacyjna</span>
+          <h3 class="subhead">Technologie jednostek ładunkowych w łańcuchu drogowo-kolejowo-morskim</h3>
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+          <button type="button" class="btn active" id="inter-btn-iso" onclick="selectIntermodalTech('iso')">Kontener ISO (Lo-Lo)</button>
+          <button type="button" class="btn" id="inter-btn-naczepa" onclick="selectIntermodalTech('naczepa')">Naczepa w wagonie kieszeniowym</button>
+          <button type="button" class="btn" id="inter-btn-roro" onclick="selectIntermodalTech('roro')">Technologia pozioma Ro-Ro</button>
+        </div>
+        <div class="split-narrative">
+          <div class="svg-stage" id="intermodal-svg-wrap" aria-live="polite"></div>
+          <div class="observation-well" id="intermodal-info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ IV: STATKI POWIETRZNE — BUDOWA I SIŁA NOŚNA -->
+    <section id="rozdzial-4" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział IV · Statki powietrzne i aerodynamika</span>
+        <h2 class="section-title">Siła nośna powstaje z różnicy ciśnień i ugięcia strugi powietrza</h2>
+      </div>
+
+      <div class="split-narrative">
+        <div>
+          <h3 class="subhead">Kategorie statków powietrznych</h3>
+          <p class="prose">
+            Zgodnie z klasyfikacją międzynarodową statki powietrzne dzielą się na <strong>aerostaty</strong> (lżejsze od powietrza: balony i sterowce utrzymujące się w atmosferze dzięki sile wyporu Archimedesa) oraz <strong>aerodyny</strong> (cięższe od powietrza: samoloty, szybowce, śmigłowce i wiatrakowce wytwarzające siłę nośną aerodynamicznie wskutek ruchu względem powietrza).
+          </p>
+          <p class="prose">
+            W ruchu lotniczym samoloty transportowe klasyfikuje się także według <strong>kategorii turbulencji w śladzie aerodynamicznym (WTC)</strong> zależnej od maksymalnej masy startowej \(MTOW\): <em>Light</em> (\(\le 7\text{ t}\)), <em>Medium</em> (\(7\text{–}136\text{ t}\)), <em>Heavy</em> (\(\ge 136\text{ t}\)) oraz <em>Super</em> (największe szerokokadłubowe, jak A380).
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <span class="data-label">Podstawowe zespoły samolotu</span>
+          <ul class="tech-list" style="margin-top: var(--space-sm);">
+            <li><strong>Płatowiec:</strong> skrzydło (wytwarzanie siły nośnej), kadłub półskorupowy (ładunek, załoga, pasażerowie), usterzenie (stateczność i sterowność), podwozie chowane.</li>
+            <li><strong>Zespół napędowy:</strong> silniki tłokowe, turbośmigłowe lub turbowentylatorowe (w lotnictwie komunikacyjnym o wysokim stopniu dwuprzepływowości BPR dla obniżenia zużycia paliwa i hałasu).</li>
+            <li><strong>Awionika i instalacje:</strong> systemy nawigacji, sterowania (fly-by-wire), ciśnieniowo-klimatyzacyjna oraz paliwowa (zbiorniki w kesonach skrzydeł).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERAKTYWNY PRZEKRÓJ SAMOLOTU -->
+      <div class="panel">
+        <div class="chapter-head">
+          <span class="coord-label">Interaktywny schemat płatowca · Kliknij zespół konstrukcyjny</span>
+          <h3 class="subhead">Anatomia statku powietrznego kategorii transportowej</h3>
+        </div>
+        <div class="split-narrative" style="margin-top: var(--space-md);">
+          <div class="svg-stage">
+            <svg viewBox="0 0 700 320" role="img" aria-label="Schemat techniczny samolotu z klikalnymi zespołami konstrukcyjnymi">
+              <!-- Siatka tła -->
+              <line x1="20" y1="160" x2="680" y2="160" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+              <line x1="350" y1="20" x2="350" y2="300" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+
+              <!-- Skrzydło dalsze -->
+              <polygon points="300,152 440,65 470,68 380,152" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Usterzenie pionowe i poziome -->
+              <polygon points="565,148 635,58 665,60 622,148" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.8"/>
+              <polygon points="590,158 655,132 672,136 620,164" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Kadłub -->
+              <path d="M 75,165 C 75,146 115,136 165,136 L 560,138 C 600,139 635,150 645,158 C 635,168 595,178 555,178 L 155,180 C 108,180 75,174 75,165 Z" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2"/>
+              <!-- Okno kokpitu -->
+              <path d="M 96,154 L 122,146 L 128,155 L 98,159 Z" fill="var(--tertiary)" opacity="0.8"/>
+
+              <!-- Skrzydło bliższe z wingletem -->
+              <polygon points="275,168 415,262 446,262 365,168" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"/>
+              <polygon points="415,262 438,244 452,246 446,262" fill="var(--primary)" opacity="0.6"/>
+
+              <!-- Gondola silnikowa -->
+              <rect x="265" y="182" width="66" height="26" rx="8" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"/>
+              <line x1="278" y1="184" x2="278" y2="206" stroke="var(--tertiary)" stroke-width="1.5"/>
+
+              <!-- Podwozie przednie i główne -->
+              <line x1="145" y1="180" x2="145" y2="212" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+              <circle cx="145" cy="216" r="7" fill="var(--background)" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+              <line x1="340" y1="178" x2="340" y2="215" stroke="var(--on-surface-variant)" stroke-width="3"/>
+              <circle cx="334" cy="220" r="9" fill="var(--background)" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+              <circle cx="348" cy="220" r="9" fill="var(--background)" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+
+              <!-- Punkty klikalne (Hotspots) -->
+              <g class="hotspot-btn" tabindex="0" role="button" aria-label="Kadłub półskorupowy" onclick="selectAircraftPart('kadlub')" onkeydown="if(event.key==='Enter'||event.key===' ')selectAircraftPart('kadlub')">
+                <circle class="hotspot-ring" cx="215" cy="157" r="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="215" y="161" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">1</text>
+              </g>
+              <g class="hotspot-btn" tabindex="0" role="button" aria-label="Skrzydło i mechanizacja płata" onclick="selectAircraftPart('skrzydlo')" onkeydown="if(event.key==='Enter'||event.key===' ')selectAircraftPart('skrzydlo')">
+                <circle class="hotspot-ring" cx="388" cy="228" r="14" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="388" y="232" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">2</text>
+              </g>
+              <g class="hotspot-btn" tabindex="0" role="button" aria-label="Zespół napędowy" onclick="selectAircraftPart('naped')" onkeydown="if(event.key==='Enter'||event.key===' ')selectAircraftPart('naped')">
+                <circle class="hotspot-ring" cx="298" cy="195" r="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="298" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">3</text>
+              </g>
+              <g class="hotspot-btn" tabindex="0" role="button" aria-label="Usterzenie" onclick="selectAircraftPart('usterzenie')" onkeydown="if(event.key==='Enter'||event.key===' ')selectAircraftPart('usterzenie')">
+                <circle class="hotspot-ring" cx="622" cy="105" r="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="622" y="109" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">4</text>
+              </g>
+              <g class="hotspot-btn" tabindex="0" role="button" aria-label="Podwozie" onclick="selectAircraftPart('podwozie')" onkeydown="if(event.key==='Enter'||event.key===' ')selectAircraftPart('podwozie')">
+                <circle class="hotspot-ring" cx="341" cy="220" r="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="341" y="224" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">5</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="observation-well" id="aircraft-part-info" aria-live="polite">
+            <span class="badge badge-brass">2 · Skrzydło i mechanizacja płata</span>
+            <h4 class="subhead" style="margin-top: var(--space-sm);">Główne źródło siły nośnej oraz zbiornik paliwa</h4>
+            <p class="prose muted">
+              Dźwigary i żebra przenoszą moment zginający ku kadłubowi, a keson skrzydłowy mieści integralne zbiorniki paliwa (co odciąża skrzydła w locie). Klapy i sloty na krawędziach zwiększają współczynnik siły nośnej \(C_{z,\max}\) podczas startu i lądowania, natomiast winglety ograniczają opór indukowany wywołany wirami brzegowymi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYMULATOR SIŁY NOŚNEJ -->
+      <div class="panel">
+        <div class="chapter-head">
+          <span class="coord-label">Interaktywna symulacja aerodynamiczna · Profil nośny</span>
+          <h3 class="subhead">Równanie siły nośnej i zjawisko przeciągnięcia</h3>
+          <p class="prose muted">
+            Zmieniaj kąt natarcia \(\alpha\), prędkość lotu \(v\), wysokość lotu \(h\) (wpływającą na gęstość powietrza \(\rho\)) oraz powierzchnię płata \(S\). Zwróć uwagę na załamanie siły nośnej po przekroczeniu krytycznego kąta natarcia \(\alpha_{\text{kr}} \approx 15^\circ\).
+          </p>
+        </div>
+
+        <div class="formula-box" style="margin-top: var(--space-md); margin-bottom: var(--space-lg);">
+          \[ P_z = \frac{1}{2}\,\rho\,v^2\,S\,C_z(\alpha) \qquad P_x = \frac{1}{2}\,\rho\,v^2\,S\,C_x(\alpha) \]
+          <div class="formula-caption">Wartość \(P_z\) rośnie z kwadratem prędkości \(v^2\) oraz liniowo z gęstością \(\rho\) (na wysokości przelotowej \(11\text{ km}\) gęstość wynosi ok. \(0{,}36\text{ kg/m}^3\), dlatego samolot musi lecieć szybciej).</div>
+        </div>
+
+        <div class="split-lab">
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="aero-alpha-num">
+                <span>Kąt natarcia \(\alpha\)</span>
+                <span class="control-unit">stopnie</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="aero-alpha-slider" min="-4" max="20" step="0.5" value="4" oninput="syncAeroAlphaFromSlider(this.value)">
+                <input type="number" id="aero-alpha-num" min="-4" max="20" step="0.5" value="4" oninput="syncAeroAlphaFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="aero-speed-num">
+                <span>Prędkość rzeczywista \(v\)</span>
+                <span class="control-unit">km/h</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="aero-speed-slider" min="160" max="920" step="10" value="820" oninput="syncAeroSpeedFromSlider(this.value)">
+                <input type="number" id="aero-speed-num" min="160" max="920" step="10" value="820" oninput="syncAeroSpeedFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="aero-alt-num">
+                <span>Wysokość lotu \(h\)</span>
+                <span class="control-unit">km</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="aero-alt-slider" min="0" max="12" step="0.5" value="10" oninput="syncAeroAltFromSlider(this.value)">
+                <input type="number" id="aero-alt-num" min="0" max="12" step="0.5" value="10" oninput="syncAeroAltFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="aero-area-num">
+                <span>Powierzchnia nośna \(S\)</span>
+                <span class="control-unit">m²</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="aero-area-slider" min="20" max="450" step="5" value="125" oninput="syncAeroAreaFromSlider(this.value)">
+                <input type="number" id="aero-area-num" min="20" max="450" step="5" value="125" oninput="syncAeroAreaFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="canvas-box">
+              <canvas id="aero-canvas" aria-label="Symulacja opływu powietrza wokół profilu skrzydła i wektorów sił"></canvas>
+            </div>
+            <div class="metric-grid" id="aero-readout"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ V: PARAMETRY EKSPLOATACYJNE STATKÓW POWIETRZNYCH -->
+    <section id="rozdzial-5" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział V · Eksploatacja statków powietrznych</span>
+        <h2 class="section-title">Bilans masowy samolotu wymusza zamianę ładunku na paliwo powyżej zasięgu progowego</h2>
+      </div>
+
+      <div class="split-narrative">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parametr</th>
+                <th>Skrót</th>
+                <th>Znaczenie eksploatacyjne</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Masa własna eksploatacyjna</strong></td>
+                <td class="num">OEW</td>
+                <td>Masa konstrukcji gotowej do lotu wraz z załogą, wyposażeniem pokładowym i płynami niezużywalnymi, bez ładunku i paliwa użytkowego.</td>
+              </tr>
+              <tr>
+                <td><strong>Maks. masa bez paliwa</strong></td>
+                <td class="num">MZFW</td>
+                <td>Wytrzymałościowy limit masy kadłuba i ładunku w nim zawartego. Paliwo umieszczone w skrzydłach odciąża moment zginający przy kadłubie.</td>
+              </tr>
+              <tr>
+                <td><strong>Maks. masa do startu</strong></td>
+                <td class="num">MTOW</td>
+                <td>Największa dopuszczalna masa przed rozbiegiem startowym, determinowana przez konstrukcję, osiągi silników i długość drogi startowej.</td>
+              </tr>
+              <tr>
+                <td><strong>Maks. masa do lądowania</strong></td>
+                <td class="num">MLW</td>
+                <td>Granica wynikająca z wytrzymałości podwozia głównego podczas przyziemienia oraz wymaganej długości dobiegu.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <article class="panel-low">
+            <span class="data-label">Prędkości charakterystyczne i droga startowa</span>
+            <p class="prose muted" style="margin-top: var(--space-xs);">
+              Podczas rozbiegu załoga operuje trzema progami: \(V_1\) (prędkość decyzji — powyżej niej start musi być kontynuowany mimo awarii jednego silnika), \(V_R\) (prędkość rotacji — uniesienie przedniego koła) oraz \(V_2\) (bezpieczna prędkość wznoszenia początkowego). Długość drogi startowej rozpatruje się w układzie pasów <strong>TORA</strong> (rozbieg), <strong>TODA</strong> (rozbieg ze strefą wolną od przeszkód) oraz <strong>ASDA</strong> (odcinek przerwania startu).
+            </p>
+          </article>
+
+          <article class="panel-low">
+            <span class="data-label">Obwiednia Ładunek–Zasięg (Payload–Range)</span>
+            <p class="prose muted" style="margin-top: var(--space-xs);">
+              Na krótkich trasach ładunek handlowy ogranicza wartość \(MZFW - OEW\). Po przekroczeniu zasięgu przy pełnym ładunku (punkt A) dalsze zwiększanie ilości paliwa wymaga redukcji ładunku handlowego, aby nie przekroczyć \(MTOW\) (odcinek A–B), aż do całkowitego wypełnienia zbiorników paliwa (punkt B) i zasięgu przebazowania bez ładunku (punkt C).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ VI: INTERAKTYWNE LABORATORIUM — KALKULATOR NACISKU NA OŚ I ZASIĘGU -->
+    <section id="rozdzial-6" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">Rozdział VI · Laboratorium obliczeniowe</span>
+        <h2 class="section-title">Interaktywny kalkulator nacisku na oś oraz zasięgu pojazdu i samolotu</h2>
+        <p class="prose muted">
+          Moduł A pozwala zbadać wpływ masy ładunku, położenia jego środka ciężkości oraz rozstawu osi na rzeczywiste obciążenia osi i zużycie nawierzchni. Moduł B oblicza zasięg użyteczny dla napędów drogowych oraz równanie Bregueta z wykresem Ładunek–Zasięg dla statków powietrznych.
+        </p>
+      </div>
+
+      <!-- MODUŁ A: KALKULATOR NACISKU NA OŚ -->
+      <div class="panel card-wrapper">
+        <div class="chapter-head">
+          <span class="badge badge-brass">Moduł A · Mechanika zestawu drogowego</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Kalkulator nacisku na oś i rozkładu masy</h3>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="applyAxlePreset('balanced')">Scenariusz: Ładunek równomierny</button>
+          <button type="button" class="btn" onclick="applyAxlePreset('front_overload')">Scenariusz: Przesunięcie na przód</button>
+          <button type="button" class="btn" onclick="applyAxlePreset('overweight')">Scenariusz: Przeciążenie całkowite</button>
+        </div>
+
+        <div class="split-lab">
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="axle-vehicle-type">
+                <span>Konfiguracja pojazdu / zestawu</span>
+              </label>
+              <select id="axle-vehicle-type" onchange="onAxleTypeChange()">
+                <option value="truck4x2">Samochód ciężarowy 4×2 (DMC 18,0 t)</option>
+                <option value="truck6x2">Samochód ciężarowy 6×2 tandem (DMC 26,0 t)</option>
+                <option value="semi5" selected>Zestaw 5-osiowy 4×2 + naczepa tridem (DMCZ 40,0 t)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="axle-cargo-num">
+                <span>Masa ładunku</span>
+                <span class="control-unit">t</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="axle-cargo-slider" min="0" max="32" step="0.5" value="23" oninput="syncAxleCargoFromSlider(this.value)">
+                <input type="number" id="axle-cargo-num" min="0" max="32" step="0.5" value="23" oninput="syncAxleCargoFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="axle-cg-num">
+                <span>Położenie środka ciężkości ładunku</span>
+                <span class="control-unit">% długości</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="axle-cg-slider" min="10" max="90" step="1" value="50" oninput="syncAxleCgFromSlider(this.value)">
+                <input type="number" id="axle-cg-num" min="10" max="90" step="1" value="50" oninput="syncAxleCgFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="axle-wb-num">
+                <span>Rozstaw główny (baza obciążenia)</span>
+                <span class="control-unit">m</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="axle-wb-slider" min="3.8" max="9.0" step="0.1" value="7.6" oninput="syncAxleWbFromSlider(this.value)">
+                <input type="number" id="axle-wb-num" min="3.8" max="9.0" step="0.1" value="7.6" oninput="syncAxleWbFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div id="axle-status-banner" aria-live="polite"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-stage" id="axle-calc-svg-wrap" aria-live="polite"></div>
+            <div class="metric-grid" id="axle-calc-metrics"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUŁ B: KALKULATOR ZASIĘGU -->
+      <div class="panel card-wrapper">
+        <div class="chapter-head">
+          <span class="badge badge-sky">Moduł B · Analiza energetyczna i lotnicza</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Kalkulator zasięgu (Pojazd drogowy ↔ Statek powietrzny)</h3>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+          <button type="button" class="btn active" id="range-mode-road" onclick="setRangeMode('road')">Tryb 1: Pojazd drogowy</button>
+          <button type="button" class="btn" id="range-mode-air" onclick="setRangeMode('air')">Tryb 2: Statek powietrzny (Breguet)</button>
+        </div>
+
+        <!-- PODMODUŁ B1: DROGOWY -->
+        <div id="range-panel-road" class="split-lab">
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="road-drive-type">
+                <span>Układ napędowy zestawu 40 t</span>
+              </label>
+              <select id="road-drive-type" onchange="onRoadDriveChange()">
+                <option value="diesel" selected>Olej napędowy (ZS · Euro VI)</option>
+                <option value="bev">Elektryczny bateryjny (BEV)</option>
+                <option value="fcev">Ogniwa wodorowe (FCEV)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="road-cap-num">
+                <span id="road-cap-label">Pojemność zbiorników paliwa</span>
+                <span class="control-unit" id="road-cap-unit">litry</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="road-cap-slider" min="200" max="1500" step="25" value="1100" oninput="syncRoadCapFromSlider(this.value)">
+                <input type="number" id="road-cap-num" min="200" max="1500" step="25" value="1100" oninput="syncRoadCapFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="road-cons-num">
+                <span id="road-cons-label">Średnie zużycie na 100 km</span>
+                <span class="control-unit" id="road-cons-unit">l/100 km</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="road-cons-slider" min="18" max="45" step="0.5" value="29.5" oninput="syncRoadConsFromSlider(this.value)">
+                <input type="number" id="road-cons-num" min="18" max="45" step="0.5" value="29.5" oninput="syncRoadConsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="road-reserve-num">
+                <span>Rezerwa bezpieczeństwa</span>
+                <span class="control-unit">%</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="road-reserve-slider" min="0" max="25" step="1" value="10" oninput="syncRoadResFromSlider(this.value)">
+                <input type="number" id="road-reserve-num" min="0" max="25" step="1" value="10" oninput="syncRoadResFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="road-payload-num">
+                <span>Masa ładunku użytecznego</span>
+                <span class="control-unit">t</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="road-payload-slider" min="2" max="26" step="0.5" value="22" oninput="syncRoadLoadFromSlider(this.value)">
+                <input type="number" id="road-payload-num" min="2" max="26" step="0.5" value="22" oninput="syncRoadLoadFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="metric-grid" id="road-range-metrics"></div>
+            <div class="chart-box">
+              <canvas id="road-range-chart" aria-label="Porównanie zasięgu operacyjnego dla napędów ZS, BEV i FCEV"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- PODMODUŁ B2: LOTNICZY -->
+        <div id="range-panel-air" class="split-lab" style="display: none;">
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="air-preset-select">
+                <span>Klasa statku powietrznego</span>
+              </label>
+              <select id="air-preset-select" onchange="applyAirPreset(this.value)">
+                <option value="regional">Turbośmigłowy regionalny (OEW 13,5 t · MTOW 23 t)</option>
+                <option value="narrow" selected>Wąskokadłubowy średniodystansowy (OEW 42 t · MTOW 79 t)</option>
+                <option value="wide">Szerokokadłubowy dalekodystansowy (OEW 128 t · MTOW 254 t)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="air-payload-num">
+                <span>Ładunek handlowy (pasażerowie + cargo)</span>
+                <span class="control-unit">t</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="air-payload-slider" min="0" max="55" step="0.5" value="18" oninput="syncAirPayloadFromSlider(this.value)">
+                <input type="number" id="air-payload-num" min="0" max="55" step="0.5" value="18" oninput="syncAirPayloadFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="air-fuel-num">
+                <span>Zatankowane paliwo lotnicze (Jet A-1)</span>
+                <span class="control-unit">t</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="air-fuel-slider" min="1" max="105" step="0.5" value="18" oninput="syncAirFuelFromSlider(this.value)">
+                <input type="number" id="air-fuel-num" min="1" max="105" step="0.5" value="18" oninput="syncAirFuelFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="air-ld-num">
+                <span>Doskonałość aerodynamiczna \(K = C_z/C_x\)</span>
+                <span class="control-unit">bezwym.</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="air-ld-slider" min="12" max="23" step="0.5" value="18" oninput="syncAirLdFromSlider(this.value)">
+                <input type="number" id="air-ld-num" min="12" max="23" step="0.5" value="18" oninput="syncAirLdFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="air-tsfc-num">
+                <span>Jednostkowe zużycie paliwa \(TSFC\)</span>
+                <span class="control-unit">kg/(kN·h)</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="air-tsfc-slider" min="44" max="75" step="1" value="56" oninput="syncAirTsfcFromSlider(this.value)">
+                <input type="number" id="air-tsfc-num" min="44" max="75" step="1" value="56" oninput="syncAirTsfcFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div id="air-status-banner" aria-live="polite"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="metric-grid" id="air-range-metrics"></div>
+            <div class="chart-box">
+              <canvas id="air-range-chart" aria-label="Wykres obwiedni Ładunek–Zasięg i bieżącego punktu lotu"></canvas>
+            </div>
+            <div class="formula-box">
+              \[ R = \frac{v}{g \cdot TSFC_{\text{SI}}} \cdot K \cdot \ln\left(\frac{W_{\text{start}}}{W_{\text{koniec}}}\right) \]
+              <div class="formula-caption">Równanie Bregueta uwzględnia 15% rezerwy paliwa nawigacyjnego (niezużywalnego w locie rejsowym).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      Opracowanie dydaktyczne z zakresu środków transportu drogowego i powietrznego · Normatywy europejskie (Dyrektywa 96/53/WE, rozporządzenia homologacyjne kategorii M/N/O, normy Euro I–VI, standardy ICAO/EASA) oraz klasyczne zależności aerodynamiki i mechaniki lotu.
+    </footer>
+
+  </main>
+
+  <script>
+    /* Pobieranie tokenów kolorystycznych z :root do Canvas/Chart.js bez duplikacji wartości hex */
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    const THEME = {
+      bg: getCssToken('--background'),
+      surface: getCssToken('--surface-container'),
+      surfaceHigh: getCssToken('--surface-container-high'),
+      text: getCssToken('--on-surface'),
+      muted: getCssToken('--on-surface-variant'),
+      outline: getCssToken('--outline'),
+      outlineVar: getCssToken('--outline-variant'),
+      primary: getCssToken('--primary'),
+      tertiary: getCssToken('--tertiary'),
+      positive: getCssToken('--positive'),
+      warning: getCssToken('--warning'),
+      error: getCssToken('--error'),
+      data1: getCssToken('--data-1'),
+      data2: getCssToken('--data-2'),
+      data3: getCssToken('--data-3'),
+      data4: getCssToken('--data-4'),
+      dataCtx: getCssToken('--data-context'),
+      fontLabel: getCssToken('--font-label')
+    };
+
+    /* ------------------------------------------------------------
+       1. SCHEMAT KONFIGURACJI OSIOWYCH (ROZDZIAŁ I)
+       ------------------------------------------------------------ */
+    const AXLE_SCHEMAS = {
+      '4x2': {
+        title: `Pojazd ciężarowy 4×2 (2 osie)`,
+        dmc: `18,0 t`,
+        axles: `1 oś skrętna (10,0 t) + 1 oś napędowa (11,5 t)`,
+        desc: `Podstawowy układ do transportu dystrybucyjnego i lokalnego. Krótki rozstaw osi zapewnia dobrą zwrotność w zabudowie miejskiej przy zachowaniu ładowności rzędu 10–10,5 t.`,
+        svg: `
+          <svg viewBox="0 0 600 185" role="img" aria-label="Schemat samochodu ciężarowego 4x2">
+            <rect x="65" y="42" width="110" height="82" rx="6" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="82" y="54" width="42" height="32" rx="3" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <rect x="182" y="30" width="350" height="94" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="65" y1="128" x2="532" y2="128" stroke="var(--outline)" stroke-width="4"/>
+            <circle cx="128" cy="142" r="22" fill="var(--background)" stroke="var(--tertiary)" stroke-width="4"/>
+            <circle cx="128" cy="142" r="8" fill="var(--tertiary)"/>
+            <text x="128" y="177" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">OŚ 1 · SKRĘTNA</text>
+            <circle cx="445" cy="142" r="22" fill="var(--background)" stroke="var(--primary)" stroke-width="5"/>
+            <circle cx="445" cy="142" r="9" fill="var(--primary)"/>
+            <text x="445" y="177" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">OŚ 2 · NAPĘDOWA</text>
+          </svg>
+        `
+      },
+      '6x2': {
+        title: `Pojazd ciężarowy 6×2 (3 osie, tandem z osią wleczoną)`,
+        dmc: `26,0 t (przy zawieszeniu pneumatycznym)`,
+        axles: `1 oś skrętna (10,0 t) + oś napędowa + oś wleczona (razem 19,0 t)`,
+        desc: `Dodatkowa trzecia oś (często podnoszona na pusto w celu redukcji oporów toczenia i zużycia opon) pozwala zwiększyć DMC o 8 t względem układu dwuosiowego.`,
+        svg: `
+          <svg viewBox="0 0 600 185" role="img" aria-label="Schemat samochodu ciężarowego 6x2">
+            <rect x="55" y="42" width="105" height="82" rx="6" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="70" y="54" width="40" height="32" rx="3" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <rect x="166" y="30" width="380" height="94" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="55" y1="128" x2="546" y2="128" stroke="var(--outline)" stroke-width="4"/>
+            <circle cx="112" cy="142" r="21" fill="var(--background)" stroke="var(--tertiary)" stroke-width="4"/>
+            <circle cx="112" cy="142" r="8" fill="var(--tertiary)"/>
+            <text x="112" y="177" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">SKRĘTNA</text>
+            <circle cx="420" cy="142" r="21" fill="var(--background)" stroke="var(--primary)" stroke-width="5"/>
+            <circle cx="420" cy="142" r="9" fill="var(--primary)"/>
+            <text x="410" y="177" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">NAPĘDOWA</text>
+            <circle cx="485" cy="142" r="21" fill="var(--background)" stroke="var(--positive)" stroke-width="4"/>
+            <circle cx="485" cy="142" r="8" fill="var(--positive)"/>
+            <text x="498" y="177" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">WLECZONA</text>
+          </svg>
+        `
+      },
+      '4x2_o4': {
+        title: `Zestaw członowy 4×2 + Naczepa 3-osiowa (5 osi)`,
+        dmc: `40,0 t (42–44 t w przewozie intermodalnym 40')`,
+        axles: `Ciągnik: 10,0 t + 11,5 t · Naczepa tridem: 24,0 t (3 × 8,0 t)`,
+        desc: `Standardowy zestaw dalekobieżny w transporcie europejskim. Siodło przenosi część ciężaru naczepy na tylną oś napędową ciągnika, zapewniając przyczepność i optymalny rozkład masy.`,
+        svg: `
+          <svg viewBox="0 0 640 185" role="img" aria-label="Schemat zestawu członowego 5-osiowego">
+            <rect x="28" y="45" width="90" height="78" rx="5" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="42" y="56" width="34" height="28" rx="3" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <line x1="28" y1="127" x2="180" y2="127" stroke="var(--outline)" stroke-width="4"/>
+            <rect x="132" y="114" width="34" height="10" rx="2" fill="var(--primary)"/>
+            <rect x="126" y="28" width="485" height="84" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="126" y1="115" x2="611" y2="115" stroke="var(--outline)" stroke-width="3"/>
+            <circle cx="72" cy="142" r="20" fill="var(--background)" stroke="var(--tertiary)" stroke-width="4"/>
+            <circle cx="72" cy="142" r="7" fill="var(--tertiary)"/>
+            <circle cx="155" cy="142" r="20" fill="var(--background)" stroke="var(--primary)" stroke-width="5"/>
+            <circle cx="155" cy="142" r="8" fill="var(--primary)"/>
+            <text x="115" y="177" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">CIĄGNIK 4×2</text>
+            <circle cx="445" cy="142" r="19" fill="var(--background)" stroke="var(--positive)" stroke-width="3.5"/>
+            <circle cx="496" cy="142" r="19" fill="var(--background)" stroke="var(--positive)" stroke-width="3.5"/>
+            <circle cx="547" cy="142" r="19" fill="var(--background)" stroke="var(--positive)" stroke-width="3.5"/>
+            <text x="496" y="177" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">TRIDEM NACZEPY (3 × 8 t)</text>
+          </svg>
+        `
+      },
+      '8x4': {
+        title: `Pojazd budowlany 8×4 (4 osie, dwie przednie skrętne)`,
+        dmc: `32,0 t`,
+        axles: `2 osie skrętne z przodu + 2 osie napędowe z tyłu (tandem)`,
+        desc: `Wykorzystywany w przewozie kruszyw, betonu i ciężkiego sprzętu. Dwie tylne osie napędowe zapewniają wysoką trakcję w trudnym terenie placów budów.`,
+        svg: `
+          <svg viewBox="0 0 600 185" role="img" aria-label="Schemat samochodu ciężarowego 8x4">
+            <rect x="45" y="42" width="105" height="82" rx="6" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="60" y="54" width="38" height="30" rx="3" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <polygon points="158,34 548,34 532,122 158,122" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="45" y1="127" x2="542" y2="127" stroke="var(--outline)" stroke-width="4"/>
+            <circle cx="98" cy="142" r="20" fill="var(--background)" stroke="var(--tertiary)" stroke-width="4"/>
+            <circle cx="164" cy="142" r="20" fill="var(--background)" stroke="var(--tertiary)" stroke-width="4"/>
+            <text x="131" y="177" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">2 OSIE SKRĘTNE</text>
+            <circle cx="425" cy="142" r="20" fill="var(--background)" stroke="var(--primary)" stroke-width="5"/>
+            <circle cx="490" cy="142" r="20" fill="var(--background)" stroke="var(--primary)" stroke-width="5"/>
+            <text x="458" y="177" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">2 OSIE NAPĘDOWE</text>
+          </svg>
+        `
+      }
+    };
+
+    function selectAxleSchema(key) {
+      const cfg = AXLE_SCHEMAS[key];
+      if (!cfg) return;
+      ['4x2', '6x2', '4x2_o4', '8x4'].forEach(function(id) {
+        const b = document.getElementById('cfg-btn-' + id);
+        if (b) b.classList.toggle('active', id === key);
+      });
+      const svgWrap = document.getElementById('axle-schema-svg-wrap');
+      const infoWrap = document.getElementById('axle-schema-info');
+      if (svgWrap) svgWrap.innerHTML = cfg.svg;
+      if (infoWrap) {
+        infoWrap.innerHTML = `
+          <span class="badge badge-brass">DMC: ${cfg.dmc}</span>
+          <h4 class="subhead" style="margin-top: var(--space-sm);">${cfg.title}</h4>
+          <p class="data-label" style="margin-bottom: var(--space-xs); color: var(--tertiary);">${cfg.axles}</p>
+          <p class="prose muted">${cfg.desc}</p>
+        `;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       2. WYKRES NORM EURO (ROZDZIAŁ II)
+       ------------------------------------------------------------ */
+    let euroChartInstance = null;
+
+    function updateEuroChart(mode) {
+      const btnHdv = document.getElementById('euro-btn-hdv');
+      const btnLdv = document.getElementById('euro-btn-ldv');
+      const cap = document.getElementById('euro-chart-caption');
+      if (btnHdv) btnHdv.classList.toggle('active', mode === 'hdv');
+      if (btnLdv) btnLdv.classList.toggle('active', mode === 'ldv');
+
+      const canvas = document.getElementById('euro-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const isHdv = mode === 'hdv';
+      const labels = isHdv
+        ? ['Euro I (1992)', 'Euro II (1996)', 'Euro III (2000)', 'Euro IV (2005)', 'Euro V (2008)', 'Euro VI (2013)']
+        : ['Euro 1 (1992)', 'Euro 2 (1996)', 'Euro 3 (2000)', 'Euro 4 (2005)', 'Euro 5 (2009)', 'Euro 6 (2014)'];
+
+      /* Limity HDV w g/kWh (dla Euro I-II ESC/R49, Euro III-V ESC, Euro VI WHSC); LDV Diesel w g/km */
+      const noxData = isHdv
+        ? [8.0, 7.0, 5.0, 3.5, 2.0, 0.4]
+        : [0.78, 0.60, 0.50, 0.25, 0.18, 0.08];
+
+      /* Dla wizualizacji w jednym układzie: w HDV PM*10 (albo osobna oś Y!) -> użyjmy 2 osi Y dla precyzji naukowej! */
+      const pmData = isHdv
+        ? [0.36, 0.15, 0.10, 0.02, 0.02, 0.01]
+        : [0.14, 0.08, 0.05, 0.025, 0.005, 0.0045];
+
+      if (cap) {
+        cap.textContent = isHdv
+          ? `Jednostki: g/kWh dla silników pojazdów ciężkich (HDV). Między Euro I a Euro VI limit NOx spadł o 95% (z 8,0 do 0,4 g/kWh), a cząstek stałych PM o 97%.`
+          : `Jednostki: g/km dla samochodów osobowych i lekkich dostawczych z silnikiem ZS (Diesel). Norma Euro 6 ograniczyła NOx do 0,08 g/km oraz wymusiła powszechne filtry DPF.`;
+      }
+
+      if (euroChartInstance) {
+        euroChartInstance.destroy();
+      }
+
+      euroChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: isHdv ? `Tlenki azotu NOx [g/kWh]` : `Tlenki azotu NOx [g/km]`,
+              data: noxData,
+              backgroundColor: THEME.data1,
+              borderRadius: 3,
+              yAxisID: 'y'
+            },
+            {
+              label: isHdv ? `Cząstki stałe PM [g/kWh]` : `Cząstki stałe PM [g/km]`,
+              data: pmData,
+              backgroundColor: THEME.data2,
+              borderRadius: 3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: {
+                color: THEME.text,
+                font: { family: THEME.fontLabel, size: 11 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: THEME.muted, font: { family: THEME.fontLabel, size: 10 } },
+              grid: { color: THEME.outlineVar }
+            },
+            y: {
+              type: 'linear',
+              position: 'left',
+              title: {
+                display: true,
+                text: isHdv ? `NOx [g/kWh]` : `NOx [g/km]`,
+                color: THEME.data1,
+                font: { family: THEME.fontLabel, size: 11 }
+              },
+              ticks: { color: THEME.data1, font: { family: THEME.fontLabel, size: 10 } },
+              grid: { color: THEME.outlineVar }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              title: {
+                display: true,
+                text: isHdv ? `PM [g/kWh]` : `PM [g/km]`,
+                color: THEME.data2,
+                font: { family: THEME.fontLabel, size: 11 }
+              },
+              ticks: { color: THEME.data2, font: { family: THEME.fontLabel, size: 10 } },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
+       3. TECHNOLOGIE INTERMODALNE (ROZDZIAŁ III)
+       ------------------------------------------------------------ */
+    const INTERMODAL_TECHS = {
+      iso: {
+        badge: `Przeładunek pionowy (Lo-Lo)`,
+        title: `Kontenery wielkie ISO (20' i 40')`,
+        dmc: `42 t (ciągnik 2-os.) / 44 t (ciągnik 3-os.) dla kontenera 40' w transporcie kombinowanym`,
+        desc: `Jednostka wyposażona w naroża zaczepowe u góry i na dole. Przeładunek między naczepą podkontenerową, wagonem platformą i statkiem kontenerowym odbywa się pionowo za pomocą suwnicy bramowej lub wozu typu reachstacker. Najwyższa standaryzacja w relacjach morsko-lądowych.`,
+        svg: `
+          <svg viewBox="0 0 600 180" role="img" aria-label="Przeładunek pionowy kontenera ISO">
+            <line x1="30" y1="150" x2="570" y2="150" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="65" y="122" width="190" height="16" rx="2" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+            <circle cx="95" cy="144" r="7" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <circle cx="225" cy="144" r="7" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <rect x="330" y="122" width="195" height="16" rx="2" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+            <circle cx="365" cy="144" r="7" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <circle cx="490" cy="144" r="7" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <!-- Kontener w trakcie podnoszenia -->
+            <rect x="195" y="48" width="205" height="58" rx="3" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="225" y1="48" x2="225" y2="106" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="265" y1="48" x2="265" y2="106" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="305" y1="48" x2="305" y2="106" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="345" y1="48" x2="345" y2="106" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="210" y1="15" x2="210" y2="48" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="385" y1="15" x2="385" y2="48" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="298" y="81" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">KONTENER ISO (LO-LO)</text>
+            <text x="160" y="168" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">WAGON PLATFORMA</text>
+            <text x="425" y="168" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">NACZEPA PODKONTENEROWA</text>
+          </svg>
+        `
+      },
+      naczepa: {
+        badge: `Przeładunek pionowy / kieszeniowy`,
+        title: `Naczepa intermodalna na wagonie kieszeniowym`,
+        dmc: `40 t – 44 t (zależnie od masy zespołu i trasy)`,
+        desc: `Wzmocniona rama naczepy siodłowej ze specjalnymi punktami uchwytu kleszczowego dla suwnicy. Pozwala włączyć standardowe przewozy plandekowe lub chłodnicze na tory kolejowe bez konieczności posiadania kontenerów.`,
+        svg: `
+          <svg viewBox="0 0 600 180" role="img" aria-label="Naczepa w wagonie kieszeniowym">
+            <line x1="30" y1="150" x2="570" y2="150" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M 80,122 L 150,122 L 170,136 L 390,136 L 410,122 L 510,122 L 510,138 L 80,138 Z" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.8"/>
+            <circle cx="115" cy="144" r="6" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+            <circle cx="475" cy="144" r="6" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+            <!-- Naczepa osadzona w kieszeni -->
+            <rect x="145" y="54" width="290" height="68" rx="3" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="2"/>
+            <circle cx="345" cy="128" r="10" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <circle cx="368" cy="128" r="10" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <circle cx="391" cy="128" r="10" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="290" y="92" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">NACZEPA W KIESZENI WAGONU</text>
+            <text x="295" y="168" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">WAGON KIESZENIOWY (KOD P/C)</text>
+          </svg>
+        `
+      },
+      roro: {
+        badge: `Przeładunek poziomy (Ro-Ro)`,
+        title: `System wtaczany (Roll-on / Roll-off)`,
+        dmc: `Bez dodatkowych wymagań uchwytów dźwigowych`,
+        desc: `Zestawy drogowe lub same naczepy wtaczane są na własnych kołach przez rampę wjazdową na pokład promu morskiego (np. Ro-Pax) albo na niskopodłogowy pociąg („ruchoma autostrada”). Brak urządzeń dźwigowych przyspiesza obsługę w porcie, kosztem przewożenia masy własnej podwozia.`,
+        svg: `
+          <svg viewBox="0 0 600 180" role="img" aria-label="System wtaczany Ro-Ro">
+            <line x1="30" y1="150" x2="210" y2="150" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="210,150 320,126 320,132 210,150" stroke="var(--primary)" stroke-width="3" fill="none"/>
+            <rect x="315" y="65" width="245" height="85" rx="4" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.8"/>
+            <line x1="315" y1="126" x2="560" y2="126" stroke="var(--outline)" stroke-width="2"/>
+            <!-- Pojazd wjeżdżający po rampie -->
+            <g transform="translate(220, 102) rotate(-12)">
+              <rect x="0" y="0" width="76" height="26" rx="3" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.8"/>
+              <circle cx="16" cy="28" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+              <circle cx="62" cy="28" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            </g>
+            <text x="438" y="102" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">POKŁAD ŁADUNKOWY RO-RO</text>
+            <text x="125" y="168" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">RAMPA WJAZDOWA</text>
+          </svg>
+        `
+      }
+    };
+
+    function selectIntermodalTech(key) {
+      const item = INTERMODAL_TECHS[key];
+      if (!item) return;
+      ['iso', 'naczepa', 'roro'].forEach(function(id) {
+        const b = document.getElementById('inter-btn-' + id);
+        if (b) b.classList.toggle('active', id === key);
+      });
+      const svgEl = document.getElementById('intermodal-svg-wrap');
+      const infoEl = document.getElementById('intermodal-info');
+      if (svgEl) svgEl.innerHTML = item.svg;
+      if (infoEl) {
+        infoEl.innerHTML = `
+          <span class="badge badge-sky">${item.badge}</span>
+          <h4 class="subhead" style="margin-top: var(--space-sm);">${item.title}</h4>
+          <p class="data-label" style="margin-bottom: var(--space-xs); color: var(--primary);">Norma DMC: ${item.dmc}</p>
+          <p class="prose muted">${item.desc}</p>
+        `;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       4. ANATOMIA STATKU POWIETRZNEGO (ROZDZIAŁ IV)
+       ------------------------------------------------------------ */
+    const AIRCRAFT_PARTS = {
+      kadlub: {
+        badge: `1 · Kadłub półskorupowy`,
+        title: `Przestrzeń użyteczna i wytrzymałość ciśnieniowa`,
+        text: `Konstrukcja złożona z wręg, podłużnic i pracującego pokrycia z lekkich stopów aluminium lub kompozytów węglowych. Zapewnia hermetyzację kabiny pasażerskiej na dużych wysokościach oraz mieści dolne luki na znormalizowane kontenery lotnicze (ULD).`
+      },
+      skrzydlo: {
+        badge: `2 · Skrzydło i mechanizacja płata`,
+        title: `Główne źródło siły nośnej oraz zbiornik paliwa`,
+        text: `Dźwigary i żebra przenoszą moment zginający ku kadłubowi, a keson skrzydłowy mieści integralne zbiorniki paliwa (co odciąża skrzydła w locie). Klapy i sloty na krawędziach zwiększają współczynnik siły nośnej Cz,max podczas startu i lądowania, natomiast winglety ograniczają opór indukowany wywołany wirami brzegowymi.`
+      },
+      naped: {
+        badge: `3 · Zespół napędowy`,
+        title: `Silnik turbowentylatorowy o dużym stopniu dwuprzepływowości`,
+        text: `Większość ciągu generuje przedni wentylator napędzający zimny strumień zewnętrzny wokół rdzenia turbinowego. Pozwala to uzyskać wysoką sprawność napędową i niskie jednostkowe zużycie paliwa przy dużych prędkościach przelotowych (Ma 0,78–0,85).`
+      },
+      usterzenie: {
+        badge: `4 · Usterzenie pionowe i poziome`,
+        title: `Stateczność podłużna, kierunkowa i sterowność`,
+        text: `Statecznik poziomy ze sterem wysokości odpowiada za równoważenie momentu pochylającego i kontrolę kąta natarcia, natomiast statecznik pionowy ze sterem kierunku tłumi odchylenia boczne i zapewnia stateczność kierunkową także przy asymetrii ciągu.`
+      },
+      podwozie: {
+        badge: `5 · Podwozie trójpodporowe chowane`,
+        title: `Amortyzacja przyziemienia i redukcja oporu w locie`,
+        text: `Składa się z goleni przedniej (sterowanej podczas kołowania) oraz wózków głównych umieszczonych za środkiem ciężkości, wyposażonych w amortyzatory olejowo-gazowe i hamulce tarczowe (węglowe lub stalowe). Schowanie podwozia po starcie radykalnie zmniejsza opór pasożytniczy.`
+      }
+    };
+
+    function selectAircraftPart(partKey) {
+      const part = AIRCRAFT_PARTS[partKey];
+      const box = document.getElementById('aircraft-part-info');
+      if (!part || !box) return;
+      box.innerHTML = `
+        <span class="badge badge-brass">${part.badge}</span>
+        <h4 class="subhead" style="margin-top: var(--space-sm);">${part.title}</h4>
+        <p class="prose muted">${part.text}</p>
+      `;
+    }
+
+    /* ------------------------------------------------------------
+       5. SYMULACJA AERODYNAMICZNA PROFILU SKRZYDŁA (ROZDZIAŁ IV)
+       ------------------------------------------------------------ */
+    let aeroAnimId = null;
+    let aeroPhase = 0;
+    const aeroState = { alpha: 4, speed: 820, alt: 10, area: 125 };
+
+    function syncAeroAlphaFromSlider(val) {
+      const el = document.getElementById('aero-alpha-num');
+      if (el) el.value = val;
+      aeroState.alpha = parseFloat(val) || 0;
+      updateAeroReadout();
+    }
+    function syncAeroAlphaFromNumber(val) {
+      let v = Math.max(-4, Math.min(20, parseFloat(val) || 0));
+      const el = document.getElementById('aero-alpha-slider');
+      if (el) el.value = v;
+      aeroState.alpha = v;
+      updateAeroReadout();
+    }
+    function syncAeroSpeedFromSlider(val) {
+      const el = document.getElementById('aero-speed-num');
+      if (el) el.value = val;
+      aeroState.speed = parseFloat(val) || 160;
+      updateAeroReadout();
+    }
+    function syncAeroSpeedFromNumber(val) {
+      let v = Math.max(160, Math.min(920, parseFloat(val) || 160));
+      const el = document.getElementById('aero-speed-slider');
+      if (el) el.value = v;
+      aeroState.speed = v;
+      updateAeroReadout();
+    }
+    function syncAeroAltFromSlider(val) {
+      const el = document.getElementById('aero-alt-num');
+      if (el) el.value = val;
+      aeroState.alt = parseFloat(val) || 0;
+      updateAeroReadout();
+    }
+    function syncAeroAltFromNumber(val) {
+      let v = Math.max(0, Math.min(12, parseFloat(val) || 0));
+      const el = document.getElementById('aero-alt-slider');
+      if (el) el.value = v;
+      aeroState.alt = v;
+      updateAeroReadout();
+    }
+    function syncAeroAreaFromSlider(val) {
+      const el = document.getElementById('aero-area-num');
+      if (el) el.value = val;
+      aeroState.area = parseFloat(val) || 20;
+      updateAeroReadout();
+    }
+    function syncAeroAreaFromNumber(val) {
+      let v = Math.max(20, Math.min(450, parseFloat(val) || 20));
+      const el = document.getElementById('aero-area-slider');
+      if (el) el.value = v;
+      aeroState.area = v;
+      updateAeroReadout();
+    }
+
+    function computeAeroMetrics() {
+      const a = aeroState.alpha;
+      const vMs = aeroState.speed / 3.6;
+      /* Gęstość powietrza w troposferze/dolnej stratosferze: przybliżenie modelu ISA */
+      const rho = 1.225 * Math.exp(-aeroState.alt / 8.5);
+      /* Współczynnik siły nośnej Cz(alpha) dla asymetrycznego profilu z przeciągnięciem przy 15 deg */
+      const alphaZeroLift = -2.0;
+      let cz = 0;
+      const stalled = a > 15.0;
+      if (!stalled) {
+        cz = 0.098 * (a - alphaZeroLift);
+      } else {
+        const peak = 0.098 * (15.0 - alphaZeroLift);
+        cz = Math.max(0.42, peak - 0.14 * (a - 15.0));
+      }
+      /* Współczynnik oporu Cx (opór profilowy + indukowany + oderwanie przy przeciągnięciu) */
+      const cx0 = 0.022;
+      const kInd = 0.042;
+      let cx = cx0 + kInd * cz * cz + (stalled ? 0.045 * (a - 15.0) : 0);
+      const qDyn = 0.5 * rho * vMs * vMs;
+      const liftN = qDyn * aeroState.area * cz;
+      const dragN = qDyn * aeroState.area * cx;
+      const liftKn = liftN / 1000;
+      const dragKn = dragN / 1000;
+      const equivTonnes = liftN / 9810;
+      const ldRatio = cx > 0 ? cz / cx : 0;
+      return { rho, cz, cx, liftKn, dragKn, equivTonnes, ldRatio, stalled };
+    }
+
+    function updateAeroReadout() {
+      const m = computeAeroMetrics();
+      const box = document.getElementById('aero-readout');
+      if (!box) return;
+      const stallBadge = m.stalled
+        ? `<span class="badge badge-err">PRZECIĄGNIĘCIE (STALL)</span>`
+        : `<span class="badge badge-ok">Opływ laminarno-ciągły</span>`;
+
+      box.innerHTML = `
+        <div class="metric-tile">
+          <span class="data-label">Siła nośna Pz</span>
+          <span class="metric-value">${m.liftKn.toFixed(1)} kN</span>
+          <span class="metric-note">Równoważny ciężar: ${m.equivTonnes.toFixed(1)} t</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Współczynnik Cz / Cx</span>
+          <span class="metric-value">${m.cz.toFixed(2)} / ${m.cx.toFixed(3)}</span>
+          <span class="metric-note">Doskonałość bieżąca K = ${m.ldRatio.toFixed(1)}</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Gęstość powietrza ρ</span>
+          <span class="metric-value">${m.rho.toFixed(3)} kg/m³</span>
+          <span class="metric-note">Stan strug: ${stallBadge}</span>
+        </div>
+      `;
+    }
+
+    function drawAeroLoop() {
+      const canvas = document.getElementById('aero-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.max(300, Math.round(rect.width * dpr));
+        canvas.height = Math.max(240, Math.round(rect.height * dpr));
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const w = rect.width || 600;
+      const h = rect.height || 360;
+
+      ctx.clearRect(0, 0, w, h);
+
+      /* Subtelna siatka pomiarowa */
+      ctx.strokeStyle = THEME.outlineVar;
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 60) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 40; gy < h; gy += 60) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      const m = computeAeroMetrics();
+      const cx = w * 0.45;
+      const cy = h * 0.54;
+      const chord = Math.min(240, w * 0.42);
+      const rad = -aeroState.alpha * Math.PI / 180;
+
+      /* Linie opływu powietrza */
+      const streamCount = 9;
+      for (let i = 0; i < streamCount; i++) {
+        const offset = (i - (streamCount - 1) / 2) * 26;
+        const baseY = cy + offset;
+        ctx.beginPath();
+        ctx.strokeStyle = offset < 0 ? THEME.tertiary : THEME.muted;
+        ctx.globalAlpha = offset === 0 ? 0.85 : 0.48;
+        ctx.lineWidth = 1.6;
+        for (let px = 0; px <= w; px += 12) {
+          const dx = (px - cx) / (chord * 0.7);
+          const influence = Math.exp(-dx * dx * 1.1) * Math.exp(-Math.abs(offset) / 95);
+          const liftDeflect = (offset < 15 ? -1 : 0.45) * (12 + Math.max(0, aeroState.alpha) * 1.2) * influence;
+          /* Ugięcie strugi w dół za krawędzią spływu (downwash) */
+          const downwash = px > cx ? Math.min(1, (px - cx) / 140) * Math.max(0, aeroState.alpha) * 0.9 * Math.exp(-Math.abs(offset) / 120) : 0;
+          let turb = 0;
+          if (m.stalled && px > cx - chord * 0.1 && offset <= 10 && offset > -75) {
+            turb = Math.sin((px * 0.08) - aeroPhase * 0.18 + i) * 11 * Math.min(1, (px - cx + 20) / 120);
+          }
+          const py = baseY + liftDeflect + downwash + turb;
+          if (px === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        /* Ruchomy impuls na linii prądu */
+        const dotX = ((aeroPhase * (2 + aeroState.speed / 260) + i * 73) % (w + 40)) - 20;
+        const ddx = (dotX - cx) / (chord * 0.7);
+        const dinf = Math.exp(-ddx * ddx * 1.1) * Math.exp(-Math.abs(offset) / 95);
+        const dlift = (offset < 15 ? -1 : 0.45) * (12 + Math.max(0, aeroState.alpha) * 1.2) * dinf;
+        const ddown = dotX > cx ? Math.min(1, (dotX - cx) / 140) * Math.max(0, aeroState.alpha) * 0.9 * Math.exp(-Math.abs(offset) / 120) : 0;
+        const dotY = baseY + dlift + ddown;
+        ctx.fillStyle = offset < 0 ? THEME.tertiary : THEME.muted;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      /* Profil aerodynamiczny (NACA-like) */
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rad);
+      ctx.beginPath();
+      ctx.moveTo(-chord * 0.45, 0);
+      ctx.bezierCurveTo(-chord * 0.45, -24, -chord * 0.1, -30, chord * 0.55, 0);
+      ctx.bezierCurveTo(chord * 0.1, 10, -chord * 0.35, 11, -chord * 0.45, 0);
+      ctx.closePath();
+      ctx.fillStyle = THEME.surfaceHigh;
+      ctx.fill();
+      ctx.strokeStyle = m.stalled ? THEME.error : THEME.primary;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      /* Linia cięciwy */
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(-chord * 0.55, 0);
+      ctx.lineTo(chord * 0.65, 0);
+      ctx.strokeStyle = THEME.muted;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      /* Wektor siły nośnej Pz (w górę) i oporu Px (w prawo) */
+      const liftLen = Math.min(115, Math.max(18, m.liftKn * 0.11));
+      const dragLen = Math.min(95, Math.max(12, m.dragKn * 0.75));
+      drawVectorArrow(ctx, cx, cy - 10, cx, cy - 10 - liftLen, m.stalled ? THEME.error : THEME.positive, `Pz = ${m.liftKn.toFixed(0)} kN`);
+      drawVectorArrow(ctx, cx + 10, cy, cx + 10 + dragLen, cy, THEME.primary, `Px = ${m.dragKn.toFixed(1)} kN`);
+
+      /* Wskaźnik kąta natarcia i napis stanu */
+      ctx.fillStyle = THEME.text;
+      ctx.font = `600 12px ${THEME.fontLabel}`;
+      ctx.fillText(`α = ${aeroState.alpha.toFixed(1)}°`, 18, 26);
+      if (m.stalled) {
+        ctx.fillStyle = THEME.error;
+        ctx.fillText(`ODERWANIE STRUG POWIETRZA (α > 15°)`, 18, 46);
+      } else {
+        ctx.fillStyle = THEME.tertiary;
+        ctx.fillText(`PODCIŚNIENIE NAD PROFILEM · STRUMIEŃ UGIĘTY W DÓŁ`, 18, 46);
+      }
+
+      ctx.restore();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        aeroPhase += 1;
+        aeroAnimId = requestAnimationFrame(drawAeroLoop);
+      }
+    }
+
+    function drawVectorArrow(ctx, x1, y1, x2, y2, color, label) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 9 * Math.cos(ang - 0.45), y2 - 9 * Math.sin(ang - 0.45));
+      ctx.lineTo(x2 - 9 * Math.cos(ang + 0.45), y2 - 9 * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = `600 11px ${THEME.fontLabel}`;
+      ctx.fillText(label, x2 + 6, y2 + (y2 < y1 ? 4 : -6));
+    }
+
+    /* ------------------------------------------------------------
+       6. MODUŁ A: KALKULATOR NACISKU NA OŚ (ROZDZIAŁ VI)
+       ------------------------------------------------------------ */
+    const axleCalcState = {
+      type: 'semi5',
+      cargo: 23.0,
+      cgPct: 50,
+      wb: 7.6
+    };
+
+    const AXLE_CONFIGS = {
+      truck4x2: {
+        name: `Ciężarówka 4×2`,
+        dmc: 18.0,
+        mw1: 4.2,
+        mw2: 3.3,
+        wbMin: 3.8,
+        wbMax: 6.5,
+        wbDefault: 5.2,
+        cargoMax: 14.0,
+        cargoDefault: 10.0
+      },
+      truck6x2: {
+        name: `Ciężarówka 6×2 tandem`,
+        dmc: 26.0,
+        mw1: 4.6,
+        mw2: 5.6,
+        wbMin: 4.2,
+        wbMax: 6.2,
+        wbDefault: 5.4,
+        cargoMax: 20.0,
+        cargoDefault: 15.0
+      },
+      semi5: {
+        name: `Ciągnik 4×2 + Naczepa tridem`,
+        dmc: 40.0,
+        mw1: 4.9,
+        mw2: 2.5,
+        mwKingpin: 2.2,
+        mwTridem: 4.6,
+        tractorWb: 3.8,
+        kingpinAdvance: 0.55,
+        wbMin: 6.5,
+        wbMax: 9.0,
+        wbDefault: 7.6,
+        cargoMax: 32.0,
+        cargoDefault: 23.0
+      }
+    };
+
+    function onAxleTypeChange() {
+      const sel = document.getElementById('axle-vehicle-type');
+      if (!sel) return;
+      const key = sel.value;
+      const cfg = AXLE_CONFIGS[key];
+      if (!cfg) return;
+      axleCalcState.type = key;
+      axleCalcState.wb = cfg.wbDefault;
+      axleCalcState.cargo = cfg.cargoDefault;
+
+      const wbS = document.getElementById('axle-wb-slider');
+      const wbN = document.getElementById('axle-wb-num');
+      if (wbS) { wbS.min = cfg.wbMin; wbS.max = cfg.wbMax; wbS.value = cfg.wbDefault; }
+      if (wbN) { wbN.min = cfg.wbMin; wbN.max = cfg.wbMax; wbN.value = cfg.wbDefault; }
+
+      const cS = document.getElementById('axle-cargo-slider');
+      const cN = document.getElementById('axle-cargo-num');
+      if (cS) { cS.max = cfg.cargoMax; cS.value = cfg.cargoDefault; }
+      if (cN) { cN.max = cfg.cargoMax; cN.value = cfg.cargoDefault; }
+
+      updateAxleCalculator();
+    }
+
+    function applyAxlePreset(preset) {
+      const sel = document.getElementById('axle-vehicle-type');
+      if (sel) sel.value = 'semi5';
+      axleCalcState.type = 'semi5';
+      const cfg = AXLE_CONFIGS.semi5;
+
+      if (preset === 'balanced') {
+        axleCalcState.cargo = 23.5;
+        axleCalcState.cgPct = 52;
+        axleCalcState.wb = 7.6;
+      } else if (preset === 'front_overload') {
+        axleCalcState.cargo = 24.5;
+        axleCalcState.cgPct = 22;
+        axleCalcState.wb = 7.6;
+      } else if (preset === 'overweight') {
+        axleCalcState.cargo = 29.0;
+        axleCalcState.cgPct = 58;
+        axleCalcState.wb = 7.6;
+      }
+
+      const wbS = document.getElementById('axle-wb-slider');
+      const wbN = document.getElementById('axle-wb-num');
+      if (wbS) { wbS.min = cfg.wbMin; wbS.max = cfg.wbMax; wbS.value = axleCalcState.wb; }
+      if (wbN) { wbN.min = cfg.wbMin; wbN.max = cfg.wbMax; wbN.value = axleCalcState.wb; }
+
+      const cS = document.getElementById('axle-cargo-slider');
+      const cN = document.getElementById('axle-cargo-num');
+      if (cS) { cS.max = cfg.cargoMax; cS.value = axleCalcState.cargo; }
+      if (cN) { cN.max = cfg.cargoMax; cN.value = axleCalcState.cargo; }
+
+      const cgS = document.getElementById('axle-cg-slider');
+      const cgN = document.getElementById('axle-cg-num');
+      if (cgS) cgS.value = axleCalcState.cgPct;
+      if (cgN) cgN.value = axleCalcState.cgPct;
+
+      updateAxleCalculator();
+    }
+
+    function syncAxleCargoFromSlider(val) {
+      const el = document.getElementById('axle-cargo-num');
+      if (el) el.value = val;
+      axleCalcState.cargo = parseFloat(val) || 0;
+      updateAxleCalculator();
+    }
+    function syncAxleCargoFromNumber(val) {
+      const cfg = AXLE_CONFIGS[axleCalcState.type];
+      const v = Math.max(0, Math.min(cfg.cargoMax, parseFloat(val) || 0));
+      const el = document.getElementById('axle-cargo-slider');
+      if (el) el.value = v;
+      axleCalcState.cargo = v;
+      updateAxleCalculator();
+    }
+    function syncAxleCgFromSlider(val) {
+      const el = document.getElementById('axle-cg-num');
+      if (el) el.value = val;
+      axleCalcState.cgPct = parseFloat(val) || 50;
+      updateAxleCalculator();
+    }
+    function syncAxleCgFromNumber(val) {
+      const v = Math.max(10, Math.min(90, parseFloat(val) || 50));
+      const el = document.getElementById('axle-cg-slider');
+      if (el) el.value = v;
+      axleCalcState.cgPct = v;
+      updateAxleCalculator();
+    }
+    function syncAxleWbFromSlider(val) {
+      const el = document.getElementById('axle-wb-num');
+      if (el) el.value = val;
+      axleCalcState.wb = parseFloat(val) || 5.0;
+      updateAxleCalculator();
+    }
+    function syncAxleWbFromNumber(val) {
+      const cfg = AXLE_CONFIGS[axleCalcState.type];
+      const v = Math.max(cfg.wbMin, Math.min(cfg.wbMax, parseFloat(val) || cfg.wbDefault));
+      const el = document.getElementById('axle-wb-slider');
+      if (el) el.value = v;
+      axleCalcState.wb = v;
+      updateAxleCalculator();
+    }
+
+    function updateAxleCalculator() {
+      const cfg = AXLE_CONFIGS[axleCalcState.type];
+      const cargo = axleCalcState.cargo;
+      const pct = axleCalcState.cgPct / 100;
+      const wb = axleCalcState.wb;
+
+      let axles = [];
+      let rmc = 0;
+
+      if (axleCalcState.type === 'truck4x2') {
+        /* Przestrzeń ładunkowa rozciąga się od 0,15*wb do 1,15*wb od osi przedniej */
+        const xc = (0.15 + pct * 0.95) * wb;
+        const r2 = cfg.mw2 + cargo * (xc / wb);
+        const r1 = cfg.mw1 + cargo * (1 - xc / wb);
+        rmc = cfg.mw1 + cfg.mw2 + cargo;
+        axles = [
+          { label: `Oś 1 (skrętna)`, load: r1, limit: 10.0, posX: 110 },
+          { label: `Oś 2 (napędowa)`, load: r2, limit: 11.5, posX: 460 }
+        ];
+      } else if (axleCalcState.type === 'truck6x2') {
+        const xc = (0.15 + pct * 0.98) * wb;
+        const rTandem = cfg.mw2 + cargo * (xc / wb);
+        const r1 = cfg.mw1 + cargo * (1 - xc / wb);
+        const r2 = rTandem * 0.55;
+        const r3 = rTandem * 0.45;
+        rmc = cfg.mw1 + cfg.mw2 + cargo;
+        axles = [
+          { label: `Oś 1 (skrętna)`, load: r1, limit: 10.0, posX: 105 },
+          { label: `Oś 2 (napędowa)`, load: r2, limit: 11.5, posX: 420 },
+          { label: `Oś 3 (wleczona)`, load: r3, limit: 8.0, posX: 495 }
+        ];
+      } else {
+        /* Zestaw 5-osiowy: siodło przed osią 2, naczepa 13,6 m -> środek ciężkości ładunku od sworznia królewskiego: 1.0 m .. 11.5 m */
+        const xn = 1.0 + pct * (11.5 - 1.0);
+        const cargoOnKingpin = cargo * ((wb - xn) / wb);
+        const totalKingpin = cfg.mwKingpin + cargoOnKingpin;
+        const r1 = cfg.mw1 + totalKingpin * (cfg.kingpinAdvance / cfg.tractorWb);
+        const r2 = cfg.mw2 + totalKingpin * (1 - cfg.kingpinAdvance / cfg.tractorWb);
+        const rTridem = cfg.mwTridem + cargo * (xn / wb);
+        const rEachTridem = rTridem / 3;
+        rmc = cfg.mw1 + cfg.mw2 + cfg.mwKingpin + cfg.mwTridem + cargo;
+        axles = [
+          { label: `Oś 1 (ciągnik)`, load: r1, limit: 10.0, posX: 75 },
+          { label: `Oś 2 (napędowa)`, load: r2, limit: 11.5, posX: 165 },
+          { label: `Tridem 1`, load: rEachTridem, limit: 8.0, posX: 440 },
+          { label: `Tridem 2`, load: rEachTridem, limit: 8.0, posX: 495 },
+          { label: `Tridem 3`, load: rEachTridem, limit: 8.0, posX: 550 }
+        ];
+      }
+
+      /* Ekwiwalent osi standardowych 10 t (ESAL) wg prawa czwartej potęgi */
+      let esal = 0;
+      let anyOver = false;
+      axles.forEach(function(a) {
+        const clamped = Math.max(0, a.load);
+        esal += Math.pow(clamped / 10.0, 4);
+        if (a.load > a.limit + 0.05) anyOver = true;
+      });
+      const dmcOver = rmc > cfg.dmc + 0.05;
+
+      /* Status banner */
+      const banner = document.getElementById('axle-status-banner');
+      if (banner) {
+        if (dmcOver || anyOver) {
+          const msg = dmcOver
+            ? `Przekroczono dopuszczalną masę (${rmc.toFixed(1)} t > ${cfg.dmc.toFixed(1)} t). Zmniejsz masę ładunku.`
+            : `Przeciążenie co najmniej jednej osi! Przesuń środek ciężkości ładunku w stronę mniej obciążonych osi.`;
+          banner.innerHTML = `<div class="badge badge-err" style="width: 100%; justify-content: flex-start; text-transform: none; letter-spacing: 0;">${msg}</div>`;
+        } else {
+          banner.innerHTML = `<div class="badge badge-ok" style="width: 100%; justify-content: flex-start; text-transform: none; letter-spacing: 0;">Parametry w granicach dopuszczalnych prawnie w Polsce i UE.</div>`;
+        }
+      }
+
+      /* Wizualizacja SVG wektorów obciążeń */
+      const svgWrap = document.getElementById('axle-calc-svg-wrap');
+      if (svgWrap) {
+        const cgX = axleCalcState.type === 'semi5'
+          ? 145 + pct * 425
+          : 155 + pct * 350;
+
+        let barsHtml = '';
+        axles.forEach(function(a) {
+          const ratio = Math.min(1.35, Math.max(0, a.load / a.limit));
+          const barH = ratio * 68;
+          const color = a.load > a.limit + 0.05
+            ? 'var(--error)'
+            : (a.load > a.limit * 0.9 ? 'var(--warning)' : 'var(--positive)');
+          barsHtml += `
+            <circle cx="${a.posX}" cy="115" r="16" fill="var(--background)" stroke="${color}" stroke-width="3.5"/>
+            <rect x="${a.posX - 11}" y="${225 - barH}" width="22" height="${barH}" rx="2" fill="${color}" opacity="0.85"/>
+            <line x1="${a.posX - 15}" y1="${225 - 68}" x2="${a.posX + 15}" y2="${225 - 68}" stroke="var(--on-surface-variant)" stroke-dasharray="3 2" stroke-width="1"/>
+            <text x="${a.posX}" y="242" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">${a.load.toFixed(1)} t</text>
+            <text x="${a.posX}" y="256" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">max ${a.limit.toFixed(1)}</text>
+          `;
+        });
+
+        const bodyRect = axleCalcState.type === 'semi5'
+          ? `<rect x="35" y="42" width="80" height="58" rx="4" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="1.8"/>
+             <rect x="122" y="28" width="465" height="72" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.8"/>`
+          : `<rect x="55" y="42" width="88" height="58" rx="4" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="1.8"/>
+             <rect x="148" y="28" width="380" height="72" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.8"/>`;
+
+        svgWrap.innerHTML = `
+          <svg viewBox="0 0 620 268" role="img" aria-label="Rozkład nacisków na poszczególne osie pojazdu">
+            ${bodyRect}
+            <!-- Wskaźnik środka ciężkości ładunku -->
+            <circle cx="${cgX}" cy="64" r="9" fill="var(--primary)"/>
+            <line x1="${cgX}" y1="64" x2="${cgX}" y2="108" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="${cgX}" y="20" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">ŚC ŁADUNKU (${cargo.toFixed(1)} t)</text>
+            <line x1="35" y1="102" x2="587" y2="102" stroke="var(--outline)" stroke-width="3"/>
+            <line x1="35" y1="225" x2="587" y2="225" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="35" y="152" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">LINIA PRZERYWANA = LIMIT PRAWNY OSI</text>
+            ${barsHtml}
+          </svg>
+        `;
+      }
+
+      /* Kafelki wynikowe */
+      const metricsWrap = document.getElementById('axle-calc-metrics');
+      if (metricsWrap) {
+        const maxAxle = axles.reduce(function(acc, cur) {
+          return (cur.load / cur.limit) > (acc.load / acc.limit) ? cur : acc;
+        }, axles[0]);
+        metricsWrap.innerHTML = `
+          <div class="metric-tile">
+            <span class="data-label">Masa całkowita (RMC)</span>
+            <span class="metric-value" style="color: ${dmcOver ? 'var(--error)' : 'var(--on-surface)'};">${rmc.toFixed(1)} t</span>
+            <span class="metric-note">Limit administracyjny: ${cfg.dmc.toFixed(1)} t</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Najbardziej obciążona oś</span>
+            <span class="metric-value" style="color: ${maxAxle.load > maxAxle.limit ? 'var(--error)' : 'var(--primary)'};">${maxAxle.load.toFixed(2)} t</span>
+            <span class="metric-note">${maxAxle.label} (${(maxAxle.load * 9.81).toFixed(1)} kN)</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Zużycie drogi (AASHO)</span>
+            <span class="metric-value">${esal.toFixed(2)} ESAL</span>
+            <span class="metric-note">Suma (P / 10 t)⁴ dla wszystkich osi</span>
+          </div>
+        `;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       7. MODUŁ B: KALKULATOR ZASIĘGU (DROGOWY I LOTNICZY)
+       ------------------------------------------------------------ */
+    let roadRangeChart = null;
+    let airRangeChart = null;
+
+    const roadState = {
+      drive: 'diesel',
+      cap: 1100,
+      cons: 29.5,
+      reserve: 10,
+      payload: 22
+    };
+
+    const ROAD_PRESETS = {
+      diesel: {
+        capLabel: `Pojemność zbiorników oleju napędowego`,
+        capUnit: `litry`,
+        capMin: 200, capMax: 1500, capStep: 25, capVal: 1100,
+        consLabel: `Średnie zużycie paliwa`,
+        consUnit: `l/100 km`,
+        consMin: 18, consMax: 45, consStep: 0.5, consVal: 29.5,
+        co2PerUnit: 2.64
+      },
+      bev: {
+        capLabel: `Pojemność użyteczna akumulatora`,
+        capUnit: `kWh`,
+        capMin: 200, capMax: 1000, capStep: 20, capVal: 600,
+        consLabel: `Średnie zużycie energii`,
+        consUnit: `kWh/100 km`,
+        consMin: 95, consMax: 180, consStep: 5, consVal: 130,
+        co2PerUnit: 0.58
+      },
+      fcev: {
+        capLabel: `Masa sprężonego wodoru H2`,
+        capUnit: `kg H2`,
+        capMin: 20, capMax: 100, capStep: 2, capVal: 64,
+        consLabel: `Średnie zużycie wodoru`,
+        consUnit: `kg/100 km`,
+        consMin: 6.0, consMax: 13.0, consStep: 0.2, consVal: 8.4,
+        co2PerUnit: 0.0
+      }
+    };
+
+    function setRangeMode(mode) {
+      const btnRoad = document.getElementById('range-mode-road');
+      const btnAir = document.getElementById('range-mode-air');
+      const pRoad = document.getElementById('range-panel-road');
+      const pAir = document.getElementById('range-panel-air');
+      if (btnRoad) btnRoad.classList.toggle('active', mode === 'road');
+      if (btnAir) btnAir.classList.toggle('active', mode === 'air');
+      if (pRoad) pRoad.style.display = mode === 'road' ? 'grid' : 'none';
+      if (pAir) pAir.style.display = mode === 'air' ? 'grid' : 'none';
+      if (mode === 'road') updateRoadRange();
+      else updateAirRange();
+    }
+
+    function onRoadDriveChange() {
+      const sel = document.getElementById('road-drive-type');
+      if (!sel) return;
+      const p = ROAD_PRESETS[sel.value];
+      if (!p) return;
+      roadState.drive = sel.value;
+      roadState.cap = p.capVal;
+      roadState.cons = p.consVal;
+
+      const cl = document.getElementById('road-cap-label');
+      const cu = document.getElementById('road-cap-unit');
+      const cs = document.getElementById('road-cap-slider');
+      const cn = document.getElementById('road-cap-num');
+      if (cl) cl.textContent = p.capLabel;
+      if (cu) cu.textContent = p.capUnit;
+      if (cs) { cs.min = p.capMin; cs.max = p.capMax; cs.step = p.capStep; cs.value = p.capVal; }
+      if (cn) { cn.min = p.capMin; cn.max = p.capMax; cn.step = p.capStep; cn.value = p.capVal; }
+
+      const rl = document.getElementById('road-cons-label');
+      const ru = document.getElementById('road-cons-unit');
+      const rs = document.getElementById('road-cons-slider');
+      const rn = document.getElementById('road-cons-num');
+      if (rl) rl.textContent = p.consLabel;
+      if (ru) ru.textContent = p.consUnit;
+      if (rs) { rs.min = p.consMin; rs.max = p.consMax; rs.step = p.consStep; rs.value = p.consVal; }
+      if (rn) { rn.min = p.consMin; rn.max = p.consMax; rn.step = p.consStep; rn.value = p.consVal; }
+
+      updateRoadRange();
+    }
+
+    function syncRoadCapFromSlider(val) {
+      const el = document.getElementById('road-cap-num');
+      if (el) el.value = val;
+      roadState.cap = parseFloat(val) || 0;
+      updateRoadRange();
+    }
+    function syncRoadCapFromNumber(val) {
+      const p = ROAD_PRESETS[roadState.drive];
+      const v = Math.max(p.capMin, Math.min(p.capMax, parseFloat(val) || p.capVal));
+      const el = document.getElementById('road-cap-slider');
+      if (el) el.value = v;
+      roadState.cap = v;
+      updateRoadRange();
+    }
+    function syncRoadConsFromSlider(val) {
+      const el = document.getElementById('road-cons-num');
+      if (el) el.value = val;
+      roadState.cons = parseFloat(val) || 1;
+      updateRoadRange();
+    }
+    function syncRoadConsFromNumber(val) {
+      const p = ROAD_PRESETS[roadState.drive];
+      const v = Math.max(p.consMin, Math.min(p.consMax, parseFloat(val) || p.consVal));
+      const el = document.getElementById('road-cons-slider');
+      if (el) el.value = v;
+      roadState.cons = v;
+      updateRoadRange();
+    }
+    function syncRoadResFromSlider(val) {
+      const el = document.getElementById('road-reserve-num');
+      if (el) el.value = val;
+      roadState.reserve = parseFloat(val) || 0;
+      updateRoadRange();
+    }
+    function syncRoadResFromNumber(val) {
+      const v = Math.max(0, Math.min(25, parseFloat(val) || 0));
+      const el = document.getElementById('road-reserve-slider');
+      if (el) el.value = v;
+      roadState.reserve = v;
+      updateRoadRange();
+    }
+    function syncRoadLoadFromSlider(val) {
+      const el = document.getElementById('road-payload-num');
+      if (el) el.value = val;
+      roadState.payload = parseFloat(val) || 2;
+      updateRoadRange();
+    }
+    function syncRoadLoadFromNumber(val) {
+      const v = Math.max(2, Math.min(26, parseFloat(val) || 22));
+      const el = document.getElementById('road-payload-slider');
+      if (el) el.value = v;
+      roadState.payload = v;
+      updateRoadRange();
+    }
+
+    function updateRoadRange() {
+      const p = ROAD_PRESETS[roadState.drive];
+      const maxRange = (roadState.cap / roadState.cons) * 100;
+      const opRange = maxRange * (1 - roadState.reserve / 100);
+      const driveHours = opRange / 80.0;
+      /* Emisja CO2 w g / (t * km): zużycie na 100 km * współczynnik CO2 (kg) * 1000 / (100 km * ładunek t) */
+      const co2PerTkm = (roadState.cons * p.co2PerUnit * 10) / Math.max(1, roadState.payload);
+
+      const mBox = document.getElementById('road-range-metrics');
+      if (mBox) {
+        mBox.innerHTML = `
+          <div class="metric-tile">
+            <span class="data-label">Zasięg operacyjny</span>
+            <span class="metric-value" style="color: var(--primary);">${Math.round(opRange)} km</span>
+            <span class="metric-note">Maks. do zera: ${Math.round(maxRange)} km</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Czas jazdy (v = 80 km/h)</span>
+            <span class="metric-value">${driveHours.toFixed(1)} h</span>
+            <span class="metric-note">Przerwa 45 min co 4,5 h jazdy</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Emisja jednostkowa</span>
+            <span class="metric-value">${co2PerTkm.toFixed(1)} g/tkm</span>
+            <span class="metric-note">${roadState.drive === 'fcev' ? 'Zero emisji z rury wydechowej' : (roadState.drive === 'bev' ? 'Ślad miksu elektroenergetycznego' : 'Emisja bezpośrednia TTW')}</span>
+          </div>
+        `;
+      }
+
+      const canvas = document.getElementById('road-range-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      /* Porównanie bieżącego wariantu z typowymi wartościami referencyjnymi dla zestawu 40 t */
+      const factor = 1 - roadState.reserve / 100;
+      const refDiesel = roadState.drive === 'diesel' ? opRange : (1100 / 29.5) * 100 * factor;
+      const refBev = roadState.drive === 'bev' ? opRange : (600 / 130) * 100 * factor;
+      const refFcev = roadState.drive === 'fcev' ? opRange : (64 / 8.4) * 100 * factor;
+
+      if (roadRangeChart) roadRangeChart.destroy();
+      roadRangeChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Olej napędowy (ZS · Euro VI)', 'Elektryczny bateryjny (BEV)', 'Wodorowy (FCEV)'],
+          datasets: [{
+            label: `Zasięg operacyjny z rezerwą ${roadState.reserve}% [km]`,
+            data: [Math.round(refDiesel), Math.round(refBev), Math.round(refFcev)],
+            backgroundColor: [THEME.data1, THEME.data2, THEME.data3],
+            borderRadius: 3
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: THEME.text, font: { family: THEME.fontLabel, size: 11 } }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: `Zasięg [km]`, color: THEME.muted, font: { family: THEME.fontLabel, size: 11 } },
+              ticks: { color: THEME.muted, font: { family: THEME.fontLabel, size: 10 } },
+              grid: { color: THEME.outlineVar }
+            },
+            y: {
+              ticks: { color: THEME.text, font: { family: THEME.fontLabel, size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    /* LOTNICZY KALKULATOR BREGUETA */
+    const AIR_PRESETS = {
+      regional: {
+        name: `Turbośmigłowy regionalny`,
+        oew: 13.5, mzfw: 20.8, mtow: 23.0, maxFuel: 5.0,
+        payloadDef: 6.5, fuelDef: 3.0, ldDef: 15.0, tsfcDef: 46, speedKmh: 510
+      },
+      narrow: {
+        name: `Wąskokadłubowy średniodystansowy`,
+        oew: 42.0, mzfw: 62.7, mtow: 79.0, maxFuel: 21.0,
+        payloadDef: 18.0, fuelDef: 18.0, ldDef: 18.0, tsfcDef: 56, speedKmh: 840
+      },
+      wide: {
+        name: `Szerokokadłubowy dalekodystansowy`,
+        oew: 128.0, mzfw: 181.0, mtow: 254.0, maxFuel: 101.0,
+        payloadDef: 42.0, fuelDef: 84.0, ldDef: 20.5, tsfcDef: 52, speedKmh: 900
+      }
+    };
+
+    const airState = {
+      preset: 'narrow',
+      payload: 18.0,
+      fuel: 18.0,
+      ld: 18.0,
+      tsfc: 56
+    };
+
+    function applyAirPreset(key) {
+      const p = AIR_PRESETS[key];
+      if (!p) return;
+      airState.preset = key;
+      airState.payload = p.payloadDef;
+      airState.fuel = p.fuelDef;
+      airState.ld = p.ldDef;
+      airState.tsfc = p.tsfcDef;
+
+      const maxPayload = +(p.mzfw - p.oew).toFixed(1);
+      const ps = document.getElementById('air-payload-slider');
+      const pn = document.getElementById('air-payload-num');
+      if (ps) { ps.max = maxPayload; ps.value = p.payloadDef; }
+      if (pn) { pn.max = maxPayload; pn.value = p.payloadDef; }
+
+      const fs = document.getElementById('air-fuel-slider');
+      const fn = document.getElementById('air-fuel-num');
+      if (fs) { fs.max = p.maxFuel; fs.value = p.fuelDef; }
+      if (fn) { fn.max = p.maxFuel; fn.value = p.fuelDef; }
+
+      const ls = document.getElementById('air-ld-slider');
+      const ln = document.getElementById('air-ld-num');
+      if (ls) ls.value = p.ldDef;
+      if (ln) ln.value = p.ldDef;
+
+      const ts = document.getElementById('air-tsfc-slider');
+      const tn = document.getElementById('air-tsfc-num');
+      if (ts) ts.value = p.tsfcDef;
+      if (tn) tn.value = p.tsfcDef;
+
+      updateAirRange();
+    }
+
+    function syncAirPayloadFromSlider(val) {
+      const el = document.getElementById('air-payload-num');
+      if (el) el.value = val;
+      airState.payload = parseFloat(val) || 0;
+      updateAirRange();
+    }
+    function syncAirPayloadFromNumber(val) {
+      const p = AIR_PRESETS[airState.preset];
+      const maxP = p.mzfw - p.oew;
+      const v = Math.max(0, Math.min(maxP, parseFloat(val) || 0));
+      const el = document.getElementById('air-payload-slider');
+      if (el) el.value = v;
+      airState.payload = v;
+      updateAirRange();
+    }
+    function syncAirFuelFromSlider(val) {
+      const el = document.getElementById('air-fuel-num');
+      if (el) el.value = val;
+      airState.fuel = parseFloat(val) || 1;
+      updateAirRange();
+    }
+    function syncAirFuelFromNumber(val) {
+      const p = AIR_PRESETS[airState.preset];
+      const v = Math.max(1, Math.min(p.maxFuel, parseFloat(val) || 1));
+      const el = document.getElementById('air-fuel-slider');
+      if (el) el.value = v;
+      airState.fuel = v;
+      updateAirRange();
+    }
+    function syncAirLdFromSlider(val) {
+      const el = document.getElementById('air-ld-num');
+      if (el) el.value = val;
+      airState.ld = parseFloat(val) || 15;
+      updateAirRange();
+    }
+    function syncAirLdFromNumber(val) {
+      const v = Math.max(12, Math.min(23, parseFloat(val) || 15));
+      const el = document.getElementById('air-ld-slider');
+      if (el) el.value = v;
+      airState.ld = v;
+      updateAirRange();
+    }
+    function syncAirTsfcFromSlider(val) {
+      const el = document.getElementById('air-tsfc-num');
+      if (el) el.value = val;
+      airState.tsfc = parseFloat(val) || 56;
+      updateAirRange();
+    }
+    function syncAirTsfcFromNumber(val) {
+      const v = Math.max(44, Math.min(75, parseFloat(val) || 56));
+      const el = document.getElementById('air-tsfc-slider');
+      if (el) el.value = v;
+      airState.tsfc = v;
+      updateAirRange();
+    }
+
+    function calcBreguetKm(wStart, fuelTotal, speedKmh, ld, tsfcKgKnH) {
+      const vMs = speedKmh / 3.6;
+      /* TSFC z kg/(kN*h) na kg/(N*s) */
+      const tsfcSI = tsfcKgKnH / (1000 * 3600);
+      const usableFuel = fuelTotal * 0.85; /* 15% rezerwy przelotowej */
+      const wEnd = Math.max(1, wStart - usableFuel);
+      const rangeM = (vMs / (9.81 * tsfcSI)) * ld * Math.log(wStart / wEnd);
+      return rangeM / 1000;
+    }
+
+    function updateAirRange() {
+      const p = AIR_PRESETS[airState.preset];
+      const zfw = p.oew + airState.payload;
+      const tow = zfw + airState.fuel;
+      const overMzfw = zfw > p.mzfw + 0.05;
+      const overMtow = tow > p.mtow + 0.05;
+
+      const rangeKm = calcBreguetKm(tow, airState.fuel, p.speedKmh, airState.ld, airState.tsfc);
+      const flightHours = rangeKm / p.speedKmh;
+
+      const banner = document.getElementById('air-status-banner');
+      if (banner) {
+        if (overMtow) {
+          banner.innerHTML = `<div class="badge badge-err" style="width: 100%; justify-content: flex-start; text-transform: none; letter-spacing: 0;">Przekroczono MTOW (${tow.toFixed(1)} t > ${p.mtow.toFixed(1)} t). Zredukuj paliwo lub ładunek o ${(tow - p.mtow).toFixed(1)} t.</div>`;
+        } else if (overMzfw) {
+          banner.innerHTML = `<div class="badge badge-err" style="width: 100%; justify-content: flex-start; text-transform: none; letter-spacing: 0;">Przekroczono MZFW (${zfw.toFixed(1)} t > ${p.mzfw.toFixed(1)} t).</div>`;
+        } else {
+          banner.innerHTML = `<div class="badge badge-ok" style="width: 100%; justify-content: flex-start; text-transform: none; letter-spacing: 0;">Masa startowa (${tow.toFixed(1)} t / ${p.mtow.toFixed(1)} t) wewnątrz obwiedni operacyjnej.</div>`;
+        }
+      }
+
+      const mBox = document.getElementById('air-range-metrics');
+      if (mBox) {
+        mBox.innerHTML = `
+          <div class="metric-tile">
+            <span class="data-label">Zasięg przelotowy</span>
+            <span class="metric-value" style="color: ${overMtow || overMzfw ? 'var(--error)' : 'var(--primary)'};">${Math.round(rangeKm)} km</span>
+            <span class="metric-note">Z rezerwą 15% paliwa</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Czas lotu</span>
+            <span class="metric-value">${flightHours.toFixed(1)} h</span>
+            <span class="metric-note">Prędkość przelotowa ${p.speedKmh} km/h</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Masa do startu (TOW)</span>
+            <span class="metric-value">${tow.toFixed(1)} t</span>
+            <span class="metric-note">OEW ${p.oew} t · MTOW ${p.mtow} t</span>
+          </div>
+        `;
+      }
+
+      /* Obliczenie punktów charakterystycznych obwiedni A, B, C dla wykresu */
+      const maxPayload = p.mzfw - p.oew;
+      const fuelAtA = Math.min(p.maxFuel, p.mtow - p.mzfw);
+      const rangeA = calcBreguetKm(p.mzfw + fuelAtA, fuelAtA, p.speedKmh, airState.ld, airState.tsfc);
+
+      const payloadAtB = Math.max(0, p.mtow - p.oew - p.maxFuel);
+      const rangeB = calcBreguetKm(p.oew + payloadAtB + p.maxFuel, p.maxFuel, p.speedKmh, airState.ld, airState.tsfc);
+
+      const rangeC = calcBreguetKm(p.oew + p.maxFuel, p.maxFuel, p.speedKmh, airState.ld, airState.tsfc);
+
+      const canvas = document.getElementById('air-range-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (airRangeChart) airRangeChart.destroy();
+
+      airRangeChart = new Chart(canvas.getContext('2d'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              label: `Obwiednia Ładunek–Zasięg (${p.name})`,
+              data: [
+                { x: 0, y: maxPayload },
+                { x: Math.round(rangeA), y: maxPayload },
+                { x: Math.round(rangeB), y: +payloadAtB.toFixed(1) },
+                { x: Math.round(rangeC), y: 0 }
+              ],
+              showLine: true,
+              borderColor: THEME.data2,
+              backgroundColor: getCssToken('--sky-tint'),
+              fill: true,
+              borderWidth: 2,
+              pointRadius: 4,
+              pointBackgroundColor: THEME.data2
+            },
+            {
+              label: `Bieżący punkt pracy`,
+              data: [{ x: Math.round(rangeKm), y: airState.payload }],
+              borderColor: overMtow || overMzfw ? THEME.error : THEME.data1,
+              backgroundColor: overMtow || overMzfw ? THEME.error : THEME.data1,
+              pointRadius: 8,
+              pointHoverRadius: 10
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: THEME.text, font: { family: THEME.fontLabel, size: 11 } }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              min: 0,
+              title: { display: true, text: `Zasięg [km]`, color: THEME.muted, font: { family: THEME.fontLabel, size: 11 } },
+              ticks: { color: THEME.muted, font: { family: THEME.fontLabel, size: 10 } },
+              grid: { color: THEME.outlineVar }
+            },
+            y: {
+              min: 0,
+              suggestedMax: maxPayload * 1.15,
+              title: { display: true, text: `Ładunek handlowy [t]`, color: THEME.muted, font: { family: THEME.fontLabel, size: 11 } },
+              ticks: { color: THEME.muted, font: { family: THEME.fontLabel, size: 10 } },
+              grid: { color: THEME.outlineVar }
+            }
+          }
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
+       8. INICJALIZACJA STRONY I OBSERWATOR PRZEWIJANIA
+       ------------------------------------------------------------ */
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      selectAxleSchema('4x2');
+      updateEuroChart('hdv');
+      selectIntermodalTech('iso');
+      updateAeroReadout();
+
+      if (aeroAnimId) cancelAnimationFrame(aeroAnimId);
+      drawAeroLoop();
+
+      updateAxleCalculator();
+      updateRoadRange();
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01 });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>

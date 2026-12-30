@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Zaliczenie - część 2 (BOM, MRP, DRP, zwrotna)",
+  "topic": "produkcja-i-mrp",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "W ramach procedury MRP obliczane jest zapotrzebowanie netto na część B w tygodniu 3. Zapotrzebowanie brutto wynosi 300 sztuk, stan końcowy zapasów z tygodnia 2 wynosi 50 sztuk, a uzgodnione dostawy w tygodniu 3 wynoszą 100 sztuk. Ile wynosi zapotrzebowanie netto ($ZN_3$) w tym okresie?",
+      "options": [
+        "150 sztuk",
+        "250 sztuk",
+        "200 sztuk",
+        "300 sztuk"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zapotrzebowanie netto wyznacza się odejmując od zapotrzebowania brutto zapas końcowy z poprzedniego okresu oraz uzgodnione dostawy w danym okresie ($300 - 50 - 100 = 150$)."
+    },
+    {
+      "id": "q2",
+      "prompt": "Wyrób finalny A montowany jest z podzespołu B, do którego wyprodukowania potrzebna jest część C. Czas montażu wyrobu A wynosi 1 tydzień, czas realizacji podzespołu B to 1 tydzień, a czas realizacji części C wynosi 3 tygodnie. Jeśli gotowy wyrób A ma być dostępny na początku tygodnia 6, w którym tygodniu należy najpóźniej złożyć planowane zamówienie na część C?",
+      "options": [
+        "Tydzień 1",
+        "Tydzień 2",
+        "Tydzień 3",
+        "Tydzień 4"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cofając się w czasie od tygodnia 6: montaż A wymaga rozpoczęcia w tygodniu 5, produkcja B w tygodniu 4, a złożenie zamówienia na C z wyprzedzeniem 3 tygodni przypada na początek tygodnia 1."
+    },
+    {
+      "id": "q3",
+      "prompt": "Jaka jest główna różnica w sposobie wyznaczania zapotrzebowania ilościowego pomiędzy systemem MRP (Material Requirement Planning) a DRP (Distribution Requirements Planning)?",
+      "options": [
+        "W systemie MRP zapotrzebowanie wynika ze struktury produktu (BOM), natomiast w DRP jest ono kumulowane w górę sieci dystrybucji na podstawie prognoz popytu u odbiorców.",
+        "W MRP stosuje się wyłącznie sterowanie typu pull, natomiast DRP opiera się całkowicie na harmonogramie typu push z zakładu produkcyjnego.",
+        "DRP wyznacza daty zamówień w oparciu o stan zapasu bezpieczeństwa wyrobów gotowych w zakładzie, a MRP w oparciu o bieżące zamówienia detaliczne.",
+        "MRP służy do planowania transportu wyrobów finalnych do klientów, podczas gdy DRP zarządza zaopatrzeniem materiałowym wewnątrz tłoczni i odlewni."
+      ],
+      "correctIndex": 0,
+      "explanation": "MRP bazuje na wyliczeniach zapotrzebowania zależnego na podstawie listy materiałowej wyrobu, podczas gdy DRP bilansuje i kumuluje zapotrzebowanie niezależne od końcowych punktów sieci."
+    },
+    {
+      "id": "q4",
+      "prompt": "W klasycznym modelu Ekonomicznej Wielkości Zamówienia (EOQ / EWZ), wielkość zamówienia $Q$ wyznaczana jest w punkcie optymalnym. Która z poniższych relacji kosztowych opisuje ten punkt?",
+      "options": [
+        "Roczny koszt utrzymania zapasów jest równy rocznemu kosztowi zamawiania.",
+        "Roczny koszt utrzymania zapasów osiąga wartość maksymalną, równoważąc koszty stałe przedsiębiorstwa.",
+        "Koszt jednostkowy składowania towaru jest równy kosztowi transportu pojedynczej palety.",
+        "Roczne zapotrzebowanie $D$ staje się równe wartości połowy optymalnej partii zamówienia $Q/2$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Punkt minimalnego całkowitego kosztu zapasów zachodzi w miejscu przecięcia krzywych, gdzie roczny koszt utrzymania $(Q/2) \\cdot H$ zrównuje się z rocznym kosztem zamawiania $(D/Q) \\cdot S$."
+    },
+    {
+      "id": "q5",
+      "prompt": "W podsystemie produkcji sterowanym metodą KANBAN wykorzystuje się regułę ssącą (pull). Co stanowi bezpośredni sygnał do rozpoczęcia produkcji lub przemieszczenia materiału na dany etap roboczy w systemie jednokartowym?",
+      "options": [
+        "Pojawienie się zgłoszonego popytu lub opróżnienie pojemnika na stanowisku następnym.",
+        "Wygenerowanie tygodniowego harmonogramu pchania (push) przez centralny moduł MRP.",
+        "Osiągnięcie maksymalnego poziomu pojemności magazynu w strefie przyjęć surowców.",
+        "Zakończenie pracy przez stanowisko poprzedzające, bez względu na zapotrzebowanie kolejnych ogniw."
+      ],
+      "correctIndex": 0,
+      "explanation": "System KANBAN uruchamia przepływ i produkcję dopiero w reakcji na zużycie materiału na kolejnym etapie, sygnalizowane np. pustym pojemnikiem lub kartą."
+    },
+    {
+      "id": "q6",
+      "prompt": "Przedsiębiorstwo logistyczne decyduje się na zastąpienie tradycyjnego składowania towarów w centrum dystrybucyjnym operacją typu cross-docking. Na czym polega kluczowa różnica funkcjonalna tego rozwiązania?",
+      "options": [
+        "Przesyłki są przyjmowane, sortowane i bezpośrednio przeładowywane na środki transportu wyjazdowego bez ich składowania.",
+        "Towary są magazynowane w strefie wysokiego składowania do czasu zebrania skumulowanego zamówienia minimalnego.",
+        "Operacja ta służy wyłącznie do przyjmowania i utylizacji uszkodzonych zwrotów konsumenckich w logistyce odwrotnej.",
+        "Zwiększana jest wielkość zapasu asekuracyjnego w celu zabezpieczenia sieci przed fluktuacjami popytu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Cross-docking eliminuje etap długoterminowego magazynowania i kompletacji z zapasu, skupiając się na sprawnym przeładunku i sortowaniu przesyłek w ruchu."
+    },
+    {
+      "id": "q7",
+      "prompt": "W wyniku przeprowadzenia dwuczynnikowej analizy macierzowej ABC/XYZ, dany asortyment został przypisany do grupy AZ. Jaka charakterystyka i wnioski decyzyjne odpowiadają tej klasie produktów?",
+      "options": [
+        "Produkt generuje wysoki udział w wartości obrotu, ale odznacza się dużą nieregularnością i trudną do przewidzenia zmiennością popytu.",
+        "Produkt ma znikomy udział w wartości sprzedaży, jednak jego zużycie jest całkowicie stałe i stabilne w czasie.",
+        "Produkt posiada średni udział ilościowy oraz przewidywalny popyt, pozwalający na bezbłędne stosowanie sztywnych cykli dostaw.",
+        "Asortyment ten nie wymaga utrzymywania żadnego zapasu bezpieczeństwa z uwagi na znikomy koszt braku towaru."
+      ],
+      "correctIndex": 0,
+      "explanation": "Grupa A oznacza najwyższy udział wartościowy w sprzedaży, a grupa Z charakteryzuje się wysokim współczynnikiem rozproszenia (brak regularności popytu)."
+    },
+    {
+      "id": "q8",
+      "prompt": "Firma z branży e-commerce wprowadza płatne zwroty przesyłką kurierską, pozostawiając opcję bezpłatnego zwrotu towaru w sklepach stacjonarnych. Jaki jest główny cel logistyczny z punktu widzenia optymalizacji kanału zwrotów?",
+      "options": [
+        "Skierowanie strumienia zwrotów do węzłów o niższych kosztach jednostkowych obsługi oraz stymulowanie ponownej sprzedaży w sklepie.",
+        "Całkowite zwolnienie przedsiębiorstwa z konieczności przeprowadzania oceny stanu technicznego zwracanych artykułów.",
+        "Zwiększenie poziomu zapasów w centralnym magazynie wyrobów gotowych poprzez wyeliminowanie transportu lokalnego.",
+        "Przejście z modelu dystrybucji pull na model push w zarządzaniu siecią stacjonarną."
+      ],
+      "correctIndex": 0,
+      "explanation": "Przyjęcie zwrotu w sklepie stacjonarnym obniża bezpośrednie koszty transportu kurierskiego dla firmy i stwarza okazję do zakupu innego produktu przez klienta na miejscu."
+    },
+    {
+      "id": "q9",
+      "prompt": "W gospodarce magazynowej stosuje się m.in. metodę stałego okresu zamawiania oraz metodę stałej wielkości zamówienia. Dla jakiej charakterystyki popytu i zapasu najbardziej odpowiednia jest metoda stałego okresu zamawiania?",
+      "options": [
+        "Dla zapasu cyklicznego o regularnym zużyciu i łatwym prognozowaniu, uzupełnianego w stałych interwałach czasowych.",
+        "Dla zapasu asekuracyjnego utrzymywanego wyłącznie na wypadek nagłych i nieprzewidywalnych zdarzeń losowych.",
+        "Dla asortymentu charakteryzującego się skrajnie wysoki odchyleniem standardowym oraz nieznanym czasem realizacji dostaw.",
+        "Wyłącznie dla komponentów o zapotrzebowaniu zależnym obliczanych w oparciu o procedurę rozbioru BOM."
+      ],
+      "correctIndex": 0,
+      "explanation": "Stały okres zamawiania sprawdza się przy stabilnym, przewidywalnym popycie, gdzie zamawianie odbywa się cyklicznie w określone dni kalendarzowe."
+    },
+    {
+      "id": "q10",
+      "prompt": "Zgodnie z hierarchią systemów planowania i sterowania produkcją, czym różni się zakres funkcjonalny systemu MRP II od systemu MRP I?",
+      "options": [
+        "MRP I planuje wyłącznie potrzeby materiałowe, a MRP II rozszerza ten proces o planowanie wszystkich zasobów przedsiębiorstwa (np. maszyn, ludzi, finansów).",
+        "MRP I odpowiada za sterowanie przepływem materiałów kartami KANBAN, a MRP II realizuje prognozowanie dystrybucyjne DRP.",
+        "MRP I służy do ustalania rocznych planów sprzedaży S&OP, podczas gdy MRP II służy do wyznaczania ekonomicznej wielkości zamówienia EOQ.",
+        "MRP I ogranicza się tylko do produktów o popycie niezależnym, natomiast MRP II obsługuje wyłącznie dostawy Just-in-Time."
+      ],
+      "correctIndex": 0,
+      "explanation": "MRP I (Material Requirement Planning) bilansuje materiały i części, podczas gdy MRP II (Manufacturing Resource Planning) integracyjnie planuje pełne zdolności produkcyjne i zasoby."
+    }
+  ]
+}

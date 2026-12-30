@@ -1,0 +1,297 @@
+{
+  "name": "Podstawy Budownictwa i Geotechnika",
+  "children": [
+    {
+      "name": "Budownictwo Ogólne i Przepisy",
+      "children": [
+        {
+          "name": "Podział Budownictwa",
+          "children": [
+            {
+              "name": "Ogólne"
+            },
+            {
+              "name": "Produkcyjno-usługowe"
+            },
+            {
+              "name": "Specjalistyczne"
+            },
+            {
+              "name": "Jednostki pomocnicze"
+            }
+          ]
+        },
+        {
+          "name": "Definicje i Prawo",
+          "children": [
+            {
+              "name": "Prawo Budowlane (akt nadrzędny)"
+            },
+            {
+              "name": "Budynek (fundamenty, przegrody, dach)"
+            },
+            {
+              "name": "Budowla (mosty, drogi, tunele)"
+            },
+            {
+              "name": "Zasada ekonomiczności"
+            },
+            {
+              "name": "Zasady projektowania według Eurokodu 7 (EC7)"
+            }
+          ]
+        },
+        {
+          "name": "Normy i Dokumenty",
+          "children": [
+            {
+              "name": "Normy PN-B (rysunkowe, stal, beton)"
+            },
+            {
+              "name": "Eurokody i polskie załączniki krajowe"
+            },
+            {
+              "name": "Aprobaty techniczne i poradniki"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Geotechnika i Mechanika Gruntów",
+      "children": [
+        {
+          "name": "Właściwości Gruntu",
+          "children": [
+            {
+              "name": "Ośrodek trójfazowy (stała, ciekła, gazowa)"
+            },
+            {
+              "name": "Grunty niespoiste (piaski, żwiry, c'=0)"
+            },
+            {
+              "name": "Grunty spoiste (gliny, iły, c'>0)"
+            },
+            {
+              "name": "Grunty organiczne i antropogeniczne"
+            }
+          ]
+        },
+        {
+          "name": "Parametry Geotechniczne",
+          "children": [
+            {
+              "name": "Kąt tarcia wewnętrznego (phi')"
+            },
+            {
+              "name": "Spójność / kohezja (c')"
+            },
+            {
+              "name": "Ciężar objętościowy (gamma, gamma')"
+            },
+            {
+              "name": "Stopień zagęszczenia (ID > 0.65)"
+            },
+            {
+              "name": "Stopień plastyczności (IL < 0.25)"
+            },
+            {
+              "name": "Moduły ściśliwości (M0, E0)"
+            },
+            {
+              "name": "Współczynnik Poissona (nu)"
+            }
+          ]
+        },
+        {
+          "name": "Strefy Przemarzania (hz)",
+          "children": [
+            {
+              "name": "Polska Zachodnia (0.80 m)"
+            },
+            {
+              "name": "Polska Centralna i Pomorze (1.00 m)"
+            },
+            {
+              "name": "Południe i Mazury (1.20 m)"
+            },
+            {
+              "name": "Suwalszczyzna (1.40 m)"
+            }
+          ]
+        },
+        {
+          "name": "Badania Podłoża",
+          "children": [
+            {
+              "name": "Badania laboratoryjne (edometr, wilgotność)"
+            },
+            {
+              "name": "Badania terenowe (CPT/CPTU, DMT, PMT, SPT)"
+            },
+            {
+              "name": "Próbniki czerpakowe i rdzeniowe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fundamentowanie",
+      "children": [
+        {
+          "name": "Fundamenty Bezpośrednie",
+          "children": [
+            {
+              "name": "Stopy, ławy i płyty fundamentowe"
+            },
+            {
+              "name": "Warunek rdzenia przekroju (e_B <= L/6)"
+            },
+            {
+              "name": "Rozkład nacisków pod podstawą (trapez/trójkąt)"
+            },
+            {
+              "name": "Stany graniczne (SGN i SGU)"
+            }
+          ]
+        },
+        {
+          "name": "Fundamenty Pośrednie / Głębokie",
+          "children": [
+            {
+              "name": "Kiedy stosować (słabe grunty, torfy, IL > 0.25)"
+            },
+            {
+              "name": "Pale przemieszczeniowe (wbijane, prefabrykowane)"
+            },
+            {
+              "name": "Pale wiercone i mikropale"
+            },
+            {
+              "name": "Studnie i kesony"
+            },
+            {
+              "name": "Jet grouting (iniekcja wysokociśnieniowa)"
+            }
+          ]
+        },
+        {
+          "name": "Naprężenia w Podłożu",
+          "children": [
+            {
+              "name": "Pierwotne (od ciężaru własnego gruntu)"
+            },
+            {
+              "name": "Wtórne / odprężenie (od wykopu)"
+            },
+            {
+              "name": "Dodatkowe (od obciążenia budowlą)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Budownictwo Hydrotechniczne i Morskie",
+      "children": [
+        {
+          "name": "Konstrukcje Oporowe i Ścianki Szczelne",
+          "children": [
+            {
+              "name": "Ścianki kotwione (jednokrotnie, wielokrotnie)"
+            },
+            {
+              "name": "Rodzaje zakotwień (płytowe, blokowe, kozły, iniekcyjne)"
+            },
+            {
+              "name": "Parcie i odpór gruntu (Ka, Kp)"
+            }
+          ]
+        },
+        {
+          "name": "Budowle Wodne i Morskie",
+          "children": [
+            {
+              "name": "Jazy (próg, niecka wypadowa, szykany)"
+            },
+            {
+              "name": "Falochrony, ostrogi i progi wodne"
+            },
+            {
+              "name": "Dalby odbojowe i cumownicze"
+            },
+            {
+              "name": "Nabrzeża"
+            }
+          ]
+        },
+        {
+          "name": "Inżynieria Morska (Offshore)",
+          "children": [
+            {
+              "name": "Platformy wiertnicze i produkcyjne (stałe, samopodnośne, półzanurzalne)"
+            },
+            {
+              "name": "Morskie turbiny wiatrowe i stacje transformatorowe"
+            },
+            {
+              "name": "Fundamenty morskie (monopale, grawitacyjne, tripody, kratownicowe, pływające)"
+            },
+            {
+              "name": "Rurociągi i kable podmorskie"
+            },
+            {
+              "name": "Statki badawcze i platformy samopodnoszące"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Algorytmy Obliczeniowe i Wzory",
+      "children": [
+        {
+          "name": "Procedura Obliczeniowa Stopy",
+          "children": [
+            {
+              "name": "Krok 1: Suma sił pionowych (Sigma V)"
+            },
+            {
+              "name": "Krok 2: Moment względem środka (M0)"
+            },
+            {
+              "name": "Krok 3: Mimośród (e_L) i sprawdzenie rdzenia"
+            },
+            {
+              "name": "Krok 4: Skrajne naciski na grunt (q1, q2)"
+            }
+          ]
+        },
+        {
+          "name": "Kluczowe Wzory",
+          "children": [
+            {
+              "name": "Warunek stanu granicznego: Ed <= Rd"
+            },
+            {
+              "name": "Prosta Coulomba: tau = c' + sigma' * tan(phi')"
+            },
+            {
+              "name": "Mimośród: e_B = |M0| / Sigma V"
+            },
+            {
+              "name": "Wzór na naciski: q1,2 = (Sigma V / A) * (1 +/- 6*e_B / L)"
+            },
+            {
+              "name": "Naprężenia pierwotne: sigma_gz = gamma * z"
+            },
+            {
+              "name": "Naprężenia dodatkowe: sigma_zd = (q - D * gamma_D) * eta_s"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

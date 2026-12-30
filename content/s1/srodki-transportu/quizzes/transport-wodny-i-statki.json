@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "title": "Transport wodny i parametry statków - quiz kontrolny",
+  "topic": "transport-wodny-i-statki",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Czym różni się pojemność brutto (GT) od pojemności netto (NT) według zasad Międzynarodowej konwencji o pomierzaniu pojemności statków?",
+      "options": [
+        "GT odnosi się do całkowitej objętości wszystkich zamkniętych przestrzeni statku, natomiast NT uwzględnia wyłącznie objętość przestrzeni przeznaczonych do zarobkowania (ładunkowych i pasażerskich).",
+        "GT wyrażana jest w tonach metrycznych, podczas gdy NT jest bezwymiarowym wskaźnikiem objętościowym.",
+        "GT określa objętość ładowni poniżej pokładu głównego, a NT uwzględnia dodatkowo przestrzenie pokładówek i nadbudówek.",
+        "GT i NT różnią się jedynie masą paliwa i zapasów przyjętych do obliczeń wypornościowych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pojemność brutto (GT) mierzy łączną kubaturę zamkniętych przestrzeni jednostki, podczas gdy pojemność netto (NT) koncentruje się na objętości komercyjnie użytecznej."
+    },
+    {
+      "id": "q2",
+      "prompt": "Statek towarowy posiada wyporność lekką (LDT) równą $12\\,000\\text{ t}$ oraz nośność całkowitą (DWT) wynoszącą $28\\,000\\text{ t}$. Jaka jest wyporność ciężka (pełna) tej jednostki w stanie pełnego załadowania do letniej wodnicy ładunkowej?",
+      "options": [
+        "$40\\,000\\text{ t}$",
+        "$16\\,000\\text{ t}$",
+        "$28\\,000\\text{ t}$",
+        "$31\\,111\\text{ t}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wyporność ciężka (ładunkowa) stanowi sumę masy pustego statku (LDT) oraz maksymalnej masy obciążeń zmiennych (DWT): $12\\,000\\text{ t} + 28\\,000\\text{ t} = 40\\,000\\text{ t}$."
+    },
+    {
+      "id": "q3",
+      "prompt": "Dlaczego wartość nośności całkowitej (DWT) nie jest tożsama z nośnością netto (DWCC), czyli masą samego ładunku handlowego możliwego do zabrania na rejs?",
+      "options": [
+        "Ponieważ DWT oprócz masy ładunku handlowego obejmuje również masę paliwa, wody słodkiej, zapasów, załogi i innych obciążeń zmiennych.",
+        "Ponieważ DWT uwzględnia dodatkowo masę własną kadłuba oraz stałego wyposażenia maszynowni.",
+        "Ponieważ DWT określa objętość zamkniętych przestrzeni statku wyrażoną w tonach rejestrowych.",
+        "Ponieważ DWT dotyczy wyłącznie obciążenia statku na wodach śródlądowych słodkowodnych."
+      ],
+      "correctIndex": 0,
+      "explanation": "DWT to całkowita masa wszystkich obciążeń zmiennych; aby uzyskać masę samego towaru (DWCC), należy od DWT odjąć masy eksploatacyjne niezbędne do wykonania rejsu."
+    },
+    {
+      "id": "q4",
+      "prompt": "W transporcie morskim używa się parametru zwanego współczynnikiem sztauerskim ($SF$). Co dokładnie określa ten wskaźnik i w jakich jednostkach jest wyrażany?",
+      "options": [
+        "Określa objętość w $\\text{m}^3$ zajmowaną przez jedną tonę ładunku wraz z przestrzeniami międzykawałkowymi.",
+        "Określa stosunek całkowitej powierzchni pokładu do dopuszczalnej masy ładunku podawany w $\\text{m}^2/\\text{t}$.",
+        "Określa gęstość wody morskiej w akwenie pływania podawaną w $\\text{t}/\\text{m}^3$.",
+        "Określa procentowy stosunek pojemności netto (NT) do pojemności brutto (GT) statku."
+      ],
+      "correctIndex": 0,
+      "explanation": "Współczynnik sztauerski $SF$ opisuje mieścistość ładunku, określając ile metrów sześciennych przestrzeni w ładowni zajmuje $1\\text{ tona}$ danego towaru."
+    },
+    {
+      "id": "q5",
+      "prompt": "Do szacowania objętości przestrzeni ładunkowej ($V$) dla statku przewożącego ładunek drobnicowy przyjmuje się uproszczony wzór wykorzystujący nośność DWT oraz współczynnik sztauerski $SF = 2,0\\text{ m}^3/\\text{t}$. Przy założeniu, że masa ładunku stanowi $90\\%$ DWT, który wzór przedstawia prawidłową zależność?",
+      "options": [
+        "$V \\approx 0,9 \\cdot DWT \\cdot 2,0\\text{ m}^3$",
+        "$V \\approx \\frac{DWT \\cdot 2,0}{0,9}\\text{ m}^3$",
+        "$V \\approx 0,9 \\cdot \\frac{DWT}{2,0}\\text{ m}^3$",
+        "$V \\approx \\frac{DWT}{\\rho \\cdot 2,0}\\text{ m}^3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Masa ładunku szacowana jest jako $0,9 \\cdot DWT$, a pomnożenie jej przez współczynnik sztauerski $SF = 2,0\\text{ m}^3/\\text{t}$ daje szacowaną objętość w $\\text{m}^3$."
+    },
+    {
+      "id": "q6",
+      "prompt": "Statek zbiornikowiec posiada nośność $DWT = 50\\,000\\text{ t}$. Przyjmując uproszczenie, że masa przeznaczona bezpośrednio na ładunek wynosi $90\\%$ DWT, jaka będzie wymagana objętość zbiorników ładunkowych ($V$) do przewozu paliwa płynnego o gęstości $\\rho = 0,8\\text{ t/m}^3$?",
+      "options": [
+        "$56\\,250\\text{ m}^3$",
+        "$36\\,000\\text{ m}^3$",
+        "$45\\,000\\text{ m}^3$",
+        "$62\\,500\\text{ m}^3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Masa ładunku wynosi $0,9 \\cdot 50\\,000\\text{ t} = 45\\,000\\text{ t}$. Dzieląc masę przez gęstość otrzymujemy objętość: $V = \\frac{45\\,000\\text{ t}}{0,8\\text{ t/m}^3} = 56\\,250\\text{ m}^3$."
+    },
+    {
+      "id": "q7",
+      "prompt": "Czym różni się długość między pionami ($L_{pp}$ / $LBP$) od długości całkowitej ($L_c$ / $LOA$) statku?",
+      "options": [
+        "$L_{pp}$ to odległość mierzona między pionem dziobowym a pionem rufowym na płaszczyźnie wodnicy konstrukcyjnej, zaś $L_c$ to maksymalna długość skrajnych punktów kadłuba.",
+        "$L_{pp}$ mierzy długość statku wraz z nadbudówkami, a $L_c$ odnosi się wyłącznie do długości samych ładowni.",
+        "$L_{pp}$ jest z definicji zawsze większa od $L_c$ ze względu na uwzględnienie wysunięcia gruszki dziobowej.",
+        "$L_{pp}$ to szerokość statku na owrężu, a $L_c$ to odległość od stępki do pokładu głównego."
+      ],
+      "correctIndex": 0,
+      "explanation": "$L_{pp}$ jest wymiarem projektowym liczonym między pionami (dziobowym i rufowym), podczas gdy $L_c$ ($LOA$) obejmuje całą skrajną długość gabarytową jednostki."
+    },
+    {
+      "id": "q8",
+      "prompt": "W dawnych systemach pomiarowych pojemność rejestrową statków (BRT, NRT) wyrażano w tonach rejestrowych (RT). Jaki jest przelicznik jednej tony rejestrowej na metry sześcienne?",
+      "options": [
+        "$1\\text{ tona rejestrowa} = 100\\text{ stóp}^3 \\approx 2,83\\text{ m}^3$",
+        "$1\\text{ tona rejestrowa} = 1\\text{ m}^3$",
+        "$1\\text{ tona rejestrowa} = 10\\text{ m}^3$",
+        "$1\\text{ tona rejestrowa} = 1000\\text{ kg} \\approx 1,00\\text{ m}^3\\text{ wody}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tona rejestrowa jest historyczną miarą objętości oznaczającą $100\\text{ stóp angielskich sześciennych}$, co odpowiada około $2,83\\text{ m}^3$."
+    },
+    {
+      "id": "q9",
+      "prompt": "Co w praktyce nawigacyjnej i eksploatacyjnej oznacza wskaźnik zapasu wody pod stępką (UKC)?",
+      "options": [
+        "Pionową odległość pomiędzy najniższym punktem dna kadłuba statku (stępką) a dnem akwenu.",
+        "Odległość od letniej linii ładunkowej do najwyższego punktu pokładu głównego.",
+        "Maksymalną dopuszczalną wysokość fali, przy jakiej statek może bezpiecznie manewrować.",
+        "Różnicę pomiędzy zanurzeniem na rufie a zanurzeniem na dziobie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zapas wody pod stępką (UKC) to bezpieczna odległość pionowa dzieląca spód kadłuba od dna akwenu, zapobiegająca wejściu statku na mieliznę."
+    },
+    {
+      "id": "q10",
+      "prompt": "Dostępna długość pasów ładunkowych na promie wynosi $L = 1000\\text{ m}$. Planowany jest załadunek ciężarówek o długości $l = 17\\text{ m}$ przy przyjętym odstępie $s = 1\\text{ m}$. Ile maksymalnie pełnych pojazdów ciężarowych ($N$) można pomieścić na tym pokładzie zgodnie ze wzorem $N = \\frac{L}{l + s}$?",
+      "options": [
+        "$55$ pojazdów",
+        "$58$ pojazdów",
+        "$50$ pojazdów",
+        "$62$ pojazdy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zgodnie ze wzorem: $N = \\frac{1000}{17 + 1} = \\frac{1000}{18} \\approx 55,55$. Po zaokrągleniu w dół do liczby całkowitej otrzymujemy 55 pełnych pojazdów."
+    },
+    {
+      "id": "q11",
+      "prompt": "Podczas pomiaru zanurzenia statku zaobserwowano, że zanurzenie na rufie ($T_r$) wynosi $8,5\\text{ m}$, a zanurzenie na dziobie ($T_d$) wynosi $7,5\\text{ m}$. Jak określa się taki stan podłużnego nachylenia statku?",
+      "options": [
+        "Statek posiada trym na rufę.",
+        "Statek posiada trym na dziób.",
+        "Statek znajduje się na równej stępce.",
+        "Statek wykazuje ugięcie kadłuba (przewieszenie)."
+      ],
+      "correctIndex": 0,
+      "explanation": "Gdy zanurzenie na rufie jest większe niż na dziobie ($T_r > T_d$), występuje dodatni trym na rufę."
+    }
+  ]
+}

@@ -1,223 +1,207 @@
 {
   "schemaVersion": 1,
-  "title": "Środki transportu kolejowego i wodnego",
-  "topic": "tabor-kolejowy-i-wodny",
+  "title": "Środki transportu lądowego i wodnego",
+  "topic": "transport-drogowy-i-lotniczy",
   "cards": [
     {
-      "front": "What is Length Overall (LOA / $L_c$) in ship hydrodynamics and naval architecture?",
-      "back": "The maximum longitudinal distance measured between the extreme forward and aft points of the vessel's hull structure."
+      "front": "Jakim skrótem określa się długość całkowitą statku morskiego?",
+      "back": "LOA (lub $L_c$, długość całkowita)."
     },
     {
-      "front": "How is Length Between Perpendiculars (LBP / $L_{pp}$) defined on a vessel?",
-      "back": "The distance measured along the summer load waterline between the forward perpendicular (FP) and the aft perpendicular (AP)."
+      "front": "Co oznacza skrót LBP ($L_{pp}$) w wymiarach statku?",
+      "back": "Długość między pionami ($L_{pp}$)."
     },
     {
-      "front": "In ship dimensional terminology, what does Breadth ($B$) represent?",
-      "back": "The maximum moulded transverse width of the ship's hull measured between the outer frames."
+      "front": "Jaki podstawowy wymiar poprzeczny statku oznaczono literą B na schemacie?",
+      "back": "Szerokość statku (z ang. Breadth)."
     },
     {
-      "front": "Based on the vessel dimensional diagram below:\n[image: null]\nWhich reference perpendicular is located at the intersection of the summer load waterline and the stem profile?",
-      "back": "Forward Perpendicular (FP / PD)."
+      "front": "Co to jest głębokość konstrukcyjna (wysokość boczna) statku?",
+      "back": "Pionowa odległość od płaszczyzny podstawowej (stępki) do pokładu wolnej burty na owrężu (oznaczana jako H lub D)."
     },
     {
-      "front": "What is Moulded Depth ($H$ / $D$) of a ship hull?",
-      "back": "The vertical distance measured from the top of the flat keel to the top of the freeboard deck beam at side."
+      "front": "Czym różni się zanurzenie statku ($T$) od jego głębokości konstrukcyjnej ($H$)?",
+      "back": "Zanurzenie to wysokość części kadłuba znajdującej się pod linią wody, natomiast głębokość konstrukcyjna to całkowita wysokość kadłuba od stępki do pokładu."
     },
     {
-      "front": "How is vessel Draught ($T$) defined?",
-      "back": "The vertical distance measured from the waterline to the lowest point of the ship's keel."
+      "front": "Jak nazywa się parametr oznaczony na rysunku jako Zap / UKC?",
+      "back": "Zapas wody pod stępką (UKC)."
     },
     {
-      "front": "What is the relationship between Moulded Depth ($H$), Draught ($T$), and Freeboard ($F$)?",
-      "back": "Freeboard is the remaining reserve height above water: $F = H - T$."
+      "front": "Ile wynosi standardowy minimalny zapas wody pod stępką (UKC) przyjmowany w polskich przepisach żeglugowych?",
+      "back": "0,5 metra."
     },
     {
-      "front": "In nautical navigation and waterway engineering, what is Under Keel Clearance (UKC / Zap)?",
-      "back": "The vertical safety clearance between the bottom of the vessel's hull and the riverbed or seabed."
+      "front": "Jak nazywa się zanurzenie statku mierzone w połowie jego długości ($T_{\\text{ś}}$ / $T_M$)?",
+      "back": "Zanurzenie na środokręciu (z ang. Midship draught)."
     },
     {
-      "front": "Examine the hull cross-section schematic below:\n[image: null]\nWhat is the standard minimum safety value required for Under Keel Clearance (UKC) on inland waterways in Poland?",
-      "back": "0.5 meters (50 cm)."
+      "front": "Czym jest wolna burta statku (F)?",
+      "back": "Pionowa odległość od linii wodnej do górnej krawędzi pokładu wolnej burty na środokręciu."
     },
     {
-      "front": "What primary feature distinguishes transport by ocean-going maritime vessels from inland water transport?",
-      "back": "Maritime transport operates on open seas and oceans for intercontinental trade, whereas inland transport is confined to rivers, lakes, and canals."
+      "front": "Czym jest pojemność rejestrowa brutto (GT / BRT) statku?",
+      "back": "Parametr pojemnościowy określający całkowitą objętość wszystkich zamkniętych przestrzeni statku."
     },
     {
-      "front": "What primary type of cargo is transported by container ships?",
-      "back": "Intermodal freight packaged inside standardized ISO containers."
+      "front": "Co określa pojemność rejestrowa netto (NT / NRT) statku?",
+      "back": "Objętość zamkniętych przestrzeni statku przeznaczonych wyłącznie do przewozu ładunków i pasażerów (przestrzeni zarobkowych)."
     },
     {
-      "front": "What design characteristic distinguishes bulk carriers (masowce) from general cargo ships?",
-      "back": "Bulk carriers feature large, open, single-deck cargo holds designed specifically for unpackaged dry commodities (coal, grain, ore, cement)."
+      "front": "Czym jest nośność całkowita statku (DWT)?",
+      "back": "Maksymalna masa, jaką statek może przyjąć na pokład (ładunek, paliwo, załoga, zapasy), aby zanurzyć się do letniej linii ładunkowej."
     },
     {
-      "front": "What specialized tank system is required on LNG carriers for transporting liquefied natural gas?",
-      "back": "Insulated cryogenic tanks capable of maintaining gas in liquid form at approximately $-162^\\circ\\text{C}$."
+      "front": "Jaka jest różnica między wypornością lekką a wypornością ciężką statku?",
+      "back": "Wyporność lekka to masa pustego statku bez ładunku i zapasów, a wyporność ciężka to masa statku całkowicie załadowanego do dopuszczalnej linii zanurzenia."
     },
     {
-      "front": "How do LPG carriers store and transport liquefied petroleum gases (propane and butane)?",
-      "back": "Using pressurized, fully refrigerated, or semi-pressurized insulated tanks."
+      "front": "Jakie cechy konstrukcyjne wyróżniają statki morsko-rzeczne (rzeczno-morskie)?",
+      "back": "Płaskie dno i małe zanurzenie umożliwiające żeglugę śródlądową przy jednoczesnym wzmocnieniu kadłuba pozwalającym na bezpieczne pływanie po morzu przy fali do 6-7° B."
     },
     {
-      "front": "What primary operational feature defines a Ro-Ro (Roll-on/Roll-off) vessel?",
-      "back": "Internal and external ramps that allow wheeled cargo (cars, trucks, trailers) to drive directly on and off the ship."
+      "front": "Na jakie trzy zasadnicze kategorie dzieli się tabor szynowy w ruchu kolejowym?",
+      "back": "Tabor kolejowy zwykły, tabor kolejowy specjalny oraz pojazdy pomocnicze."
     },
     {
-      "front": "What type of cargo is primarily carried by chemical tankers?",
-      "back": "Hazardous liquid chemicals, strong acids, industrial solvents, and edible vegetable oils in coated or stainless steel tanks."
+      "front": "Jaka jest podstawowa różnica między pojazdem trakcyjnym a pojazdem doczepnym?",
+      "back": "Pojazd trakcyjny posiada własny układ napędowy, podczas gdy pojazd doczepny nie dysponuje napędem."
     },
     {
-      "front": "What is the function of an offshore support vessel (OSV)?",
-      "back": "Supplying equipment, materials, personnel, and operational support to offshore oil platforms and wind farms."
+      "front": "Czym charakteryzuje się pojazd trakcyjny o autonomicznym systemie zasilania?",
+      "back": "Dysponuje własnym, lokalnym źródłem energii zamontowanym na pojazdzie (np. silnik spalinowy, ogniwo wodorowe, akumulatory)."
     },
     {
-      "front": "Which three categories comprise the standard classification of inland waterway vessels?",
-      "back": "1. Cargo vessels (flota towarowa)\n2. Auxiliary fleet (flota pomocnicza)\n3. Technical vessels (jednostki techniczne)"
+      "front": "Co oznacza, że lokomotywa jest wielosystemowa?",
+      "back": "Może korzystać z różnych źródeł zasilania (np. dwóch rodzajów napięcia w sieci trakcyjnej lub silnika spalinowego oraz zasilania elektrycznego)."
     },
     {
-      "front": "What defines a motor barge (barka motorowa) in inland shipping?",
-      "back": "A self-propelled cargo vessel specifically designed to carry freight along inland waterways."
+      "front": "Jakie są cztery podstawowe rodzaje lokomotyw ze względu na przeznaczenie?",
+      "back": "Lokomotywy pasażerskie, towarowe, manewrowe oraz uniwersalne."
     },
     {
-      "front": "What is a pontoon in the context of inland cargo transport?",
-      "back": "A flat-bottomed, non-self-propelled floating vessel used for carrying heavy, oversized, or bulk cargo on its open deck."
+      "front": "Czym charakteryzują się wagony towarowe kryte typu normalnego?",
+      "back": "Mają nadwozie w postaci zamkniętego pudła i przeznaczone są do przewozu ładunków wrażliwych na czynniki atmosferyczne."
     },
     {
-      "front": "What is the primary operational role of a hopper barge or scow (szalanda)?",
-      "back": "Transporting dredged spoil, gravel, sand, or rocks, often featuring split or bottom-opening doors for dumping."
+      "front": "Do czego przeznaczone są wagony węglarki typu normalnego?",
+      "back": "Do przewozu materiałów sypkich (węgiel, ruda, żwir) oraz maszyn i towarów jednostkowych nie wymagających ochrony przed opadami."
     },
     {
-      "front": "Why are floating cranes classified as technical/auxiliary vessels rather than cargo transport units?",
-      "back": "Because their primary purpose is heavy lifting, transshipment, and port construction rather than carrying freight between locations."
+      "front": "Czym różnią się wagony platformy typu specjalnego od platform normalnych?",
+      "back": "Platformy specjalne są dedykowane do przewozu konkretnych ładunków, takich jak kontenery, pojazdy lub długie szyny kolejowe."
     },
     {
-      "front": "In classical railway engineering, into what three main categories is rolling stock divided?",
-      "back": "1. Locomotives (lokomotywy)\n2. Passenger and freight cars/wagons (wagony)\n3. Multiple units (zespoły trakcyjne)"
+      "front": "Do transportu jakich ładunków służą wagony cysterny?",
+      "back": "Do przewozu płynów i gazów, np. produktów naftowych, chemikaliów, płynnej siarki i skroplonych gazów."
     },
     {
-      "front": "What defines an Electric Multiple Unit (EMU / EZT)?",
-      "back": "A self-propelled passenger trainset consisting of multiple coupled carriages driven by integrated electric traction equipment without requiring a separate locomotive."
+      "front": "Z ilu cyfr składa się Europejski Numer Pojazdu (EVN)?",
+      "back": "12 cyfr."
     },
     {
-      "front": "What defining feature distinguishes guided rail transport vehicles from road vehicles?",
-      "back": "Rail vehicles move along a trajectory strictly constrained by steel rails or guide cables."
+      "front": "Z ilu liter składa się identyfikator dysponenta pojazdu kolejowego (VKM)?",
+      "back": "Od 2 do 5 liter (bez użycia cyfr ani znaków interpunkcyjnych)."
     },
     {
-      "front": "Where does single-point contact occur between a wheel and a rail on straight, level track?",
-      "back": "At nominal contact point $A$ on the running tread surface of the wheel and top of the rail head."
+      "front": "Co określają dwie pierwsze cyfry w numerze EVN wagonu kolejowego?",
+      "back": "Zdolność pojazdu do interoperacyjności oraz rodzaj taboru."
     },
     {
-      "front": "Refer to the wheel-rail interface diagram below:\n[image: null]\nWhat is the nominal clearance between an unworn wheel flange and rail head measured 10 mm below the running circle?",
+      "front": "Co wskazują cyfry 3 i 4 w numerze EVN pojazdu kolejowego?",
+      "back": "Kod państwa rejestracji pojazdu."
+    },
+    {
+      "front": "Jakie funkcje pełnią cyfry od 9 do 11 w numerze EVN?",
+      "back": "Stanowią numer seryjny pojazdu w danej grupie (od 001 do 999)."
+    },
+    {
+      "front": "Jaka jest rola 12. cyfry w europejskim numerze pojazdu (EVN)?",
+      "back": "Jest to cyfra kontrolna wyliczana według odpowiedniego algorytmu."
+    },
+    {
+      "front": "Jaka jest minimalna wysokość znaków tworzących identyfikator pojazdu kolejowego?",
+      "back": "80 mm."
+    },
+    {
+      "front": "Na jakiej maksymalnej wysokości nad główką szyny może znajdować się górna krawędź znaków identyfikatora pojazdu kolejowego?",
+      "back": "2000 mm."
+    },
+    {
+      "front": "Której normy UIC dotyczą napisy i oznakowania na pojazdach pasażerskich w ruchu międzynarodowym?",
+      "back": "UIC 580."
+    },
+    {
+      "front": "Ile wynosi nominalny prześwit toru na kolei normalnotorowej?",
+      "back": "1435 mm."
+    },
+    {
+      "front": "Gdzie znajduje się punkt styku nowego koła z szyną na torze prostym i poziomym?",
+      "back": "Na powierzchni tocznej (tzw. styk jednopunktowy w punkcie A)."
+    },
+    {
+      "front": "Ile wynosi luz między obrzeżem koła a główką szyny w niezużytym zestawie kołowym mierzony 10 mm poniżej okręgu tocznego?",
       "back": "5 mm."
     },
     {
-      "front": "Why is track gauge widening ($e$) applied on sharp railway curves with radius $R < 300\\text{ m}$?",
-      "back": "To facilitate smooth wheelset passage through tight curves and prevent mechanical binding of the wheel flanges."
+      "front": "Dlaczego w łukach torowych o małych promieniach ($R < 300\\text{ m}$) stosuje się poszerzenie prześwitu toru?",
+      "back": "Aby ułatwić wpisywanie się zestawów kołowych w łuk i zmniejszyć opory oraz zużycie obrzeży kół i szyn."
     },
     {
-      "front": "How is vertical load transferred from a freight car body to a standard two-axle bogie frame?",
-      "back": "Via a flat or spherical center pivot (czop skrętowy) resting in the bogie center plate socket."
+      "front": "Jak nazywa się statyczny warunek określający graniczy stosunek siły kierującej $P$ do nacisku $Q$ koła na szynę zapobiegający wykolejeniu?",
+      "back": "Warunek Nadala."
     },
     {
-      "front": "What is the structural role of side bearers / side sliders (ślizgi / odbijaki boczne) on bogies?",
-      "back": "They limit excessive lateral roll and heel motions of the vehicle body during negotiation of curves and track irregularities."
+      "front": "Ile wynosi przyjmowana w badaniach eksploatacyjnych dopuszczalna niebezpieczna wartość stosunku $(P/Q)_{\\text{nieb}}$ dla kół o kącie pochylenia obrzeża $\\gamma = 70^\\circ$?",
+      "back": "1,2 (w tramwajach przyjmuje się wartość rzędu 1,5)."
     },
     {
-      "front": "Which primary friction braking mechanism is mandatory on all freight rail wagons?",
-      "back": "Automatic continuous pneumatic air brakes operating block (shoe) or disc friction units."
+      "front": "Jaką funkcję pełni I stopień usprężynowania w wózku pojazdu szynowego?",
+      "back": "Sprężyście zawiesza ramę wózka na kadłubach łożysk osiowych, co zmniejsza zużycie ścierne i poprawia komfort jazdy."
     },
     {
-      "front": "How does electrodynamic (receptive/rheostatic) braking function in electric locomotives and EMUs?",
-      "back": "Traction motors are switched to operate as electrical generators, converting kinetic energy into electrical power."
+      "front": "Jak rozwiązane jest usprężynowienie w standardowych wagonowych wózkach towarowych typu Y25?",
+      "back": "Wykorzystuje zestaw dwóch współosiowych sprężyn śrubowych: próżny wagon opiera się tylko na sprężynie zewnętrznej, a po załadowaniu również na wewnętrznej."
     },
     {
-      "front": "Under European railway standards, what additional brake system is required for passenger cars operating at speeds exceeding $160\\text{ km/h}$?",
-      "back": "Electromagnetic track brakes (hamulec elektromagnetyczny szynowy) or eddy current brakes."
+      "front": "Jaką rolę w przenoszeniu obciążeń wózka pełni czop skrętowy?",
+      "back": "Łączy nadwozie z wózkiem, przenosząc obciążenia pionowe oraz umożliwiając obrót wózka względem nadwozia w łukach."
     },
     {
-      "front": "What is the primary braking system utilized in urban electric transit (trams and metro systems)?",
-      "back": "Electrodynamic braking as primary service brake, supplemented by mechanical disc brakes and emergency electromagnetic rail shoes."
+      "front": "Do czego służą odbijaki (lub ślizgi) boczne w wózkach wagonowych?",
+      "back": "Ograniczają poprzeczne przechyły nadwozia pojazdu szynowego."
     },
     {
-      "front": "What operational feature defines a funicular or inclined cable-railway system?",
-      "back": "Track-guided cars pulled up steep inclines by haulage cables, often operating in balanced counterweights."
+      "front": "Jaki typ łożysk tocznych stosuje się najczęściej w gniazdach osiowych pojazdów szynowych?",
+      "back": "Jednorzędowe walcowe łożyska toczne (np. w wersjach NU, NJ, NUP)."
     },
     {
-      "front": "What unique transport technology is implemented on the Elbląg Canal (Kanał Elbląski) to traverse elevation drops?",
-      "back": "Rail-mounted cradles that carry waterborne vessels overland across dry inclined planes powered by waterwheel cable systems."
+      "front": "Co oznacza pojęcie prędkości konstrukcyjnej pojazdu szynowego?",
+      "back": "Maksymalna prędkość bezpiecznego poruszania się jednostki określona przez jej producenta."
     },
     {
-      "front": "What parameter determines whether an inland waterway segment can support commercial freight operations?",
-      "back": "The waterway classification (klasa drogi wodnej), which sets minimum navigation depth, width, bridge clearance, and lock dimensions."
+      "front": "Czym jest prędkość eksploatacyjna pociągu?",
+      "back": "Maksymalna dopuszczalna prędkość, z jaką dany skład porusza się w codziennym ruchu na danej trasie."
     },
     {
-      "front": "Why are seasonal low water levels in August critical for Polish river transport?",
-      "back": "Reduced river discharge lowers navigational depth below required vessel draught plus Under Keel Clearance, halting commercial barge traffic."
+      "front": "Na czym polega hamowanie elektrodynamiczne (ED) w elektrycznych pojazdach szynowych?",
+      "back": "Przełącza się silniki trakcyjne na pracę prądnicową, zamieniając energię kinetyczną pojazdu na energię elektryczną."
     },
     {
-      "front": "How does cargo classification differ between maritime shipping and inland water shipping?",
-      "back": "Maritime fleet uses highly specialized vessel types for distinct cargoes, whereas inland fleet uses flexible, standardized barges and pontoons."
+      "front": "Przy jakich prędkościach eksploatacyjnych wagonów pasażerskich wymagany jest dodatkowo hamulec magnetyczny szynowy?",
+      "back": "Powyżej 160 km/h."
     },
     {
-      "front": "What is the function of a cable ferry on a river crossing?",
-      "back": "Guiding a ferry shuttle across a river along a submerged or overhead cable, using river current or onboard winches for thrust."
+      "front": "Czym różni się transport bezpośredni od transportu łamanego?",
+      "back": "W bezpośrednim ładunek jedzie od nadawcy do odbiorcy jednym środkiem bez przeładunku, a w łamanym następuje przeładunek towaru pomiędzy środkami transportu."
     },
     {
-      "front": "What parameter is indicated by group 5 of a standard 12-digit UIC rail vehicle identification number?",
-      "back": "The individual serial number of the rail vehicle (ranging from 001 to 999)."
+      "front": "Co to jest transport intermodalny (kombinowany)?",
+      "back": "Przewóz ładunków w tej samej jednostce ładunkowej (np. kontenerze) z wykorzystaniem różnych gałęzi transportu bez przeładunku samego towaru."
     },
     {
-      "front": "What is the function of group 6 (the final digit) in a UIC rail vehicle marking?",
-      "back": "A self-checking self-validation control digit calculated using the Luhn algorithm."
-    },
-    {
-      "front": "Why are metro vehicles exempted from standard railway numbering regulations under national rail laws?",
-      "back": "Metro systems operate on isolated, self-contained municipal networks without interoperability with main-line heavy rail networks."
-    },
-    {
-      "front": "What design feature optimizes urban passenger rail vehicles (such as suburban trains and metros) for fast station dwell times?",
-      "back": "Multiple wide double doors evenly distributed along both sides of the vehicle body and wide level-boarding vestibules."
-    },
-    {
-      "front": "What primary advantage does maritime containerized shipping offer over un-containerized breakbulk shipping?",
-      "back": "Rapid automated transshipment between modes, high cargo protection, standardized cellular stowage, and lower handling costs."
-    },
-    {
-      "front": "What distinguishes a general cargo ship (drobnicowiec) from a container ship?",
-      "back": "General cargo ships carry heterogeneous packaged goods (crates, pallets, machinery) using onboard deck cranes and multi-deck holds."
-    },
-    {
-      "front": "What is the primary role of a research vessel (statek badawczy)?",
-      "back": "Conducting oceanographic, hydrographic, and biological studies using specialized onboard laboratories and measuring sensors."
-    },
-    {
-      "front": "What is the key functional role of naval vessels (okręty wojenne)?",
-      "back": "Maritime defense, national sovereignty enforcement, territorial water patrol, and combat operation readiness."
-    },
-    {
-      "front": "How is a pushed barge convoy (zestaw pchany) operated on inland waterways?",
-      "back": "A dedicated towboat/pusher (pchacz) rigidly coupled behind one or more unpowered cargo barges pushes the assembly forward."
-    },
-    {
-      "front": "The vertical distance from the waterline to the main deck edge is called _____.",
-      "back": "Freeboard ($F$)"
-    },
-    {
-      "front": "The distance measured between the forward perpendicular and aft perpendicular is denoted by the abbreviation _____.",
-      "back": "LBP (or $L_{pp}$)"
-    },
-    {
-      "front": "In heavy rail freight cars, vertical load is transferred from the body to the bogie frame via the _____.",
-      "back": "Center pivot (czop skrętowy)"
-    },
-    {
-      "front": "A non-powered flat-bottomed vessel used in inland transport for heavy or oversized deck loads is called a _____.",
-      "back": "Pontoon (ponton)"
-    },
-    {
-      "front": "Cryogenic cargo tanks insulated to $-162^\\circ\\text{C}$ are characteristic of _____ carriers.",
-      "back": "LNG (Liquefied Natural Gas)"
+      "front": "Czym charakteryzuje się przewóz w transporcie regularnym?",
+      "back": "Odbywa się według wcześniej ustalonego rozkładu jazdy lub planu na stałych trasach."
     }
   ]
 }
