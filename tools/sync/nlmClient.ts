@@ -1,0 +1,61 @@
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+export interface SubjectSourceConfig {
+  slug: string;
+  title: string;
+  driveFolderId: string | null;
+  notebookId: string;
+}
+
+export interface LocalSourcesConfig {
+  semester: string;
+  subjects: SubjectSourceConfig[];
+}
+
+export interface StudioArtifact {
+  id: string;
+  title?: string | null;
+  type: string;
+  status: string;
+}
+
+export function loadSourcesConfig(): LocalSourcesConfig {
+  const cfgPath =
+    process.env.TRANSPORT_PG_SOURCES ??
+    path.join(os.homedir(), ".config", "transport-pg", "sources.json");
+  if (!fs.existsSync(cfgPath)) {
+    throw new Error(`Missing local sources config: ${cfgPath}`);
+  }
+  return JSON.parse(fs.readFileSync(cfgPath, "utf8")) as LocalSourcesConfig;
+}
+
+function nlmBin(): string {
+  return process.env.NLM_BIN ?? path.join(os.homedir(), ".local", "bin", "nlm");
+}
+
+export function listStudioArtifacts(notebookId: string): StudioArtifact[] {
+  const res = spawnSync(nlmBin(), ["studio", "status", notebookId, "--json"], {
+    encoding: "utf8",
+    timeout: 60_000,
+    maxBuffer: 4 * 1024 * 1024,
+  });
+  if (res.status !== 0) {
+    throw new Error(res.stderr.trim() || `nlm studio status failed (${res.status})`);
+  }
+  return JSON.parse(res.stdout) as StudioArtifact[];
+}
+
+export function downloadStudioFile(notebookId: string, artifactId: string, outPath: string): void {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const res = spawnSync(
+    nlmBin(),
+    ["download", "file", notebookId, "--id", artifactId, "--output", outPath],
+    { encoding: "utf8", timeout: 120_000 },
+  );
+  if (res.status !== 0) {
+    throw new Error(res.stderr.trim() || `nlm download file failed (${res.status})`);
+  }
+}
