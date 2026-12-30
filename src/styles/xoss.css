@@ -25,9 +25,10 @@ body {
 a { color: inherit; }
 
 .container {
-  max-width: 1360px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 .hub-grid {
@@ -218,6 +219,7 @@ details.fold summary { cursor: pointer; font-weight: 650; }
 }
 
 @media (max-width: 600px) {
+  .container { padding: 0 12px; }
   .btn, button.btn { min-height: 44px; }
   .row-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
   .search-box { max-width: none; width: 100%; }

@@ -7,47 +7,48 @@ interface Props {
 }
 
 const { deck } = Astro.props;
+const uid = `fc-${Math.random().toString(36).slice(2, 9)}`;
 const rendered = deck.cards.map((c) => ({
   frontHtml: renderRichText(c.front),
   backHtml: renderRichText(c.back),
 }));
 ---
-<div class="card" id="flashcard-deck" data-cards={JSON.stringify(rendered)}>
+<div class="card" id={uid} data-cards={JSON.stringify(rendered)}>
   <div class="section-head">
     <h3 style="margin:0;">{deck.title}</h3>
-    <span class="badge mono" id="fc-counter">1 / {rendered.length}</span>
+    <span class="badge mono" data-fc-counter>1 / {rendered.length}</span>
   </div>
 
   <button
-    id="fc-card"
+    data-fc-card
     type="button"
     style="width:100%;min-height:130px;padding:18px;border:1px solid var(--line-strong);background:var(--soft);color:var(--fg);font:inherit;text-align:left;cursor:pointer;"
   ></button>
 
-  <div id="fc-done" hidden style="padding:18px;border:1px solid var(--ok);background:var(--soft);text-align:center;">
+  <div data-fc-done hidden style="padding:18px;border:1px solid var(--ok);background:var(--soft);text-align:center;">
     <p style="margin:0 0 10px;"><strong>Wszystkie fiszki opanowane!</strong></p>
-    <button class="btn primary small" id="fc-reset" type="button">Resetuj talię</button>
+    <button class="btn primary small" data-fc-reset type="button">Resetuj talię</button>
   </div>
 
-  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;" id="fc-controls">
-    <button class="btn small" id="fc-prev" type="button">← Poprzednia</button>
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;" data-fc-controls>
+    <button class="btn small" data-fc-prev type="button">← Poprzednia</button>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button class="btn small" id="fc-shuffle" type="button">Tasuj</button>
-      <button class="btn small" id="fc-flip" type="button">Odwróć</button>
-      <button class="btn small" id="fc-know" type="button">✓ Umiem (ukryj)</button>
+      <button class="btn small" data-fc-shuffle type="button">Tasuj</button>
+      <button class="btn small" data-fc-flip type="button">Odwróć</button>
+      <button class="btn small" data-fc-know type="button">✓ Umiem (ukryj)</button>
     </div>
-    <button class="btn small primary" id="fc-next" type="button">Następna →</button>
+    <button class="btn small primary" data-fc-next type="button">Następna →</button>
   </div>
   <p class="row-meta mono" style="margin:8px 0 0;">Spacja: obróć · ←/→: nawigacja · K: umiem</p>
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ uid }}>
   (() => {
-    const root = document.getElementById("flashcard-deck");
-    const cardBtn = document.getElementById("fc-card");
-    const doneBox = document.getElementById("fc-done");
-    const controls = document.getElementById("fc-controls");
-    const counter = document.getElementById("fc-counter");
+    const root = document.getElementById(uid);
+    const cardBtn = root?.querySelector("[data-fc-card]");
+    const doneBox = root?.querySelector("[data-fc-done]");
+    const controls = root?.querySelector("[data-fc-controls]");
+    const counter = root?.querySelector("[data-fc-counter]");
     if (!root || !cardBtn || !counter || !doneBox || !controls) return;
     const allCards = JSON.parse(root.dataset.cards || "[]");
     let deck = [...allCards];
@@ -90,12 +91,12 @@ const rendered = deck.cards.map((c) => ({
     const reset = () => { deck = [...allCards]; idx = 0; showBack = false; render(); };
 
     cardBtn.addEventListener("click", flip);
-    document.getElementById("fc-flip")?.addEventListener("click", flip);
-    document.getElementById("fc-next")?.addEventListener("click", next);
-    document.getElementById("fc-prev")?.addEventListener("click", prev);
-    document.getElementById("fc-know")?.addEventListener("click", markKnown);
-    document.getElementById("fc-shuffle")?.addEventListener("click", shuffle);
-    document.getElementById("fc-reset")?.addEventListener("click", reset);
+    root.querySelector("[data-fc-flip]")?.addEventListener("click", flip);
+    root.querySelector("[data-fc-next]")?.addEventListener("click", next);
+    root.querySelector("[data-fc-prev]")?.addEventListener("click", prev);
+    root.querySelector("[data-fc-know]")?.addEventListener("click", markKnown);
+    root.querySelector("[data-fc-shuffle]")?.addEventListener("click", shuffle);
+    root.querySelector("[data-fc-reset]")?.addEventListener("click", reset);
 
     document.addEventListener("keydown", (e) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) return;

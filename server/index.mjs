@@ -150,7 +150,7 @@ const server = http.createServer((req, res) => {
     url.pathname.startsWith("/_astro/") ||
     url.pathname.startsWith("/katex/fonts/") ||
     url.pathname.startsWith("/pagefind/");
-  const cacheControl = immutable ? "public, max-age=31536000, immutable" : "public, max-age=300";
+  const cacheControl = immutable ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate";
 
   res.writeHead(200, {
     "Content-Type": mime,
