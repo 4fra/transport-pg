@@ -1,0 +1,15 @@
+{
+  "name": "transport-pg",
+  "healthchecks": {
+    "web": [
+      {
+        "type": "startup",
+        "name": "healthcheck",
+        "path": "/health",
+        "uptime": 5,
+        "attempts": 5,
+        "wait": 2
+      }
+    ]
+  }
+}

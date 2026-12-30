@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.git
+staging
+openspec
+.openspec*
+.agent
+.agents
+coverage
+*.log

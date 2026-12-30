@@ -1,0 +1,98 @@
+name: Deploy (Dokku)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-transport-pg-dokku
+  cancel-in-progress: false
+
+jobs:
+  verify-and-deploy:
+    name: Verify, build GHCR image & deploy to Dokku
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install Python SymPy for math verification
+        run: pip3 install --break-system-packages sympy
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify repo cleanliness, lockfile, Zero-Sus, tests & build
+        env:
+          SANITIZER_DENYLIST: ${{ secrets.SANITIZER_DENYLIST }}
+        run: |
+          pnpm verify:all
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+      - name: Compute image tags
+        id: meta
+        run: |
+          REPO_LOWER="$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
+          IMAGE_NAME="ghcr.io/${REPO_LOWER}"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          APP_VERSION="$(node -p "require('./package.json').version")-${SHORT_SHA}"
+          PRIMARY_IMAGE="${IMAGE_NAME}:${APP_VERSION}"
+          echo "app_version=${APP_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "primary_image=${PRIMARY_IMAGE}" >> "${GITHUB_OUTPUT}"
+          echo "latest_image=${IMAGE_NAME}:latest" >> "${GITHUB_OUTPUT}"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            APP_VERSION=${{ steps.meta.outputs.app_version }}
+          tags: |
+            ${{ steps.meta.outputs.primary_image }}
+            ${{ steps.meta.outputs.latest_image }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Deploy to Dokku via git:from-image
+        env:
+          DOKKU_SSH_HOST: ${{ secrets.DOKKU_SSH_HOST }}
+          DOKKU_SSH_PRIVATE_KEY: ${{ secrets.DOKKU_SSH_PRIVATE_KEY }}
+          DOKKU_SSH_HOST_KEY: ${{ secrets.DOKKU_SSH_HOST_KEY }}
+          DOKKU_APP_NAME: ${{ secrets.DOKKU_APP_NAME }}
+          PRIMARY_IMAGE: ${{ steps.meta.outputs.primary_image }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${DOKKU_SSH_PRIVATE_KEY}" > ~/.ssh/id_dokku
+          chmod 600 ~/.ssh/id_dokku
+          if [ -n "${DOKKU_SSH_HOST_KEY}" ]; then
+            printf '%s\n' "${DOKKU_SSH_HOST_KEY}" >> ~/.ssh/known_hosts
+          else
+            ssh-keyscan -H "${DOKKU_SSH_HOST}" >> ~/.ssh/known_hosts
+          fi
+          ssh -i ~/.ssh/id_dokku "dokku@${DOKKU_SSH_HOST}" git:from-image "${DOKKU_APP_NAME}" "${PRIMARY_IMAGE}"
