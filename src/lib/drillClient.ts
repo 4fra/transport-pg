@@ -8,6 +8,7 @@ import {
   type MasteryMap,
 } from "./drillEngine.js";
 import { loadCachedJson } from "./_jsonLoader.js";
+import { trackEvent } from "./analytics.js";
 
 interface QuestionRef { qid: string; moduleSlug: string; }
 
@@ -170,6 +171,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
     if (sum) sum.hidden = true;
     if (sess) sess.hidden = false;
     if (modeEl) modeEl.textContent = mode === "exam" ? "PRÓBNE ZALICZENIE" : "TRENING";
+    trackEvent("drill_start", { subject: subjectSlug, mode });
     renderQ();
   }
 
@@ -179,6 +181,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
     const after = refreshStats();
     const acc = Math.round((correctFirst / Math.max(1, initialTotal)) * 100);
     const grade = computePgGrade(correctFirst, initialTotal);
+    trackEvent("drill_finish", { subject: subjectSlug, mode, acc });
     audio.play(523, 0.14);
     window.setTimeout(() => audio.play(659, 0.14), 100);
     window.setTimeout(() => audio.play(784, 0.24), 200);

@@ -31,6 +31,12 @@ const uid = `aud-${src.replace(/[^a-z0-9]+/gi, "-")}`;
     const audio = root?.querySelector("[data-audio-el]");
     if (!root || !audio) return;
     const btns = Array.from(root.querySelectorAll("[data-rate]"));
+    let tracked = false;
+    audio.addEventListener("play", () => {
+      if (tracked) return;
+      tracked = true;
+      window.umami?.track?.("podcast_play", { src: audio.getAttribute("src") || "" });
+    });
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
         audio.playbackRate = Number(btn.dataset.rate || 1);

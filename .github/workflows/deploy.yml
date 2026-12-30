@@ -72,6 +72,8 @@ jobs:
           push: true
           build-args: |
             APP_VERSION=${{ steps.meta.outputs.app_version }}
+            PUBLIC_UMAMI_URL=${{ vars.PUBLIC_UMAMI_URL }}
+            PUBLIC_UMAMI_WEBSITE_ID=${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
           tags: |
             ${{ steps.meta.outputs.primary_image }}
             ${{ steps.meta.outputs.latest_image }}

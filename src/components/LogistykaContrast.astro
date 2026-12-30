@@ -82,6 +82,7 @@ const uid = "pulapki-duel";
       scoreEl.textContent = `${hits} / ${done}`;
       if (idx >= pool.length) {
         meta.textContent = "Runda ukończona";
+        window.umami?.track?.("duel_finish", { hits, total: pool.length });
         const retry = missed.length
           ? `<button class="btn primary" id="${uid}-retry" type="button">Powtórz błędne (${missed.length})</button>`
           : "";

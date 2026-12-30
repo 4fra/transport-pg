@@ -1,4 +1,5 @@
 import { recordArenaAttempt, type ArenaOutcome } from "./arenaEngine.js";
+import { trackEvent } from "./analytics.js";
 import {
   DIFF_CLASS,
   DIFF_LABEL,
@@ -118,6 +119,7 @@ export function renderArenaProblem(opts: {
     btn.addEventListener("click", () => {
       const outcome = btn.dataset.rate as ArenaOutcome;
       saveArenaState(storageKey, recordArenaAttempt(readArenaState(storageKey), p.pid, outcome, today));
+      trackEvent("arena_solve", { subject: storageKey.replace("tpg:arena:", ""), difficulty: p.difficulty, outcome });
       playTone(outcome === "solo" ? 640 : outcome === "hint" ? 480 : 190, 0.12, outcome === "fail" ? "sawtooth" : "sine", 0.06);
       onNext();
     });

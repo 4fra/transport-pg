@@ -16,6 +16,9 @@ const {
 const siteOrigin = (Astro.site ?? "https://transport.404fra.pl").toString().replace(/\/$/, "");
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://transport.404fra.pl").href;
 const ogImageUrl = `${siteOrigin}/og-default.png`;
+const umamiUrl = (import.meta.env.PUBLIC_UMAMI_URL ?? "").trim().replace(/\/$/, "");
+const umamiWebsiteId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? "").trim();
+const umamiEnabled = Boolean(umamiUrl && umamiWebsiteId);
 const issueUrl = `https://github.com/4fra/transport-pg/issues/new?title=${encodeURIComponent(`[Błąd] ${Astro.url.pathname}`)}&body=${encodeURIComponent(`Strona: ${canonicalUrl}\nOpis błędu:\n`)}`;
 const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   timeZone: "Europe/Warsaw",
@@ -49,6 +52,9 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={ogImageUrl} />
   <link rel="stylesheet" href="/katex/katex.min.css" />
+  {umamiEnabled && (
+    <script defer src={`${umamiUrl}/script.js`} data-website-id={umamiWebsiteId}></script>
+  )}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Przejdź do treści</a>
@@ -91,7 +97,7 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
         </nav>
       </div>
       <p style="margin:8px 0 0;font-size:0.74rem;opacity:0.78;">
-        Materiały pomocnicze generowane z udziałem AI w formie wtórnych opracowań edukacyjnych. Zadania obliczeniowe weryfikowane w SymPy. Nie zastępuje oficjalnych wytycznych przedmiotu.
+        Materiały pomocnicze generowane z udziałem AI w formie wtórnych opracowań edukacyjnych. Zadania obliczeniowe weryfikowane w SymPy. Nie zastępuje oficjalnych wytycznych przedmiotu.{umamiEnabled ? " Anonimowe statystyki odwiedzin bez cookies." : ""}
       </p>
     </div>
   </footer>

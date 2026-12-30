@@ -2,6 +2,7 @@ import { computeArenaStats, pickDailySet, type ArenaProblemRef } from "./arenaEn
 import { createArenaTone, DIFF_CLASS, DIFF_LABEL, readArenaState, saveArenaState, todayWarsaw, type ClientProblem } from "./_arenaHelpers.js";
 import { loadCachedJson } from "./_jsonLoader.js";
 import { renderArenaProblem } from "./_arenaSession.js";
+import { trackEvent } from "./analytics.js";
 
 type ProblemRefWithTitle = ArenaProblemRef & { moduleTitle: string };
 
@@ -172,6 +173,7 @@ export function mountProblemArena(root: HTMLElement): void {
   byId("ap-close")?.addEventListener("click", showHome);
   byId("arena-start-daily")?.addEventListener("click", () => {
     const daily = pickDailySet(problemRefs, readState(), today, { count: genCount, salt });
+    trackEvent("arena_start_daily", { subject: root.dataset.subjectKey || "", count: daily.length });
     void startByPids(daily.map((p) => p.pid), 0, null);
   });
   byId("arena-reroll")?.addEventListener("click", () => { salt += 1; renderDashboard(); });
