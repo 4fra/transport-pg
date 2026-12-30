@@ -57,7 +57,7 @@ const rendered = quiz.questions.map((q) => ({
           body.querySelectorAll("[data-opt]").forEach((b) => { b.disabled = true; });
           const fb = document.getElementById("quiz-feedback");
           if (fb) {
-            fb.innerHTML = `<div style="padding:10px;border:1px solid ${ok ? "var(--ok)" : "var(--danger)"};border-radius:8px;margin-bottom:10px;"><strong>${ok ? "Dobrze ✓" : "Nie tym razem ✗"}</strong><div style="margin-top:4px;">${q.explanationHtml}</div></div><button class="btn primary" id="q-next" type="button">${idx + 1 < questions.length ? "Następne pytanie →" : "Zobacz wynik →"}</button>`;
+            fb.innerHTML = `<div style="padding:10px;border:1px solid ${ok ? "var(--ok)" : "var(--danger)"};margin-bottom:10px;"><strong>${ok ? "Dobrze ✓" : "Nie tym razem ✗"}</strong><div style="margin-top:4px;">${q.explanationHtml}</div></div><button class="btn primary" id="q-next" type="button">${idx + 1 < questions.length ? "Następne pytanie →" : "Zobacz wynik →"}</button>`;
             document.getElementById("q-next")?.addEventListener("click", () => { idx += 1; render(); });
           }
           scoreEl.textContent = `${score} / ${questions.length}`;

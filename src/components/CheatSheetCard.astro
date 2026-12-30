@@ -13,7 +13,7 @@ const { coreFormulas, algorithmSteps, pitfalls } = Astro.props;
   <h3 style="margin-top:0;">Wzory-matki</h3>
   <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
     {coreFormulas.map((f) => (
-      <div style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);" set:html={renderRichText(f)} />
+      <div style="padding:8px 12px;border:1px solid var(--line);background:var(--soft);" set:html={renderRichText(f)} />
     ))}
   </div>
 
