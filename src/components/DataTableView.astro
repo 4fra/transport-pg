@@ -1,50 +1,70 @@
 ---
-import { renderTableCell } from "../lib/katex.js";
+import { renderRichText } from "../lib/katex.js";
 
 interface Props {
   rows: string[][];
   title?: string;
 }
 
-const { rows, title = "Tabela porównawcza / wzory" } = Astro.props;
+const { rows, title = "Ściąga wzorów" } = Astro.props;
 const [header = [], ...body] = rows;
-const FORMULA_COL_RE = /wz[óo]r|r[óo]wnani|zale[żz]no[śs][ćc]/i;
-const formulaFlags = header.map((h) => FORMULA_COL_RE.test(h));
+const isCompact4 = header.length === 4;
+const displayHeaders = isCompact4 ? header.slice(1) : header;
+const categories = isCompact4
+  ? [...new Set(body.map((r) => (r[0] ?? "").trim()).filter(Boolean))]
+  : [];
 const uid = `dt-${Math.random().toString(36).slice(2, 9)}`;
 ---
-{rows.length > 0 && (
+{rows.length > 1 && (
   <details class="fold" id={uid}>
     <summary>{title} ({body.length})</summary>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 8px;">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 8px;min-width:0;">
       <input
         type="search"
         data-dt-search
-        placeholder="Filtruj wiersze (np. Steiner, Taylor, EOQ)..."
-        aria-label="Filtruj wiersze tabeli"
-        style="flex:1;min-width:200px;padding:6px 8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--fg);font:inherit;font-size:0.86rem;"
+        placeholder="Filtruj pojęcie, wzór lub dział..."
+        aria-label="Filtruj wiersze ściągi"
+        style="flex:1 1 200px;min-width:0;max-width:100%;padding:6px 8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--fg);font:inherit;font-size:0.86rem;"
       />
-      <span class="row-meta mono" data-dt-count>Widoczne: {body.length} / {body.length}</span>
+      <span class="row-meta mono" data-dt-count style="flex-shrink:0;white-space:nowrap;">Widoczne: {body.length} / {body.length}</span>
     </div>
-    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-      <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+    {categories.length > 1 && (
+      <div data-dt-chips style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;">
+        <button class="btn small active" type="button" data-dt-cat="">Wszystkie ({body.length})</button>
+        {categories.map((cat) => {
+          const count = body.filter((r) => (r[0] ?? "").trim() === cat).length;
+          return <button class="btn small" type="button" data-dt-cat={cat}>{cat} ({count})</button>;
+        })}
+      </div>
+    )}
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;">
+      <table class="compact-sheet" style="width:100%;border-collapse:collapse;font-size:0.86rem;">
         <thead>
           <tr>
-            {header.map((cell) => (
-              <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);">{cell}</th>
+            {displayHeaders.map((cell) => (
+              <th style="text-align:left;padding:6px 8px;border:1px solid var(--line-strong);background:var(--soft);white-space:nowrap;">{cell}</th>
             ))}
           </tr>
         </thead>
         <tbody data-dt-body>
-          {body.map((row) => (
-            <tr data-dt-row={row.join(" ").toLowerCase()}>
-              {row.map((cell, ci) => (
-                <td
-                  style="padding:6px 8px;border:1px solid var(--line);vertical-align:top;"
-                  set:html={renderTableCell(cell, Boolean(formulaFlags[ci]))}
-                />
-              ))}
-            </tr>
-          ))}
+          {body.map((row) => {
+            const cat = isCompact4 ? (row[0] ?? "").trim() : "";
+            const cells = isCompact4 ? row.slice(1) : row;
+            return (
+              <tr data-dt-row={row.join(" ").toLowerCase()} data-dt-cat-val={cat}>
+                {cells.map((cell, ci) => (
+                  <td
+                    style={ci === 0
+                      ? "padding:6px 8px;border:1px solid var(--line);vertical-align:top;font-weight:600;min-width:140px;"
+                      : ci === 1
+                        ? "padding:6px 8px;border:1px solid var(--line);vertical-align:top;min-width:180px;"
+                        : "padding:6px 8px;border:1px solid var(--line);vertical-align:top;opacity:0.9;min-width:160px;"}
+                    set:html={renderRichText(cell.trim())}
+                  />
+                ))}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -56,17 +76,31 @@ const uid = `dt-${Math.random().toString(36).slice(2, 9)}`;
     const root = document.getElementById(uid);
     const input = root?.querySelector("[data-dt-search]");
     const countEl = root?.querySelector("[data-dt-count]");
+    const chips = Array.from(root?.querySelectorAll("[data-dt-cat]") || []);
     const trs = Array.from(root?.querySelectorAll("[data-dt-row]") || []);
     if (!input || !countEl || !trs.length) return;
-    input.addEventListener("input", () => {
+    let activeCat = "";
+
+    const apply = () => {
       const q = input.value.trim().toLowerCase();
       let shown = 0;
       for (const tr of trs) {
-        const hit = !q || (tr.dataset.dtRow || "").includes(q);
+        const catOk = !activeCat || tr.dataset.dtCatVal === activeCat;
+        const textOk = !q || (tr.dataset.dtRow || "").includes(q);
+        const hit = catOk && textOk;
         tr.hidden = !hit;
         if (hit) shown += 1;
       }
       countEl.textContent = `Widoczne: ${shown} / ${trs.length}`;
-    });
+    };
+
+    input.addEventListener("input", apply);
+    for (const chip of chips) {
+      chip.addEventListener("click", () => {
+        activeCat = chip.dataset.dtCat || "";
+        chips.forEach((c) => c.classList.toggle("active", c === chip));
+        apply();
+      });
+    }
   })();
 </script>
