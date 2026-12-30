@@ -32,9 +32,10 @@ interface Props {
   daysUntilExam: number | null;
   questions: RawDrillQuestion[];
   modules: ModuleRow[];
+  embedded?: boolean;
 }
 
-const { subjectKey, subjectTitle, deadlineLabel, deadlineBadge, daysUntilExam, questions, modules } = Astro.props;
+const { subjectKey, subjectTitle, deadlineLabel, deadlineBadge, daysUntilExam, questions, modules, embedded = false } = Astro.props;
 const rendered = questions.map((q) => ({
   qid: q.qid,
   moduleSlug: q.moduleSlug,
@@ -50,7 +51,11 @@ const firstMod = modules[0];
 <section class="card" id="drill-root" data-subject-key={subjectKey} data-exam-days={daysUntilExam ?? ""} data-questions={JSON.stringify(rendered)}>
   <div class="section-head" style="gap:10px;align-items:flex-start;">
     <div>
-      <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h1>
+      {embedded ? (
+        <h2 style="font-size:1.15rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h2>
+      ) : (
+        <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h1>
+      )}
       {deadlineLabel && (
         <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           {deadlineBadge && <span class={`badge badge-${deadlineBadge.toLowerCase()}`}>{deadlineBadge}</span>}

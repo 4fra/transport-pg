@@ -10,7 +10,7 @@ const { semester } = Astro.props;
 ---
 <section class="card">
   <div class="section-head">
-    <h2>Przedmioty: {semester.title}</h2>
+    <h1>Przedmioty: {semester.title}</h1>
   </div>
   <ul class="row-list">
     {semester.subjects.map((subj) => {
