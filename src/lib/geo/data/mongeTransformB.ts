@@ -1,0 +1,165 @@
+import type { GeoConstruction } from "../types.js";
+
+export const MONGE_TRANSFORM_B: GeoConstruction[] = [
+  {
+    id: "monge-plaszczyzna-rzutujaca",
+    family: "monge-transform",
+    familyLabel: "Monge: Transformacje",
+    tier: "S",
+    title: "Transformacja płaszczyzny α = pq do położenia rzutującego (x13) i naturalnego (x34)",
+    estMin: 16,
+    givenSummary: "Dwie proste równoległe p i q (p', q' oraz p'', q'') zadające płaszczyznę α.",
+    moveZero: {
+      prompt: "Jak ustawisz oś x13, aby płaszczyzna α zwinęła się w trzecim rzucie do jednej prostej?",
+      options: [
+        "Równolegle do rzutu poziomego prostej p'",
+        "Prostopadle do rzutu poziomego prostej poziomej (poziomicy) leżącej w α",
+        "Pod kątem 45 stopni do osi x12",
+      ],
+      correctIndex: 1,
+      why: "Prosta pozioma (poziomica) ma prawdziwą długość na π1. Gdy oś x13 jest do niej prostopadła, cała poziomica (i cała płaszczyzna α) zwija się w jedną linię.",
+    },
+    steps: [
+      {
+        title: "Dane startowe α = pq",
+        action: "Narysuj oś x12 oraz rzuty dwóch prostych równoległych p i q.",
+        tool: "Linia ciągła cienka",
+        primitives: [
+          { kind: "axis", x1: 40, y1: 190, x2: 370, y2: 190, label: "x12", lx: 44, ly: 182 },
+          { kind: "line", x1: 70, y1: 120, x2: 240, y2: 80, style: "bold", label: "p''", lx: 74, ly: 112 },
+          { kind: "line", x1: 90, y1: 165, x2: 260, y2: 125, style: "bold", label: "q''", lx: 94, ly: 158 },
+          { kind: "line", x1: 70, y1: 250, x2: 240, y2: 320, style: "bold", label: "p'", lx: 74, ly: 244 },
+          { kind: "line", x1: 90, y1: 295, x2: 260, y2: 365, style: "bold", label: "q'", lx: 94, ly: 356 },
+        ],
+      },
+      {
+        title: "Wyznaczenie poziomicy h w α",
+        action: "Na π2 poprowadź prostą poziomą h'' równoległą do x12, znajdź jej punkty 1'' na p'' i 2'' na q'', przenieś na π1 i połącz w h'.",
+        tool: "Ekierka, linia ciągła cienka",
+        pitfall: "Poziomica h'' jest równoległa do x12, nie h'.",
+        primitives: [
+          { kind: "line", x1: 110, y1: 110, x2: 245, y2: 110, style: "thin", label: "h''", lx: 248, ly: 114 },
+          { kind: "pt", x: 112, y: 110, label: "1''", dx: -10, dy: -10 },
+          { kind: "pt", x: 175, y: 110, label: "2''", dx: 4, dy: -10 },
+          { kind: "line", x1: 112, y1: 110, x2: 112, y2: 268, style: "thin" },
+          { kind: "line", x1: 175, y1: 110, x2: 175, y2: 330, style: "thin" },
+          { kind: "pt", x: 112, y: 268, label: "1'", dx: -16, dy: 4 },
+          { kind: "pt", x: 175, y: 330, label: "2'", dx: -4, dy: 16 },
+          { kind: "line", x1: 112, y1: 268, x2: 220, y2: 375, style: "thin", label: "h'", lx: 224, ly: 376 },
+        ],
+      },
+      {
+        title: "Oś x13 prostopadła do poziomicy h'",
+        action: "Poprowadź oś x13 ściśle prostopadle do rzutu poziomego h'.",
+        tool: "Ekierka z kątem prostym",
+        primitives: [
+          { kind: "axis", x1: 230, y1: 375, x2: 385, y2: 220, label: "x13", lx: 388, ly: 222 },
+          { kind: "rightAngle", x: 256, y: 348, angleDeg: 135 },
+        ],
+      },
+      {
+        title: "Rzut trzeci: płaszczyzna α''' jako jedna linia",
+        action: "Przenieś odnoszącą wzdłuż h' na π3 i odłóż wysokość h_1 z π2. Wszystkie punkty α ułożą się w jedną prostą α'''.",
+        tool: "Cyrkiel + linia ciągła gruba",
+        pitfall: "Jeśli 3 punkty z α nie leżą w jednej linii na π3, sprawdź prostopadłość x13 do h'.",
+        primitives: [
+          { kind: "line", x1: 175, y1: 330, x2: 410, y2: 95, style: "thin" },
+          { kind: "pt", x: 358, y: 147, label: "1'''=2'''", dx: 8, dy: 2 },
+          { kind: "line", x1: 300, y1: 215, x2: 430, y2: 75, style: "bold", label: "α'''", lx: 434, ly: 76 },
+        ],
+      },
+      {
+        title: "Oś x34 równoległa do α''' (wielkość naturalna)",
+        action: "Poprowadź oś x34 równolegle do prostej α'''. Czwarty rzut (π4) pokaże płaszczyznę α w wielkości rzeczywistej.",
+        tool: "Dwie ekierki, linia ciągła gruba",
+        primitives: [
+          { kind: "axis", x1: 390, y1: 280, x2: 530, y2: 130, label: "x34", lx: 534, ly: 132 },
+          { kind: "line", x1: 420, y1: 325, x2: 565, y2: 175, style: "bold", label: "p^IV", lx: 570, ly: 178 },
+          { kind: "line", x1: 458, y1: 360, x2: 600, y2: 212, style: "bold", label: "q^IV", lx: 602, ly: 216 },
+          { kind: "note", x: 425, y: 382, text: "π4: odległość p-q = rzeczywista" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "monge-figura-naturalna",
+    family: "monge-transform",
+    familyLabel: "Monge: Transformacje",
+    tier: "S",
+    title: "Konstrukcja trójkąta równobocznego na α i powrót na π1, π2",
+    estMin: 16,
+    givenSummary: "Płaszczyzna α = pq już po transformacji do położenia naturalnego (p^IV, q^IV) oraz wierzchołek A.",
+    moveZero: {
+      prompt: "W którym rzucie wolno Ci użyć cyrkla do narysowania prawdziwego kąta 60° trójkąta równobocznego?",
+      options: [
+        "Bezpośrednio na rzutni π1",
+        "Na trzecim rzucie π3, gdzie α jest linią",
+        "Wyłącznie na czwartym rzucie π4 (położenie naturalne)",
+      ],
+      correctIndex: 2,
+      why: "Tylko w położeniu naturalnym (rzutnia równoległa do płaszczyzny α) długości boków i kąty 60° są niezakłócone.",
+    },
+    steps: [
+      {
+        title: "Stan po transformacji (π3 i π4)",
+        action: "Masz równoległe p^IV i q^IV na π4 oraz punkt A^IV na prostej p^IV.",
+        tool: "Linia ciągła cienka",
+        primitives: [
+          { kind: "axis", x1: 230, y1: 350, x2: 230, y2: 60, label: "x34", lx: 210, ly: 54 },
+          { kind: "line", x1: 165, y1: 340, x2: 165, y2: 70, style: "bold", label: "α'''", lx: 142, ly: 66 },
+          { kind: "line", x1: 330, y1: 70, x2: 330, y2: 345, style: "bold", label: "p^IV", lx: 312, ly: 62 },
+          { kind: "line", x1: 480, y1: 70, x2: 480, y2: 345, style: "bold", label: "q^IV", lx: 462, ly: 62 },
+          { kind: "pt", x: 330, y: 205, label: "A^IV", dx: -34, dy: 4 },
+        ],
+      },
+      {
+        title: "Odmierzenie kąta 60° i boku BC na q^IV",
+        action: "Z punktu A^IV poprowadź dwa ramiona pod kątem ±30° do prostopadłej do q^IV (kąt między nimi 60°). Przecięcia z q^IV dają B^IV i C^IV.",
+        tool: "Ekierka 30°/60° + cyrkiel",
+        pitfall: "Sprawdź cyrklem, czy |A^IV B^IV| = |B^IV C^IV| = |C^IV A^IV|.",
+        primitives: [
+          { kind: "line", x1: 330, y1: 205, x2: 480, y2: 205, style: "aux" },
+          { kind: "rightAngle", x: 480, y: 205, angleDeg: 180 },
+          { kind: "line", x1: 330, y1: 205, x2: 480, y2: 118, style: "bold" },
+          { kind: "line", x1: 330, y1: 205, x2: 480, y2: 292, style: "bold" },
+          { kind: "pt", x: 480, y: 118, label: "B^IV", dx: 8, dy: 4 },
+          { kind: "pt", x: 480, y: 292, label: "C^IV", dx: 8, dy: 4 },
+          { kind: "note", x: 382, y: 196, text: "60°", muted: true },
+        ],
+      },
+      {
+        title: "Domknięcie trójkąta w wielkości rzeczywistej",
+        action: "Połącz B^IV z C^IV linią grubą, aby zamknąć trójkąt równoboczny ABC na płaszczyźnie α.",
+        tool: "Ołówek HB/B",
+        primitives: [
+          { kind: "poly", pts: [[330, 205], [480, 118], [480, 292]], style: "fill" },
+        ],
+      },
+      {
+        title: "Cofnięcie wierzchołków na π3",
+        action: "Poprowadź odnoszące prostopadłe do osi x34 z A^IV, B^IV, C^IV prosto na zwinętą linię α'''.",
+        tool: "Ekierka, linie ciągłe cienkie",
+        pitfall: "Wszystkie 3 wierzchołki muszą trafić dokładnie na prostą α'''.",
+        primitives: [
+          { kind: "line", x1: 330, y1: 205, x2: 165, y2: 205, style: "thin" },
+          { kind: "line", x1: 480, y1: 118, x2: 165, y2: 118, style: "thin" },
+          { kind: "line", x1: 480, y1: 292, x2: 165, y2: 292, style: "thin" },
+          { kind: "pt", x: 165, y: 205, label: "A'''", dx: -36, dy: 4 },
+          { kind: "pt", x: 165, y: 118, label: "B'''", dx: -36, dy: 4 },
+          { kind: "pt", x: 165, y: 292, label: "C'''", dx: -36, dy: 4 },
+        ],
+      },
+      {
+        title: "Kontrola powrotu na π1 i π2",
+        action: "Przenieś B''' i C''' odnoszącymi prostopadłymi do x13 na prostą q', a następnie pionowo na q''.",
+        tool: "Ekierka + weryfikacja równoległości",
+        pitfall: "Część B'C' w π1 musi pozostać równoległa do q' i mieć tę samą długość co B''C'' w rzucie.",
+        primitives: [
+          { kind: "line", x1: 165, y1: 118, x2: 50, y2: 118, style: "thin" },
+          { kind: "line", x1: 165, y1: 292, x2: 50, y2: 292, style: "thin" },
+          { kind: "note", x: 40, y: 378, text: "Powrót: π4 -> π3 -> π1 -> π2 (sprawdź odnoszące na q' i q'')" },
+        ],
+      },
+    ],
+  },
+];

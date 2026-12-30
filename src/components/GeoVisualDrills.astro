@@ -1,0 +1,40 @@
+---
+---
+<section class="card">
+  <div class="section-head">
+    <h2>Wizualne fiszki SVG i trener Siatki Znaków</h2>
+  </div>
+
+  <div id="geo-vfc" style="padding-bottom:14px;border-bottom:1px solid var(--line);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="badge" id="geo-vfc-cat">Standardy PG</span>
+      <span class="badge mono" id="geo-vfc-counter">1 / 12</span>
+    </div>
+    <p id="geo-vfc-prompt" style="margin:8px 0;font-weight:650;"></p>
+    <div class="geo-vfc-stage" id="geo-vfc-stage"></div>
+    <p id="geo-vfc-rule" class="formula-box" hidden style="margin:8px 0;font-size:0.9rem;" aria-live="polite"></p>
+    <div class="geo-controls">
+      <button class="btn small" type="button" id="geo-vfc-prev">← Poprzednia</button>
+      <button class="btn small primary" type="button" id="geo-vfc-flip">Pokaż poprawny rysunek</button>
+      <button class="btn small" type="button" id="geo-vfc-next">Następna →</button>
+    </div>
+  </div>
+
+  <div id="geo-sign-trainer" style="padding-top:14px;">
+    <div class="section-head">
+      <h2 style="font-size:0.9rem;">Mini-trener: Siatka Znaków (+/-)</h2>
+      <button class="btn small" type="button" id="geo-sign-next">Nowa siatka</button>
+    </div>
+    <p class="muted" style="margin:0 0 6px;">Kliknij kratki, w których linia przenikania jest <strong>ciągła gruba</strong> (widoczna).</p>
+    <div class="geo-sign-grid" id="geo-sign-grid"></div>
+    <div class="geo-controls">
+      <button class="btn small primary" type="button" id="geo-sign-check">Sprawdź siatkę</button>
+      <span id="geo-sign-fb" class="muted" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initGeoVisualDrills } from "../lib/geo/visualDrillsClient.js";
+  void initGeoVisualDrills();
+</script>

@@ -1,7 +1,8 @@
 ---
 import type { Catalog } from "../schemas/content.js";
 import { countSubjectArtifacts, loadProblemSet, loadQuiz } from "../lib/catalog.js";
-import { arenaStorageKey, isArenaSubjectSlug } from "../lib/_storageKeys.js";
+import { arenaStorageKey, GEO_DONE_KEY, isArenaSubjectSlug } from "../lib/_storageKeys.js";
+import { GEO_CONSTRUCTION_IDS } from "../lib/geo/index.js";
 
 interface Props {
   semester: Catalog["semesters"][number];
@@ -17,6 +18,7 @@ const { semester } = Astro.props;
     {semester.subjects.map((subj) => {
       const stats = countSubjectArtifacts(subj);
       const isArena = isArenaSubjectSlug(subj.slug);
+      const isGeo = subj.slug === "geometria-wykreslna";
       const qids: string[] = [];
       const pids: string[] = [];
       for (const mod of subj.modules) {
@@ -34,9 +36,10 @@ const { semester } = Astro.props;
         });
       }
       const uniquePids = [...new Set(pids)];
-      const showPct = isArena ? uniquePids.length > 0 : qids.length > 0;
+      const showPct = isGeo ? true : isArena ? uniquePids.length > 0 : qids.length > 0;
       const badges = [
         stats.modules ? `${stats.modules} dz.` : "w przygotowaniu",
+        isGeo ? `${GEO_CONSTRUCTION_IDS.length} konstr.` : "",
         stats.problems ? `${stats.problems} zad.` : "",
         qids.length ? `${qids.length} pyt.` : "",
         stats.flashcards ? `${stats.flashcards} fiszek` : "",
@@ -46,8 +49,10 @@ const { semester } = Astro.props;
         <li
           data-subject-row={`${semester.slug}/${subj.slug}`}
           data-arena-key={isArena ? arenaStorageKey(`${semester.slug}/${subj.slug}`) : ""}
+          data-geo-key={isGeo ? GEO_DONE_KEY : ""}
+          data-geo-ids={isGeo ? JSON.stringify(GEO_CONSTRUCTION_IDS) : ""}
           data-pids={isArena ? JSON.stringify(uniquePids) : ""}
-          data-qids={!isArena ? JSON.stringify(qids) : ""}
+          data-qids={!isArena && !isGeo ? JSON.stringify(qids) : ""}
         >
           <div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -75,8 +80,16 @@ const { semester } = Astro.props;
         const el = row.querySelector("[data-mastery-pct]");
         if (!el) continue;
         const arenaKey = row.dataset.arenaKey || "";
+        const geoKey = row.dataset.geoKey || "";
         let pct = 0;
-        if (arenaKey) {
+        if (geoKey) {
+          const gids = JSON.parse(row.dataset.geoIds || "[]");
+          if (!gids.length) continue;
+          const gDone = JSON.parse(localStorage.getItem(geoKey) || "{}");
+          const done = gids.filter((id) => Boolean(gDone[id])).length;
+          pct = Math.round((done / gids.length) * 100);
+          el.textContent = `${pct}% (${done}/${gids.length} konstr.)`;
+        } else if (arenaKey) {
           const pids = JSON.parse(row.dataset.pids || "[]");
           if (!pids.length) continue;
           const st = JSON.parse(localStorage.getItem(arenaKey) || "{}");

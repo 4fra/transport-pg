@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AudioPlayer from "../../../components/AudioPlayer.astro";
 import FlashcardDeck from "../../../components/FlashcardDeck.astro";
+import GeoHub from "../../../components/GeoHub.astro";
 import LogistykaContrast from "../../../components/LogistykaContrast.astro";
 import LogistykaStory from "../../../components/LogistykaStory.astro";
 import MindMapTree from "../../../components/MindMapTree.astro";
@@ -94,6 +95,7 @@ const modRows = sorted.map((mod) => {
 });
 
 const isArenaSubject = subject.slug === "matematyka" || subject.slug === "fizyka";
+const isGeoSubject = subject.slug === "geometria-wykreslna";
 const { arenaProblems, arenaModRows, problemCount } = loadArenaData(semester.slug, subject);
 
 const radar = loadRadarSeed();
@@ -152,7 +154,13 @@ const subjJsonLd = {
     </section>
   ) : (
     <>
-      {isArenaSubject ? (
+      {isGeoSubject ? (
+        <GeoHub
+          subjectTitle={subject.title}
+          deadlineLabel={deadlineLabel}
+          deadlineBadge={nextEvent?.badge}
+        />
+      ) : isArenaSubject ? (
         <ProblemArena
           subjectKey={`${semester.slug}/${subject.slug}`}
           subjectTitle={subject.title}
@@ -251,7 +259,7 @@ const subjJsonLd = {
         </section>
       )}
 
-      {isArenaSubject && drillQuestions.length > 0 && (
+      {(isArenaSubject || isGeoSubject) && drillQuestions.length > 0 && (
         <section class="card">
           <details class="fold">
             <summary>Teoria i definicje (opcjonalny quiz ABCD, {drillQuestions.length} pytań)</summary>

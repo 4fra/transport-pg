@@ -1,0 +1,145 @@
+import type { GeoConstruction } from "../types.js";
+
+export const EARTHWORKS_CONSTRUCTIONS: GeoConstruction[] = [
+  {
+    id: "cech-linia-zerowa-skarpy",
+    family: "earthworks",
+    familyLabel: "Roboty ziemne",
+    tier: "A",
+    title: "Linia zerowa oraz skarpy nasypu (μ_n) i wykopu (μ_w)",
+    estMin: 16,
+    givenSummary: "Pozioma krawędź drogi na kocie 10' oraz skośne warstwice terenu 8', 9', 10', 11', 12'.",
+    moveZero: {
+      prompt: "Który moduł odkładasz na odcinku, gdzie teren leży NIŻEJ niż droga (np. 9' < 10')?",
+      options: [
+        "Moduł wykopu μ_w",
+        "Moduł nasypu μ_n",
+        "Zawsze połowę modułu terenu",
+      ],
+      correctIndex: 1,
+      why: "Gdy teren (9') jest poniżej korony drogi (10'), musisz dosypać ziemi, więc projektujesz skarpę nasypu o module μ_n. Wykop (μ_w) stosujesz tam, gdzie teren jest wyżej (11' > 10').",
+    },
+    steps: [
+      {
+        title: "Dane startowe: droga 10' i teren",
+        action: "Zaznacz poziomą krawędź drogi na kocie 10' oraz warstwice terenu od 8' do 12'.",
+        tool: "Linia ciągła gruba (droga) i cienka (teren)",
+        primitives: [
+          { kind: "line", x1: 70, y1: 210, x2: 560, y2: 210, style: "bold", label: "Krawędź drogi (10')", lx: 76, ly: 202 },
+          { kind: "line", x1: 90, y1: 315, x2: 240, y2: 75, style: "thin", label: "8'", lx: 244, ly: 82 },
+          { kind: "line", x1: 170, y1: 335, x2: 320, y2: 95, style: "thin", label: "9'", lx: 324, ly: 102 },
+          { kind: "line", x1: 250, y1: 355, x2: 400, y2: 115, style: "thin", label: "10'", lx: 404, ly: 122 },
+          { kind: "line", x1: 330, y1: 375, x2: 480, y2: 135, style: "thin", label: "11'", lx: 484, ly: 142 },
+          { kind: "line", x1: 410, y1: 385, x2: 560, y2: 145, style: "thin", label: "12'", lx: 562, ly: 152 },
+        ],
+      },
+      {
+        title: "Punkt zerowy Z (granica nasyp / wykop)",
+        action: "Znajdź przecięcie krawędzi drogi (10') z warstwicą terenu 10'. To punkt zerowy Z (tu droga nie ma skarpy).",
+        tool: "Ołówek HB",
+        pitfall: "Po lewej od Z teren opada (< 10') => nasyp. Po prawej rośnie (> 10') => wykop.",
+        primitives: [
+          { kind: "pt", x: 340, y: 210, label: "Z", dx: -12, dy: -12 },
+          { kind: "note", x: 90, y: 365, text: "NASYP (< 10')", muted: true },
+          { kind: "note", x: 425, y: 365, text: "WYKOP (> 10')", muted: true },
+        ],
+      },
+      {
+        title: "Warstwice skarpy nasypu (9', 8' z μ_n) i wykopu (11', 12' z μ_w)",
+        action: "Na lewo od Z odkładaj równolegle moduł μ_n w dół (9', 8'). Na prawo od Z odkładaj moduł μ_w w górę (11', 12').",
+        tool: "Cyrkiel + ekierki",
+        pitfall: "Wykop jest zwykle stromszy niż nasyp (μ_w < μ_n), nie używaj tej samej odległości po obu stronach!",
+        primitives: [
+          { kind: "line", x1: 70, y1: 270, x2: 335, y2: 270, style: "aux", label: "9'_n", lx: 74, ly: 264 },
+          { kind: "line", x1: 70, y1: 330, x2: 335, y2: 330, style: "aux", label: "8'_n", lx: 74, ly: 324 },
+          { kind: "line", x1: 345, y1: 170, x2: 560, y2: 170, style: "aux", label: "11'_w", lx: 515, ly: 164 },
+          { kind: "line", x1: 345, y1: 130, x2: 560, y2: 130, style: "aux", label: "12'_w", lx: 515, ly: 124 },
+        ],
+      },
+      {
+        title: "Połączenie krawędzi skarp (warstwice jednoimienne)",
+        action: "Połącz punkt Z z przecięciami (9'_n x 9'), (8'_n x 8') dla nasypu oraz (11'_w x 11'), (12'_w x 12') dla wykopu.",
+        tool: "Ołówek HB/B",
+        primitives: [
+          { kind: "pt", x: 211, y: 270, label: "9", dx: -14, dy: -6 },
+          { kind: "pt", x: 81, y: 330, label: "8", dx: -14, dy: -6 },
+          { kind: "pt", x: 458, y: 170, label: "11", dx: 6, dy: -6 },
+          { kind: "pt", x: 568, y: 130, label: "12", dx: -20, dy: -8 },
+          { kind: "line", x1: 340, y1: 210, x2: 211, y2: 270, style: "bold" },
+          { kind: "line", x1: 211, y1: 270, x2: 81, y2: 330, style: "bold" },
+          { kind: "line", x1: 340, y1: 210, x2: 458, y2: 170, style: "bold" },
+          { kind: "line", x1: 458, y1: 170, x2: 568, y2: 130, style: "bold" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "cech-plac-naroznik",
+    family: "earthworks",
+    familyLabel: "Roboty ziemne",
+    tier: "A",
+    title: "Plac poziomy: skarpa narożnika i zaokrąglenie (stożek narożny)",
+    estMin: 15,
+    givenSummary: "Poziomy narożnik placu na kocie 12' otoczony terenem 10' z zadanym modułem nasypu μ_n.",
+    moveZero: {
+      prompt: "Jaką powierzchnią jest skarpa przy zaokrąglonym lub ostrym narożniku poziomego placu?",
+      options: [
+        "Częścią walca o osi pionowej",
+        "Fragmentem stożka o wierzchołku w narożniku (warstwice to współśrodkowe łuki)",
+        "Pojedynczą pionową ścianą",
+      ],
+      correctIndex: 1,
+      why: "Na łuku lub narożniku stałe nachylenie μ_n daje współśrodkowe okręgi warstwic (stożek), styczne do równoległych warstwic prostych boków placu.",
+    },
+    steps: [
+      {
+        title: "Narożnik placu (12')",
+        action: "Narysuj prosty narożnik poziomego placu na kocie 12' (dwie prostopadłe krawędzie).",
+        tool: "Linia ciągła gruba",
+        primitives: [
+          { kind: "poly", pts: [[140, 290], [140, 120], [380, 120]], style: "bold" },
+          { kind: "pt", x: 140, y: 120, label: "N(12')", dx: -44, dy: -8 },
+          { kind: "note", x: 205, y: 205, text: "Plac (12')" },
+        ],
+      },
+      {
+        title: "Warstwice płaskich skarp 11' i 10'",
+        action: "Od obu krawędzi odłóż równolegle na zewnątrz moduł μ_n = 48 (warstwica 11') i 2*μ_n = 96 (warstwica 10').",
+        tool: "Cyrkiel + ekierki",
+        primitives: [
+          { kind: "line", x1: 92, y1: 120, x2: 92, y2: 290, style: "thin", label: "11'", lx: 64, ly: 280 },
+          { kind: "line", x1: 44, y1: 120, x2: 44, y2: 290, style: "thin", label: "10'", lx: 14, ly: 280 },
+          { kind: "line", x1: 140, y1: 72, x2: 380, y2: 72, style: "thin", label: "11'", lx: 386, ly: 76 },
+          { kind: "line", x1: 140, y1: 24, x2: 380, y2: 24, style: "thin", label: "10'", lx: 386, ly: 28 },
+        ],
+      },
+      {
+        title: "Łuki stożka narożnego",
+        action: "Wbij cyrkiel w narożnik N(12') i połącz warstwice 11' łukiem r = μ_n oraz warstwice 10' łukiem r = 2μ_n.",
+        tool: "Cyrkiel, linia ciągła gruba (krawędź 10')",
+        pitfall: "Nie ścinaj narożnika linią prostą! Przy stałym nachyleniu musi być gładki łuk styczny.",
+        primitives: [
+          { kind: "arc", cx: 140, cy: 120, r: 48, a1: 180, a2: 270, style: "thin" },
+          { kind: "arc", cx: 140, cy: 120, r: 96, a1: 180, a2: 270, style: "bold" },
+          { kind: "note", x: 18, y: 50, text: "r = 2μ_n", muted: true },
+        ],
+      },
+      {
+        title: "Kreski spadkowe (szraf skarpy)",
+        action: "Dodaj krótkie i długie kreski prostopadłe do krawędzi 12' (od wyższej do niższej koty) symbolizujące skarpę nasypu.",
+        tool: "Ołówek cienki, równe odstępy",
+        primitives: [
+          { kind: "line", x1: 140, y1: 165, x2: 44, y2: 165, style: "thin" },
+          { kind: "line", x1: 140, y1: 195, x2: 92, y2: 195, style: "thin" },
+          { kind: "line", x1: 140, y1: 225, x2: 44, y2: 225, style: "thin" },
+          { kind: "line", x1: 195, y1: 120, x2: 195, y2: 24, style: "thin" },
+          { kind: "line", x1: 230, y1: 120, x2: 230, y2: 72, style: "thin" },
+          { kind: "line", x1: 265, y1: 120, x2: 265, y2: 24, style: "thin" },
+          { kind: "line", x1: 300, y1: 120, x2: 300, y2: 72, style: "thin" },
+          { kind: "line", x1: 335, y1: 120, x2: 335, y2: 24, style: "thin" },
+          { kind: "note", x: 190, y: 342, text: "Kreski skarpy idą zawsze od wyższej krawędzi w dół" },
+        ],
+      },
+    ],
+  },
+];

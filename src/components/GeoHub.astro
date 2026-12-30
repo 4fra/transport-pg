@@ -1,0 +1,32 @@
+---
+import "../styles/geo.css";
+import GeoTutorial from "./GeoTutorial.astro";
+import GeoWorkshop from "./GeoWorkshop.astro";
+import GeoVisualDrills from "./GeoVisualDrills.astro";
+import GeoStandardsCard from "./GeoStandardsCard.astro";
+
+interface Props {
+  subjectTitle: string;
+  deadlineLabel?: string;
+  deadlineBadge?: string;
+}
+
+const { subjectTitle, deadlineLabel, deadlineBadge } = Astro.props;
+---
+<section class="card" style="padding:14px;">
+  <div class="section-head" style="margin-bottom:6px;">
+    <h1 style="font-size:1.3rem;text-transform:none;opacity:1;">{subjectTitle}</h1>
+    <span class="badge mono" id="geo-mastery-badge">0 / 15 konstr.</span>
+  </div>
+  {deadlineLabel && (
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      {deadlineBadge && <span class={`badge badge-${deadlineBadge.toLowerCase()}`}>{deadlineBadge}</span>}
+      <span class="row-meta">{deadlineLabel}</span>
+    </div>
+  )}
+</section>
+
+<GeoTutorial />
+<GeoWorkshop />
+<GeoVisualDrills />
+<GeoStandardsCard />

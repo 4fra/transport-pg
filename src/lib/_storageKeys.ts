@@ -6,6 +6,8 @@ export const AUDIO_RATE_KEY = "tpg:audioRate";
 export const AUDIO_POS_KEY = "tpg:audioPos";
 export const AUDIO_AUTO_NEXT_KEY = "tpg:audioAutoNext";
 export const LAST_VISITED_KEY = "tpg:lastVisited";
+export const GEO_DONE_KEY = "tpg:geo:done";
+export const GEO_TUT_CLOSED_KEY = "tpg:geo:tutClosed";
 
 export function arenaStorageKey(subjectKey: string): string {
   return `tpg:arena:${subjectKey}`;

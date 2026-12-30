@@ -1,0 +1,42 @@
+---
+---
+<section class="card">
+  <details class="fold" id="geo-tutorial" open style="border-top:0;padding-top:0;">
+    <summary>Jak uczyć się Geometrii wykreślnej (poradnik oparty na badaniach)</summary>
+    <div style="margin-top:10px;display:grid;gap:10px;">
+      <p style="margin:0;">
+        Geometria wykreślna to <strong>nie jest nauka pamięciowa</strong> jak Podstawy logistyki ani rachunki jak Matematyka.
+        Na zaliczeniu siadasz z czystą kartką, ekierkami i cyrklem, a połowa oceny za arkusze to czystość i poprawność linii.
+      </p>
+      <div class="formula-box">
+        <div class="row-meta" style="margin-bottom:4px;">Co mówią badania i praktyka inżynierska</div>
+        <p style="margin:0 0 6px;">
+          <strong>Sheryl Sorby (Michigan Tech):</strong> wyobraźnia przestrzenna 3D nie jest wrodzonym talentem, tylko wyuczalną umiejętnością. Największy skok daje łączenie krótkiej reguły proceduralnej („od jakiej linii zaczynam”) z ręcznym szkicowaniem.
+        </p>
+        <p style="margin:0;">
+          <strong>r/EngineeringStudents (konsensus po zdanych egzaminach):</strong>
+          <em>„You cannot learn descriptive geometry by reading lecture notes or staring at finished diagrams. Concepts only click when your hands are actively moving the pencil.”</em>
+        </p>
+      </div>
+      <ol style="margin:0;padding-left:20px;display:grid;gap:4px;">
+        <li><strong>Nie zaczynaj od gotowca:</strong> pobierz czysty arkusz SVG (Krok 0) do Xournal++ albo wydrukuj i najpierw odpowiedz na pytanie „Ruch 0”.</li>
+        <li><strong>Rysuj przed odsłonięciem:</strong> włącz „Ukryj nową linię”, przeczytaj samą instrukcję kroku, postaw kreskę u siebie i dopiero wtedy kliknij „Pokaż nową linię”.</li>
+        <li><strong>Pilnuj 3 grubości linii PG:</strong> cienka ciągła (odnoszące), gruba ciągła (widoczny wynik), kreskowa (zasłonięte). Nigdy nie rób przerywanych odnoszących.</li>
+        <li><strong>Na koniec zrób próbne kolokwium (4 zadania, 45 min):</strong> dopiero narysowanie całego zadania bez podglądu pokazuje, gdzie realnie ucieka czas.</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<script is:inline>
+  (() => {
+    const el = document.getElementById("geo-tutorial");
+    if (!el) return;
+    try {
+      if (localStorage.getItem("tpg:geo:tutClosed") === "1") el.open = false;
+      el.addEventListener("toggle", () => {
+        try { localStorage.setItem("tpg:geo:tutClosed", el.open ? "0" : "1"); } catch {}
+      });
+    } catch {}
+  })();
+</script>
