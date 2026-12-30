@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "dystrybucja-i-magazyn",
+  "title": "Dystrybucja i gospodarka magazynowa - zadania",
+  "topic": "transport-i-logistyka-zwrotna",
+  "problems": [
+    {
+      "id": "rotacja-zapasow",
+      "difficulty": 1,
+      "statementMd": "Roczna wartość sprzedaży (zużycia) w magazynie dystrybucyjnym wynosi $S = 2\\,400\\,000$ zł, a średni zapas w roku $Z_{\\text{śr}} = 200\\,000$ zł. Oblicz wskaźnik rotacji zapasów $W_r$ (razy w roku) oraz średni czas zalegania zapasu $C_z$ w dniach (rok = $360$ dni).",
+      "hints": [
+        "Wzory: $W_r = S / Z_{\\text{śr}}$ oraz $C_z = 360 / W_r$."
+      ],
+      "solutionStepsMd": [
+        "Rotacja zapasów: $W_r = \\frac{2\\,400\\,000}{200\\,000} = 12$ razy w roku.",
+        "Czas zalegania: $C_z = \\frac{360}{12} = 30$ dni."
+      ],
+      "answerMd": "$W_r = 12$ razy/rok, $C_z = 30$ dni",
+      "verificationPy": "S, Z = sp.Rational(2400000), sp.Rational(200000)\nWr = S / Z\nCz = 360 / Wr\nassert Wr == 12 and Cz == 30"
+    },
+    {
+      "id": "wykorzystanie-powierzchni-magazynu",
+      "difficulty": 2,
+      "statementMd": "Hala magazynowa ma powierzchnię całkowitą $P_c = 1000\\text{ m}^2$, z czego $600\\text{ m}^2$ zajmują strefy składowania regałowego, a $150\\text{ m}^2$ korytarze i strefy przyjęć. Oblicz współczynnik wykorzystania powierzchni składowania $\\eta_p$ w procentach.",
+      "hints": [
+        "Podziel powierzchnię zajętą bezpośrednio pod składowanie przez powierzchnię całkowitą magazynu."
+      ],
+      "solutionStepsMd": [
+        "Podstawiamy: $\\eta_p = \\frac{600}{1000} \\cdot 100\\% = 60\\%$."
+      ],
+      "answerMd": "$\\eta_p = 60\\%$",
+      "verificationPy": "eta = sp.Rational(600, 1000) * 100\nassert eta == 60"
+    },
+    {
+      "id": "liczba-palet-i-kursow",
+      "difficulty": 2,
+      "statementMd": "Należy przewieźć $264$ europalety (EUR) z centrum dystrybucyjnego do sklepów. Jedna naczepa zabiera maksymalnie $33$ europalety w jednej warstwie. Oblicz minimalną liczbę pełnych kursów naczepy.",
+      "hints": [
+        "Podziel łączną liczbę palet przez ładowność paletową naczepy ($33$ EUR)."
+      ],
+      "solutionStepsMd": [
+        "Liczba kursów: $k = \\frac{264}{33} = 8$ kursów."
+      ],
+      "answerMd": "$k = 8$ pełnych kursów",
+      "verificationPy": "assert 264 // 33 == 8 and 264 % 33 == 0"
+    },
+    {
+      "id": "poziom-odzysku-logistyka-zwrotna",
+      "difficulty": 1,
+      "statementMd": "W miesiącu przyjęto $400$ zwróconych urządzeń. $260$ trafiło po regeneracji do ponownej sprzedaży, $100$ poddano recyklingowi materiałowemu, a $40$ zutylizowano. Oblicz łączny procent odzysku wartości (regeneracja + recykling).",
+      "hints": [
+        "Zsumuj sztuki zregenerowane i poddane recyklingowi, następnie podziel przez liczbę wszystkich zwrotów."
+      ],
+      "solutionStepsMd": [
+        "Odzyskane sztuki: $260 + 100 = 360$.",
+        "Udział odzysku: $\\frac{360}{400} \\cdot 100\\% = 90\\%$."
+      ],
+      "answerMd": "$90\\%$ odzysku wartości",
+      "verificationPy": "rec = sp.Rational(260 + 100, 400) * 100\nassert rec == 90"
+    }
+  ]
+}

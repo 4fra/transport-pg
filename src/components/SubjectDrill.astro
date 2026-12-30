@@ -1,0 +1,148 @@
+---
+import { renderRichText } from "../lib/katex.js";
+
+export interface RawDrillQuestion {
+  qid: string;
+  moduleSlug: string;
+  moduleTitle: string;
+  reportHref?: string;
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+interface ModuleRow {
+  slug: string;
+  title: string;
+  order: number;
+  tier: string;
+  estMinutes: number;
+  summary?: string;
+  href: string;
+  reportHref?: string;
+  qCount: number;
+}
+
+interface Props {
+  subjectKey: string;
+  subjectTitle: string;
+  deadlineLabel?: string;
+  deadlineBadge?: string;
+  daysUntilExam: number | null;
+  questions: RawDrillQuestion[];
+  modules: ModuleRow[];
+}
+
+const { subjectKey, subjectTitle, deadlineLabel, deadlineBadge, daysUntilExam, questions, modules } = Astro.props;
+const rendered = questions.map((q) => ({
+  qid: q.qid,
+  moduleSlug: q.moduleSlug,
+  moduleTitle: q.moduleTitle,
+  reportHref: q.reportHref ?? "",
+  promptHtml: renderRichText(q.prompt),
+  optionsHtml: q.options.map((o) => renderRichText(o)),
+  correctIndex: q.correctIndex,
+  explanationHtml: renderRichText(q.explanation),
+}));
+const firstMod = modules[0];
+---
+<section class="card" id="drill-root" data-subject-key={subjectKey} data-exam-days={daysUntilExam ?? ""} data-questions={JSON.stringify(rendered)}>
+  <div class="section-head" style="gap:10px;align-items:flex-start;">
+    <div>
+      <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h1>
+      {deadlineLabel && (
+        <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          {deadlineBadge && <span class={`badge badge-${deadlineBadge.toLowerCase()}`}>{deadlineBadge}</span>}
+          <span class="row-meta mono">{deadlineLabel}</span>
+        </div>
+      )}
+    </div>
+    <button class="btn small" type="button" id="drill-sound-btn">Dźwięk: WŁ</button>
+  </div>
+
+  {rendered.length > 0 && (
+    <div id="drill-dashboard">
+      <div style="margin:12px 0 14px;padding:12px;border:1px solid var(--line);background:var(--soft);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong class="mono" style="font-size:0.84rem;">OPANOWANE PYTANIA</strong>
+          <span class="mono" id="drill-readiness-label" style="font-size:0.9rem;font-weight:700;">0 / {rendered.length} (0%)</span>
+        </div>
+        <div style="position:relative;width:100%;height:8px;background:var(--bg);border:1px solid var(--line-strong);">
+          <div id="drill-readiness-bar" style="height:100%;width:0%;background:var(--ok);transition:width 220ms ease;"></div>
+          <div title="Próg zdania 51%" style="position:absolute;left:51%;top:-3px;bottom:-3px;width:2px;background:var(--warn);"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;" class="row-meta mono">
+          <span>0%</span>
+          <span style="color:var(--warn);">PRÓG 51%</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <button class="btn primary" type="button" id="start-drill-btn" style="flex:1 1 220px;min-height:48px;justify-content:center;text-align:center;font-size:0.96rem;">
+          TRENUJ TERAZ (8 PYTAŃ)
+        </button>
+        <button class="btn" type="button" id="start-exam-btn" style="flex:1 1 220px;min-height:48px;justify-content:center;text-align:center;font-size:0.96rem;">
+          PRÓBNE ZALICZENIE ({Math.min(10, rendered.length)} PYTAŃ)
+        </button>
+      </div>
+    </div>
+  )}
+
+  <div id="drill-session" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge mono" id="ds-mode">TRENING</span>
+        <span class="mono" id="ds-progress" style="font-size:0.86rem;font-weight:700;">1 / 8</span>
+        <span class="badge mono" id="ds-streak" hidden>SERIA 0</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="row-meta mono" id="ds-timer">00:00</span>
+        <button class="btn small" type="button" id="ds-quit">Zakończ</button>
+      </div>
+    </div>
+    <div style="width:100%;height:3px;background:var(--line);margin-bottom:14px;">
+      <div id="ds-bar" style="height:100%;width:0%;background:var(--accent);transition:width 160ms ease;"></div>
+    </div>
+    <div id="ds-body"></div>
+    <p class="row-meta mono" style="margin:12px 0 0;">Klawisze: <kbd>1-4</kbd> wybór odpowiedzi <kbd>Enter</kbd> dalej</p>
+  </div>
+
+  <div id="drill-summary" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:14px;"></div>
+
+  <div id="drill-modules" style="margin-top:8px;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="btn small active" type="button" data-mod-filter="all">Wszystkie działy ({modules.length})</button>
+      <button class="btn small" type="button" data-mod-filter="S">Tylko Tier S ({modules.filter((m) => m.tier === "S").length})</button>
+      {firstMod && <a class="btn small" href={firstMod.href} style="margin-left:auto;">Otwórz kurs od początku →</a>}
+    </div>
+    <ul class="row-list" id="drill-mod-list">
+      {modules.map((mod) => (
+        <li data-mod-slug={mod.slug} data-mod-tier={mod.tier}>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <a href={mod.href} style="text-decoration:none;"><strong>{mod.order}. {mod.title}</strong></a>
+              <span class={`badge badge-tier-${mod.tier.toLowerCase()}`}>TIER {mod.tier}</span>
+              <span class="badge mono" data-mod-mastery>0 / {mod.qCount}</span>
+            </div>
+            {mod.summary && <div class="row-meta" style="margin-top:3px;">{mod.summary}</div>}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            {mod.qCount > 0 && (
+              <button class="btn small primary" type="button" data-train-mod={mod.slug}>Trenuj</button>
+            )}
+            <a class="btn small" href={mod.href}>Ściąga</a>
+            {mod.reportHref && <a class="btn small" href={mod.reportHref}>Wizualizacja ↗</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { mountSubjectDrill } from "../lib/drillClient.js";
+  const el = document.getElementById("drill-root");
+  if (el) mountSubjectDrill(el);
+</script>

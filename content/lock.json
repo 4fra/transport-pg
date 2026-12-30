@@ -2,10 +2,10 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "e8fa42749ead5b28878b1852c420e3cfd78ebb025c213c8f4a19bf3da31259f0",
+      "sha256": "17a8857fe0a07313238948fe28b5b05defc185d2151af48da3f51fdc8cfd5899",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 42230
+      "bytes": 42429
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -283,11 +283,23 @@
       "kind": "media",
       "bytes": 11713
     },
+    "content/s1/podstawy-logistyki/problems/dystrybucja-i-magazyn.json": {
+      "sha256": "f2cec80e8ebb437845a4724d8c60fc64de3b61e03b3f984271ed047a8c4bbda9",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 3173
+    },
     "content/s1/podstawy-logistyki/problems/produkcja-mrp.json": {
       "sha256": "ccd5c2306989b5389e890dfb38349a6595116943fe49d7eba8251513ec413e4b",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
       "bytes": 3101
+    },
+    "content/s1/podstawy-logistyki/problems/zaopatrzenie-ocena-dostawcow.json": {
+      "sha256": "6158c9ea8af7780f460bed4346dec6a8db71457e4380fb14381325d143cf5ecc",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 3698
     },
     "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json": {
       "sha256": "1ccf9fafa9ce8312d04299cc3b6f3ff3e1c9178ed393b04406381f727bf2f2e5",

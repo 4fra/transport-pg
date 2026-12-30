@@ -20,9 +20,13 @@ const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: 
     <article
       style="border-top:1px solid var(--line);padding:14px 0;"
       data-problem-id={`${storagePrefix}:${p.id}`}
+      data-total-steps={p.solutionStepsMd.length}
     >
       <div class="section-head" style="margin-bottom:6px;">
-        <strong>Zadanie {idx + 1} / {problemSet.problems.length} <span class="badge">{diffLabels[p.difficulty]}</span></strong>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <strong>Zadanie {idx + 1} / {problemSet.problems.length}</strong>
+          <span class="badge">{diffLabels[p.difficulty]}</span>
+        </div>
         <div style="display:flex;gap:6px;">
           <button class="btn small" type="button" data-mark="known">Umiem ✓</button>
           <button class="btn small" type="button" data-mark="review">Powtórz ↻</button>
@@ -34,18 +38,26 @@ const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: 
       {p.hints.length > 0 && (
         <details class="fold">
           <summary>Pokaż wskazówki ({p.hints.length})</summary>
-          <ol style="padding-left:20px;margin:8px 0 0;">
+          <ol style="padding-left:20px;margin:8px 0 0;overflow-x:auto;max-width:100%;">
             {p.hints.map((h) => <li set:html={renderRichText(h)} />)}
           </ol>
         </details>
       )}
 
-      <details class="fold">
-        <summary>Pokaż rozwiązanie krok po kroku</summary>
-        <ol style="padding-left:20px;margin:8px 0 0;overflow-x:auto;max-width:100%;">
-          {p.solutionStepsMd.map((s) => <li style="margin-bottom:6px;" set:html={renderRichText(s)} />)}
+      <div style="border-top:1px solid var(--line);padding:10px 0;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn small primary" type="button" data-step-next>
+            Odsłoń krok 1 z {p.solutionStepsMd.length}
+          </button>
+          <button class="btn small" type="button" data-step-all>Pokaż całość</button>
+          <button class="btn small" type="button" data-step-reset hidden>Ukryj kroki</button>
+        </div>
+        <ol style="padding-left:20px;margin:10px 0 0;overflow-x:auto;max-width:100%;" data-steps-list>
+          {p.solutionStepsMd.map((s, si) => (
+            <li data-step-idx={si} hidden style="margin-bottom:6px;" set:html={renderRichText(s)} />
+          ))}
         </ol>
-      </details>
+      </div>
 
       <details class="fold">
         <summary>Pokaż końcowy wynik</summary>
@@ -62,15 +74,34 @@ const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: 
     const save = (v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
 
     function paint(article, state) {
-      const kBtn = article.querySelector('[data-mark="known"]');
-      const rBtn = article.querySelector('[data-mark="review"]');
-      kBtn?.classList.toggle("active", state === "known");
-      rBtn?.classList.toggle("active", state === "review");
+      article.querySelector('[data-mark="known"]')?.classList.toggle("active", state === "known");
+      article.querySelector('[data-mark="review"]')?.classList.toggle("active", state === "review");
     }
 
     const store = read();
     for (const article of document.querySelectorAll("[data-problem-id]")) {
       const id = article.dataset.problemId;
+      const total = Number(article.dataset.totalSteps || 0);
+      let shown = 0;
+      const nextBtn = article.querySelector("[data-step-next]");
+      const allBtn = article.querySelector("[data-step-all]");
+      const resetBtn = article.querySelector("[data-step-reset]");
+      const items = Array.from(article.querySelectorAll("[data-step-idx]"));
+
+      function paintSteps() {
+        items.forEach((li, i) => { li.hidden = i >= shown; });
+        if (nextBtn) {
+          nextBtn.hidden = shown >= total;
+          nextBtn.textContent = `Odsłoń krok ${shown + 1} z ${total}`;
+        }
+        if (allBtn) allBtn.hidden = shown >= total;
+        if (resetBtn) resetBtn.hidden = shown === 0;
+      }
+
+      nextBtn?.addEventListener("click", () => { shown = Math.min(total, shown + 1); paintSteps(); });
+      allBtn?.addEventListener("click", () => { shown = total; paintSteps(); });
+      resetBtn?.addEventListener("click", () => { shown = 0; paintSteps(); });
+
       paint(article, store[id]);
       article.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-mark]");

@@ -37,15 +37,25 @@ export const topicModuleSchema = z.object({
   updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
+export const extraAudioSchema = z.object({
+  path: z.string().startsWith("/media/"),
+  title: z.string().min(1),
+  durationMin: z.number().int().positive().optional(),
+});
+
 export const subjectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   shortTitle: z.string().min(1),
   mindMapPath: z.string().optional(),
   dataTablePath: z.string().optional(),
+  infographicPath: z.string().startsWith("/images/").optional(),
   audioPath: z.string().startsWith("/media/").optional(),
   audioTitle: z.string().min(1).optional(),
   audioDurationMin: z.number().int().positive().optional(),
+  extraAudio: z.array(extraAudioSchema).default([]),
+  extraQuizPaths: z.array(z.string()).default([]),
+  extraFlashcardsPaths: z.array(z.string()).default([]),
   modules: z.array(topicModuleSchema).default([]),
 });
 

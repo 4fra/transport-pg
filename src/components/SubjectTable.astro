@@ -1,6 +1,6 @@
 ---
 import type { Catalog } from "../schemas/content.js";
-import { countSubjectArtifacts } from "../lib/catalog.js";
+import { countSubjectArtifacts, loadQuiz } from "../lib/catalog.js";
 
 interface Props {
   semester: Catalog["semesters"][number];
@@ -15,23 +15,34 @@ const { semester } = Astro.props;
   <ul class="row-list">
     {semester.subjects.map((subj) => {
       const stats = countSubjectArtifacts(subj);
-      const parts = [
-        stats.modules ? `${stats.modules} ${stats.modules === 1 ? "dział" : "działów"}` : "w przygotowaniu",
-        stats.problems ? `${stats.problems} zadań` : "",
-        stats.quizzes ? `${stats.quizzes} pyt.` : "",
+      const qids: string[] = [];
+      for (const mod of subj.modules) {
+        const q = loadQuiz(mod.quizPath);
+        if (q) q.questions.forEach((it) => qids.push(`${semester.slug}/${subj.slug}/${mod.slug}:${it.id}`));
+      }
+      (subj.extraQuizPaths ?? []).forEach((qp, qi) => {
+        const q = loadQuiz(qp);
+        if (q) q.questions.forEach((it) => qids.push(`${semester.slug}/${subj.slug}/extra-${qi}:${it.id}`));
+      });
+      const badges = [
+        stats.modules ? `${stats.modules} dz.` : "w przygotowaniu",
+        stats.problems ? `${stats.problems} zad.` : "",
+        qids.length ? `${qids.length} pyt.` : "",
         stats.flashcards ? `${stats.flashcards} fiszek` : "",
       ].filter(Boolean);
       return (
-        <li data-subject-row={`${semester.slug}/${subj.slug}`} data-total={stats.modules}>
+        <li data-subject-row={`${semester.slug}/${subj.slug}`} data-qids={JSON.stringify(qids)}>
           <div>
-            <strong><a href={`/${semester.slug}/${subj.slug}`} style="text-decoration:none;">{subj.title}</a></strong>
-            <div class="row-meta">
-              <span data-progress-bar>{stats.modules > 0 ? `0/${stats.modules} ukończ.` : ""}</span>
-              {stats.modules > 0 ? "  " : ""}{parts.join("  ")}
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <strong><a href={`/${semester.slug}/${subj.slug}`} style="text-decoration:none;">{subj.title}</a></strong>
+              {qids.length > 0 && <span class="badge mono" data-mastery-pct>0%</span>}
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:3px;" class="row-meta">
+              {badges.map((b) => <span>{b}</span>)}
             </div>
           </div>
           <a class="btn small" href={`/${semester.slug}/${subj.slug}`}>
-            {stats.modules > 0 ? "Otwórz →" : "Podgląd"}
+            {stats.modules > 0 ? "Trenuj →" : "Podgląd"}
           </a>
         </li>
       );
@@ -42,14 +53,17 @@ const { semester } = Astro.props;
 <script is:inline>
   (() => {
     try {
-      const done = JSON.parse(localStorage.getItem("tpg:done") || "{}");
+      const m = JSON.parse(localStorage.getItem("tpg:mastery") || "{}");
       for (const row of document.querySelectorAll("[data-subject-row]")) {
-        const key = row.dataset.subjectRow;
-        const total = Number(row.dataset.total || 0);
-        if (!total) continue;
-        const count = Object.keys(done).filter((k) => k.startsWith(key + "/") && done[k]).length;
-        const el = row.querySelector("[data-progress-bar]");
-        if (el) el.textContent = `${Math.min(count, total)}/${total} ukończ.`;
+        const qids = JSON.parse(row.dataset.qids || "[]");
+        if (!qids.length) continue;
+        const done = qids.filter((id) => m[id]?.box >= 3).length;
+        const pct = Math.round((done / qids.length) * 100);
+        const el = row.querySelector("[data-mastery-pct]");
+        if (el) {
+          el.textContent = `${pct}%`;
+          if (pct >= 51) { el.style.borderColor = "var(--ok)"; el.style.color = "var(--ok)"; }
+        }
       }
     } catch {}
   })();

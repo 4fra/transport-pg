@@ -4,7 +4,9 @@ import AudioPlayer from "../../../components/AudioPlayer.astro";
 import FlashcardDeck from "../../../components/FlashcardDeck.astro";
 import MindMapTree from "../../../components/MindMapTree.astro";
 import DataTableView from "../../../components/DataTableView.astro";
-import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap } from "../../../lib/catalog.js";
+import SubjectDrill, { type RawDrillQuestion } from "../../../components/SubjectDrill.astro";
+import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap, loadProblemSet, loadQuiz } from "../../../lib/catalog.js";
+import { loadRadarSeed } from "../../../lib/radarSeed.js";
 import type { Catalog } from "../../../schemas/content.js";
 
 export function getStaticPaths() {
@@ -30,163 +32,150 @@ const { semester, subject } = Astro.props;
 const sorted = [...subject.modules].sort((a, b) => a.order - b.order);
 const mindMap = loadMindMap(subject.mindMapPath);
 const tableRows = loadDataTableCsv(subject.dataTablePath);
-const flashcardPaths = [...new Set(sorted.map((m) => m.flashcardsPath).filter((p): p is string => Boolean(p)))];
-const subjectDecks = flashcardPaths.map((p) => loadFlashcards(p)).filter((d): d is NonNullable<typeof d> => Boolean(d));
+
+const flashcardPaths = [
+  ...new Set([
+    ...sorted.map((m) => m.flashcardsPath).filter((p): p is string => Boolean(p)),
+    ...(subject.extraFlashcardsPaths ?? []),
+  ]),
+];
+const subjectDecks = flashcardPaths
+  .map((p) => ({ path: p, deck: loadFlashcards(p) }))
+  .filter((x): x is { path: string; deck: NonNullable<typeof x.deck> } => Boolean(x.deck));
+
+const drillQuestions: RawDrillQuestion[] = [];
+const modRows = sorted.map((mod) => {
+  const quiz = loadQuiz(mod.quizPath);
+  if (quiz) {
+    quiz.questions.forEach((q) => {
+      drillQuestions.push({
+        qid: `${semester.slug}/${subject.slug}/${mod.slug}:${q.id}`,
+        moduleSlug: mod.slug,
+        moduleTitle: mod.title,
+        reportHref: mod.interactiveReportPath,
+        prompt: q.prompt,
+        options: q.options,
+        correctIndex: q.correctIndex,
+        explanation: q.explanation,
+      });
+    });
+  }
+  return {
+    slug: mod.slug,
+    title: mod.title,
+    order: mod.order,
+    tier: mod.tier,
+    estMinutes: mod.estMinutes,
+    summary: mod.summary,
+    href: `/${semester.slug}/${subject.slug}/${mod.slug}`,
+    reportHref: mod.interactiveReportPath,
+    qCount: quiz ? quiz.questions.length : 0,
+  };
+});
+
+(subject.extraQuizPaths ?? []).forEach((qp, qi) => {
+  const quiz = loadQuiz(qp);
+  if (!quiz) return;
+  quiz.questions.forEach((q) => {
+    drillQuestions.push({
+      qid: `${semester.slug}/${subject.slug}/extra-${qi}:${q.id}`,
+      moduleSlug: sorted[0]?.slug ?? "egzamin",
+      moduleTitle: quiz.title,
+      prompt: q.prompt,
+      options: q.options,
+      correctIndex: q.correctIndex,
+      explanation: q.explanation,
+    });
+  });
+});
+
+let problemCount = 0;
+for (const m of sorted) {
+  const ps = loadProblemSet(m.problemSetPath);
+  if (ps) problemCount += ps.problems.length;
+}
+
+const radar = loadRadarSeed();
+const now = Date.now();
+const nextEvent = radar.events.find((e) => {
+  if (e.subjectSlug !== subject.slug) return false;
+  const t = new Date(e.allDay ? `${e.startIso}T23:59:59+01:00` : e.startIso).getTime();
+  return t >= now - 6 * 3600_000;
+});
+let daysUntilExam: number | null = null;
+let deadlineLabel: string | undefined;
+if (nextEvent) {
+  const startMs = new Date(nextEvent.allDay ? `${nextEvent.startIso}T00:00:00+01:00` : nextEvent.startIso).getTime();
+  daysUntilExam = Math.max(0, Math.ceil((startMs - now) / 86400_000));
+  const dateTxt = nextEvent.allDay
+    ? nextEvent.startIso.slice(5).split("-").reverse().join(".")
+    : new Intl.DateTimeFormat("pl-PL", { timeZone: "Europe/Warsaw", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(nextEvent.startIso));
+  deadlineLabel = `${nextEvent.summary} (${dateTxt}, za ${daysUntilExam} dni)`;
+}
+
+const audioItems = [
+  ...(subject.audioPath ? [{ path: subject.audioPath, title: subject.audioTitle ?? `Powtórka: ${subject.title}`, durationMin: subject.audioDurationMin }] : []),
+  ...(subject.extraAudio ?? []),
+];
+const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(mindMap) || Boolean(tableRows) || Boolean(subject.infographicPath) || problemCount > 0;
 ---
 <BaseLayout
   title={`${subject.title} | Transport PG`}
-  description={`Roadmapa nauki, priorytety Tier S/A/B i materiały do przedmiotu ${subject.title} (Transport PG).`}
+  description={`Trening pytań, próbne zaliczenie, fiszki, zadania SymPy i materiały do przedmiotu ${subject.title} (Transport PG).`}
 >
   <p style="margin-top:0;"><a href="/" class="muted">← Transport PG / {semester.title}</a></p>
 
-  <section class="card" id="roadmap-root" data-subject-key={`${semester.slug}/${subject.slug}`}>
-    <div class="section-head">
-      <h1 style="font-size:1.3rem;text-transform:none;opacity:1;">{subject.title}</h1>
-      <span class="badge mono" id="roadmap-progress">0 / {sorted.length} ukończ.</span>
-    </div>
-
-    {sorted.length === 0 ? (
+  {sorted.length === 0 ? (
+    <section class="card">
+      <h1 style="margin-top:0;">{subject.title}</h1>
       <p class="muted" style="margin-bottom:0;">Materiały do tego przedmiotu są w trakcie opracowywania. Wróć wkrótce lub sprawdź Terminarz.</p>
-    ) : (
-      <>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-          <a id="continue-cta" class="btn primary" href={`/${semester.slug}/${subject.slug}/${sorted[0]!.slug}`}>
-            ▶ Start: {sorted[0]!.title}
-          </a>
-        </div>
+    </section>
+  ) : (
+    <>
+      <SubjectDrill
+        subjectKey={`${semester.slug}/${subject.slug}`}
+        subjectTitle={subject.title}
+        deadlineLabel={deadlineLabel}
+        deadlineBadge={nextEvent?.badge}
+        daysUntilExam={daysUntilExam}
+        questions={drillQuestions}
+        modules={modRows}
+      />
 
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" role="tablist" aria-label="Filtr roadmapy">
-          <button class="btn small active" type="button" data-filter="all">Pełny kurs ({sorted.length})</button>
-          <button class="btn small" type="button" data-filter="S">Tylko Tier S (minimum) ({sorted.filter((m) => m.tier === "S").length})</button>
-          <button class="btn small" type="button" data-filter="review" id="review-filter-btn">Do powtórki (0)</button>
-        </div>
-
-        <ul class="row-list" id="roadmap-list">
-          {sorted.map((mod) => (
-            <li
-              data-mod-slug={mod.slug}
-              data-mod-tier={mod.tier}
-              data-mod-title={mod.title}
-              data-mod-url={`/${semester.slug}/${subject.slug}/${mod.slug}`}
-            >
-              <div style="display:flex;align-items:flex-start;gap:10px;">
-                <input
-                  type="checkbox"
-                  aria-label={`Oznacz ${mod.title} jako ukończone`}
-                  data-done-box={`${semester.slug}/${subject.slug}/${mod.slug}`}
-                  style="width:20px;height:20px;margin-top:3px;cursor:pointer;"
-                />
-                <div>
-                  <a href={`/${semester.slug}/${subject.slug}/${mod.slug}`} style="text-decoration:none;">
-                    <strong>{mod.order}. {mod.title}</strong>
-                  </a>{" "}
-                  <span class={`badge badge-tier-${mod.tier.toLowerCase()}`}>TIER {mod.tier}</span>
-                  <div class="row-meta">~{mod.estMinutes} min{mod.summary ? `  ${mod.summary}` : ""}</div>
-                </div>
-              </div>
-              <a class="btn small" href={`/${semester.slug}/${subject.slug}/${mod.slug}`}>Otwórz →</a>
-            </li>
-          ))}
-        </ul>
-
-        {(subject.audioPath || subjectDecks.length > 0 || mindMap || tableRows) && (
-          <div style="margin-top:14px;">
-            {subject.audioPath && (
-              <AudioPlayer
-                src={subject.audioPath}
-                title={subject.audioTitle ?? `Powtórka: ${subject.title}`}
-                durationMin={subject.audioDurationMin}
-              />
-            )}
-            {subjectDecks.map((deck) => (
-              <details class="fold">
-                <summary>Fiszki: {deck.title} ({deck.cards.length})</summary>
-                <div style="margin-top:8px;">
-                  <FlashcardDeck deck={deck} />
-                </div>
-              </details>
-            ))}
-            {mindMap && <MindMapTree root={mindMap} />}
-            {tableRows && <DataTableView rows={tableRows} title="Tabela porównawcza / wzory" />}
+      {hasLibrary && (
+        <section class="card">
+          <div class="section-head">
+            <h2>Biblioteka przedmiotu</h2>
           </div>
-        )}
-      </>
-    )}
-  </section>
+
+          {audioItems.map((aud) => (
+            <AudioPlayer src={aud.path} title={aud.title} durationMin={aud.durationMin} />
+          ))}
+
+          {subject.infographicPath && (
+            <details class="fold">
+              <summary>Plansza ratunkowa (1 ekran przed zaliczeniem)</summary>
+              <div style="margin-top:10px;">
+                <a href={subject.infographicPath} target="_blank" rel="noopener">
+                  <img src={subject.infographicPath} alt={`Plansza: ${subject.title}`} style="width:100%;height:auto;border:1px solid var(--line);" loading="lazy" />
+                </a>
+              </div>
+            </details>
+          )}
+
+          {subjectDecks.map((item) => (
+            <details class="fold">
+              <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
+              <div style="margin-top:8px;">
+                <FlashcardDeck deck={item.deck} storageKey={item.path} />
+              </div>
+            </details>
+          ))}
+
+          {mindMap && <MindMapTree root={mindMap} />}
+          {tableRows && <DataTableView rows={tableRows} title="Tabela porównawcza / wzory" />}
+        </section>
+      )}
+    </>
+  )}
 </BaseLayout>
-
-<script is:inline>
-  (() => {
-    const root = document.getElementById("roadmap-root");
-    if (!root) return;
-    const subjKey = root.dataset.subjectKey;
-    const rows = Array.from(document.querySelectorAll("#roadmap-list li"));
-    const progressEl = document.getElementById("roadmap-progress");
-    const ctaEl = document.getElementById("continue-cta");
-    const reviewBtn = document.getElementById("review-filter-btn");
-    const readJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } };
-    const saveJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-
-    function refresh() {
-      const done = readJson("tpg:done");
-      const review = readJson("tpg:review");
-      let doneCount = 0;
-      let nextMod = null;
-      const reviewModules = new Set();
-
-      for (const [k, v] of Object.entries(review)) {
-        if (v === "review" && k.startsWith(subjKey + "/")) {
-          const slug = k.slice(subjKey.length + 1).split(":")[0];
-          reviewModules.add(slug);
-        }
-      }
-
-      for (const row of rows) {
-        const slug = row.dataset.modSlug;
-        const fullKey = `${subjKey}/${slug}`;
-        const box = row.querySelector("[data-done-box]");
-        const isDone = Boolean(done[fullKey]);
-        if (box) box.checked = isDone;
-        if (isDone) doneCount += 1;
-        else if (!nextMod) nextMod = row;
-      }
-
-      if (progressEl) progressEl.textContent = `${doneCount} / ${rows.length} ukończ.`;
-      if (reviewBtn) reviewBtn.textContent = `Do powtórki (${reviewModules.size})`;
-      if (ctaEl && nextMod) {
-        ctaEl.href = nextMod.dataset.modUrl;
-        ctaEl.textContent = doneCount > 0 ? `▶ Kontynuuj: ${nextMod.dataset.modTitle}` : `▶ Start: ${nextMod.dataset.modTitle}`;
-      }
-      return reviewModules;
-    }
-
-    let currentFilter = "all";
-    function applyFilter() {
-      const reviewModules = refresh();
-      for (const row of rows) {
-        if (currentFilter === "all") row.style.display = "";
-        else if (currentFilter === "S") row.style.display = row.dataset.modTier === "S" ? "" : "none";
-        else if (currentFilter === "review") row.style.display = reviewModules.has(row.dataset.modSlug) ? "" : "none";
-      }
-    }
-
-    document.querySelectorAll("[data-done-box]").forEach((box) => {
-      box.addEventListener("change", () => {
-        const done = readJson("tpg:done");
-        done[box.dataset.doneBox] = box.checked;
-        saveJson("tpg:done", done);
-        applyFilter();
-      });
-    });
-
-    document.querySelectorAll("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
-        applyFilter();
-      });
-    });
-
-    applyFilter();
-  })();
-</script>

@@ -34,6 +34,9 @@ describe("coverageGuard", () => {
                 slug: "fizyka",
                 title: "Fizyka",
                 shortTitle: "Fizyka",
+                extraAudio: [],
+                extraQuizPaths: [],
+                extraFlashcardsPaths: [],
                 modules: [
                   {
                     slug: "a",

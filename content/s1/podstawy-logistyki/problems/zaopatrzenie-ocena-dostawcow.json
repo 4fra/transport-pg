@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "zaopatrzenie-ocena-dostawcow",
+  "title": "Zaopatrzenie i ocena dostawców - zadania",
+  "topic": "zaopatrzenie-i-dystrybucja",
+  "problems": [
+    {
+      "id": "ocena-punktowa-dostawcy",
+      "difficulty": 1,
+      "statementMd": "Przedsiębiorstwo ocenia dostawcę według trzech kryteriów o wagach: cena $w_1 = 0{,}5$, terminowość $w_2 = 0{,}3$, jakość $w_3 = 0{,}2$. Dostawca uzyskał odpowiednio punkty: $p_1 = 4$, $p_2 = 5$, $p_3 = 3$. Oblicz ważoną ocenę końcową $S$.",
+      "hints": [
+        "Sprawdź, czy wagi sumują się do $1$, a następnie oblicz $S = \\sum w_i p_i$."
+      ],
+      "solutionStepsMd": [
+        "Weryfikujemy sumę wag: $0{,}5 + 0{,}3 + 0{,}2 = 1{,}0$.",
+        "Liczymy iloczyny: $0{,}5 \\cdot 4 = 2{,}0$, $0{,}3 \\cdot 5 = 1{,}5$, $0{,}2 \\cdot 3 = 0{,}6$.",
+        "Sumujemy: $S = 2{,}0 + 1{,}5 + 0{,}6 = 4{,}1$."
+      ],
+      "answerMd": "$S = 4{,}1$ pkt",
+      "verificationPy": "S = sp.Rational(5, 10)*4 + sp.Rational(3, 10)*5 + sp.Rational(2, 10)*3\nassert sp.simplify(S - sp.Rational(41, 10)) == 0"
+    },
+    {
+      "id": "porownanie-dostawcow-tco",
+      "difficulty": 2,
+      "statementMd": "Dostawca A oferuje partię $Q = 1000$ szt. po $50$ zł/szt., z kosztem transportu $2000$ zł i oczekiwanym kosztem reklamacji $1000$ zł. Dostawca B oferuje $52$ zł/szt. z darmowym transportem i kosztem reklamacji $500$ zł. Oblicz całkowity koszt nabycia (TCO) dla obu dostawców i wskaż tańszego.",
+      "hints": [
+        "TCO obejmuje cenę zakupu, transport oraz koszty jakości (reklamacji)."
+      ],
+      "solutionStepsMd": [
+        "Dostawca A: $1000 \\cdot 50 + 2000 + 1000 = 53\\,000$ zł.",
+        "Dostawca B: $1000 \\cdot 52 + 0 + 500 = 52\\,500$ zł.",
+        "Tańszy jest dostawca B o $500$ zł mimo wyższej ceny jednostkowej."
+      ],
+      "answerMd": "Dostawca B jest tańszy ($52\\,500$ zł vs $53\\,000$ zł)",
+      "verificationPy": "tco_a = 1000*50 + 2000 + 1000\ntco_b = 1000*52 + 0 + 500\nassert tco_a == 53000 and tco_b == 52500 and tco_a - tco_b == 500"
+    },
+    {
+      "id": "cykl-realizacji-zamowienia",
+      "difficulty": 1,
+      "statementMd": "Popyt dzienny wynosi $d = 25$ szt./dzień, a liczba dni roboczych w roku $240$. Optymalna partia zamówienia to $Q = 600$ szt. Oblicz liczbę zamówień w roku $N$ oraz czas między kolejnymi zamówieniami $T_z$ (w dniach roboczych).",
+      "hints": [
+        "Roczny popyt to $D = d \\cdot 240$. Liczba zamówień $N = D / Q$, cykl $T_z = Q / d$."
+      ],
+      "solutionStepsMd": [
+        "Roczny popyt: $D = 25 \\cdot 240 = 6000$ szt.",
+        "Liczba zamówień: $N = 6000 / 600 = 10$ zamówień/rok.",
+        "Cykl zamówienia: $T_z = 600 / 25 = 24$ dni robocze."
+      ],
+      "answerMd": "$N = 10$ zamówień/rok, $T_z = 24$ dni robocze",
+      "verificationPy": "d, days, Q = 25, 240, 600\nD = d * days\nassert D // Q == 10 and Q // d == 24"
+    },
+    {
+      "id": "wskaznik-terminowosci-dostaw",
+      "difficulty": 2,
+      "statementMd": "W kwartale zrealizowano $200$ dostaw. $182$ dostawy dotarły terminowo i bez uszkodzeń, $10$ było spóźnionych, a $8$ miało braki ilościowe. Oblicz wskaźnik perfekcyjnej dostawy (OTIF) w procentach.",
+      "hints": [
+        "OTIF liczy udział dostaw jednocześnie terminowych i kompletnych."
+      ],
+      "solutionStepsMd": [
+        "Liczba dostaw spełniających oba warunki: $182$.",
+        "Obliczamy udział procentowy: $\\text{OTIF} = \\frac{182}{200} \\cdot 100\\% = 91\\%$."
+      ],
+      "answerMd": "$\\text{OTIF} = 91\\%$",
+      "verificationPy": "otif = sp.Rational(182, 200) * 100\nassert sp.simplify(otif - 91) == 0"
+    }
+  ]
+}

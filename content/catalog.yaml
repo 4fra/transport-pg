@@ -409,6 +409,7 @@ semesters:
                 - "Wybór najtańszego dostawcy bez uwzględnienia kosztów jakości i opóźnień podnosi koszt całkowity."
                 - "Wagi kryteriów w analizie punktowej muszą sumować się do $1$ ($100\\%$)."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html"
+            problemSetPath: "content/s1/podstawy-logistyki/problems/zaopatrzenie-ocena-dostawcow.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
             updatedAt: "2026-12-30"
@@ -473,6 +474,7 @@ semesters:
                 - "Zbyt duża liczba magazynów obniża koszt dostawy końcowej, ale gwałtownie podnosi zapas bezpieczeństwa."
                 - "Cross-docking sprawdza się tylko dla szybkich, zsynchronizowanych potoków - nie dla buforowania sezonowego."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html"
+            problemSetPath: "content/s1/podstawy-logistyki/problems/dystrybucja-i-magazyn.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json"
             updatedAt: "2026-12-30"
       - slug: podstawy-systemow-transportowych
