@@ -3,7 +3,14 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { catalogSchema, problemSetSchema } from "../../src/schemas/content.js";
 import { verifyLockfile, writeLockfile } from "./lockfile.js";
-import { downloadStudioFile, listStudioArtifacts, loadSourcesConfig } from "./nlmClient.js";
+import {
+  downloadStudioFile,
+  downloadStudioFlashcards,
+  downloadStudioQuiz,
+  downloadStudioSite,
+  listStudioArtifacts,
+  loadSourcesConfig,
+} from "./nlmClient.js";
 import { injectTopBar } from "./normalizer.js";
 import { verifyRepoClean } from "./repoGuard.js";
 import { runSemanticAuditOllama, scanText } from "./sanitizer.js";
@@ -95,15 +102,24 @@ function cmdPull(args: string[]): number {
   const [subjectSlug, artifactId] = args;
   const topic = parseFlag(args, "--topic");
   const title = parseFlag(args, "--title") ?? topic ?? "Raport";
+  const kind = parseFlag(args, "--type") ?? "site";
   if (!subjectSlug || !artifactId || !topic) {
-    console.error("Usage: pnpm sync:pull <subject> <artifactId> --topic <slug> [--title '...']");
+    console.error("Usage: pnpm sync:pull <subject> <artifactId> --topic <slug> [--title '...'] [--type site|file|quiz|flashcards]");
     return 1;
   }
   const cfg = loadSourcesConfig();
   const subject = cfg.subjects.find((s) => s.slug === subjectSlug);
   if (!subject) throw new Error(`Unknown subject: ${subjectSlug}`);
+  if (kind === "quiz" || kind === "flashcards") {
+    const outPath = path.join(ROOT, "staging", `${subjectSlug}--${topic}.${kind}.json`);
+    if (kind === "quiz") downloadStudioQuiz(subject.notebookId, artifactId, outPath);
+    else downloadStudioFlashcards(subject.notebookId, artifactId, outPath);
+    console.log(`STAGED RAW ${kind.toUpperCase()}: ${outPath}`);
+    return 0;
+  }
   const outPath = path.join(ROOT, "staging", `${subjectSlug}--${topic}.html`);
-  downloadStudioFile(subject.notebookId, artifactId, outPath);
+  if (kind === "file") downloadStudioFile(subject.notebookId, artifactId, outPath);
+  else downloadStudioSite(subject.notebookId, artifactId, outPath);
   const raw = fs.readFileSync(outPath, "utf8");
   const normalized = injectTopBar(raw, {
     backHref: `/${cfg.semester}/${subjectSlug}`,

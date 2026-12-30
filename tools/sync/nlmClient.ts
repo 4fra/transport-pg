@@ -59,3 +59,39 @@ export function downloadStudioFile(notebookId: string, artifactId: string, outPa
     throw new Error(res.stderr.trim() || `nlm download file failed (${res.status})`);
   }
 }
+
+export function downloadStudioSite(notebookId: string, artifactId: string, outPath: string): void {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const res = spawnSync(
+    nlmBin(),
+    ["download", "site", notebookId, "--id", artifactId, "--output", outPath],
+    { encoding: "utf8", timeout: 120_000 },
+  );
+  if (res.status !== 0 || !fs.existsSync(outPath)) {
+    downloadStudioFile(notebookId, artifactId, outPath);
+  }
+}
+
+export function downloadStudioQuiz(notebookId: string, artifactId: string, outPath: string): void {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const res = spawnSync(
+    nlmBin(),
+    ["download", "quiz", notebookId, "--id", artifactId, "--format", "json", "--output", outPath],
+    { encoding: "utf8", timeout: 120_000 },
+  );
+  if (res.status !== 0) {
+    throw new Error(res.stderr.trim() || `nlm download quiz failed (${res.status})`);
+  }
+}
+
+export function downloadStudioFlashcards(notebookId: string, artifactId: string, outPath: string): void {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const res = spawnSync(
+    nlmBin(),
+    ["download", "flashcards", notebookId, "--id", artifactId, "--format", "json", "--output", outPath],
+    { encoding: "utf8", timeout: 120_000 },
+  );
+  if (res.status !== 0) {
+    throw new Error(res.stderr.trim() || `nlm download flashcards failed (${res.status})`);
+  }
+}
