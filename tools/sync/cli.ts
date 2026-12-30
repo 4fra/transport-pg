@@ -3,6 +3,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { catalogSchema, problemSetSchema } from "../../src/schemas/content.js";
 import { checkCatalogCoverage } from "./coverageGuard.js";
+import { checkPolishLanguage } from "./languageGuard.js";
 import { verifyLockfile, writeLockfile } from "./lockfile.js";
 import {
   downloadStudioFile,
@@ -60,6 +61,7 @@ async function cmdVerifySanitize(semantic: boolean): Promise<number> {
     const raw = fs.readFileSync(path.join(ROOT, rel), "utf8");
     const checkMath = rel.endsWith(".json") || rel.endsWith(".md");
     findings.push(...scanText(rel, raw, { checkMath }));
+    findings.push(...checkPolishLanguage(rel, raw));
     if (rel.includes("/problems/") && rel.endsWith(".json")) {
       const ps = problemSetSchema.parse(JSON.parse(raw));
       const mathChecks = verifyProblemSet(ps);
@@ -128,9 +130,9 @@ function cmdPull(args: string[]): number {
     topicLabel: title,
   });
   fs.writeFileSync(outPath, normalized, "utf8");
-  const findings = scanText(outPath, normalized);
+  const findings = [...scanText(outPath, normalized), ...checkPolishLanguage(outPath, normalized)];
   if (findings.length > 0) {
-    console.error("BLOCKED in staging by Zero-Sus Gate:", findings);
+    console.error("BLOCKED in staging by Zero-Sus / Polish-Only Gate:", findings);
     return 1;
   }
   console.log(`STAGED PASS: ${outPath}`);
@@ -150,9 +152,9 @@ function cmdApprove(args: string[]): number {
     return 1;
   }
   const raw = fs.readFileSync(src, "utf8");
-  const findings = scanText(fileName, raw);
+  const findings = [...scanText(fileName, raw), ...checkPolishLanguage(fileName, raw)];
   if (findings.length > 0) {
-    console.error("REFUSED approve — Zero-Sus Gate failed:", findings);
+    console.error("REFUSED approve — Zero-Sus / Polish-Only Gate failed:", findings);
     return 1;
   }
   const cfg = loadSourcesConfig();
