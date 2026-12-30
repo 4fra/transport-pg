@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "title": "Dynamika i zasady Newtona — quiz kontrolny",
+  "topic": "dynamika",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Zgodnie z I zasadą dynamiki Newtona, ciało pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym wtedy i tylko wtedy, gdy:",
+      "options": [
+        "wypadkowa siła działająca na ciało jest równa zeru.",
+        "na ciało działa tylko jedna stała siła zewnętrzna.",
+        "ciało znajduje się w układzie poruszającym się z przyspieszeniem.",
+        "siła tarcia jest ściśle większa od siły ciężkości."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pierwsza zasada dynamiki definiuje stan spoczynku lub ruchu jednostajnego prostoliniowego jako wynik braku niezrównoważonej siły wypadkowej."
+    },
+    {
+      "id": "q2",
+      "prompt": "Jak zmieni się wartość przyspieszenia ciała, jeżeli siła wypadkowa acting na to ciało zostanie podwojona, a jego masa również wzrośnie dwukrotnie?",
+      "options": [
+        "Wartość przyspieszenia pozostanie bez zmian.",
+        "Wartość przyspieszenia wzrośnie dwukrotnie.",
+        "Wartość przyspieszenia zmaleje dwukrotnie.",
+        "Wartość przyspieszenia wzrośnie czterokrotnie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Z II zasady dynamiki $a = \\frac{F}{m}$; proporcjonalny dwukrotny wzrost siły i masy sprawia, że iloraz nie ulega zmianie."
+    },
+    {
+      "id": "q3",
+      "prompt": "Dlaczego siła reakcji opisywana w III zasadzie dynamiki Newtona nie równoważy (nie znosi) siły akcji?",
+      "options": [
+        "Ponieważ siły akcji i reakcji są przyłożone do dwóch różnych ciał.",
+        "Ponieważ mają różne wartości i różne kierunki działania.",
+        "Ponieważ siła reakcji pojawia się z pewnym opóźnieniem czasowym.",
+        "Ponieważ siła reakcji działa zawsze pod kątem prostym do siły akcji."
+      ],
+      "correctIndex": 0,
+      "explanation": "Równoważyć mogą się jedynie siły przyłożone do tego samego ciała; siły akcji i reakcji opisują wzajemne oddziaływanie pary ciał."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jak wyraża się składowa siły ciężkości zsuwająca ciało wzdłuż powierzchni równi pochyłej o kącie nachylenia $\\alpha$ do poziomu?",
+      "options": [
+        "$F_z = m g \\sin\\alpha$",
+        "$F_z = m g \\cos\\alpha$",
+        "$F_z = m g \\operatorname{tg}\\alpha$",
+        "$F_z = \\frac{m g}{\\sin\\alpha}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozkład wektora siły ciężkości w trójkącie sił wskazuje, że składowa styczna do powierzchni równi jest przeciwległa do kąta $\\alpha$, stąd użycie funkcji sinus."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jaka siła nacisku $F_n$ działa na powierzchnię równi pochyłej nachylonej pod kątem $\\alpha$, jeśli na ciało o masie $m$ nie działają dodatkowe siły zewnętrzne oprócz grawitacji?",
+      "options": [
+        "$F_n = m g \\cos\\alpha$",
+        "$F_n = m g \\sin\\alpha$",
+        "$F_n = m g$",
+        "$F_n = m g (1 - \\sin\\alpha)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Składowa siły ciężkości prostopadła do powierzchni równi wynosi $m g \\cos\\alpha$ i to ona decyduje o sile nacisku ciała na podłoże."
+    },
+    {
+      "id": "q6",
+      "prompt": "Które wyrażenie prawidłowo opisuje przyspieszenie $a$ ciała zsuwającego się swobodnie z równi pochyłej o kącie nachylenia $\\alpha$ przy współczynniku tarcia kinetycznego $f$?",
+      "options": [
+        "$a = g (\\sin\\alpha - f \\cos\\alpha)$",
+        "$a = g (\\cos\\alpha - f \\sin\\alpha)$",
+        "$a = g \\sin\\alpha + f g \\cos\\alpha$",
+        "$a = f g \\sin\\alpha$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Siła wypadkowa to różnica siły zsuwającej $m g \\sin\\alpha$ i siły tarcia $f m g \\cos\\alpha$; po podzieleniu przez masę $m$ otrzymujemy podany wzór."
+    },
+    {
+      "id": "q7",
+      "prompt": "Jak zachowuje się siła tarcia statycznego w miarę zwiększania siły ciągnącej ciało, zanim ciało zdoła się poruszyć?",
+      "options": [
+        "Rśnie liniowo, przyjmując wartość równą sile zewnętrznej, aż osiągnie wartość maksymalną.",
+        "Ma stałą wartość niezależną od przyłożonej siły zewnętrznej.",
+        "Od razu przyjmuje wartość tarcia kinetycznego.",
+        "Maleje do zera wraz ze wzrostem siły zewnętrznej."
+      ],
+      "correctIndex": 0,
+      "explanation": "Tarcie statyczne dostosowuje swoją wartość do przyłożonej siły zewnętrznej, równoważąc ją i zapobiegając ruchowi aż do progu $T_{stat, max}$."
+    },
+    {
+      "id": "q8",
+      "prompt": "Jaki jest kierunek i zwrot wektora siły tarcia kinetycznego działającego na poruszające się ciało?",
+      "options": [
+        "Kierunek zgodny z linią ruchu, a zwrot przeciwny do wektora prędkości ciała.",
+        "Kierunek i zwrot zawsze zgodne z wektorem przyspieszenia ciała.",
+        "Kierunek prostopadły do powierzchni styku ciał.",
+        "Kierunek pionowy zwrotem skierowany do środka Ziemi."
+      ],
+      "correctIndex": 0,
+      "explanation": "Siła tarcia kinetycznego zawsze przeciwdziała istniejącemu ruchowi (przemieszczaniu się powierzchni względem siebie), więc ma zwrot przeciwny do prędkości."
+    },
+    {
+      "id": "q9",
+      "prompt": "Wzór na siłę bezwładności ma postać $\\vec{F}_b = -m \\vec{a}_u$. Co w tym wzorze oznacza symbol $\\vec{a}_u$ oraz znak minus?",
+      "options": [
+        "$\\vec{a}_u$ to przyspieszenie układu odniesienia, a minus oznacza zwrot siły bezwładności przeciwny do tego przyspieszenia.",
+        "$\\vec{a}_u$ to przyspieszenie ciała względem układu, a minus oznacza, że ciało zawsze zwalnia.",
+        "$\\vec{a}_u$ oznacza przyspieszenie ziemskie, a minus wskazuje kierunek do góry.",
+        "$\\vec{a}_u$ to prędkość układu, a minus oznacza spadek masy ciała."
+      ],
+      "correctIndex": 0,
+      "explanation": "Siła bezwładności wynika z ruchu samego układu i działa w stronę przeciwną do wektora jego przyspieszenia."
+    },
+    {
+      "id": "q10",
+      "prompt": "Co wskaże waga stojąca w windzie pod ciałem o masie $m$, gdy winda zaczyna poruszać się w górę z przyspieszeniem o wartości $a$?",
+      "options": [
+        "Wskaże wartość większą niż ciężar spoczynkowy, równą $F = m(g + a)$.",
+        "Wskaże wartość mniejszą niż ciężar spoczynkowy, równą $F = m(g - a)$.",
+        "Wskaże dokładnie ciężar spoczynkowy $F = m g$.",
+        "Wskaże zero, ponieważ ciało znajduje się w stanie nieważkości."
+      ],
+      "correctIndex": 0,
+      "explanation": "Do siły ciężkości $m g$ dołącza skierowana w dół siła bezwładności $m a$, zwiększając całkowity nacisk na wagę."
+    },
+    {
+      "id": "q11",
+      "prompt": "Dlaczego dla siły bezwładności nie można wskazać siły reakcji w rozumieniu III zasady dynamiki Newtona?",
+      "options": [
+        "Ponieważ siła bezwładności wynika z przyspieszenia układu odniesienia, a nie z bezpośredniego oddziaływania dwóch ciał.",
+        "Ponieważ siła bezwładności jest zawsze równoważona przez siłę tarcia.",
+        "Ponieważ III zasada dynamiki obowiązuje wyłącznie w stanie statyki.",
+        "Ponieważ wartość siły bezwładności jest zawsze równa zeru w układach ruchomych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Siły bezwładności są siłami pozornymi wynikającymi z wyboru nieinercjalnego układu odniesienia, dlatego brak dla nich drugiego ciała będącego źródłem oddziaływania."
+    }
+  ]
+}

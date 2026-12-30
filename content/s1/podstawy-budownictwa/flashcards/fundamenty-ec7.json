@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "title": "Fundamenty, grunty i Eurokod 7",
+  "topic": "fundamenty-i-parcie",
+  "cards": [
+    {
+      "front": "Co to jest budynek według Prawa budowlanego?",
+      "back": "Jest to obiekt budowlany trwale związany z gruntem, wydzielony z przestrzeni za pomocą przegród budowlanych oraz posiadający fundamenty i dach."
+    },
+    {
+      "front": "Co to jest budowla według Prawa budowlanego?",
+      "back": "Każdy obiekt budowlany niebędący budynkiem ani obiektem małej architektury (np. lotniska, mosty, tunele, zbiorniki, wolno stojące maszty, budowle ziemne i hydrotechniczne)."
+    },
+    {
+      "front": "Czym jest obiekt małej architektury?",
+      "back": "Niewielkie obiekty budowlane, takie jak kultu religijnego (kapliczki), posągi, wodotryski oraz obiekty użytkowe służące rekreacji codziennej i utrzymaniu porządku (np. piaskownice, śmietniki)."
+    },
+    {
+      "front": "Który Eurokod określa podstawy projektowania konstrukcji budowlanych?",
+      "back": "Eurokod 0 (PN-EN 1990)."
+    },
+    {
+      "front": "Który Eurokod dotyczy oddziaływań na konstrukcje (obciążeń)?",
+      "back": "Eurokod 1 (PN-EN 1991)."
+    },
+    {
+      "front": "Który Eurokod reguluje zasady projektowania geotechnicznego?",
+      "back": "Eurokod 7 (PN-EN 1997)."
+    },
+    {
+      "front": "Czym różni się wartość charakterystyczna obciążenia ($F_k$) od wartości obliczeniowej ($F_d$)?",
+      "back": "Wartość charakterystyczna ($F_k$) to nominalna wartość obciążenia (np. z norm ciężarów), natomiast wartość obliczeniowa ($F_d$) powstaje przez pomnożenie wartości charakterystycznej przez częściowy współczynnik bezpieczeństwa $\\gamma_F$ ($F_d = \\gamma_F \\cdot F_k$)."
+    },
+    {
+      "front": "Jaki częściowy współczynnik bezpieczeństwa przyjmuje się wg Eurokodu 7 (w podejściu DA2*) dla niekorzystnych obciążeń stałych?",
+      "back": "$\\gamma_G = 1{,}35$"
+    },
+    {
+      "front": "Jaki częściowy współczynnik bezpieczeństwa przyjmuje się wg Eurokodu 7 dla niekorzystnych obciążeń zmiennych?",
+      "back": "$\\gamma_Q = 1{,}50$"
+    },
+    {
+      "front": "Które podejście obliczeniowe (Design Approach) z Eurokodu 7 zostało wybrane w Polsce w Załączniku Krajowym do projektowania fundamentów?",
+      "back": "Podejście DA2* (DA2 z gwiazdką), w którym współczynniki częściowe nakłada się na oddziaływania oraz opory podłoża na końcu obliczeń."
+    },
+    {
+      "front": "Na czym polega zasada ekonomiczności w projektowaniu budowlanym?",
+      "back": "Polega na zapewnieniu wymaganego poziomu bezpieczeństwa i użytkowalności konstrukcji przy optymalizacji i minimalizacji kosztów realizacji oraz eksploatacji (zyski/korzyści > koszty)."
+    },
+    {
+      "front": "Co to jest grunt antropogeniczny?",
+      "back": "Grunt powstały w wyniku działalności człowieka (np. nasypy, odpady przemysłowe, gruz, odpady komunalne), charakteryzujący się dużą zmiennością i niejednorodnością parametrów."
+    },
+    {
+      "front": "Czym różni się nasyp niekontrolowany od nasypu budowlanego?",
+      "back": "Nasyp budowlany jest projektowany i układany w sposób kontrolowany (zagęszczany warstwami), aby uzyskać określone parametry. Nasyp niekontrolowany powstaje chaotycznie bez zagęszczania i zawiera przypadkowe wtrącenia."
+    },
+    {
+      "front": "Dlaczego grunt określa się w geotechnice jako ośrodek trójfazowy?",
+      "back": "Ponieważ składa się z trzech faz: fazy stałej (szkielet gruntowy), fazy ciekłej (woda w porach) oraz fazy gazowej (powietrze/gaz w porach)."
+    },
+    {
+      "front": "W jakiej pozycji w nazwie grantu wg normy Eurokod 7 zapisuje się frakcję główną?",
+      "back": "Frakcja główna pisana jest wielką literą na samym końcu nazwy (np. w nazwie $saSi$ frakcją główną jest ił $Si$, a piasek $sa$ jest domieszką)."
+    },
+    {
+      "front": "Czym jest spójność (kohezja) $c'$ w prawie wytrzymałościowym Coulomba-Mohra?",
+      "back": "Jest to parametr wytrzymałościowy opisujący wzajemne przyciąganie cząsteczek gruntu (wiązania międzyziarnowe), wyrażany w jednostkach naprężenia [$\\text{kPa}$]."
+    },
+    {
+      "front": "Czym jest efektywny kąt tarcia wewnętrznego ($\\phi'$)?",
+      "back": "Parametr wytrzymałościowy opisujący opór stawiany przez ziarna gruntu przy przesuwaniu się względem siebie na powierzchni ścinania, wyrażany w stopniach [$^\\circ$]."
+    },
+    {
+      "front": "Ile wynosi spójność efektywna ($c'$) dla czystych gruntów niespoistych (np. żwir, piasek)?",
+      "back": "$c' = 0\\text{ kPa}$"
+    },
+    {
+      "front": "Jak odróżnić grunt spoisty od niespoistego na prostej Coulomba (wykresie $\\tau = \\sigma \\cdot \\tan\\phi' + c'$)?",
+      "back": "Dla gruntu niespoistego prosta przechodzi przez środek układu współrzędnych ($c' = 0$). Dla gruntu spoistego prosta przecina oś pionową powyżej zera ($c' > 0$)."
+    },
+    {
+      "front": "Co oznacza symbol $\\gamma$ w opisach podłoża gruntowego?",
+      "back": "Ciężar objętościowy gruntu w stanie naturalnym, wyrażany w [$\\text{kN/m}^3$]."
+    },
+    {
+      "front": "Jak oblicza się ciężar objętościowy gruntu z uwzględnieniem wyporu wody ($\\gamma'$)?",
+      "back": "$\\gamma' = \\gamma_{sr} - \\gamma_w$ (gdzie $\\gamma_{sr}$ to ciężar gruntu w stanie nasyconym wodą, a $\\gamma_w \\approx 10\\text{ kN/m}^3$ to ciężar objętościowy wody)."
+    },
+    {
+      "front": "Jakiego typu gruntów dotyczy parametr stopień zagęszczenia ($I_D$)?",
+      "back": "Gruntów niespoistych (sypkich, np. piaski, żwiry)."
+    },
+    {
+      "front": "Jakiego typu gruntów dotyczą stopień plastyczności ($I_L$) oraz wskaźnik konsystencji ($I_C$)?",
+      "back": "Gruntów spoistych (np. gliny, iły, pyły)."
+    },
+    {
+      "front": "Co charakteryzuje edometryczny moduł ściśliwości ($M_0$) w odróżnieniu od modułu odkształcenia ($E_0$)?",
+      "back": "$M_0$ jest wyznaczany w warunkach uniemożliwiających odkształcenia boczne (próbka w sztywnym pierścieniu edometru), natomiast $E_0$ dotyczy swobodnego odkształcenia bocznego."
+    },
+    {
+      "front": "Co opisuje współczynnik Poissona ($\\nu$) w podłożu gruntowym?",
+      "back": "Stosunek odkształcenia poprzecznego (bocznego) do odkształcenia podłużnego (pionowego) ściskanego elementu gruntu."
+    },
+    {
+      "front": "Co to jest fundament bezpośredni?",
+      "back": "Fundament przekazujący obciążenia z konstrukcji bezpośrednio na zalegające pod nim warstwy nośne podłoża gruntowego przez płaską podstawę."
+    },
+    {
+      "front": "Jakie podstawowe typy konstrukcji zaliczamy do fundamentów bezpośrednich?",
+      "back": "Stopy fundamentowe, ławy fundamentowe, płyty fundamentowe oraz skrzynie fundamentowe."
+    },
+    {
+      "front": "Pod jakie elementy konstrukcyjne projektuje się zazwyczaj stopy fundamentowe?",
+      "back": "Pod obciążenia punktowe, czyli głównie słupy konstrukcyjne."
+    },
+    {
+      "front": "Pod jakie elementy konstrukcyjne projektuje się ławy fundamentowe?",
+      "back": "Pod obciążenia liniowe, czyli ciągłe ściany (nośne, fundamentowe) lub rzędy gęsto rozstawionych słupów."
+    },
+    {
+      "front": "Jakie kryterium wymiarowe ($L/B$) odróżnia stopę fundamentową od ławy fundamentowej?",
+      "back": "Dla stopy fundamentowej stosunek długości do szerokości spełnia warunek $L/B < 4$ (lub $L/B \\le 5$), natomiast dla ławy fundamentowej $L/B \\ge 4$ (znacznie większa długość niż szerokość)."
+    },
+    {
+      "front": "Kiedy stosuje się płyty fundamentowe zamiennie ze stopami lub ławami?",
+      "back": "W przypadku słabych gruntów podłoża, dużych obciążeń budynku lub gdy łączna powierzchnia stóp/ław przekraczałaby ok. 50-60% powierzchni rzutu budynku."
+    },
+    {
+      "front": "Na jakiej granicy typów posadowień znajdują się studnie i kesony?",
+      "back": "Na granicy posadowienia bezpośredniego i pośredniego (są wykonywane opuszczając je bezpośrednio w grunt, ale sięgają na znaczne głębokości)."
+    },
+    {
+      "front": "Wskaż zjawiska zaliczane do Stanu Granicznego Nośności (SGN / STR / GEO):\n[image: null]",
+      "back": "Utrata stateczności ogólnej, przekroczenie wytrzymałości budowli oraz zniszczenie/utrata wytrzymałości podłoża gruntowego."
+    },
+    {
+      "front": "Które zjawiska w geotechnice zaliczamy do Stanu Granicznego Użytkowania (SGU / SLS)?",
+      "back": "Nadmierne osiadania (przemieszczenia), drgania konstrukcji oraz pęcznienie i przemarzanie gruntu."
+    },
+    {
+      "front": "Co to jest osiadanie fundamentu?",
+      "back": "Pionowe przemieszczenie (odkształcenie) fundamentu i powierzchni obciążonej warstwy gruntu na skutek ściśliwości obciążonego podłoża."
+    },
+    {
+      "front": "Z jakich trzech składowych składa się całkowite osiadanie podłoża ($s$)?",
+      "back": "$s = s_0 + s_c + s_s$ (osiadanie początkowe $s_0$, osiadanie konsolidacyjne $s_c$ oraz osiadanie wtórne $s_s$)."
+    },
+    {
+      "front": "Czym wywołane jest osiadanie konsolidacyjne ($s_c$)?",
+      "back": "Rozpraszaniem nadwyżki ciśnienia wody w porach gruntu wywołanej obciążeniem i odpływem wody z porów w czasie."
+    },
+    {
+      "front": "Czym wywołane jest osiadanie wtórne ($s_s$) gruntu?",
+      "back": "Pełzaniem (ściśliwością wtórną) szkieletu gruntowego wynikającym z odkształceń plastycznych pod działaniem naprężenia efektywnego rozłożonego w długim czasie."
+    },
+    {
+      "front": "Czym są naprężenia pierwotne ($\\sigma_{zp}$) w podłożu gruntowym?",
+      "back": "Naprężenia pionowe wywołane wyłącznie ciężarem własnym nadległych warstw gruntu przed wzniesieniem budowli ($\\sigma_{zp} = \\sum \\gamma_i \\cdot h_i$)."
+    },
+    {
+      "front": "Czym są naprężenia dodatkowe ($\\sigma_{zd}$) w podłożu?",
+      "back": "Przyrost naprężeń w gruncie wywołany wyłącznie zewnętrznym obciążeniem przekazywanym przez nowo wznoszony fundament (ponad naprężenia pierwotne/wtórne)."
+    },
+    {
+      "front": "Od jakich 3 głównych czynników zależy wartość naprężeń dodatkowych $\\sigma_{zd}$ na danej głębokości pod fundamentem?",
+      "back": "1. Wartości nacisku $q$ fundamentu na podłoże;\n2. Wymiarów i kształtu fundamentu ($L$, $B$);\n3. Głębokości $z$ poniżej poziomu posadowienia (uwzględnianej współczynnikiem zaniku $\\eta$)."
+    },
+    {
+      "front": "Jak definuje się mimośród obciążenia ($e_B$) na poziomie podstawy fundamentu?",
+      "back": "Przesunięcie wypadkowej obciążeń pionowych $V$ względem geometrycznego środka podstawy fundamentu, równe $e_B = \\frac{M}{V}$."
+    },
+    {
+      "front": "Jaki jest warunek braku odrywania fundamentu od podłoża gruntowego (warunek rdzenia)?",
+      "back": "$e_B \\le \\frac{B}{6}$ (mimośród nie przekracza $1/6$ szerokości fundamentu)."
+    },
+    {
+      "front": "Jaki kształt ma rozkład nacisków pod podstawa fundamentu, gdy mimośród $e_B = 0$?",
+      "back": "Rozkład prostokątny (równomierny na całej powierzchni fundamentu)."
+    },
+    {
+      "front": "Jaki wykres nacisków powstaje pod fundamentem, gdy $0 < e_B < \\frac{B}{6}$?",
+      "back": "Rozkład trapezowy (brak odrywania, dodatnie naciski na całej szerokości)."
+    },
+    {
+      "front": "Wymień 3 podstawowe sposoby na zwiększenie nośności lub zmniejszenie nacisków stopy fundamentowej na grunt:",
+      "back": "1. Zwiększenie wymiarów geometrycznych podstawy stopy ($B$ i $L$);\n2. Zwiększenie głębokości posadowienia $D$;\n3. Wymiana słabego gruntu pod stopą lub jego wzmocnienie."
+    },
+    {
+      "front": "Czym jest głębokość przemarzania gruntu ($h_z$) i jaki ma wpływ na posadowienie?",
+      "back": "Jest to głębokość, do której grunt zamarza w okresie zimowym. Poziom posadowienia fundamentu $D$ musi znajdować się poniżej tej głębokości ($D > h_z$), aby zapobiec wysadzinom mrozowym."
+    },
+    {
+      "front": "W której strefie klimatycznej Polski wg normy PN-81/B-03020 głębokość przemarzania wynosi $h_z = 1{,}40\\text{ m}$?\n[image: null]",
+      "back": "W strefie IV (północno-wschodni rejon Polski, wokół Suwałk)."
+    },
+    {
+      "front": "Kiedy nie można zastosować posadowienia bezpośredniego i zachodzi konieczność użycia pali?",
+      "back": "Gdy w powierzchniowych warstwach podłoża występują grunty słabonośne lub organiczne o znacznej miąższości, obciążenia są bardzo duże, posadowienie wykonuje się na wodzie lub wymagane ograniczenie osiadań jest krytyczne."
+    },
+    {
+      "front": "Jaka jest główna rola fundamentu pośredniego (palowego)?",
+      "back": "Przekazanie obciążeń z budowli przez słabonośne warstwy gruntu na głębiej zalegające, nośne warstwy podłoża poprzez opór podstawy i tarcie na pobocznicy."
+    },
+    {
+      "front": "Na jakie dwie główne grupy dzielimy pale ze względu na technologię ich wykonania?",
+      "back": "1. Pale przemieszczeniowe (formowane/wprowadzane bez wydobycia gruntu);\n2. Pale wiercone (wykonywane z wydobyciem gruntu na zewnątrz)."
+    },
+    {
+      "front": "Jak wpływa wykonanie pala przemieszczeniowego na grunt otaczający?",
+      "back": "Rozpycha grunt na boki bez jego wydobycia, co powoduje dogęszczenie gruntu wokół pala i wzrost jego ciężaru objętościowego oraz parametrów wytrzymałościowych."
+    },
+    {
+      "front": "Wymień przykłady pali całkowicie przemieszczeniowych prefabrykowanych:",
+      "back": "Pale żelbetowe prefabrykowane (wbijane kafarami), pale drewniane oraz pale rurowe zamknięte od spodu."
+    },
+    {
+      "front": "Wymień przykłady pali przemieszczeniowych formowanych w gruncie:",
+      "back": "Pale Vibro, Vibrex, Franki, Atlas, SDP oraz FDP."
+    },
+    {
+      "front": "Czym różnią się pale CFA od tradycyjnych pali wierconych w rurach osłonowych?",
+      "back": "Pale CFA (Continuous Flight Auger) są wiercone ciągłym świdrem ślimakowym bez rur osłonowych, a mieszanka betonowa jest wpompowywana rdzeniem świdra podczas jego podnoszenia."
+    },
+    {
+      "front": "Jaka jest graniczna wartość średnicy odróżniająca mikropale od tradycyjnych pali?",
+      "back": "Mikropale to pale o małej średnicy, zazwyczaj $d < 300\\text{ mm}$ (lub $d < 200\\text{ mm}$ wg niektórych klasyfikacji)."
+    },
+    {
+      "front": "Na czym polega badanie sondą statyczną CPT (Static Cone Penetration Test)?",
+      "back": "Polega na wciskaniu ze stałą prędkością stożka pomiarowego w podłoże i ciągłym pomiarze oporu pod stożkiem ($q_c$) oraz tarcia na tulei ($f_s$)."
+    },
+    {
+      "front": "Co bada się w podłożu za pomocą dilatometru Marchettiego (DMT)?",
+      "back": "Mierzy ciśnienie gazu rozpychającego elastyczną stalową membranę na płaskiej łopatce wciśniętej w grunt, określając moduł odkształcenia i naprężenia w podłożu."
+    },
+    {
+      "front": "Jak brzmi uproszczony wzór na współczynnik czynnego parcia gruntu ($K_a$) dla gruntu niespoistego przy poziomej powierzchni naziomu?",
+      "back": "$K_a = \\tan^2\\left(45^\\circ - \\frac{\\phi'}{2}\\right)$"
+    },
+    {
+      "front": "Jak oblicza się jednostkowe parcie gruntu ($e_a$) na głębokości $z$ dla gruntu sypkiego?",
+      "back": "$e_a = (q + \\gamma \\cdot z) \\cdot K_a$ (gdzie $q$ to obciążenie naziomu, $\\gamma$ ciężar gruntu, $z$ głębokość)."
+    },
+    {
+      "front": "Czym zajmują się jednostki geologiczno-inżynierskie w procesie budowlanym?",
+      "back": "Badaniem budowy geologicznej podłoża, wykonywaniem odwiertów i sondowań oraz sporządzaniem dokumentacji geotechnicznej niezbędnej do zaprojektowania posadowienia."
+    },
+    {
+      "front": "Czym zajmują się jednostki geodezyjno-kartograficzne na budowie?",
+      "back": "Sporządzaniem map do celów projektowych, wytyczaniem osi i rzędnych wysokościowych obiektu w terenie oraz powykonawczą inwentaryzacją geodezyjną."
+    },
+    {
+      "front": "Co oznacza spójność w warunkach bez drenażu ($c_u$) w gruntach spoistych?",
+      "back": "Wytrzymałość gruntu na ścinanie w warunkach szybkiego obciążenia bez możliwości odpływu wody z porów ($c_u = \\tau_f$ przy $\\phi_u = 0$)."
+    },
+    {
+      "front": "Wymień 4 podstawowe stany konsystencji gruntów spoistych wynikające ze zmiany wilgotności:",
+      "back": "1. Płynna;\n2. Miękkoplastyczna / plastyczna;\n3. Twardoplastyczna;\n4. Zwarta."
+    },
+    {
+      "front": "Co to jest parcie spoczynkowe gruntu ($K_0$)?",
+      "back": "Parcie gruntu wywierane na nieprzesuwną (sztywną) ścianę lub konstrukcję oporową przy braku jakichkolwiek przemieszczeń poziomych podłoża."
+    },
+    {
+      "front": "Czym różni się odpór gruntu (parcie bierne $K_p$) od parcia czynnego ($K_a$)?",
+      "back": "Parcie czynne powstaje, gdy ściana przesuwa się od gruntu (reakcja gruntu maleje). Odpór (parcie bierne) powstaje, gdy ściana jest wciskana w stronę gruntu (grunt stawia maksymalny opór)."
+    }
+  ]
+}

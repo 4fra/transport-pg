@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "kinematyka-dynamika",
+  "title": "Kinematyka, dynamika i bryła sztywna — zestaw startowy",
+  "topic": "kinematyka-dynamika",
+  "problems": [
+    {
+      "id": "rzut-ukosny-zasieg",
+      "difficulty": 1,
+      "statementMd": "Ciało wyrzucono z powierzchni ziemi z prędkością początkową $v_0 = 20\\,\\text{m/s}$ pod kątem $\\alpha = 30^\\circ$ do poziomu. Przyjmując $g = 10\\,\\text{m/s}^2$ i pomijając opór powietrza, wyznacz zasięg rzutu $Z$ oraz maksymalną wysokość $h_{\\max}$.",
+      "hints": [
+        "Rozłóż prędkość początkową na składowe: $v_{0x} = v_0 \\cos\\alpha$ oraz $v_{0y} = v_0 \\sin\\alpha$.",
+        "Całkowity czas lotu wynosi $t_c = \\frac{2 v_0 \\sin\\alpha}{g}$, a zasięg to $Z = v_{0x} t_c$."
+      ],
+      "solutionStepsMd": [
+        "Wyznaczamy składowe prędkości początkowej: $v_{0x} = 20 \\cos 30^\\circ = 10\\sqrt{3}\\,\\text{m/s}$ oraz $v_{0y} = 20 \\sin 30^\\circ = 10\\,\\text{m/s}$.",
+        "Czas wznoszenia do $v_y = 0$: $t_w = \\frac{v_{0y}}{g} = 1\\,\\text{s}$, więc całkowity czas lotu $t_c = 2 t_w = 2\\,\\text{s}$.",
+        "Zasięg rzutu: $$Z = v_{0x} t_c = \\frac{v_0^2 \\sin(2\\alpha)}{g} = 20\\sqrt{3}\\,\\text{m} \\approx 34{,}64\\,\\text{m}.$$",
+        "Maksymalna wysokość: $$h_{\\max} = \\frac{v_0^2 \\sin^2\\alpha}{2g} = \\frac{400 \\cdot \\frac{1}{4}}{20} = 5\\,\\text{m}.$$"
+      ],
+      "answerMd": "$Z = 20\\sqrt{3}\\,\\text{m} \\approx 34{,}64\\,\\text{m}$, $h_{\\max} = 5\\,\\text{m}$",
+      "verificationPy": "v0 = sp.Integer(20); g = sp.Integer(10); a = sp.pi / 6\nZ = v0**2 * sp.sin(2*a) / g\nh = v0**2 * sp.sin(a)**2 / (2*g)\nassert sp.simplify(Z - 20*sp.sqrt(3)) == 0\nassert sp.simplify(h - 5) == 0"
+    },
+    {
+      "id": "rownia-pochyla-tarcie",
+      "difficulty": 1,
+      "statementMd": "Klocek o masie $m = 4\\,\\text{kg}$ zsuwa się z równi pochyłej o kącie nachylenia $\\alpha = 30^\\circ$. Współczynnik tarcia kinetycznego wynosi $\\mu = \\frac{\\sqrt{3}}{6}$. Wyznacz przyspieszenie klocka $a$ (przyjmij $g = 10\\,\\text{m/s}^2$).",
+      "hints": [
+        "W układzie osi wzdłuż równi i prostopadle do niej siła nacisku ma wartość $N = mg\\cos\\alpha$.",
+        "Siła tarcia kinetycznego przeciwdziała ruchowi: $T = \\mu N$."
+      ],
+      "solutionStepsMd": [
+        "Zapisujemy II zasadę dynamiki prostopadle do równi: $N - mg\\cos\\alpha = 0 \\implies N = mg\\cos\\alpha$.",
+        "Wzdłuż równi: $ma = mg\\sin\\alpha - \\mu N = mg(\\sin\\alpha - \\mu\\cos\\alpha)$.",
+        "Po podzieleniu przez masę otrzymujemy wynik niezależny od $m$: $$a = g(\\sin\\alpha - \\mu\\cos\\alpha) = 10\\left(\\frac{1}{2} - \\frac{\\sqrt{3}}{6}\\cdot\\frac{\\sqrt{3}}{2}\\right) = 10\\left(\\frac{1}{2} - \\frac{1}{4}\\right) = 2{,}5\\,\\text{m/s}^2.$$"
+      ],
+      "answerMd": "$a = 2{,}5\\,\\text{m/s}^2$",
+      "verificationPy": "g = sp.Integer(10); a = sp.pi / 6; mu = sp.sqrt(3) / 6\nacc = g * (sp.sin(a) - mu * sp.cos(a))\nassert sp.simplify(acc - sp.Rational(5, 2)) == 0"
+    },
+    {
+      "id": "zasada-zachowania-energii-sprezyna",
+      "difficulty": 2,
+      "statementMd": "Klocek o masie $m = 2\\,\\text{kg}$ puszczono ze spoczynku z wysokości $h = 0{,}8\\,\\text{m}$ po gładkiej krzywej toru i na płaskim odcinku uderza w poziomą sprężynę o stałej $k = 800\\,\\text{N/m}$. Oblicz maksymalne ugięcie sprężyny $x_{\\max}$ (przyjmij $g = 10\\,\\text{m/s}^2$).",
+      "hints": [
+        "Brak tarcia oznacza zachowanie całkowitej energii mechanicznej.",
+        "W chwili maksymalnego ściśnięcia sprężyny prędkość klocka wynosi $0$."
+      ],
+      "solutionStepsMd": [
+        "Porównujemy energię potencjalną grawitacji na starcie z energią potencjalną sprężystości w punkcie zatrzymania: $$mgh = \\frac{1}{2} k x_{\\max}^2.$$",
+        "Wyznaczamy $x_{\\max}$: $$x_{\\max} = \\sqrt{\\frac{2mgh}{k}} = \\sqrt{\\frac{2 \\cdot 2 \\cdot 10 \\cdot 0{,}8}{800}} = \\sqrt{0{,}04} = 0{,}2\\,\\text{m}.$$"
+      ],
+      "answerMd": "$x_{\\max} = 0{,}2\\,\\text{m} = 20\\,\\text{cm}$",
+      "verificationPy": "m = sp.Integer(2); g = sp.Integer(10); h = sp.Rational(4, 5); k = sp.Integer(800)\nx = sp.sqrt(2 * m * g * h / k)\nassert sp.simplify(x - sp.Rational(1, 5)) == 0"
+    },
+    {
+      "id": "zderzenie-niesprezyste-ped",
+      "difficulty": 2,
+      "statementMd": "Wózek o masie $m_1 = 3\\,\\text{kg}$ porusza się z prędkością $v_1 = 6\\,\\text{m/s}$ i zderza się centralnie, całkowicie niesprężyście ze spoczywającym wózkiem o masie $m_2 = 6\\,\\text{kg}$. Wyznacz prędkość końcową połączonych wózków $v_k$ oraz stratę energii kinetycznej $\\Delta E_k$.",
+      "hints": [
+        "W zderzeniu niesprężystym pęd układu jest zachowany, natomiast energia kinetyczna maleje.",
+        "Strata energii to $\\Delta E_k = E_{k,\\text{pocz}} - E_{k,\\text{koń}}$."
+      ],
+      "solutionStepsMd": [
+        "Z zasady zachowania pędu: $m_1 v_1 = (m_1 + m_2) v_k$, więc $$v_k = \\frac{3 \\cdot 6}{3 + 6} = 2\\,\\text{m/s}.$$",
+        "Energia początkowa: $E_{k1} = \\frac{1}{2} m_1 v_1^2 = \\frac{1}{2} \\cdot 3 \\cdot 36 = 54\\,\\text{J}$.",
+        "Energia końcowa: $E_{k2} = \\frac{1}{2} (m_1 + m_2) v_k^2 = \\frac{1}{2} \\cdot 9 \\cdot 4 = 18\\,\\text{J}$.",
+        "Strata energii kinetycznej (zamieniona głównie w ciepło i odkształcenie): $$\\Delta E_k = 54 - 18 = 36\\,\\text{J}.$$"
+      ],
+      "answerMd": "$v_k = 2\\,\\text{m/s}$, $\\Delta E_k = 36\\,\\text{J}$",
+      "verificationPy": "m1, v1, m2 = sp.Integer(3), sp.Integer(6), sp.Integer(6)\nvk = m1 * v1 / (m1 + m2)\ndE = sp.Rational(1, 2)*m1*v1**2 - sp.Rational(1, 2)*(m1 + m2)*vk**2\nassert vk == 2 and dE == 36"
+    },
+    {
+      "id": "walec-staczanie-rownia",
+      "difficulty": 3,
+      "statementMd": "Jednorodny walec o masie $m$ i promieniu $R$ (moment bezwładności $I_0 = \\frac{1}{2} m R^2$) stacza się bez poślizgu z równi pochyłej o kącie $\\alpha$. Wyznacz przyspieszenie środka masy $a$ jako funkcję $g$ i $\\alpha$.",
+      "hints": [
+        "Warunek braku poślizgu wiąże przyspieszenie liniowe z kątowym: $a = \\varepsilon R$.",
+        "Moment siły tarcia statycznego względem środka masy napędza obrót: $T \\cdot R = I_0 \\varepsilon$."
+      ],
+      "solutionStepsMd": [
+        "Równanie ruchu postępowego wzdłuż równi: $ma = mg\\sin\\alpha - T$.",
+        "Równanie ruchu obrotowego względem osi przechodzącej przez środek masy: $I_0 \\varepsilon = T R$.",
+        "Podstawiając $I_0 = \\frac{1}{2} m R^2$ i $\\varepsilon = \\frac{a}{R}$ otrzymujemy $T = \\frac{1}{2} m a$.",
+        "Wstawiamy $T$ do pierwszego równania: $ma + \\frac{1}{2}ma = mg\\sin\\alpha \\implies \\frac{3}{2}ma = mg\\sin\\alpha$.",
+        "Ostatecznie: $$a = \\frac{2}{3} g \\sin\\alpha.$$"
+      ],
+      "answerMd": "$a = \\frac{2}{3} g \\sin\\alpha$",
+      "verificationPy": "m, R, g, alpha, a, T = sp.symbols('m R g alpha a T', positive=True)\nI0 = sp.Rational(1, 2) * m * R**2\neps = a / R\nsol = sp.solve([m*a - (m*g*sp.sin(alpha) - T), I0*eps - T*R], [a, T])\nassert sp.simplify(sol[a] - sp.Rational(2, 3)*g*sp.sin(alpha)) == 0"
+    }
+  ]
+}

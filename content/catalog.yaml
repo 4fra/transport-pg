@@ -8,19 +8,194 @@ semesters:
       - slug: fizyka
         title: "Fizyka I"
         shortTitle: "Fizyka"
-        modules: []
+        modules:
+          - slug: kinematyka
+            title: "Kinematyka i rzuty 2D"
+            order: 1
+            tier: "S"
+            estMinutes: 30
+            summary: "Ruch prostoliniowy, krzywoliniowy, rzuty i ruch po okręgu."
+            cheatSheet:
+              coreFormulas:
+                - "$\\vec{v} = \\frac{d\\vec{r}}{dt}, \\quad \\vec{a} = \\frac{d\\vec{v}}{dt}$"
+                - "$Z = \\frac{v_0^2 \\sin(2\\alpha)}{g}, \\quad h_{\\max} = \\frac{v_0^2 \\sin^2\\alpha}{2g}$"
+                - "$a_n = \\frac{v^2}{R} = \\omega^2 R, \\quad a_s = \\frac{dv}{dt}$"
+              algorithmSteps:
+                - "Narysuj układ współrzędnych i wypisz wektory początkowe ($\\vec{r}_0, \\vec{v}_0, \\vec{a}$)."
+                - "Rozdziel ruch 2D na niezależne składowe $x(t)$ i $y(t)$."
+                - "Dla ruchu po okręgu sprawdź osobno składową styczną $a_s$ i normalną $a_n$."
+                - "Wyeliminuj czas $t$ (wzór bez czasu) lub wstaw warunek brzegowy ($v_y = 0$, $y = 0$)."
+              pitfalls:
+                - "Prędkość średnia na trasie tam i z powrotem to nie średnia arytmetyczna, lecz harmoniczna (dla równych odcinków)."
+                - "Na szczycie rzutu ukośnego $v_y = 0$, ale prędkość całkowita wynosi $v_x = v_0 \\cos\\alpha \\neq 0$."
+                - "Przyspieszenie całkowite w ruchu krzywoliniowym to $a = \\sqrt{a_s^2 + a_n^2}$, nie suma algebraiczna."
+            interactiveReportPath: "/reports/s1/fizyka/kinematyka.html"
+            problemSetPath: "content/s1/fizyka/problems/kinematyka-dynamika.json"
+            flashcardsPath: "content/s1/fizyka/flashcards/kinematyka-dynamika.json"
+            updatedAt: "2026-12-30"
+          - slug: dynamika
+            title: "Dynamika i zasady zachowania"
+            order: 2
+            tier: "S"
+            estMinutes: 40
+            summary: "Zasady Newtona, równia pochyła, tarcie, praca, energia i pęd."
+            cheatSheet:
+              coreFormulas:
+                - "$\\sum \\vec{F} = m\\vec{a}, \\quad T_k = \\mu N$"
+                - "$E_k = \\frac{1}{2}mv^2, \\quad E_p = mgh + \\frac{1}{2}kx^2$"
+                - "$\\vec{p} = m\\vec{v}, \\quad \\Delta \\vec{p} = \\vec{F}\\Delta t$"
+              algorithmSteps:
+                - "Narysuj wszystkie siły działające na każde ciało osobno (ciężkość, reakcja, tarcie, naciąg)."
+                - "Wybierz oś $x$ wzdłuż przewidywanego ruchu i zapisz $\\sum F_x = ma$, $\\sum F_y = 0$."
+                - "Gdy pojawiają się wysokości, sprężyny lub prędkości przed/po — najpierw sprawdź zasadę zachowania energii."
+                - "W zderzeniach zawsze zacznij od zasady zachowania pędu; energię kinetyczną zachowują tylko zderzenia sprężyste."
+              pitfalls:
+                - "Siły akcji i reakcji (III zasada Newtona) działają na dwa różne ciała i nigdy się nie znoszą."
+                - "Siła nacisku na równi pochyłej wynosi $N = mg\\cos\\alpha$, a nie $mg$."
+                - "Tarcie statyczne spełnia $T_s \\le \\mu_s N$ — równość zachodzi dopiero na granicy ruszenia."
+            interactiveReportPath: "/reports/s1/fizyka/dynamika.html"
+            problemSetPath: "content/s1/fizyka/problems/kinematyka-dynamika.json"
+            quizPath: "content/s1/fizyka/quizzes/dynamika.json"
+            flashcardsPath: "content/s1/fizyka/flashcards/kinematyka-dynamika.json"
+            updatedAt: "2026-12-30"
+          - slug: bryla-sztywna
+            title: "Bryła sztywna i ruch obrotowy"
+            order: 3
+            tier: "S"
+            estMinutes: 35
+            summary: "Moment bezwładności, twierdzenie Steinera, toczenie bez poślizgu i moment pędu."
+            cheatSheet:
+              coreFormulas:
+                - "$M = I\\varepsilon, \\quad I = I_0 + md^2$"
+                - "$E_k = \\frac{1}{2}mv^2 + \\frac{1}{2}I_0\\omega^2$"
+                - "$a = \\varepsilon R \\quad (\\text{brak poślizgu})$"
+              algorithmSteps:
+                - "Wskaż oś obrotu i oblicz moment bezwładności $I$ (użyj Steinera, gdy oś nie przechodzi przez środek masy)."
+                - "Zapisz równanie ruchu postępowego ($ma = \\sum F$) i obrotowego ($I_0\\varepsilon = \\sum M$)."
+                - "Połącz równania więzem kinematycznym $a = \\varepsilon R$ (albo $v = \\omega R$ w bilansie energii)."
+                - "Wyznacz przyspieszenie, naciąg nici lub prędkość na końcu równi."
+              pitfalls:
+                - "Przy toczeniu bez poślizgu tarcie statyczne nie wykonuje pracy, ale jest konieczne do nadania obrotu."
+                - "Walec pełny ($I_0 = \\frac{1}{2}mR^2$) i obręcz ($I_0 = mR^2$) mają różne przyspieszenia na tej samej równi."
+                - "W twierdzeniu Steinera $d$ to odległość osi od osi przechodzącej przez środek masy, nie dowolny promień."
+            interactiveReportPath: "/reports/s1/fizyka/bryla-sztywna.html"
+            problemSetPath: "content/s1/fizyka/problems/kinematyka-dynamika.json"
+            updatedAt: "2026-12-30"
+          - slug: ruch-drgajacy
+            title: "Ruch drgający i tłumienie"
+            order: 4
+            tier: "A"
+            estMinutes: 25
+            summary: "Ruch harmoniczny prosty, energia oscylatora, drgania tłumione i rezonans."
+            cheatSheet:
+              coreFormulas:
+                - "$x(t) = A\\cos(\\omega_0 t + \\varphi_0), \\quad \\omega_0 = \\sqrt{\\frac{k}{m}}$"
+                - "$T = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad T_{\\text{wah}} = 2\\pi\\sqrt{\\frac{l}{g}}$"
+                - "$A(t) = A_0 e^{-\\beta t}, \\quad \\omega = \\sqrt{\\omega_0^2 - \\beta^2}$"
+              algorithmSteps:
+                - "Wyznacz częstość własną $\\omega_0$ z parametrów układu ($k, m$ lub $l, g$ lub $I, d$)."
+                - "Z warunków początkowych $x(0)$ i $v(0)$ wylicz amplitudę $A$ oraz fazę początkową $\\varphi_0$."
+                - "Dla drgań tłumionych wyznacz współczynnik tłumienia $\\beta = \\frac{b}{2m}$ i porównaj z $\\omega_0$."
+              pitfalls:
+                - "Prędkość maksymalna $v_{\\max} = A\\omega_0$ występuje w położeniu równowagi, a $a_{\\max} = A\\omega_0^2$ w wychyleniu maksymalnym."
+                - "W wahadle fizycznym podstawiasz odległość osi od środka masy $d$, nie całkowitą długość pręta."
+            interactiveReportPath: "/reports/s1/fizyka/ruch-drgajacy.html"
+            updatedAt: "2026-12-30"
+          - slug: fale-mechaniczne
+            title: "Fale mechaniczne i akustyka"
+            order: 5
+            tier: "A"
+            estMinutes: 25
+            summary: "Równanie fali harmonicznej, fale na strunie, fala stojąca i efekt Dopplera."
+            cheatSheet:
+              coreFormulas:
+                - "$y(x,t) = A\\sin\\left(\\omega t \\mp kx + \\varphi_0\\right), \\quad v = \\lambda f = \\frac{\\omega}{k}$"
+                - "$v_{\\text{struna}} = \\sqrt{\\frac{F_n}{\\mu}}, \\quad f_n = \\frac{nv}{2L}$"
+                - "$f' = f \\frac{v \\pm v_O}{v \\mp v_Z}$"
+              algorithmSteps:
+                - "Odczytaj z równania fali wartości $A, \\omega, k$ oraz znak przed $kx$ (minus = fala w prawo)."
+                - "Oblicz $T = \\frac{2\\pi}{\\omega}$, $\\lambda = \\frac{2\\pi}{k}$ oraz prędkość fazową $v = \\frac{\\omega}{k}$."
+                - "W efekcie Dopplera sprawdź, czy zbliżanie się źródła/obserwatora ma zwiększyć częstotliwość."
+              pitfalls:
+                - "Nie myl prędkości fazowej fali $v = \\omega/k$ z maksymalną prędkością drgań cząstki $v_y = A\\omega$."
+                - "Odległość między sąsiednimi węzłami fali stojącej wynosi $\\lambda/2$, a nie $\\lambda$."
+            interactiveReportPath: "/reports/s1/fizyka/fale-mechaniczne.html"
+            updatedAt: "2026-12-30"
       - slug: matematyka
         title: "Matematyka"
         shortTitle: "Matematyka"
-        modules: []
+        modules:
+          - slug: granice-i-pochodne
+            title: "Granice funkcji i rachunek różniczkowy"
+            order: 1
+            tier: "S"
+            estMinutes: 40
+            summary: "Usuwanie symboli nieoznaczonych, granice z liczbą e, de l'Hospital, pochodne i ekstrema."
+            cheatSheet:
+              coreFormulas:
+                - "$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\quad \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e$"
+                - "$(uv)' = u'v + uv', \\quad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$"
+                - "$f'(x_0) = 0 \\land f''(x_0) < 0 \\implies \\max_{\\text{lok}}$"
+              algorithmSteps:
+                - "Podstaw wartość graniczną i rozpoznaj symbol nieoznaczony ($\\frac{0}{0}, \\frac{\\infty}{\\infty}, 1^\\infty$)."
+                - "Uprość algebraicznie (rozkład, sprzężenie) lub zastosuj regułę de l'Hospitala."
+                - "Przy badaniu ekstremów wyznacz dziedzinę, policz $f'(x)$, znajdź miejsca zerowe i sprawdź zmianę znaku $f'(x)$ lub znak $f''(x)$."
+              pitfalls:
+                - "Regułę de l'Hospitala wolno stosować wyłącznie dla $\\frac{0}{0}$ oraz $\\frac{\\infty}{\\infty}$ — nigdy w ciemno!"
+                - "W wyrażeniach typu $1^\\infty$ zawsze sprowadzaj potęgę do postaci z liczbą $e$."
+                - "Pamiętaj o pochodnej funkcji wewnętrznej w regule łańcuchowej."
+            interactiveReportPath: "/reports/s1/matematyka/granice-i-pochodne.html"
+            problemSetPath: "content/s1/matematyka/problems/granice-i-pochodne.json"
+            updatedAt: "2026-12-30"
       - slug: geometria-wykreslna
         title: "Geometria wykreślna"
         shortTitle: "Geometria"
-        modules: []
+        modules:
+          - slug: przekroje-i-klad
+            title: "Przekroje, przebicia i kład płaszczyzny"
+            order: 1
+            tier: "S"
+            estMinutes: 35
+            summary: "Wyznaczanie punktów przebicia, przekrojów płaszczyznami rzutującymi, widoczność i kład."
+            cheatSheet:
+              coreFormulas:
+                - "$\\text{Linia odnośna} \\perp x_{12}$"
+                - "$\\text{Kąt nachylenia i wielkość rzeczywista} \\implies \\text{kład lub transformacja}$"
+              algorithmSteps:
+                - "Ustal punkty przecięcia śladów płaszczyzny rzutującej z krawędziami bryły."
+                - "Przenieś punkty prostopadle odnoszącymi na drugi rzut dokładnie na odpowiednie krawędzie."
+                - "Sprawdź widoczność każdej krawędzi (obserwator patrzy z góry na rzut poziomy i z przodu na pionowy)."
+                - "Zastosuj kład płaszczyzny wokół warstwicy, aby uzyskać wielkość rzeczywistą figury."
+              pitfalls:
+                - "Brak prostopadłości linii odnośnych do osi $x_{12}$ natychmiast psuje cały rysunek."
+                - "Widoczność zmienia się w punkcie przebicia oraz na konturze bryły."
+            interactiveReportPath: "/reports/s1/geometria-wykreslna/przekroje-i-klad.html"
+            updatedAt: "2026-12-30"
       - slug: podstawy-budownictwa
         title: "Podstawy budownictwa"
         shortTitle: "Budownictwo"
-        modules: []
+        modules:
+          - slug: fundamenty-i-parcie
+            title: "Fundamenty, grunty i Eurokod 7"
+            order: 1
+            tier: "S"
+            estMinutes: 35
+            summary: "Fundamenty bezpośrednie i pośrednie, stany SGN/SGU, parcie gruntu i naciski krawędziowe."
+            cheatSheet:
+              coreFormulas:
+                - "$e_B = \\frac{M}{V}, \\quad |e_B| \\le \\frac{B}{6} \\implies \\text{cała podstawa ściskana}$"
+                - "$q_{1,2} = \\frac{V}{B\\cdot L}\\left(1 \\pm \\frac{6e_B}{B}\\right)$"
+                - "$K_a = \\tan^2\\left(45^\\circ - \\frac{\\varphi}{2}\\right)$"
+              algorithmSteps:
+                - "Sprawdź jednostki wszystkich sił ($\\text{kN}$) i wymiarów ($\\text{m}$) — naprężenia podawaj w $\\text{kPa}$."
+                - "Zsumuj siły pionowe $V$ i zredukuj momenty do środka podstawy fundamentu."
+                - "Oblicz mimośród $e_B = M/V$ i sprawdź warunek rdzenia $B/6$ przed użyciem wzoru trapezowego."
+              pitfalls:
+                - "Wzór trapezowy na $q_1, q_2$ obowiązuje tylko wtedy, gdy wypadkowa leży w rdzeniu ($|e_B| \\le B/6$)."
+                - "W symbolach gruntów wg Eurokodu 7 frakcję główną zapisuje się na końcu oznaczenia."
+            interactiveReportPath: "/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html"
+            flashcardsPath: "content/s1/podstawy-budownictwa/flashcards/fundamenty-ec7.json"
+            updatedAt: "2026-12-30"
       - slug: podstawy-systemow-transportowych
         title: "Podstawy systemów transportowych"
         shortTitle: "Systemy transp."

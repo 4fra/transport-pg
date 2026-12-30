@@ -2,10 +2,88 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "c74174bc5fd41918a5d9e550da760a0dfc4f7ac872570a419c4ea0970bff1680",
+      "sha256": "c0c60f570926a8353e9837bca35e4ca963c82e359dbeee8ad262f43e53816778",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 1471
+      "bytes": 13816
+    },
+    "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
+      "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 13603
+    },
+    "content/s1/fizyka/problems/kinematyka-dynamika.json": {
+      "sha256": "21afc11522ebbd0eae26d4d65acd9359eb497aff23d10da4be2c7de64e042f27",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 7194
+    },
+    "content/s1/fizyka/quizzes/dynamika.json": {
+      "sha256": "9e3aaf7f8d568990a15ada36a84bd4ca5293cc02a6d7afc5736f922f3b9cde03",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 7793
+    },
+    "content/s1/matematyka/problems/granice-i-pochodne.json": {
+      "sha256": "e9f9f90bff56f532c001650493284a27d7e39aaf15ffeea80d7c32512d13bd2d",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 4941
+    },
+    "content/s1/podstawy-budownictwa/flashcards/fundamenty-ec7.json": {
+      "sha256": "958f537451823885c57097116a3e0ff449e6680a8827d859ef8dc3ca117fc7aa",
+      "normalizerVersion": "1.0.0",
+      "kind": "flashcards",
+      "bytes": 17311
+    },
+    "public/reports/s1/fizyka/bryla-sztywna.html": {
+      "sha256": "6f965521bb56ef2a8d0a3baab946ce445a77b015d9499cd0b0fbbd8a8e6ee199",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 124969
+    },
+    "public/reports/s1/fizyka/dynamika.html": {
+      "sha256": "4032f853eff27f9b54664f5620ea4c79c01f015bc9db13875d92d781d80cbd6a",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 142669
+    },
+    "public/reports/s1/fizyka/fale-mechaniczne.html": {
+      "sha256": "f30acf20adff77fd6e1e456de4f87073228345dfb70ea976ad378373fd095ec9",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 114431
+    },
+    "public/reports/s1/fizyka/kinematyka.html": {
+      "sha256": "3be00abe6649076168325cfecd0c3bf1e6dd1ced96042b5f9eae44575699bbf6",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 135092
+    },
+    "public/reports/s1/fizyka/ruch-drgajacy.html": {
+      "sha256": "d2cd553cb5e3f961c7798821bdd8dba10f3eb10b7b74a1396fd4423948ac12d9",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 99770
+    },
+    "public/reports/s1/geometria-wykreslna/przekroje-i-klad.html": {
+      "sha256": "ed225442c67b58700f72edc4de52158ec44e771decc565c5d2ca11f02b9be38a",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 143784
+    },
+    "public/reports/s1/matematyka/granice-i-pochodne.html": {
+      "sha256": "aae5ce9dd6b04722e7bdb199785465ff495fd22956f738cbb108bfbb61a42502",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 136051
+    },
+    "public/reports/s1/podstawy-budownictwa/fundamenty-i-parcie.html": {
+      "sha256": "8b606b49e7164e7cf3264bb5db1ddd7316596a9535ef1432459cef806b41d0fc",
+      "normalizerVersion": "1.0.0",
+      "kind": "report-html",
+      "bytes": 147744
     }
   }
 }

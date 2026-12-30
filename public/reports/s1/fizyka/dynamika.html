@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Kompendium i trenażer z dynamiki oraz zasad zachowania — Kolokwium z fizyki</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e09f5f;
+      --focus: #dfaa5b;
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 12%, transparent);
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 38%, transparent);
+      --positive-border: color-mix(in srgb, var(--positive) 38%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 40%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.45rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.07;
+      margin-top: var(--space-sm);
+      max-width: 24ch;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-md);
+      line-height: 1.5;
+    }
+    .hero-lede {
+      margin-top: var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+    .hero-lede strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .scope-notice {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      max-width: 72ch;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .scope-notice strong { color: var(--primary); }
+
+    /* Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .telemetry-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .telemetry-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .telemetry-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section Jump Nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .jump-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Sections */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .section-block:first-child {
+      border-top: none;
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-top: var(--space-xs);
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-lede {
+      margin-top: var(--space-sm);
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Panels & Observation Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-chip.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Asymmetric Layout Grids */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Checklist (70% Scheme) */
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .checklist-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .checklist-item.is-done {
+      background: var(--positive-tint);
+      border-color: var(--positive-border);
+    }
+    .check-toggle {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: var(--background);
+      border: var(--hairline-strong);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+    .checklist-item.is-done .check-toggle {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .check-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .check-desc {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 6px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Form Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+    }
+    select, input[type="number"] {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+    select { padding-right: var(--space-xl); }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Readouts Grid */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .readout-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .readout-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .readout-num {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .readout-num.is-brass { color: var(--primary); }
+    .readout-num.is-sky { color: var(--tertiary); }
+    .readout-num.is-mint { color: var(--positive); }
+    .readout-num.is-coral { color: var(--data-4); }
+
+    /* SVG & Canvas Wells */
+    .viz-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .canvas-container {
+      width: 100%;
+      min-height: 310px;
+      height: 310px;
+      position: relative;
+    }
+    .canvas-container canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Energy Bar Breakdown */
+    .energy-bar-wrap {
+      margin-top: var(--space-md);
+    }
+    .energy-bar-track {
+      height: 22px;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: flex;
+      overflow: hidden;
+    }
+    .energy-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .energy-seg-ek { background: var(--data-2); }
+    .energy-seg-ep { background: var(--data-3); }
+    .energy-seg-heat { background: var(--data-4); }
+    .energy-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: none; }
+    .td-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    /* Diagnostic Quiz Cards (Błędołap) */
+    .trap-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .trap-claim {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--data-4);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.96rem;
+    }
+    .trap-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .trap-opt-btn {
+      justify-content: flex-start;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 400;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .trap-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .trap-opt-btn.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .trap-opt-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .trap-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .trap-feedback.visible { display: block; }
+    .trap-feedback.ok {
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+    }
+    .trap-feedback.err {
+      background: var(--error-tint);
+      border: 1px solid var(--error-border);
+    }
+
+    /* Problem Trainer */
+    .problem-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .problem-title {
+      font-size: var(--subhead-size);
+      margin-top: var(--space-xs);
+    }
+    .problem-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      align-items: start;
+    }
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .step-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 3px solid var(--tertiary);
+    }
+    .step-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .step-box-content {
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .problem-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      align-items: center;
+    }
+
+    /* Inline status toast */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      margin-left: var(--space-sm);
+    }
+
+    /* Collapsible details */
+    details.theory-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.theory-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.theory-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Footer */
+    .observatory-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-lab,
+      .problem-body-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .problem-card, .trap-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/fizyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Fizyka I</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Dynamika i zasady zachowania</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <span class="coord-label">KOLOKWIUM Z FIZYKI • TERMIN 23.11.2026 • MATERIAŁ WYKŁADOWO-ĆWICZENIOWY</span>
+      <h1 class="title">Kompendium i trenażer z <em>dynamiki</em> oraz zasad zachowania</h1>
+      <div class="deck-brass">DYNAMIKA PUNKTU MATERIALNEGO • UKŁADY KLOCKÓW • RÓWNIA POCHYŁA I TARCIE • SIŁY BEZWŁADNOŚCI • ZZP + ZZE</div>
+
+      <p class="hero-lede">
+        Zintegrowany raport przygotowawczy łączący teorię z wykładów (układy inercjalne i nieinercjalne, charakterystyka tarcia, zasada zachowania pędu i energii) z metodyką zadań tablicowych dra Witkowskiego i z ćwiczeń rachunkowych. Zaprojektowany tak, aby wyeliminować typowe błędy znaków, rzuty sił oraz pochopne stosowanie zasady zachowania energii w zderzeniach niesprężystych.
+      </p>
+
+      <div class="scope-notice" role="note">
+        <strong>Zakres materiału — bez bryły sztywnej:</strong> Niniejsze kompendium w 100% skupia się na dynamice punktu materialnego, układach punktów materialnych połączonych nićmi oraz zasadach zachowania (praca, moc, energia, pęd, zderzenia). Ruch obrotowy bryły sztywnej, momenty bezwładności \(I\) oraz momenty sił \(M = I\varepsilon\) zostały świadomie wyłączone z opracowania.
+      </div>
+
+      <div class="telemetry-grid" aria-label="Postęp przygotowania do kolokwium">
+        <div class="telemetry-tile">
+          <span class="telemetry-label">Schemat 70% punktów</span>
+          <span class="telemetry-value" id="stat-checklist">0 / 5</span>
+          <span class="telemetry-note">odhaczone etapy metodyki</span>
+        </div>
+        <div class="telemetry-tile">
+          <span class="telemetry-label">Błędołap kolokwialny</span>
+          <span class="telemetry-value" id="stat-traps">0 / 6</span>
+          <span class="telemetry-note">zdiagnozowane pułapki</span>
+        </div>
+        <div class="telemetry-tile">
+          <span class="telemetry-label">Pewniaki tablicowe</span>
+          <span class="telemetry-value" id="stat-problems">0 / 6</span>
+          <span class="telemetry-note">opanowane zadania</span>
+        </div>
+        <div class="telemetry-tile">
+          <span class="telemetry-label">Gotowość łączna</span>
+          <span class="telemetry-value" id="stat-total">0%</span>
+          <span class="telemetry-note" id="stat-total-note">zacznij od schematu lub laboratorium</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" onclick="exportStudySheet()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          Eksportuj notatkę do kolokwium (.txt)
+        </button>
+        <button type="button" class="btn-secondary" id="btn-reset-all" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          Resetuj postęp
+        </button>
+        <span class="inline-status" id="global-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <nav class="jump-nav" aria-label="Nawigacja po sekcjach">
+        <a class="jump-link" href="#schemat">1. Schemat 70%</a>
+        <a class="jump-link" href="#rownia">2. Symulator równi</a>
+        <a class="jump-link" href="#zderzenia">3. Zderzenia ZZP + ZZE</a>
+        <a class="jump-link" href="#wzory">4. Karta wzorów i bezwładność</a>
+        <a class="jump-link" href="#bledolap">5. Błędołap (6 pułapek)</a>
+        <a class="jump-link" href="#trenazer">6. Trenażer pewniaków</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SEKCJA 1: ŻELAZNY SCHEMAT 70% PUNKTÓW -->
+    <section class="section-block" id="schemat">
+      <div class="section-head">
+        <span class="coord-label">ETAP 01 • METODYKA ROZWIĄZYWANIA ZADAŃ</span>
+        <h2 class="section-title">Żelazny schemat <em>70% punktów</em> dra Witkowskiego</h2>
+        <p class="section-lede">
+          Na kolokwium większość punktów zdobywa się przed pierwszym obliczeniem liczbowym: za poprawny szkic wektorowy, rozdzielenie ciał, spójny układ współrzędnych i czyste wyprowadzenie symboliczne. Jak podkreślano na ćwiczeniach, po przeczytaniu treści na twarzy nie powinno pojawiać się przerażenie, lecz „błogi uśmiech” — bo każdy układ klocków rozwiązuje się według tego samego pięcioetapowego algorytmu.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div class="control-label-row" style="margin-bottom: var(--space-md);">
+            <span class="coord-label">CHECKLISTA EGZAMINACYJNA (ZAPISYWANA AUTOMATYCZNIE)</span>
+            <span class="badge badge-brass" id="checklist-badge">0 / 5 GOTOWE</span>
+          </div>
+          <div class="progress-track" style="margin-bottom: var(--space-md);">
+            <div class="progress-fill" id="checklist-progress" style="width: 0%;"></div>
+          </div>
+          <div class="checklist-list" id="checklist-container"></div>
+        </div>
+
+        <aside class="panel-low">
+          <span class="badge">WZORZEC Z ĆWICZEŃ 5 • PURYZM WEKTOROWY</span>
+          <h3 style="font-size: var(--subhead-size); margin-top: var(--space-sm);">Dlaczego na rysunku piszemy \(\vec{N}_1\) oraz \(\vec{N}_2\), a nie jedno \(\vec{N}\)?</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+            Wektory są równe tylko wtedy, gdy oprócz długości mają ten sam kierunek i <strong>zwrot</strong>. Siły naciągu nici działają na różne ciała i mają przeciwne zwroty (\(\vec{N}_1 = -\vec{N}_2\)). Dopiero założenie, że nić jest <strong>nieważka</strong> (nie wymaga różnicy sił do własnego przyspieszenia) i <strong>nierozciągliwa</strong> (brak siły sprężystości, oba klocki mają to samo \(a\)), pozwala zapisać równość wartości: \(|\vec{N}_1| = |\vec{N}_2| = N\).
+          </p>
+
+          <div class="observation-well" style="margin-top: var(--space-md); font-size: 0.88rem; line-height: 1.6;">
+            <div style="color: var(--tertiary); margin-bottom: var(--space-xs);">CAŁY UKŁAD VS CIAŁO OSOBNO (ĆW. 5, ZAD. 3):</div>
+            <div>1. Cały układ (siły wewnętrzne \(N_1, N_2\) się znoszą):</div>
+            <div>\(F - \mu m_1 g - \mu m_2 g = (m_1 + m_2)a \implies a = \frac{F}{m_1+m_2} - \mu g\)</div>
+            <div style="margin-top: var(--space-sm);">2. Tylko klocek \(m_2\) (wyznacza naciąg \(N\)):</div>
+            <div>\(N - \mu m_2 g = m_2 a \implies N = m_2\left(\frac{F}{m_1+m_2} - \mu g + \mu g\right) = \frac{m_2}{m_1+m_2}F\)</div>
+            <div style="color: var(--positive); margin-top: var(--space-xs);">Wniosek symboliczny: \(\mu g\) skraca się! Naciąg nie zależy od tarcia ani od \(g\).</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEKCJA 2: INTERAKTYWNA RÓWNIA POCHYŁA -->
+    <section class="section-block" id="rownia">
+      <div class="section-head">
+        <span class="coord-label">ETAP 02 • LABORATORIUM INTERAKTYWNE</span>
+        <h2 class="section-title">Równia pochyła, nacisk <em>\(N\)</em> i przejście \(T_s \to T_k\)</h2>
+        <p class="section-lede">
+          Wykład 3 i ćwiczenia 5 pokazują dwie najczęstsze pułapki: po pierwsze, tarcie statyczne \(T_s\) rośnie proporcjonalnie do siły zewnętrznej aż do progu \(T_{s,\max} = \mu_s N\), po czym po ruszeniu gwałtownie spada do stałej wartości tarcia kinetycznego \(T_k = \mu_k N\). Po drugie, gdy siła ciągnąca \(\vec{F}\) działa pod kątem \(\beta\) do powierzchni, jej pionowa składowa zmienia nacisk \(N = mg\cos\alpha - F\sin\beta\), a tym samym zmienia wartość siły tarcia!
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="preset-row" aria-label="Gotowe scenariusze równi pochyłej">
+          <button type="button" class="btn-secondary" onclick="applyInclinePreset('slide')">Zsuwanie swobodne (ćw. 5)</button>
+          <button type="button" class="btn-secondary" onclick="applyInclinePreset('angled')">Ciągnięcie pod kątem β = 30°</button>
+          <button type="button" class="btn-secondary" onclick="applyInclinePreset('press')">Dociskanie do równi (β = −25°)</button>
+          <button type="button" class="btn-secondary" onclick="applyInclinePreset('threshold')">Granica ruszenia (T_s,max)</button>
+        </div>
+
+        <div class="split-lab">
+          <div>
+            <div class="viz-well">
+              <svg id="incline-svg" class="viz-svg" viewBox="0 0 640 360" role="img" aria-label="Interaktywny diagram sił na równi pochyłej"></svg>
+            </div>
+
+            <div class="viz-well" style="margin-top: var(--space-md);">
+              <div class="control-label-row" style="padding: 0 var(--space-xs) var(--space-xs);">
+                <span class="coord-label">WYKRES TARCIA |T(F)| — PRZEJŚCIE STATYCZNEGO W KINETYCZNE</span>
+                <span class="badge" id="incline-regime-badge">STAN: SPOCZYNEK</span>
+              </div>
+              <svg id="friction-chart-svg" class="viz-svg" viewBox="0 0 640 205" role="img" aria-label="Wykres zależności siły tarcia od siły zewnętrznej F"></svg>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls-grid">
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="inc-alpha">Kąt równi α</label>
+                  <span class="control-val" id="val-alpha">30°</span>
+                </div>
+                <input type="range" id="inc-alpha" min="0" max="60" step="1" value="30" oninput="updateInclineSim()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="inc-mass">Masa klocka m</label>
+                  <span class="control-val" id="val-mass">4.0 kg</span>
+                </div>
+                <input type="range" id="inc-mass" min="0.5" max="15" step="0.5" value="4" oninput="updateInclineSim()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="inc-mus">Wsp. statyczny μ_s</label>
+                  <span class="control-val" id="val-mus">0.45</span>
+                </div>
+                <input type="range" id="inc-mus" min="0.05" max="0.80" step="0.01" value="0.45" oninput="updateInclineMus()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="inc-muk">Wsp. kinetyczny μ_k</label>
+                  <span class="control-val" id="val-muk">0.30</span>
+                </div>
+                <input type="range" id="inc-muk" min="0.05" max="0.75" step="0.01" value="0.30" oninput="updateInclineMuk()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="inc-force">Siła zewnętrzna F</label>
+                  <span class="control-val" id="val-force">32 N</span>
+                </div>
+                <input type="range" id="inc-force" min="0" max="160" step="1" value="32" oninput="updateInclineSim()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="inc-beta">Kąt siły ciągnącej β</label>
+                  <span class="control-val" id="val-beta">25°</span>
+                </div>
+                <input type="range" id="inc-beta" min="-45" max="60" step="1" value="25" oninput="updateInclineSim()">
+              </div>
+            </div>
+
+            <div class="control-field" style="margin-top: var(--space-md);">
+              <label class="control-label" for="inc-g">Przyjęte przyspieszenie g</label>
+              <select id="inc-g" onchange="updateInclineSim()">
+                <option value="9.81">9.81 m/s² (standardowe)</option>
+                <option value="10">10.0 m/s² (jak na ćwiczeniach 5)</option>
+              </select>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-card">
+                <div class="readout-label">Nacisk N (= R)</div>
+                <div class="readout-num is-mint" id="out-normal">20.4 N</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-label">Próg T_s,max</div>
+                <div class="readout-num is-brass" id="out-tsmax">9.2 N</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-label">Aktualne tarcie T</div>
+                <div class="readout-num is-coral" id="out-friction">9.4 N</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-label">Przyspieszenie a</div>
+                <div class="readout-num is-sky" id="out-accel">0.00 m/s²</div>
+              </div>
+            </div>
+
+            <div class="observation-well" style="margin-top: var(--space-md); font-size: 0.85rem; line-height: 1.55;" id="incline-math-log">
+              Ładowanie równań równi…
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 3: SYMULATOR ZDERZEŃ ZZP + ZZE I WAHADŁA -->
+    <section class="section-block" id="zderzenia">
+      <div class="section-head">
+        <span class="coord-label">ETAP 03 • DYNAMIKA ZDERZEŃ I WAHADŁO BALISTYCZNE</span>
+        <h2 class="section-title">Zderzenia <em>ZZP + ZZE</em> z ubytkiem energii na ciepło</h2>
+        <p class="section-lede">
+          W zderzeniu niesprężystym („gdy ciała łączą się jak z plasteliny”) zasada zachowania energii mechanicznej NIE działa — część energii kinetycznej zamienia się w energię wewnętrzną odkształcenia i ciepło \(Q = E_{k,\text{przed}} - E_{k,\text{po}} > 0\). Dlatego przy wahadle balistycznym (ćwiczenia 6) zawsze rozdzielamy ruch na dwa niezależne etapy: Etap I (krótki styk — tylko ZZP) oraz Etap II (wznoszenie w polu grawitacji — tylko ZZE).
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="preset-row" aria-label="Tryby i presety zderzeń">
+          <button type="button" class="btn-secondary btn-chip active" id="mode-pendulum" onclick="setCollisionMode('pendulum')">Wahadło balistyczne (Etap I + II)</button>
+          <button type="button" class="btn-secondary btn-chip" id="mode-track" onclick="setCollisionMode('track')">Tor płaski (2 ciała)</button>
+          <button type="button" class="btn-secondary" onclick="applyCollisionPreset('cw6_bullet')">Preset: Ćw. 6 (M = 5m)</button>
+          <button type="button" class="btn-secondary" onclick="applyCollisionPreset('cw6_equal')">Preset: Ćw. 6 (2 kulki ołowiane m₁=m₂)</button>
+          <button type="button" class="btn-secondary" onclick="applyCollisionPreset('elastic')">Preset: Zderzenie sprężyste (e = 1)</button>
+        </div>
+
+        <div class="split-lab">
+          <div>
+            <div class="viz-well">
+              <div class="control-label-row" style="padding: 0 var(--space-xs) var(--space-xs);">
+                <span class="coord-label" id="col-stage-label">GOTOWOŚĆ • ETAP I: ZDERZENIE (ZZP) → ETAP II: WZNOSZENIE (ZZE)</span>
+                <span class="badge badge-brass" id="col-type-badge">NIESPRĘŻYSTE (e = 0.00)</span>
+              </div>
+              <div class="canvas-container">
+                <canvas id="collision-canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="energy-bar-wrap">
+              <div class="control-label-row">
+                <span class="coord-label">BILANS ENERGII CAŁKOWITEJ (100% = E_k,przed)</span>
+                <span class="control-val" id="col-eff-text">Sprawność mech.: 16.7%</span>
+              </div>
+              <div class="energy-bar-track" aria-label="Podział energii na energię kinetyczną, potencjalną i ciepło">
+                <div class="energy-seg energy-seg-ek" id="bar-ek" style="width: 17%;"></div>
+                <div class="energy-seg energy-seg-ep" id="bar-ep" style="width: 0%;"></div>
+                <div class="energy-seg energy-seg-heat" id="bar-heat" style="width: 83%;"></div>
+              </div>
+              <div class="energy-legend">
+                <span class="legend-item"><span class="legend-dot" style="background: var(--data-2);"></span><span id="leg-ek">E_k,po: 0.0 J</span></span>
+                <span class="legend-item"><span class="legend-dot" style="background: var(--data-3);"></span><span id="leg-ep">E_p,max (mgh): 0.0 J</span></span>
+                <span class="legend-item"><span class="legend-dot" style="background: var(--data-4);"></span><span id="leg-heat">Ciepło Q (strata): 0.0 J</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls-grid">
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="col-m1">Masa m₁ (pocisk)</label>
+                  <span class="control-val" id="val-col-m1">1.0 kg</span>
+                </div>
+                <input type="range" id="col-m1" min="0.2" max="10" step="0.2" value="1" oninput="updateCollisionParams()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="col-m2">Masa m₂ (kula / cel)</label>
+                  <span class="control-val" id="val-col-m2">5.0 kg</span>
+                </div>
+                <input type="range" id="col-m2" min="0.5" max="15" step="0.5" value="5" oninput="updateCollisionParams()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="col-v1">Prędkość v₁</label>
+                  <span class="control-val" id="val-col-v1">12.0 m/s</span>
+                </div>
+                <input type="range" id="col-v1" min="2" max="30" step="0.5" value="12" oninput="updateCollisionParams()">
+              </div>
+
+              <div class="control-field" id="col-v2-field" style="display: none;">
+                <div class="control-label-row">
+                  <label class="control-label" for="col-v2">Prędkość v₂</label>
+                  <span class="control-val" id="val-col-v2">-4.0 m/s</span>
+                </div>
+                <input type="range" id="col-v2" min="-15" max="15" step="0.5" value="-4" oninput="updateCollisionParams()">
+              </div>
+
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="col-e">Wsp. restytucji e</label>
+                  <span class="control-val" id="val-col-e">0.00</span>
+                </div>
+                <input type="range" id="col-e" min="0" max="1" step="0.05" value="0" oninput="updateCollisionParams()">
+              </div>
+            </div>
+
+            <div class="problem-controls">
+              <button type="button" class="btn-primary" onclick="startCollisionAnim()">
+                <i data-lucide="play" aria-hidden="true"></i>
+                Uruchom symulację
+              </button>
+              <button type="button" class="btn-secondary" onclick="resetCollisionAnim()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                Reset
+              </button>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-card">
+                <div class="readout-label">Pęd całkowity p</div>
+                <div class="readout-num is-brass" id="out-col-p">12.0 kg·m/s</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-label" id="lbl-col-u">Prędkość po u</div>
+                <div class="readout-num is-sky" id="out-col-u">2.00 m/s</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-label" id="lbl-col-h">Wysokość h_max</div>
+                <div class="readout-num is-mint" id="out-col-h">0.20 m</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-label">Ubytek na ciepło Q</div>
+                <div class="readout-num is-coral" id="out-col-q">60.0 J</div>
+              </div>
+            </div>
+
+            <div class="observation-well" style="margin-top: var(--space-md); font-size: 0.85rem; line-height: 1.55;" id="col-math-log">
+              Ładowanie bilansu pędu i energii…
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 4: KARTA WZORÓW I KALKULATOR SIŁ BEZWŁADNOŚCI -->
+    <section class="section-block" id="wzory">
+      <div class="section-head">
+        <span class="coord-label">ETAP 04 • KOMPENDIUM POJĘĆ I UKŁADÓW ODNIESIENIA</span>
+        <h2 class="section-title">Karta wzorów: praca, moc, energia, pęd i <em>siły bezwładności</em></h2>
+        <p class="section-lede">
+          Zestawienie wszystkich wielkości obowiązujących na kolokwium (bez bryły sztywnej), uzupełnione o mini-kalkulator układu nieinercjalnego (winda i przyspieszający wagon z wykładu 3).
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Zagadnienie</th>
+              <th>Zależność symboliczna</th>
+              <th>Komentarz kolokwialny i warunki stosowania</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Praca i moc</strong></td>
+              <td class="td-mono">\(W = \vec{F}\cdot\Delta\vec{r} = F s\cos\alpha\)<br>\(P = \frac{dW}{dt} = \vec{F}\cdot\vec{v}\)</td>
+              <td>Praca siły prostopadłej do toru (np. siły reakcji \(N\) i dośrodkowej \(F_d\)) wynosi \(0\). Praca tarcia kinetycznego jest zawsze ujemna: \(W_T = -T_k s\).</td>
+            </tr>
+            <tr>
+              <td><strong>Twierdzenie o pracy i \(E_k\)</strong></td>
+              <td class="td-mono">\(W_{\text{wyp}} = \Delta E_k = \frac{mv_2^2}{2} - \frac{mv_1^2}{2}\)<br>\(W_{\text{niezach}} = \Delta E_{\text{mech}}\)</td>
+              <td>Gdy na równi działa tarcie, energia mechaniczna maleje o wartość pracy tarcia: \(E_{\text{po}} - E_{\text{przed}} = -T_k s\), co pozwala błyskawicznie znaleźć drogę hamowania!</td>
+            </tr>
+            <tr>
+              <td><strong>Energia potencjalna</strong></td>
+              <td class="td-mono">\(E_{pg} = mgh\), &nbsp; \(E_{ps} = \frac{1}{2}kx^2\)</td>
+              <td>Poziom odniesienia \(h = 0\) wybieramy wygodnie w najniższym punkcie ruchu (np. położenie równowagi wahadła z ćw. 6).</td>
+            </tr>
+            <tr>
+              <td><strong>Pęd, popęd i II zasada Newtona</strong></td>
+              <td class="td-mono">\(\vec{p} = m\vec{v}\), &nbsp; \(\vec{F}_{\text{wyp}} = \frac{d\vec{p}}{dt}\)<br>\(\vec{J} = \int \vec{F}\,dt = \Delta\vec{p}\)</td>
+              <td>Gdy \(m = \text{const}\), \(\frac{d\vec{p}}{dt} = m\vec{a}\). W układzie izolowanym (\(\sum \vec{F}_{\text{zew}} = \vec{0}\)) całkowity pęd układu jest zawsze zachowany, niezależnie od odkształceń.</td>
+            </tr>
+            <tr>
+              <td><strong>Tarcie statyczne i kinetyczne</strong></td>
+              <td class="td-mono">\(T_s \le \mu_s N\) (spoczynek)<br>\(T_k = \mu_k N\) (ruch), &nbsp; \(\mu_k \le \mu_s\)</td>
+              <td>Nacisk \(N\) to siła prostopadła do podłoża — nie zakładaj automatycznie \(N = mg\) ani \(N = mg\cos\alpha\), zawsze wyznaczaj \(N\) z równania osi \(Y\)!</td>
+            </tr>
+            <tr>
+              <td><strong>Układy nieinercjalne i siła bezwładności</strong></td>
+              <td class="td-mono">\(\vec{F}_b = -m\vec{a}_u\)<br>\(m\vec{a}' = \vec{F}_{\text{rzecz}} + \vec{F}_b\)</td>
+              <td>Działa wyłącznie w układzie przyspieszającym z przyspieszeniem \(\vec{a}_u\) (stycznym lub dośrodkowym w ruchu krzywoliniowym). <strong>Nie ma siły reakcji</strong> wg III zasady dynamiki!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <div class="split-asymmetric">
+          <div>
+            <span class="badge badge-brass">KALKULATOR UKŁADU NIEINERCJALNEGO (WYKŁAD 3)</span>
+            <h3 style="font-size: var(--subhead-size); margin-top: var(--space-sm);">Winda (ruch pionowy) lub wagon (ruch poziomy)</h3>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Obserwator wewnątrz układu nieinercjalnego o przyspieszeniu \(a_u\) dodaje pozorną siłę bezwładności \(\vec{F}_b = -m\vec{a}_u\). Sprawdź, jak zmienia się odczuwalny nacisk na wagę w windzie lub kąt odchylenia wahadełka w przyspieszającym aucie/samolocie.
+            </p>
+
+            <div class="controls-grid" style="margin-top: var(--space-md);">
+              <div class="control-field">
+                <label class="control-label" for="ni-mode">Scenariusz układu</label>
+                <select id="ni-mode" onchange="updateNonInertial()">
+                  <option value="elevator">Winda (przyspieszenie pionowe a_u)</option>
+                  <option value="train">Wagon / samolot (przyspieszenie poziome a_u)</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="ni-mass">Masa ciała m</label>
+                  <span class="control-val" id="val-ni-m">60 kg</span>
+                </div>
+                <input type="range" id="ni-mass" min="1" max="100" step="1" value="60" oninput="updateNonInertial()">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label class="control-label" for="ni-acc">Przyspieszenie układu a_u</label>
+                  <span class="control-val" id="val-ni-a">2.5 m/s²</span>
+                </div>
+                <input type="range" id="ni-acc" min="-12" max="12" step="0.5" value="2.5" oninput="updateNonInertial()">
+              </div>
+            </div>
+          </div>
+
+          <div class="observation-well" id="ni-output" style="font-size: 0.9rem; line-height: 1.65;">
+            Ładowanie obliczeń układu nieinercjalnego…
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 5: BŁĘDOŁAP KOLOKWIALNY -->
+    <section class="section-block" id="bledolap">
+      <div class="section-head">
+        <span class="coord-label">ETAP 05 • DIAGNOSTYKA NAJCZĘSTSZYCH POMYŁEK</span>
+        <h2 class="section-title"><em>Błędołap</em> kolokwialny — 6 pułapek studenckich</h2>
+        <p class="section-lede">
+          Każda z poniższych kart zawiera autentyczny błąd z kolokwium lub wykładu. Wskaż właściwą diagnozę, zanim pojawi się na Twojej kartce egzaminacyjnej.
+        </p>
+      </div>
+
+      <div class="card-grid" id="traps-grid"></div>
+    </section>
+
+    <!-- SEKCJA 6: TRENAŻER PEWNIAKÓW KOLOKWIALNYCH -->
+    <section class="section-block" id="trenazer">
+      <div class="section-head">
+        <span class="coord-label">ETAP 06 • ZADANIA TABLICOWE KROK PO KROKU</span>
+        <h2 class="section-title">Trenażer <em>pewniaków</em> kolokwialnych</h2>
+        <p class="section-lede">
+          Sześć reprezentatywnych zadań z ćwiczeń 3, 5 i 6 (równia, układy klocków, wahadło balistyczne, układ nieinercjalny). Odkrywaj rozwiązanie dokładnie w rytmie pięciu kroków wymaganych na kolokwium: układ współrzędnych → równania osi → warunek fizyczny → wyprowadzenie symboliczne → rachunek jednostek.
+        </p>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Filtrowanie zadań według działu">
+        <button type="button" class="btn-secondary btn-chip active" data-cat="all" onclick="filterProblems('all', this)">Wszystkie (6)</button>
+        <button type="button" class="btn-secondary btn-chip" data-cat="klocki" onclick="filterProblems('klocki', this)">Układy klocków</button>
+        <button type="button" class="btn-secondary btn-chip" data-cat="rownia" onclick="filterProblems('rownia', this)">Równia i tarcie</button>
+        <button type="button" class="btn-secondary btn-chip" data-cat="zderzenia" onclick="filterProblems('zderzenia', this)">Zderzenia ZZP+ZZE</button>
+        <button type="button" class="btn-secondary btn-chip" data-cat="bezwladnosc" onclick="filterProblems('bezwladnosc', this)">Siły bezwładności</button>
+      </div>
+
+      <div id="problems-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="observatory-footer"><p>Opracowanie dydaktyczne — Fizyka I: dynamika i zasady zachowania.</p></footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DANE DYDAKTYCZNE (BACKTICK LITERALS DLA BEZPIECZEŃSTWA SKŁADNI)
+    // =========================================================================
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `chk_sketch`,
+        title: `1. Szkic pomocniczy i puryzm wektorowy sił`,
+        desc: `Rysuję każde ciało i wszystkie siły zewnętrzne oraz wewnętrzne. Siły akcji i reakcji (np. \\(\\vec{N}_1\\) i \\(\\vec{N}_2\\)) oznaczam różnymi indeksami i przykładam do właściwych klocków.`
+      },
+      {
+        id: `chk_axes`,
+        title: `2. Dobór układu współrzędnych pod przyspieszenie`,
+        desc: `Oś \\(X\\) ustawiam równolegle do wektora przyspieszenia \\(\\vec{a}\\) (na równi — wzdłuż zbocza), a oś \\(Y\\) prostopadle do podłoża. Dzięki temu \\(a_y = 0\\).`
+      },
+      {
+        id: `chk_eqs`,
+        title: `3. Równania rzutów na osie X i Y dla każdego ciała`,
+        desc: `Zapisuję osobno \\(\\sum F_{ix} = m_i a\\) oraz \\(\\sum F_{iy} = 0\\). Nigdy nie zgaduję \\(N = mg\\cos\\alpha\\) w pamięci, jeśli działa dodatkowa siła pod kątem.`
+      },
+      {
+        id: `chk_cond`,
+        title: `4. Warunki fizyczne i rozdział etapów czasowych`,
+        desc: `Sprawdzam więzy (nić nieważka i nierozciągliwa \\(\\Rightarrow N_1=N_2, a_1=a_2\\)), rodzaj tarcia (\\(T_s \\le \\mu_s N\\) vs \\(T_k = \\mu_k N\\)) oraz rozdzielam zderzenie (ZZP) od wznoszenia (ZZE).`
+      },
+      {
+        id: `chk_sym`,
+        title: `5. Wyprowadzenie symboliczne i rachunek jednostek`,
+        desc: `Rozwiązuję układ równań na literach do samego końca (często skracają się masy \\(m\\) lub \\(\\mu g\\)). Dopiero na końcu sprawdzam jednostki i wstawiam dane liczbowe.`
+      }
+    ];
+
+    const TRAPS_DATA = [
+      {
+        id: `trap_normal`,
+        badge: `PUŁAPKA 01 • RÓWNIA POCHYŁA`,
+        title: `Ślepe wpisywanie N = mg cos α przy sile pod kątem`,
+        claim: `Student ciągnie klocek w górę równi siłą \\(F\\) pod kątem \\(\\beta = 30^\\circ\\) do powierzchni równi i zapisuje tarcie jako \\(T = \\mu mg\\cos\\alpha\\).`,
+        options: [
+          `Zamiast \\(\\cos\\alpha\\) w nacisku powinien pojawić się \\(\\sin\\alpha\\).`,
+          `Pionowa składowa siły \\(F\\sin\\beta\\) odciąża równię, więc \\(N = mg\\cos\\alpha - F\\sin\\beta\\).`,
+          `Siła pod kątem nie wpływa na nacisk, a jedynie zmniejsza siłę ciężkości \\(mg\\).`
+        ],
+        correct: 1,
+        explanation: `Nacisk \\(N\\) zawsze wyznaczamy z równania osi \\(Y\\): \\(N + F\\sin\\beta - mg\\cos\\alpha = 0\\). Składowa \\(F\\sin\\beta\\) skierowana od równi zmniejsza nacisk i tarcie; przy dociskaniu (\\(\\beta < 0\\)) nacisk rośnie!`
+      },
+      {
+        id: `trap_friction`,
+        badge: `PUŁAPKA 02 • TARCIE`,
+        title: `Mylenie tarcia statycznego T_s z kinetycznym T_k`,
+        claim: `Na klocek o wadze \\(50\\text{ N}\\) (\\(\\mu_s = 0{,}4\\), \\(\\mu_k = 0{,}3\\)) pchamy siłą poziomą \\(F = 10\\text{ N}\\). Student liczy tarcie jako \\(T = \\mu_s N = 20\\text{ N}\\) i wpisuje przyspieszenie wstecz.`,
+        options: [
+          `Klocek spoczywa, więc tarcie statyczne dopasowuje się do siły zewnętrznej i wynosi dokładnie \\(T_s = 10\\text{ N}\\).`,
+          `Tarcie w tym zadaniu zawsze wynosi \\(T_k = \\mu_k N = 15\\text{ N}\\).`,
+          `Klocek przyspiesza do przodu z siłą wypadkową \\(10\\text{ N}\\).`
+        ],
+        correct: 0,
+        explanation: `Jak podkreślano na wykładzie 3: \\(\\mu_s N = 20\\text{ N}\\) to wartość MAKSYMALNA tarcia statycznego. Dopóki \\(F \\le T_{s,\\max}\\), klocek stoi, a siła tarcia równoważy dokładnie przyłożoną siłę (\\(T_s = F = 10\\text{ N}\\), \\(a = 0\\)).`
+      },
+      {
+        id: `trap_energy_sign`,
+        badge: `PUŁAPKA 03 • BILANS ENERGII`,
+        title: `Zły znak pracy tarcia i ciepła Q w bilansie energii`,
+        claim: `W zadaniu o zderzeniu niesprężystym student pisze \\(Q = E_{k,\\text{po}} - E_{k,\\text{przed}}\\), otrzymuje wynik ujemny i gubi znak przy obliczaniu drogi hamowania z \\(\\Delta E_{\\text{mech}} = W_T\\).`,
+        options: [
+          `Ciepło wydzielone \\(Q\\) powinno być ujemne, bo energia ucieka z układu.`,
+          `W zderzeniu niesprężystym energia po zderzeniu jest większa niż przed zderzeniem.`,
+          `Ciepło wydzielone definiujemy jako wartość dodatnią \\(Q = E_{\\text{przed}} - E_{\\text{po}} > 0\\), a praca tarcia jest ujemna: \\(W_T = -T_k s = E_{\\text{końc}} - E_{\\text{pocz}}\\).`
+        ],
+        correct: 2,
+        explanation: `Z ćwiczeń 6: podczas zderzenia niesprężystego część energii mechanicznej jest tracona na ciepło i odkształcenie, więc \\(E_{\\text{przed}} > E_{\\text{po}}\\). Stąd dodatnie ciepło \\(Q = E_{\\text{przed}} - E_{\\text{po}}\\), a ujemna praca sił oporu \\(W_T = -T_k s\\) obniża energię mechaniczną.`
+      },
+      {
+        id: `trap_ballistic`,
+        badge: `PUŁAPKA 04 • WAHADŁO BALISTYCZNE`,
+        title: `Stosowanie ZZE bezpośrednio przed i po zderzeniu niesprężystym`,
+        claim: `Pocisk o masie \\(m\\) i prędkości \\(v\\) wbija się w kulę wahadła \\(M\\). Student od razu pisze: \\(\\frac{1}{2}mv^2 = (m+M)gh\\).`,
+        options: [
+          `Równanie jest poprawne, ponieważ grawitacja jest siłą zachowawczą.`,
+          `ZZE nie wolno stosować przez moment zderzenia niesprężystego — w Etapie I działa wyłącznie ZZP (\\(mv = (m+M)u\\)), a ZZE stosujemy dopiero w Etapie II od prędkości \\(u\\) do wysokości \\(h\\).`,
+          `W zderzeniu niesprężystym nie działa zasada zachowania pędu, lecz tylko energii.`
+        ],
+        correct: 1,
+        explanation: `To absolutnie najczęstszy błąd kolokwialny z ćwiczeń 6! Z równania \\(\\frac{1}{2}mv^2 = (m+M)gh\\) wychodzi wielokrotnie zawyżona wysokość, bo pominięto potężną stratę energii na ciepło podczas wbijania pocisku.`
+      },
+      {
+        id: `trap_inertia`,
+        badge: `PUŁAPKA 05 • SIŁA BEZWŁADNOŚCI`,
+        title: `Szukanie siły reakcji na siłę bezwładności`,
+        claim: `Podczas gwałtownego startu samochodu pasażer czuje siłę wciskającą go w fotel \\(\\vec{F}_b = -m\\vec{a}_u\\). Student rysuje w układzie inercjalnym siłę \\(\\vec{F}_b\\) oraz jej parę reakcji wg III zasady Newtona.`,
+        options: [
+          `Siła bezwładności działa tylko w układzie nieinercjalnym i nie ma siły reakcji, bo nie jest oddziaływaniem między dwoma ciałami.`,
+          `Siła bezwładności działa także z perspektywy obserwatora stojącego na chodniku.`,
+          `Siłą reakcji na \\(\\vec{F}_b\\) jest siła tarcia opon o asfalt.`
+        ],
+        correct: 0,
+        explanation: `Z wykładu 3: wszystkie rzeczywiste siły opisują oddziaływanie między ciałem A i ciałem B (III zasada Newtona). Siła bezwładności \\(\\vec{F}_b = -m\\vec{a}_u\\) to siła pozorna wynikająca z przyspieszenia samego układu odniesienia \\(\\vec{a}_u\\) — dlatego NIE istnieje dla niej siła reakcji i nie wolno jej rysować w układzie inercjalnym!`
+      },
+      {
+        id: `trap_string`,
+        badge: `PUŁAPKA 06 • UKŁADY KLOCKÓW I SYMBOLE`,
+        title: `Pomijanie założeń o nici i mylenie oznaczeń (f vs μ)`,
+        claim: `Student zakłada równość naciągów i przyspieszeń bez komentarza o nici, a współczynnik tarcia \\(f\\) myli ze wzorem na częstotliwość drgań lub wstawia liczby już w drugim wierszu.`,
+        options: [
+          `Każda lina w przyrodzie przenosi identyczny naciąg niezależnie od swojej masy.`,
+          `Równość wartości \\(N_1 = N_2\\) wymaga założenia nieważkości nici, równość przyspieszeń \\(a_1 = a_2\\) wymaga jej nierozciągliwości, a symbol \\(f\\) w zadaniach z mechaniki często oznacza współczynnik tarcia (jak \\(\\mu\\)).`,
+          `Wcześniejsze podstawienie liczb nie wpływa na wykrycie błędów wymiarowych.`
+        ],
+        correct: 1,
+        explanation: `W literaturze stosuje się zarówno \\(f\\), jak i \\(\\mu\\) dla współczynnika tarcia, aby student rozumiał sens fizyczny symbolu, a nie uczył się na pamięć liter. Zaś nieważkość i nierozciągliwość nici to warunek konieczny, by zapisać jedno \\(N\\) i jedno \\(a\\).`
+      }
+    ];
+
+    const PROBLEMS_DATA = [
+      {
+        id: `prob_two_blocks`,
+        cat: `klocki`,
+        catLabel: `UKŁADY KLOCKÓW • ĆWICZENIA 5 (ZAD. 3)`,
+        title: `Dwa klocki na poziomej płaszczyźnie połączone nicią`,
+        statement: `Na poziomej płaszczyźnie znajdują się dwa klocki o masach \\(m_1 = 0{,}3\\text{ kg}\\) oraz \\(m_2 = 0{,}2\\text{ kg}\\) połączone nieważką i nierozciągliwą nicią. Współczynnik tarcia obu klocków o podłoże wynosi \\(\\mu = 0{,}2\\). Na klocek pierwszy działa pozioma siła \\(F = 5\\text{ N}\\). Przyjmij \\(g = 10\\text{ m/s}^2\\) i oblicz przyspieszenie układu \\(a\\) oraz siłę naciągu nici \\(N\\).`,
+        svgType: `two_blocks`,
+        steps: [
+          {
+            label: `Krok 1: Układ współrzędnych i diagram sił`,
+            html: `Oś \\(X\\) kierujemy poziomo w prawo (zgodnie ze zwrotem \\(\\vec{F}\\) i spodziewanego przyspieszenia \\(\\vec{a}\\)), oś \\(Y\\) pionowo w górę. Na klocek 1 działają: \\(\\vec{F}\\), \\(\\vec{Q}_1\\), \\(\\vec{R}_1\\), \\(\\vec{T}_1\\) oraz naciąg \\(\\vec{N}_1\\) w lewo. Na klocek 2: \\(\\vec{Q}_2\\), \\(\\vec{R}_2\\), \\(\\vec{T}_2\\) oraz naciąg \\(\\vec{N}_2\\) w prawo.`
+          },
+          {
+            label: `Krok 2: Równania osi (X, Y) dla obu klocków osobno`,
+            html: `Klocek 1: oś \\(X\\): \\(F - N_1 - T_1 = m_1 a\\), &nbsp; oś \\(Y\\): \\(R_1 - m_1 g = 0\\).<br>Klocek 2: oś \\(X\\): \\(N_2 - T_2 = m_2 a\\), &nbsp; oś \\(Y\\): \\(R_2 - m_2 g = 0\\).`
+          },
+          {
+            label: `Krok 3: Warunek fizyczny i więzy`,
+            html: `Nić jest nieważka i nierozciągliwa \\(\\Rightarrow N_1 = N_2 = N\\) oraz oba klocki mają to samo przyspieszenie \\(a\\). Siły tarcia kinetycznego: \\(T_1 = \\mu R_1 = \\mu m_1 g\\) oraz \\(T_2 = \\mu R_2 = \\mu m_2 g\\).`
+          },
+          {
+            label: `Krok 4: Rozwiązanie symboliczne`,
+            html: `Dodajemy równania osi \\(X\\) stronami (\\(N\\) się redukuje):<br>\\[F - \\mu(m_1 + m_2)g = (m_1 + m_2)a \\implies a = \\frac{F}{m_1 + m_2} - \\mu g\\]<br>Podstawiamy \\(a\\) do równania klocka 2:<br>\\[N = m_2(a + \\mu g) = m_2\\left(\\frac{F}{m_1 + m_2} - \\mu g + \\mu g\\right) = \\frac{m_2}{m_1 + m_2}F\\]`
+          },
+          {
+            label: `Krok 5: Rachunek jednostek i wynik`,
+            html: `Sprawdzenie jednostek: \\([a] = \\frac{\\text{N}}{\\text{kg}} - \\frac{\\text{m}}{\\text{s}^2} = \\frac{\\text{m}}{\\text{s}^2}\\), \\([N] = \\frac{\\text{kg}}{\\text{kg}}\\cdot\\text{N} = \\text{N}\\).<br>Wynik: \\(a = \\frac{5}{0{,}3+0{,}2} - 0{,}2\\cdot 10 = 10 - 2 = \\mathbf{8\\text{ m/s}^2}\\), &nbsp; \\(N = \\frac{0{,}2}{0{,}5}\\cdot 5 = \\mathbf{2\\text{ N}}\\).`
+          }
+        ]
+      },
+      {
+        id: `prob_incline_flat`,
+        cat: `rownia`,
+        catLabel: `RÓWNIA + RUCH PŁASKI • ĆWICZENIA 5 (OSTATNIE)`,
+        title: `Zjazd z równi i hamowanie na powierzchni poziomej`,
+        statement: `Ciało zsuwa się bez prędkości początkowej z równi pochyłej o wysokości \\(h = 2\\text{ m}\\) i kącie nachylenia \\(\\alpha = 45^\\circ\\) (współczynnik tarcia na równi \\(f_1 = 0{,}2\\)). Po zjechaniu na płaszczyznę poziomą porusza się ruchem jednostajnie opóźnionym ze współczynnikiem tarcia \\(f_2 = 0{,}4\\) aż do zatrzymania. Oblicz drogę \\(s_2\\) przebytą po płaskim podłożu (przyjmij \\(g = 10\\text{ m/s}^2\\)).`,
+        svgType: `incline_flat`,
+        steps: [
+          {
+            label: `Krok 1: Układ współrzędnych i diagram sił (dwa etapy)`,
+            html: `Etap I (równia): oś \\(X_1\\) w dół równi, oś \\(Y_1\\) prostopadle do zbocza. Działają: ciężar \\(\\vec{Q}\\), reakcja \\(\\vec{R}_1\\), tarcie \\(\\vec{T}_1\\) w górę równi.<br>Etap II (poziom): oś \\(X_2\\) w kierunku ruchu, oś \\(Y_2\\) pionowo. Działają: \\(\\vec{Q}\\), \\(\\vec{R}_2\\), tarcie \\(\\vec{T}_2\\) przeciwnie do prędkości.`
+          },
+          {
+            label: `Krok 2: Równania osi (X, Y)`,
+            html: `Etap I: \\(mg\\sin\\alpha - T_1 = m a_1\\), &nbsp; \\(R_1 - mg\\cos\\alpha = 0\\).<br>Etap II: \\(-T_2 = m a_2\\), &nbsp; \\(R_2 - mg = 0\\).`
+          },
+          {
+            label: `Krok 3: Warunek fizyczny`,
+            html: `Tarcie kinetyczne na obu odcinkach: \\(T_1 = f_1 R_1 = f_1 mg\\cos\\alpha\\) oraz \\(T_2 = f_2 R_2 = f_2 mg\\). Długość równi wynosi \\(s_1 = \\frac{h}{\\sin\\alpha}\\). Prędkość końcowa etapu I jest prędkością startową etapu II.`
+          },
+          {
+            label: `Krok 4: Rozwiązanie symboliczne (równania + weryfikacja ZZE)`,
+            html: `Przyspieszenia: \\(a_1 = g(\\sin\\alpha - f_1\\cos\\alpha)\\) oraz \\(a_2 = -f_2 g\\).<br>Z kinematyki (\\(v^2 = 2a_1 s_1\\)): \\(v^2 = 2g(\\sin\\alpha - f_1\\cos\\alpha)\\frac{h}{\\sin\\alpha} = 2gh(1 - f_1\\cot\\alpha)\\).<br>Droga hamowania: \\(s_2 = \\frac{v^2}{2|a_2|} = \\frac{2gh(1 - f_1\\cot\\alpha)}{2f_2 g} = \\frac{h(1 - f_1\\cot\\alpha)}{f_2}\\).<br>(Szybka kontrola bilansem pracy: \\(mgh - f_1 mg\\cos\\alpha\\frac{h}{\\sin\\alpha} - f_2 mg s_2 = 0\\) daje identyczny wzór!)`
+          },
+          {
+            label: `Krok 5: Rachunek jednostek i wynik`,
+            html: `Jednostka: \\([s_2] = \\frac{\\text{m} \\cdot (1 - 1\\cdot 1)}{1} = \\text{m}\\) (masa \\(m\\) oraz \\(g\\) skróciły się całkowicie!).<br>Dla \\(\\alpha = 45^\\circ\\) (\\(\\cot 45^\\circ = 1\\)): \\(s_2 = \\frac{2\\cdot(1 - 0{,}2)}{0{,}4} = \\mathbf{4\\text{ m}}\\).`
+          }
+        ]
+      },
+      {
+        id: `prob_ballistic_pendulum`,
+        cat: `zderzenia`,
+        catLabel: `ZDERZENIA ZZP + ZZE • ĆWICZENIA 6`,
+        title: `Wahadło balistyczne — wysokość i wydzielone ciepło`,
+        statement: `Pocisk o masie \\(m\\) lecący poziomo z prędkością \\(v_0\\) uderza w spoczywającą kulę o masie \\(M = 5m\\) zawieszoną na długiej nici i grzęźnie w niej (zderzenie całkowicie niesprężyste). Wyznacz maksymalną wysokość \\(h\\), na jaką wzniosą się połączone ciała, oraz ilość wydzielonego ciepła \\(Q\\).`,
+        svgType: `ballistic`,
+        steps: [
+          {
+            label: `Krok 1: Układ współrzędnych i podział na etapy`,
+            html: `Oś \\(X\\) poziomo w kierunku lotu pocisku, poziom \\(h = 0\\) w najniższym położeniu kuli. Ruch dzielimy ściśle na dwa etapy:<br>Etap I: zderzenie w chwili styku (bardzo krótkie, siły zewnętrzne w poziomie = 0).<br>Etap II: wznoszenie połączonych ciał na wysokość \\(h\\).`
+          },
+          {
+            label: `Krok 2: Równania dla obu etapów`,
+            html: `Etap I (ZZP wzdłuż osi \\(X\\)): \\(m v_0 + M\\cdot 0 = (m + M)u\\).<br>Etap II (ZZE w polu grawitacji): \\(\\frac{1}{2}(m + M)u^2 = (m + M)gh\\).`
+          },
+          {
+            label: `Krok 3: Warunek fizyczny`,
+            html: `Zderzenie niesprężyste \\(\\Rightarrow\\) energia mechaniczna w Etapie I NIE jest zachowana; ubytek zamienia się w ciepło \\(Q = E_{k,\\text{przed}} - E_{k,\\text{po}} > 0\\). W Etapie II działa wyłącznie zachowawcza grawitacja (siła naciągu nici jest prostopadła do toru i nie wykonuje pracy).`
+          },
+          {
+            label: `Krok 4: Rozwiązanie symboliczne`,
+            html: `Z Etapu I (dla \\(M = 5m\\)): \\(u = \\frac{m}{6m}v_0 = \\frac{v_0}{6}\\).<br>Z Etapu II: \\(h = \\frac{u^2}{2g} = \\frac{v_0^2}{72g}\\).<br>Wydzielone ciepło: \\[Q = \\frac{1}{2}m v_0^2 - \\frac{1}{2}(6m)\\left(\\frac{v_0}{6}\\right)^2 = \\frac{1}{2}m v_0^2\\left(1 - \\frac{1}{6}\\right) = \\frac{5}{12}m v_0^2\\]`
+          },
+          {
+            label: `Krok 5: Rachunek jednostek i interpretacja`,
+            html: `Jednostki: \\([h] = \\frac{(\\text{m/s})^2}{\\text{m/s}^2} = \\text{m}\\), \\([Q] = \\text{kg}\\cdot\\frac{\\text{m}^2}{\\text{s}^2} = \\text{J}\\).<br>Aż \\(\\frac{5}{6} \\approx 83{,}3\\%\\) początkowej energii kinetycznej pocisku zamieniło się w ciepło i odkształcenie podczas wbijania!`
+          }
+        ]
+      },
+      {
+        id: `prob_angled_incline`,
+        cat: `rownia`,
+        catLabel: `RÓWNIA + KĄT SIŁY • WYKŁAD 3 / ĆW. 5`,
+        title: `Wciąganie klocka po równi siłą pod kątem β`,
+        statement: `Klocek o masie \\(m\\) wciągamy w górę równi pochyłej o kącie nachylenia \\(\\alpha\\) za pomocą siły \\(\\vec{F}\\) przyłożonej pod kątem \\(\\beta\\) do powierzchni równi (odchylonej ku górze od zbocza). Współczynnik tarcia kinetycznego wynosi \\(\\mu\\). Wyznacz przyspieszenie \\(a\\) klocka oraz minimalną siłę \\(F_{\\min}\\) potrzebną do utrzymania ruchu jednostajnego w górę.`,
+        svgType: `angled_incline`,
+        steps: [
+          {
+            label: `Krok 1: Układ współrzędnych i diagram sił`,
+            html: `Oś \\(X\\) równolegle w górę równi, oś \\(Y\\) prostopadle od równi. Rozkładamy ciężar \\(Q\\) (\\(Q_x = -mg\\sin\\alpha\\), \\(Q_y = -mg\\cos\\alpha\\)) oraz siłę ciągnącą \\(\\vec{F}\\) (\\(F_x = F\\cos\\beta\\), \\(F_y = F\\sin\\beta\\)). Tarcie \\(\\vec{T}\\) skierowane jest w dół równi.`
+          },
+          {
+            label: `Krok 2: Równania osi (X, Y)`,
+            html: `Oś \\(Y\\): \\(N + F\\sin\\beta - mg\\cos\\alpha = 0\\).<br>Oś \\(X\\): \\(F\\cos\\beta - mg\\sin\\alpha - T = ma\\).`
+          },
+          {
+            label: `Krok 3: Warunek fizyczny`,
+            html: `Zakładamy brak oderwania od równi (\\(F\\sin\\beta < mg\\cos\\alpha\\)) oraz ruch w górę, więc \\(T = \\mu N\\). Dla ruchu jednostajnego \\(a = 0\\).`
+          },
+          {
+            label: `Krok 4: Rozwiązanie symboliczne`,
+            html: `Wyznaczamy nacisk: \\(N = mg\\cos\\alpha - F\\sin\\beta\\).<br>Podstawiamy do osi \\(X\\):<br>\\[F\\cos\\beta - mg\\sin\\alpha - \\mu(mg\\cos\\alpha - F\\sin\\beta) = ma\\]<br>\\[a = \\frac{F(\\cos\\beta + \\mu\\sin\\beta)}{m} - g(\\sin\\alpha + \\mu\\cos\\alpha)\\]<br>Dla \\(a = 0\\): \\(F_{\\min} = \\frac{mg(\\sin\\alpha + \\mu\\cos\\alpha)}{\\cos\\beta + \\mu\\sin\\beta}\\). (Optymalny kąt ciągnięcia zachodzi dla \\(\\tan\\beta_{\\text{opt}} = \\mu\\)).`
+          },
+          {
+            label: `Krok 5: Rachunek jednostek`,
+            html: `Sprawdzenie: \\([F_{\\min}] = \\frac{\\text{kg}\\cdot\\frac{\\text{m}}{\\text{s}^2}\\cdot 1}{1} = \\text{N}\\). Dla \\(\\beta = 0\\) wzór upraszcza się do klasycznego \\(mg(\\sin\\alpha + \\mu\\cos\\alpha)\\).`
+          }
+        ]
+      },
+      {
+        id: `prob_wagon_pendulum`,
+        cat: `bezwladnosc`,
+        catLabel: `UKŁAD NIEINERCJALNY • WYKŁAD 3`,
+        title: `Wahadełko w przyspieszającym wagonie`,
+        statement: `Do sufitu wagonu poruszającego się po poziomym torze ze stałym przyspieszeniem \\(a_u = 2{,}5\\text{ m/s}^2\\) przymocowano na nici kulkę o masie \\(m = 0{,}4\\text{ kg}\\). Wyznacz kąt odchylenia nici od pionu \\(\\varphi\\) oraz siłę naciągu nici \\(N\\) (przyjmij \\(g = 10\\text{ m/s}^2\\)).`,
+        svgType: `wagon`,
+        steps: [
+          {
+            label: `Krok 1: Wybór układu odniesienia i diagram sił`,
+            html: `Wchodzimy do układu nieinercjalnego wagonu (oś \\(X\\) w prawo zgodnie z \\(\\vec{a}_u\\), oś \\(Y\\) w górę). Względem wagonu kulka spoczywa (\\(a' = 0\\)), ale działa na nią pozorna siła bezwładności \\(\\vec{F}_b = -m\\vec{a}_u\\) skierowana w lewo (w tył), ciężar \\(m\\vec{g}\\) w dół oraz naciąg \\(\\vec{N}\\) wzdłuż nici odchylonej o kąt \\(\\varphi\\) w tył.`
+          },
+          {
+            label: `Krok 2: Równania równowagi w układzie wagonu`,
+            html: `Oś \\(X\\): \\(N\\sin\\varphi - F_b = 0\\).<br>Oś \\(Y\\): \\(N\\cos\\varphi - mg = 0\\).`
+          },
+          {
+            label: `Krok 3: Warunek fizyczny`,
+            html: `Podstawiamy wartość siły bezwładności \\(F_b = m a_u\\) (pamiętając, że \\(a_u\\) to przyspieszenie układu, a na \\(F_b\\) nie ma siły reakcji!).`
+          },
+          {
+            label: `Krok 4: Rozwiązanie symboliczne`,
+            html: `Dzielimy równanie osi \\(X\\) przez równanie osi \\(Y\\):<br>\\[\\frac{N\\sin\\varphi}{N\\cos\\varphi} = \\frac{m a_u}{mg} \\implies \\tan\\varphi = \\frac{a_u}{g}\\]<br>Podnosimy oba równania do kwadratu i dodajemy (\\(\\sin^2\\varphi + \\cos^2\\varphi = 1\\)):<br>\\[N = m\\sqrt{g^2 + a_u^2}\\]`
+          },
+          {
+            label: `Krok 5: Rachunek jednostek i wynik`,
+            html: `Jednostki: \\([\\tan\\varphi] = \\frac{\\text{m/s}^2}{\\text{m/s}^2} = 1\\), \\([N] = \\text{kg}\\cdot\\frac{\\text{m}}{\\text{s}^2} = \\text{N}\\).<br>Wynik: \\(\\tan\\varphi = \\frac{2{,}5}{10} = 0{,}25 \\implies \\varphi \\approx \\mathbf{14{,}0^\\circ}\\), &nbsp; \\(N = 0{,}4\\sqrt{10^2 + 2{,}5^2} \\approx \\mathbf{4{,}12\\text{ N}}\\).`
+          }
+        ]
+      },
+      {
+        id: `prob_two_clay_balls`,
+        cat: `zderzenia`,
+        catLabel: `ZZE + ZZP + ZZE (3 ETAPY) • ĆWICZENIA 6`,
+        title: `Dwie ołowiane kulki z plasteliny — potrójny bilans`,
+        statement: `Kulka o masie \\(m\\) zawieszona na nici została odchylona tak, że jej środek podniósł się o wysokość \\(H\\), a następnie puszczona swobodnie. W najniższym punkcie toru zderza się doskonale niesprężyście z drugą identyczną, spoczywającą kulką o masie \\(m\\). Na jaką wysokość \\(h\\) wzniosą się połączone kulki i jaka część energii początkowej zamieni się w ciepło?`,
+        svgType: `two_balls`,
+        steps: [
+          {
+            label: `Krok 1: Podział na trzy etapy ruchu`,
+            html: `Etap I: opadanie pierwszej kulki z wysokości \\(H\\) na dół (brak tarcia, siła nici prostopadła do toru).<br>Etap II: zderzenie niesprężyste dwóch kulek na dole.<br>Etap III: wspólne wznoszenie masy \\(2m\\) na wysokość \\(h\\).`
+          },
+          {
+            label: `Krok 2: Równania odpowiednich zasad zachowania`,
+            html: `Etap I (ZZE): \\(mgH = \\frac{1}{2}mv^2\\).<br>Etap II (ZZP): \\(mv = (m + m)u\\).<br>Etap III (ZZE): \\(\\frac{1}{2}(2m)u^2 = (2m)gh\\).`
+          },
+          {
+            label: `Krok 3: Warunek fizyczny`,
+            html: `W Etapie II następuje sklejenie kulek, więc prędkość po zderzeniu jest wspólna (\\(u\\)), a połowa energii zostaje utracona na odkształcenie i ciepło \\(Q\\).`
+          },
+          {
+            label: `Krok 4: Rozwiązanie symboliczne`,
+            html: `Z Etapu I: \\(v = \\sqrt{2gH}\\).<br>Z Etapu II: \\(u = \\frac{v}{2} = \\frac{1}{2}\\sqrt{2gH}\\).<br>Z Etapu III: \\(h = \\frac{u^2}{2g} = \\frac{\\frac{1}{4}(2gH)}{2g} = \\mathbf{\\frac{H}{4}}\\).<br>Ciepło: \\(Q = E_{\\text{pocz}} - E_{\\text{końc}} = mgH - (2m)g\\frac{H}{4} = \\mathbf{\\frac{1}{2}mgH}\\) (dokładnie \\(50\\%\\)).`
+          },
+          {
+            label: `Krok 5: Rachunek jednostek i kontrola sensu`,
+            html: `Jednostki: \\([h] = [H] = \\text{m}\\), \\([Q] = \\text{kg}\\cdot\\frac{\\text{m}}{\\text{s}^2}\\cdot\\text{m} = \\text{J}\\). Zwróć uwagę, że gdyby kulki zderzyły się sprężyście (\\(e=1\\)), pierwsza zatrzymałaby się, a druga wzniosłaby się na pełne \\(H\\)!`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STAN APLIKACJI I PERSYSTENCJA (notebookAppApi)
+    // =========================================================================
+
+    const appState = {
+      checklist: {},
+      trapsAnswered: {}, // trapId -> selectedIndex
+      problemsStep: {},  // probId -> revealedStepCount (0..5)
+      problemsDone: {},  // probId -> boolean
+      activeCategory: `all`,
+      incline: { alpha: 30, mass: 4, mus: 0.45, muk: 0.30, force: 32, beta: 25, g: 9.81 },
+      collision: { mode: `pendulum`, m1: 1, m2: 5, v1: 12, v2: -4, e: 0 }
+    };
+
+    let saveTimeout = null;
+    function scheduleSave() {
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(function() {
+        persistStateNow();
+      }, 180);
+    }
+
+    async function persistStateNow() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Cicha obsługa w środowisku bez hosta
+        }
+      }
+    }
+
+    function renderMathSafe(container) {
+      if (typeof renderMathInElement === 'function' && container) {
+        try {
+          renderMathInElement(container, {
+            delimiters: [
+              { left: `\\[`, right: `\\]`, display: true },
+              { left: `\\(`, right: `\\)`, display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function refreshIconsSafe() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        try { lucide.createIcons(); } catch (e) {}
+      }
+    }
+
+    function updateTelemetryStats() {
+      const chkDone = CHECKLIST_ITEMS.filter(function(item) { return !!appState.checklist[item.id]; }).length;
+      const trapDone = TRAPS_DATA.filter(function(t) { return appState.trapsAnswered[t.id] === t.correct; }).length;
+      const probDone = PROBLEMS_DATA.filter(function(p) { return !!appState.problemsDone[p.id]; }).length;
+
+      const totalItems = CHECKLIST_ITEMS.length + TRAPS_DATA.length + PROBLEMS_DATA.length;
+      const totalPct = Math.round(((chkDone + trapDone + probDone) / totalItems) * 100);
+
+      const elChk = document.getElementById('stat-checklist');
+      const elTraps = document.getElementById('stat-traps');
+      const elProbs = document.getElementById('stat-problems');
+      const elTotal = document.getElementById('stat-total');
+      const elNote = document.getElementById('stat-total-note');
+      const elBadge = document.getElementById('checklist-badge');
+      const elBar = document.getElementById('checklist-progress');
+
+      if (elChk) elChk.textContent = `${chkDone} / ${CHECKLIST_ITEMS.length}`;
+      if (elTraps) elTraps.textContent = `${trapDone} / ${TRAPS_DATA.length}`;
+      if (elProbs) elProbs.textContent = `${probDone} / ${PROBLEMS_DATA.length}`;
+      if (elTotal) elTotal.textContent = `${totalPct}%`;
+      if (elBadge) elBadge.textContent = `${chkDone} / ${CHECKLIST_ITEMS.length} GOTOWE`;
+      if (elBar) elBar.style.width = `${Math.round((chkDone / CHECKLIST_ITEMS.length) * 100)}%`;
+
+      if (elNote) {
+        if (totalPct === 0) elNote.textContent = `zacznij od schematu lub laboratorium`;
+        else if (totalPct < 50) elNote.textContent = `dobry start — kontynuuj pułapki i zadania`;
+        else if (totalPct < 100) elNote.textContent = `solidne przygotowanie na kolokwium`;
+        else elNote.textContent = `pełna gotowość egzaminacyjna`;
+      }
+    }
+
+    // =========================================================================
+    // 3. SEKCJA 1: CHECKLISTA 70% PUNKTÓW
+    // =========================================================================
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function(item) {
+        const done = !!appState.checklist[item.id];
+        return `
+          <div class="checklist-item ${done ? 'is-done' : ''}" id="row-${item.id}">
+            <button type="button" class="check-toggle" aria-pressed="${done}" aria-label="Odhacz ${item.title}" onclick="toggleChecklistItem('${item.id}')">
+              <i data-lucide="${done ? 'check' : 'circle'}" aria-hidden="true"></i>
+            </button>
+            <div>
+              <div class="check-title">${item.title}</div>
+              <p class="check-desc">${item.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderMathSafe(container);
+      refreshIconsSafe();
+      updateTelemetryStats();
+    }
+
+    function toggleChecklistItem(id) {
+      appState.checklist[id] = !appState.checklist[id];
+      renderChecklist();
+      scheduleSave();
+    }
+
+    // =========================================================================
+    // 4. SEKCJA 2: SYMULATOR RÓWNI POCHYŁEJ I TARCIA
+    // =========================================================================
+
+    function applyInclinePreset(name) {
+      const setVals = function(a, m, mus, muk, f, b) {
+        const elA = document.getElementById('inc-alpha');
+        const elM = document.getElementById('inc-mass');
+        const elMs = document.getElementById('inc-mus');
+        const elMk = document.getElementById('inc-muk');
+        const elF = document.getElementById('inc-force');
+        const elB = document.getElementById('inc-beta');
+        if (elA) elA.value = a;
+        if (elM) elM.value = m;
+        if (elMs) elMs.value = mus;
+        if (elMk) elMk.value = muk;
+        if (elF) elF.value = f;
+        if (elB) elB.value = b;
+      };
+
+      if (name === 'slide') setVals(45, 4, 0.35, 0.20, 0, 0);
+      else if (name === 'angled') setVals(30, 5, 0.45, 0.30, 48, 30);
+      else if (name === 'press') setVals(25, 4, 0.40, 0.25, 40, -25);
+      else if (name === 'threshold') setVals(30, 4, 0.45, 0.30, 35, 0);
+
+      updateInclineSim();
+    }
+
+    function updateInclineMus() {
+      const elMs = document.getElementById('inc-mus');
+      const elMk = document.getElementById('inc-muk');
+      if (elMs && elMk && parseFloat(elMk.value) > parseFloat(elMs.value)) {
+        elMk.value = elMs.value;
+      }
+      updateInclineSim();
+    }
+
+    function updateInclineMuk() {
+      const elMs = document.getElementById('inc-mus');
+      const elMk = document.getElementById('inc-muk');
+      if (elMs && elMk && parseFloat(elMk.value) > parseFloat(elMs.value)) {
+        elMs.value = elMk.value;
+      }
+      updateInclineSim();
+    }
+
+    function computeInclinePhysics(alphaDeg, m, mus, muk, F, betaDeg, g) {
+      const alpha = alphaDeg * Math.PI / 180;
+      const beta = betaDeg * Math.PI / 180;
+      const mg = m * g;
+      const Qx = -mg * Math.sin(alpha);
+      const Qy = -mg * Math.cos(alpha);
+      const Fx = F * Math.cos(beta);
+      const Fy = F * Math.sin(beta);
+
+      const Nraw = mg * Math.cos(alpha) - Fy;
+      const lifted = Nraw <= 0.001;
+      const N = lifted ? 0 : Nraw;
+
+      const Fnet0 = Fx + Qx; // siła netto wzdłuż +X (w górę równi) bez tarcia
+      const TsMax = mus * N;
+      const Tk = muk * N;
+
+      let regime = `SPOCZYNEK (TARCIE STATYCZNE)`;
+      let stateKey = `static`;
+      let Tx = 0; // składowa tarcia wzdłuż +X
+      let ax = 0;
+      let ay = 0;
+
+      if (lifted) {
+        regime = `ODERWANIE OD RÓWNI (N = 0)`;
+        stateKey = `lifted`;
+        Tx = 0;
+        ax = Fnet0 / m;
+        ay = (Fy - mg * Math.cos(alpha)) / m;
+      } else if (Math.abs(Fnet0) <= TsMax + 1e-6) {
+        regime = `SPOCZYNEK (TARCIE STATYCZNE)`;
+        stateKey = `static`;
+        Tx = -Fnet0;
+        ax = 0;
+      } else if (Fnet0 > TsMax) {
+        regime = `RUCH W GÓRĘ RÓWNI (KINETYCZNE)`;
+        stateKey = `up`;
+        Tx = -Tk;
+        ax = (Fnet0 - Tk) / m;
+      } else {
+        regime = `ZSUWANIE W DÓŁ (KINETYCZNE)`;
+        stateKey = `down`;
+        Tx = Tk;
+        ax = (Fnet0 + Tk) / m;
+      }
+
+      return { alpha, beta, alphaDeg, betaDeg, m, mus, muk, g, mg, Qx, Qy, Fx, Fy, N, lifted, Fnet0, TsMax, Tk, Tx, ax, ay, regime, stateKey };
+    }
+
+    function updateInclineSim() {
+      const elA = document.getElementById('inc-alpha');
+      const elM = document.getElementById('inc-mass');
+      const elMs = document.getElementById('inc-mus');
+      const elMk = document.getElementById('inc-muk');
+      const elF = document.getElementById('inc-force');
+      const elB = document.getElementById('inc-beta');
+      const elG = document.getElementById('inc-g');
+      if (!elA || !elM || !elMs || !elMk || !elF || !elB || !elG) return;
+
+      const alphaDeg = parseFloat(elA.value);
+      const m = parseFloat(elM.value);
+      const mus = parseFloat(elMs.value);
+      const muk = parseFloat(elMk.value);
+      const F = parseFloat(elF.value);
+      const betaDeg = parseFloat(elB.value);
+      const g = parseFloat(elG.value);
+
+      appState.incline = { alpha: alphaDeg, mass: m, mus: mus, muk: muk, force: F, beta: betaDeg, g: g };
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('val-alpha', `${alphaDeg}°`);
+      setTxt('val-mass', `${m.toFixed(1)} kg`);
+      setTxt('val-mus', mus.toFixed(2));
+      setTxt('val-muk', muk.toFixed(2));
+      setTxt('val-force', `${F.toFixed(0)} N`);
+      setTxt('val-beta', `${betaDeg}°`);
+
+      const res = computeInclinePhysics(alphaDeg, m, mus, muk, F, betaDeg, g);
+
+      setTxt('out-normal', `${res.N.toFixed(1)} N`);
+      setTxt('out-tsmax', `${res.TsMax.toFixed(1)} N`);
+      setTxt('out-friction', `${Math.abs(res.Tx).toFixed(1)} N`);
+      setTxt('out-accel', `${res.ax.toFixed(2)} m/s²`);
+
+      const badge = document.getElementById('incline-regime-badge');
+      if (badge) {
+        badge.textContent = res.regime;
+        badge.className = 'badge ' + (res.stateKey === 'static' ? 'badge-positive' : (res.stateKey === 'lifted' ? 'badge-error' : 'badge-brass'));
+      }
+
+      const mathLog = document.getElementById('incline-math-log');
+      if (mathLog) {
+        const fySign = res.Fy >= 0 ? `-` : `+`;
+        const fyAbs = Math.abs(res.Fy).toFixed(1);
+        mathLog.innerHTML = `
+          <div style="color: var(--tertiary); margin-bottom: var(--space-xs);">ROZKŁAD SIŁ W UKŁADZIE RÓWNI (OŚ X W GÓRĘ):</div>
+          <div>Oś Y: N = mg·cos(${alphaDeg}°) ${fySign} |F·sin(${betaDeg}°)| = ${(res.mg * Math.cos(res.alpha)).toFixed(1)} ${fySign} ${fyAbs} = <strong style="color: ${res.lifted ? 'var(--error)' : 'var(--positive)'};">${res.N.toFixed(1)} N</strong>${res.lifted ? ' (oderwanie od równi!)' : ''}</div>
+          <div>Oś X (bez tarcia): F·cos(${betaDeg}°) − mg·sin(${alphaDeg}°) = ${res.Fx.toFixed(1)} − ${Math.abs(res.Qx).toFixed(1)} = <strong>${res.Fnet0.toFixed(1)} N</strong></div>
+          <div>Próg tarcia: T_s,max = ${mus.toFixed(2)}·${res.N.toFixed(1)} = ${res.TsMax.toFixed(1)} N &nbsp;|&nbsp; T_k = ${muk.toFixed(2)}·${res.N.toFixed(1)} = ${res.Tk.toFixed(1)} N</div>
+        `;
+      }
+
+      drawInclineSVG(res, F);
+      drawFrictionChartSVG(res, F);
+      scheduleSave();
+    }
+
+    function makeArrowSVG(x1, y1, x2, y2, colorVar, label, labelDx, labelDy, dashed) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 6) return ``;
+      const ux = dx / len;
+      const uy = dy / len;
+      const head = 9;
+      const wing = 4.5;
+      const bx = x2 - ux * head;
+      const by = y2 - uy * head;
+      const p1x = bx - uy * wing;
+      const p1y = by + ux * wing;
+      const p2x = bx + uy * wing;
+      const p2y = by - ux * wing;
+      const lx = x2 + (labelDx || 0);
+      const ly = y2 + (labelDy || 0);
+
+      return `
+        <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${colorVar}" stroke-width="2.4" ${dashed ? 'stroke-dasharray="4 3"' : ''} />
+        <polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}" fill="${colorVar}" />
+        ${label ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${colorVar}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">${label}</text>` : ''}
+      `;
+    }
+
+    function drawInclineSVG(res, F) {
+      const svg = document.getElementById('incline-svg');
+      if (!svg) return;
+
+      const baseRightX = 560;
+      const baseY = 310;
+      const rampLen = 400;
+      const a = res.alpha;
+      const topX = baseRightX - rampLen * Math.cos(a);
+      const topY = baseY - rampLen * Math.sin(a);
+      const cornerX = topX;
+      const cornerY = baseY;
+
+      // Jednostkowe wektory osi X (w górę równi: od (baseRightX, baseY) do (topX, topY))
+      // Uwaga: na rysunku równia rośnie w LEWO do góry (lub w PRAWO do góry — zróbmy klasycznie w PRAWO do góry!)
+      // Klasycznie: lewy dolny róg (90, 310), prawy górny szczyt równi!
+      const Lx = 85;
+      const Ly = 310;
+      const Rx = Lx + rampLen * Math.cos(a);
+      const Ry = Ly - rampLen * Math.sin(a);
+
+      // Wersory w przestrzeni SVG (Y rośnie w dół ekranu!):
+      // +X równi (w górę zbocza): ex = (cos a, -sin a)
+      // +Y równi (prostopadle od zbocza w górę): ey = (-sin a, -cos a)
+      const exX = Math.cos(a);
+      const exY = -Math.sin(a);
+      const eyX = -Math.sin(a);
+      const eyY = -Math.cos(a);
+
+      // Pozycja klocka w połowie równi
+      const sMid = rampLen * 0.48;
+      const bw = 54;
+      const bh = 36;
+      const surfX = Lx + exX * sMid;
+      const surfY = Ly + exY * sMid;
+      const liftOffset = res.lifted ? 14 : 0;
+      const cx = surfX + eyX * (bh / 2 + liftOffset);
+      const cy = surfY + eyY * (bh / 2 + liftOffset);
+
+      // Skala wektorów sił (px / N)
+      const maxRef = Math.max(res.mg, F, 40);
+      const scale = 95 / maxRef;
+
+      // Wektor ciężkości Q = mg (pionowo w dół SVG: (0, +1))
+      const qLen = res.mg * scale;
+      const qxEnd = cx + exX * (res.Qx * scale);
+      const qyEnd = cy + exY * (res.Qx * scale);
+      const qyPerpEnd = cy + eyX * (res.Qy * scale);
+      const qyPerpYEnd = cy + eyY * (res.Qy * scale);
+
+      // Wektor nacisku N (wzdłuż +ey)
+      const nLen = res.N * scale;
+
+      // Wektor siły F pod kątem beta względem +ex
+      const fxSvg = exX * Math.cos(res.beta) + eyX * Math.sin(res.beta);
+      const fySvg = exY * Math.cos(res.beta) + eyY * Math.sin(res.beta);
+      const fLen = F * scale;
+
+      // Wektor tarcia Tx (wzdłuż +ex)
+      const tLen = res.Tx * scale;
+
+      // Kąt alpha łuk
+      const arcR = 62;
+      const arcX2 = Lx + arcR * Math.cos(a);
+      const arcY2 = Ly - arcR * Math.sin(a);
+
+      // Transformacja klocka (obrót o -alphaDeg)
+      const rotDeg = -res.alphaDeg;
+
+      svg.innerHTML = `
+        <defs>
+          <pattern id="grid-inc" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--outline-variant)" stroke-width="0.6" opacity="0.5"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="640" height="360" fill="url(#grid-inc)" />
+
+        <!-- Podłoże i równia -->
+        <line x1="40" y1="${Ly}" x2="590" y2="${Ly}" stroke="var(--outline)" stroke-width="1.5" />
+        <polygon points="${Lx},${Ly} ${Rx.toFixed(1)},${Ry.toFixed(1)} ${Rx.toFixed(1)},${Ly}" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8" />
+
+        <!-- Łuk kąta alpha -->
+        ${res.alphaDeg > 2 ? `
+          <path d="M ${Lx + arcR} ${Ly} A ${arcR} ${arcR} 0 0 0 ${arcX2.toFixed(1)} ${arcY2.toFixed(1)}" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="${Lx + arcR + 10}" y="${Ly - 10}" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="12">α=${res.alphaDeg}°</text>
+        ` : ''}
+
+        <!-- Osie współrzędnych X, Y -->
+        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(cx + exX * 135).toFixed(1)}" y2="${(cy + exY * 135).toFixed(1)}" stroke="var(--secondary)" stroke-width="1" stroke-dasharray="3 3" />
+        <text x="${(cx + exX * 140).toFixed(1)}" y="${(cy + exY * 140).toFixed(1)}" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">+X</text>
+        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(cx + eyX * 115).toFixed(1)}" y2="${(cy + eyY * 115).toFixed(1)}" stroke="var(--secondary)" stroke-width="1" stroke-dasharray="3 3" />
+        <text x="${(cx + eyX * 122).toFixed(1)}" y="${(cy + eyY * 122).toFixed(1)}" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">+Y</text>
+
+        <!-- Klocek -->
+        <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${rotDeg})">
+          <rect x="${-bw/2}" y="${-bh/2}" width="${bw}" height="${bh}" rx="3" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="0" y="4" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">${res.m.toFixed(1)} kg</text>
+        </g>
+
+        <!-- Składowe ciężaru Qx, Qy (przerywane) -->
+        ${makeArrowSVG(cx, cy, qxEnd, qyEnd, 'var(--data-context)', 'Q_x', -24, 12, true)}
+        ${makeArrowSVG(cx, cy, qyPerpEnd, qyPerpYEnd, 'var(--data-context)', 'Q_y', 6, 14, true)}
+        <line x1="${qxEnd.toFixed(1)}" y1="${qyEnd.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + qLen).toFixed(1)}" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="2 2" />
+        <line x1="${qyPerpEnd.toFixed(1)}" y1="${qyPerpYEnd.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + qLen).toFixed(1)}" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="2 2" />
+
+        <!-- Główny wektor ciężaru mg -->
+        ${makeArrowSVG(cx, cy, cx, cy + qLen, 'var(--on-surface-variant)', `Q=${res.mg.toFixed(0)}N`, 8, 4, false)}
+
+        <!-- Siła nacisku N -->
+        ${makeArrowSVG(cx, cy, cx + eyX * nLen, cy + eyY * nLen, 'var(--data-3)', `N=${res.N.toFixed(0)}N`, -18, -10, false)}
+
+        <!-- Siła ciągnąca F -->
+        ${F > 0 ? makeArrowSVG(cx, cy, cx + fxSvg * fLen, cy + fySvg * fLen, 'var(--data-1)', `F=${F.toFixed(0)}N (β=${res.betaDeg}°)`, 8, -6, false) : ''}
+
+        <!-- Siła tarcia T (przy powierzchni styku) -->
+        ${Math.abs(res.Tx) > 0.5 ? makeArrowSVG(surfX + eyX * 3, surfY + eyY * 3, surfX + eyX * 3 + exX * tLen, surfY + eyY * 3 + exY * tLen, 'var(--data-4)', `T=${Math.abs(res.Tx).toFixed(1)}N`, -12, -10, false) : ''}
+
+        <!-- Legenda w rogu -->
+        <text x="20" y="26" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">
+          Q = mg | N = reakcja podłoża | F = siła pod kątem β | T = tarcie (${res.stateKey === 'static' ? 'statyczne' : 'kinetyczne'})
+        </text>
+      `;
+    }
+
+    function drawFrictionChartSVG(res, currentF) {
+      const svg = document.getElementById('friction-chart-svg');
+      if (!svg) return;
+
+      const padL = 56, padR = 24, padT = 22, padB = 34;
+      const W = 640 - padL - padR;
+      const H = 205 - padT - padB;
+      const fMax = 160;
+
+      const pts = [];
+      let maxT = 10;
+      for (let f = 0; f <= fMax; f += 2) {
+        const p = computeInclinePhysics(res.alphaDeg, res.m, res.mus, res.muk, f, res.betaDeg, res.g);
+        const absT = Math.abs(p.Tx);
+        if (absT > maxT) maxT = absT;
+        pts.push({ f: f, t: absT, stateKey: p.stateKey });
+      }
+      maxT = Math.max(maxT * 1.18, 15);
+
+      const xOf = function(f) { return padL + (f / fMax) * W; };
+      const yOf = function(t) { return padT + H - (t / maxT) * H; };
+
+      // Ścieżka linii |T(F)|
+      const dPath = pts.map(function(pt, idx) {
+        return `${idx === 0 ? 'M' : 'L'} ${xOf(pt.f).toFixed(1)} ${yOf(pt.t).toFixed(1)}`;
+      }).join(' ');
+
+      const curX = xOf(currentF);
+      const curY = yOf(Math.abs(res.Tx));
+
+      // Linie siatki Y
+      const yTicks = [0, maxT * 0.5, maxT * 0.85];
+      const gridY = yTicks.map(function(val) {
+        const y = yOf(val);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + W}" y2="${y.toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">${val.toFixed(0)} N</text>
+        `;
+      }).join('');
+
+      // Znaczniki osi X
+      const xTicks = [0, 40, 80, 120, 160];
+      const gridX = xTicks.map(function(val) {
+        const x = xOf(val);
+        return `
+          <text x="${x.toFixed(1)}" y="${padT + H + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">${val} N</text>
+        `;
+      }).join('');
+
+      svg.innerHTML = `
+        ${gridY}
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="var(--outline)" stroke-width="1.2" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + H}" stroke="var(--outline)" stroke-width="1.2" />
+        ${gridX}
+
+        <!-- Krzywa T(F) -->
+        <path d="${dPath}" fill="none" stroke="var(--data-4)" stroke-width="2.4" stroke-linejoin="round" />
+
+        <!-- Aktualny punkt pracy -->
+        <line x1="${curX.toFixed(1)}" y1="${padT}" x2="${curX.toFixed(1)}" y2="${padT + H}" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3 3" />
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+        <text x="${Math.min(curX + 10, padL + W - 115).toFixed(1)}" y="${Math.max(curY - 10, padT + 12).toFixed(1)}" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+          F=${currentF}N, |T|=${Math.abs(res.Tx).toFixed(1)}N
+        </text>
+      `;
+    }
+
+    // =========================================================================
+    // 5. SEKCJA 3: SYMULATOR ZDERZEŃ ZZP + ZZE I WAHADŁA BALISTYCZNEGO
+    // =========================================================================
+
+    const colSim = {
+      running: false,
+      animId: null,
+      t: 0, // sekundy symulacji
+      impactT: 0.75,
+      stage: `ready`, // ready | approach | swing | done
+      computed: null
+    };
+
+    function setCollisionMode(mode) {
+      appState.collision.mode = mode;
+      const btnP = document.getElementById('mode-pendulum');
+      const btnT = document.getElementById('mode-track');
+      const v2Field = document.getElementById('col-v2-field');
+      const lblU = document.getElementById('lbl-col-u');
+      const lblH = document.getElementById('lbl-col-h');
+
+      if (btnP) btnP.classList.toggle('active', mode === 'pendulum');
+      if (btnT) btnT.classList.toggle('active', mode === 'track');
+      if (v2Field) v2Field.style.display = mode === 'track' ? 'flex' : 'none';
+      if (lblU) lblU.textContent = mode === 'pendulum' ? `Prędkość kuli po u₂` : `Prędkości (u₁ / u₂)`;
+      if (lblH) lblH.textContent = mode === 'pendulum' ? `Wysokość h_max` : `Różnica |u₁ − u₂|`;
+
+      resetCollisionAnim();
+      updateCollisionParams();
+    }
+
+    function applyCollisionPreset(preset) {
+      const m1 = document.getElementById('col-m1');
+      const m2 = document.getElementById('col-m2');
+      const v1 = document.getElementById('col-v1');
+      const v2 = document.getElementById('col-v2');
+      const e = document.getElementById('col-e');
+      if (!m1 || !m2 || !v1 || !e) return;
+
+      if (preset === 'cw6_bullet') {
+        setCollisionMode('pendulum');
+        m1.value = 1.0; m2.value = 5.0; v1.value = 12.0; e.value = 0;
+      } else if (preset === 'cw6_equal') {
+        setCollisionMode('pendulum');
+        m1.value = 2.0; m2.value = 2.0; v1.value = 10.0; e.value = 0;
+      } else if (preset === 'elastic') {
+        setCollisionMode('track');
+        m1.value = 2.0; m2.value = 4.0; v1.value = 12.0;
+        if (v2) v2.value = -3.0;
+        e.value = 1.0;
+      }
+      updateCollisionParams();
+      startCollisionAnim();
+    }
+
+    function computeCollisionPhysics() {
+      const mode = appState.collision.mode;
+      const m1 = appState.collision.m1;
+      const m2 = appState.collision.m2;
+      const v1 = appState.collision.v1;
+      const v2 = mode === 'pendulum' ? 0 : appState.collision.v2;
+      const e = appState.collision.e;
+      const g = 9.81;
+      const L = 2.2;
+
+      const pTotal = m1 * v1 + m2 * v2;
+      const u1 = ((m1 - e * m2) * v1 + m2 * (1 + e) * v2) / (m1 + m2);
+      const u2 = (m1 * (1 + e) * v1 + (m2 - e * m1) * v2) / (m1 + m2);
+
+      const ekBefore = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+      const ekAfter = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
+      const heatQ = Math.max(0, ekBefore - ekAfter);
+
+      // W wahadle dla e=0 oba ciała (m1+m2) wznoszą się razem z prędkością u2=u1; dla e>0 wznosi się m2 z u2
+      const mSwing = e < 0.02 ? (m1 + m2) : m2;
+      const ekSwing = 0.5 * mSwing * u2 * u2;
+      const hMax = (u2 * u2) / (2 * g);
+      const cosTheta = Math.max(-1, Math.min(1, 1 - hMax / L));
+      const thetaMax = Math.acos(cosTheta);
+
+      const effPct = ekBefore > 0 ? (ekAfter / ekBefore) * 100 : 100;
+
+      return { mode, m1, m2, v1, v2, e, g, L, pTotal, u1, u2, ekBefore, ekAfter, heatQ, ekSwing, hMax, thetaMax, effPct };
+    }
+
+    function updateCollisionParams() {
+      const elM1 = document.getElementById('col-m1');
+      const elM2 = document.getElementById('col-m2');
+      const elV1 = document.getElementById('col-v1');
+      const elV2 = document.getElementById('col-v2');
+      const elE = document.getElementById('col-e');
+      if (!elM1 || !elM2 || !elV1 || !elE) return;
+
+      appState.collision.m1 = parseFloat(elM1.value);
+      appState.collision.m2 = parseFloat(elM2.value);
+      appState.collision.v1 = parseFloat(elV1.value);
+      if (elV2) appState.collision.v2 = parseFloat(elV2.value);
+      appState.collision.e = parseFloat(elE.value);
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('val-col-m1', `${appState.collision.m1.toFixed(1)} kg`);
+      setTxt('val-col-m2', `${appState.collision.m2.toFixed(1)} kg`);
+      setTxt('val-col-v1', `${appState.collision.v1.toFixed(1)} m/s`);
+      if (elV2) setTxt('val-col-v2', `${appState.collision.v2.toFixed(1)} m/s`);
+      setTxt('val-col-e', appState.collision.e.toFixed(2));
+
+      const c = computeCollisionPhysics();
+      colSim.computed = c;
+
+      setTxt('out-col-p', `${c.pTotal.toFixed(1)} kg·m/s`);
+      setTxt('out-col-u', c.mode === 'pendulum' ? `${c.u2.toFixed(2)} m/s` : `${c.u1.toFixed(1)} / ${c.u2.toFixed(1)} m/s`);
+      setTxt('out-col-h', c.mode === 'pendulum' ? `${c.hMax.toFixed(2)} m` : `${Math.abs(c.u1 - c.u2).toFixed(2)} m/s`);
+      setTxt('out-col-q', `${c.heatQ.toFixed(1)} J`);
+
+      const typeBadge = document.getElementById('col-type-badge');
+      if (typeBadge) {
+        if (c.e === 0) {
+          typeBadge.textContent = `CAŁKOWICIE NIESPRĘŻYSTE (e = 0.00)`;
+          typeBadge.className = `badge badge-error`;
+        } else if (c.e >= 0.99) {
+          typeBadge.textContent = `DOSKONALE SPRĘŻYSTE (e = 1.00)`;
+          typeBadge.className = `badge badge-positive`;
+        } else {
+          typeBadge.textContent = `CZĘŚCIOWO SPRĘŻYSTE (e = ${c.e.toFixed(2)})`;
+          typeBadge.className = `badge badge-brass`;
+        }
+      }
+
+      const logEl = document.getElementById('col-math-log');
+      if (logEl) {
+        if (c.mode === 'pendulum') {
+          const thetaDeg = (c.thetaMax * 180 / Math.PI).toFixed(1);
+          logEl.innerHTML = `
+            <div style="color: var(--tertiary); margin-bottom: var(--space-xs);">ROZLICZENIE DWUETAPOWE (WAHADŁO BALISTYCZNE):</div>
+            <div>Etap I (ZZP): ${c.m1.toFixed(1)}·${c.v1.toFixed(1)} = ${(c.m1 + c.m2).toFixed(1)}·u ⇒ u₂ = <strong style="color: var(--tertiary);">${c.u2.toFixed(2)} m/s</strong></div>
+            <div>Etap II (ZZE): ½·u₂² = g·h ⇒ h_max = <strong style="color: var(--positive);">${c.hMax.toFixed(2)} m</strong> (wychylenie θ = ${thetaDeg}°)</div>
+            <div>Strata na ciepło: Q = E_k,przed − E_k,po = ${c.ekBefore.toFixed(1)} − ${c.ekAfter.toFixed(1)} = <strong style="color: var(--data-4);">${c.heatQ.toFixed(1)} J</strong></div>
+          `;
+        } else {
+          logEl.innerHTML = `
+            <div style="color: var(--tertiary); margin-bottom: var(--space-xs);">BILANS PĘDU I ENERGII NA TORZE:</div>
+            <div>ZZP: p_przed = p_po = <strong>${c.pTotal.toFixed(1)} kg·m/s</strong> (zawsze zachowany)</div>
+            <div>Po zderzeniu: u₁ = <strong style="color: var(--tertiary);">${c.u1.toFixed(2)} m/s</strong>, &nbsp; u₂ = <strong style="color: var(--primary);">${c.u2.toFixed(2)} m/s</strong></div>
+            <div>Ciepło Q = ${c.ekBefore.toFixed(1)} − ${c.ekAfter.toFixed(1)} = <strong style="color: var(--data-4);">${c.heatQ.toFixed(1)} J</strong></div>
+          `;
+        }
+      }
+
+      updateEnergyBars(c, colSim.stage === 'swing' ? 1 : 0);
+      drawCollisionFrame();
+      scheduleSave();
+    }
+
+    function updateEnergyBars(c, swingFraction) {
+      if (!c || c.ekBefore <= 0) return;
+      const heatPct = (c.heatQ / c.ekBefore) * 100;
+      let epPct = 0;
+      let ekPct = 100 - heatPct;
+
+      if (c.mode === 'pendulum' && swingFraction > 0) {
+        const maxSwingShare = (c.ekSwing / c.ekBefore) * 100;
+        epPct = maxSwingShare * swingFraction;
+        ekPct = Math.max(0, 100 - heatPct - epPct);
+      }
+
+      const barEk = document.getElementById('bar-ek');
+      const barEp = document.getElementById('bar-ep');
+      const barHeat = document.getElementById('bar-heat');
+      if (barEk) barEk.style.width = `${ekPct.toFixed(1)}%`;
+      if (barEp) barEp.style.width = `${epPct.toFixed(1)}%`;
+      if (barHeat) barHeat.style.width = `${heatPct.toFixed(1)}%`;
+
+      const legEk = document.getElementById('leg-ek');
+      const legEp = document.getElementById('leg-ep');
+      const legHeat = document.getElementById('leg-heat');
+      const effText = document.getElementById('col-eff-text');
+
+      if (legEk) legEk.textContent = `E_k bieżąca: ${(c.ekBefore * ekPct / 100).toFixed(1)} J (${ekPct.toFixed(0)}%)`;
+      if (legEp) legEp.textContent = `E_p (mgh): ${(c.ekBefore * epPct / 100).toFixed(1)} J (${epPct.toFixed(0)}%)`;
+      if (legHeat) legHeat.textContent = `Ciepło Q: ${c.heatQ.toFixed(1)} J (${heatPct.toFixed(0)}%)`;
+      if (effText) effText.textContent = `Sprawność mech.: ${c.effPct.toFixed(1)}%`;
+    }
+
+    function startCollisionAnim() {
+      cancelAnimationFrame(colSim.animId);
+      colSim.t = 0;
+      colSim.running = true;
+      colSim.stage = `approach`;
+      let lastTs = null;
+
+      function tick(ts) {
+        if (!colSim.running) return;
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min((ts - lastTs) / 1000, 0.05);
+        lastTs = ts;
+        colSim.t += dt;
+
+        const c = colSim.computed || computeCollisionPhysics();
+        const stageEl = document.getElementById('col-stage-label');
+
+        if (colSim.t < colSim.impactT) {
+          colSim.stage = `approach`;
+          if (stageEl) stageEl.textContent = `PRZED ZDERZENIEM • PĘD POCZĄTKOWY p = ${c.pTotal.toFixed(1)} kg·m/s`;
+          updateEnergyBars(c, 0);
+        } else if (c.mode === 'pendulum') {
+          const dtAfter = colSim.t - colSim.impactT;
+          const swingDur = 1.15;
+          if (dtAfter < swingDur) {
+            colSim.stage = `swing`;
+            const frac = Math.sin((dtAfter / swingDur) * (Math.PI / 2));
+            if (stageEl) stageEl.textContent = `ETAP II: WZNOSZENIE WAHADŁA (ZZE) • ZAMIANA E_k NA E_p`;
+            updateEnergyBars(c, frac);
+          } else {
+            colSim.stage = `done`;
+            colSim.running = false;
+            if (stageEl) stageEl.textContent = `MAKSYMALNE WYCHYLENIE • h_max = ${c.hMax.toFixed(2)} m | Q = ${c.heatQ.toFixed(1)} J`;
+            updateEnergyBars(c, 1);
+          }
+        } else {
+          const dtAfter = colSim.t - colSim.impactT;
+          colSim.stage = `swing`;
+          if (stageEl) stageEl.textContent = `PO ZDERZENIU (ZZP) • u₁ = ${c.u1.toFixed(1)} m/s, u₂ = ${c.u2.toFixed(1)} m/s`;
+          updateEnergyBars(c, 0);
+          if (dtAfter > 1.8) {
+            colSim.running = false;
+            colSim.stage = `done`;
+          }
+        }
+
+        drawCollisionFrame();
+        if (colSim.running) {
+          colSim.animId = requestAnimationFrame(tick);
+        }
+      }
+
+      colSim.animId = requestAnimationFrame(tick);
+    }
+
+    function resetCollisionAnim() {
+      cancelAnimationFrame(colSim.animId);
+      colSim.running = false;
+      colSim.t = 0;
+      colSim.stage = `ready`;
+      const c = colSim.computed || computeCollisionPhysics();
+      const stageEl = document.getElementById('col-stage-label');
+      if (stageEl) stageEl.textContent = `GOTOWOŚĆ • ETAP I: ZDERZENIE (ZZP) → ETAP II: WZNOSZENIE (ZZE)`;
+      updateEnergyBars(c, 0);
+      drawCollisionFrame();
+    }
+
+    function drawCollisionFrame() {
+      const canvas = document.getElementById('collision-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(rect.width || 600, 300);
+      const h = Math.max(rect.height || 310, 260);
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Kolory z tokenów CSS
+      const styles = getComputedStyle(document.documentElement);
+      const bg = styles.getPropertyValue('--background').trim();
+      const surface = styles.getPropertyValue('--surface-container-high').trim();
+      const textMain = styles.getPropertyValue('--on-surface').trim();
+      const textMuted = styles.getPropertyValue('--on-surface-variant').trim();
+      const borderCol = styles.getPropertyValue('--outline').trim();
+      const gridCol = styles.getPropertyValue('--outline-variant').trim();
+      const cBrass = styles.getPropertyValue('--data-1').trim();
+      const cSky = styles.getPropertyValue('--data-2').trim();
+      const cMint = styles.getPropertyValue('--data-3').trim();
+      const cCoral = styles.getPropertyValue('--data-4').trim();
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtelna siatka
+      ctx.strokeStyle = gridCol;
+      ctx.lineWidth = 0.6;
+      for (let gx = 0; gx < w; gx += 32) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 32) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      const c = colSim.computed || computeCollisionPhysics();
+
+      if (c.mode === 'pendulum') {
+        const pivotX = w * 0.56;
+        const pivotY = 34;
+        const ropePx = h - 98;
+        const r2 = Math.min(34, Math.max(18, 15 + c.m2 * 1.3));
+        const r1 = Math.min(20, Math.max(9, 8 + c.m1 * 1.2));
+
+        // Poziom odniesienia h=0
+        const baseBobY = pivotY + ropePx;
+        ctx.strokeStyle = gridCol;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(30, baseBobY);
+        ctx.lineTo(w - 30, baseBobY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = textMuted;
+        ctx.font = `11px "JetBrains Mono", monospace`;
+        ctx.fillText(`h = 0 (poziom E_p = 0)`, 34, baseBobY + 18);
+
+        let theta = 0;
+        let bulletX = pivotX - 220;
+        let bulletY = baseBobY;
+        let showFlash = false;
+
+        if (colSim.stage === 'ready') {
+          bulletX = pivotX - 190;
+        } else if (colSim.stage === 'approach') {
+          const p = Math.min(1, colSim.t / colSim.impactT);
+          bulletX = (pivotX - 190) + p * (190 - r2 - r1 * 0.6);
+        } else {
+          const dtAfter = colSim.t - colSim.impactT;
+          const swingDur = 1.15;
+          const frac = colSim.stage === 'done' ? 1 : Math.sin(Math.min(1, dtAfter / swingDur) * (Math.PI / 2));
+          theta = c.thetaMax * frac;
+          showFlash = dtAfter < 0.25;
+        }
+
+        const bobX = pivotX + ropePx * Math.sin(theta);
+        const bobY = pivotY + ropePx * Math.cos(theta);
+
+        // Zawieszenie i linka
+        ctx.fillStyle = borderCol;
+        ctx.fillRect(pivotX - 28, pivotY - 6, 56, 6);
+        ctx.strokeStyle = textMuted;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pivotX, pivotY);
+        ctx.lineTo(bobX, bobY);
+        ctx.stroke();
+
+        // Kula wahadła m2
+        ctx.fillStyle = surface;
+        ctx.strokeStyle = cSky;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(bobX, bobY, r2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Pocisk m1
+        if (colSim.stage === 'swing' || colSim.stage === 'done') {
+          if (c.e < 0.02) {
+            // Sklejone — pocisk wewnątrz kuli
+            ctx.fillStyle = cBrass;
+            ctx.beginPath();
+            ctx.arc(bobX - r2 * 0.35 * Math.cos(theta), bobY + r2 * 0.35 * Math.sin(theta), r1 * 0.75, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const dtAfter = colSim.t - colSim.impactT;
+            const bx = (pivotX - r2 - r1) + c.u1 * 12 * dtAfter;
+            ctx.fillStyle = cBrass;
+            ctx.beginPath();
+            ctx.arc(bx, baseBobY, r1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          ctx.fillStyle = cBrass;
+          ctx.beginPath();
+          ctx.arc(bulletX, bulletY, r1, 0, Math.PI * 2);
+          ctx.fill();
+          // Strzałka v1
+          ctx.strokeStyle = cBrass;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(bulletX + r1 + 4, bulletY);
+          ctx.lineTo(bulletX + r1 + 36, bulletY);
+          ctx.stroke();
+          ctx.fillStyle = cBrass;
+          ctx.fillText(`v₁=${c.v1.toFixed(0)} m/s`, bulletX - 18, bulletY - r1 - 10);
+        }
+
+        // Błysk ciepła przy zderzeniu
+        if (showFlash && c.heatQ > 0.1) {
+          ctx.strokeStyle = cCoral;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(pivotX - r2 * 0.6, baseBobY, 26, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = cCoral;
+          ctx.fillText(`Q = ${c.heatQ.toFixed(1)} J`, pivotX - 38, baseBobY - r2 - 18);
+        }
+
+        // Wskaźnik wysokości h
+        if (theta > 0.02) {
+          ctx.strokeStyle = cMint;
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(bobX + r2 + 12, bobY);
+          ctx.lineTo(bobX + r2 + 44, bobY);
+          ctx.moveTo(bobX + r2 + 28, bobY);
+          ctx.lineTo(bobX + r2 + 28, baseBobY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = cMint;
+          ctx.fillText(`h=${(c.hMax * (theta / (c.thetaMax || 1))).toFixed(2)}m`, bobX + r2 + 34, (bobY + baseBobY) / 2);
+        }
+
+        // Etykieta kuli
+        ctx.fillStyle = textMain;
+        ctx.textAlign = `center`;
+        ctx.fillText(`${c.m2.toFixed(1)} kg`, bobX, bobY + 4);
+        ctx.textAlign = `left`;
+      } else {
+        // TRYB TOR PŁASKI
+        const floorY = h * 0.68;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(24, floorY);
+        ctx.lineTo(w - 24, floorY);
+        ctx.stroke();
+
+        const r1 = Math.min(28, 16 + c.m1 * 1.4);
+        const r2 = Math.min(34, 16 + c.m2 * 1.4);
+        const meetX = w * 0.5;
+        let x1, x2;
+
+        if (colSim.stage === 'ready') {
+          x1 = meetX - 150;
+          x2 = meetX + 90;
+        } else if (colSim.stage === 'approach') {
+          const frac = colSim.t / colSim.impactT;
+          x1 = (meetX - 150) + frac * (150 - r1);
+          x2 = (meetX + 90) - frac * (90 - r2);
+        } else {
+          const dtAfter = colSim.t - colSim.impactT;
+          const pxScale = 14;
+          x1 = (meetX - r1) + c.u1 * pxScale * dtAfter;
+          x2 = (meetX + r2) + c.u2 * pxScale * dtAfter;
+        }
+
+        // Wózek / kula 1
+        ctx.fillStyle = surface;
+        ctx.strokeStyle = cBrass;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(x1, floorY - r1, r1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = textMain;
+        ctx.font = `11px "JetBrains Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`m₁=${c.m1.toFixed(1)}`, x1, floorY - r1 + 4);
+
+        // Wózek / kula 2
+        ctx.fillStyle = surface;
+        ctx.strokeStyle = cSky;
+        ctx.beginPath();
+        ctx.arc(x2, floorY - r2, r2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = textMain;
+        ctx.fillText(`m₂=${c.m2.toFixed(1)}`, x2, floorY - r2 + 4);
+
+        const curV1 = (colSim.stage === 'ready' || colSim.stage === 'approach') ? c.v1 : c.u1;
+        const curV2 = (colSim.stage === 'ready' || colSim.stage === 'approach') ? c.v2 : c.u2;
+        ctx.fillStyle = cBrass;
+        ctx.fillText(`v=${curV1.toFixed(1)} m/s`, x1, floorY - r1 * 2 - 12);
+        ctx.fillStyle = cSky;
+        ctx.fillText(`v=${curV2.toFixed(1)} m/s`, x2, floorY - r2 * 2 - 12);
+        ctx.textAlign = `left`;
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 6. SEKCJA 4: KALKULATOR UKŁADU NIEINERCJALNEGO
+    // =========================================================================
+
+    function updateNonInertial() {
+      const modeEl = document.getElementById('ni-mode');
+      const mEl = document.getElementById('ni-mass');
+      const aEl = document.getElementById('ni-acc');
+      const outEl = document.getElementById('ni-output');
+      if (!modeEl || !mEl || !aEl || !outEl) return;
+
+      const mode = modeEl.value;
+      const m = parseFloat(mEl.value);
+      const au = parseFloat(aEl.value);
+      const g = 9.81;
+
+      const vm = document.getElementById('val-ni-m');
+      const va = document.getElementById('val-ni-a');
+      if (vm) vm.textContent = `${m.toFixed(0)} kg`;
+      if (va) va.textContent = `${au.toFixed(1)} m/s²`;
+
+      if (mode === 'elevator') {
+        // Oś Y w górę: N - mg + Fb = 0, gdzie Fb = -m*au
+        const Fb = -m * au;
+        const Nraw = m * (g + au);
+        const N = Math.max(0, Nraw);
+        const dirText = au > 0 ? `w górę (przeciążenie)` : (au < 0 ? `w dół (niedociążenie)` : `ruch jednostajny / spoczynek`);
+        const freeFallNote = Nraw <= 0 ? `<div style="color: var(--error); margin-top: var(--space-xs);">Stan nieważkości / oderwanie od podłogi (a_u ≤ −g)!</div>` : ``;
+
+        outEl.innerHTML = `
+          <div style="color: var(--tertiary); margin-bottom: var(--space-xs);">WINDA (${dirText}):</div>
+          <div>Siła ciężkości: Q = mg = ${(m * g).toFixed(1)} N (w dół)</div>
+          <div>Siła bezwładności: F_b = −m·a_u = <strong style="color: var(--data-4);">${Fb.toFixed(1)} N</strong></div>
+          <div>Nacisk na wagę (N = m(g + a_u)): <strong style="color: var(--positive);">${N.toFixed(1)} N</strong> (${(N / g).toFixed(1)} kg wskazania wagi)</div>
+          ${freeFallNote}
+        `;
+      } else {
+        const Fb = Math.abs(m * au);
+        const phiRad = Math.atan2(Math.abs(au), g);
+        const phiDeg = phiRad * 180 / Math.PI;
+        const N = m * Math.sqrt(g * g + au * au);
+        const dirText = au >= 0 ? `w przód (siła bezwładności w tył)` : `hamowanie (siła bezwładności w przód)`;
+
+        outEl.innerHTML = `
+          <div style="color: var(--tertiary); margin-bottom: var(--space-xs);">WAGON / SAMOLOT (${dirText}):</div>
+          <div>Siła bezwładności: |F_b| = m·|a_u| = <strong style="color: var(--data-4);">${Fb.toFixed(1)} N</strong></div>
+          <div>Kąt odchylenia wahadła: tan(φ) = |a_u|/g ⇒ <strong style="color: var(--primary);">${phiDeg.toFixed(1)}°</strong></div>
+          <div>Naciąg nici: N = m·√(g² + a_u²) = <strong style="color: var(--positive);">${N.toFixed(1)} N</strong></div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 7. SEKCJA 5: BŁĘDOŁAP KOLOKWIALNY
+    // =========================================================================
+
+    function renderTraps() {
+      const grid = document.getElementById('traps-grid');
+      if (!grid) return;
+
+      grid.innerHTML = TRAPS_DATA.map(function(t) {
+        const chosen = appState.trapsAnswered[t.id];
+        const hasAnswered = chosen !== undefined;
+        const isOk = chosen === t.correct;
+
+        const optsHtml = t.options.map(function(optText, idx) {
+          let cls = `trap-opt-btn`;
+          if (hasAnswered) {
+            if (idx === t.correct) cls += ` is-correct`;
+            else if (idx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerTrap('${t.id}', ${idx})">${optText}</button>`;
+        }).join('');
+
+        return `
+          <article class="trap-card">
+            <div>
+              <span class="badge badge-error">${t.badge}</span>
+              <h3 style="font-size: var(--subhead-size); margin-top: var(--space-sm);">${t.title}</h3>
+            </div>
+            <div class="trap-claim">
+              <strong style="color: var(--data-4);">Błędny zapis studenta:</strong> ${t.claim}
+            </div>
+            <div class="trap-options">${optsHtml}</div>
+            <div class="trap-feedback ${hasAnswered ? 'visible ' + (isOk ? 'ok' : 'err') : ''}">
+              <strong style="color: ${isOk ? 'var(--positive)' : 'var(--error)'};">
+                ${isOk ? 'Trafna diagnoza!' : 'Uwaga — inna przyczyna błędu:'}
+              </strong>
+              ${t.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderMathSafe(grid);
+      updateTelemetryStats();
+    }
+
+    function answerTrap(trapId, optionIndex) {
+      appState.trapsAnswered[trapId] = optionIndex;
+      renderTraps();
+      scheduleSave();
+    }
+
+    // =========================================================================
+    // 8. SEKCJA 6: TRENAŻER PEWNIAKÓW KOLOKWIALNYCH
+    // =========================================================================
+
+    function buildProblemSVG(svgType) {
+      if (svgType === 'two_blocks') {
+        return `
+          <svg class="viz-svg" viewBox="0 0 360 175" role="img" aria-label="Szkic dwóch klocków połączonych nicią">
+            <line x1="15" y1="130" x2="345" y2="130" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="65" y="88" width="52" height="42" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+            <text x="91" y="113" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11">m₂</text>
+            <rect x="195" y="80" width="62" height="50" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+            <text x="226" y="109" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11">m₁</text>
+            <line x1="117" y1="108" x2="195" y2="108" stroke="var(--tertiary)" stroke-width="2"/>
+            ${makeArrowSVG(117, 108, 152, 108, 'var(--tertiary)', 'N₂', -6, -8, false)}
+            ${makeArrowSVG(195, 108, 160, 108, 'var(--tertiary)', 'N₁', -10, 16, false)}
+            ${makeArrowSVG(257, 105, 325, 105, 'var(--data-1)', 'F', 6, 4, false)}
+            ${makeArrowSVG(91, 130, 50, 130, 'var(--data-4)', 'T₂', -4, -8, false)}
+            ${makeArrowSVG(226, 130, 180, 130, 'var(--data-4)', 'T₁', -4, -8, false)}
+          </svg>
+        `;
+      } else if (svgType === 'incline_flat') {
+        return `
+          <svg class="viz-svg" viewBox="0 0 360 175" role="img" aria-label="Szkic zjazdu z równi i hamowania na płaskim podłożu">
+            <polygon points="35,42 35,135 170,135" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="170" y1="135" x2="345" y2="135" stroke="var(--outline)" stroke-width="1.5"/>
+            <g transform="translate(82,66) rotate(35)">
+              <rect x="-15" y="-12" width="30" height="22" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+            </g>
+            <rect x="245" y="113" width="30" height="22" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+            ${makeArrowSVG(275, 124, 315, 124, 'var(--data-2)', 'v', 4, 4, true)}
+            ${makeArrowSVG(245, 135, 205, 135, 'var(--data-4)', 'T₂', -4, -8, false)}
+            <text x="19" y="92" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11">h</text>
+            <text x="118" y="128" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11">α</text>
+            <text x="255" y="155" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">s₂ = ?</text>
+          </svg>
+        `;
+      } else if (svgType === 'ballistic') {
+        return `
+          <svg class="viz-svg" viewBox="0 0 360 175" role="img" aria-label="Szkic wahadła balistycznego">
+            <line x1="180" y1="20" x2="180" y2="128" stroke="var(--on-surface-variant)" stroke-width="1.6"/>
+            <line x1="180" y1="20" x2="258" y2="108" stroke="var(--tertiary)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <circle cx="180" cy="128" r="20" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+            <text x="180" y="132" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11">M=5m</text>
+            <circle cx="258" cy="108" r="20" fill="none" stroke="var(--tertiary)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <circle cx="70" cy="128" r="7" fill="var(--data-1)"/>
+            ${makeArrowSVG(77, 128, 135, 128, 'var(--data-1)', 'm, v₀', -15, -10, false)}
+            <line x1="180" y1="148" x2="310" y2="148" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <text x="290" y="132" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="11">h</text>
+          </svg>
+        `;
+      } else if (svgType === 'angled_incline') {
+        return `
+          <svg class="viz-svg" viewBox="0 0 360 175" role="img" aria-label="Wciąganie klocka po równi siłą pod kątem beta">
+            <polygon points="45,140 315,140 315,45" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <g transform="translate(170,81) rotate(-19.4)">
+              <rect x="-22" y="-14" width="44" height="28" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+            </g>
+            ${makeArrowSVG(170, 81, 250, 28, 'var(--data-1)', 'F (β)', 4, -2, false)}
+            ${makeArrowSVG(170, 81, 170, 142, 'var(--on-surface-variant)', 'mg', 6, 4, false)}
+            ${makeArrowSVG(170, 81, 150, 28, 'var(--data-3)', 'N', -14, 0, false)}
+            ${makeArrowSVG(175, 94, 125, 112, 'var(--data-4)', 'T', -8, -8, false)}
+          </svg>
+        `;
+      } else if (svgType === 'wagon') {
+        return `
+          <svg class="viz-svg" viewBox="0 0 360 175" role="img" aria-label="Wahadełko odchylone w przyspieszającym wagonie">
+            <rect x="65" y="25" width="230" height="120" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="185" y1="25" x2="185" y2="115" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="185" y1="25" x2="145" y2="110" stroke="var(--tertiary)" stroke-width="1.8"/>
+            <circle cx="145" cy="110" r="11" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+            ${makeArrowSVG(145, 110, 88, 110, 'var(--data-4)', 'F_b=ma_u', -14, -10, false)}
+            ${makeArrowSVG(145, 110, 145, 155, 'var(--on-surface-variant)', 'mg', 6, -4, false)}
+            ${makeArrowSVG(295, 80, 345, 80, 'var(--data-1)', 'a_u', 4, -6, false)}
+            <text x="166" y="70" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11">φ</text>
+          </svg>
+        `;
+      } else {
+        return `
+          <svg class="viz-svg" viewBox="0 0 360 175" role="img" aria-label="Zderzenie dwóch kulek z plasteliny">
+            <line x1="180" y1="20" x2="180" y2="132" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+            <line x1="180" y1="20" x2="90" y2="95" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="180" y1="20" x2="245" y2="118" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle cx="90" cy="95" r="12" fill="var(--data-1)"/>
+            <circle cx="180" cy="132" r="12" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.8"/>
+            <circle cx="245" cy="118" r="15" fill="none" stroke="var(--positive)" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="70" y="75" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">H</text>
+            <text x="258" y="114" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="11">h = H/4</text>
+          </svg>
+        `;
+      }
+    }
+
+    function filterProblems(cat, btn) {
+      appState.activeCategory = cat;
+      const buttons = document.querySelectorAll('[data-cat]');
+      buttons.forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-cat') === cat);
+      });
+      renderProblems();
+      scheduleSave();
+    }
+
+    function renderProblems() {
+      const list = document.getElementById('problems-list');
+      if (!list) return;
+
+      const cat = appState.activeCategory || `all`;
+      const filtered = PROBLEMS_DATA.filter(function(p) {
+        return cat === 'all' || p.cat === cat;
+      });
+
+      list.innerHTML = filtered.map(function(p) {
+        const revealed = appState.problemsStep[p.id] || 0;
+        const isDone = !!appState.problemsDone[p.id];
+        const totalSteps = p.steps.length;
+
+        const stepsHtml = p.steps.slice(0, revealed).map(function(st) {
+          return `
+            <div class="step-box">
+              <div class="step-box-label">${st.label}</div>
+              <div class="step-box-content">${st.html}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="problem-card" id="card-${p.id}">
+            <div class="problem-header">
+              <div>
+                <span class="badge">${p.catLabel}</span>
+                <h3 class="problem-title">${p.title}</h3>
+              </div>
+              <span class="badge ${isDone ? 'badge-positive' : 'badge-brass'}">
+                ${isDone ? 'OPANOWANE' : `KROKI: ${revealed} / ${totalSteps}`}
+              </span>
+            </div>
+
+            <div class="problem-body-grid">
+              <div>
+                <p style="margin: 0;">${p.statement}</p>
+                <div class="problem-controls">
+                  <button type="button" class="btn-primary" ${revealed >= totalSteps ? 'disabled' : ''} onclick="revealNextStep('${p.id}')">
+                    <i data-lucide="chevron-right" aria-hidden="true"></i>
+                    ${revealed === 0 ? 'Odkryj Krok 1 (Układ i szkic)' : (revealed < totalSteps ? `Odkryj Krok ${revealed + 1}` : 'Wszystkie kroki odkryte')}
+                  </button>
+                  <button type="button" class="btn-secondary" ${revealed === 0 ? 'disabled' : ''} onclick="hideAllSteps('${p.id}')">
+                    Zwiń rozwiązanie
+                  </button>
+                  <button type="button" class="btn-secondary" aria-pressed="${isDone}" onclick="toggleProblemDone('${p.id}')">
+                    <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" aria-hidden="true"></i>
+                    ${isDone ? 'Opanowane' : 'Oznacz jako opanowane'}
+                  </button>
+                </div>
+              </div>
+
+              <div class="viz-well">
+                ${buildProblemSVG(p.svgType)}
+              </div>
+            </div>
+
+            ${revealed > 0 ? `<div class="steps-stack">${stepsHtml}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      renderMathSafe(list);
+      refreshIconsSafe();
+      updateTelemetryStats();
+    }
+
+    function revealNextStep(probId) {
+      const prob = PROBLEMS_DATA.find(function(p) { return p.id === probId; });
+      if (!prob) return;
+      const cur = appState.problemsStep[probId] || 0;
+      if (cur < prob.steps.length) {
+        appState.problemsStep[probId] = cur + 1;
+        renderProblems();
+        scheduleSave();
+      }
+    }
+
+    function hideAllSteps(probId) {
+      appState.problemsStep[probId] = 0;
+      renderProblems();
+      scheduleSave();
+    }
+
+    function toggleProblemDone(probId) {
+      appState.problemsDone[probId] = !appState.problemsDone[probId];
+      renderProblems();
+      scheduleSave();
+    }
+
+    // =========================================================================
+    // 9. EKSPORT NOTATKI I RESET POSTĘPU
+    // =========================================================================
+
+    function exportStudySheet() {
+      const lines = [
+        `KOMPENDIUM DO KOLOKWIUM Z FIZYKI (23.11.2026) — BEZ BRYŁY SZTYWNEJ`,
+        `====================================================================`,
+        ``,
+        `1. ŻELAZNY SCHEMAT 70% PUNKTÓW:`,
+        `- Szkic pomocniczy + puryzm wektorowy (N1 != N2 jako wektory, |N1|=|N2|=N dla nici nieważkiej).`,
+        `- Oś X wzdłuż spodziewanego przyspieszenia a, oś Y prostopadle do podłoża (a_y = 0).`,
+        `- Układ równań rzutów na X i Y -> wyprowadzanie na symbolach -> kontrola jednostek.`,
+        ``,
+        `2. KLUCZOWE WZORY:`,
+        `- Równia pod kątem α z siłą pod kątem β: N = mg cos(α) - F sin(β)`,
+        `- Tarcie statyczne: T_s <= μ_s N (dopasowuje się do F_x!); kinetyczne: T_k = μ_k N`,
+        `- Zderzenia niesprężyste / wahadło balistyczne: Etap I (ZZP): mv0 = (m+M)u; Etap II (ZZE): 0.5(m+M)u^2 = (m+M)gh`,
+        `- Wydzielone ciepło: Q = E_k,przed - E_k,po > 0`,
+        `- Układ nieinercjalny: F_b = -m * a_u (brak siły reakcji!)`,
+        ``,
+        `3. BIEŻĄCY POSTĘP NAUKI:`,
+        `- Schemat 70%: ${CHECKLIST_ITEMS.filter(function(i){ return appState.checklist[i.id]; }).length} / ${CHECKLIST_ITEMS.length}`,
+        `- Błędołap: ${TRAPS_DATA.filter(function(t){ return appState.trapsAnswered[t.id] === t.correct; }).length} / ${TRAPS_DATA.length}`,
+        `- Pewniaki: ${PROBLEMS_DATA.filter(function(p){ return appState.problemsDone[p.id]; }).length} / ${PROBLEMS_DATA.length}`
+      ];
+      const content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'sciagawka_kolokwium_dynamika.txt'
+        });
+      }
+      const statusEl = document.getElementById('global-status');
+      if (statusEl) statusEl.textContent = `Wyeksportowano notatkę.`;
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Kliknij ponownie, aby wyzerować`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Resetuj postęp`;
+            refreshIconsSafe();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Resetuj postęp`;
+      appState.checklist = {};
+      appState.trapsAnswered = {};
+      appState.problemsStep = {};
+      appState.problemsDone = {};
+      renderChecklist();
+      renderTraps();
+      renderProblems();
+      persistStateNow();
+      const statusEl = document.getElementById('global-status');
+      if (statusEl) statusEl.textContent = `Postęp wyzerowany.`;
+      refreshIconsSafe();
+    }
+
+    // =========================================================================
+    // 10. INICJALIZACJA APLIKACJI I ODTWORZENIE STANU
+    // =========================================================================
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.checklist) appState.checklist = saved.checklist;
+      if (saved.trapsAnswered) appState.trapsAnswered = saved.trapsAnswered;
+      if (saved.problemsStep) appState.problemsStep = saved.problemsStep;
+      if (saved.problemsDone) appState.problemsDone = saved.problemsDone;
+      if (saved.activeCategory) appState.activeCategory = saved.activeCategory;
+
+      if (saved.incline) {
+        const inc = saved.incline;
+        const setIf = function(id, v) { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+        setIf('inc-alpha', inc.alpha);
+        setIf('inc-mass', inc.mass);
+        setIf('inc-mus', inc.mus);
+        setIf('inc-muk', inc.muk);
+        setIf('inc-force', inc.force);
+        setIf('inc-beta', inc.beta);
+        setIf('inc-g', inc.g);
+      }
+
+      if (saved.collision) {
+        const col = saved.collision;
+        appState.collision = Object.assign(appState.collision, col);
+        const setIf = function(id, v) { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+        setIf('col-m1', col.m1);
+        setIf('col-m2', col.m2);
+        setIf('col-v1', col.v1);
+        setIf('col-v2', col.v2);
+        setIf('col-e', col.e);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        } catch (err) {
+          // Kontynuuj z wartościami domyślnymi
+        }
+      }
+
+      renderChecklist();
+      renderTraps();
+      filterProblems(appState.activeCategory || 'all', null);
+      updateInclineSim();
+      setCollisionMode(appState.collision.mode || 'pendulum');
+      updateNonInertial();
+      renderMathSafe(document.body);
+      refreshIconsSafe();
+
+      window.addEventListener('resize', function() {
+        drawCollisionFrame();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

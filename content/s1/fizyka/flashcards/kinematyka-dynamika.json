@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "title": "Wzory z kinematyki i dynamiki",
+  "topic": "kinematyka",
+  "cards": [
+    {
+      "front": "Jak zdefiniowana jest prędkość chwilowa $\\vec{v}(t)$ za pomocą wektora położenia $\\vec{r}(t)$?",
+      "back": "Prędkość chwilowa jest pierwszą pochodną wektora położenia po czasie:\n$\\vec{v}(t) = \\frac{d\\vec{r}}{dt}$"
+    },
+    {
+      "front": "Jak zdefiniowane jest przyspieszenie chwilowe $\\vec{a}(t)$ w języku rachunku różniczkowego?",
+      "back": "Przyspieszenie chwilowe to pierwsza pochodna prędkości po czasie lub druga pochodna wektora położenia po czasie:\n$\\vec{a}(t) = \\frac{d\\vec{v}}{dt} = \\frac{d^2\\vec{r}}{dt^2}$"
+    },
+    {
+      "front": "Jaka operacja matematyczna pozwala wyznaczyć wektor prędkości $\\vec{v}(t)$, mając dane przyspieszenie $\\vec{a}(t)$?",
+      "back": "Całkowanie przyspieszenia po czasie (operacja odwrotna do różniczkowania):\n$\\vec{v}(t) = \\int \\vec{a}(t) dt + \\vec{v}_0$"
+    },
+    {
+      "front": "Jaki jest wzór na prędkość $v(t)$ w ruchu prostoliniowym jednostajnie zmiennym ze stałym przyspieszeniem $a$?",
+      "back": "$v(t) = v_0 + at$"
+    },
+    {
+      "front": "Jaki jest ogólny wzór na drogę $s(t)$ w ruchu prostoliniowym jednostajnie zmiennym?",
+      "back": "$s(t) = v_0 t + \\frac{at^2}{2}$"
+    },
+    {
+      "front": "Jak brzmi tzw. równanie bezczasowe łączące drogę $s$, przyspieszenie $a$, prędkość początkową $v_0$ i prędkość końcową $v$?",
+      "back": "$s = \\frac{v^2 - v_0^2}{2a}$"
+    },
+    {
+      "front": "Pociąg jadący z prędkością $v_0 = 18\\text{ m/s}$ zatrzymuje się w czasie $t = 15\\text{ s}$. Ile wynosi jego przyspieszenie $a$?",
+      "back": "$a = -1,2\\text{ m/s}^2$ (ruch jednostajnie opóźniony).\n\nObliczenie: $a = \\frac{v - v_0}{t} = \\frac{0 - 18}{15} = -1,2\\text{ m/s}^2$."
+    },
+    {
+      "front": "Pociąg jadący z prędkością $v_0 = 18\\text{ m/s}$ wyhamowuje do zera w czasie $t = 15\\text{ s}$. Jaką drogę $s$ przebywa podczas hamowania?",
+      "back": "$s = 135\\text{ m}$\n\nObliczenie: $s = \\frac{v_0 t}{2} = \\frac{18 \\cdot 15}{2} = 135\\text{ m}$."
+    },
+    {
+      "front": "Na jakie dwie składowe można rozłożyć wektor przyspieszenia w dowolnym ruchu krzywoliniowym?",
+      "back": "Na składową styczną $a_s$ (styczną do toru) oraz składową normalną $a_n$ (prostopadłą do toru)."
+    },
+    {
+      "front": "Za zmianę jakiej właściwości wektora prędkości odpowiada przyspieszenie styczne $a_s$?",
+      "back": "Przyspieszenie styczne odpowiada wyłącznie za zmianę **wartości (długości)** wektora prędkości."
+    },
+    {
+      "front": "Za zmianę jakiej właściwości wektora prędkości odpowiada przyspieszenie normalne (dośrodkowe) $a_n$?",
+      "back": "Przyspieszenie normalne odpowiada wyłącznie za zmianę **kierunku** wektora prędkości."
+    },
+    {
+      "front": "Jaki jest wzór na wartość przyspieszenia dośrodkowego $a_n$ w zależności od prędkości liniowej $v$ i promienia $r$?",
+      "back": "$a_n = \\frac{v^2}{r}$"
+    },
+    {
+      "front": "Jaki jest związek pomiędzy przyspieszeniem dośrodkowym $a_n$, prędkością kątową $\\omega$ i promieniem $r$?",
+      "back": "$a_n = \\omega^2 r$"
+    },
+    {
+      "front": "Jak relacja wiąże prędkość liniową $v$ z prędkością kątową $\\omega$ w ruchu po okręgu?",
+      "back": "$v = \\omega r$"
+    },
+    {
+      "front": "W jakim przypadku przyspieszenie styczne $a_s$ w ruchu po okręgu jest równe zero?",
+      "back": "W ruchu jednostajnym po okręgu, gdy wartość prędkości liniowej jest stała ($v = \\text{const}$)."
+    },
+    {
+      "front": "Jak brzmi I zasada dynamiki Newtona?",
+      "back": "Jeżeli na ciało nie działa żadna siła wypadowa lub siły działające zrównoważą się ($\\sum \\vec{F} = 0$), ciało pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym."
+    },
+    {
+      "front": "Kto historycznie pierwszy sformułował zasadę bezwładności stanowiącą podstawę I zasady dynamiki Newtona?",
+      "back": "Galileusz (Galileo Galilei)."
+    },
+    {
+      "front": "Jaki jest konieczny warunek statyki punktu materialnego wynikający z I zasady dynamiki?",
+      "back": "Suma wektorowa wszystkich sił działających na punkt materialny musi być równa zero:\n$\\sum \\vec{F} = 0$"
+    },
+    {
+      "front": "Jak wyraża się II zasada dynamiki Newtona w ujęciu podstawowym dla ciała o stałej masie $m$?",
+      "back": "$\\vec{F}_{wyp} = m \\vec{a}$"
+    },
+    {
+      "front": "Jak wyraża się II zasada dynamiki Newtona z wykorzystaniem pojęcia pędu $\\vec{p}$?",
+      "back": "Siła wypadkowa jest równa pochodnej pędu po czasie:\n$\\vec{F} = \\frac{d\\vec{p}}{dt}$"
+    },
+    {
+      "front": "Czym jest pęd ciała $\\vec{p}$ i jaki jest na niego wzór?",
+      "back": "Pęd to iloczyn masy ciała i jego wektora prędkości:\n$\\vec{p} = m \\vec{v}$"
+    },
+    {
+      "front": "Jak brzmi III zasada dynamiki Newtona (zasada akcji i reakcji)?",
+      "back": "Oddziaływania dwóch ciał są zawsze wzajemne. Jeśli ciało A działa na ciało B siłą $\\vec{F}_{AB}$, to ciało B działa na ciało A siłą $\\vec{F}_{BA} = -\\vec{F}_{AB}$ (równe wartości, te same kierunki, przeciwne zwroty, przyłożone do różnych ciał)."
+    },
+    {
+      "front": "Dlaczego siły akcji i reakcji wynikające z III zasady dynamiki nie równoważą się wzajemnie?",
+      "back": "Ponieważ są przyłożone do dwóch różnych ciał."
+    },
+    {
+      "front": "Od czego zależy wartość siły tarcia kinetycznego $T$ poruszającego się ciała?",
+      "back": "Od współczynnika tarcia kinetycznego $f$ oraz siły nacisku $N$ (reakcji normalnej) na podłoże:\n$T = f \\cdot N$"
+    },
+    {
+      "front": "Jaki jest zwrot wektora siły tarcia kinetycznego?",
+      "back": "Równoległy do powierzchni styku i skierowany przeciwnie do wektora prędkości (kierunku ruchu) ciała."
+    },
+    {
+      "front": "Jakie są składowe siły ciężkości $Q = mg$ na równi pochyłej o kącie nachylenia $\\alpha$?",
+      "back": "1. Składowa zsuwająca (równoległa do równi): $F_z = mg \\sin\\alpha$\n2. Składowa nacisku (prostopadła do równi): $N = mg \\cos\\alpha$"
+    },
+    {
+      "front": "Jaki jest wzór na przyspieszenie $a$ ciała zsuwającego się swobodnie z równi pochyłej z tarciem o współczynniku $f$?",
+      "back": "$a = g(\\sin\\alpha - f \\cos\\alpha)$"
+    },
+    {
+      "front": "Jaki jest warunek na to, aby ciało zsuwało się z równi pochyłej ruchem jednostajnym ($a = 0$)?",
+      "back": "Współczynnik tarcia musi być równy tangensowi kąta nachylenia równi:\n$f = \\tan\\alpha$"
+    },
+    {
+      "front": "Czym różni się układ inercjalny od układu nieinercjalnego?",
+      "back": "Układ inercjalny porusza się bez przyspieszenia (obowiązują w nim bezpośrednio zasady dynamiki Newtona), a układ nieinercjalny porusza się z przyspieszeniem (pojawiają się w nim siły bezwładności)."
+    },
+    {
+      "front": "Jak zdefiniowana jest siła bezwładności $\\vec{F}_b$ w układzie nieinercjalnym poruszającym się z przyspieszeniem $\\vec{a}_u$?",
+      "back": "$\\vec{F}_b = -m \\vec{a}_u$\n(Siła proporcjonalna do masy ciała i przyspieszenia układu, lecz o przeciwnym zwrocie)."
+    },
+    {
+      "front": "Jaki jest wzór na wartość siły odśrodkowej bezwładności w ruchu po okręgu o promieniu $r$ z prędkością $v$?",
+      "back": "$F_{od} = \\frac{m v^2}{r} = m \\omega^2 r$"
+    },
+    {
+      "front": "Dlaczego kierowcy pojazdów jednoshadowych (motocykle, rowery) pochylają się do wnętrza zakrętu?",
+      "back": "Aby wypadkowa siły ciężkości i siły odśrodkowej bezwładności była skierowana wzdłuż osi pojazdu, co zapobiega wywróceniu się i zapewnia stabilny docisk do podłoża."
+    },
+    {
+      "front": "Samochód o masie $m$ przejeżdża przez szczyt wypukłego mostu o promieniu krzywizny $R$ z prędkością $v$. Ile wynosi siła nacisku $N$ na most w najwyższym punkcie?",
+      "back": "$N = mg - \\frac{m v^2}{R}$"
+    },
+    {
+      "front": "Przy jakiej prędkości $v$ samochód straci kontakt z podłożem na szczycie wypukłego mostu o promieniu krzywizny $R$?",
+      "back": "$v = \\sqrt{g R}$\n\n(Gdy nacisk $N = 0$, siła ciężkości w całości pełni rolę siły dośrodkowej)."
+    },
+    {
+      "front": "Dwa ciała $m_1$ i $m_2$ ($m_1 > m_2$) leżą na gładkiej powierzchni i są połączone nicią. Ciągnięcie ciała $m_2$ siłą $F$ nadaje układowi przyspieszenie $a$. Ile wynosi siła naciągu nici $N$ między ciałami?",
+      "back": "$N = \\frac{m_1 \\cdot F}{m_1 + m_2}$"
+    },
+    {
+      "front": "Ciało wyrzucono poziomo z prędkością $v_{0x}$ z wieży o wysokości $h$. W jakiej odległości poziomej $z$ od wieży spadnie to ciało?",
+      "back": "$z = v_{0x} \\cdot \\sqrt{\\frac{2h}{g}}$"
+    },
+    {
+      "front": "Z jakimi równaniami ruchu opisujemy rzut poziomy (prędkość $v_{0x}$, wysokość $h$) w układzie współrzędnych $xy$?",
+      "back": "Poziomo (ruch jednostajny): $x(t) = v_{0x} t$\nPionowo (spadek swobodny): $y(t) = h - \\frac{1}{2} g t^2$"
+    },
+    {
+      "front": "Pierwsze ciało rzucono poziomo z prędkością $v_{0x}$ z wieży $h$. Drugie wystrzelono pionowo z prędkością $v_{0y}$ w odległości $x_0$ od wieży. Jaka musi być prędkość $v_{0y}$, aby ciała zderzyły się w powietrzu?",
+      "back": "$v_{0y} = \\frac{h \\cdot v_{0x}}{x_0}$\n\nWskazówka: Czas do zderzenia wyznacza ruch poziomy $t = \\frac{x_0}{v_{0x}}$."
+    },
+    {
+      "front": "Struga wody wypływa pod kątem $\\alpha$ z prędkością $v_0$. Jakie jest matematyczne równanie toru ruchu $y(x)$ tej strugi?",
+      "back": "$y(x) = x \\tan\\alpha - \\frac{g}{2 v_0^2 \\cos^2\\alpha} x^2$"
+    },
+    {
+      "front": "W rzucie ukośnym z prędkością $v_0 = 20\\text{ m/s}$ pod kątem $\\alpha = 45^\\circ$ do ściany w odległości $d = 60\\text{ m}$ (przy $g = 10\\text{ m/s}^2$), jaki wynik wysokości $h$ otrzymujemy z równania toru?",
+      "back": "$h = -30\\text{ m}$ (Struga uderzyłaby poniżej poziomu wylotu – ściana znajduje się poza zasięgiem rzutu $Z = 40\\text{ m}$)."
+    },
+    {
+      "front": "Ciało 1 spada swobodnie z wieży wysokości $H$. Gdy przebyło drogę $d$, z wysokości $(H-h)$ zaczyna spadać ciało 2. Oba uderzają w ziemię jednocześnie. Ile wynosi wysokość wieży $H$?",
+      "back": "$H = \\frac{(h + d)^2}{4d}$"
+    },
+    {
+      "front": "Lotnik leci na wysokości $h$ z prędkością $v_1$ nad punktem A i zrzuca ładunek w uciekający pociąg jadący z prędkością $v_2$ w odległości $d$ od A. Jaka powinna być prędkość $v_1$?",
+      "back": "$v_1 = d \\sqrt{\\frac{g}{2h}} + v_2$"
+    },
+    {
+      "front": "Samolot o prędkości $v_1$ względem powietrza leci pod wiatr o prędkości $v_2$ skierowany pod kątem $\\alpha$ do kierunku lotu. Ile wynosi czas przelotu odcinka $l$?",
+      "back": "$t = \\frac{l}{v_1 \\sqrt{1 - \\frac{v_2^2 \\sin^2\\alpha}{v_1^2}} - v_2 \\cos\\alpha}$"
+    },
+    {
+      "front": "[image: null]\nO ile poniżej zamierzonego celu lotka trafia w tarczę? (Przyjąć $g = 10\\text{ m/s}^2$).",
+      "back": "Lotka trafi $0,288\\text{ m}$ ($28,8\\text{ cm}$) poniżej celu.\n\nObliczenia:\n1. Czas lotu: $t = \\frac{d}{v_0} = \\frac{2,4}{10} = 0,24\\text{ s}$\n2. Obniżenie pionowe: $h = \\frac{1}{2} g t^2 = \\frac{1}{2} \\cdot 10 \\cdot (0,24)^2 = 0,288\\text{ m}$"
+    },
+    {
+      "front": "W jakich jednostkach układu SI wyraża się przyspieszenie liniowe?",
+      "back": "Metr na sekundę do kwadratu ($\\text{m/s}^2$)."
+    },
+    {
+      "front": "Jakie założenie fizyczne pozwala pominąć masę nici oraz tarcie na bloczku w zadaniach z dynamiki?",
+      "back": "Założenie o nieważkości i nierozciągliwości nici oraz braku masy i tarcia w bloczku sprawia, że siła naciągu nici jest jednakowa na całej jej długości."
+    },
+    {
+      "front": "Jaka jest zależność kątowa zasięgu rzutu ukośnego na płaszczyźnie poziomej przy braku oporu powietrza?",
+      "back": "$Z = \\frac{v_0^2 \\sin(2\\alpha)}{g}$\n(Maksymalny zasięg występuje dla kąta $\\alpha = 45^\\circ$)."
+    },
+    {
+      "front": "Co to jest siła reakcji normalnej podłoża $N$?",
+      "back": "Siła, z jaką podłoże działa na ciało w kierunku prostopadłym do powierzchni styku w odpowiedzi na nacisk ciała."
+    },
+    {
+      "front": "W jaki sposób siła ciągnąca ciało po podłożu pod kątem $\\alpha$ do góry wpływa na siłę tarcia?",
+      "back": "Zmniejsza siłę nacisku na podłoże ($N = mg - F\\sin\\alpha$), co w konsekwencji zmniejsza siłę tarcia ($T = f N$)."
+    },
+    {
+      "front": "W jaki sposób siła pchająca ciało w dół pod kątem $\\alpha$ wpływa na siłę tarcia?",
+      "back": "Zwiększa siłę nacisku na podłoże ($N = mg + F\\sin\\alpha$), co powoduje wzrost siły tarcia ($T = f N$)."
+    },
+    {
+      "front": "Co oznacza warunek bezwładności w ujęciu fizyki klasycznej?",
+      "back": "Właściwość materii polegająca na przeciwstawianiu się zmianom stanu ruchu lub spoczynku pod wpływem przyłożonych sił zewnętrznych."
+    },
+    {
+      "front": "Jaki jest wzór na prędkość końcową $v$ ciała zsuwającego się z wysokości $h$ po gładkiej równi pochyłej (bez tarcia)?",
+      "back": "$v = \\sqrt{2gh}$\n(Taka sama prędkość jak przy spadku swobodnym z wysokości $h$)."
+    }
+  ]
+}

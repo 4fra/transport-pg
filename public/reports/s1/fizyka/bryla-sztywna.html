@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Dynamika Bryły Sztywnej — Raport i Trenażer Kolokwialny</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .tabular {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Nocturne Treatments */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-high {
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Navigation strip */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background: var(--surface-container-high);
+    }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Progress Telemetry Box */
+    .telemetry-card {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-bar-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Section 1: Analogy Matrix */
+    .analogy-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .analogy-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .analogy-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+
+    .analogy-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+
+    .analogy-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .analogy-row:hover {
+      background: var(--surface-container-high);
+    }
+
+    .analogy-row.is-selected {
+      background: var(--brass-tint);
+    }
+
+    .analogy-row.is-selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .analogy-row:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    .detail-card-sticky {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .inertia-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .inertia-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 2 & 3: Simulator Layouts */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .canvas-well {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .canvas-box {
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+      position: relative;
+    }
+
+    .canvas-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      letter-spacing: 0.03em;
+    }
+
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 86px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: right;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Energy Split Bars */
+    .energy-bars {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .energy-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .energy-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .stacked-track {
+      height: 20px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .bar-trans {
+      background: var(--data-2);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .bar-rot {
+      background: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--hairline-strong);
+    }
+
+    .data-table th.num, .data-table td.num {
+      text-align: right;
+    }
+
+    .data-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dual-lens {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Section 4: Trainer */
+    .trainer-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .task-card-btn {
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .task-card-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+
+    .task-card-btn.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: inset 0 2px 0 var(--primary);
+    }
+
+    .task-workspace {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .task-content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .svg-well svg {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      display: block;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      text-transform: none;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-size: 0.95rem;
+    }
+
+    .feedback-box.is-ok {
+      border-color: var(--positive);
+      background: var(--mint-tint);
+    }
+
+    .feedback-box.is-err {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Section 5: Pitfalls & Checklist */
+    .pitfalls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .pitfall-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .pitfall-reveal {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+    }
+
+    .pitfall-reveal.is-open {
+      display: block;
+    }
+
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--positive);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.is-checked span {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    .callout-gold {
+      background: var(--primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .footer-meta {
+      border-top: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    @media (max-width: 900px) {
+      .hero-top,
+      .analogy-layout,
+      .sim-grid,
+      .task-content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .hero-header,
+      .panel {
+        padding: var(--space-md);
+      }
+      .canvas-box {
+        min-height: 280px;
+        height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/fizyka" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Fizyka I</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Bryła sztywna</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+  <main class="page-grid">
+
+    <!-- HERO / MASTHEAD -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="section-head">
+          <div class="coord-label">Politechnika · Fizyka I · Przygotowanie do I Kolokwium</div>
+          <h1 class="hero-title">Dynamika Bryły <em>Sztywnej</em> — Raport i Trenażer</h1>
+          <div class="deck-brass">Od analogii translacyjno-obrotowej do pewniaków kolokwialnych</div>
+          <p class="prose">
+            Punkt materialny ma tylko trzy stopnie swobody i całą masę skupioną w jednym punkcie.
+            <strong>Bryła sztywna</strong> może dodatkowo obracać się wokół własnej osi — a to oznacza, że o jej
+            przyspieszeniu decyduje nie tylko całkowita masa $m$, lecz także jej <strong>rozkład względem osi obrotu</strong>,
+            czyli moment bezwładności $I$. Ten interaktywny przewodnik łączy wykłady, ćwiczenia rachunkowe
+            oraz symulatory wektorów i energii w jeden spójny warsztat przed kolokwium.
+          </p>
+        </div>
+
+        <aside class="telemetry-card" aria-label="Status przygotowań">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="coord-label">Gotowość Kolokwialna</span>
+            <span class="badge badge-brass" id="progress-badge">0 / 4 pewniaków</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <p class="prose" style="font-size:0.9rem;">
+            Złota zasada: <strong>poprawny rysunek sił z kierunkiem ruchu oraz równania wyjściowe to ok. 70% punktów</strong> za zadanie — nawet jeśli po drodze pojawi się usterka rachunkowa.
+          </p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="mono-label" id="checklist-summary">Lista błędów: 0 / 5</span>
+            <button type="button" class="btn" id="btn-reset-all" onclick="handleResetAll(this)">Resetuj postęp</button>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="nav-strip" aria-label="Sekcje raportu">
+        <a class="nav-pill" href="#sekcja-analogie">01. Słownik Analogii</a>
+        <a class="nav-pill" href="#sekcja-rownia">02. Wyścig Brył na Równi</a>
+        <a class="nav-pill" href="#sekcja-kolowrot">03. Symulator Kołowrotu</a>
+        <a class="nav-pill" href="#sekcja-trenazer">04. Trenażer 4 Pewniaków</a>
+        <a class="nav-pill" href="#sekcja-bledolap">05. Błędołap i Wskazówki</a>
+      </nav>
+    </header>
+
+    <!-- SEKCJA 1: SŁOWNIK ANALOGII -->
+    <section id="sekcja-analogie" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Sekcja 01 · Przekład Równań</div>
+        <h2 class="section-title">Słownik Analogii: nie musisz uczyć się drugiego zestawu wzorów</h2>
+        <p class="prose">
+          Matematyka ruchu obrotowego ma dokładnie tę samą strukturę co dynamika punktu materialnego.
+          Kliknij dowolny wiersz w tabeli, aby zobaczyć definicję wektorową, jednostkę układu SI oraz most kinematyczny
+          łączący oba opisy przez promień $R$.
+        </p>
+      </div>
+
+      <div class="analogy-layout">
+        <div class="panel" style="padding:0; overflow-x:auto;">
+          <table class="analogy-table" aria-label="Matryca analogii ruchu postępowego i obrotowego">
+            <thead>
+              <tr>
+                <th>Wielkość / Prawo</th>
+                <th>Ruch Postępowy</th>
+                <th>Ruch Obrotowy</th>
+                <th>Więź ($R$)</th>
+              </tr>
+            </thead>
+            <tbody id="analogy-tbody">
+              <tr class="analogy-row is-selected" tabindex="0" data-key="inertia" onclick="selectAnalogy('inertia')" onkeydown="handleAnalogyKey(event, 'inertia')">
+                <td><strong>Bezwładność</strong></td>
+                <td class="tabular">$m$ [$\text{kg}$]</td>
+                <td class="tabular">$I = \sum m_i r_i^2$</td>
+                <td class="tabular">zależy od kształtu</td>
+              </tr>
+              <tr class="analogy-row" tabindex="0" data-key="velocity" onclick="selectAnalogy('velocity')" onkeydown="handleAnalogyKey(event, 'velocity')">
+                <td><strong>Prędkość</strong></td>
+                <td class="tabular">$v = \frac{ds}{dt}$</td>
+                <td class="tabular">$\omega = \frac{d\varphi}{dt}$</td>
+                <td class="tabular">$v = \omega R$</td>
+              </tr>
+              <tr class="analogy-row" tabindex="0" data-key="accel" onclick="selectAnalogy('accel')" onkeydown="handleAnalogyKey(event, 'accel')">
+                <td><strong>Przyspieszenie</strong></td>
+                <td class="tabular">$a = \frac{dv}{dt}$</td>
+                <td class="tabular">$\varepsilon = \frac{d\omega}{dt}$</td>
+                <td class="tabular">$a_s = \varepsilon R$</td>
+              </tr>
+              <tr class="analogy-row" tabindex="0" data-key="cause" onclick="selectAnalogy('cause')" onkeydown="handleAnalogyKey(event, 'cause')">
+                <td><strong>Przyczyna ruchu</strong></td>
+                <td class="tabular">$\vec{F}$ [$\text{N}$]</td>
+                <td class="tabular">$\vec{M} = \vec{r} \times \vec{F}$</td>
+                <td class="tabular">$M = F R \sin\theta$</td>
+              </tr>
+              <tr class="analogy-row" tabindex="0" data-key="newton2" onclick="selectAnalogy('newton2')" onkeydown="handleAnalogyKey(event, 'newton2')">
+                <td><strong>II Zasada Dynamiki</strong></td>
+                <td class="tabular">$\vec{F}_w = m\vec{a}$</td>
+                <td class="tabular">$\vec{M}_w = I\vec{\varepsilon}$</td>
+                <td class="tabular">skalar: $FR = I\frac{a}{R}$</td>
+              </tr>
+              <tr class="analogy-row" tabindex="0" data-key="momentum" onclick="selectAnalogy('momentum')" onkeydown="handleAnalogyKey(event, 'momentum')">
+                <td><strong>Pęd / Moment pędu</strong></td>
+                <td class="tabular">$\vec{p} = m\vec{v}$</td>
+                <td class="tabular">$\vec{L} = I\vec{\omega}$</td>
+                <td class="tabular">$\vec{L} = \vec{r} \times \vec{p}$</td>
+              </tr>
+              <tr class="analogy-row" tabindex="0" data-key="energy" onclick="selectAnalogy('energy')" onkeydown="handleAnalogyKey(event, 'energy')">
+                <td><strong>Energia kinetyczna</strong></td>
+                <td class="tabular">$E_k = \frac{1}{2}mv^2$</td>
+                <td class="tabular">$E_{k,\text{obr}} = \frac{1}{2}I\omega^2$</td>
+                <td class="tabular">toczenie: suma obu</td>
+              </tr>
+              <tr class="analogy-row" tabindex="0" data-key="exception" onclick="selectAnalogy('exception')" onkeydown="handleAnalogyKey(event, 'exception')">
+                <td><strong>Wyjątek i równowaga</strong></td>
+                <td class="tabular">III zasada Newtona</td>
+                <td class="tabular">Brak odpowiednika</td>
+                <td class="tabular">$\sum\vec{F}=0 \land \sum\vec{M}=0$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel detail-card-sticky" id="analogy-detail" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Inertia Reference Strip -->
+      <div class="panel" style="display:grid; gap:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <div class="coord-label">Ściągawka Konstruktorska</div>
+            <h3 class="subhead">Współczynniki momentu bezwładności $I = c \cdot mR^2$ (względem osi symetrii)</h3>
+          </div>
+          <span class="badge badge-mint">Nie zakuwaj — podają na kolokwium</span>
+        </div>
+        <div class="inertia-strip">
+          <div class="inertia-tile">
+            <span class="mono-label">Cienkościenna rura / obręcz</span>
+            <div class="tabular" style="font-size:1.15rem; color:var(--data-4);">$I = 1 \cdot mR^2$</div>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Cała masa na obwodzie ($c = 1{,}00$). Najtrudniej rozkręcić.</span>
+          </div>
+          <div class="inertia-tile">
+            <span class="mono-label">Pełny walec / krążek / tarcza</span>
+            <div class="tabular" style="font-size:1.15rem; color:var(--data-2);">$I = \frac{1}{2}mR^2$</div>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Masa rozłożona równomiernie ($c = 0{,}50$). Klasyk bębna i bloczka.</span>
+          </div>
+          <div class="inertia-tile">
+            <span class="mono-label">Kula jednorodna</span>
+            <div class="tabular" style="font-size:1.15rem; color:var(--data-1);">$I = \frac{2}{5}mR^2$</div>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Dużo masy blisko osi ($c = 0{,}40$). Wygrywa każdy wyścig z równi.</span>
+          </div>
+          <div class="inertia-tile">
+            <span class="mono-label">Pręt (środek / koniec)</span>
+            <div class="tabular" style="font-size:1.15rem; color:var(--positive);">$I_0 = \frac{1}{12}mL^2 \;\mid\; I_k = \frac{1}{3}mL^2$</div>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Przesunięcie osi daje $I_k = I_0 + md^2$ (tw. Steinera).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 2: LABORATORIUM STACZANIA Z RÓWNI -->
+    <section id="sekcja-rownia" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Sekcja 02 · Eksperyment Porównawczy</div>
+        <h2 class="section-title">Wyścig brył na równi: dlaczego kula zawsze wygrywa z walcem i rurą?</h2>
+        <p class="prose">
+          Wypuść jednocześnie z tej samej wysokości $h = s\sin\alpha$ trzy bryły toczące się <strong>bez poślizgu</strong>.
+          Ani masa $m$, ani promień $R$ nie skracają czasu przejazdu — liczy się wyłącznie bezwymiarowy współczynnik
+          kształtu $c = \frac{I}{mR^2}$. Im mniejsze $c$, tym większy ułamek energii potencjalnej trafia w ruch postępowy,
+          zamiast „zamrażać się” w obrocie.
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-well">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); padding: var(--space-xs) var(--space-sm);">
+            <span class="mono-label">Symulacja Równi Pochyłej (bez poślizgu)</span>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="badge badge-brass">Kula: 2/5 mR²</span>
+              <span class="badge">Walec: 1/2 mR²</span>
+              <span class="badge badge-coral">Rura: mR²</span>
+            </div>
+          </div>
+          <div class="canvas-box">
+            <canvas id="ramp-canvas" aria-label="Animacja wyścigu kuli, walca i cienkościennej rury po równi pochyłej"></canvas>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); padding:var(--space-xs) var(--space-sm);">
+            <span class="tabular" style="font-size:var(--label-size); color:var(--on-surface-variant);" id="ramp-clock">t = 0.00 s · h = 3.00 m</span>
+            <label style="display:inline-flex; align-items:center; gap:var(--space-xs); cursor:pointer; font-family:var(--font-label); font-size:var(--label-size); color:var(--tertiary);">
+              <input type="checkbox" id="ramp-show-vectors" checked onchange="toggleRampVectors(this.checked)">
+              Pokaż wektory sił na równi
+            </label>
+          </div>
+        </div>
+
+        <div class="panel controls-stack">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="ramp-angle-slider">Kąt nachylenia równi $\alpha$ [°]</label>
+              <span class="mono-label" id="ramp-height-readout">h = 3.00 m</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="ramp-angle-slider" min="10" max="60" step="1" value="30" oninput="syncRampAngleFromSlider(this.value)">
+              <input type="number" id="ramp-angle-num" min="10" max="60" step="1" value="30" oninput="syncRampAngleFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="ramp-len-slider">Długość zbocza równi $s$ [m]</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="ramp-len-slider" min="2" max="15" step="0.5" value="6" oninput="syncRampLenFromSlider(this.value)">
+              <input type="number" id="ramp-len-num" min="2" max="15" step="0.5" value="6" oninput="syncRampLenFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Przyspieszenie ziemskie $g$</span>
+            <div class="button-row">
+              <button type="button" class="btn btn-active" id="btn-g-981" onclick="setRampG(9.81)">9,81 m/s²</button>
+              <button type="button" class="btn" id="btn-g-10" onclick="setRampG(10)">10,0 m/s²</button>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="btn btn-primary" id="btn-ramp-play" onclick="toggleRampSim()">Start wyścigu</button>
+            <button type="button" class="btn" onclick="resetRampSim()">Resetuj</button>
+          </div>
+
+          <div class="observation-well" style="display:grid; gap:var(--space-sm);">
+            <div class="coord-label">Podział energii $E_p = E_{k,\text{post}} + E_{k,\text{obr}}$</div>
+            <div class="energy-bars" id="ramp-energy-bars">
+              <div class="energy-row">
+                <div class="energy-header">
+                  <span style="color:var(--data-1);">Kula ($c = 2/5$)</span>
+                  <span>71,4% post. · 28,6% obr.</span>
+                </div>
+                <div class="stacked-track">
+                  <div class="bar-trans" style="width:71.43%;"></div>
+                  <div class="bar-rot" style="width:28.57%;"></div>
+                </div>
+              </div>
+              <div class="energy-row">
+                <div class="energy-header">
+                  <span style="color:var(--data-2);">Walec ($c = 1/2$)</span>
+                  <span>66,7% post. · 33,3% obr.</span>
+                </div>
+                <div class="stacked-track">
+                  <div class="bar-trans" style="width:66.67%;"></div>
+                  <div class="bar-rot" style="width:33.33%;"></div>
+                </div>
+              </div>
+              <div class="energy-row">
+                <div class="energy-header">
+                  <span style="color:var(--data-4);">Cienkościenna rura ($c = 1$)</span>
+                  <span>50,0% post. · 50,0% obr.</span>
+                </div>
+                <div class="stacked-track">
+                  <div class="bar-trans" style="width:50%;"></div>
+                  <div class="bar-rot" style="width:50%;"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:var(--space-md); font-size:0.75rem; color:var(--on-surface-variant);">
+              <span><strong style="color:var(--data-2);">Niebieski:</strong> $E_{k,\text{post}} = \frac{1}{2}mv^2$</span>
+              <span><strong style="color:var(--data-1);">Złoty:</strong> $E_{k,\text{obr}} = \frac{1}{2}I\omega^2$</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Table -->
+      <div class="panel" style="overflow-x:auto;">
+        <table class="data-table" aria-label="Parametry kinematyczne i energetyczne brył na równi">
+          <thead>
+            <tr>
+              <th>Bryła ($I = c m R^2$)</th>
+              <th class="num">Przyspieszenie $a$ [m/s²]</th>
+              <th class="num">Prędkość $v(t)$ [m/s]</th>
+              <th class="num">Prędkość końcowa $v_{\text{k}}$</th>
+              <th class="num">Czas zjazdu $t_{\text{meta}}$</th>
+              <th class="num">Siła tarcia $T / (mg)$</th>
+            </tr>
+          </thead>
+          <tbody id="ramp-telemetry-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Two Perspectives -->
+      <div class="dual-lens">
+        <article class="panel" style="display:grid; gap:var(--space-md);">
+          <div class="coord-label">Ujęcie I · II Zasada Dynamiki Newtona</div>
+          <h3 class="subhead">Rola tarcia statycznego $\vec{T}$ przy toczeniu bez poślizgu</h3>
+          <p class="prose">
+            Gdyby równia była idealnie gładka, bryła zsuwałaby się bez obrotu. To <strong>tarcie statyczne $\vec{T}$</strong>
+            (skierowane w górę równi!) jednocześnie hamuje ruch postępowy i wytwarza moment napędzający obrót:
+          </p>
+          <div class="formula-box">
+            $$\begin{aligned}
+            m a &= m g \sin\alpha - T \\
+            I \varepsilon &= T \cdot R \quad \text{oraz} \quad \varepsilon = \frac{a}{R} \\
+            T &= \frac{I}{R^2} a = c \, m a \implies a = \frac{g\sin\alpha}{1 + c}
+            \end{aligned}$$
+          </div>
+        </article>
+
+        <article class="panel" style="display:grid; gap:var(--space-md);">
+          <div class="coord-label">Ujęcie II · Zasada Zachowania Energii</div>
+          <h3 class="subhead">Dlaczego tarcie statyczne nie powoduje strat energii?</h3>
+          <p class="prose">
+            W toczeniu bez poślizgu punkt styku bryły z podłożem ma chwilową prędkość równą zeru, więc siła tarcia
+            statycznego <strong>nie wykonuje pracy</strong>. Cała energia potencjalna zamienia się w dwie formy ruchu:
+          </p>
+          <div class="formula-box">
+            $$\begin{aligned}
+            mgh &= \frac{1}{2}mv^2 + \frac{1}{2}I\left(\frac{v}{R}\right)^2 = \frac{1}{2}mv^2(1 + c) \\
+            v &= \sqrt{\frac{2gh}{1+c}} \implies \frac{v_{\text{walec}}}{v_{\text{kula}}} = \sqrt{\frac{4/3}{10/7}} = \sqrt{\frac{14}{15}}
+            \end{aligned}$$
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEKCJA 3: SYMULATOR KOŁOWROTU -->
+    <section id="sekcja-kolowrot" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Sekcja 03 · Sprzężenie Postępowo-Obrotowe</div>
+        <h2 class="section-title">Symulator Kołowrotu: ciężarek opadający na masywnym bębnie</h2>
+        <p class="prose">
+          Klasyk z ćwiczeń dra Witkowskiego: jednorodny cylindryczny bęben o masie $M$ i promieniu $R$
+          ($I = \frac{1}{2}MR^2$) z nawiniętą nierozciągliwą nicią, na końcu której wisi ciężarek o masie $m$.
+          Zwróć uwagę na najważniejszy fakt fizyczny: <strong>naciąg nici $N$ jest zawsze mniejszy od ciężaru $mg$</strong> —
+          właśnie dlatego ciężarek przyspiesza w dół, a różnica $(mg - N)$ nie „znika”, lecz napędza ciężarek.
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-well">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); padding:var(--space-xs) var(--space-sm);">
+            <span class="mono-label">Układ bęben + ciężarek (wektory na żywo)</span>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="badge badge-coral">Q = mg</span>
+              <span class="badge">Naciąg N</span>
+              <span class="badge badge-brass">Moment M = N·R</span>
+            </div>
+          </div>
+          <div class="canvas-box">
+            <canvas id="winch-canvas" aria-label="Symulacja kołowrotu z opadającym ciężarkiem i wektorami sił"></canvas>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); padding:var(--space-xs) var(--space-sm);">
+            <span class="tabular" id="winch-telemetry-line" style="font-size:var(--label-size); color:var(--on-surface-variant);">t = 0.00 s · s = 0.00 m · v = 0.00 m/s · φ = 0.0 rad</span>
+          </div>
+        </div>
+
+        <div class="panel controls-stack">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="winch-m-slider">Masa ciężarka $m$ [kg]</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="winch-m-slider" min="1" max="20" step="0.5" value="4" oninput="syncWinchMFromSlider(this.value)">
+              <input type="number" id="winch-m-num" min="1" max="20" step="0.5" value="4" oninput="syncWinchMFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="winch-M-slider">Masa bębna $M$ [kg]</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="winch-M-slider" min="1" max="30" step="0.5" value="8" oninput="syncWinchDrumFromSlider(this.value)">
+              <input type="number" id="winch-M-num" min="1" max="30" step="0.5" value="8" oninput="syncWinchDrumFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="winch-R-slider">Promień bębna $R$ [m]</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="winch-R-slider" min="0.1" max="0.8" step="0.05" value="0.25" oninput="syncWinchRFromSlider(this.value)">
+              <input type="number" id="winch-R-num" min="0.1" max="0.8" step="0.05" value="0.25" oninput="syncWinchRFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="winch-h-slider">Droga opadania $h$ [m]</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="winch-h-slider" min="1" max="10" step="0.5" value="4" oninput="syncWinchHFromSlider(this.value)">
+              <input type="number" id="winch-h-num" min="1" max="10" step="0.5" value="4" oninput="syncWinchHFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="btn btn-primary" id="btn-winch-play" onclick="toggleWinchSim()">Upuść ciężarek</button>
+            <button type="button" class="btn" onclick="resetWinchSim()">Resetuj</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symbolic Derivation & Live Figures -->
+      <div class="dual-lens">
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <div class="coord-label">Wyprowadzenie Krok po Kroku</div>
+          <div class="formula-box">
+            $$\begin{aligned}
+            &\text{1. Ciężarek:} \quad mg - N = ma \\
+            &\text{2. Bęben:} \quad N \cdot R = I\varepsilon = \left(\frac{1}{2}MR^2\right)\frac{a}{R} \implies N = \frac{1}{2}Ma \\
+            &\text{3. Połączenie:} \quad mg - \frac{1}{2}Ma = ma \implies a = \frac{mg}{m + \frac{1}{2}M} = \frac{2mg}{2m + M}
+            \end{aligned}$$
+          </div>
+          <p class="prose" style="font-size:0.95rem;">
+            Zauważ, że <strong>przyspieszenie liniowe $a$ nie zależy od promienia $R$</strong> (promień skraca się w $N \cdot R = \frac{1}{2}MR^2\frac{a}{R}$),
+            ale <strong>przyspieszenie kątowe $\varepsilon = a/R$</strong> jest do niego odwrotnie proporcjonalne.
+          </p>
+        </div>
+
+        <div class="panel" style="display:grid; gap:var(--space-md); align-content:start;">
+          <div class="coord-label">Bieżące Wyniki Obliczeń ($g = 9{,}81\ \text{m/s}^2$)</div>
+          <div class="inertia-strip" id="winch-metrics">
+            <div class="inertia-tile">
+              <span class="mono-label">Przyspieszenie $a$</span>
+              <div class="tabular" style="font-size:1.35rem; color:var(--primary);" id="winch-out-a">4.91 m/s²</div>
+              <span class="mono-label" id="winch-out-eps">ε = 19.62 rad/s²</span>
+            </div>
+            <div class="inertia-tile">
+              <span class="mono-label">Naciąg nici $N$</span>
+              <div class="tabular" style="font-size:1.35rem; color:var(--tertiary);" id="winch-out-N">19.62 N</div>
+              <span class="mono-label" id="winch-out-Q">mg = 39.24 N (N &lt; mg)</span>
+            </div>
+            <div class="inertia-tile">
+              <span class="mono-label">Po przebyciu $h$</span>
+              <div class="tabular" style="font-size:1.35rem; color:var(--positive);" id="winch-out-v">v = 6.26 m/s</div>
+              <span class="mono-label" id="winch-out-t">t = 1.28 s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 4: TRENAŻER 4 PEWNIAKÓW KOLOKWIALNYCH -->
+    <section id="sekcja-trenazer" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Sekcja 04 · Trening Egzaminacyjny</div>
+        <h2 class="section-title">Trenażer 4 Pewniaków Kolokwialnych</h2>
+        <p class="prose">
+          Wybierz jedno z czterech zadań reprezentatywnych dla I kolokwium. Każde z nich przechodzisz w strukturze
+          cenionej na egzaminie: najpierw sprawdzasz intuicję na krótkim teście, potem analizujesz <strong>diagram sił (70% punktów)</strong>,
+          wyprowadzenie na symbolach i weryfikację jednostek.
+        </p>
+      </div>
+
+      <div class="trainer-selector" role="tablist" aria-label="Wybór zadania treningowego">
+        <button type="button" class="task-card-btn is-active" id="task-btn-1" onclick="selectTask(1)">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="coord-label">Zadanie 01</span>
+            <span class="badge" id="task-status-1">Do przerobienia</span>
+          </div>
+          <strong>Kołowrót i prędkość po drodze $h$</strong>
+          <span style="font-size:0.85rem; color:var(--on-surface-variant);">Ciężarek $m$ odwija nić z walca $M, R$</span>
+        </button>
+
+        <button type="button" class="task-card-btn" id="task-btn-2" onclick="selectTask(2)">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="coord-label">Zadanie 02</span>
+            <span class="badge" id="task-status-2">Do przerobienia</span>
+          </div>
+          <strong>Cienkościenna rura na równi $30^\circ$</strong>
+          <span style="font-size:0.85rem; color:var(--on-surface-variant);">Toczenie bez poślizgu ($I = mR^2$)</span>
+        </button>
+
+        <button type="button" class="task-card-btn" id="task-btn-3" onclick="selectTask(3)">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="coord-label">Zadanie 03</span>
+            <span class="badge" id="task-status-3">Do przerobienia</span>
+          </div>
+          <strong>Hamowanie koła zamachowego</strong>
+          <span style="font-size:0.85rem; color:var(--on-surface-variant);">Stały moment oporów, czas i obroty</span>
+        </button>
+
+        <button type="button" class="task-card-btn" id="task-btn-4" onclick="selectTask(4)">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="coord-label">Zadanie 04</span>
+            <span class="badge" id="task-status-4">Do przerobienia</span>
+          </div>
+          <strong>Maszyna Atwooda z masywnym krążkiem</strong>
+          <span style="font-size:0.85rem; color:var(--on-surface-variant);">Różne naciągi nici $N_1 \neq N_2$</span>
+        </button>
+      </div>
+
+      <div class="panel task-workspace" id="trainer-workspace">
+        <!-- Populated dynamically by renderTaskWorkspace() -->
+      </div>
+    </section>
+
+    <!-- SEKCJA 5: Najczęstsze Pułapki i Wskazówki -->
+    <section id="sekcja-bledolap" class="section-block">
+      <div class="section-head">
+        <div class="coord-label">Sekcja 05 · Audyt Przedegzaminacyjny</div>
+        <h2 class="section-title">Najczęstsze Pułapki i Wskazówki</h2>
+        <p class="prose">
+          Zestawienie najważniejszych błędów popełnianych przy rozwiązywaniu zadań z bryły sztywnej.</p>
+      </div>
+
+      <div class="dual-lens">
+        <div class="callout-gold">
+          <div class="coord-label" style="color:var(--primary);">Wskazówka · Momenty Bezwładności</div>
+          <h3 class="subhead">Wzorów na $I$ nie trzeba zakuwać na pamięć</h3>
+          <p class="prose" style="color:var(--on-primary-container);">
+            W większości zadań tablicowych wartości momentu bezwładności (np. $\frac{2}{5}mR^2$ dla kuli
+            czy $\frac{1}{12}mL^2$ dla pręta) nie będą podane w treści zadania, <strong>wystarczy podczas kolokwium
+            sprawdzić je w tablicach wzorów</strong>. Do zapamiętania są natomiast fundamentalne związki
+            kinematyczno-dynamiczne: $\omega = \frac{v}{R}$, $\varepsilon = \frac{a}{R}$, $M = rF\sin\theta$ oraz $L = I\omega$.
+          </p>
+        </div>
+
+        <div class="panel" style="display:grid; gap:var(--space-sm);">
+          <div class="coord-label">Strategia Oceniania · Zasada 70%</div>
+          <h3 class="subhead">Rysunek + równania wyjściowe = prawie zaliczone</h3>
+          <p class="prose">
+            Na pierwszym semestrze ocenia się <strong>sposób myślenia inżynierskiego</strong>. Jeśli Twój diagram sił
+            jest kompletny, spójny z kierunkiem ruchu (strzałki wektorów!) i zapiszesz poprawne równania wyjściowe na symbolach,
+            algebra to tylko formalność techniczna.
+          </p>
+        </div>
+      </div>
+
+      <div class="pitfalls-grid">
+        <article class="pitfall-card">
+          <span class="badge badge-coral">Pułapka 01 · Znaki przy toczeniu</span>
+          <h3 class="subhead">Czy tarcie $\vec{T}$ przy staczaniu ma znak plus czy minus?</h3>
+          <p class="prose" style="font-size:0.95rem;">
+            Wielu studentów wpisuje $-T$ w obu równaniach albo rysuje $\vec{T}$ w dół równi, bo „toczy się w dół”.
+          </p>
+          <button type="button" class="btn" onclick="togglePitfall('p1', this)">Odkryj poprawną zasadę</button>
+          <div class="pitfall-reveal" id="p1">
+            <strong>Tarcie statyczne $\vec{T}$ działa w górę równi!</strong> W równaniu ruchu postępowego jest z minusem
+            ($mg\sin\alpha - T = ma$), bo hamuje zsuwanie środka masy. Ale w równaniu ruchu obrotowego to właśnie $\vec{T}$
+            nakręca obrót zgodnie ze wskazówkami — więc daje dodatni moment ($+T\cdot R = I\varepsilon$).
+          </div>
+        </article>
+
+        <article class="pitfall-card">
+          <span class="badge badge-coral">Pułapka 02 · Masywny bloczek</span>
+          <h3 class="subhead">Dlaczego w maszynie Atwooda nie wolno przyjąć $N_1 = N_2$?</h3>
+          <p class="prose" style="font-size:0.95rem;">
+            W szkole średniej naciąg po obu stronach krążka zawsze był równy $N$. Na Politechnice to częsta strata punktów.
+          </p>
+          <button type="button" class="btn" onclick="togglePitfall('p2', this)">Odkryj poprawną zasadę</button>
+          <div class="pitfall-reveal" id="p2">
+            Równe naciągi obowiązują tylko dla <strong>nieważkiego krążka</strong> ($I = 0$). Gdy krążek ma masę $m_b$,
+            coś musi nadać mu przyspieszenie kątowe $\varepsilon$ — robi to wypadkowy moment $(N_1 - N_2)R = I\varepsilon$,
+            zatem naciąg po stronie opadającej jest większy ($N_1 &gt; N_2$).
+          </div>
+        </article>
+
+        <article class="pitfall-card">
+          <span class="badge badge-coral">Pułapka 03 · Energia przy toczeniu</span>
+          <h3 class="subhead">Czy tarcie przy toczeniu bez poślizgu odbiera energię mechaniczną?</h3>
+          <p class="prose" style="font-size:0.95rem;">
+            Skoro na rysunku jest siła tarcia $T$, czy w ZZE trzeba odejmować pracę tarcia $-T \cdot s$?
+          </p>
+          <button type="button" class="btn" onclick="togglePitfall('p3', this)">Odkryj poprawną zasadę</button>
+          <div class="pitfall-reveal" id="p3">
+            <strong>Nie!</strong> Przy toczeniu bez poślizgu jest to tarcie statyczne, a punkt styku z równią chwilowo
+            spoczywa ($v_{\text{styk}} = 0$). Skoro brak przemieszczenia w punkcie przyłożenia siły, praca $W_T = 0$
+            i energia mechaniczna jest w pełni zachowana.
+          </div>
+        </article>
+
+        <article class="pitfall-card">
+          <span class="badge badge-coral">Pułapka 04 · Czytanie danych</span>
+          <h3 class="subhead">Promień $R$ czy średnica $d$? Obroty na minutę czy na sekundę?</h3>
+          <p class="prose" style="font-size:0.95rem;">
+            Typowa pułapka rachunkowa przy kołach zamachowych, oponach i walcach.
+          </p>
+          <button type="button" class="btn" onclick="togglePitfall('p4', this)">Odkryj poprawną zasadę</button>
+          <div class="pitfall-reveal" id="p4">
+            Zawsze sprawdzaj przed podstawieniem: $R = d/2$, a częstość obrotów $n$ w obr/min (rpm) dzielisz przez $60$,
+            zanim policzysz $\omega = 2\pi n$ [rad/s]. Wzory kinematyczne wymagają radianów na sekundę!
+          </div>
+        </article>
+
+        <article class="pitfall-card">
+          <span class="badge badge-coral">Pułapka 05 · Zapis i estetyka</span>
+          <h3 class="subhead">Kiedy gubią się punkty za rysunek fizyczny?</h3>
+          <p class="prose" style="font-size:0.95rem;">
+            Brak strzałek wektorowych nad $\vec{T}$, kolizja symboli ($N$ wyglądające jak $W$) czy mieszanie $m$ i $M$.
+          </p>
+          <button type="button" class="btn" onclick="togglePitfall('p5', this)">Odkryj poprawną zasadę</button>
+          <div class="pitfall-reveal" id="p5">
+            Jeśli zapisujesz wektory ze strzałkami ($\vec{Q}$, $\vec{R}$, $\vec{N}_1$), postaw strzałkę także nad $\vec{T}$.
+            Nie oszczędzaj miejsca na rysunku, rozróżniaj wyraźnie masę ciężarka $m$ od masy bębna $M$ (lub $m_b$)
+            i pamiętaj: <strong>rozwiązuj na symbolach aż do samego końca</strong>!
+          </div>
+        </article>
+      </div>
+
+      <!-- Pre-exam Checklist -->
+      <div class="panel" style="display:grid; gap:var(--space-md);">
+        <div class="coord-label">Checklista Przed Wejściem na Salę (np. audytorium 311)</div>
+        <h3 class="subhead">Odhacz nawyki, które gwarantują spokojną głowę na kolokwium</h3>
+        <div class="checklist-grid" id="exam-checklist">
+          <label class="check-item" id="chk-wrap-1">
+            <input type="checkbox" id="chk-1" onchange="toggleCheckItem(1, this.checked)">
+            <span>Rysunek duży, czytelny, z zaznaczonym kierunkiem przyspieszenia $a$ lub obrotu $\varepsilon$ i pełnymi wektorami.</span>
+          </label>
+          <label class="check-item" id="chk-wrap-2">
+            <input type="checkbox" id="chk-2" onchange="toggleCheckItem(2, this.checked)">
+            <span>Oddzielne równania dla ruchu postępowego ($\sum F = ma$) i obrotowego ($\sum M = I\varepsilon$) dla każdego ciała.</span>
+          </label>
+          <label class="check-item" id="chk-wrap-3">
+            <input type="checkbox" id="chk-3" onchange="toggleCheckItem(3, this.checked)">
+            <span>Sprawdzone więzy kinematyczne braku poślizgu ($v = \omega R$, $a = \varepsilon R$) oraz rozróżnienie $N_1 \neq N_2$ przy masywnym krążku.</span>
+          </label>
+          <label class="check-item" id="chk-wrap-4">
+            <input type="checkbox" id="chk-4" onchange="toggleCheckItem(4, this.checked)">
+            <span>Wyprowadzenie doprowadzone na symbolach do końcowego wzoru — dopiero potem ewentualne podstawienie liczb.</span>
+          </label>
+          <label class="check-item" id="chk-wrap-5">
+            <input type="checkbox" id="chk-5" onchange="toggleCheckItem(5, this.checked)">
+            <span>Przeprowadzona analiza jednostek SI oraz test graniczny (np. co dla $M \to 0$ albo $\alpha \to 0$).</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-meta"><span>Opracowanie dydaktyczne — Fizyka I: dynamika bryły sztywnej.</span></footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      selectedAnalogy: 'inertia',
+      rampAngle: 30,
+      rampLength: 6,
+      rampG: 9.81,
+      rampShowVectors: true,
+      winchM: 4,
+      winchDrumM: 8,
+      winchR: 0.25,
+      winchH: 4,
+      activeTask: 1,
+      activeStep: 1,
+      masteredTasks: [],
+      quizAnswers: {},
+      checkedItems: []
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient persistence errors cleanly
+        }
+      }
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#dfaa5b';
+    }
+
+    function renderMathInContainer(el) {
+      if (!el || typeof window.renderMathInElement !== 'function') return;
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {
+        // Fallback: raw TeX stays readable
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: ANALOGY MATRIX DATA & LOGIC
+    // =========================================================================
+    const ANALOGY_DATA = {
+      inertia: {
+        badge: `Miara bezwładności`,
+        title: `Masa $m$ $\\leftrightarrow$ Moment bezwładności $I$`,
+        formula: `$$I = \\sum_i m_i r_i^2 = \\int r^2\\,dm$$`,
+        unit: `kg $\\leftrightarrow$ kg$\\cdot$m$^2$`,
+        bridge: `W ruchu postępowym liczy się tylko ilość materii ($m$). W ruchu obrotowym identyczna masa odsunięta dalej od osi stawia znacznie większy opór przy rozpędzaniu (zależność kwadratowa $r^2$).`,
+        examNote: `Na kolokwium nie musisz wyprowadzać całek ani pamiętać ułamków ($2/5$, $1/2$). Sprawdź wartość $I$ dla danej bryły w treści zadania lub tablicach. Jeśli oś jest przesunięta o $d$ od środka masy, pamiętaj o tw. Steinera: $I = I_0 + md^2$.`
+      },
+      velocity: {
+        badge: `Kinematyka prędkości`,
+        title: `Prędkość liniowa $v$ $\\leftrightarrow$ Prędkość kątowa $\\omega$`,
+        formula: `$$\\vec{v} = \\vec{\\omega} \\times \\vec{r}, \\qquad v = \\omega R$$`,
+        unit: `m/s $\\leftrightarrow$ rad/s (= 1/s)`,
+        bridge: `Wszystkie punkty obracającej się bryły sztywnej mają tę samą prędkość kątową $\\omega$, ale punkty dalej od osi mają większą prędkość liniową $v = \\omega r$.`,
+        examNote: `Gdy w zadaniu podano częstość obrotów $n$ w obr/min, najpierw przelicz na obr/s ($n/60$), a potem oblicz $\\omega = 2\\pi n$.`
+      },
+      accel: {
+        badge: `Kinematyka przyspieszenia`,
+        title: `Przyspieszenie styczne $a_s$ $\\leftrightarrow$ Przyspieszenie kątowe $\\varepsilon$`,
+        formula: `$$a_s = \\varepsilon R, \\qquad a_n = \\omega^2 R = \\frac{v^2}{R}$$`,
+        unit: `m/s$^2$ $\\leftrightarrow$ rad/s$^2$`,
+        bridge: `Wektor $a_s = \\varepsilon R$ odpowiada za zmianę wartości prędkości wzdłuż toru (lub przyspieszenie liny na bębnie), natomiast $a_n = \\omega^2 R$ zakrzywia tor ku środkowi.`,
+        examNote: `Związek $a = \\varepsilon R$ (brak poślizgu!) to najważniejsze równanie łączące świat postępowy i obrotowy w zadaniach z równią i kołowrotem.`
+      },
+      cause: {
+        badge: `Przyczyna zmiany ruchu`,
+        title: `Siła $\\vec{F}$ $\\leftrightarrow$ Moment siły $\\vec{M}$`,
+        formula: `$$\\vec{M} = \\vec{r} \\times \\vec{F}, \\qquad M = r F \\sin\\theta$$`,
+        unit: `N $\\leftrightarrow$ N$\\cdot$m`,
+        bridge: `Ta sama siła przyłożona bliżej osi (małe ramię $r$) słabiej obraca bryłę niż przyłożona na obwodzie. Kierunek $\\vec{M}$ wyznacza reguła śruby prawoskrętnej.`,
+        examNote: `W bębnach i krążkach lina schodzi stycznie do obwodu, więc kąt między $\\vec{r}$ i $\\vec{F}$ wynosi $90^\\circ$ ($\\sin 90^\\circ = 1$) i wartość momentu upraszcza się do $M = F \\cdot R$.`
+      },
+      newton2: {
+        badge: `Serce dynamiki`,
+        title: `II Zasada Dynamiki: $\\vec{F}_w = m\\vec{a}$ $\\leftrightarrow$ $\\vec{M}_w = I\\vec{\\varepsilon}$`,
+        formula: `$$\\sum F_x = m a, \\qquad \\sum M = I \\varepsilon$$`,
+        unit: `N = kg$\\cdot$m/s$^2$ $\\leftrightarrow$ N$\\cdot$m = kg$\\cdot$m$^2$/s$^2$`,
+        bridge: `W zadaniach łączonych (toczenie, kołowrót, maszyna Atwooda) piszesz jedno równanie dla środka masy i jedno dla obrotu wokół osi, a następnie spinasz je przez $a = \\varepsilon R$.`,
+        examNote: `Uwaga na znaki: w równaniu obrotowym momenty sił napędzających obrót w wybranym kierunku pisz z plusem, a opory z minusem!`
+      },
+      momentum: {
+        badge: `Zasady zachowania`,
+        title: `Pęd $\\vec{p}$ $\\leftrightarrow$ Moment pędu $\\vec{L}$`,
+        formula: `$$\\vec{p} = m\\vec{v}, \\qquad \\vec{L} = I\\vec{\\omega} = \\vec{r} \\times \\vec{p}$$`,
+        unit: `kg$\\cdot$m/s $\\leftrightarrow$ kg$\\cdot$m$^2$/s`,
+        bridge: `Jeśli na układ nie działa żaden zewnętrzny moment siły ($\\vec{M}_{\\text{zew}} = 0$), całkowity moment pędu $I\\omega = \\text{const}$ — klasyczny piruet łyżwiarki figurowej.`,
+        examNote: `Pęd zależy tylko od masy i prędkości, ale moment pędu $L$ zależy też od wyboru osi obrotu!`
+      },
+      energy: {
+        badge: `Bilans energetyczny`,
+        title: `Energia kinetyczna: $E_k$ $\\leftrightarrow$ $E_{k,\\text{obr}}$`,
+        formula: `$$E_{k,\\text{całk}} = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2$$`,
+        unit: `J (dżul) w obu przypadkach`,
+        bridge: `Gdy bryła toczy się bez poślizgu, ma jednocześnie energię ruchu postępowego środka masy i energię ruchu obrotowego wokół tego środka.`,
+        examNote: `Jeśli pytanie brzmi „jaka jest prędkość po przebyciu drogi $h$”, Zasada Zachowania Energii bywa dwukrotnie szybsza od równań Newtona.`
+      },
+      exception: {
+        badge: `Ważna różnica!`,
+        title: `Brak III zasady dla momentów & Warunek statyki`,
+        formula: `$$\\sum \\vec{F} = \\vec{0} \\quad \\land \\quad \\sum \\vec{M} = \\vec{0}$$`,
+        unit: `Równowaga = zero sił ORAZ zero momentów`,
+        bridge: `Na wykładzie 6 podkreślono: I i II zasada mają pełne odpowiedniki obrotowe, ale III zasada dynamiki nie definiuje się wprost dla momentów. Ponadto $\\sum \\vec{F}=0$ nie gwarantuje jeszcze spoczynku bryły — może się ona obracać (para sił)!`,
+        examNote: `W zadaniach ze statyki lub równowagi zawsze musisz sprawdzić dwa niezależne warunki: równowagę sił oraz równowagę momentów sił.`
+      }
+    };
+
+    function selectAnalogy(key) {
+      if (!ANALOGY_DATA[key]) return;
+      appState.selectedAnalogy = key;
+      const rows = document.querySelectorAll('#analogy-tbody .analogy-row');
+      rows.forEach(function(r) {
+        r.classList.toggle('is-selected', r.dataset.key === key);
+      });
+      renderAnalogyDetail(key);
+      saveState();
+    }
+
+    function handleAnalogyKey(ev, key) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectAnalogy(key);
+      }
+    }
+
+    function renderAnalogyDetail(key) {
+      const container = document.getElementById('analogy-detail');
+      if (!container) return;
+      const d = ANALOGY_DATA[key] || ANALOGY_DATA.inertia;
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <span class="coord-label">${d.badge}</span>
+          <span class="badge">${d.unit}</span>
+        </div>
+        <h3 class="subhead">${d.title}</h3>
+        <div class="formula-box">${d.formula}</div>
+        <p class="prose" style="font-size:0.95rem;">${d.bridge}</p>
+        <div class="observation-well" style="border-left: 3px solid var(--primary); font-family: var(--font-body); font-size:0.92rem;">
+          <div class="coord-label" style="color:var(--primary); margin-bottom:var(--space-xs);">Na kolokwium</div>
+          ${d.examNote}
+        </div>
+      `;
+      renderMathInContainer(container);
+    }
+
+    // =========================================================================
+    // SECTION 2: RAMP RACE SIMULATOR
+    // =========================================================================
+    const RAMP_BODIES = [
+      { id: 'sphere', name: 'Kula jednorodna', c: 0.4, cLabel: '2/5', colorVar: '--data-1' },
+      { id: 'cylinder', name: 'Walec pełny', c: 0.5, cLabel: '1/2', colorVar: '--data-2' },
+      { id: 'tube', name: 'Cienkościenna rura', c: 1.0, cLabel: '1', colorVar: '--data-4' }
+    ];
+
+    let rampSim = {
+      running: false,
+      t: 0,
+      lastTs: 0,
+      rafId: null
+    };
+
+    function syncRampAngleFromSlider(val) {
+      const v = clampNum(parseFloat(val), 10, 60, 30);
+      const numEl = document.getElementById('ramp-angle-num');
+      if (numEl) numEl.value = v;
+      appState.rampAngle = v;
+      resetRampSim();
+      saveState();
+    }
+
+    function syncRampAngleFromNumber(val) {
+      const v = clampNum(parseFloat(val), 10, 60, 30);
+      const slEl = document.getElementById('ramp-angle-slider');
+      if (slEl) slEl.value = v;
+      appState.rampAngle = v;
+      resetRampSim();
+      saveState();
+    }
+
+    function syncRampLenFromSlider(val) {
+      const v = clampNum(parseFloat(val), 2, 15, 6);
+      const numEl = document.getElementById('ramp-len-num');
+      if (numEl) numEl.value = v;
+      appState.rampLength = v;
+      resetRampSim();
+      saveState();
+    }
+
+    function syncRampLenFromNumber(val) {
+      const v = clampNum(parseFloat(val), 2, 15, 6);
+      const slEl = document.getElementById('ramp-len-slider');
+      if (slEl) slEl.value = v;
+      appState.rampLength = v;
+      resetRampSim();
+      saveState();
+    }
+
+    function setRampG(gVal) {
+      appState.rampG = gVal;
+      const b1 = document.getElementById('btn-g-981');
+      const b2 = document.getElementById('btn-g-10');
+      if (b1) b1.classList.toggle('btn-active', Math.abs(gVal - 9.81) < 0.05);
+      if (b2) b2.classList.toggle('btn-active', Math.abs(gVal - 10) < 0.05);
+      resetRampSim();
+      saveState();
+    }
+
+    function toggleRampVectors(checked) {
+      appState.rampShowVectors = !!checked;
+      drawRampCanvas();
+      saveState();
+    }
+
+    function toggleRampSim() {
+      const maxT = getMaxRampTime();
+      if (rampSim.t >= maxT) {
+        rampSim.t = 0;
+      }
+      rampSim.running = !rampSim.running;
+      updateRampPlayBtn();
+      if (rampSim.running) {
+        rampSim.lastTs = performance.now();
+        rampSim.rafId = requestAnimationFrame(stepRampSim);
+      } else if (rampSim.rafId) {
+        cancelAnimationFrame(rampSim.rafId);
+        rampSim.rafId = null;
+      }
+    }
+
+    function resetRampSim() {
+      rampSim.running = false;
+      rampSim.t = 0;
+      if (rampSim.rafId) {
+        cancelAnimationFrame(rampSim.rafId);
+        rampSim.rafId = null;
+      }
+      updateRampPlayBtn();
+      updateRampReadouts();
+      drawRampCanvas();
+    }
+
+    function updateRampPlayBtn() {
+      const btn = document.getElementById('btn-ramp-play');
+      if (!btn) return;
+      const maxT = getMaxRampTime();
+      if (rampSim.running) {
+        btn.textContent = 'Pauza';
+      } else if (rampSim.t > 0 && rampSim.t < maxT) {
+        btn.textContent = 'Wznów wyścig';
+      } else if (rampSim.t >= maxT) {
+        btn.textContent = 'Powtórz wyścig';
+      } else {
+        btn.textContent = 'Start wyścigu';
+      }
+    }
+
+    function getMaxRampTime() {
+      const rad = (appState.rampAngle * Math.PI) / 180;
+      const aSlow = (appState.rampG * Math.sin(rad)) / (1 + 1.0);
+      return Math.sqrt((2 * appState.rampLength) / aSlow);
+    }
+
+    function stepRampSim(ts) {
+      if (!rampSim.running) return;
+      const dt = Math.min((ts - rampSim.lastTs) / 1000, 0.05);
+      rampSim.lastTs = ts;
+      const maxT = getMaxRampTime();
+      rampSim.t = Math.min(rampSim.t + dt, maxT);
+      updateRampReadouts();
+      drawRampCanvas();
+      if (rampSim.t >= maxT) {
+        rampSim.running = false;
+        updateRampPlayBtn();
+        return;
+      }
+      rampSim.rafId = requestAnimationFrame(stepRampSim);
+    }
+
+    function updateRampReadouts() {
+      const rad = (appState.rampAngle * Math.PI) / 180;
+      const h = appState.rampLength * Math.sin(rad);
+      const hEl = document.getElementById('ramp-height-readout');
+      if (hEl) hEl.textContent = `h = ${h.toFixed(2)} m`;
+
+      const clockEl = document.getElementById('ramp-clock');
+      if (clockEl) clockEl.textContent = `t = ${rampSim.t.toFixed(2)} s · h = ${h.toFixed(2)} m · α = ${appState.rampAngle}°`;
+
+      const tbody = document.getElementById('ramp-telemetry-tbody');
+      if (!tbody) return;
+      let html = '';
+      RAMP_BODIES.forEach(function(b) {
+        const a = (appState.rampG * Math.sin(rad)) / (1 + b.c);
+        const tFin = Math.sqrt((2 * appState.rampLength) / a);
+        const tEff = Math.min(rampSim.t, tFin);
+        const vNow = a * tEff;
+        const vFin = Math.sqrt(2 * a * appState.rampLength);
+        const fRatio = (b.c * Math.sin(rad)) / (1 + b.c);
+        html += `
+          <tr>
+            <td style="color:var(${b.colorVar}); font-weight:600;">${b.name} (${b.cLabel} mR²)</td>
+            <td class="num">${a.toFixed(2)}</td>
+            <td class="num">${vNow.toFixed(2)}</td>
+            <td class="num">${vFin.toFixed(2)} m/s</td>
+            <td class="num">${tFin.toFixed(2)} s</td>
+            <td class="num">${fRatio.toFixed(3)} mg</td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function drawRampCanvas() {
+      const canvas = document.getElementById('ramp-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(260, Math.floor(rect.height));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      const cBg = getCssToken('--background');
+      const cGrid = getCssToken('--outline-variant');
+      const cText = getCssToken('--on-surface');
+      const cMuted = getCssToken('--on-surface-variant');
+      const cCoral = getCssToken('--data-4');
+      const cSky = getCssToken('--tertiary');
+      const cMint = getCssToken('--positive');
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Compute ramp geometry inside canvas
+      const padL = 48;
+      const padR = 48;
+      const padT = 36;
+      const padB = 42;
+      const rad = (appState.rampAngle * Math.PI) / 180;
+
+      const maxDrawW = w - padL - padR;
+      const maxDrawH = h - padT - padB;
+      // Fit hypotenuse L_px so both L_px*cos(rad) <= maxDrawW and L_px*sin(rad) <= maxDrawH
+      const Lpx = Math.min(maxDrawW / Math.max(0.25, Math.cos(rad)), maxDrawH / Math.max(0.2, Math.sin(rad)));
+      const runPx = Lpx * Math.cos(rad);
+      const risePx = Lpx * Math.sin(rad);
+
+      const x0 = (w - runPx) * 0.5;
+      const yBase = h - padB;
+      const yTop = yBase - risePx;
+      const xEnd = x0 + runPx;
+
+      // Draw wedge
+      ctx.beginPath();
+      ctx.moveTo(x0, yBase);
+      ctx.lineTo(x0, yTop);
+      ctx.lineTo(xEnd, yBase);
+      ctx.closePath();
+      ctx.fillStyle = getCssToken('--surface-container');
+      ctx.fill();
+      ctx.strokeStyle = getCssToken('--outline');
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Angle arc at bottom right
+      ctx.beginPath();
+      ctx.arc(xEnd, yBase, 34, Math.PI, Math.PI + rad, false);
+      ctx.strokeStyle = cSky;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = cSky;
+      ctx.font = '12px "JetBrains Mono", monospace';
+      ctx.fillText(`${appState.rampAngle}°`, xEnd - 64, yBase - 10);
+
+      // Finish line tick
+      ctx.strokeStyle = cMint;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(xEnd, yBase - 14);
+      ctx.lineTo(xEnd, yBase + 8);
+      ctx.stroke();
+
+      // Draw 3 bodies offset slightly along normal so they don't hide each other
+      const radiusPx = 15;
+      const laneOffsets = [0, 26, 52]; // perpendicular stacked tracks visually separated with faint track lines
+
+      // Draw faint track lines for lanes 1 and 2
+      for (let i = 1; i < 3; i++) {
+        const off = laneOffsets[i];
+        const nx = Math.sin(rad) * off;
+        const ny = -Math.cos(rad) * off;
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(x0 + nx, yTop + ny);
+        ctx.lineTo(xEnd + nx, yBase + ny);
+        ctx.strokeStyle = cGrid;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      RAMP_BODIES.forEach(function(b, idx) {
+        const a = (appState.rampG * Math.sin(rad)) / (1 + b.c);
+        const tFin = Math.sqrt((2 * appState.rampLength) / a);
+        const tEff = Math.min(rampSim.t, tFin);
+        const sNow = 0.5 * a * tEff * tEff;
+        const frac = Math.min(1, sNow / appState.rampLength);
+
+        const off = laneOffsets[idx] + radiusPx;
+        const cx = x0 + frac * runPx + Math.sin(rad) * off;
+        const cy = yTop + frac * risePx - Math.cos(rad) * off;
+        const phi = (sNow / 0.35); // visual rotation angle
+
+        const col = getCssToken(b.colorVar);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(phi);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, radiusPx, 0, Math.PI * 2);
+        if (b.id === 'tube') {
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = col;
+          ctx.stroke();
+        } else if (b.id === 'cylinder') {
+          ctx.fillStyle = col;
+          ctx.globalAlpha = 0.25;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = col;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = col;
+          ctx.globalAlpha = 0.85;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // Spoke line to clearly see rolling rotation
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(radiusPx - 1, 0);
+        ctx.strokeStyle = b.id === 'sphere' ? cBg : col;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        // Label next to body
+        ctx.fillStyle = col;
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.fillText(b.name.split(' ')[0], cx + radiusPx + 6, cy + 4);
+
+        // Draw force vectors on the middle body (cylinder) when toggled
+        if (appState.rampShowVectors && idx === 1) {
+          const vScale = 36;
+          // Gravity Q straight down
+          drawArrow(ctx, cx, cy, cx, cy + vScale, cCoral, 'mg');
+          // Normal reaction R_n perpendicular out of ramp
+          const rLen = vScale * Math.cos(rad);
+          drawArrow(ctx, cx, cy, cx + Math.sin(rad) * rLen, cy - Math.cos(rad) * rLen, cSky, 'Rn');
+          // Static friction T at contact point UP the ramp!
+          const contactX = cx - Math.sin(rad) * radiusPx;
+          const contactY = cy + Math.cos(rad) * radiusPx;
+          const tLen = Math.max(16, vScale * Math.sin(rad) * 0.75);
+          drawArrow(ctx, contactX, contactY, contactX - Math.cos(rad) * tLen, contactY - Math.sin(rad) * tLen, cMint, 'T');
+        }
+      });
+
+      // Legend bottom left
+      ctx.fillStyle = cMuted;
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillText(`s = ${appState.rampLength.toFixed(1)} m`, x0, yBase + 22);
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, label) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const ang = Math.atan2(dy, dx);
+      const head = 7;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.fillText(label, x2 + 5, y2 + 4);
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // SECTION 3: WINCH (KOŁOWRÓT) SIMULATOR
+    // =========================================================================
+    let winchSim = {
+      running: false,
+      t: 0,
+      lastTs: 0,
+      rafId: null
+    };
+
+    function syncWinchMFromSlider(val) {
+      const v = clampNum(parseFloat(val), 1, 20, 4);
+      const el = document.getElementById('winch-m-num');
+      if (el) el.value = v;
+      appState.winchM = v;
+      resetWinchSim();
+      saveState();
+    }
+    function syncWinchMFromNumber(val) {
+      const v = clampNum(parseFloat(val), 1, 20, 4);
+      const el = document.getElementById('winch-m-slider');
+      if (el) el.value = v;
+      appState.winchM = v;
+      resetWinchSim();
+      saveState();
+    }
+
+    function syncWinchDrumFromSlider(val) {
+      const v = clampNum(parseFloat(val), 1, 30, 8);
+      const el = document.getElementById('winch-M-num');
+      if (el) el.value = v;
+      appState.winchDrumM = v;
+      resetWinchSim();
+      saveState();
+    }
+    function syncWinchDrumFromNumber(val) {
+      const v = clampNum(parseFloat(val), 1, 30, 8);
+      const el = document.getElementById('winch-M-slider');
+      if (el) el.value = v;
+      appState.winchDrumM = v;
+      resetWinchSim();
+      saveState();
+    }
+
+    function syncWinchRFromSlider(val) {
+      const v = clampNum(parseFloat(val), 0.1, 0.8, 0.25);
+      const el = document.getElementById('winch-R-num');
+      if (el) el.value = v;
+      appState.winchR = v;
+      resetWinchSim();
+      saveState();
+    }
+    function syncWinchRFromNumber(val) {
+      const v = clampNum(parseFloat(val), 0.1, 0.8, 0.25);
+      const el = document.getElementById('winch-R-slider');
+      if (el) el.value = v;
+      appState.winchR = v;
+      resetWinchSim();
+      saveState();
+    }
+
+    function syncWinchHFromSlider(val) {
+      const v = clampNum(parseFloat(val), 1, 10, 4);
+      const el = document.getElementById('winch-h-num');
+      if (el) el.value = v;
+      appState.winchH = v;
+      resetWinchSim();
+      saveState();
+    }
+    function syncWinchHFromNumber(val) {
+      const v = clampNum(parseFloat(val), 1, 10, 4);
+      const el = document.getElementById('winch-h-slider');
+      if (el) el.value = v;
+      appState.winchH = v;
+      resetWinchSim();
+      saveState();
+    }
+
+    function getWinchPhysics() {
+      const g = 9.81;
+      const m = appState.winchM;
+      const M = appState.winchDrumM;
+      const R = appState.winchR;
+      const h = appState.winchH;
+      const a = (2 * m * g) / (2 * m + M);
+      const eps = a / R;
+      const N = 0.5 * M * a;
+      const Q = m * g;
+      const tEnd = Math.sqrt((2 * h) / a);
+      const vEnd = Math.sqrt(2 * a * h);
+      return { g, m, M, R, h, a, eps, N, Q, tEnd, vEnd };
+    }
+
+    function toggleWinchSim() {
+      const p = getWinchPhysics();
+      if (winchSim.t >= p.tEnd) {
+        winchSim.t = 0;
+      }
+      winchSim.running = !winchSim.running;
+      updateWinchPlayBtn();
+      if (winchSim.running) {
+        winchSim.lastTs = performance.now();
+        winchSim.rafId = requestAnimationFrame(stepWinchSim);
+      } else if (winchSim.rafId) {
+        cancelAnimationFrame(winchSim.rafId);
+        winchSim.rafId = null;
+      }
+    }
+
+    function resetWinchSim() {
+      winchSim.running = false;
+      winchSim.t = 0;
+      if (winchSim.rafId) {
+        cancelAnimationFrame(winchSim.rafId);
+        winchSim.rafId = null;
+      }
+      updateWinchPlayBtn();
+      updateWinchReadouts();
+      drawWinchCanvas();
+    }
+
+    function updateWinchPlayBtn() {
+      const btn = document.getElementById('btn-winch-play');
+      if (!btn) return;
+      const p = getWinchPhysics();
+      if (winchSim.running) {
+        btn.textContent = 'Pauza';
+      } else if (winchSim.t > 0 && winchSim.t < p.tEnd) {
+        btn.textContent = 'Wznów opadanie';
+      } else if (winchSim.t >= p.tEnd) {
+        btn.textContent = 'Powtórz upadek';
+      } else {
+        btn.textContent = 'Upuść ciężarek';
+      }
+    }
+
+    function stepWinchSim(ts) {
+      if (!winchSim.running) return;
+      const dt = Math.min((ts - winchSim.lastTs) / 1000, 0.05);
+      winchSim.lastTs = ts;
+      const p = getWinchPhysics();
+      winchSim.t = Math.min(winchSim.t + dt, p.tEnd);
+      updateWinchReadouts();
+      drawWinchCanvas();
+      if (winchSim.t >= p.tEnd) {
+        winchSim.running = false;
+        updateWinchPlayBtn();
+        return;
+      }
+      winchSim.rafId = requestAnimationFrame(stepWinchSim);
+    }
+
+    function updateWinchReadouts() {
+      const p = getWinchPhysics();
+      const sNow = 0.5 * p.a * winchSim.t * winchSim.t;
+      const vNow = p.a * winchSim.t;
+      const phiNow = sNow / p.R;
+
+      const lineEl = document.getElementById('winch-telemetry-line');
+      if (lineEl) {
+        lineEl.textContent = `t = ${winchSim.t.toFixed(2)} s · s = ${sNow.toFixed(2)} m · v = ${vNow.toFixed(2)} m/s · φ = ${phiNow.toFixed(1)} rad`;
+      }
+
+      const outA = document.getElementById('winch-out-a');
+      const outEps = document.getElementById('winch-out-eps');
+      const outN = document.getElementById('winch-out-N');
+      const outQ = document.getElementById('winch-out-Q');
+      const outV = document.getElementById('winch-out-v');
+      const outT = document.getElementById('winch-out-t');
+
+      if (outA) outA.textContent = `${p.a.toFixed(2)} m/s²`;
+      if (outEps) outEps.textContent = `ε = ${p.eps.toFixed(2)} rad/s²`;
+      if (outN) outN.textContent = `${p.N.toFixed(2)} N`;
+      if (outQ) outQ.textContent = `mg = ${p.Q.toFixed(2)} N (N < mg)`;
+      if (outV) outV.textContent = `v = ${p.vEnd.toFixed(2)} m/s`;
+      if (outT) outT.textContent = `t = ${p.tEnd.toFixed(2)} s`;
+    }
+
+    function drawWinchCanvas() {
+      const canvas = document.getElementById('winch-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(260, Math.floor(rect.height));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      const cBg = getCssToken('--background');
+      const cSurface = getCssToken('--surface-container');
+      const cOutline = getCssToken('--outline');
+      const cBrass = getCssToken('--primary');
+      const cSky = getCssToken('--tertiary');
+      const cCoral = getCssToken('--data-4');
+      const cMuted = getCssToken('--on-surface-variant');
+      const cText = getCssToken('--on-surface');
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      const p = getWinchPhysics();
+      const sNow = 0.5 * p.a * winchSim.t * winchSim.t;
+      const frac = Math.min(1, sNow / p.h);
+      const phi = sNow / p.R;
+
+      // Drum position
+      const drumX = w * 0.44;
+      const drumY = 92;
+      const drumRpx = 34 + (p.R - 0.1) * 42;
+
+      // Ceiling support bracket
+      ctx.strokeStyle = cOutline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(drumX - 30, 18);
+      ctx.lineTo(drumX + 30, 18);
+      ctx.moveTo(drumX, 18);
+      ctx.lineTo(drumX, drumY);
+      ctx.stroke();
+
+      // Draw drum
+      ctx.save();
+      ctx.translate(drumX, drumY);
+      ctx.rotate(phi);
+
+      ctx.beginPath();
+      ctx.arc(0, 0, drumRpx, 0, Math.PI * 2);
+      ctx.fillStyle = cSurface;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = cBrass;
+      ctx.stroke();
+
+      // 4 radial spokes to show rotation clearly
+      for (let i = 0; i < 4; i++) {
+        const ang = (i * Math.PI) / 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(ang) * (drumRpx - 2), Math.sin(ang) * (drumRpx - 2));
+        ctx.strokeStyle = i === 0 ? cBrass : cOutline;
+        ctx.lineWidth = i === 0 ? 2.5 : 1.5;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Axle dot
+      ctx.beginPath();
+      ctx.arc(drumX, drumY, 5, 0, Math.PI * 2);
+      ctx.fillStyle = cText;
+      ctx.fill();
+
+      // Torque curved arrow around drum
+      ctx.beginPath();
+      ctx.arc(drumX, drumY, drumRpx + 12, -0.35, 0.9, false);
+      ctx.strokeStyle = cBrass;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = cBrass;
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillText(`M = N·R`, drumX - drumRpx - 68, drumY - 12);
+      ctx.fillText(`I = ½MR²`, drumX - drumRpx - 74, drumY + 6);
+
+      // String tangent right edge of drum
+      const stringX = drumX + drumRpx;
+      const topMassY = drumY + 34;
+      const maxDropPx = h - topMassY - 76;
+      const massY = topMassY + frac * maxDropPx;
+      const massW = 36;
+      const massH = 30;
+
+      // Height scale guide on far right
+      const guideX = w - 68;
+      ctx.strokeStyle = cOutline;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(guideX, topMassY);
+      ctx.lineTo(guideX, topMassY + maxDropPx);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = cMuted;
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillText(`h = ${p.h.toFixed(1)} m`, guideX + 8, topMassY + maxDropPx * 0.5);
+
+      // String line
+      ctx.strokeStyle = cText;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(stringX, drumY);
+      ctx.lineTo(stringX, massY - massH * 0.5);
+      ctx.stroke();
+
+      // Tension vector acting downward on drum rim
+      const vecScale = 52;
+      const nRatio = p.N / p.Q; // always < 1
+      const nVecLen = Math.max(20, vecScale * nRatio);
+      drawArrow(ctx, stringX + 12, drumY + 4, stringX + 12, drumY + 4 + nVecLen, cSky, `N`);
+
+      // Falling mass block
+      ctx.fillStyle = cSurface;
+      ctx.strokeStyle = cCoral;
+      ctx.lineWidth = 2;
+      ctx.fillRect(stringX - massW * 0.5, massY - massH * 0.5, massW, massH);
+      ctx.strokeRect(stringX - massW * 0.5, massY - massH * 0.5, massW, massH);
+      ctx.fillStyle = cText;
+      ctx.font = '12px "JetBrains Mono", monospace';
+      ctx.fillText(`m`, stringX - 4, massY + 4);
+
+      // Force vectors on falling mass: Q = mg downward, N upward
+      drawArrow(ctx, stringX, massY + massH * 0.5, stringX, massY + massH * 0.5 + vecScale, cCoral, `Q = mg`);
+      drawArrow(ctx, stringX + 10, massY - massH * 0.5, stringX + 10, massY - massH * 0.5 - nVecLen, cSky, `N`);
+    }
+
+    // =========================================================================
+    // SECTION 4: TRAINER FOR 4 EXAM PROBLEMS
+    // =========================================================================
+    const TASKS_DATA = {
+      1: {
+        title: `Zadanie 1: Kołowrót z opadającym ciężarkiem i prędkość po drodze $h$`,
+        statement: `Na jednorodny walec (bęben) o masie $M$ i promieniu $R$ nawinięto lekką, nierozciągliwą nić, na której zawieszono ciężarek o masie $m$. Bęben obraca się bez tarcia w łożyskach wokół nieruchomej poziomej osi. Układ rusza ze spoczynku. Wyznaczyć przyspieszenie $a$ ciężarka, siłę naciągu nici $N$ oraz prędkość ciężarka $v$ po przebyciu drogi $h$.`,
+        quizQuestion: `Szybki test intuicji (zanim odkryjesz równania): Jaka relacja zachodzi między naciągiem nici $N$ a ciężarem $mg$ podczas przyspieszonego opadania?`,
+        quizOptions: [
+          { id: 'a', text: `N = mg, ponieważ nić jest nierozciągliwa i tylko przenosi ciężar`, correct: false },
+          { id: 'b', text: `N < mg, ponieważ różnica (mg − N) musi nadać ciężarkowi przyspieszenie a w dół`, correct: true },
+          { id: 'c', text: `N > mg, ponieważ dodatkowo trzeba rozpędzić ciężki bęben`, correct: false }
+        ],
+        quizFeedbackOk: `Dokładnie tak! Gdyby $N = mg$, ciężarek pozostałby w równowadze ($a = 0$). Dopiero $N < mg$ pozwala na opadanie z przyspieszeniem, a jednocześnie napięta nić tworzy moment $M = N \\cdot R$ napędzający bęben.`,
+        quizFeedbackErr: `Uwaga na typowy błąd! Gdyby $N \\ge mg$, ciężarek nie mógłby przyspieszać w dół (a w drugim przypadku ruszyłby w górę). Dla opadania musi być $mg - N = ma > 0$, czyli $N < mg$.`,
+        diagramCaption: `Zasada 70%: Rysujemy osobno ciężarek ($\\vec{Q}$, $\\vec{N}$) z kierunkiem ruchu $a$ w dół oraz bęben z przyłożonym na promieniu $R$ naciągiem $\\vec{N}'$ wymuszającym obrót $\\varepsilon$.`,
+        svgDiagram: `<svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="100" y1="20" x2="180" y2="20" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="140" y1="20" x2="140" y2="85" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="140" cy="85" r="46" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="140" cy="85" r="4" fill="var(--on-surface)"/>
+          <line x1="140" y1="85" x2="186" y2="85" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="158" y="79" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="12">R</text>
+          <text x="95" y="65" fill="var(--primary)" font-family="JetBrains Mono" font-size="12">M, I=½MR²</text>
+          <path d="M 110 42 A 54 54 0 0 1 178 52" fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="178,52 170,45 178,43" fill="var(--primary)"/>
+          <text x="165" y="38" fill="var(--primary)" font-family="JetBrains Mono" font-size="12">ε</text>
+          <line x1="186" y1="85" x2="186" y2="175" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="196" y1="88" x2="196" y2="122" stroke="var(--tertiary)" stroke-width="2"/>
+          <polygon points="196,122 192,114 200,114" fill="var(--tertiary)"/>
+          <text x="204" y="112" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="12">N'</text>
+          <rect x="166" y="175" width="40" height="32" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="2"/>
+          <text x="181" y="195" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="13">m</text>
+          <line x1="196" y1="175" x2="196" y2="140" stroke="var(--tertiary)" stroke-width="2"/>
+          <polygon points="196,140 192,148 200,148" fill="var(--tertiary)"/>
+          <text x="204" y="152" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="12">N</text>
+          <line x1="186" y1="207" x2="186" y2="248" stroke="var(--data-4)" stroke-width="2.5"/>
+          <polygon points="186,248 182,240 190,240" fill="var(--data-4)"/>
+          <text x="195" y="242" fill="var(--data-4)" font-family="JetBrains Mono" font-size="12">Q = mg</text>
+          <line x1="255" y1="160" x2="255" y2="225" stroke="var(--positive)" stroke-width="2"/>
+          <polygon points="255,225 251,217 259,217" fill="var(--positive)"/>
+          <text x="264" y="198" fill="var(--positive)" font-family="JetBrains Mono" font-size="12">oś, a</text>
+        </svg>`,
+        derivation: `$$\\begin{aligned}
+        &\\text{Ruch postępowy ciężarka:} && mg - N = ma \\quad (1) \\\\
+        &\\text{Ruch obrotowy bębna:} && N \\cdot R = I\\varepsilon = \\left(\\frac{1}{2}MR^2\\right)\\varepsilon \\quad (2) \\\\
+        &\\text{Więzy braku poślizgu:} && a = \\varepsilon R \\implies \\varepsilon = \\frac{a}{R} \\quad (3) \\\\
+        &\\text{Z (2) i (3):} && N \\cdot R = \\frac{1}{2}MR^2 \\cdot \\frac{a}{R} \\implies N = \\frac{1}{2}Ma \\\\
+        &\\text{Podstawienie do (1):} && mg - \\frac{1}{2}Ma = ma \\implies a = \\frac{2mg}{2m + M} \\\\
+        &\\text{Naciąg nici:} && N = \\frac{mMg}{2m + M} \\\\
+        &\\text{Prędkość po drodze } h: && v = \\sqrt{2ah} = \\sqrt{\\frac{4mgh}{2m + M}}
+        \\end{aligned}$$`,
+        units: `$$[a] = \\frac{\\text{kg} \\cdot \\frac{\\text{m}}{\\text{s}^2}}{\\text{kg}} = \\frac{\\text{m}}{\\text{s}^2}, \\qquad [v] = \\sqrt{\\frac{\\text{kg}\\cdot\\frac{\\text{m}}{\\text{s}^2}\\cdot\\text{m}}{\\text{kg}}} = \\frac{\\text{m}}{\\text{s}}$$
+        Test graniczny: gdy $M \\to 0$ (nieważki krążek), $a \\to g$ oraz $N \\to 0$ — czysty spadek swobodny!`
+      },
+      2: {
+        title: `Zadanie 2: Cienkościenna rura staczająca się z równi $\\alpha = 30^\\circ$`,
+        statement: `Cienkościenna rura ($I = mR^2$) toczy się bez poślizgu pod wpływem siły ciężkości po równi pochyłej o kącie nachylenia $\\alpha = 30^\\circ$. Obliczyć przyspieszenie ruchu postępowego $a$ środka masy rury oraz siłę tarcia $T$.`,
+        quizQuestion: `Który zwrot wektora tarcia statycznego $\\vec{T}$ i jaki znak w równaniu obrotowym jest poprawny dla staczającej się rury?`,
+        quizOptions: [
+          { id: 'a', text: `Tarcie w dół równi, znak minus w ruchu obrotowym`, correct: false },
+          { id: 'b', text: `Tarcie w górę równi; w równaniu postępowym −T, a w obrotowym +T·R`, correct: true },
+          { id: 'c', text: `Tarcie w górę równi; znak minus w obu równaniach`, correct: false }
+        ],
+        quizFeedbackOk: `Świetnie! To najważniejszy niuans z ćwiczeń: tarcie statyczne hamuje zsuwanie środka masy (stąd $-T$ w równaniu $ma$), ale jednocześnie nakręca obrót rury w dół zbocza (stąd $+T\\cdot R$ w $I\\varepsilon$).`,
+        quizFeedbackErr: `Uważaj — na tym gubi się najwięcej punktów! Gdyby tarcie było z minusem w równaniu obrotowym, rura kręciłaby się „pod prąd” lub hamowała obrót. Tarcie w górę równi napędza obrót ($+TR$), a hamuje zsuwanie ($-T$).`,
+        diagramCaption: `Zasada 70%: Rozkładamy ciężar $\\vec{Q}$ na $mg\\sin\\alpha$ i $mg\\cos\\alpha$. Wektor tarcia $\\vec{T}$ przykładamy w punkcie styku z równią i kierujemy w górę zbocza.`,
+        svgDiagram: `<svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="40,55 40,225 335,225" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="275" y="216" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="12">α=30°</text>
+          <g transform="translate(175,115) rotate(30)">
+            <circle cx="0" cy="-24" r="24" fill="none" stroke="var(--data-4)" stroke-width="5"/>
+            <circle cx="0" cy="-24" r="3" fill="var(--on-surface)"/>
+            <line x1="0" y1="-24" x2="72" y2="-24" stroke="var(--positive)" stroke-width="2"/>
+            <polygon points="72,-24 64,-28 64,-20" fill="var(--positive)"/>
+            <text x="52" y="-32" fill="var(--positive)" font-family="JetBrains Mono" font-size="11">mg sinα, a</text>
+            <line x1="0" y1="-24" x2="0" y2="-75" stroke="var(--tertiary)" stroke-width="2"/>
+            <polygon points="0,-75 -4,-67 4,-67" fill="var(--tertiary)"/>
+            <text x="6" y="-68" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">Rn</text>
+            <line x1="0" y1="0" x2="-60" y2="0" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="-60,0 -52,-4 -52,4" fill="var(--primary)"/>
+            <text x="-58" y="-8" fill="var(--primary)" font-family="JetBrains Mono" font-size="12">T</text>
+            <path d="M -14 -40 A 20 20 0 0 1 18 -34" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+            <polygon points="18,-34 11,-39 14,-31" fill="var(--primary)"/>
+          </g>
+          <line x1="187" y1="94" x2="187" y2="170" stroke="var(--data-4)" stroke-width="2"/>
+          <polygon points="187,170 183,162 191,162" fill="var(--data-4)"/>
+          <text x="193" y="166" fill="var(--data-4)" font-family="JetBrains Mono" font-size="11">Q = mg</text>
+        </svg>`,
+        derivation: `$$\\begin{aligned}
+        &\\text{Ruch postępowy wzdłuż równi:} && ma = mg\\sin\\alpha - T \\quad (1) \\\\
+        &\\text{Ruch obrotowy względem środka masy:} && I\\varepsilon = T \\cdot R \\quad (2) \\\\
+        &\\text{Moment bezwładności i brak poślizgu:} && I = mR^2, \\quad \\varepsilon = \\frac{a}{R} \\\\
+        &\\text{Z (2):} && (mR^2)\\frac{a}{R} = T \\cdot R \\implies T = ma \\\\
+        &\\text{Podstawienie do (1):} && ma = mg\\sin\\alpha - ma \\implies 2ma = mg\\sin\\alpha \\\\
+        &\\text{Wynik symboliczny:} && a = \\frac{g\\sin\\alpha}{2}, \\quad T = \\frac{1}{2}mg\\sin\\alpha \\\\
+        &\\text{Dla } \\alpha = 30^\\circ\\ (\\sin 30^\\circ = 0{,}5): && a = \\frac{g}{4} \\approx 2{,}45\\ \\frac{\\text{m}}{\\text{s}^2}\\ \\left(2{,}5\\ \\frac{\\text{m}}{\\text{s}^2}\\text{ dla } g=10\\right)
+        \\end{aligned}$$`,
+        units: `$$[a] = [g] \\cdot [\\sin\\alpha] = \\frac{\\text{m}}{\\text{s}^2} \\cdot 1 = \\frac{\\text{m}}{\\text{s}^2}, \\qquad [T] = [m][g] = \\text{kg}\\cdot\\frac{\\text{m}}{\\text{s}^2} = \\text{N}$$
+        Uwaga: masa $m$ oraz promień $R$ skróciły się całkowicie!`
+      },
+      3: {
+        title: `Zadanie 3: Hamowanie koła zamachowego stałym momentem oporów`,
+        statement: `Koło zamachowe o momencie bezwładności $I$ względem osi obrotu obraca się ze stałą początkową częstością $n$ (obr/s). W chwili $t=0$ zaczyna działać stały moment sił oporu $M_{\\text{op}}$ (np. od tarcia w łożyskach lub klocka hamulcowego $M_{\\text{op}} = fFR$). Wyznaczyć czas do zatrzymania $t_z$ oraz liczbę obrotów $N_{\\text{obr}}$ wykonanych podczas hamowania.`,
+        quizQuestion: `Jak przeliczysz łączny kąt obrotu $\\varphi$ (w radianach) przebyty podczas hamowania na liczbę pełnych obrotów $N_{\\text{obr}}$?`,
+        quizOptions: [
+          { id: 'a', text: `N_obr = φ / (2π)`, correct: true },
+          { id: 'b', text: `N_obr = 2π · φ`, correct: false },
+          { id: 'c', text: `N_obr = ω₀ · t_z`, correct: false }
+        ],
+        quizFeedbackOk: `Poprawnie! Jeden pełny obrót to kąt $2\\pi$ radianów, więc $N_{\\text{obr}} = \\frac{\\varphi}{2\\pi}$. Dodatkowo pamiętaj, że w ruchu jednostajnie opóźnionym do zera średnia prędkość kątowa to $\\frac{\\omega_0}{2}$, więc $\\varphi = \\frac{1}{2}\\omega_0 t_z$.`,
+        quizFeedbackErr: `Sprawdź wymiar i definicję radiana: jeden pełny obrót ma $2\\pi$ radianów. Zatem całkowitą drogę kątową $\\varphi$ dzielimy przez $2\\pi$, aby otrzymać liczbę obrotów $N_{\\text{obr}} = \\varphi / (2\\pi)$.`,
+        diagramCaption: `Zasada 70%: Zaznaczamy kierunek prędkości kątowej $\\omega_0$ oraz przeciwnie skierowany moment hamujący $M_{\\text{op}}$ (jeśli hamuje klocek z siłą docisku $F$, to siła tarcia styczna $T = fF$ daje $M_{\\text{op}} = fFR$).`,
+        svgDiagram: `<svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="170" cy="130" r="76" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="3"/>
+          <circle cx="170" cy="130" r="8" fill="var(--on-surface)"/>
+          <line x1="170" y1="130" x2="246" y2="130" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="206" y="123" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="12">R</text>
+          <path d="M 115 70 A 78 78 0 0 1 225 70" fill="none" stroke="var(--positive)" stroke-width="2.5"/>
+          <polygon points="225,70 216,66 220,74" fill="var(--positive)"/>
+          <text x="155" y="42" fill="var(--positive)" font-family="JetBrains Mono" font-size="13">ω₀ = 2πn</text>
+          <rect x="246" y="106" width="24" height="48" fill="var(--surface-container-high)" stroke="var(--data-4)" stroke-width="2"/>
+          <line x1="315" y1="130" x2="270" y2="130" stroke="var(--data-4)" stroke-width="2.5"/>
+          <polygon points="270,130 278,126 278,134" fill="var(--data-4)"/>
+          <text x="285" y="120" fill="var(--data-4)" font-family="JetBrains Mono" font-size="12">F (docisk)</text>
+          <line x1="246" y1="130" x2="246" y2="75" stroke="var(--primary)" stroke-width="2.5"/>
+          <polygon points="246,75 242,83 250,83" fill="var(--primary)"/>
+          <text x="256" y="88" fill="var(--primary)" font-family="JetBrains Mono" font-size="12">T = fF (M_op)</text>
+        </svg>`,
+        derivation: `$$\\begin{aligned}
+        &\\text{Prędkość kątowa początkowa:} && \\omega_0 = 2\\pi n \\quad (\\text{gdzie } n\\ [\\text{s}^{-1}]) \\\\
+        &\\text{II zasada dla obrotu:} && I\\varepsilon = -M_{\\text{op}} \\implies \\varepsilon = -\\frac{M_{\\text{op}}}{I} \\\\
+        &\\text{Zatrzymanie } (\\omega(t_z) = 0): && 0 = \\omega_0 + \\varepsilon t_z \\implies t_z = \\frac{\\omega_0}{|\\varepsilon|} = \\frac{2\\pi n I}{M_{\\text{op}}} \\\\
+        &\\text{Droga kątowa:} && \\varphi = \\omega_0 t_z - \\frac{1}{2}|\\varepsilon|t_z^2 = \\frac{\\omega_0^2}{2|\\varepsilon|} = \\frac{I\\omega_0^2}{2M_{\\text{op}}} \\\\
+        &\\text{Liczba obrotów:} && N_{\\text{obr}} = \\frac{\\varphi}{2\\pi} = \\frac{I\\omega_0^2}{4\\pi M_{\\text{op}}} = \\frac{\\pi I n^2}{M_{\\text{op}}}
+        \\end{aligned}$$`,
+        units: `$$[t_z] = \\frac{(\\text{kg}\\cdot\\text{m}^2)\\cdot \\text{s}^{-1}}{\\text{N}\\cdot\\text{m}} = \\frac{\\text{kg}\\cdot\\text{m}^2\\cdot\\text{s}^{-1}}{\\text{kg}\\cdot\\frac{\\text{m}^2}{\\text{s}^2}} = \\text{s}, \\qquad [N_{\\text{obr}}] = \\frac{[\\varphi]}{1} = \\text{rad} \\to \\text{bezwymiarowe}$$`
+      },
+      4: {
+        title: `Zadanie 4: Maszyna Atwooda z krążkiem o niezerowej masie ($m_b$)`,
+        statement: `Przez jednorodny krążek o masie $m_b$ i promieniu $R$ ($I = \\frac{1}{2}m_b R^2$) przerzucono lekką, nierozciągliwą nić, na której końcach zawieszono ciężarki o masach $m_1 > m_2$. Nić nie ślizga się po krążku. Wyznaczyć przyspieszenie układu $a$ oraz siły naciągu po obu stronach krążka: $N_1$ i $N_2$.`,
+        quizQuestion: `Dlaczego w tym zadaniu musisz wprowadzić dwa różne naciągi $N_1$ i $N_2$, zamiast jednego wspólnego $N$?`,
+        quizOptions: [
+          { id: 'a', text: `Ponieważ bez różnicy (N₁ − N₂) wypadkowy moment sił na krążku byłby zerowy i krążek nie mógłby się rozpędzać`, correct: true },
+          { id: 'b', text: `Ponieważ nić jest rozciągliwa i ma własną masę`, correct: false },
+          { id: 'c', text: `To tylko formalność — po podstawieniu liczb i tak wychodzi N₁ = N₂`, correct: false }
+        ],
+        quizFeedbackOk: `Brawo! Skoro $m_1 > m_2$, to ciężarek $m_1$ opada i ciągnie krążek mocniej ($N_1 > N_2$). Różnica $(N_1 - N_2)R = I\\varepsilon$ to jedyny moment napędzający obrót krążka.`,
+        quizFeedbackErr: `Błąd! Jeśli przyjmiesz $N_1 = N_2$, to równanie ruchu obrotowego krążka $(N_1 - N_2)R = I\\varepsilon$ dałoby $\\varepsilon = 0$, co przeczy ruchowi układu! Krążek ma masę $m_b > 0$, więc $N_1 > N_2$.`,
+        diagramCaption: `Zasada 70%: Zaznaczamy kierunek ruchu ($m_1$ w dół, $m_2$ w górę, obrót krążka w lewo/prawo zgodnie z $m_1$). Naciąg $\\vec{N}_1$ po stronie $m_1$ jest większy niż $\\vec{N}_2$ po stronie $m_2$.`,
+        svgDiagram: `<svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="150" y1="18" x2="230" y2="18" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="190" y1="18" x2="190" y2="75" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="190" cy="75" r="42" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="190" cy="75" r="4" fill="var(--on-surface)"/>
+          <text x="158" y="64" fill="var(--primary)" font-family="JetBrains Mono" font-size="11">m_b, I=½m_b R²</text>
+          <path d="M 155 40 A 48 48 0 0 0 144 92" fill="none" stroke="var(--positive)" stroke-width="2"/>
+          <polygon points="144,92 141,83 149,85" fill="var(--positive)"/>
+          <text x="128" y="45" fill="var(--positive)" font-family="JetBrains Mono" font-size="12">ε</text>
+          <line x1="148" y1="75" x2="148" y2="180" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="232" y1="75" x2="232" y2="155" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="128" y="180" width="40" height="32" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="2"/>
+          <text x="139" y="200" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="12">m₁</text>
+          <line x1="148" y1="212" x2="148" y2="250" stroke="var(--data-4)" stroke-width="2.5"/>
+          <polygon points="148,250 144,242 152,242" fill="var(--data-4)"/>
+          <text x="104" y="246" fill="var(--data-4)" font-family="JetBrains Mono" font-size="11">m₁g</text>
+          <line x1="158" y1="180" x2="158" y2="142" stroke="var(--tertiary)" stroke-width="2"/>
+          <polygon points="158,142 154,150 162,150" fill="var(--tertiary)"/>
+          <text x="164" y="154" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">N₁</text>
+          <rect x="215" y="155" width="34" height="26" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2"/>
+          <text x="224" y="172" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="12">m₂</text>
+          <line x1="232" y1="181" x2="232" y2="210" stroke="var(--data-4)" stroke-width="2"/>
+          <polygon points="232,210 228,202 236,202" fill="var(--data-4)"/>
+          <text x="240" y="206" fill="var(--data-4)" font-family="JetBrains Mono" font-size="11">m₂g</text>
+          <line x1="222" y1="155" x2="222" y2="122" stroke="var(--tertiary)" stroke-width="2"/>
+          <polygon points="222,122 218,130 226,130" fill="var(--tertiary)"/>
+          <text x="200" y="135" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">N₂</text>
+        </svg>`,
+        derivation: `$$\\begin{aligned}
+        &\\text{Ciężarek } m_1\\ (\\text{w dół}): && m_1 g - N_1 = m_1 a \\quad (1) \\\\
+        &\\text{Ciężarek } m_2\\ (\\text{w górę}): && N_2 - m_2 g = m_2 a \\quad (2) \\\\
+        &\\text{Krążek } (N_1 > N_2): && (N_1 - N_2)R = I\\varepsilon = \\left(\\frac{1}{2}m_b R^2\\right)\\frac{a}{R} \\implies N_1 - N_2 = \\frac{1}{2}m_b a \\quad (3) \\\\
+        &\\text{Dodajemy (1) i (2):} && (m_1 - m_2)g - (N_1 - N_2) = (m_1 + m_2)a \\\\
+        &\\text{Wstawiamy (3):} && a = \\frac{(m_1 - m_2)g}{m_1 + m_2 + \\frac{1}{2}m_b} \\\\
+        &\\text{Naciągi:} && N_1 = m_1(g - a), \\qquad N_2 = m_2(g + a)
+        \\end{aligned}$$`,
+        units: `$$[a] = \\frac{\\text{kg}\\cdot\\frac{\\text{m}}{\\text{s}^2}}{\\text{kg}} = \\frac{\\text{m}}{\\text{s}^2}$$
+        Test graniczny: dla $m_b \\to 0$ wzór przechodzi w klasyczny szkolny wynik $a = \\frac{m_1 - m_2}{m_1 + m_2}g$, a $N_1 = N_2$.`
+      }
+    };
+
+    function selectTask(taskId) {
+      if (!TASKS_DATA[taskId]) return;
+      appState.activeTask = taskId;
+      appState.activeStep = 1;
+      for (let i = 1; i <= 4; i++) {
+        const b = document.getElementById(`task-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === taskId);
+      }
+      renderTaskWorkspace();
+      saveState();
+    }
+
+    function setTaskStep(step) {
+      appState.activeStep = step;
+      renderTaskWorkspace();
+      saveState();
+    }
+
+    function answerTaskQuiz(taskId, optId, isCorrect) {
+      appState.quizAnswers[String(taskId)] = { optId, isCorrect };
+      renderTaskWorkspace();
+      saveState();
+    }
+
+    function toggleTaskMastered(taskId) {
+      const idx = appState.masteredTasks.indexOf(taskId);
+      if (idx === -1) {
+        appState.masteredTasks.push(taskId);
+      } else {
+        appState.masteredTasks.splice(idx, 1);
+      }
+      updateMasteryProgress();
+      renderTaskWorkspace();
+      saveState();
+    }
+
+    function updateMasteryProgress() {
+      const count = appState.masteredTasks.length;
+      const badge = document.getElementById('progress-badge');
+      const fill = document.getElementById('progress-fill');
+      if (badge) badge.textContent = `${count} / 4 pewniaków`;
+      if (fill) fill.style.width = `${(count / 4) * 100}%`;
+
+      for (let i = 1; i <= 4; i++) {
+        const st = document.getElementById(`task-status-${i}`);
+        if (st) {
+          const ok = appState.masteredTasks.includes(i);
+          st.textContent = ok ? `Opanowane` : `Do przerobienia`;
+          st.className = ok ? `badge badge-mint` : `badge`;
+        }
+      }
+    }
+
+    function renderTaskWorkspace() {
+      const ws = document.getElementById('trainer-workspace');
+      if (!ws) return;
+      const tid = appState.activeTask;
+      const step = appState.activeStep;
+      const t = TASKS_DATA[tid] || TASKS_DATA[1];
+      const isMastered = appState.masteredTasks.includes(tid);
+      const qState = appState.quizAnswers[String(tid)] || null;
+
+      let stepBody = '';
+      if (step === 1) {
+        let optsHtml = '';
+        t.quizOptions.forEach(function(o) {
+          let cls = 'btn quiz-opt';
+          if (qState && qState.optId === o.id) {
+            cls += o.correct ? ' is-correct' : ' is-wrong';
+          }
+          optsHtml += `<button type="button" class="${cls}" onclick="answerTaskQuiz(${tid}, '${o.id}', ${o.correct})">${o.text}</button>`;
+        });
+
+        let fbHtml = '';
+        if (qState) {
+          fbHtml = `<div class="feedback-box ${qState.isCorrect ? 'is-ok' : 'is-err'}">${qState.isCorrect ? t.quizFeedbackOk : t.quizFeedbackErr}</div>`;
+        }
+
+        stepBody = `
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="observation-well" style="font-family:var(--font-body); font-size:var(--body-size); line-height:1.65;">
+              <div class="coord-label" style="margin-bottom:var(--space-xs);">Treść zadania</div>
+              ${t.statement}
+            </div>
+            <div style="display:grid; gap:var(--space-sm);">
+              <div class="coord-label">Krok kontrolny przed rozwiązaniem</div>
+              <p class="prose" style="color:var(--on-surface);">${t.quizQuestion}</p>
+              <div class="quiz-options">${optsHtml}</div>
+              ${fbHtml}
+            </div>
+          </div>
+        `;
+      } else if (step === 2) {
+        stepBody = `
+          <div class="task-content-grid">
+            <div class="svg-well">
+              <div class="coord-label">Diagram Sił i Momentów (70% punktów)</div>
+              ${t.svgDiagram}
+            </div>
+            <div style="display:grid; gap:var(--space-md); align-content:start;">
+              <h4 class="subhead">Jak zbudować bezbłędny rysunek?</h4>
+              <p class="prose">${t.diagramCaption}</p>
+              <div class="observation-well" style="border-left:3px solid var(--positive); font-family:var(--font-body); font-size:0.95rem;">
+                Sprawdź na swoim brudnopisie: czy każda siła ma grot, czy oś ruchu jest jasno oznaczona i czy długość wektorów zgadza się z kierunkiem przyspieszenia.
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (step === 3) {
+        stepBody = `
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="coord-label">Wyprowadzenie na symbolach (krok po kroku)</div>
+            <div class="formula-box">${t.derivation}</div>
+          </div>
+        `;
+      } else {
+        stepBody = `
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="coord-label">Weryfikacja wymiarów i przypadki graniczne</div>
+            <div class="formula-box" style="text-align:left;">${t.units}</div>
+          </div>
+        `;
+      }
+
+      ws.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:var(--space-md); border-bottom:var(--hairline); padding-bottom:var(--space-md);">
+          <div>
+            <div class="coord-label">Aktywny pewniak kolokwialny</div>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">${t.title}</h3>
+          </div>
+          <button type="button" class="btn ${isMastered ? 'btn-active' : 'btn-primary'}" onclick="toggleTaskMastered(${tid})">
+            ${isMastered ? 'Opanowane (cofnij)' : 'Oznacz jako opanowane'}
+          </button>
+        </div>
+
+        <div class="step-nav" role="group" aria-label="Kroki rozwiązania">
+          <button type="button" class="btn ${step === 1 ? 'btn-active' : ''}" onclick="setTaskStep(1)">1. Treść i test</button>
+          <button type="button" class="btn ${step === 2 ? 'btn-active' : ''}" onclick="setTaskStep(2)">2. Rysunek (70% pkt)</button>
+          <button type="button" class="btn ${step === 3 ? 'btn-active' : ''}" onclick="setTaskStep(3)">3. Wyprowadzenie</button>
+          <button type="button" class="btn ${step === 4 ? 'btn-active' : ''}" onclick="setTaskStep(4)">4. Jednostki i test</button>
+        </div>
+
+        <div>${stepBody}</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); border-top:var(--hairline); padding-top:var(--space-md);">
+          <button type="button" class="btn" ${step <= 1 ? 'disabled' : ''} onclick="setTaskStep(${step - 1})">Poprzedni krok</button>
+          <span class="mono-label">Krok ${step} z 4</span>
+          <button type="button" class="btn" ${step >= 4 ? 'disabled' : ''} onclick="setTaskStep(${step + 1})">Następny krok</button>
+        </div>
+      `;
+
+      renderMathInContainer(ws);
+    }
+
+    // =========================================================================
+    // SECTION 5: PITFALLS & CHECKLIST
+    // =========================================================================
+    function togglePitfall(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const isOpen = box.classList.toggle('is-open');
+      if (btn) {
+        btn.textContent = isOpen ? 'Ukryj wyjaśnienie' : 'Odkryj poprawną zasadę';
+      }
+      renderMathInContainer(box);
+    }
+
+    function toggleCheckItem(num, checked) {
+      const idx = appState.checkedItems.indexOf(num);
+      if (checked && idx === -1) {
+        appState.checkedItems.push(num);
+      } else if (!checked && idx !== -1) {
+        appState.checkedItems.splice(idx, 1);
+      }
+      updateChecklistUI();
+      saveState();
+    }
+
+    function updateChecklistUI() {
+      for (let i = 1; i <= 5; i++) {
+        const chk = document.getElementById(`chk-${i}`);
+        const wrap = document.getElementById(`chk-wrap-${i}`);
+        const isChecked = appState.checkedItems.includes(i);
+        if (chk) chk.checked = isChecked;
+        if (wrap) wrap.classList.toggle('is-checked', isChecked);
+      }
+      const sum = document.getElementById('checklist-summary');
+      if (sum) sum.textContent = `Lista nawyków: ${appState.checkedItems.length} / 5`;
+    }
+
+    // Two-step inline reset (never confirm())
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Kliknij ponownie, aby wyzerować';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Resetuj postęp';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Resetuj postęp';
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyStateToUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // HELPERS & INITIALIZATION
+    // =========================================================================
+    function clampNum(val, min, max, fallback) {
+      if (Number.isNaN(val)) return fallback;
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function applyStateToUI() {
+      // Analogy
+      const savedAnalogy = appState.selectedAnalogy || 'inertia';
+      appState.selectedAnalogy = savedAnalogy;
+      document.querySelectorAll('#analogy-tbody .analogy-row').forEach(function(r) {
+        r.classList.toggle('is-selected', r.dataset.key === savedAnalogy);
+      });
+      renderAnalogyDetail(savedAnalogy);
+
+      // Ramp inputs
+      const raS = document.getElementById('ramp-angle-slider');
+      const raN = document.getElementById('ramp-angle-num');
+      const rlS = document.getElementById('ramp-len-slider');
+      const rlN = document.getElementById('ramp-len-num');
+      const rVec = document.getElementById('ramp-show-vectors');
+      if (raS) raS.value = appState.rampAngle;
+      if (raN) raN.value = appState.rampAngle;
+      if (rlS) rlS.value = appState.rampLength;
+      if (rlN) rlN.value = appState.rampLength;
+      if (rVec) rVec.checked = appState.rampShowVectors;
+      const b1 = document.getElementById('btn-g-981');
+      const b2 = document.getElementById('btn-g-10');
+      const gVal = appState.rampG || 9.81;
+      if (b1) b1.classList.toggle('btn-active', Math.abs(gVal - 9.81) < 0.05);
+      if (b2) b2.classList.toggle('btn-active', Math.abs(gVal - 10) < 0.05);
+      resetRampSim();
+
+      // Winch inputs
+      const wmS = document.getElementById('winch-m-slider');
+      const wmN = document.getElementById('winch-m-num');
+      const wMS = document.getElementById('winch-M-slider');
+      const wMN = document.getElementById('winch-M-num');
+      const wRS = document.getElementById('winch-R-slider');
+      const wRN = document.getElementById('winch-R-num');
+      const whS = document.getElementById('winch-h-slider');
+      const whN = document.getElementById('winch-h-num');
+      if (wmS) wmS.value = appState.winchM;
+      if (wmN) wmN.value = appState.winchM;
+      if (wMS) wMS.value = appState.winchDrumM;
+      if (wMN) wMN.value = appState.winchDrumM;
+      if (wRS) wRS.value = appState.winchR;
+      if (wRN) wRN.value = appState.winchR;
+      if (whS) whS.value = appState.winchH;
+      if (whN) whN.value = appState.winchH;
+      resetWinchSim();
+
+      // Trainer & Checklist
+      updateMasteryProgress();
+      const savedTask = appState.activeTask || 1;
+      const savedStep = appState.activeStep || 1;
+      appState.activeTask = savedTask;
+      appState.activeStep = savedStep;
+      for (let i = 1; i <= 4; i++) {
+        const b = document.getElementById(`task-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === savedTask);
+      }
+      renderTaskWorkspace();
+      updateChecklistUI();
+    }
+
+    window.addEventListener('resize', function() {
+      drawRampCanvas();
+      drawWinchCanvas();
+    });
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === 'object') {
+            appState = Object.assign({}, DEFAULT_STATE, loaded);
+            if (!Array.isArray(appState.masteredTasks)) appState.masteredTasks = [];
+            if (!Array.isArray(appState.checkedItems)) appState.checkedItems = [];
+            if (!appState.quizAnswers || typeof appState.quizAnswers !== 'object') appState.quizAnswers = {};
+          }
+        } catch (err) {
+          // Use default state on read failure
+        }
+      }
+
+      applyStateToUI();
+
+      // Wait slightly if defer scripts are still initializing, then render KaTeX across whole page
+      setTimeout(function() {
+        renderMathInContainer(document.body);
+      }, 60);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

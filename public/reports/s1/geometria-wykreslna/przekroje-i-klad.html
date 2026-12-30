@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Rzuty cechowane: od mapy warstwicowej do kompletnego arkusza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-surface: #e8f4ee;
+      --warning: #9a3f00;
+      --warning-surface: #fdf2e6;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Focus token */
+      --focus: var(--focus-yellow);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Index Bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      max-width: 24ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    p {
+      margin: 0;
+      max-width: 66ch;
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+    .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+    }
+    .mono-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Step Badge */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      margin-top: 2px;
+    }
+    .step-badge--sm {
+      width: 24px;
+      height: 24px;
+      font-size: 0.8125rem;
+      margin-top: 0;
+    }
+
+    /* Status tags */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .status-tag--positive {
+      background: var(--positive-surface);
+      color: var(--positive);
+    }
+    .status-tag--warning {
+      background: var(--warning-surface);
+      color: var(--warning);
+    }
+
+    /* Inset callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inset--white-error {
+      border-left: var(--inset-rule-error);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-surface);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Buttons */
+    .button {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--selected {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+      border: 1px solid var(--tertiary);
+    }
+    .button--selected:hover:not(:disabled) {
+      background: var(--primary);
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .link-inline {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      font-weight: 600;
+    }
+    .link-inline:hover {
+      text-decoration-thickness: 3px;
+    }
+    .link-inline:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Sections & Flow */
+    .hero-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link:hover {
+      text-decoration-thickness: 3px;
+    }
+    .nav-link:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    .readiness-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .figure-tile__label {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .figure-tile__value {
+      font-size: 1.625rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-tile__hint {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 4px solid var(--on-surface);
+    }
+    .module-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Two-column asymmetrical grids */
+    .split-60-40 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-50-50 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-40-60 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tables */
+    .handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96875rem;
+    }
+    .handbook-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      vertical-align: bottom;
+    }
+    .handbook-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .handbook-table td.num,
+    .handbook-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+    }
+    .code-symbol {
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-frame--low {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 240px;
+    }
+    .diagram-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .control-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .text-input {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      width: 110px;
+      font-variant-numeric: tabular-nums;
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Quiz Options */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-item {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-question {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+    }
+    .quiz-opt[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .quiz-opt:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 5px solid var(--outline-variant);
+      background: var(--background);
+    }
+    .quiz-feedback--ok {
+      border-left-color: var(--positive);
+      background: var(--positive-surface);
+      color: var(--positive);
+    }
+    .quiz-feedback--bad {
+      border-left-color: var(--error);
+      background: var(--background);
+      color: var(--error);
+    }
+
+    /* Algorithm Blocks */
+    .algo-block {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .algo-step-list {
+      display: grid;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .algo-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .algo-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .algo-step-btn.is-active {
+      background: var(--background);
+      border-color: var(--on-surface);
+      border-left: 5px solid var(--primary);
+      font-weight: 600;
+    }
+    .algo-step-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .algo-step-num {
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+      min-width: 24px;
+    }
+
+    /* Visibility interactive controls */
+    .vis-segment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .vis-card {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+    }
+    .check-row {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .check-box {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .check-label {
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      flex: 1;
+    }
+    .check-label strong {
+      font-weight: 700;
+    }
+    .check-row--done .check-label strong {
+      color: var(--positive);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .split-60-40,
+      .split-50-50,
+      .split-40-60 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .readiness-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- transport-pg-nav:v1 -->
+<div data-transport-pg-nav="v1" style="position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#111;color:#f2f2f2;border-bottom:1px solid #333;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;">
+  <a href="/s1/geometria-wykreslna" style="color:#f2f2f2;text-decoration:none;white-space:nowrap;">← Transport PG / Geometria wykreślna</a>
+  <span style="color:#b8b8b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Przekroje i kład</span>
+</div>
+<!-- /transport-pg-nav:v1 -->
+
+  <div class="page-grid">
+    <header class="hero-block">
+      <div class="index-header">
+        <span>Geometria wykreślna · Rzuty cechowane</span>
+        <span>Wejściówka 05 + Ćwiczenie 5 (A, B, C)</span>
+      </div>
+
+      <span class="status-tag">Przewodnik operacyjny krok po kroku</span>
+      <h1>Rzuty cechowane: od mapy warstwicowej do kompletnego arkusza</h1>
+      <p class="lede">
+        Masz jutro wejściówkę i arkusze z Ćwiczenia 5. Zamiast uczyć się definicji na pamięć, przejdź przez pięć modułów decyzyjnych: co oznaczają symbole, jak przeliczyć jednostkę na moduł, jak poprowadzić proste i płaszczyzny, jak rozstrzygnąć widoczność i jak obrócić figurę do kładu.
+      </p>
+
+      <nav class="nav-strip" aria-label="Nawigacja po modułach">
+        <a class="nav-link" href="#modul-1">1. Mapa i słownik</a>
+        <a class="nav-link" href="#modul-2">2. Święty trójkąt i μ</a>
+        <a class="nav-link" href="#modul-3">3. Algorytmy Ćw. 5</a>
+        <a class="nav-link" href="#modul-4">4. Test widoczności</a>
+        <a class="nav-link" href="#modul-5">5. Kład i checklista</a>
+      </nav>
+
+      <div class="readiness-bar" aria-label="Twój postęp przygotowania">
+        <div class="figure-tile">
+          <span class="figure-tile__label">Mini-sprawdzian oznaczeń</span>
+          <span class="figure-tile__value" id="stat-quiz">0 / 6</span>
+          <span class="figure-tile__hint">Kluczowe pułapki wejściówki</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-tile__label">Test widoczności</span>
+          <span class="figure-tile__value" id="stat-vis">0 / 4</span>
+          <span class="figure-tile__hint">Zasada obserwatora z góry</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-tile__label">Checklista arkusza Ćw. 5</span>
+          <span class="figure-tile__value" id="stat-check">0 / 8</span>
+          <span class="figure-tile__hint">Warunki zaliczenia rysunku</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODUŁ 1 -->
+    <section class="module-section" id="modul-1" aria-labelledby="h-m1">
+      <div class="module-header">
+        <h2 id="h-m1"><span class="step-badge">1</span> Jedna rzutnia zamiast dwóch: jak czytać kartkę w rzutach cechowanych</h2>
+        <p>
+          W rzutach Monge’a miałeś dwie kartki (rzutnię poziomą π<sub>1</sub> i pionową π<sub>2</sub>) oraz oś x<sub>12</sub>. W rzutach cechowanych zostaje <strong>tylko jedna rzutnia pozioma π</strong> — rzutujesz na nią prostokątnie, dokładnie z góry. Informację o wysokości (ile jednostek nad kartką lub pod kartką leży punkt) wpisujesz jako liczbę w nawiasie obok rzutu.
+        </p>
+      </div>
+
+      <div class="split-60-40">
+        <div class="diagram-frame">
+          <svg class="diagram-svg" viewBox="0 0 600 310" role="img" aria-label="Porównanie przestrzeni warstwowej i rzutu cechowanego na jednej rzutni pi">
+            <!-- Left side: 3D layers analogy -->
+            <rect x="12" y="12" width="276" height="286" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="24" y="34" font-family="var(--font-label)" font-size="13" font-weight="800" fill="var(--primary)">W PRZESTRZENI (warstwy co j)</text>
+
+            <!-- Layer 3 -->
+            <polygon points="35,90 215,90 255,65 75,65" fill="none" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="4 3" />
+            <text x="220" y="92" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">+3j</text>
+            <!-- Layer 2 -->
+            <polygon points="35,135 215,135 255,110 75,110" fill="none" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="4 3" />
+            <text x="220" y="137" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">+2j</text>
+            <!-- Layer 1 -->
+            <polygon points="35,180 215,180 255,155 75,155" fill="none" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="4 3" />
+            <text x="220" y="182" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">+1j</text>
+            <!-- Base Plane pi (0) -->
+            <polygon points="30,228 220,228 265,198 75,198" fill="var(--primary-container)" fill-opacity="0.55" stroke="var(--primary)" stroke-width="2" />
+            <text x="226" y="226" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--primary)">π (0)</text>
+            <!-- Layer -1 -->
+            <polygon points="35,273 215,273 255,248 75,248" fill="none" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="4 3" />
+            <text x="220" y="275" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">−1j</text>
+
+            <!-- Point B(3) -->
+            <line x1="120" y1="78" x2="120" y2="213" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <circle cx="120" cy="78" r="4.5" fill="var(--tertiary)" />
+            <circle cx="120" cy="213" r="3.5" fill="var(--on-surface)" />
+            <text x="128" y="75" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--tertiary)">B (3)</text>
+            <text x="128" y="218" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">B'(3)</text>
+
+            <!-- Point A(1) -->
+            <line x1="78" y1="168" x2="78" y2="213" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <circle cx="78" cy="168" r="4.5" fill="var(--data-2)" />
+            <circle cx="78" cy="213" r="3.5" fill="var(--on-surface)" />
+            <text x="48" y="164" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--data-2)">A (1)</text>
+            <text x="45" y="218" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">A'(1)</text>
+
+            <!-- Point C(-1) -->
+            <line x1="185" y1="213" x2="185" y2="258" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <circle cx="185" cy="258" r="4.5" fill="var(--error)" />
+            <circle cx="185" cy="213" r="3.5" fill="var(--on-surface)" />
+            <text x="148" y="264" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--error)">C (−1)</text>
+            <text x="191" y="218" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">C'(−1)</text>
+
+            <!-- Right side: What you draw on paper -->
+            <rect x="304" y="12" width="284" height="286" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="316" y="34" font-family="var(--font-label)" font-size="13" font-weight="800" fill="var(--primary)">NA KARTCE (rzutnia π)</text>
+
+            <!-- Unit j bar -->
+            <line x1="322" y1="64" x2="362" y2="64" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="322" y1="58" x2="322" y2="70" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="362" y1="58" x2="362" y2="70" stroke="var(--on-surface)" stroke-width="2" />
+            <text x="372" y="68" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">j = 1 cm (OBOWIĄZKOWE!)</text>
+
+            <!-- Line p' connecting A'(1) and B'(3) with step 2 -->
+            <line x1="340" y1="210" x2="480" y2="120" stroke="var(--tertiary)" stroke-width="2.5" />
+            <!-- Arrowhead pointing downhill toward A'(1) -->
+            <polygon points="370,190 385,186 379,177" fill="var(--tertiary)" />
+
+            <!-- A'(1) -->
+            <circle cx="340" cy="210" r="4" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+            <text x="325" y="232" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">A'(1)</text>
+
+            <!-- Step 2 -->
+            <circle cx="410" cy="165" r="3.5" fill="var(--tertiary)" />
+            <text x="418" y="176" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--tertiary)">2</text>
+
+            <!-- B'(3) -->
+            <circle cx="480" cy="120" r="4" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+            <text x="488" y="124" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">B'(3)</text>
+            <text x="455" y="103" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--tertiary)">p'</text>
+
+            <!-- Mu bracket between 2 and 3 -->
+            <line x1="410" y1="152" x2="480" y2="107" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 2" />
+            <text x="424" y="122" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--data-2)">moduł μ</text>
+
+            <!-- C'(-1) -->
+            <circle cx="515" cy="235" r="4" fill="var(--background)" stroke="var(--error)" stroke-width="2" />
+            <text x="524" y="240" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--error)">C'(−1)</text>
+
+            <!-- Note at bottom -->
+            <text x="316" y="276" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Prosta p' opada w dół (strzałka od 3 do 1).</text>
+          </svg>
+          <p class="diagram-caption">
+            <strong>Kluczowa zmiana myślenia:</strong> „Świat” jest pocięty na poziome warstwy co jedną jednostkę <em>j</em> (jak piętra bloku albo poziomice na mapie topograficznej). Rzutujesz na podłogę π, a piętro zapisujesz w nawiasie.
+          </p>
+        </div>
+
+        <div class="inset">
+          <h3>Zasada wejściówkowa: kiedy punkt jest określony jednoznacznie?</h3>
+          <p>
+            Punkt w rzutach cechowanych jest określony jednoznacznie <strong>tylko wtedy</strong>, gdy podane są trzy elementy:
+          </p>
+          <p>
+            <strong>1. Rzut punktu</strong> (kropka na kartce, np. <em>B'</em>)<br>
+            <strong>2. Cecha punktu</strong> (liczba w nawiasie, np. <em>(3)</em>)<br>
+            <strong>3. Jednostka <em>j</em></strong> (np. <em>j = 1 cm</em>).
+          </p>
+          <p class="caption">
+            Samo <em>B'(3)</em> bez jednostki <em>j</em> to zadanie niepełne — nie wiadomo, czy „3” oznacza 3 cm, 3 × 1,5 cm czy 300 m.
+          </p>
+        </div>
+      </div>
+
+      <h3>Słownik oznaczeń na wejściówkę</h3>
+      <table class="handbook-table">
+        <thead>
+          <tr>
+            <th>Pojęcie</th>
+            <th>Zapis na arkuszu</th>
+            <th>Co dokładnie oznacza przy rysowaniu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cecha punktu</strong></td>
+            <td class="code-symbol">A'(3), C'(−1), D'(0)</td>
+            <td>Odległość punktu od rzutni π mierzona w jednostkach <em>j</em>. Plus = nad kartką, minus = pod kartką, zero = leży na kartce.</td>
+          </tr>
+          <tr>
+            <td><strong>Jednostka</strong></td>
+            <td class="code-symbol">j = 1 cm</td>
+            <td>Odcinek wzorcowy wysokości jednej warstwy. Od niego zależy skala każdego pionowego wymiaru oraz moduł μ.</td>
+          </tr>
+          <tr>
+            <td><strong>Stopień prostej</strong></td>
+            <td class="code-symbol">1, 2, 3 (na p')</td>
+            <td>Punkty na prostej posiadające <strong>całkowite</strong> cechy (miejsca przebicia kolejnych poziomych warstw).</td>
+          </tr>
+          <tr>
+            <td><strong>Moduł prostej / płaszczyzny</strong></td>
+            <td class="code-symbol">μ<sub>p</sub>, μ<sub>α</sub></td>
+            <td>Odległość na rzucie (na kartce!) między sąsiednimi stopniami prostej lub kolejnymi warstwicami płaszczyzny (różnica wysokości = 1<em>j</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>Strzałka spadu</strong></td>
+            <td class="code-symbol">→ (ku niższej cesze)</td>
+            <td>Wskazuje kierunek opadania prostej lub płaszczyzny — zawsze od cechy większej do mniejszej (np. od 3 do 2).</td>
+          </tr>
+          <tr>
+            <td><strong>Warstwica (linia warstwowa)</strong></td>
+            <td class="code-symbol">w<sub>1</sub>, w<sub>2</sub> lub 1, 2</td>
+            <td>Pozioma prosta na płaszczyźnie łącząca wszystkie punkty o tej samej cesze. Warstwice płaszczyzny są równoległe i w równych odstępach μ<sub>α</sub>.</td>
+          </tr>
+          <tr>
+            <td><strong>Linia największego spadu</strong></td>
+            <td class="code-symbol">l'<sub>α</sub> (podwójna kreska)</td>
+            <td>Prosta na płaszczyźnie zawsze <strong>prostopadła do warstwic</strong> (l'<sub>α</sub> ⊥ w). Oznacza się ją dwiema równoległymi kreskami (skala spadu) i strzałką w dół.</td>
+          </tr>
+          <tr>
+            <td><strong>Prosta pionowa (⊥ π)</strong></td>
+            <td class="code-symbol">kropka + a'</td>
+            <td>Jej rzutem jest jeden punkt, ale opisujesz ją <strong>małą literą z primem bez cechy w nawiasie</strong>, żeby nie pomylić z punktem.</td>
+          </tr>
+          <tr>
+            <td><strong>Prosta pozioma (∥ π)</strong></td>
+            <td class="code-symbol">p'(4)</td>
+            <td>Cała leży na jednej wysokości (ma stałą cechę). <strong>Nie ma modułu ani strzałki spadu</strong>, a w rzucie widać jej naturalną długość.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Mini-sprawdzian oznaczeń -->
+      <div class="diagram-frame--low">
+        <div class="module-header">
+          <h3>Mini-sprawdzian oznaczeń pod wejściówkę (6 pytań)</h3>
+          <p class="caption">Kliknij odpowiedź przy każdym pytaniu — sprawdzenie działa od razu i zapisuje wynik.</p>
+        </div>
+
+        <div class="quiz-list" id="quiz-container"></div>
+
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">Wyzeruj sprawdzian</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUŁ 2 -->
+    <section class="module-section" id="modul-2" aria-labelledby="h-m2">
+      <div class="module-header">
+        <h2 id="h-m2"><span class="step-badge">2</span> „Święty trójkąt rzutów cechowanych” i kalkulator modułu μ</h2>
+        <p>
+          Na arkuszu rysujesz moduł μ, ale wysokość dzieje się prostopadle do kartki (jednostka <em>j</em>). Łączy je jeden trójkąt prostokątny: pionowo masz jednostkę <strong>j</strong>, poziomo na kartce masz moduł <strong>μ</strong>, a przeciwprostokątna to <strong>odległość naturalna d</strong> w przestrzeni.
+        </p>
+      </div>
+
+      <div class="split-40-60">
+        <div class="diagram-frame--low">
+          <div class="control-group">
+            <label class="control-label" for="slider-j">Jednostka j [cm]</label>
+            <span class="control-hint">Wartość podana w treści zadania (typowo 1 cm lub 0,5 cm).</span>
+            <div class="input-row">
+              <input type="range" class="range-input" id="slider-j" min="0.5" max="3.0" step="0.25" value="1.0" oninput="syncJFromSlider(this.value)">
+              <input type="number" class="text-input" id="num-j" min="0.25" max="5.0" step="0.25" value="1.0" oninput="syncJFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Format zadanego nachylenia</span>
+            <div class="btn-row" role="group" aria-label="Format podania nachylenia">
+              <button type="button" class="button button--selected" id="mode-deg" onclick="setSlopeMode('deg')">Kąt α [°]</button>
+              <button type="button" class="button button--secondary" id="mode-ratio" onclick="setSlopeMode('ratio')">Ułamek (a : b)</button>
+              <button type="button" class="button button--secondary" id="mode-pct" onclick="setSlopeMode('pct')">Procenty [%]</button>
+            </div>
+          </div>
+
+          <!-- Mode: degrees -->
+          <div class="control-group" id="panel-deg">
+            <label class="control-label" for="slider-deg">Kąt nachylenia α [°]</label>
+            <div class="input-row">
+              <input type="range" class="range-input" id="slider-deg" min="5" max="80" step="1" value="30" oninput="syncDegFromSlider(this.value)">
+              <input type="number" class="text-input" id="num-deg" min="1" max="89" step="0.5" value="30" oninput="syncDegFromNumber(this.value)">
+            </div>
+          </div>
+
+          <!-- Mode: ratio -->
+          <div class="control-group hidden" id="panel-ratio">
+            <span class="control-label">Nachylenie jako stosunek i = pion : poziom (a : b)</span>
+            <span class="control-hint">Np. 1 : 2 oznacza spadek 1 jednostki wysokości na 2 jednostki poziome.</span>
+            <div class="input-row">
+              <div>
+                <label class="control-hint" for="num-ratio-a">Pion (a)</label><br>
+                <input type="number" class="text-input" id="num-ratio-a" min="0.1" max="20" step="0.5" value="1" oninput="updateSlopeCalc()">
+              </div>
+              <div>
+                <label class="control-hint" for="num-ratio-b">Poziom (b)</label><br>
+                <input type="number" class="text-input" id="num-ratio-b" min="0.1" max="20" step="0.5" value="2" oninput="updateSlopeCalc()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode: percent -->
+          <div class="control-group hidden" id="panel-pct">
+            <label class="control-label" for="slider-pct">Nachylenie w procentach [%]</label>
+            <span class="control-hint">100% oznacza kąt 45° (czyli μ = j).</span>
+            <div class="input-row">
+              <input type="range" class="range-input" id="slider-pct" min="10" max="250" step="5" value="50" oninput="syncPctFromSlider(this.value)">
+              <input type="number" class="text-input" id="num-pct" min="1" max="1000" step="1" value="50" oninput="syncPctFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Szybkie presety z kolokwiów i Ćw. 5</span>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="applySlopePreset(1.0, 'deg', 30)">j=1, α=30°</button>
+              <button type="button" class="button button--secondary" onclick="applySlopePreset(1.0, 'deg', 45)">j=1, α=45°</button>
+              <button type="button" class="button button--secondary" onclick="applySlopePreset(1.0, 'ratio', 1, 2)">j=1, i=1:2</button>
+              <button type="button" class="button button--secondary" onclick="applySlopePreset(1.0, 'ratio', 2, 3)">j=1, i=2:3</button>
+              <button type="button" class="button button--secondary" onclick="applySlopePreset(0.5, 'pct', 50)">j=0.5, 50%</button>
+            </div>
+          </div>
+
+          <div class="inset">
+            <p class="mono-num"><strong>Wzór roboczy:</strong> μ = j / tg(α) = j / i</p>
+            <p class="caption">Im większy kąt α (bardziej stroma płaszczyzna), tym <strong>mniejszy</strong> moduł μ — warstwice zagęszczają się jak na stromym stoku górskim.</p>
+          </div>
+        </div>
+
+        <div class="diagram-frame">
+          <div class="readiness-bar">
+            <div class="figure-tile">
+              <span class="figure-tile__label">Moduł μ (odmierzasz na kartce)</span>
+              <span class="figure-tile__value" id="out-mu">1,73 cm</span>
+            </div>
+            <div class="figure-tile">
+              <span class="figure-tile__label">Kąt α / Nachylenie i</span>
+              <span class="figure-tile__value" id="out-angle">30,0° (57,7%)</span>
+            </div>
+            <div class="figure-tile">
+              <span class="figure-tile__label">Długość naturalna d</span>
+              <span class="figure-tile__value" id="out-dist">2,00 cm</span>
+            </div>
+          </div>
+
+          <svg class="diagram-svg" id="svg-triangle" viewBox="0 0 540 310" role="img" aria-label="Dynamiczny schemat świętego trójkąta rzutów cechowanych">
+            <!-- Populated by JS -->
+          </svg>
+          <p class="diagram-caption" id="triangle-caption">
+            Na górze przekrój pionowy w przestrzeni, na dole widok z góry na kartkę π (odstęp między warstwicami wynosi dokładnie μ).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUŁ 3 -->
+    <section class="module-section" id="modul-3" aria-labelledby="h-m3">
+      <div class="module-header">
+        <h2 id="h-m3"><span class="step-badge">3</span> Cztery algorytmy krok po kroku pod ćwiczenie 5 (A, B, C)</h2>
+        <p>
+          Każde zadanie z Ćwiczenia 5 składa się z tych samych czterech ruchów kreślarskich. Przeklikaj kolejne kroki poniżej i zobacz, co dokładnie rysujesz ekierkami i cyrklem na kartce.
+        </p>
+      </div>
+
+      <!-- Algorytm 1 -->
+      <article class="algo-block" aria-labelledby="h-a1">
+        <h3 id="h-a1">Algorytm 3.1: Plan warstwicowy płaszczyzny (z trzech punktów A'(1), B'(3), C'(4))</h3>
+        <div class="split-40-60">
+          <div>
+            <ul class="algo-step-list" id="algo1-steps">
+              <li><button type="button" class="algo-step-btn is-active" onclick="setAlgoStep(1, 0)"><span class="algo-step-num">1.</span><span>Połącz parę punktów o największej różnicy cech — tutaj A'(1) i C'(4). Różnica wysokości wynosi 4 − 1 = 3 jednostki.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(1, 1)"><span class="algo-step-num">2.</span><span>Podziel odcinek A'C' na 3 równe części (konstrukcja Talesa lub podziałka). Dostajesz stopnie (2) oraz (3) na odcinku A'C'.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(1, 2)"><span class="algo-step-num">3.</span><span>Połącz punkty o tej samej cesze: dany punkt B'(3) ze stopniem (3) na A'C'. Ta prosta to pierwsza warstwica w<sub>3</sub>.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(1, 3)"><span class="algo-step-num">4.</span><span>Dwoma ekierkami poprowadź linie równoległe do w<sub>3</sub> przez punkty (1), (2) i (4). Masz komplet warstwic w<sub>1</sub>, w<sub>2</sub>, w<sub>3</sub>, w<sub>4</sub>.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(1, 4)"><span class="algo-step-num">5.</span><span>Poprowadź prostą prostopadłą do warstwic — to linia największego spadu l'<sub>α</sub>. Dodaj równoległą kreskę skali, strzałkę od 4 do 1 i podpisz płaszczyznę α.</span></button></li>
+            </ul>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="button button--secondary" onclick="stepAlgo(1, -1)">Poprzedni krok</button>
+              <button type="button" class="button" onclick="stepAlgo(1, 1)">Następny krok</button>
+            </div>
+          </div>
+          <div class="diagram-frame">
+            <svg class="diagram-svg" id="svg-algo1" viewBox="0 0 520 300" role="img" aria-label="Konstrukcja planu warstwicowego płaszczyzny krok po kroku"></svg>
+            <p class="diagram-caption" id="cap-algo1"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Algorytm 2 -->
+      <article class="algo-block" aria-labelledby="h-a2">
+        <h3 id="h-a2">Algorytm 3.2: Równoległość (prosta ∥ prostej, płaszczyzna ∥ płaszczyźnie, prosta ∥ płaszczyźnie)</h3>
+        <div class="btn-row" role="group" aria-label="Wariant równoległości">
+          <button type="button" class="button button--selected" id="par-btn-0" onclick="setParallelVariant(0)">A. Prosta ∥ prostej</button>
+          <button type="button" class="button button--secondary" id="par-btn-1" onclick="setParallelVariant(1)">B. Płaszczyzna ∥ płaszczyźnie</button>
+          <button type="button" class="button button--secondary" id="par-btn-2" onclick="setParallelVariant(2)">C. Prosta ∥ płaszczyźnie</button>
+        </div>
+        <div class="split-40-60">
+          <div>
+            <ul class="algo-step-list" id="algo2-steps"></ul>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="button button--secondary" onclick="stepAlgo(2, -1)">Poprzedni krok</button>
+              <button type="button" class="button" onclick="stepAlgo(2, 1)">Następny krok</button>
+            </div>
+            <div class="inset" style="margin-top: var(--space-md);">
+              <strong>Najczęstszy błąd na Ćwiczeniu 5:</strong>
+              <p class="caption">Skopiowanie rzutu i modułu μ, ale w drugą stronę! Zawsze sprawdź, czy strzałki spadu obu równoległych elementów wskazują dokładnie ten sam zwrot.</p>
+            </div>
+          </div>
+          <div class="diagram-frame">
+            <svg class="diagram-svg" id="svg-algo2" viewBox="0 0 520 300" role="img" aria-label="Konstrukcja równoległości w rzutach cechowanych"></svg>
+            <p class="diagram-caption" id="cap-algo2"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Algorytm 3A i 3B -->
+      <article class="algo-block" aria-labelledby="h-a3">
+        <h3 id="h-a3">Algorytm 3.3: Krawędź przecięcia dwóch płaszczyzn i punkt przebicia prostej</h3>
+        <div class="split-50-50">
+          <!-- 3A -->
+          <div class="diagram-frame--low">
+            <h4>3A. Krawędź przecięcia α ∩ β = k'</h4>
+            <ul class="algo-step-list" id="algo3a-steps">
+              <li><button type="button" class="algo-step-btn is-active" onclick="setAlgoStep(3, 0)"><span class="algo-step-num">1.</span><span>Znajdź przecięcie warstwic o tej samej cesze (jednoimiennych) na niższym poziomie: w<sub>2</sub><sup>α</sup> ∩ w<sub>2</sub><sup>β</sup> = punkt (2).</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(3, 1)"><span class="algo-step-num">2.</span><span>Znajdź przecięcie warstwic jednoimiennych na wyższym poziomie: w<sub>4</sub><sup>α</sup> ∩ w<sub>4</sub><sup>β</sup> = punkt (4).</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(3, 2)"><span class="algo-step-num">3.</span><span>Połącz punkty (2) i (4) — dostajesz krawędź k'. Dodaj strzałkę spadu od (4) do (2) i podpisz k'.</span></button></li>
+            </ul>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="stepAlgo(3, -1)">Poprzedni</button>
+              <button type="button" class="button" onclick="stepAlgo(3, 1)">Następny</button>
+            </div>
+            <div class="diagram-frame">
+              <svg class="diagram-svg" id="svg-algo3a" viewBox="0 0 460 260" role="img" aria-label="Wyznaczanie krawędzi przecięcia dwóch płaszczyzn"></svg>
+              <p class="diagram-caption" id="cap-algo3a"></p>
+            </div>
+          </div>
+
+          <!-- 3B -->
+          <div class="diagram-frame--low">
+            <h4>3B. Punkt przebicia prostej p' z płaszczyzną α</h4>
+            <ul class="algo-step-list" id="algo3b-steps">
+              <li><button type="button" class="algo-step-btn is-active" onclick="setAlgoStep(4, 0)"><span class="algo-step-num">1.</span><span>Zaznacz na prostej p' dwa wygodne stopnie o całkowitych cechach — np. (2) i (4).</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(4, 1)"><span class="algo-step-num">2.</span><span>Wprowadź przez p' dowolną płaszczyznę pomocniczą β: przez (2) i (4) narysuj dwie dowolne równoległe linie w<sub>2</sub><sup>β</sup> i w<sub>4</sub><sup>β</sup> (nie równoległe do α).</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(4, 2)"><span class="algo-step-num">3.</span><span>Wyznacz krawędź k' między α i β, łącząc (w<sub>2</sub><sup>α</sup> ∩ w<sub>2</sub><sup>β</sup>) z (w<sub>4</sub><sup>α</sup> ∩ w<sub>4</sub><sup>β</sup>).</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(4, 3)"><span class="algo-step-num">4.</span><span>Przecięcie krawędzi k' z prostą p' to szukany punkt przebicia P'. Jego cechę odczytasz w skali α (lub z proporcji na p').</span></button></li>
+            </ul>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="stepAlgo(4, -1)">Poprzedni</button>
+              <button type="button" class="button" onclick="stepAlgo(4, 1)">Następny</button>
+            </div>
+            <div class="diagram-frame">
+              <svg class="diagram-svg" id="svg-algo3b" viewBox="0 0 460 260" role="img" aria-label="Wyznaczanie punktu przebicia prostej z płaszczyzną"></svg>
+              <p class="diagram-caption" id="cap-algo3b"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Algorytm 4 -->
+      <article class="algo-block" aria-labelledby="h-a4">
+        <h3 id="h-a4">Algorytm 3.4: Płaszczyzna przez prostą o zadanym nachyleniu (stożek spadu)</h3>
+        <div class="split-40-60">
+          <div>
+            <ul class="algo-step-list" id="algo4-steps">
+              <li><button type="button" class="algo-step-btn is-active" onclick="setAlgoStep(5, 0)"><span class="algo-step-num">1.</span><span>Oblicz (lub wykreśl ze świętego trójkąta) zadany moduł płaszczyzny μ<sub>α</sub>. Sprawdź warunek: czy μ<sub>α</sub> ≤ μ<sub>p</sub>? (Gdy μ<sub>α</sub> &gt; μ<sub>p</sub>, płaszczyzna nie istnieje).</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(5, 1)"><span class="algo-step-num">2.</span><span>W punkcie o wyższej cesze na prostej — np. (3) — wbij cyrkiel i zatocz okrąg o promieniu R = μ<sub>α</sub>.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(5, 2)"><span class="algo-step-num">3.</span><span>Z punktu o cesze o 1 niższej — czyli (2) — poprowadź styczną do okręgu. To jest warstwica w<sub>2</sub>! (Druga styczna z drugiej strony daje drugie rozwiązanie).</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(5, 3)"><span class="algo-step-num">4.</span><span>Przez punkt (3) poprowadź warstwicę w<sub>3</sub> równolegle do w<sub>2</sub>, a kolejne (w<sub>1</sub>, w<sub>4</sub>) odkładaj co μ<sub>α</sub>.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(5, 4)"><span class="algo-step-num">5.</span><span>Z punktu (3) przez punkt styczności na w<sub>2</sub> poprowadź linię największego spadu l'<sub>α</sub> (prostopadłą do warstwic), dodaj skalę i strzałkę od 3 do 2.</span></button></li>
+            </ul>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="button button--secondary" onclick="stepAlgo(5, -1)">Poprzedni krok</button>
+              <button type="button" class="button" onclick="stepAlgo(5, 1)">Następny krok</button>
+            </div>
+          </div>
+          <div class="diagram-frame">
+            <svg class="diagram-svg" id="svg-algo4" viewBox="0 0 520 300" role="img" aria-label="Konstrukcja płaszczyzny przechodzącej przez prostą o zadanym nachyleniu"></svg>
+            <p class="diagram-caption" id="cap-algo4"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- MODUŁ 4 -->
+    <section class="module-section" id="modul-4" aria-labelledby="h-m4">
+      <div class="module-header">
+        <h2 id="h-m4"><span class="step-badge">4</span> Interaktywny test widoczności: obserwator z góry i punkt przebicia</h2>
+        <p>
+          W rzutach cechowanych patrzysz pionowo <strong>z góry</strong>. Element o <strong>większej cesze</strong> leży bliżej Ciebie, więc zasłania to, co pod nim. Prosta przebijająca trójkąt w punkcie P' zmienia widoczność dokładnie w punkcie P'.
+        </p>
+      </div>
+
+      <div class="split-60-40">
+        <div class="diagram-frame">
+          <svg class="diagram-svg" id="svg-visibility" viewBox="0 0 540 330" role="img" aria-label="Interaktywny diagram testu widoczności prostej i trójkąta"></svg>
+          <p class="diagram-caption">
+            Trójkąt A'(1)B'(5)C'(2) ma wyznaczone warstwice 2–4. Prosta p' przechodzi przez punkty (5) i (1) oraz przebija płaszczyznę trójkąta w punkcie P'(2,9). Porównaj cechy na brzegach S<sub>1</sub> (bok A'B') i S<sub>2</sub> (bok B'C').
+          </p>
+        </div>
+
+        <div class="diagram-frame--low">
+          <h3>Ustaw widoczność odcinków prostej p'</h3>
+          <p class="caption">
+            Odcinki poza obrysem trójkąta są zawsze widoczne. Zdecyduj, jak narysujesz dwa odcinki nad/pod trójkątem oraz który element jest wyżej w punktach pozornych S<sub>1</sub> i S<sub>2</sub>.
+          </p>
+
+          <div class="vis-segment-grid">
+            <div class="vis-card">
+              <span class="control-label">1. Pozorne przecięcie S<sub>1</sub> (prosta p' i bok A'B')</span>
+              <span class="control-hint">Na rysunku: p' ma cechę 4,0; bok A'B' w S<sub>1</sub> ma cechę 2,8.</span>
+              <div class="btn-row">
+                <button type="button" class="button button--secondary" id="vis-s1-p" onclick="setVisAnswer('s1', 'p')">Prosta p' wyżej</button>
+                <button type="button" class="button button--secondary" id="vis-s1-ab" onclick="setVisAnswer('s1', 'ab')">Bok A'B' wyżej</button>
+              </div>
+            </div>
+
+            <div class="vis-card">
+              <span class="control-label">2. Odcinek od S<sub>1</sub> do punktu przebicia P'</span>
+              <span class="control-hint">Między wejściem nad/pod trójkąt a punktem P'(2,9).</span>
+              <div class="btn-row">
+                <button type="button" class="button button--secondary" id="vis-seg1-solid" onclick="setVisAnswer('seg1', 'solid')">Linia ciągła (nad)</button>
+                <button type="button" class="button button--secondary" id="vis-seg1-dash" onclick="setVisAnswer('seg1', 'dash')">Linia kreskowa (pod)</button>
+              </div>
+            </div>
+
+            <div class="vis-card">
+              <span class="control-label">3. Odcinek od punktu przebicia P' do S<sub>2</sub></span>
+              <span class="control-hint">Za punktem przebicia P'(2,9) prosta przechodzi na drugą stronę!</span>
+              <div class="btn-row">
+                <button type="button" class="button button--secondary" id="vis-seg2-solid" onclick="setVisAnswer('seg2', 'solid')">Linia ciągła (nad)</button>
+                <button type="button" class="button button--secondary" id="vis-seg2-dash" onclick="setVisAnswer('seg2', 'dash')">Linia kreskowa (pod)</button>
+              </div>
+            </div>
+
+            <div class="vis-card">
+              <span class="control-label">4. Pozorne przecięcie S<sub>2</sub> (prosta p' i bok B'C')</span>
+              <span class="control-hint">Na rysunku: p' ma cechę 1,8; bok B'C' w S<sub>2</sub> ma cechę 3,1.</span>
+              <div class="btn-row">
+                <button type="button" class="button button--secondary" id="vis-s2-p" onclick="setVisAnswer('s2', 'p')">Prosta p' wyżej</button>
+                <button type="button" class="button button--secondary" id="vis-s2-bc" onclick="setVisAnswer('s2', 'bc')">Bok B'C' wyżej</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="button" onclick="checkVisibilityLab()">Sprawdź widoczność</button>
+            <button type="button" class="button button--secondary" onclick="resetVisibilityLab()">Wyczyść</button>
+          </div>
+          <div id="vis-feedback" class="quiz-feedback hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUŁ 5 -->
+    <section class="module-section" id="modul-5" aria-labelledby="h-m5">
+      <div class="module-header">
+        <h2 id="h-m5"><span class="step-badge">5</span> Kład płaszczyzny wokół warstwicy oraz checklista przed oddaniem arkusza</h2>
+        <p>
+          W rzutach cechowanych nie możesz zmierzyć prawdziwego kąta ani boku kwadratu wprost na skróconym rzucie. Żeby wykreślić figurę w naturalnej wielkości (i wrócić z niej na rzut), wykonujesz <strong>kład płaszczyzny wokół jednej z jej warstwic</strong> (zwykle w<sub>0</sub>).
+        </p>
+      </div>
+
+      <article class="algo-block" aria-labelledby="h-klad">
+        <h3 id="h-klad">Konstrukcja kładu kwadratu/trójkąta na płaszczyźnie α (obrót wokół warstwicy w<sub>0</sub>)</h3>
+        <div class="split-40-60">
+          <div>
+            <ul class="algo-step-list" id="klad-steps">
+              <li><button type="button" class="algo-step-btn is-active" onclick="setAlgoStep(6, 0)"><span class="algo-step-num">1.</span><span>Wybierz oś kładu — warstwicę w<sub>0</sub> (cecha 0). Punkt A'(0) leży na osi, więc w kładzie zostaje w miejscu: A<sup>0</sup> = A'.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(6, 1)"><span class="algo-step-num">2.</span><span>Z punktu B'(2) poprowadź prostą prostopadłą do osi w<sub>0</sub> (przecina oś w punkcie O). Na niej znajdzie się położony punkt B<sup>0</sup>.</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(6, 2)"><span class="algo-step-num">3.</span><span>Wyznacz promień obrotu R: z punktu B'(2) równolegle do osi w<sub>0</sub> odłóż wysokość h = 2 · j. Przeciwprostokątna |O–H| to rzeczywista odległość R w przestrzeni!</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(6, 3)"><span class="algo-step-num">4.</span><span>Wbij cyrkiel w punkt O na osi w<sub>0</sub> i przenieś promień R na przedłużenie prostopadłej — dostajesz B<sup>0</sup>. Odcinek A<sup>0</sup>B<sup>0</sup> ma już długość naturalną!</span></button></li>
+              <li><button type="button" class="algo-step-btn" onclick="setAlgoStep(6, 4)"><span class="algo-step-num">5.</span><span>W kładzie zbuduj kwadrat A<sup>0</sup>B<sup>0</sup>C<sup>0</sup>D<sup>0</sup> (kąty proste i równe boki). Aby wrócić do rzutu C', D': użyj punktów stałych na osi kładu w<sub>0</sub> (przedłuż bok B<sup>0</sup>C<sup>0</sup> do w<sub>0</sub> → punkt stały 1 połącz z B', przetnij z prostopadłą z C<sup>0</sup> do w<sub>0</sub>).</span></button></li>
+            </ul>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="button button--secondary" onclick="stepAlgo(6, -1)">Poprzedni krok</button>
+              <button type="button" class="button" onclick="stepAlgo(6, 1)">Następny krok</button>
+            </div>
+            <div class="inset" style="margin-top: var(--space-md);">
+              <strong>Dlaczego oś w<sub>0</sub> nie rusza się przy obrocie?</strong>
+              <p class="caption">Bo to zawias między płaszczyzną α a rzutnią π. Każdy bok przedłużony w kładzie do przecięcia z osią w<sub>0</sub> daje ten sam punkt stały, przez który musi przechodzić jego rzut na kartce.</p>
+            </div>
+          </div>
+
+          <div class="diagram-frame">
+            <svg class="diagram-svg" id="svg-klad" viewBox="0 0 520 330" role="img" aria-label="Konstrukcja kładu płaszczyzny wokół warstwicy w0 i odbudowa kwadratu"></svg>
+            <p class="diagram-caption" id="cap-klad"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Checklista przed oddaniem arkusza -->
+      <div class="diagram-frame--low">
+        <div class="module-header">
+          <h3>Checklista kontrolna przed oddaniem arkusza (GW_CW05A, B, C)</h3>
+          <p class="caption">Zaznacz każdy punkt po sprawdzeniu swojego arkusza ołówkiem — postęp zapisuje się automatycznie.</p>
+        </div>
+
+        <ul class="checklist" id="checklist-container"></ul>
+
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" id="btn-reset-check" onclick="resetChecklist(this)">Odznacz wszystkie</button>
+          <button type="button" class="button button--secondary" id="btn-reset-all" onclick="resetAllProgress(this)">Wyzeruj cały raport</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <p>
+        <strong>Źródła merytoryczne:</strong> Materiały z wykładów 5, 7 i 8 oraz ćwiczeń 5 z Geometrii Wykreślnej (Katedra Wytrzymałości Materiałów, opracowanie dydaktyczne: M. Miśkiewicz, J. Chróścielewski, B. Kotarska-Lewandowska), w tym słownik pojęć do GW_WY07_S_TRAN oraz wymagania arkuszy Ćwiczenia 5.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const APP_STATE = {
+      quizAnswers: {},
+      slopeMode: 'deg',
+      jVal: 1.0,
+      degVal: 30,
+      ratioA: 1,
+      ratioB: 2,
+      pctVal: 50,
+      algoSteps: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+      parallelVariant: 0,
+      visAnswers: { s1: null, seg1: null, seg2: null, s2: null },
+      visChecked: false,
+      checklist: {}
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: 'q1',
+        q: `1. Na kartce narysowano punkt K'(4) i nie podano jednostki j. Czy punkt K jest jednoznacznie określony?`,
+        options: [
+          `Tak, bo rzut K' i liczba 4 wystarczą do znalezienia punktu w przestrzeni.`,
+          `Nie — bez jednostki j nie wiadomo, jaka jest rzeczywista wysokość 4·j nad rzutnią.`,
+          `Tak, jeśli domyślnie przyjmiemy oś x12 nad punktem.`
+        ],
+        correct: 1,
+        why: `Punkt jest określony jednoznacznie dopiero przez trzy dane: rzut, cechę oraz jednostkę j. Bez j wysokość (4·j) jest nieznana.`
+      },
+      {
+        id: 'q2',
+        q: `2. Prosta p' przechodzi przez stopnie (2) i (5). W którą stronę wskazuje strzałka spadu na rzucie p'?`,
+        options: [
+          `Od stopnia (2) w stronę stopnia (5) — w górę.`,
+          `Od stopnia (5) w stronę stopnia (2) — zawsze ku niższej cesze.`,
+          `Prostopadle do rzutu p'.`
+        ],
+        correct: 1,
+        why: `Strzałka spadu oznacza kierunek opadania (spadku), dlatego zawsze wskazuje od cechy większej do mniejszej.`
+      },
+      {
+        id: 'q3',
+        q: `3. Jak prawidłowo opisać rzut prostej pionowej (prostopadłej do rzutni π)?`,
+        options: [
+          `Kropka z opisem małą literą a' (bez cechy w nawiasie).`,
+          `Kropka z opisem A'(0).`,
+          `Krótki odcinek z dwiema strzałkami spadu.`
+        ],
+        correct: 0,
+        why: `Rzutem prostej pionowej jest punkt, więc żeby nie pomylić jej z punktem A'(z), opisujemy ją małą literą z primem (np. a') bez nawiasu z cechą.`
+      },
+      {
+        id: 'q4',
+        q: `4. Jaki jest kąt między warstwica w₁ płaszczyzny α a jej linią największego spadu l'α na rzutni π?`,
+        options: [
+          `Dowolny, zależny od kąta nachylenia płaszczyzny.`,
+          `Zawsze 45°.`,
+          `Zawsze 90° (linia największego spadu jest prostopadła do warstwic).`
+        ],
+        correct: 2,
+        why: `Linia największego spadu l'α wyznacza najkrótszą drogę w dół między warstwicami, więc na rzutni π tworzy z nimi zawsze kąt prosty.`
+      },
+      {
+        id: 'q5',
+        q: `5. Co wyróżnia prostą poziomą (równoległą do rzutni π), zapisaną jako h'(3)?`,
+        options: [
+          `Ma stałą cechę (3), nie ma modułu ani strzałki spadu, a jej odcinki widać w naturalnej wielkości.`,
+          `Jej rzut redukuje się do jednego punktu.`,
+          `Ma moduł μ równy dokładnie 1 cm.`
+        ],
+        correct: 0,
+        why: `Prosta równoległa do rzutni leży w całości na jednej wysokości — nie opada, więc nie ma stopni, modułu ani spadu.`
+      },
+      {
+        id: 'q6',
+        q: `6. Dwie proste mają równoległe rzuty i równe moduły μ, ale ich strzałki spadu pokazują przeciwne strony. Czy są równoległe w przestrzeni?`,
+        options: [
+          `Tak, bo równe moduły gwarantują ten sam kąt nachylenia.`,
+          `Nie — oprócz równoległych rzutów i równych modułów muszą mieć zgodny zwrot strzałek spadu.`,
+          `Tak, jeśli leżą powyżej rzutni π.`
+        ],
+        correct: 1,
+        why: `Przeciwny zwrot strzałki spadu przy tych samych modułach oznacza dwie proste o przeciwnym nachyleniu (tworzą w przestrzeni literę X, a nie linie równoległe).`
+      }
+    ];
+
+    const CHECKLIST_DATA = [
+      { id: 'c1', title: `Narysowana i podpisana jednostka j`, desc: `Widoczny odcinek wzorcowy (np. j = 1 cm) w narożniku arkusza.` },
+      { id: 'c2', title: `Poprawne opisy punktów i prostych`, desc: `Punkty wielkimi literami z primem i cechą w nawiasie A'(3); prosta pionowa małą literą a'.` },
+      { id: 'c3', title: `Na każdej skośnej prostej minimum 2 cechy i strzałka spadu`, desc: `Strzałka skierowana od cechy wyższej do niższej.` },
+      { id: 'c4', title: `Plan warstwicowy z l'α ⊥ w`, desc: `Warstwice równoległe, podpisane (1, 2, 3…), linia spadu z podwójną kreską i strzałką.` },
+      { id: 'c5', title: `Zgodny zwrot przy konstrukcjach równoległych`, desc: `Równoległe proste i płaszczyzny mają równe moduły μ oraz zgodne strzałki spadu.` },
+      { id: 'c6', title: `Zmiana widoczności dokładnie w punkcie przebicia P'`, desc: `Przed P' i za P' zbadane cechy: wyżej = ciągła gruba, pod płaszczyzną = kreskowa.` },
+      { id: 'c7', title: `Kład z wyraźną osią obrotu (np. w₀) i oznaczeniem A⁰, B⁰`, desc: `Odcinki pomocnicze prostopadłe do osi kładu; zachowana wysokość (h − h₀)·j.` },
+      { id: 'c8', title: `Zróżnicowane grubości linii`, desc: `Konstrukcja cienka i wyraźna; krawędzie wynikowe widoczne grube, zasłonięte kreskowe.` }
+    ];
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(APP_STATE);
+        } catch (err) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') APP_STATE.quizAnswers = saved.quizAnswers;
+      if (saved.slopeMode) APP_STATE.slopeMode = saved.slopeMode;
+      if (typeof saved.jVal === 'number') APP_STATE.jVal = saved.jVal;
+      if (typeof saved.degVal === 'number') APP_STATE.degVal = saved.degVal;
+      if (typeof saved.ratioA === 'number') APP_STATE.ratioA = saved.ratioA;
+      if (typeof saved.ratioB === 'number') APP_STATE.ratioB = saved.ratioB;
+      if (typeof saved.pctVal === 'number') APP_STATE.pctVal = saved.pctVal;
+      if (saved.algoSteps && typeof saved.algoSteps === 'object') {
+        Object.keys(APP_STATE.algoSteps).forEach(function (k) {
+          if (typeof saved.algoSteps[k] === 'number') APP_STATE.algoSteps[k] = saved.algoSteps[k];
+        });
+      }
+      if (typeof saved.parallelVariant === 'number') APP_STATE.parallelVariant = saved.parallelVariant;
+      if (saved.visAnswers && typeof saved.visAnswers === 'object') APP_STATE.visAnswers = saved.visAnswers;
+      if (typeof saved.visChecked === 'boolean') APP_STATE.visChecked = saved.visChecked;
+      if (saved.checklist && typeof saved.checklist === 'object') APP_STATE.checklist = saved.checklist;
+    }
+
+    function updateReadinessCounters() {
+      let quizCorrect = 0;
+      QUIZ_DATA.forEach(function (item) {
+        if (APP_STATE.quizAnswers[item.id] === item.correct) quizCorrect += 1;
+      });
+      const elQuiz = document.getElementById('stat-quiz');
+      if (elQuiz) elQuiz.textContent = `${quizCorrect} / ${QUIZ_DATA.length}`;
+
+      let visScore = 0;
+      const expectedVis = { s1: 'p', seg1: 'solid', seg2: 'dash', s2: 'bc' };
+      Object.keys(expectedVis).forEach(function (k) {
+        if (APP_STATE.visAnswers[k] === expectedVis[k]) visScore += 1;
+      });
+      const elVis = document.getElementById('stat-vis');
+      if (elVis) elVis.textContent = APP_STATE.visChecked ? `${visScore} / 4` : `0 / 4`;
+
+      let checkDone = 0;
+      CHECKLIST_DATA.forEach(function (item) {
+        if (APP_STATE.checklist[item.id]) checkDone += 1;
+      });
+      const elCheck = document.getElementById('stat-check');
+      if (elCheck) elCheck.textContent = `${checkDone} / ${CHECKLIST_DATA.length}`;
+    }
+
+    // =========================================================================
+    // MODULE 1: QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      QUIZ_DATA.forEach(function (item) {
+        const chosen = APP_STATE.quizAnswers[item.id];
+        const hasChoice = typeof chosen === 'number';
+        const isRight = hasChoice && chosen === item.correct;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-item';
+
+        const qEl = document.createElement('div');
+        qEl.className = 'quiz-question';
+        qEl.textContent = item.q;
+        wrap.appendChild(qEl);
+
+        const optsEl = document.createElement('div');
+        optsEl.className = 'quiz-options';
+
+        item.options.forEach(function (optText, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.setAttribute('aria-pressed', chosen === idx ? 'true' : 'false');
+          btn.textContent = optText;
+          btn.onclick = function () {
+            selectQuizOption(item.id, idx);
+          };
+          optsEl.appendChild(btn);
+        });
+        wrap.appendChild(optsEl);
+
+        if (hasChoice) {
+          const fb = document.createElement('div');
+          fb.className = `quiz-feedback ${isRight ? 'quiz-feedback--ok' : 'quiz-feedback--bad'}`;
+          fb.innerHTML = `<strong>${isRight ? 'Poprawnie.' : 'Niepoprawnie.'}</strong> ${item.why}`;
+          wrap.appendChild(fb);
+        }
+
+        container.appendChild(wrap);
+      });
+      updateReadinessCounters();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      APP_STATE.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Kliknij ponownie, aby wyzerować`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Wyzeruj sprawdzian`;
+      }
+      APP_STATE.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // MODULE 2: HOLY TRIANGLE & MU CALCULATOR
+    // =========================================================================
+    function formatPl(num, digits) {
+      return num.toFixed(digits).replace('.', ',');
+    }
+
+    function syncJFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      APP_STATE.jVal = num;
+      const inputEl = document.getElementById('num-j');
+      if (inputEl) inputEl.value = num;
+      updateSlopeCalc();
+      saveAppState();
+    }
+
+    function syncJFromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) return;
+      APP_STATE.jVal = Math.min(5, Math.max(0.25, num));
+      const sliderEl = document.getElementById('slider-j');
+      if (sliderEl) sliderEl.value = Math.min(3, Math.max(0.5, APP_STATE.jVal));
+      updateSlopeCalc();
+      saveAppState();
+    }
+
+    function syncDegFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      APP_STATE.degVal = num;
+      const inputEl = document.getElementById('num-deg');
+      if (inputEl) inputEl.value = num;
+      updateSlopeCalc();
+      saveAppState();
+    }
+
+    function syncDegFromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num < 1 || num > 89) return;
+      APP_STATE.degVal = num;
+      const sliderEl = document.getElementById('slider-deg');
+      if (sliderEl) sliderEl.value = Math.min(80, Math.max(5, num));
+      updateSlopeCalc();
+      saveAppState();
+    }
+
+    function syncPctFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      APP_STATE.pctVal = num;
+      const inputEl = document.getElementById('num-pct');
+      if (inputEl) inputEl.value = num;
+      updateSlopeCalc();
+      saveAppState();
+    }
+
+    function syncPctFromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num < 1) return;
+      APP_STATE.pctVal = num;
+      const sliderEl = document.getElementById('slider-pct');
+      if (sliderEl) sliderEl.value = Math.min(250, Math.max(10, num));
+      updateSlopeCalc();
+      saveAppState();
+    }
+
+    function setSlopeMode(mode) {
+      APP_STATE.slopeMode = mode;
+      const modes = ['deg', 'ratio', 'pct'];
+      modes.forEach(function (m) {
+        const btn = document.getElementById(`mode-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (btn) {
+          btn.className = m === mode ? 'button button--selected' : 'button button--secondary';
+        }
+        if (panel) {
+          if (m === mode) panel.classList.remove('hidden');
+          else panel.classList.add('hidden');
+        }
+      });
+      updateSlopeCalc();
+      saveAppState();
+    }
+
+    function applySlopePreset(j, mode, v1, v2) {
+      APP_STATE.jVal = j;
+      const sJ = document.getElementById('slider-j');
+      const nJ = document.getElementById('num-j');
+      if (sJ) sJ.value = j;
+      if (nJ) nJ.value = j;
+
+      if (mode === 'deg') {
+        APP_STATE.degVal = v1;
+        const sD = document.getElementById('slider-deg');
+        const nD = document.getElementById('num-deg');
+        if (sD) sD.value = v1;
+        if (nD) nD.value = v1;
+      } else if (mode === 'ratio') {
+        APP_STATE.ratioA = v1;
+        APP_STATE.ratioB = v2;
+        const nA = document.getElementById('num-ratio-a');
+        const nB = document.getElementById('num-ratio-b');
+        if (nA) nA.value = v1;
+        if (nB) nB.value = v2;
+      } else if (mode === 'pct') {
+        APP_STATE.pctVal = v1;
+        const sP = document.getElementById('slider-pct');
+        const nP = document.getElementById('num-pct');
+        if (sP) sP.value = v1;
+        if (nP) nP.value = v1;
+      }
+      setSlopeMode(mode);
+    }
+
+    function updateSlopeCalc() {
+      const j = APP_STATE.jVal > 0 ? APP_STATE.jVal : 1.0;
+      let iVal = 0.577;
+      let alphaDeg = 30;
+
+      if (APP_STATE.slopeMode === 'deg') {
+        alphaDeg = Math.min(89, Math.max(1, APP_STATE.degVal));
+        iVal = Math.tan((alphaDeg * Math.PI) / 180);
+      } else if (APP_STATE.slopeMode === 'ratio') {
+        const elA = document.getElementById('num-ratio-a');
+        const elB = document.getElementById('num-ratio-b');
+        const a = elA ? parseFloat(elA.value) : APP_STATE.ratioA;
+        const b = elB ? parseFloat(elB.value) : APP_STATE.ratioB;
+        APP_STATE.ratioA = !isNaN(a) && a > 0 ? a : 1;
+        APP_STATE.ratioB = !isNaN(b) && b > 0 ? b : 2;
+        iVal = APP_STATE.ratioA / APP_STATE.ratioB;
+        alphaDeg = (Math.atan(iVal) * 180) / Math.PI;
+      } else {
+        const pct = APP_STATE.pctVal > 0 ? APP_STATE.pctVal : 50;
+        iVal = pct / 100;
+        alphaDeg = (Math.atan(iVal) * 180) / Math.PI;
+      }
+
+      const mu = j / iVal;
+      const dist = Math.sqrt(j * j + mu * mu);
+      const pctOut = iVal * 100;
+
+      const outMu = document.getElementById('out-mu');
+      const outAng = document.getElementById('out-angle');
+      const outDist = document.getElementById('out-dist');
+      if (outMu) outMu.textContent = `${formatPl(mu, 2)} cm`;
+      if (outAng) outAng.textContent = `${formatPl(alphaDeg, 1)}° (${formatPl(pctOut, 0)}%)`;
+      if (outDist) outDist.textContent = `${formatPl(dist, 2)} cm`;
+
+      renderTriangleSVG(j, mu, dist, alphaDeg);
+    }
+
+    function renderTriangleSVG(j, mu, dist, alphaDeg) {
+      const svg = document.getElementById('svg-triangle');
+      if (!svg) return;
+
+      // Scale into visual box while preserving exact proportions where possible
+      const maxW = 300;
+      const maxH = 115;
+      const scale = Math.min(maxW / Math.max(mu, 0.25), maxH / Math.max(j, 0.25));
+      const visMu = Math.max(24, Math.min(310, mu * scale));
+      const visJ = Math.max(20, Math.min(115, j * scale));
+
+      const x0 = 110;
+      const yBase = 158;
+      const x1 = x0 + visMu;
+      const yTop = yBase - visJ;
+
+      // Angle arc path
+      const arcR = Math.min(34, visMu * 0.45);
+      const rad = (alphaDeg * Math.PI) / 180;
+      const ax = x0 + arcR;
+      const ay = yBase;
+      const bx = x0 + arcR * Math.cos(rad);
+      const by = yBase - arcR * Math.sin(rad);
+
+      // Contour spacing on bottom projection strip
+      const stepPx = Math.max(18, Math.min(85, visMu * 0.55));
+      let contoursHtml = '';
+      for (let k = 0; k < 4; k++) {
+        const cx = 110 + k * stepPx;
+        if (cx <= 480) {
+          contoursHtml += `
+            <line x1="${cx}" y1="220" x2="${cx}" y2="282" stroke="var(--primary)" stroke-width="2" />
+            <text x="${cx + 4}" y="294" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">w${k}</text>
+          `;
+        }
+      }
+      const secondLineX = 110 + stepPx;
+
+      svg.innerHTML = `
+        <rect x="8" y="8" width="524" height="175" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="20" y="28" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--primary)">PRZEKRÓJ PIONOWY (święty trójkąt)</text>
+
+        <!-- Ground plane -->
+        <line x1="55" y1="${yBase}" x2="485" y2="${yBase}" stroke="var(--on-surface)" stroke-width="1.5" />
+        <text x="492" y="${yBase + 4}" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">π</text>
+
+        <!-- Right triangle -->
+        <polygon points="${x0},${yBase} ${x1},${yBase} ${x1},${yTop}" fill="var(--primary-container)" fill-opacity="0.55" stroke="none" />
+        <line x1="${x0}" y1="${yBase}" x2="${x1}" y2="${yBase}" stroke="var(--data-2)" stroke-width="3.5" />
+        <line x1="${x1}" y1="${yBase}" x2="${x1}" y2="${yTop}" stroke="var(--tertiary)" stroke-width="3.5" />
+        <line x1="${x0}" y1="${yBase}" x2="${x1}" y2="${yTop}" stroke="var(--on-surface)" stroke-width="2.5" />
+
+        <!-- Right angle marker -->
+        <polyline points="${x1 - 10},${yBase} ${x1 - 10},${yBase - 10} ${x1},${yBase - 10}" fill="none" stroke="var(--on-surface)" stroke-width="1.5" />
+
+        <!-- Angle arc -->
+        <path d="M ${ax} ${ay} A ${arcR} ${arcR} 0 0 0 ${bx} ${by}" fill="none" stroke="var(--primary)" stroke-width="2" />
+        <text x="${x0 + arcR + 6}" y="${yBase - 7}" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--primary)">α=${formatPl(alphaDeg, 1)}°</text>
+
+        <!-- Labels -->
+        <text x="${x0 + visMu / 2}" y="${yBase + 16}" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">μ = ${formatPl(mu, 2)} cm</text>
+        <text x="${x1 + 10}" y="${(yBase + yTop) / 2 + 4}" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--tertiary)">j = ${formatPl(j, 2)} cm</text>
+        <text x="${(x0 + x1) / 2 - 14}" y="${(yBase + yTop) / 2 - 10}" text-anchor="end" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">d = ${formatPl(dist, 2)} cm</text>
+
+        <!-- Bottom: Plan view on paper -->
+        <rect x="8" y="192" width="524" height="110" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+        <text x="20" y="212" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--primary)">NA KARTCE π (odstęp między warstwicami = μ)</text>
+        ${contoursHtml}
+        <line x1="110" y1="251" x2="${secondLineX}" y2="251" stroke="var(--data-2)" stroke-width="2.5" />
+        <polygon points="118,247 110,251 118,255" fill="var(--data-2)" />
+        <text x="${(110 + secondLineX) / 2}" y="242" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">μ</text>
+        <text x="360" y="256" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Strzałka spadu ← od w₃ do w₀</text>
+      `;
+    }
+
+    // =========================================================================
+    // MODULE 3 & 5: STEP-BY-STEP ALGORITHMS
+    // =========================================================================
+    const PARALLEL_VARIANTS = [
+      {
+        title: `Wariant A: Prosta m' równoległa do danej p' przez punkt K'(5)`,
+        steps: [
+          `Przez punkt K'(5) poprowadź prostą m' równoległą do rzutu p' (dwoma ekierkami).`,
+          `Cyrklem zbierz moduł μ_p między kolejnymi cechami prostej p' (np. między 2 i 3).`,
+          `Przenieś ten sam moduł μ_p na prostą m' od punktu K'(5), zachowując ten sam zwrot spadku (4, 3 po tej samej stronie co na p').`,
+          `Dorysuj strzałkę spadu zgodną ze strzałką na p' i podpisz prostą m'.`
+        ],
+        captions: [
+          `Krok 1: Rzut m' musi być równoległy do rzutu p'.`,
+          `Krok 2: Zbierasz cyrklem odległość μ_p z danej prostej p'.`,
+          `Krok 3: Odkładasz μ_p wzdłuż m' dokładnie w tym samym kierunku spadku!`,
+          `Krok 4: Zgodny kierunek rzutów, równy moduł μ_p i zgodny zwrot strzałki = proste równoległe.`
+        ]
+      },
+      {
+        title: `Wariant B: Płaszczyzna β równoległa do α przez punkt K'(4)`,
+        steps: [
+          `Przez punkt K'(4) narysuj pierwszą warstwicę w₄^β równoległą do warstwic płaszczyzny α.`,
+          `Zmierz cyrklem moduł μ_α (odległość między sąsiednimi warstwicami w płaszczyźnie α).`,
+          `Odmierz tę samą odległość μ_α prostopadle od w₄^β w stronę niższą (zgodną ze spadkiem α) — narysuj w₃^β oraz w₅^β po drugiej stronie.`,
+          `Poprowadź linię największego spadu l'_β prostopadłą do warstwic ze strzałką spadu w tę samą stronę co l'_α.`
+        ],
+        captions: [
+          `Krok 1: Warstwice płaszczyzn równoległych są do siebie równoległe.`,
+          `Krok 2: Cyrklem przenosisz dokładnie moduł μ_α.`,
+          `Krok 3: Warstwica w₃^β musi leżeć po tej samej stronie co spadek w α.`,
+          `Krok 4: Gotowy plan warstwicowy płaszczyzny β ∥ α.`
+        ]
+      },
+      {
+        title: `Wariant C: Wyznaczenie prostej p' równoległej do płaszczyzny α przez K'(4)`,
+        steps: [
+          `Przez punkt K'(4) narysuj dowolnie wybrany rzut prostej p' (jeśli ma być opadająca, nie równoległa do warstwic).`,
+          `Przez K'(4) utwórz pomocniczą płaszczyznę β ∥ α: narysuj w₄^β ∥ w₄^α oraz odłóż moduł μ_α w kierunku spadku, uzyskując w₃^β.`,
+          `Przecięcie rzutu p' z warstwicą w₃^β wyznacza stopień (3) na prostej p'!`,
+          `Zaznacz (3), wyznacz moduł μ_p, dodaj strzałkę spadu od (4) do (3) — prosta p' leży na β, więc jest równoległa do α.`
+        ],
+        captions: [
+          `Krok 1: Rzut p' możesz przyjąć w dowolnym kierunku (chyba że zadanie narzuca dodatkowy warunek).`,
+          `Krok 2: Wprowadzasz płaszczyznę pomocniczą β równoległą do α przechodzącą przez K'(4).`,
+          `Krok 3: Gdzie p' przecina warstwicę w₃^β, tam prosta p' osiąga cechę (3).`,
+          `Krok 4: Masz komplet cech na p' — prosta jest równoległa do płaszczyzny α.`
+        ]
+      }
+    ];
+
+    function setParallelVariant(idx) {
+      APP_STATE.parallelVariant = idx;
+      APP_STATE.algoSteps[2] = 0;
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById(`par-btn-${i}`);
+        if (b) b.className = i === idx ? 'button button--selected' : 'button button--secondary';
+      }
+      renderParallelStepsList();
+      renderAlgo2();
+      saveAppState();
+    }
+
+    function renderParallelStepsList() {
+      const list = document.getElementById('algo2-steps');
+      if (!list) return;
+      const v = PARALLEL_VARIANTS[APP_STATE.parallelVariant] || PARALLEL_VARIANTS[0];
+      const active = APP_STATE.algoSteps[2] || 0;
+      list.innerHTML = '';
+      v.steps.forEach(function (txt, i) {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `algo-step-btn ${i === active ? 'is-active' : ''}`;
+        btn.onclick = function () { setAlgoStep(2, i); };
+        btn.innerHTML = `<span class="algo-step-num">${i + 1}.</span><span>${txt}</span>`;
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+
+    function setAlgoStep(algoId, stepIdx) {
+      const maxMap = { 1: 4, 2: 3, 3: 2, 4: 3, 5: 4, 6: 4 };
+      const max = maxMap[algoId] || 4;
+      const clamped = Math.max(0, Math.min(max, stepIdx));
+      APP_STATE.algoSteps[algoId] = clamped;
+      updateAlgoButtons(algoId, clamped);
+      renderAlgoById(algoId);
+      saveAppState();
+    }
+
+    function stepAlgo(algoId, delta) {
+      const curr = APP_STATE.algoSteps[algoId] || 0;
+      setAlgoStep(algoId, curr + delta);
+    }
+
+    function updateAlgoButtons(algoId, activeIdx) {
+      const idMap = {
+        1: 'algo1-steps',
+        2: 'algo2-steps',
+        3: 'algo3a-steps',
+        4: 'algo3b-steps',
+        5: 'algo4-steps',
+        6: 'klad-steps'
+      };
+      const container = document.getElementById(idMap[algoId]);
+      if (!container) return;
+      const btns = container.querySelectorAll('.algo-step-btn');
+      btns.forEach(function (b, idx) {
+        if (idx === activeIdx) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+    }
+
+    function renderAlgoById(algoId) {
+      if (algoId === 1) renderAlgo1();
+      else if (algoId === 2) renderAlgo2();
+      else if (algoId === 3) renderAlgo3a();
+      else if (algoId === 4) renderAlgo3b();
+      else if (algoId === 5) renderAlgo4();
+      else if (algoId === 6) renderKlad();
+    }
+
+    function renderAlgo1() {
+      const svg = document.getElementById('svg-algo1');
+      const cap = document.getElementById('cap-algo1');
+      if (!svg) return;
+      const s = APP_STATE.algoSteps[1] || 0;
+
+      // Points: A'(1) at (90,230), C'(4) at (390,95), B'(3) at (185,70)
+      // Segment A'C' divided into 3: (2) at (190,185), (3) at (290,140)
+      // w3 passes through B'(185,70) and (290,140) -> vector (105, 70) -> slope dy/dx = 2/3
+      // Parallel lines:
+      // w1 through (90,230): dir (105,70)
+      // w2 through (190,185)
+      // w3 through (290,140) and B'(185,70)
+      // w4 through (390,95)
+      let html = `
+        <rect x="6" y="6" width="508" height="288" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="18" y="26" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--primary)">DANE: A'(1), B'(3), C'(4)</text>
+      `;
+
+      // Step 0: connect A'C'
+      html += `<line x1="90" y1="230" x2="390" y2="95" stroke="var(--on-surface)" stroke-width="2" />`;
+
+      // Step 1: divide A'C' in 3 (Tales helper + ticks 2, 3)
+      if (s >= 1) {
+        html += `
+          <line x1="90" y1="230" x2="270" y2="255" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="4 3" />
+          <line x1="150" y1="238" x2="190" y2="185" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="210" y1="247" x2="290" y2="140" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="270" y1="255" x2="390" y2="95" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="3 3" />
+          <circle cx="190" cy="185" r="4" fill="var(--data-2)" />
+          <text x="196" y="202" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--data-2)">(2)</text>
+          <circle cx="290" cy="140" r="4" fill="var(--data-2)" />
+          <text x="297" y="156" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--data-2)">(3)</text>
+        `;
+      }
+
+      // Step 2: w3 through B'(3) and (3)
+      if (s >= 2) {
+        html += `
+          <line x1="125" y1="30" x2="365" y2="190" stroke="var(--tertiary)" stroke-width="3" />
+          <text x="369" y="196" font-family="var(--font-label)" font-size="13" font-weight="800" fill="var(--tertiary)">w₃</text>
+        `;
+      }
+
+      // Step 3: w1, w2, w4 parallel to w3
+      if (s >= 3) {
+        html += `
+          <line x1="45" y1="200" x2="210" y2="310" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="48" y="194" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">w₁</text>
+          <line x1="85" y1="115" x2="285" y2="248" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="288" y="255" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">w₂</text>
+          <line x1="275" y1="18" x2="465" y2="145" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="468" y="152" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">w₄</text>
+        `;
+      }
+
+      // Step 4: l'alpha perpendicular to warstwice: normal vector (-70, 105) -> (-2, 3) scaled
+      // Center around (210, 155): from (278, 53) downhill to (142, 257)
+      if (s >= 4) {
+        html += `
+          <line x1="278" y1="53" x2="142" y2="257" stroke="var(--primary)" stroke-width="2.5" />
+          <line x1="284" y1="57" x2="148" y2="261" stroke="var(--primary)" stroke-width="1.5" />
+          <polygon points="142,257 154,250 144,243" fill="var(--primary)" />
+          <text x="115" y="274" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--primary)">l'α ⊥ w</text>
+        `;
+      }
+
+      // Draw given points last so they sit crisply on top
+      html += `
+        <circle cx="90" cy="230" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="72" y="250" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">A'(1)</text>
+        <circle cx="185" cy="70" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="193" y="66" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">B'(3)</text>
+        <circle cx="390" cy="95" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="398" y="92" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">C'(4)</text>
+      `;
+
+      svg.innerHTML = html;
+      const caps = [
+        `Krok 1: Wybierasz odcinek A'C' (największa różnica wysokości: 3 jednostki).`,
+        `Krok 2: Dzielisz A'C' na 3 równe części — otrzymujesz punkty (2) i (3).`,
+        `Krok 3: Punkty o cesze 3 łączą się w warstwicę w₃.`,
+        `Krok 4: Warstwice w₁, w₂, w₄ są równoległe do w₃ i w jednakowych odstępach μ_α.`,
+        `Krok 5: Linia największego spadu l'α jest prostopadła do warstwic, ze strzałką od 4 do 1.`
+      ];
+      if (cap) cap.textContent = caps[s] || caps[0];
+    }
+
+    function renderAlgo2() {
+      const svg = document.getElementById('svg-algo2');
+      const cap = document.getElementById('cap-algo2');
+      if (!svg) return;
+      const vIdx = APP_STATE.parallelVariant || 0;
+      const s = APP_STATE.algoSteps[2] || 0;
+      const vObj = PARALLEL_VARIANTS[vIdx] || PARALLEL_VARIANTS[0];
+
+      let html = `
+        <rect x="6" y="6" width="508" height="288" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="18" y="26" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--primary)">${vObj.title.toUpperCase()}</text>
+      `;
+
+      if (vIdx === 0) {
+        // Variant A: line m' || p'
+        html += `
+          <line x1="65" y1="105" x2="355" y2="65" stroke="var(--on-surface)" stroke-width="2.5" />
+          <polygon points="105,99 119,93 121,102" fill="var(--on-surface)" />
+          <circle cx="150" cy="93" r="4" fill="var(--on-surface)" />
+          <text x="145" y="114" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">2</text>
+          <circle cx="220" cy="84" r="4" fill="var(--on-surface)" />
+          <text x="215" y="105" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">3</text>
+          <circle cx="290" cy="74" r="4" fill="var(--on-surface)" />
+          <text x="285" y="95" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">4</text>
+          <text x="362" y="69" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--on-surface)">p'</text>
+
+          <line x1="115" y1="215" x2="430" y2="171" stroke="var(--tertiary)" stroke-width="2.5" />
+          <circle cx="330" cy="185" r="4.5" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="328" y="172" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--tertiary)">K'(5)</text>
+        `;
+        if (s >= 1) {
+          html += `
+            <line x1="150" y1="68" x2="220" y2="58" stroke="var(--data-2)" stroke-width="2" />
+            <text x="172" y="54" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">μ_p</text>
+          `;
+        }
+        if (s >= 2) {
+          html += `
+            <circle cx="260" cy="195" r="4" fill="var(--data-2)" />
+            <text x="255" y="216" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">4</text>
+            <circle cx="190" cy="204" r="4" fill="var(--data-2)" />
+            <text x="185" y="225" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">3</text>
+            <line x1="260" y1="230" x2="330" y2="220" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 2" />
+            <text x="285" y="242" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--data-2)">μ_p</text>
+          `;
+        }
+        if (s >= 3) {
+          html += `
+            <polygon points="145,211 159,205 161,214" fill="var(--tertiary)" />
+            <text x="438" y="175" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--tertiary)">m' ∥ p'</text>
+          `;
+        }
+      } else if (vIdx === 1) {
+        // Variant B: plane beta || alpha
+        html += `
+          <line x1="50" y1="55" x2="50" y2="180" stroke="var(--on-surface)" stroke-width="1.8" />
+          <line x1="95" y1="55" x2="95" y2="180" stroke="var(--on-surface)" stroke-width="1.8" />
+          <line x1="140" y1="55" x2="140" y2="180" stroke="var(--on-surface)" stroke-width="1.8" />
+          <text x="44" y="196" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">2</text>
+          <text x="89" y="196" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">3</text>
+          <text x="134" y="196" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">4</text>
+          <line x1="165" y1="115" x2="30" y2="115" stroke="var(--primary)" stroke-width="2" />
+          <line x1="165" y1="120" x2="30" y2="120" stroke="var(--primary)" stroke-width="1.2" />
+          <polygon points="30,115 41,110 41,120" fill="var(--primary)" />
+          <text x="26" y="104" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--primary)">l'α</text>
+
+          <line x1="360" y1="80" x2="360" y2="235" stroke="var(--tertiary)" stroke-width="2.5" />
+          <circle cx="360" cy="145" r="4.5" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="368" y="142" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--tertiary)">K'(4)</text>
+          <text x="354" y="252" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--tertiary)">w₄^β</text>
+        `;
+        if (s >= 1) {
+          html += `
+            <line x1="50" y1="70" x2="95" y2="70" stroke="var(--data-2)" stroke-width="2.5" />
+            <text x="64" y="63" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">μ_α</text>
+          `;
+        }
+        if (s >= 2) {
+          html += `
+            <line x1="315" y1="80" x2="315" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+            <text x="309" y="252" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--tertiary)">w₃^β</text>
+            <line x1="405" y1="80" x2="405" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+            <text x="399" y="252" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--tertiary)">w₅^β</text>
+            <line x1="315" y1="95" x2="360" y2="95" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="3 2" />
+            <text x="328" y="88" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--data-2)">μ_α</text>
+          `;
+        }
+        if (s >= 3) {
+          html += `
+            <line x1="435" y1="185" x2="290" y2="185" stroke="var(--primary)" stroke-width="2.2" />
+            <line x1="435" y1="190" x2="290" y2="190" stroke="var(--primary)" stroke-width="1.2" />
+            <polygon points="290,185 301,180 301,190" fill="var(--primary)" />
+            <text x="278" y="176" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--primary)">l'β</text>
+          `;
+        }
+      } else {
+        // Variant C: line p' || plane alpha
+        html += `
+          <line x1="48" y1="65" x2="48" y2="185" stroke="var(--on-surface)" stroke-width="1.8" />
+          <line x1="93" y1="65" x2="93" y2="185" stroke="var(--on-surface)" stroke-width="1.8" />
+          <line x1="138" y1="65" x2="138" y2="185" stroke="var(--on-surface)" stroke-width="1.8" />
+          <text x="42" y="202" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">2</text>
+          <text x="87" y="202" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">3</text>
+          <text x="132" y="202" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">4</text>
+          <line x1="155" y1="120" x2="25" y2="120" stroke="var(--primary)" stroke-width="2" />
+          <polygon points="25,120 36,115 36,125" fill="var(--primary)" />
+          <text x="25" y="109" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--primary)">l'α</text>
+
+          <line x1="215" y1="225" x2="445" y2="95" stroke="var(--tertiary)" stroke-width="2.5" />
+          <circle cx="380" cy="132" r="4.5" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="387" y="128" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--tertiary)">K'(4)</text>
+          <text x="450" y="96" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--tertiary)">p'</text>
+        `;
+        if (s >= 1) {
+          html += `
+            <line x1="380" y1="55" x2="380" y2="255" stroke="var(--data-3)" stroke-width="1.8" stroke-dasharray="5 3" />
+            <text x="385" y="252" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-3)">w₄^β</text>
+            <line x1="335" y1="55" x2="335" y2="255" stroke="var(--data-3)" stroke-width="1.8" stroke-dasharray="5 3" />
+            <text x="340" y="252" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-3)">w₃^β</text>
+            <line x1="335" y1="70" x2="380" y2="70" stroke="var(--data-2)" stroke-width="2" />
+            <text x="349" y="64" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--data-2)">μ_α</text>
+          `;
+        }
+        if (s >= 2) {
+          html += `
+            <circle cx="335" cy="157" r="4.5" fill="var(--data-2)" />
+            <text x="315" y="150" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">(3)</text>
+          `;
+        }
+        if (s >= 3) {
+          html += `
+            <polygon points="245,208 259,205 253,196" fill="var(--tertiary)" />
+            <text x="200" y="246" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--tertiary)">p' ∥ α (leży na β ∥ α)</text>
+          `;
+        }
+      }
+
+      svg.innerHTML = html;
+      if (cap) cap.textContent = vObj.captions[s] || vObj.captions[0];
+    }
+
+    function renderAlgo3a() {
+      const svg = document.getElementById('svg-algo3a');
+      const cap = document.getElementById('cap-algo3a');
+      if (!svg) return;
+      const s = APP_STATE.algoSteps[3] || 0;
+
+      // Plane alpha: vertical lines at x=120 (w2), x=190 (w3), x=260 (w4)
+      // Plane beta: horizontal/sloped lines:
+      // w2^beta: y = 175
+      // w3^beta: y = 125
+      // w4^beta: y = 75
+      let html = `
+        <rect x="4" y="4" width="452" height="252" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <!-- Plane alpha -->
+        <line x1="120" y1="30" x2="120" y2="230" stroke="var(--tertiary)" stroke-width="2" />
+        <line x1="190" y1="30" x2="190" y2="230" stroke="var(--tertiary)" stroke-width="2" />
+        <line x1="260" y1="30" x2="260" y2="230" stroke="var(--tertiary)" stroke-width="2" />
+        <text x="114" y="24" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₂^α</text>
+        <text x="184" y="24" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₃^α</text>
+        <text x="254" y="24" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₄^α</text>
+
+        <!-- Plane beta -->
+        <line x1="55" y1="195" x2="395" y2="150" stroke="var(--data-3)" stroke-width="2" />
+        <line x1="55" y1="145" x2="395" y2="100" stroke="var(--data-3)" stroke-width="2" />
+        <line x1="55" y1="95" x2="395" y2="50" stroke="var(--data-3)" stroke-width="2" />
+        <text x="402" y="153" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--data-3)">w₂^β</text>
+        <text x="402" y="103" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--data-3)">w₃^β</text>
+        <text x="402" y="53" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--data-3)">w₄^β</text>
+      `;
+
+      // Intersection of w2^alpha (x=120) and w2^beta (y = 195 + (120-55)*(150-195)/340 = 186.4)
+      const p2x = 120;
+      const p2y = 186.4;
+      // Intersection of w4^alpha (x=260) and w4^beta (y = 95 + (260-55)*(-45)/340 = 67.9)
+      const p4x = 260;
+      const p4y = 67.9;
+      // Check w3^alpha (x=190) and w3^beta (y = 145 + (190-55)*(-45)/340 = 127.1)
+      const p3x = 190;
+      const p3y = 127.1;
+
+      html += `
+        <circle cx="${p2x}" cy="${p2y}" r="5" fill="var(--data-2)" />
+        <text x="${p2x - 24}" y="${p2y + 18}" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">(2)</text>
+      `;
+
+      if (s >= 1) {
+        html += `
+          <circle cx="${p4x}" cy="${p4y}" r="5" fill="var(--data-2)" />
+          <text x="${p4x + 8}" y="${p4y - 8}" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">(4)</text>
+          <circle cx="${p3x}" cy="${p3y}" r="3.5" fill="var(--data-2)" />
+        `;
+      }
+
+      if (s >= 2) {
+        // Extend line through p2 and p4
+        html += `
+          <line x1="75" y1="224" x2="320" y2="17" stroke="var(--primary)" stroke-width="3" />
+          <polygon points="90,211 104,205 97,197" fill="var(--primary)" />
+          <text x="325" y="24" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--primary)">k' = α ∩ β</text>
+        `;
+      }
+
+      svg.innerHTML = html;
+      const caps = [
+        `Krok 1: Zaznaczasz przecięcie warstwic 2 z 2.`,
+        `Krok 2: Zaznaczasz przecięcie warstwic 4 z 4 (oraz kontrolnie 3 z 3 — musi leżeć w linii!).`,
+        `Krok 3: Łączysz punkty w krawędź k', dodajesz strzałkę spadu od (4) do (2).`
+      ];
+      if (cap) cap.textContent = caps[s] || caps[0];
+    }
+
+    function renderAlgo3b() {
+      const svg = document.getElementById('svg-algo3b');
+      const cap = document.getElementById('cap-algo3b');
+      if (!svg) return;
+      const s = APP_STATE.algoSteps[4] || 0;
+
+      // Alpha: w2 at x=100, w3 at x=165, w4 at x=230
+      // Line p': from (85, 190) [label 1?] let's place (2) at (125, 175) and (4) at (325, 75)
+      let html = `
+        <rect x="4" y="4" width="452" height="252" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <!-- Alpha -->
+        <line x1="100" y1="25" x2="100" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+        <line x1="165" y1="25" x2="165" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+        <line x1="230" y1="25" x2="230" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+        <text x="94" y="20" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₂^α</text>
+        <text x="159" y="20" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₃^α</text>
+        <text x="224" y="20" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₄^α</text>
+
+        <!-- Line p' -->
+        <line x1="65" y1="205" x2="375" y2="50" stroke="var(--on-surface)" stroke-width="2.5" />
+        <text x="380" y="54" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--on-surface)">p'</text>
+        <circle cx="125" cy="175" r="4.5" fill="var(--on-surface)" />
+        <text x="115" y="196" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">(2)</text>
+        <circle cx="325" cy="75" r="4.5" fill="var(--on-surface)" />
+        <text x="330" y="92" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">(4)</text>
+      `;
+
+      // Helper plane beta: parallel lines sloped with slope dx=30, dy=-120 (very steep relative to p')
+      // w2^beta passes through (125,175) with dir (-25, 85) -> from (162, 50) to (110, 226)
+      // Check x=100 on w2^beta: slope = (226-50)/(110-162) = 176/-52 = -3.3846 -> at x=100: y = 175 + (100-125)*(-3.3846) = 175 + 84.6 = 259 -> too low.
+      // Let's pick slope dy/dx = 0.5 for w^beta!
+      // w2^beta through (125,175): slope = 0.45 -> at x=75: y=152.5, at x=260: y=235.7. At x=100 (w2^alpha): y = 175 - 25*0.45 = 163.75!
+      // w4^beta through (325,75): slope = 0.45 -> at x=230 (w4^alpha): y = 75 - 95*0.45 = 32.25. At x=190: y=14.25, at x=375: y=97.5.
+      // Let's check intersection of k' = [(100, 163.75) to (230, 32.25)] with p' = [(125,175) to (325,75)]:
+      // k'(t): x = 100 + 130t, y = 163.75 - 131.5t
+      // p'(u): x = 125 + 200u, y = 175 - 100u
+      // Solve: 100 + 130t = 125 + 200u => 130t - 200u = 25
+      // 163.75 - 131.5t = 175 - 100u => -131.5t + 100u = 11.25 => *2 => -263t + 200u = 22.5
+      // Add: -133t = 47.5 => t = -0.357 (outside!). That's because (125,175) was to the RIGHT of w2^alpha (100), whereas (325,75) was to the RIGHT of w4^alpha (230)!
+      // For intersection INSIDE [2,4], one point on p' should be on one side and the other on the other side, OR slope of k' crosses p':
+      // Let's make p' run from (75, 190) as (2) to (290, 80) as (4)! Wait: (2) at x=75 (left of w2^alpha=100) and (4) at x=290 (right of w4^alpha=230)!
+      // Let's check! If p' has (2) at (75, 190) and (4) at (290, 80):
+      // Re-render p' with (2) at (75, 190) and (4) at (290, 80).
+      // w2^beta through (75, 190) with slope 0.45 -> at x=100: y = 190 + 25*0.45 = 201.25!
+      // w4^beta through (290, 80) with slope 0.45 -> at x=230: y = 80 - 60*0.45 = 53.0!
+      // Check intersection k' = [(100, 201.25) to (230, 53.0)] and p' = [(75, 190) to (290, 80)]:
+      // At t=0 (x=100): k_y=201.25, p_y = 190 - 25*(110/215) = 177.2 (k is below p).
+      // At t=1 (x=230): k_y=53.0, p_y = 190 - 155*(110/215) = 110.7 (k is above p).
+      // So they intersect cleanly right between x=100 and x=230!
+      // Exact t: 201.25 - 148.25t = 177.2 - 0.5116*(130t) = 177.2 - 66.51t => 81.74t = 24.05 => t = 0.2942
+      // Px = 100 + 130*0.2942 = 138.25, Py = 201.25 - 148.25*0.2942 = 157.63!
+      // Feature on alpha: between w2(100) and w3(165): 2 + (138.25 - 100)/65 = 2.59!
+      // Feature on p': between (2 at 75) and (4 at 290): 2 + 2*(138.25-75)/215 = 2.59! Exact mathematical match!
+
+      html = `
+        <rect x="4" y="4" width="452" height="252" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <!-- Alpha -->
+        <line x1="100" y1="25" x2="100" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+        <line x1="165" y1="25" x2="165" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+        <line x1="230" y1="25" x2="230" y2="235" stroke="var(--tertiary)" stroke-width="2" />
+        <text x="94" y="20" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₂^α</text>
+        <text x="159" y="20" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₃^α</text>
+        <text x="224" y="20" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--tertiary)">w₄^α</text>
+
+        <!-- Line p' -->
+        <line x1="45" y1="205.3" x2="365" y2="41.6" stroke="var(--on-surface)" stroke-width="2.5" />
+        <text x="372" y="46" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--on-surface)">p'</text>
+        <circle cx="75" cy="190" r="4.5" fill="var(--on-surface)" />
+        <text x="64" y="178" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">(2)</text>
+        <circle cx="290" cy="80" r="4.5" fill="var(--on-surface)" />
+        <text x="296" y="74" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">(4)</text>
+      `;
+
+      if (s >= 1) {
+        html += `
+          <line x1="45" y1="176.5" x2="165" y2="230.5" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5 3" />
+          <text x="170" y="236" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--data-3)">w₂^β</text>
+          <line x1="200" y1="39.5" x2="355" y2="109.25" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5 3" />
+          <text x="360" y="114" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--data-3)">w₄^β</text>
+        `;
+      }
+
+      if (s >= 2) {
+        html += `
+          <circle cx="100" cy="201.25" r="4.5" fill="var(--data-2)" />
+          <circle cx="230" cy="53" r="4.5" fill="var(--data-2)" />
+          <line x1="85" y1="218.4" x2="245" y2="35.9" stroke="var(--data-2)" stroke-width="2.5" />
+          <text x="249" y="39" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">k'</text>
+        `;
+      }
+
+      if (s >= 3) {
+        html += `
+          <circle cx="138.25" cy="157.6" r="6" fill="var(--error)" stroke="var(--background)" stroke-width="2" />
+          <text x="147" y="164" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--error)">P'(2,6)</text>
+        `;
+      }
+
+      svg.innerHTML = html;
+      const caps = [
+        `Krok 1: Wyznaczasz na prostej p' dwa wygodne stopnie o pełnych cechach: (2) i (4).`,
+        `Krok 2: Przez (2) i (4) prowadzisz dwie dowolne równoległe proste — warstwice płaszczyzny pomocniczej β.`,
+        `Krok 3: Łączysz przecięcia jednoimiennych warstwic (2 z 2 oraz 4 z 4), dostając krawędź k'.`,
+        `Krok 4: Tam, gdzie k' przecina p', leży punkt przebicia P'. Oba rzędy warstwic dają tę samą cechę 2,6!`
+      ];
+      if (cap) cap.textContent = caps[s] || caps[0];
+    }
+
+    function renderAlgo4() {
+      const svg = document.getElementById('svg-algo4');
+      const cap = document.getElementById('cap-algo4');
+      if (!svg) return;
+      const s = APP_STATE.algoSteps[5] || 0;
+
+      // Line p': (2) at (110, 175), (3) at (310, 145) -> length mu_p = sqrt(200^2 + 30^2) = 202.2
+      // Let R = mu_alpha = 90 (< mu_p).
+      // Tangent from (110, 175) to circle at (310, 145) with R=90:
+      // Vector P2->P3 = (200, -30), dist D = 202.237
+      // Angle of P3->P2 = atan2(30, -200) = 171.47 deg
+      // Angle offset theta = acos(90 / 202.237) = 63.576 deg
+      // Tangent point 1 (upper): angle = 171.47 - 63.576 = 107.89 deg -> cos=-0.307, sin=0.952
+      // T1 = (310 - 90*0.307, 145 - 90*0.952) = (282.4, 59.3)  [note SVG y goes down, wait!]
+      // In SVG coords: P2=(110,175), P3=(310,145). Vector P3->P2 is (-200, +30).
+      // Angle of (-200, +30) in SVG = atan2(30, -200) = +171.47 deg.
+      // Subtract 63.576 deg -> 107.89 deg (points down-left in SVG). Wait: cos(107.9)=-0.307, sin(107.9)=+0.952 -> (282.4, 145+85.7=230.7).
+      // Add 63.576 deg -> 235.05 deg (points up-left in SVG): cos(235.05)=-0.573, sin(235.05)=-0.820 -> T_upper = (258.4, 71.2).
+      // Let's verify perpendicularity at T_upper (258.4, 71.2):
+      // Vec P3->T_upper = (-51.6, -73.8), len^2 = 2662.6 + 5446.4 = 8109 = 90^2.
+      // Vec P2->T_upper = (148.4, -103.8). Dot product = -51.6*148.4 + (-73.8)*(-103.8) = -7657 + 7660 ≈ 0! Exact 90°!
+
+      let html = `
+        <rect x="6" y="6" width="508" height="288" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="18" y="26" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--primary)">WARUNEK ISTNIENIA: μ_α ≤ μ_p</text>
+
+        <!-- Given line p' -->
+        <line x1="55" y1="183.25" x2="430" y2="127" stroke="var(--on-surface)" stroke-width="2.5" />
+        <polygon points="75,180 89,174 91,183" fill="var(--on-surface)" />
+        <text x="438" y="131" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--on-surface)">p'</text>
+        <circle cx="110" cy="175" r="4.5" fill="var(--on-surface)" />
+        <text x="103" y="196" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">(2)</text>
+        <circle cx="310" cy="145" r="4.5" fill="var(--on-surface)" />
+        <text x="316" y="164" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">(3)</text>
+      `;
+
+      if (s >= 1) {
+        html += `
+          <circle cx="310" cy="145" r="90" fill="var(--primary-container)" fill-opacity="0.35" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3" />
+          <text x="355" y="72" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">R = μ_α</text>
+        `;
+      }
+
+      if (s >= 2) {
+        // Tangent line w2 through (110, 175) and (258.4, 71.2)
+        // Extended: from (60, 210) to (340, 14)
+        html += `
+          <line x1="60" y1="210" x2="340" y2="14" stroke="var(--tertiary)" stroke-width="3" />
+          <text x="345" y="22" font-family="var(--font-label)" font-size="13" font-weight="800" fill="var(--tertiary)">w₂ (styczna)</text>
+          <circle cx="258.4" cy="71.2" r="4.5" fill="var(--tertiary)" />
+        `;
+      }
+
+      if (s >= 3) {
+        // w3 parallel through (310, 145) -> dir (148.4, -103.8) -> scaled (0.8): (191, 228) to (429, 62)
+        // w1 parallel shifted by (-51.6, -73.8) from w2: through (206.8, -2.6)? Wait: w2->w3 is vector (+51.6, +73.8).
+        // So w1 is shifted by (-51.6, -73.8) from w2: point (58.4, 101.2) to (206.8, -2.6)? Let's draw w1 from (40, 114) to (210, 10)
+        // Wait: (110-51.6, 175-73.8) = (58.4, 101.2), dir (148.4, -103.8) -> at x=190: y = 101.2 - 131.6*0.7 = 9.1; at x=30: y = 121.1.
+        html += `
+          <line x1="191" y1="228" x2="429" y2="62" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="433" y="65" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">w₃</text>
+          <line x1="30" y1="121" x2="190" y2="9" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="195" y="20" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">w₁</text>
+        `;
+      }
+
+      if (s >= 4) {
+        // l'alpha through (310, 145) and T_upper (258.4, 71.2), extended uphill/downhill
+        html += `
+          <line x1="341" y1="189" x2="233" y2="35" stroke="var(--primary)" stroke-width="2.5" />
+          <line x1="346" y1="185" x2="238" y2="31" stroke="var(--primary)" stroke-width="1.4" />
+          <polygon points="233,35 235,48 245,41" fill="var(--primary)" />
+          <text x="208" y="42" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--primary)">l'α</text>
+        `;
+      }
+
+      svg.innerHTML = html;
+      const caps = [
+        `Krok 1: Zanim zaczniesz, porównaj μ_α z modułem prostej μ_p. Okrąg musi być mniejszy lub równy odcinkowi (2)–(3).`,
+        `Krok 2: W punkcie o wyższej cesze (3) zataczasz okrąg o promieniu równym modułowi płaszczyzny μ_α.`,
+        `Krok 3: Z punktu (2) prowadzisz styczną do okręgu — to warstwica w₂ (druga styczna od dołu dałaby drugie rozwiązanie).`,
+        `Krok 4: Równolegle przez (3) rysujesz w₃, a w równym odstępie μ_α kolejne warstwice (w₁).`,
+        `Krok 5: Promień do punktu styczności daje linię największego spadu l'α ⊥ w ze strzałką od 3 do 2.`
+      ];
+      if (cap) cap.textContent = caps[s] || caps[0];
+    }
+
+    // =========================================================================
+    // MODULE 4: VISIBILITY LAB
+    // =========================================================================
+    function setVisAnswer(key, val) {
+      APP_STATE.visAnswers[key] = val;
+      APP_STATE.visChecked = false;
+      updateVisButtons();
+      renderVisibilitySVG();
+      const fb = document.getElementById('vis-feedback');
+      if (fb) fb.classList.add('hidden');
+      saveAppState();
+    }
+
+    function updateVisButtons() {
+      const map = [
+        ['s1', 'p', 'vis-s1-p'],
+        ['s1', 'ab', 'vis-s1-ab'],
+        ['seg1', 'solid', 'vis-seg1-solid'],
+        ['seg1', 'dash', 'vis-seg1-dash'],
+        ['seg2', 'solid', 'vis-seg2-solid'],
+        ['seg2', 'dash', 'vis-seg2-dash'],
+        ['s2', 'p', 'vis-s2-p'],
+        ['s2', 'bc', 'vis-s2-bc']
+      ];
+      map.forEach(function (entry) {
+        const btn = document.getElementById(entry[2]);
+        if (!btn) return;
+        const active = APP_STATE.visAnswers[entry[0]] === entry[1];
+        btn.className = active ? 'button button--selected' : 'button button--secondary';
+      });
+    }
+
+    function checkVisibilityLab() {
+      const a = APP_STATE.visAnswers;
+      const fb = document.getElementById('vis-feedback');
+      if (!a.s1 || !a.seg1 || !a.seg2 || !a.s2) {
+        if (fb) {
+          fb.className = 'quiz-feedback quiz-feedback--bad';
+          fb.innerHTML = `<strong>Uzupełnij wszystkie 4 pola</strong>, zanim sprawdzisz widoczność.`;
+          fb.classList.remove('hidden');
+        }
+        return;
+      }
+
+      APP_STATE.visChecked = true;
+      const expected = { s1: 'p', seg1: 'solid', seg2: 'dash', s2: 'bc' };
+      let score = 0;
+      Object.keys(expected).forEach(function (k) {
+        if (a[k] === expected[k]) score += 1;
+      });
+
+      renderVisibilitySVG();
+      updateReadinessCounters();
+      saveAppState();
+
+      if (fb) {
+        if (score === 4) {
+          fb.className = 'quiz-feedback quiz-feedback--ok';
+          fb.innerHTML = `<strong>Bezbłędnie (4/4)!</strong> W S₁ prosta (4,0) jest nad bokiem A'B' (2,8), więc biegnie nad trójkątem (ciągła) aż do P'(2,9). W punkcie przebicia P' wchodzi pod trójkąt (kreskowa) i w S₂ jest pod bokiem B'C' (3,1 &gt; 1,8).`;
+        } else {
+          fb.className = 'quiz-feedback quiz-feedback--bad';
+          fb.innerHTML = `<strong>Wynik: ${score}/4.</strong> Zastosuj regułę: w S₁ prosta ma cechę 4,0 &gt; 2,8 (A'B'), więc wchodzi <em>nad</em> trójkątem (ciągła). W P'(2,9) przebija płaszczyznę na drugą stronę i od P' do S₂ biegnie <em>pod</em> trójkątem (kreskowa).`;
+        }
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function resetVisibilityLab() {
+      APP_STATE.visAnswers = { s1: null, seg1: null, seg2: null, s2: null };
+      APP_STATE.visChecked = false;
+      updateVisButtons();
+      renderVisibilitySVG();
+      updateReadinessCounters();
+      const fb = document.getElementById('vis-feedback');
+      if (fb) fb.classList.add('hidden');
+      saveAppState();
+    }
+
+    function renderVisibilitySVG() {
+      const svg = document.getElementById('svg-visibility');
+      if (!svg) return;
+
+      // Triangle: A'(1) = (95, 255), B'(5) = (265, 55), C'(2) = (445, 235)
+      // Line p': (5) at (95, 85) -> (1) at (455, 225)
+      // S1 intersection with A'B':
+      // A'B': (95,255) -> (265,55), p': (95,85) -> (455,225)
+      // Let's compute exact S1:
+      // AB: x = 95 + 170t, y = 255 - 200t
+      // p': x = 95 + 360u, y = 85 + 140u
+      // 170t = 360u => t = 2.1176u
+      // 255 - 200*(2.1176u) = 85 + 140u => 170 = (423.53 + 140)u = 563.53u => u = 0.3017, t = 0.6388
+      // S1 = (203.6, 127.2). Note: along p', cecha = 5 - 4*0.3017 = 3.79 (around 3.8-4.0). Along AB, cecha = 1 + 4*0.6388 = 3.55. Wait let's make gap larger so it's super obvious!
+      // Let's place A'(1) at (85, 265), B'(5) at (255, 50), C'(2) at (455, 240)
+      // Wait if A'(1) -> B'(5) has S1 near t=0.35 (cecha AB = 2.4):
+      // At t=0.35 on AB: x = 85 + 0.35*170 = 144.5, y = 265 - 0.35*215 = 189.75.
+      // Let p' pass near (144.5, 189.75) with cecha 4.0!
+      // Say p' has (5) at (60, 165) and (1) at (480, 235). Wait: at x=144.5, u = (144.5-60)/420 = 0.201 -> cecha ~4.2!
+      // Let's compute exact intersections for:
+      // A'=(85,265), B'=(255,50), C'=(455,240)
+      // p': P5=(55, 162), P1=(475, 232) -> dx=420, dy=70
+      // S1 = AB ∩ p':
+      // AB: (85+170t, 265-215t); p': (55+420u, 162+70u)
+      // 85+170t = 55+420u => 170t - 420u = -30
+      // 265-215t = 162+70u => -215t - 70u = -103 => *6 => -1290t - 420u = -618
+      // Subtract: 1460t = 588 => t = 0.4027 => S1 = (153.5, 178.4), u = (98.5)/420 = 0.2345
+      // Cecha AB at S1 = 1 + 4*0.4027 = 2.61; Cecha p' at S1 = 5 - 4*0.2345 = 4.06! (p' is clearly higher!)
+      // S2 = BC ∩ p':
+      // BC: (255+200v, 50+190v); p': (55+420u, 162+70u)
+      // 255+200v = 55+420u => 200v - 420u = -200
+      // 50+190v = 162+70u => 190v - 70u = 112 => *6 => 1140v - 420u = 672
+      // Subtract: 940v = 872 => v = 0.9277 -> too close to C'. Let's aim S2 near middle of BC (v ≈ 0.62)!
+      // Let p' end at P1=(465, 170)! Wait if P5=(55, 170) and P1=(465, 170) horizontal:
+      // At y=170:
+      // AB: 265 - 215t = 170 => t = 95/215 = 0.442 => S1x = 85 + 170*0.442 = 160.1 (u = 105.1/410 = 0.256)
+      // Cecha AB(S1) = 1 + 4*0.442 = 2.77; Cecha p'(S1) = 5 - 4*0.256 = 3.98 (p' > AB!)
+      // BC: 50 + 190v = 170 => v = 120/190 = 0.632 => S2x = 255 + 200*0.632 = 381.3 (u = 326.3/410 = 0.796)
+      // Cecha BC(S2) = 5 - 3*0.632 = 3.10; Cecha p'(S2) = 5 - 4*0.796 = 1.82 (BC > p'!)
+      // And where is pierce point P' along p'? Where z_plane(x, 170) = z_p'(x)!
+      // Along y=170 inside triangle, z_plane goes linearly from 2.77 at x=160.1 to 3.10 at x=381.3!
+      // While z_p' goes linearly from 3.98 at x=160.1 to 1.82 at x=381.3!
+      // Solve: 2.77 + 0.33*s = 3.98 - 2.16*s => 2.49*s = 1.21 => s = 0.486!
+      // Px = 160.1 + 0.486*(381.3 - 160.1) = 267.6, Py = 170!
+      // Cecha P' = 2.77 + 0.33*0.486 = 2.93 (or ~3.0)!
+
+      const s1x = 160.1, s2x = 381.3, px = 267.6, py = 170;
+      const seg1Style = APP_STATE.visAnswers.seg1;
+      const seg2Style = APP_STATE.visAnswers.seg2;
+
+      function lineDash(choice, defaultDashed) {
+        if (choice === 'solid') return '';
+        if (choice === 'dash') return 'stroke-dasharray="8 6"';
+        return defaultDashed ? 'stroke-dasharray="4 4"' : '';
+      }
+      function lineColor(choice, isFirst) {
+        if (APP_STATE.visChecked) {
+          const ok = (isFirst && choice === 'solid') || (!isFirst && choice === 'dash');
+          return ok ? 'var(--positive)' : 'var(--error)';
+        }
+        return choice ? 'var(--primary)' : 'var(--data-context)';
+      }
+
+      svg.innerHTML = `
+        <rect x="6" y="6" width="528" height="318" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="18" y="28" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--primary)">OBSERWATOR PATRZY Z GÓRY (wyższa cecha = widoczne)</text>
+
+        <!-- Triangle -->
+        <polygon points="85,265 255,50 455,240" fill="var(--primary-container)" fill-opacity="0.55" stroke="var(--on-surface)" stroke-width="2.5" />
+
+        <!-- Subtle contour hints on triangle: w2, w3, w4 -->
+        <line x1="127.5" y1="211.2" x2="455" y2="240" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="170" y1="157.5" x2="388.3" y2="176.7" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="212.5" y1="103.8" x2="321.7" y2="113.3" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 3" />
+        <text x="275" y="130" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">warstwice trójkąta (2, 3, 4)</text>
+
+        <!-- Triangle vertices -->
+        <circle cx="85" cy="265" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="68" y="285" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">A'(1)</text>
+        <circle cx="255" cy="50" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="262" y="47" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">B'(5)</text>
+        <circle cx="455" cy="240" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="462" y="246" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--on-surface)">C'(2)</text>
+
+        <!-- Outside parts of line p' (always visible) -->
+        <line x1="35" y1="${py}" x2="${s1x}" y2="${py}" stroke="var(--on-surface)" stroke-width="3" />
+        <line x1="${s2x}" y1="${py}" x2="500" y2="${py}" stroke="var(--on-surface)" stroke-width="3" />
+        <polygon points="485,${py} 472,${py - 5} 472,${py + 5}" fill="var(--on-surface)" />
+        <text x="504" y="${py + 4}" font-family="var(--font-body)" font-size="14" font-weight="800" fill="var(--on-surface)">p'</text>
+
+        <!-- Interactive segments inside triangle -->
+        <line x1="${s1x}" y1="${py}" x2="${px}" y2="${py}" stroke="${lineColor(seg1Style, true)}" stroke-width="3.5" ${lineDash(seg1Style, false)} />
+        <line x1="${px}" y1="${py}" x2="${s2x}" y2="${py}" stroke="${lineColor(seg2Style, false)}" stroke-width="3.5" ${lineDash(seg2Style, true)} />
+
+        <!-- Labels on p' -->
+        <circle cx="55" cy="${py}" r="4" fill="var(--on-surface)" />
+        <text x="45" y="${py - 10}" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">(5)</text>
+        <circle cx="465" cy="${py}" r="4" fill="var(--on-surface)" />
+        <text x="458" y="${py - 10}" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">(1)</text>
+
+        <!-- Critical crossings S1, P', S2 -->
+        <circle cx="${s1x}" cy="${py}" r="5.5" fill="var(--background)" stroke="var(--data-2)" stroke-width="2.5" />
+        <text x="${s1x - 10}" y="${py - 12}" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">S₁</text>
+
+        <circle cx="${px}" cy="${py}" r="6" fill="var(--error)" stroke="var(--background)" stroke-width="2" />
+        <text x="${px - 10}" y="${py + 22}" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--error)">P'(2,9)</text>
+
+        <circle cx="${s2x}" cy="${py}" r="5.5" fill="var(--background)" stroke="var(--data-2)" stroke-width="2.5" />
+        <text x="${s2x - 6}" y="${py - 12}" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">S₂</text>
+
+        <!-- Legend -->
+        <text x="18" y="308" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">S₁: p'(4,0) vs A'B'(2,8) · P'(2,9) przebicie · S₂: p'(1,8) vs B'C'(3,1)</text>
+      `;
+    }
+
+    // =========================================================================
+    // MODULE 5: KLAD & CHECKLIST
+    // =========================================================================
+    function renderKlad() {
+      const svg = document.getElementById('svg-klad');
+      const cap = document.getElementById('cap-klad');
+      if (!svg) return;
+      const s = APP_STATE.algoSteps[6] || 0;
+
+      // Axis w0: vertical line at x = 135
+      // A'(0) at (135, 220) -> A^0 = A'(135, 220)
+      // B'(2) at (220, 165)
+      // Perpendicular from B' to w0 meets w0 at O = (135, 165). Distance |OB'| = 85.
+      // Height difference h = 2 * j = 60 px.
+      // Hypotenuse R = sqrt(85^2 + 60^2) = sqrt(7225 + 3600) = 104.04 px.
+      // So B^0 lies at (135 + 104.04, 165) = (239.0, 165).
+      // Vector A^0 -> B^0 = (104.0, -55.0).
+      // Square in klad (clockwise/upward): rotate (104, -55) by -90 deg (in SVG: (+dy, -dx)? Wait: (104,-55) rotated -90° in math/up-left in SVG is (-55, -104)! Let's check dot product: 104*(-55) + (-55)*(-104) = 0!)
+      // Wait: D^0 = A^0 + (-55, -104) = (80, 116) -> goes left of w0? Better rotate +90° (down-right) or place B' higher!
+      // Let's keep ALL of the square on the RIGHT of w0 so it looks super clean!
+      // Put A'(0) at (135, 250), B'(2) at (220, 200).
+      // O = (135, 200), |OB'| = 85, h = 60 -> R = 104.04 -> B^0 = (239, 200).
+      // Vec A^0 -> B^0 = (104, -50). Rotate by -90° (pointing up-left: (-50, -104)): D^0 = (85, 146) (crosses w0).
+      // What if B' is BELOW A'? Put A'(0) at (135, 120), B'(2) at (220, 175)!
+      // Then O = (135, 175), B^0 = (239, 175), vec A^0 -> B^0 = (104, +55).
+      // Rotate by -90° (up-right in SVG): (+55, -104)! Check dot: 104*55 + 55*(-104) = 0!
+      // Wait: D^0 = A^0 + (55, -104) = (190, 16) -> too high!
+      // Shrink slightly: A^0 = (135, 165), B' = (205, 205).
+      // O = (135, 205), |OB'| = 70, h = 48 -> R = sqrt(4900 + 2304) = 84.88 -> B^0 = (219.9, 205).
+      // Vec A^0 -> B^0 = (84.9, +40.0).
+      // Rotate (+40, -84.9):
+      // D^0 = (135 + 40, 165 - 84.9) = (175, 80.1)
+      // C^0 = (219.9 + 40, 205 - 84.9) = (259.9, 120.1)
+      // Now how do we project D^0 and C^0 back to D' and C' by affinity with axis w0 (x=135)?
+      // Ratio of x-distance from axis w0: |OB'| / |OB^0| = 70 / 84.88 = 0.8247!
+      // Because w0 is vertical (x=135) and perpendiculars are horizontal (y = const):
+      // x' = 135 + 0.8247 * (x^0 - 135), y' = y^0!
+      // Check: D' = (135 + 0.8247*40, 80.1) = (168.0, 80.1)
+      // C' = (135 + 0.8247*124.9, 120.1) = (238.0, 120.1)
+      // Wait: check if B'C' meets B^0C^0 on w0!
+      // Line B^0C^0: (219.9, 205) to (259.9, 120.1) -> at x=135: t = (135-219.9)/40 = -2.1225 -> y = 205 - 2.1225*(-84.9) = 385.
+      // Check line A^0D^0: (135, 165) -> already on w0!
+      // What about D^0C^0: (175, 80.1) to (259.9, 120.1) -> at x=135: t = -40/84.9 = -0.471 -> y = 80.1 - 0.471*40 = 61.3!
+      // Check D'C': (168.0, 80.1) to (238.0, 120.1) -> at x=135: t = -33/70 = -0.471 -> y = 80.1 - 0.471*40 = 61.3! Exact same fixed point (135, 61.3) on w0!
+
+      let html = `
+        <rect x="6" y="6" width="508" height="318" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <!-- Axis w0 and contour w2 -->
+        <line x1="135" y1="24" x2="135" y2="306" stroke="var(--tertiary)" stroke-width="2.5" />
+        <text x="112" y="38" font-family="var(--font-label)" font-size="13" font-weight="800" fill="var(--tertiary)">w₀</text>
+        <line x1="205" y1="24" x2="205" y2="306" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <text x="209" y="38" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)">w₂</text>
+
+        <!-- Given points A'(0), B'(2) -->
+        <line x1="135" y1="165" x2="205" y2="205" stroke="var(--on-surface)" stroke-width="2.5" />
+        <circle cx="135" cy="165" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="72" y="169" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">A'(0)=A⁰</text>
+        <circle cx="205" cy="205" r="4.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="202" y="226" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">B'(2)</text>
+      `;
+
+      if (s >= 1) {
+        html += `
+          <line x1="135" y1="205" x2="295" y2="205" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="135" cy="205" r="3.5" fill="var(--data-2)" />
+          <text x="117" y="210" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--data-2)">O</text>
+        `;
+      }
+
+      if (s >= 2) {
+        html += `
+          <polyline points="197,205 197,213 205,213" fill="none" stroke="var(--primary)" stroke-width="1.5" />
+          <line x1="205" y1="205" x2="205" y2="253" stroke="var(--primary)" stroke-width="2.5" />
+          <line x1="135" y1="205" x2="205" y2="253" stroke="var(--primary)" stroke-width="2.5" />
+          <circle cx="205" cy="253" r="3.5" fill="var(--primary)" />
+          <text x="211" y="257" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--primary)">H (h = 2·j)</text>
+          <text x="160" y="246" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--primary)">R</text>
+        `;
+      }
+
+      if (s >= 3) {
+        html += `
+          <path d="M 205 253 A 84.9 84.9 0 0 0 219.9 205" fill="none" stroke="var(--data-2)" stroke-width="1.8" stroke-dasharray="3 2" />
+          <circle cx="219.9" cy="205" r="5" fill="var(--data-2)" />
+          <text x="227" y="210" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">B⁰</text>
+          <line x1="135" y1="165" x2="219.9" y2="205" stroke="var(--data-2)" stroke-width="2.5" />
+        `;
+      }
+
+      if (s >= 4) {
+        html += `
+          <!-- Full square in klad -->
+          <polygon points="135,165 219.9,205 259.9,120.1 175,80.1" fill="var(--warning-surface)" fill-opacity="0.5" stroke="var(--data-2)" stroke-width="2.5" />
+          <circle cx="259.9" cy="120.1" r="4.5" fill="var(--data-2)" />
+          <text x="267" y="124" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">C⁰</text>
+          <circle cx="175" cy="80.1" r="4.5" fill="var(--data-2)" />
+          <text x="179" y="75" font-family="var(--font-body)" font-size="13" font-weight="800" fill="var(--data-2)">D⁰</text>
+
+          <!-- Affinity return lines and fixed point on w0 -->
+          <line x1="135" y1="61.3" x2="259.9" y2="120.1" stroke="var(--data-3)" stroke-width="1.4" stroke-dasharray="3 3" />
+          <line x1="135" y1="61.3" x2="238" y2="120.1" stroke="var(--data-3)" stroke-width="1.4" stroke-dasharray="3 3" />
+          <circle cx="135" cy="61.3" r="4" fill="var(--data-3)" />
+          <text x="72" y="65" font-family="var(--font-body)" font-size="11" font-weight="800" fill="var(--data-3)">punkt stały</text>
+
+          <line x1="135" y1="80.1" x2="175" y2="80.1" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 2" />
+          <line x1="135" y1="120.1" x2="259.9" y2="120.1" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 2" />
+
+          <!-- Projected parallelogram A'B'C'D' -->
+          <polygon points="135,165 205,205 238,120.1 168,80.1" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--on-surface)" stroke-width="2.5" />
+          <circle cx="238" cy="120.1" r="4" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="234" y="138" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">C'</text>
+          <circle cx="168" cy="80.1" r="4" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="148" y="77" font-family="var(--font-body)" font-size="12" font-weight="800" fill="var(--on-surface)">D'</text>
+        `;
+      }
+
+      svg.innerHTML = html;
+      const caps = [
+        `Krok 1: Oś obrotu to warstwica w₀. Punkt A'(0) leży na osi, więc A⁰ = A'.`,
+        `Krok 2: Z punktu B'(2) prowadzisz prostopadłą do osi w₀ — dostajesz ślad O na osi.`,
+        `Krok 3: Wzdłuż B' (równolegle do w₀) odkładasz wysokość h = 2·j do punktu H. Przeciwprostokątna R = |O–H| to prawdziwy promień obrotu.`,
+        `Krok 4: Cyrklem przenosisz R z punktu O na prostopadłą — wyznaczasz B⁰ (naturalna długość boku A⁰B⁰).`,
+        `Krok 5: W kładzie rysujesz prawdziwy kwadrat A⁰B⁰C⁰D⁰, a wracasz do rzutu C', D' przez punkt stały na osi w₀ i prostopadłe do w₀.`
+      ];
+      if (cap) cap.textContent = caps[s] || caps[0];
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      CHECKLIST_DATA.forEach(function (item) {
+        const checked = !!APP_STATE.checklist[item.id];
+        const li = document.createElement('li');
+        li.className = `check-row ${checked ? 'check-row--done' : ''}`;
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'check-box';
+        cb.id = `chk-${item.id}`;
+        cb.checked = checked;
+        cb.onchange = function () {
+          APP_STATE.checklist[item.id] = cb.checked;
+          renderChecklist();
+          saveAppState();
+        };
+
+        const lbl = document.createElement('label');
+        lbl.className = 'check-label';
+        lbl.htmlFor = `chk-${item.id}`;
+        lbl.innerHTML = `<strong>${item.title}</strong><span class="caption">${item.desc}</span>`;
+
+        li.appendChild(cb);
+        li.appendChild(lbl);
+        container.appendChild(li);
+      });
+      updateReadinessCounters();
+    }
+
+    function resetChecklist(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Kliknij ponownie, aby odznaczyć`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Odznacz wszystkie`;
+      }
+      APP_STATE.checklist = {};
+      renderChecklist();
+      saveAppState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Potwierdź wyzerowanie całości`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Wyzeruj cały raport`;
+      }
+      APP_STATE.quizAnswers = {};
+      APP_STATE.visAnswers = { s1: null, seg1: null, seg2: null, s2: null };
+      APP_STATE.visChecked = false;
+      APP_STATE.checklist = {};
+      APP_STATE.algoSteps = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+      APP_STATE.parallelVariant = 0;
+
+      renderQuiz();
+      setParallelVariant(0);
+      [1, 3, 4, 5, 6].forEach(function (id) { setAlgoStep(id, 0); });
+      resetVisibilityLab();
+      renderChecklist();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applySavedState(saved);
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      // Sync UI inputs from state
+      const sJ = document.getElementById('slider-j');
+      const nJ = document.getElementById('num-j');
+      if (sJ) sJ.value = Math.min(3, Math.max(0.5, APP_STATE.jVal));
+      if (nJ) nJ.value = APP_STATE.jVal;
+
+      const sD = document.getElementById('slider-deg');
+      const nD = document.getElementById('num-deg');
+      if (sD) sD.value = Math.min(80, Math.max(5, APP_STATE.degVal));
+      if (nD) nD.value = APP_STATE.degVal;
+
+      const nA = document.getElementById('num-ratio-a');
+      const nB = document.getElementById('num-ratio-b');
+      if (nA) nA.value = APP_STATE.ratioA;
+      if (nB) nB.value = APP_STATE.ratioB;
+
+      const sP = document.getElementById('slider-pct');
+      const nP = document.getElementById('num-pct');
+      if (sP) sP.value = Math.min(250, Math.max(10, APP_STATE.pctVal));
+      if (nP) nP.value = APP_STATE.pctVal;
+
+      renderQuiz();
+      setSlopeMode(APP_STATE.slopeMode);
+
+      for (let i = 0; i < 3; i++) {
+        const pb = document.getElementById(`par-btn-${i}`);
+        if (pb) pb.className = i === APP_STATE.parallelVariant ? 'button button--selected' : 'button button--secondary';
+      }
+      renderParallelStepsList();
+      [1, 2, 3, 4, 5, 6].forEach(function (id) {
+        updateAlgoButtons(id, APP_STATE.algoSteps[id] || 0);
+        renderAlgoById(id);
+      });
+
+      updateVisButtons();
+      renderVisibilitySVG();
+      if (APP_STATE.visChecked) checkVisibilityLab();
+      renderChecklist();
+      updateReadinessCounters();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
