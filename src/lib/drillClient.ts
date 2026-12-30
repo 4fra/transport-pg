@@ -7,6 +7,9 @@ import {
   shuffleOptions,
   type MasteryMap,
 } from "./drillEngine.js";
+import { loadCachedJson } from "./_jsonLoader.js";
+
+interface QuestionRef { qid: string; moduleSlug: string; }
 
 interface ClientQuestion {
   qid: string;
@@ -62,7 +65,8 @@ function fmtTime(s: number): string {
 }
 
 export function mountSubjectDrill(root: HTMLElement): void {
-  const questions = JSON.parse(root.dataset.questions || "[]") as ClientQuestion[];
+  const questionRefs = JSON.parse(root.dataset.questionRefs || "[]") as QuestionRef[];
+  const questionsUrl = root.dataset.questionsUrl || "";
   const subjectSlug = (root.dataset.subjectKey || "").split("/")[1] || "";
   const daysRaw = root.dataset.examDays ?? "";
   const daysUntilExam = daysRaw !== "" ? Number(daysRaw) : null;
@@ -87,6 +91,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
     });
   }
 
+  let loadedQuestions: ClientQuestion[] | null = null;
   let queue: ClientQuestion[] = [];
   let idx = 0;
   let mode: "drill" | "exam" = "drill";
@@ -102,7 +107,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
 
   function refreshStats() {
     const mastery = readJson<MasteryMap>("tpg:mastery", {});
-    const st = computeSubjectReadiness(questions, mastery);
+    const st = computeSubjectReadiness(questionRefs, mastery);
     const lbl = document.getElementById("drill-readiness-label");
     const bar = document.getElementById("drill-readiness-bar");
     if (lbl) lbl.textContent = `${st.mastered} / ${st.total} (${st.percent}%)`;
@@ -129,11 +134,29 @@ export function mountSubjectDrill(root: HTMLElement): void {
     return { ...q, optionsHtml: shuffled.options, correctIndex: shuffled.correctIndex, _retried: retried };
   }
 
-  function startSession(nextMode: "drill" | "exam", modSlug?: string, custom?: ClientQuestion[]) {
+  async function startSession(nextMode: "drill" | "exam", modSlug?: string, custom?: ClientQuestion[]) {
+    let pool: ClientQuestion[] = custom ?? loadedQuestions ?? [];
+    if (!custom?.length && !loadedQuestions) {
+      if (dash) dash.hidden = true;
+      if (mods) mods.hidden = true;
+      if (sum) sum.hidden = true;
+      if (sess) sess.hidden = false;
+      if (body) body.innerHTML = `<p class="muted mono">Ładowanie pytań...</p>`;
+      try {
+        loadedQuestions = await loadCachedJson<ClientQuestion[]>(questionsUrl);
+        pool = loadedQuestions;
+      } catch {
+        if (body) {
+          body.innerHTML = `<div style="padding:10px;border:1px solid var(--danger);color:var(--danger);">Nie udało się pobrać pytań. <button class="btn small" type="button" id="ds-retry-load">Spróbuj ponownie</button></div>`;
+          document.getElementById("ds-retry-load")?.addEventListener("click", () => void startSession(nextMode, modSlug, custom));
+        }
+        return;
+      }
+    }
     const mastery = readJson<MasteryMap>("tpg:mastery", {});
     if (custom?.length) queue = custom.map((q) => prepareQ(q));
-    else if (nextMode === "exam") queue = shuffleOptions(questions, 0).options.slice(0, Math.min(10, questions.length)).map((q) => prepareQ(q));
-    else queue = selectDrillBatch(questions, mastery, Date.now(), 8, modSlug).map((q) => prepareQ(q));
+    else if (nextMode === "exam") queue = shuffleOptions(pool, 0).options.slice(0, Math.min(10, pool.length)).map((q) => prepareQ(q));
+    else queue = selectDrillBatch(pool, mastery, Date.now(), 8, modSlug).map((q) => prepareQ(q));
     if (!queue.length) return;
     mode = nextMode; idx = 0; answered = false; streak = 0; correctFirst = 0;
     initialTotal = queue.length; wrongMods = {}; wrongQs = [];
@@ -170,8 +193,8 @@ export function mountSubjectDrill(root: HTMLElement): void {
       : `<div><div class="row-meta mono">NOWO OPANOWANE</div><strong style="font-size:1.35rem;">+${Math.max(0, after.mastered - beforeDone)}</strong></div>`;
     sum.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px;padding:12px;border:1px solid var(--line);background:var(--soft);"><div><div class="row-meta mono">TRAFNOŚĆ</div><strong style="font-size:1.35rem;">${acc}%</strong></div><div><div class="row-meta mono">CZAS</div><strong style="font-size:1.35rem;">${fmtTime(elapsed)}</strong></div>${fourth}<div><div class="row-meta mono">GOTOWOŚĆ</div><strong style="font-size:1.35rem;">${after.percent}%</strong></div></div>${weakHtml}<div style="display:flex;gap:8px;flex-wrap:wrap;">${wrongQs.length ? `<button class="btn primary" id="sum-retry-wrong" type="button">TRENUJ BŁĘDY (${wrongQs.length})</button>` : ""}<button class="btn ${wrongQs.length ? "" : "primary"}" id="sum-next" type="button">KOLEJNE 8 PYTAŃ</button><button class="btn" id="sum-back" type="button">Wróć do przedmiotu</button></div>`;
     sum.hidden = false;
-    document.getElementById("sum-next")?.addEventListener("click", () => startSession("drill"));
-    document.getElementById("sum-retry-wrong")?.addEventListener("click", () => startSession("drill", undefined, wrongQs));
+    document.getElementById("sum-next")?.addEventListener("click", () => void startSession("drill"));
+    document.getElementById("sum-retry-wrong")?.addEventListener("click", () => void startSession("drill", undefined, wrongQs));
     document.getElementById("sum-back")?.addEventListener("click", closeSession);
   }
 
@@ -232,10 +255,10 @@ export function mountSubjectDrill(root: HTMLElement): void {
     body.querySelectorAll<HTMLButtonElement>("[data-opt]").forEach((btn) => btn.addEventListener("click", () => pick(Number(btn.dataset.opt))));
   }
 
-  document.getElementById("start-drill-btn")?.addEventListener("click", () => startSession("drill"));
-  document.getElementById("start-exam-btn")?.addEventListener("click", () => startSession("exam"));
+  document.getElementById("start-drill-btn")?.addEventListener("click", () => void startSession("drill"));
+  document.getElementById("start-exam-btn")?.addEventListener("click", () => void startSession("exam"));
   document.getElementById("ds-quit")?.addEventListener("click", closeSession);
-  root.querySelectorAll<HTMLButtonElement>("[data-train-mod]").forEach((b) => b.addEventListener("click", () => startSession("drill", b.dataset.trainMod)));
+  root.querySelectorAll<HTMLButtonElement>("[data-train-mod]").forEach((b) => b.addEventListener("click", () => void startSession("drill", b.dataset.trainMod)));
   root.querySelectorAll<HTMLButtonElement>("[data-mod-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const f = btn.dataset.modFilter;

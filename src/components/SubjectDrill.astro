@@ -1,16 +1,6 @@
 ---
-import { renderRichText } from "../lib/katex.js";
-
-export interface RawDrillQuestion {
-  qid: string;
-  moduleSlug: string;
-  moduleTitle: string;
-  reportHref?: string;
-  prompt: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-}
+import type { RawDrillQuestion } from "../lib/_renderPayloads.js";
+export type { RawDrillQuestion };
 
 interface ModuleRow {
   slug: string;
@@ -36,19 +26,11 @@ interface Props {
 }
 
 const { subjectKey, subjectTitle, deadlineLabel, deadlineBadge, daysUntilExam, questions, modules, embedded = false } = Astro.props;
-const rendered = questions.map((q) => ({
-  qid: q.qid,
-  moduleSlug: q.moduleSlug,
-  moduleTitle: q.moduleTitle,
-  reportHref: q.reportHref ?? "",
-  promptHtml: renderRichText(q.prompt),
-  optionsHtml: q.options.map((o) => renderRichText(o)),
-  correctIndex: q.correctIndex,
-  explanationHtml: renderRichText(q.explanation),
-}));
+const questionRefs = questions.map((q) => ({ qid: q.qid, moduleSlug: q.moduleSlug }));
+const questionsUrl = `/data/drill/${subjectKey}.json`;
 const firstMod = modules[0];
 ---
-<section class="card" id="drill-root" data-subject-key={subjectKey} data-exam-days={daysUntilExam ?? ""} data-questions={JSON.stringify(rendered)}>
+<section class="card" id="drill-root" data-subject-key={subjectKey} data-exam-days={daysUntilExam ?? ""} data-question-refs={JSON.stringify(questionRefs)} data-questions-url={questionsUrl}>
   <div class="section-head" style="gap:10px;align-items:flex-start;">
     <div>
       {embedded ? (
@@ -66,12 +48,12 @@ const firstMod = modules[0];
     <button class="btn small" type="button" id="drill-sound-btn">Dźwięk: WŁ</button>
   </div>
 
-  {rendered.length > 0 && (
+  {questionRefs.length > 0 && (
     <div id="drill-dashboard">
       <div style="margin:12px 0 14px;padding:12px;border:1px solid var(--line);background:var(--soft);">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <strong class="mono" style="font-size:0.84rem;">OPANOWANE PYTANIA</strong>
-          <span class="mono" id="drill-readiness-label" style="font-size:0.9rem;font-weight:700;">0 / {rendered.length} (0%)</span>
+          <span class="mono" id="drill-readiness-label" style="font-size:0.9rem;font-weight:700;">0 / {questionRefs.length} (0%)</span>
         </div>
         <div style="position:relative;width:100%;height:8px;background:var(--bg);border:1px solid var(--line-strong);">
           <div id="drill-readiness-bar" style="height:100%;width:0%;background:var(--ok);transition:width 220ms ease;"></div>
@@ -89,7 +71,7 @@ const firstMod = modules[0];
           TRENUJ TERAZ (8 PYTAŃ)
         </button>
         <button class="btn" type="button" id="start-exam-btn" style="flex:1 1 220px;min-height:48px;justify-content:center;text-align:center;font-size:0.96rem;">
-          PRÓBNE ZALICZENIE ({Math.min(10, rendered.length)} PYTAŃ)
+          PRÓBNE ZALICZENIE ({Math.min(10, questionRefs.length)} PYTAŃ)
         </button>
       </div>
     </div>

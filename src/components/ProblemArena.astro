@@ -1,5 +1,4 @@
 ---
-import { renderRichText } from "../lib/katex.js";
 import type { RawArenaProblem } from "../lib/_arenaData.js";
 
 interface ModuleRow {
@@ -34,29 +33,18 @@ const {
   modules,
 } = Astro.props;
 
-const rendered = problems.map((p) => ({
+const problemRefs = problems.map((p) => ({
   pid: p.pid,
   moduleSlug: p.moduleSlug,
   moduleTitle: p.moduleTitle,
   difficulty: p.difficulty,
-  statementHtml: renderRichText(p.statementMd),
-  formulasHtml: p.formulasMd.map((f) => renderRichText(f)),
-  strategy: p.strategyPrompt
-    ? {
-        optionsHtml: p.strategyPrompt.options.map((o) => renderRichText(o)),
-        correctIndex: p.strategyPrompt.correctIndex,
-        whyHtml: renderRichText(p.strategyPrompt.why),
-      }
-    : null,
-  hintsHtml: p.hints.map((h) => renderRichText(h)),
-  stepsHtml: p.solutionStepsMd.map((s) => renderRichText(s)),
-  answerHtml: renderRichText(p.answerMd),
 }));
+const problemsUrl = `/data/arena/${subjectKey}.json`;
 const defaultMuted = subjectKey === "s1/matematyka" ? ["macierze-i-uklady"] : [];
 const defaultMutedSet = new Set(defaultMuted);
 const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).length;
 ---
-<section class="card" id="arena-root" data-mode={mode} data-subject-key={subjectKey} data-default-muted={JSON.stringify(defaultMuted)} data-problems={JSON.stringify(rendered)}>
+<section class="card" id="arena-root" data-mode={mode} data-subject-key={subjectKey} data-default-muted={JSON.stringify(defaultMuted)} data-problem-refs={JSON.stringify(problemRefs)} data-problems-url={problemsUrl}>
   <div class="section-head" style="gap:10px;align-items:flex-start;">
     <div>
       <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">
@@ -76,7 +64,7 @@ const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).l
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0;">
       <div style="padding:10px;border:1px solid var(--line);background:var(--soft);">
         <div class="row-meta mono">OPANOWANE</div>
-        <strong class="mono" id="arena-mastered" style="font-size:1.15rem;">0 / {rendered.length}</strong>
+        <strong class="mono" id="arena-mastered" style="font-size:1.15rem;">0 / {problemRefs.length}</strong>
         <div style="height:5px;background:var(--bg);border:1px solid var(--line-strong);margin-top:5px;">
           <div id="arena-mastered-bar" style="height:100%;width:0%;background:var(--ok);transition:width 220ms ease;"></div>
         </div>

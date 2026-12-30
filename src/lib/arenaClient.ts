@@ -1,9 +1,13 @@
-import { computeArenaStats, pickDailySet } from "./arenaEngine.js";
+import { computeArenaStats, pickDailySet, type ArenaProblemRef } from "./arenaEngine.js";
 import { createArenaTone, DIFF_CLASS, DIFF_LABEL, readArenaState, saveArenaState, todayWarsaw, type ClientProblem } from "./_arenaHelpers.js";
+import { loadCachedJson } from "./_jsonLoader.js";
 import { renderArenaProblem } from "./_arenaSession.js";
 
+type ProblemRefWithTitle = ArenaProblemRef & { moduleTitle: string };
+
 export function mountProblemArena(root: HTMLElement): void {
-  const problems = JSON.parse(root.dataset.problems || "[]") as ClientProblem[];
+  const problemRefs = JSON.parse(root.dataset.problemRefs || "[]") as ProblemRefWithTitle[];
+  const problemsUrl = root.dataset.problemsUrl || "";
   const defaultMuted = JSON.parse(root.dataset.defaultMuted || "[]") as string[];
   const storageKey = `tpg:arena:${root.dataset.subjectKey || "s1/default"}`;
   const readState = () => readArenaState(storageKey, defaultMuted);
@@ -30,6 +34,7 @@ export function mountProblemArena(root: HTMLElement): void {
     });
   }
 
+  let loadedProblems: ClientProblem[] | null = null;
   let queue: ClientProblem[] = [];
   let idx = 0;
   let genCount: 3 | 5 = 3;
@@ -39,9 +44,26 @@ export function mountProblemArena(root: HTMLElement): void {
   const statusTag = (st: string | undefined) =>
     st === "mastered" ? "✓ OPANOWANE" : st === "learning" ? "◐ Z PODPOWIEDZIĄ" : st === "failed" ? "✗ DO POPRAWY" : "NOWE";
 
+  async function ensureProblems(): Promise<ClientProblem[] | null> {
+    if (loadedProblems) return loadedProblems;
+    if (!problemsUrl) return [];
+    try {
+      loadedProblems = await loadCachedJson<ClientProblem[]>(problemsUrl);
+      return loadedProblems;
+    } catch {
+      return null;
+    }
+  }
+
+  function showLoadError(container: HTMLElement | null, retryFn: () => void): void {
+    if (!container) return;
+    container.innerHTML = `<div style="padding:10px;border:1px solid var(--danger);color:var(--danger);">Nie udało się pobrać zadań. Sprawdź połączenie i spróbuj ponownie. <button class="btn small" type="button" data-retry-load style="margin-left:8px;">Spróbuj ponownie</button></div>`;
+    container.querySelector("[data-retry-load]")?.addEventListener("click", retryFn);
+  }
+
   function renderDashboard(): void {
     const state = readState();
-    const st = computeArenaStats(problems, state, today);
+    const st = computeArenaStats(problemRefs, state, today);
     const setText = (id: string, txt: string) => { const el = byId(id); if (el) el.textContent = txt; };
     setText("arena-mastered", `${st.mastered} / ${st.total}`);
     setText("arena-active7", `${st.active7} / 7 dni`);
@@ -66,12 +88,12 @@ export function mountProblemArena(root: HTMLElement): void {
     for (const chip of scopeChips) chip.classList.toggle("active", !muted.has(chip.dataset.scopeMod || ""));
     for (const cb of countBtns) cb.classList.toggle("active", Number(cb.dataset.genCount) === genCount);
 
-    const daily = pickDailySet(problems, state, today, { count: genCount, salt });
-    dailyListEl.innerHTML = daily
+    const dailyRefs = pickDailySet(problemRefs, state, today, { count: genCount, salt });
+    dailyListEl.innerHTML = dailyRefs
       .map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);background:var(--bg);"><div style="min-width:0;flex:1;"><span class="badge ${DIFF_CLASS[p.difficulty]} mono">${i + 1}. ${DIFF_LABEL[p.difficulty]}</span> <strong style="margin-left:6px;">${p.moduleTitle}</strong></div><div style="display:flex;gap:8px;align-items:center;"><span class="row-meta mono">${statusTag(state.records[p.pid]?.status)}</span><button class="btn small" type="button" data-daily-idx="${i}">Otwórz</button></div></div>`)
       .join("");
     dailyListEl.querySelectorAll<HTMLButtonElement>("[data-daily-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => startQueue(daily, Number(btn.dataset.dailyIdx)));
+      btn.addEventListener("click", () => void startByPids(dailyRefs.map((r) => r.pid), Number(btn.dataset.dailyIdx), null));
     });
   }
 
@@ -85,7 +107,7 @@ export function mountProblemArena(root: HTMLElement): void {
   }
 
   function openModulePicker(slug: string): void {
-    const pool = problems.filter((p) => p.moduleSlug === slug).sort((a, b) => a.difficulty - b.difficulty);
+    const pool = problemRefs.filter((p) => p.moduleSlug === slug).sort((a, b) => a.difficulty - b.difficulty);
     const listEl = byId("ap-list");
     const titleEl = byId("ap-title");
     if (!pool.length || !listEl || !picker) return;
@@ -95,10 +117,7 @@ export function mountProblemArena(root: HTMLElement): void {
       .map((p, i) => `<button class="btn" type="button" data-pick-idx="${i}" style="justify-content:space-between;width:100%;min-height:44px;gap:8px;"><span><span class="badge ${DIFF_CLASS[p.difficulty]} mono">${DIFF_LABEL[p.difficulty]}</span> <span style="margin-left:6px;">Zadanie ${i + 1}</span></span><span class="row-meta mono">${statusTag(state.records[p.pid]?.status)}</span></button>`)
       .join("");
     listEl.querySelectorAll<HTMLButtonElement>("[data-pick-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        returnToPickerSlug = slug;
-        startQueue(pool, Number(btn.dataset.pickIdx));
-      });
+      btn.addEventListener("click", () => void startByPids(pool.map((r) => r.pid), Number(btn.dataset.pickIdx), slug));
     });
     if (dash) dash.hidden = true;
     if (mods) mods.hidden = true;
@@ -125,14 +144,24 @@ export function mountProblemArena(root: HTMLElement): void {
     });
   }
 
-  function startQueue(list: ClientProblem[], startAt = 0): void {
-    if (!list.length) return;
-    queue = list;
-    idx = startAt;
+  async function startByPids(pids: string[], startAt: number, backSlug: string | null): Promise<void> {
+    if (!pids.length) return;
     if (dash) dash.hidden = true;
     if (mods) mods.hidden = true;
     if (picker) picker.hidden = true;
     if (sess) sess.hidden = false;
+    const body = byId("as-body");
+    if (body && !loadedProblems) body.innerHTML = `<p class="muted mono">Ładowanie zadań...</p>`;
+    const all = await ensureProblems();
+    if (!all) {
+      showLoadError(body, () => void startByPids(pids, startAt, backSlug));
+      return;
+    }
+    const byPid = new Map(all.map((p) => [p.pid, p]));
+    queue = pids.map((id) => byPid.get(id)).filter((p): p is ClientProblem => Boolean(p));
+    if (!queue.length) { showHome(); return; }
+    returnToPickerSlug = backSlug;
+    idx = Math.min(startAt, queue.length - 1);
     showNext();
   }
 
@@ -141,7 +170,10 @@ export function mountProblemArena(root: HTMLElement): void {
     else showHome();
   });
   byId("ap-close")?.addEventListener("click", showHome);
-  byId("arena-start-daily")?.addEventListener("click", () => startQueue(pickDailySet(problems, readState(), today, { count: genCount, salt }), 0));
+  byId("arena-start-daily")?.addEventListener("click", () => {
+    const daily = pickDailySet(problemRefs, readState(), today, { count: genCount, salt });
+    void startByPids(daily.map((p) => p.pid), 0, null);
+  });
   byId("arena-reroll")?.addEventListener("click", () => { salt += 1; renderDashboard(); });
   for (const cb of countBtns) {
     cb.addEventListener("click", () => { genCount = Number(cb.dataset.genCount) === 5 ? 5 : 3; renderDashboard(); });
@@ -164,8 +196,8 @@ export function mountProblemArena(root: HTMLElement): void {
   });
   retryBtn?.addEventListener("click", () => {
     const state = readState();
-    const failed = problems.filter((p) => state.records[p.pid]?.status === "failed");
-    if (failed.length) { returnToPickerSlug = null; startQueue(failed, 0); }
+    const failed = problemRefs.filter((p) => state.records[p.pid]?.status === "failed");
+    if (failed.length) void startByPids(failed.map((p) => p.pid), 0, null);
   });
   root.querySelectorAll<HTMLButtonElement>("[data-arena-mod]").forEach((btn) => {
     btn.addEventListener("click", () => openModulePicker(btn.dataset.arenaMod || ""));
