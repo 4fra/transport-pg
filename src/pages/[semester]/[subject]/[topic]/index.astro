@@ -92,7 +92,12 @@ const flashNum = hasFlashcards ? ++stepNum : 0;
 
   {hasPractice && (
     <section data-pane="practice" hidden={Boolean(mod.cheatSheet)}>
-      <ProblemSetViewer problemSet={problemSet!} storagePrefix={doneKey} />
+      <ProblemSetViewer
+        problemSet={problemSet!}
+        storagePrefix={doneKey}
+        arenaSubjectKey={`${semester.slug}/${subject.slug}`}
+        moduleSlug={mod.slug}
+      />
       {hasQuiz && (
         <div style="display:flex;justify-content:flex-end;">
           <button class="btn primary" type="button" data-go-tab="quiz">Przejdź do quizu →</button>

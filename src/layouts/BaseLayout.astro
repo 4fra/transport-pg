@@ -58,6 +58,9 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   </header>
 
   <main class="container" id="main-content" tabindex="-1" data-pagefind-body>
+    <p id="tpg-storage-warn" role="alert" hidden style="margin:0 0 12px;padding:8px 10px;border:1px solid var(--warn);color:var(--warn);font-size:0.84rem;">
+      Uwaga: przeglądarka blokuje zapis lokalny (localStorage). Postęp nie zostanie zapamiętany po odświeżeniu.
+    </p>
     <slot />
   </main>
 
@@ -82,6 +85,10 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
 
   <script is:inline>
     (() => {
+      window.__tpgWarnStorage = () => {
+        const w = document.getElementById("tpg-storage-warn");
+        if (w) w.hidden = false;
+      };
       const input = document.getElementById("pf-input");
       const results = document.getElementById("pf-results");
       if (!input || !results) return;

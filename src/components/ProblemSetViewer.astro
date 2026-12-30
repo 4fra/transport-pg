@@ -5,12 +5,15 @@ import { renderRichText } from "../lib/katex.js";
 interface Props {
   problemSet: ProblemSet;
   storagePrefix: string;
+  arenaSubjectKey?: string;
+  moduleSlug?: string;
 }
 
-const { problemSet, storagePrefix } = Astro.props;
+const { problemSet, storagePrefix, arenaSubjectKey, moduleSlug } = Astro.props;
 const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: "Zaawansowane" };
+const arenaKey = arenaSubjectKey ? `tpg:arena:${arenaSubjectKey}` : "";
 ---
-<div class="card" id="problem-viewer" data-prefix={storagePrefix}>
+<div class="card" id="problem-viewer" data-prefix={storagePrefix} data-arena-key={arenaKey} data-module-slug={moduleSlug ?? ""}>
   <div class="section-head">
     <h3 style="margin:0;">{problemSet.title}</h3>
     <span class="badge">Zweryfikowane w SymPy ✓</span>
@@ -20,6 +23,7 @@ const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: 
     <article
       style="border-top:1px solid var(--line);padding:14px 0;"
       data-problem-id={`${storagePrefix}:${p.id}`}
+      data-pid={moduleSlug ? `${moduleSlug}:${p.id}` : p.id}
       data-total-steps={p.solutionStepsMd.length}
     >
       <div class="section-head" style="margin-bottom:6px;">
@@ -69,18 +73,26 @@ const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: 
 
 <script is:inline>
   (() => {
-    const key = "tpg:review";
-    const read = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; } };
-    const save = (v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
+    const viewer = document.getElementById("problem-viewer");
+    const arenaKey = viewer?.dataset.arenaKey || "";
+    const legacyKey = "tpg:review";
+    const readJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } };
+    const saveJson = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch { window.__tpgWarnStorage?.(); }
+    };
+    const todayWarsaw = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
     function paint(article, state) {
       article.querySelector('[data-mark="known"]')?.classList.toggle("active", state === "known");
       article.querySelector('[data-mark="review"]')?.classList.toggle("active", state === "review");
     }
 
-    const store = read();
+    const legacy = readJson(legacyKey);
+    const arenaState = arenaKey ? readJson(arenaKey) : null;
+    const records = arenaState?.records || {};
     for (const article of document.querySelectorAll("[data-problem-id]")) {
       const id = article.dataset.problemId;
+      const pid = article.dataset.pid;
       const total = Number(article.dataset.totalSteps || 0);
       let shown = 0;
       const nextBtn = article.querySelector("[data-step-next]");
@@ -102,15 +114,42 @@ const diffLabels: Record<number, string> = { 1: "Podstawowe", 2: "Średnie", 3: 
       allBtn?.addEventListener("click", () => { shown = total; paintSteps(); });
       resetBtn?.addEventListener("click", () => { shown = 0; paintSteps(); });
 
-      paint(article, store[id]);
+      const recStatus = records[pid]?.status;
+      const initial = recStatus === "mastered" ? "known" : recStatus === "failed" ? "review" : legacy[id];
+      paint(article, initial);
+
       article.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-mark]");
         if (!btn) return;
         const mark = btn.dataset.mark;
-        const next = read();
-        next[id] = next[id] === mark ? null : mark;
-        save(next);
-        paint(article, next[id]);
+        const nextLegacy = readJson(legacyKey);
+        const curArena = arenaKey ? readJson(arenaKey) : null;
+        const curRec = curArena?.records?.[pid]?.status;
+        const curState = curRec === "mastered" ? "known" : curRec === "failed" ? "review" : nextLegacy[id];
+        const nextState = curState === mark ? null : mark;
+        nextLegacy[id] = nextState;
+        saveJson(legacyKey, nextLegacy);
+        if (arenaKey) {
+          const st = curArena || {};
+          const nextRecs = { ...(st.records || {}) };
+          const today = todayWarsaw();
+          if (nextState === "known") {
+            nextRecs[pid] = { status: "mastered", attempts: (nextRecs[pid]?.attempts || 0) + 1, lastDate: today, nextDueDate: today };
+          } else if (nextState === "review") {
+            nextRecs[pid] = { status: "failed", attempts: (nextRecs[pid]?.attempts || 0) + 1, lastDate: today, nextDueDate: today };
+          } else {
+            delete nextRecs[pid];
+          }
+          const activeDates = Array.isArray(st.activeDates) ? st.activeDates : [];
+          const nextDates = nextState === "known" && !activeDates.includes(today) ? [...activeDates, today].slice(-30) : activeDates;
+          saveJson(arenaKey, {
+            records: nextRecs,
+            activeDates: nextDates,
+            dailyDone: st.dailyDone || {},
+            ...(Array.isArray(st.mutedModules) ? { mutedModules: st.mutedModules } : {}),
+          });
+        }
+        paint(article, nextState);
       });
     }
   })();

@@ -1,6 +1,7 @@
 ---
 import type { Catalog } from "../schemas/content.js";
-import { countSubjectArtifacts, loadQuiz } from "../lib/catalog.js";
+import { countSubjectArtifacts, loadProblemSet, loadQuiz } from "../lib/catalog.js";
+import { arenaStorageKey, isArenaSubjectSlug } from "../lib/_storageKeys.js";
 
 interface Props {
   semester: Catalog["semesters"][number];
@@ -15,15 +16,25 @@ const { semester } = Astro.props;
   <ul class="row-list">
     {semester.subjects.map((subj) => {
       const stats = countSubjectArtifacts(subj);
+      const isArena = isArenaSubjectSlug(subj.slug);
       const qids: string[] = [];
+      const pids: string[] = [];
       for (const mod of subj.modules) {
         const q = loadQuiz(mod.quizPath);
         if (q) q.questions.forEach((it) => qids.push(`${semester.slug}/${subj.slug}/${mod.slug}:${it.id}`));
+        if (isArena) {
+          const ps = loadProblemSet(mod.problemSetPath);
+          if (ps) ps.problems.forEach((p) => pids.push(`${mod.slug}:${p.id}`));
+        }
       }
-      (subj.extraQuizPaths ?? []).forEach((qp, qi) => {
-        const q = loadQuiz(qp);
-        if (q) q.questions.forEach((it) => qids.push(`${semester.slug}/${subj.slug}/extra-${qi}:${it.id}`));
-      });
+      if (!isArena) {
+        (subj.extraQuizPaths ?? []).forEach((qp, qi) => {
+          const q = loadQuiz(qp);
+          if (q) q.questions.forEach((it) => qids.push(`${semester.slug}/${subj.slug}/extra-${qi}:${it.id}`));
+        });
+      }
+      const uniquePids = [...new Set(pids)];
+      const showPct = isArena ? uniquePids.length > 0 : qids.length > 0;
       const badges = [
         stats.modules ? `${stats.modules} dz.` : "w przygotowaniu",
         stats.problems ? `${stats.problems} zad.` : "",
@@ -31,11 +42,16 @@ const { semester } = Astro.props;
         stats.flashcards ? `${stats.flashcards} fiszek` : "",
       ].filter(Boolean);
       return (
-        <li data-subject-row={`${semester.slug}/${subj.slug}`} data-qids={JSON.stringify(qids)}>
+        <li
+          data-subject-row={`${semester.slug}/${subj.slug}`}
+          data-arena-key={isArena ? arenaStorageKey(`${semester.slug}/${subj.slug}`) : ""}
+          data-pids={isArena ? JSON.stringify(uniquePids) : ""}
+          data-qids={!isArena ? JSON.stringify(qids) : ""}
+        >
           <div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <strong><a href={`/${semester.slug}/${subj.slug}`} style="text-decoration:none;">{subj.title}</a></strong>
-              {qids.length > 0 && <span class="badge mono" data-mastery-pct>0%</span>}
+              {showPct && <span class="badge mono" data-mastery-pct title={isArena ? "Opanowane zadania w Arenie" : "Opanowane pytania"}>0%</span>}
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:3px;" class="row-meta">
               {badges.map((b) => <span>{b}</span>)}
@@ -55,15 +71,26 @@ const { semester } = Astro.props;
     try {
       const m = JSON.parse(localStorage.getItem("tpg:mastery") || "{}");
       for (const row of document.querySelectorAll("[data-subject-row]")) {
-        const qids = JSON.parse(row.dataset.qids || "[]");
-        if (!qids.length) continue;
-        const done = qids.filter((id) => m[id]?.box >= 3).length;
-        const pct = Math.round((done / qids.length) * 100);
         const el = row.querySelector("[data-mastery-pct]");
-        if (el) {
+        if (!el) continue;
+        const arenaKey = row.dataset.arenaKey || "";
+        let pct = 0;
+        if (arenaKey) {
+          const pids = JSON.parse(row.dataset.pids || "[]");
+          if (!pids.length) continue;
+          const st = JSON.parse(localStorage.getItem(arenaKey) || "{}");
+          const recs = st.records || {};
+          const done = pids.filter((id) => recs[id]?.status === "mastered").length;
+          pct = Math.round((done / pids.length) * 100);
+          el.textContent = `${pct}% (${done}/${pids.length} zad.)`;
+        } else {
+          const qids = JSON.parse(row.dataset.qids || "[]");
+          if (!qids.length) continue;
+          const done = qids.filter((id) => m[id]?.box >= 3).length;
+          pct = Math.round((done / qids.length) * 100);
           el.textContent = `${pct}%`;
-          if (pct >= 51) { el.style.borderColor = "var(--ok)"; el.style.color = "var(--ok)"; }
         }
+        if (pct >= 51) { el.style.borderColor = "var(--ok)"; el.style.color = "var(--ok)"; }
       }
     } catch {}
   })();

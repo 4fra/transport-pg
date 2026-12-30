@@ -48,7 +48,11 @@ export function readArenaState(key: string, defaultMuted: string[] = []): ArenaS
 }
 
 export function saveArenaState(key: string, s: ArenaState): void {
-  try { localStorage.setItem(key, JSON.stringify(s)); } catch {}
+  try {
+    localStorage.setItem(key, JSON.stringify(s));
+  } catch {
+    (window as unknown as { __tpgWarnStorage?: () => void }).__tpgWarnStorage?.();
+  }
 }
 
 export function createArenaTone() {

@@ -138,6 +138,8 @@ const uid = "pulapki-duel";
     document.addEventListener("keydown", (e) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) return;
       if (root.offsetParent === null || idx >= pool.length) return;
+      const drillSess = document.getElementById("drill-session");
+      if (drillSess && !drillSess.hidden) return;
       if ((e.key === "1" || e.key === "2") && !duelLocked) {
         const btn = body.querySelector(`[data-dopt="${Number(e.key) - 1}"]`);
         btn?.click();

@@ -38,8 +38,12 @@ const rendered = quiz.questions.map((q) => ({
     if (!root || !body || !scoreEl) return;
     const allQuestions = JSON.parse(root.dataset.quiz || "[]");
     const key = root.dataset.key || "default";
-    const readBest = () => { try { return JSON.parse(localStorage.getItem("tpg:quizBest") || "{}"); } catch { return {}; } };
-    const saveBest = (v) => { try { localStorage.setItem("tpg:quizBest", JSON.stringify(v)); } catch {} };
+    const readJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } };
+    const saveJson = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch { window.__tpgWarnStorage?.(); }
+    };
+    const readBest = () => readJson("tpg:quizBest");
+    const saveBest = (v) => saveJson("tpg:quizBest", v);
 
     const shuffleQ = (q) => {
       const order = q.optionsHtml.map((text, i) => ({ text, isCorrect: i === q.correctIndex }));
@@ -74,6 +78,18 @@ const rendered = quiz.questions.map((q) => ({
       const ok = optIdx === q.correctIndex;
       if (ok) score += 1;
       else missed.push(q);
+      const mastery = readJson("tpg:mastery");
+      const qid = `${key}:${q.id}`;
+      const prev = mastery[qid] || {};
+      const box = ok ? Math.min(4, (prev.box || 1) + 1) : 1;
+      const days = box === 1 ? 0 : box === 2 ? 1 : box === 3 ? 3 : 7;
+      mastery[qid] = {
+        box,
+        reps: (prev.reps || 0) + 1,
+        wrong: (prev.wrong || 0) + (ok ? 0 : 1),
+        due: Date.now() + days * 86400000,
+      };
+      saveJson("tpg:mastery", mastery);
       body.querySelectorAll("[data-opt]").forEach((b) => { b.disabled = true; });
       const fb = document.getElementById("quiz-feedback");
       if (fb) {

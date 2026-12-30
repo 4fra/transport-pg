@@ -24,7 +24,11 @@ const readJson = <T>(k: string, fallback: T): T => {
   try { return JSON.parse(localStorage.getItem(k) || "") as T; } catch { return fallback; }
 };
 const saveJson = (k: string, v: unknown) => {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    (window as unknown as { __tpgWarnStorage?: () => void }).__tpgWarnStorage?.();
+  }
 };
 
 function createTone() {
