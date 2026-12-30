@@ -29,7 +29,7 @@ const uid = trackId || `aud-${src.replace(/[^a-z0-9]+/gi, "-")}`;
       <button class="btn small" type="button" data-rate="1.25" aria-pressed="false">1.25x</button>
       <button class="btn small" type="button" data-rate="1.5" aria-pressed="false">1.5x</button>
       <button class="btn small" type="button" data-rate="2" aria-pressed="false">2.0x</button>
-      <span class="badge mono" data-audio-status hidden></span>
+      <span class="mono" data-audio-status hidden style="display:inline-flex;align-items:center;min-height:34px;font-size:0.8rem;font-weight:700;padding:0 4px;"></span>
       <a class="btn small" href={src} download style="margin-left:auto;">Pobierz ↓</a>
     </div>
   </div>
@@ -44,7 +44,7 @@ const uid = trackId || `aud-${src.replace(/[^a-z0-9]+/gi, "-")}`;
   >
     <summary class="btn small" style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;">
       <span>{durationMin && <span class="row-meta" style="margin-right:8px;">~{durationMin} min</span>}{title}</span>
-      <span class="badge mono" data-audio-status hidden></span>
+      <span class="mono" data-audio-status hidden style="font-size:0.78rem;font-weight:700;white-space:nowrap;"></span>
     </summary>
     <div style="margin-top:8px;padding:10px 12px;border:1px solid var(--line);background:var(--soft);">
       <audio controls preload="none" src={src} style="width:100%;height:40px;" data-audio-el></audio>

@@ -16,7 +16,7 @@ const { subjectTitle, deadlineLabel, deadlineBadge } = Astro.props;
 <section class="card" id="geo-workshop">
   <div class="section-head" style="gap:10px;align-items:flex-start;margin-bottom:6px;">
     <div style="min-width:0;">
-      <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h1>
+      <h1 style="font-size:1.3rem;text-transform:none;opacity:1;margin:0;">{subjectTitle}</h1>
       {deadlineLabel && (
         <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           {deadlineBadge && <span class={`badge badge-${deadlineBadge.toLowerCase()}`}>{deadlineBadge}</span>}
@@ -67,10 +67,7 @@ const { subjectTitle, deadlineLabel, deadlineBadge } = Astro.props;
 
   <div id="geo-session" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:12px;">
     <div class="geo-session-head">
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;">
-        <button class="btn small" type="button" id="geo-back-list">← Lista konstrukcji</button>
-        <span class="badge mono" id="geo-session-step-badge">Krok 0</span>
-      </div>
+      <button class="btn small" type="button" id="geo-back-list">← Lista konstrukcji</button>
       <button class="btn small" type="button" id="geo-dl-sheet">Czysty arkusz SVG ↓</button>
     </div>
 
@@ -78,7 +75,7 @@ const { subjectTitle, deadlineLabel, deadlineBadge } = Astro.props;
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="geo-exam-tabs"></div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span class="badge mono" id="geo-exam-timer">45:00</span>
+          <span class="geo-step-count" id="geo-exam-timer">45:00</span>
           <button class="btn small primary" type="button" id="geo-exam-finish">Zakończ i sprawdź kroki</button>
         </div>
       </div>

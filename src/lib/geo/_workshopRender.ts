@@ -113,7 +113,7 @@ export function renderPlayerHtml(c: GeoConstruction, opts: PlayerRenderOpts): st
         <div class="geo-stage">${svg}</div>
         <div class="geo-controls">
           <button class="btn small" type="button" id="geo-prev" ${stepIdx <= 0 || lockSteps ? "disabled" : ""}>← Poprzedni</button>
-          <span class="badge mono">${stepIdx === 0 ? "Krok 0 / " + totalSteps : `Krok ${stepIdx} / ${totalSteps}`}</span>
+          <span class="geo-step-count" aria-live="polite">Krok ${stepIdx} / ${totalSteps}</span>
           <button class="btn small primary" type="button" id="geo-next" ${stepIdx >= totalSteps || lockSteps ? "disabled" : ""}>Następny krok →</button>
           <button class="btn small" type="button" id="geo-show-all" ${lockSteps ? "disabled" : ""}>Całość</button>
           ${!lockSteps && stepIdx > 0 ? `<button class="btn small${blindMode ? " active" : ""}" type="button" id="geo-blind">${blindMode ? "Pokaż nową linię" : "Ukryj nową linię"}</button>` : ""}

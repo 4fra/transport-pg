@@ -5,9 +5,10 @@ import { renderRichText } from "../lib/katex.js";
 interface Props {
   deck: Flashcards;
   storageKey?: string;
+  embedded?: boolean;
 }
 
-const { deck, storageKey } = Astro.props;
+const { deck, storageKey, embedded = false } = Astro.props;
 const uid = `fc-${Math.random().toString(36).slice(2, 9)}`;
 const persistKey = storageKey ?? deck.topic;
 const rendered = deck.cards.map((c, idx) => ({
@@ -16,7 +17,7 @@ const rendered = deck.cards.map((c, idx) => ({
   backHtml: renderRichText(c.back),
 }));
 ---
-<div class="card" id={uid} data-cards={JSON.stringify(rendered)} data-key={persistKey} style="padding:14px;">
+<div class={embedded ? undefined : "card"} id={uid} data-cards={JSON.stringify(rendered)} data-key={persistKey} style={embedded ? "padding:4px 0;" : "padding:14px;"}>
   <div style="max-width:680px;margin:0 auto;">
     <div class="section-head" style="gap:8px;margin-bottom:8px;">
       <h3 style="margin:0;font-size:0.98rem;">{deck.title}</h3>

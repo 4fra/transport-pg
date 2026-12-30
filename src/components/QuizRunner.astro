@@ -21,8 +21,8 @@ const rendered = quiz.questions.map((q) => ({
   <div class="section-head">
     <h3 style="margin:0;">{quiz.title}</h3>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-      <span class="badge mono" id="quiz-best" hidden></span>
-      <span class="badge mono" id="quiz-score">0 / {rendered.length}</span>
+      <span class="row-meta mono" id="quiz-best" hidden></span>
+      <span class="mono" id="quiz-score" style="font-size:0.86rem;font-weight:700;">0 / {rendered.length}</span>
     </div>
   </div>
   <div id="quiz-body"></div>

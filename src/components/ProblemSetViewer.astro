@@ -16,7 +16,7 @@ const arenaKey = arenaSubjectKey ? `tpg:arena:${arenaSubjectKey}` : "";
 <div class="card" id="problem-viewer" data-prefix={storagePrefix} data-arena-key={arenaKey} data-module-slug={moduleSlug ?? ""}>
   <div class="section-head">
     <h3 style="margin:0;">{problemSet.title}</h3>
-    <span class="badge">Zweryfikowane w SymPy ✓</span>
+    <span class="row-meta">Wyniki sprawdzone obliczeniowo</span>
   </div>
 
   {problemSet.problems.map((p, idx) => (

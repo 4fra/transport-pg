@@ -225,7 +225,7 @@ const subjJsonLd = {
                 {subjectDecks.map((item) => (
                   <details class="fold">
                     <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
-                    <div style="margin-top:8px;"><FlashcardDeck deck={item.deck} storageKey={item.path} /></div>
+                    <div style="margin-top:8px;"><FlashcardDeck deck={item.deck} storageKey={item.path} embedded={true} /></div>
                   </details>
                 ))}
                 {mindMap && <MindMapTree root={mindMap} />}
@@ -251,7 +251,7 @@ const subjJsonLd = {
               {subjectDecks.map((item) => (
                 <details class="fold">
                   <summary>Fiszki: {item.deck.title} ({item.deck.cards.length})</summary>
-                  <div style="margin-top:8px;"><FlashcardDeck deck={item.deck} storageKey={item.path} /></div>
+                  <div style="margin-top:8px;"><FlashcardDeck deck={item.deck} storageKey={item.path} embedded={true} /></div>
                 </details>
               ))}
               {mindMap && <MindMapTree root={mindMap} />}

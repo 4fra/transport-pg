@@ -47,7 +47,7 @@ const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).l
 <section class="card" id="arena-root" data-mode={mode} data-subject-key={subjectKey} data-default-muted={JSON.stringify(defaultMuted)} data-problem-refs={JSON.stringify(problemRefs)} data-problems-url={problemsUrl}>
   <div class="section-head" style="gap:10px;align-items:flex-start;">
     <div>
-      <h1 style="font-size:1.35rem;text-transform:none;opacity:1;margin:0;">
+      <h1 style="font-size:1.3rem;text-transform:none;opacity:1;margin:0;">
         {mode === "daily" ? `${subjectTitle}: Generator zestawów dziennych` : subjectTitle}
       </h1>
       {deadlineLabel && (

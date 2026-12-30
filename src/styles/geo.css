@@ -19,6 +19,18 @@
 .geo-stage { border: 1px solid var(--line-strong); background: var(--bg); overflow: hidden; min-width: 0; }
 .geo-stage svg { display: block; width: 100%; height: auto; }
 .geo-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.geo-step-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (pointer: coarse) { .geo-step-count { min-height: 44px; } }
 .geo-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
 @media (max-width: 520px) {
   .geo-session-head .btn { padding: 6px 8px; font-size: 0.8rem; }

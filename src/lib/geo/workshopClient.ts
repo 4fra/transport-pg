@@ -25,7 +25,6 @@ export async function initGeoWorkshop(): Promise<void> {
   const listEl = document.getElementById("geo-list")!;
   const playerEl = document.getElementById("geo-player")!;
   const stepBar = document.getElementById("geo-step-bar") as HTMLElement | null;
-  const stepBadge = document.getElementById("geo-session-step-badge");
   const readinessLabel = document.getElementById("geo-readiness-label");
   const readinessBar = document.getElementById("geo-readiness-bar") as HTMLElement | null;
   const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-geo-filter]"));
@@ -148,9 +147,6 @@ export async function initGeoWorkshop(): Promise<void> {
     const totalSteps = c.steps.length - 1;
     const pct = totalSteps > 0 ? Math.round((stepIdx / totalSteps) * 100) : 100;
     if (stepBar) stepBar.style.width = `${pct}%`;
-    if (stepBadge) {
-      stepBadge.textContent = stepIdx === 0 ? `Krok 0 / ${totalSteps} (dane)` : `Krok ${stepIdx} / ${totalSteps}`;
-    }
     const nxt = nextConstruction();
     playerEl.innerHTML = renderPlayerHtml(c, {
       stepIdx,
