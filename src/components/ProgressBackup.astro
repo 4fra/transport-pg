@@ -1,0 +1,76 @@
+<details class="fold" id="progress-backup">
+  <summary>Kopia postępu (.json)</summary>
+  <p class="row-meta" style="margin:8px 0;">
+    Postęp zapisuje się lokalnie w przeglądarce (bez konta). Zrób kopię przed zmianą telefonu albo wyjściem z przeglądarki Messengera.
+  </p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <button class="btn small" type="button" id="pb-export">Eksportuj postęp (.json)</button>
+    <label class="btn small" style="cursor:pointer;">
+      Importuj postęp
+      <input type="file" accept="application/json,.json" id="pb-import" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
+    </label>
+  </div>
+  <p class="row-meta mono" id="pb-status" aria-live="polite" style="margin:8px 0 0;"></p>
+</details>
+
+<script>
+  import { collectProgressBackup, parseProgressBackup } from "../lib/_progressBackup.js";
+  import { trackEvent } from "../lib/analytics.js";
+
+  const exportBtn = document.getElementById("pb-export");
+  const importInput = document.getElementById("pb-import") as HTMLInputElement | null;
+  const statusEl = document.getElementById("pb-status");
+
+  const setMsg = (msg: string, err = false) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.style.color = err ? "var(--danger)" : "var(--ok)";
+  };
+
+  exportBtn?.addEventListener("click", () => {
+    try {
+      const entries: [string, string][] = [];
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i);
+        if (!k) continue;
+        const v = localStorage.getItem(k);
+        if (v !== null) entries.push([k, v]);
+      }
+      const payload = collectProgressBackup(entries);
+      const count = Object.keys(payload.keys).length;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `transport-pg-postep-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      trackEvent("progress_export", { keys: count });
+      setMsg(`Wyeksportowano ${count} sekcji postępu.`);
+    } catch {
+      setMsg("Nie udało się odczytać localStorage.", true);
+    }
+  });
+
+  importInput?.addEventListener("change", async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const clean = parseProgressBackup(text);
+      if (!clean) {
+        setMsg("Nieprawidłowy plik kopii postępu.", true);
+        return;
+      }
+      const entries = Object.entries(clean);
+      for (const [k, v] of entries) localStorage.setItem(k, v);
+      trackEvent("progress_import", { keys: entries.length });
+      setMsg(`Zaimportowano ${entries.length} sekcji. Odświeżanie...`);
+      window.setTimeout(() => window.location.reload(), 600);
+    } catch {
+      setMsg("Błąd odczytu lub zapisu pliku.", true);
+    } finally {
+      importInput.value = "";
+    }
+  });
+</script>

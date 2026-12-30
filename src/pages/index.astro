@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import NextDeadlineBar from "../components/NextDeadlineBar.astro";
 import SurvivalRadar from "../components/SurvivalRadar.astro";
 import SubjectTable from "../components/SubjectTable.astro";
+import ProgressBackup from "../components/ProgressBackup.astro";
 import { getRecentModules, loadCatalog } from "../lib/catalog.js";
 import { GCAL_SUBSCRIBE_URL, loadRadarSeed } from "../lib/radarSeed.js";
 
@@ -64,6 +65,8 @@ const recent = getRecentModules(catalog, 5);
             </ul>
           </details>
         )}
+
+        <ProgressBackup />
       </section>
     </div>
   </div>
