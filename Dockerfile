@@ -18,6 +18,7 @@ ENV NODE_ENV=production
 ENV PORT=3000
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/server ./server
+COPY --from=builder /app/content/shorts.json ./content/shorts.json
 COPY --from=builder /app/app.json ./app.json
 COPY --from=builder /app/package.json ./package.json
 EXPOSE 3000

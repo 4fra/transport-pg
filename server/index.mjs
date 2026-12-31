@@ -2,14 +2,20 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { handleApiRequest } from "./api/router.mjs";
+import { loadShortsIndex, openDatabase } from "./db.mjs";
+import { getConfig } from "./env.mjs";
 import { createRadarCache } from "./radarCache.mjs";
+import { closeAllLiveClients } from "./services/liveEvents.mjs";
+import { startTelegramBot } from "./services/telegramBot.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "../dist");
-const MEDIA_DIR = path.resolve(process.env.MEDIA_DIR || path.join(__dirname, "../media"));
+const config = getConfig();
+const MEDIA_DIR = config.mediaDir;
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
-const APP_VERSION = process.env.APP_VERSION || "0.1.0";
+const APP_VERSION = process.env.APP_VERSION || "0.2.0";
 const DEFAULT_ICS_URL =
   "https://calendar.google.com/calendar/ical/9dd2867008ed58c9b35c0ad33af7d092348b888ce8ac50e9921affff1da6186b%40group.calendar.google.com/public/basic.ics";
 const RADAR_ICS_URL = process.env.RADAR_ICS_URL || DEFAULT_ICS_URL;
@@ -37,11 +43,16 @@ const MIME = {
   ".ogg": "audio/ogg",
   ".mp3": "audio/mpeg",
   ".m4a": "audio/mp4",
+  ".mp4": "video/mp4",
   ".pf_fragment": "application/octet-stream",
   ".pf_index": "application/octet-stream",
   ".pf_meta": "application/octet-stream",
   ".pagefind": "application/octet-stream",
 };
+
+const db = openDatabase(path.join(config.dataDir, "community.sqlite"));
+const shortsIndex = loadShortsIndex(config.projectRoot);
+const telegramBot = startTelegramBot({ db, config, shortsIndex });
 
 const radar = createRadarCache({
   seedPath: path.join(DIST_DIR, "radar-seed.json"),
@@ -61,7 +72,6 @@ function resolveStaticPath(urlPath) {
   if (normalized.includes("..")) return null;
   const candidate = path.join(DIST_DIR, normalized);
   if (!candidate.startsWith(DIST_DIR)) return null;
-
   if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
   const asIndex = path.join(candidate, "index.html");
   if (fs.existsSync(asIndex) && fs.statSync(asIndex).isFile()) return asIndex;
@@ -70,18 +80,24 @@ function resolveStaticPath(urlPath) {
   return null;
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const method = req.method || "GET";
+  const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+
+  if (url.pathname.startsWith("/api/") && url.pathname !== "/api/radar.json") {
+    await handleApiRequest(req, res, url, { db, config, shortsIndex });
+    return;
+  }
+
   if (method !== "GET" && method !== "HEAD") {
     res.writeHead(405, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("Method Not Allowed");
     return;
   }
-  const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
 
   if (url.pathname === "/health") {
     const st = radar.getStatus();
-    const body = JSON.stringify({ status: "ok", version: APP_VERSION, ...st });
+    const body = JSON.stringify({ status: "ok", version: APP_VERSION, shorts: shortsIndex.size, ...st });
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
     res.end(method === "HEAD" ? undefined : body);
     return;
@@ -103,7 +119,13 @@ const server = http.createServer((req, res) => {
   if (url.pathname.startsWith("/media/")) {
     let rel;
     try { rel = decodeURIComponent(url.pathname.slice("/media/".length)); } catch { res.writeHead(400); res.end(); return; }
-    const target = path.join(MEDIA_DIR, path.posix.normalize(rel));
+    const normRel = path.posix.normalize(rel).replace(/^\/+/, "");
+    if (normRel === "_db" || normRel.startsWith("_db/") || normRel.includes("/_db/") || normRel.startsWith("..")) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    const target = path.join(MEDIA_DIR, normRel);
     if (!target.startsWith(MEDIA_DIR) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Not Found");
@@ -144,15 +166,12 @@ const server = http.createServer((req, res) => {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Frame-Options": "SAMEORIGIN",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.404fra.pl; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; font-src 'self' data:; connect-src 'self' https://analytics.404fra.pl; frame-ancestors 'self'; base-uri 'self'",
   };
   if (!filePath) {
     const notFoundHtml = path.join(DIST_DIR, "404.html");
     if (fs.existsSync(notFoundHtml) && fs.statSync(notFoundHtml).isFile()) {
-      res.writeHead(404, {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "no-store",
-        ...securityHeaders,
-      });
+      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...securityHeaders });
       if (method === "HEAD") { res.end(); return; }
       fs.createReadStream(notFoundHtml).pipe(res);
       return;
@@ -164,21 +183,10 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(filePath).toLowerCase();
   const mime = MIME[ext] || "application/octet-stream";
-  const immutable =
-    url.pathname.startsWith("/_astro/") ||
-    url.pathname.startsWith("/katex/fonts/") ||
-    url.pathname.startsWith("/pagefind/");
+  const immutable = url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/katex/fonts/") || url.pathname.startsWith("/pagefind/");
   const cacheControl = immutable ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate";
-
-  res.writeHead(200, {
-    "Content-Type": mime,
-    "Cache-Control": cacheControl,
-    ...securityHeaders,
-  });
-  if (method === "HEAD") {
-    res.end();
-    return;
-  }
+  res.writeHead(200, { "Content-Type": mime, "Cache-Control": cacheControl, ...securityHeaders });
+  if (method === "HEAD") { res.end(); return; }
   fs.createReadStream(filePath).pipe(res);
 });
 
@@ -187,6 +195,8 @@ server.listen(PORT, HOST, () => {
 });
 
 function shutdown() {
+  closeAllLiveClients();
+  telegramBot.stop();
   radar.stop();
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 5000).unref();
