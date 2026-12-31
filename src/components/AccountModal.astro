@@ -1,0 +1,78 @@
+<dialog id="acc-dialog" class="acc-dialog" aria-labelledby="acc-dialog-title">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+    <strong id="acc-dialog-title">Konto i synchronizacja postępu</strong>
+    <button type="button" class="btn small" id="acc-close-btn">Zamknij</button>
+  </div>
+
+  <div id="acc-guest-view">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button type="button" class="btn small active" data-acc-tab="login">Logowanie</button>
+      <button type="button" class="btn small" data-acc-tab="register">Nowe konto</button>
+      <button type="button" class="btn small" data-acc-tab="recover">Odzyskaj</button>
+    </div>
+
+    <form id="acc-login-form" data-acc-panel="login" class="acc-form">
+      <input name="nick" type="text" required minlength="2" maxlength="24" placeholder="Nick" autocomplete="username" />
+      <input name="password" type="password" required minlength="6" maxlength="128" placeholder="Hasło" autocomplete="current-password" />
+      <button type="submit" class="btn primary small">Zaloguj się</button>
+    </form>
+
+    <form id="acc-reg-form" data-acc-panel="register" class="acc-form" hidden>
+      <p class="row-meta" style="margin:0;">Bez maila. Po rejestracji dostaniesz jednorazowy kod odzyskiwania.</p>
+      <input name="nick" type="text" required minlength="2" maxlength="24" placeholder="Wybierz nick" autocomplete="username" />
+      <input name="password" type="password" required minlength="6" maxlength="128" placeholder="Hasło (min. 6 znaków)" autocomplete="new-password" />
+      <button type="submit" class="btn primary small">Załóż konto</button>
+    </form>
+
+    <form id="acc-rec-form" data-acc-panel="recover" class="acc-form" hidden>
+      <input name="nick" type="text" required placeholder="Twój nick" />
+      <input name="recoveryCode" type="text" required placeholder="Kod TPG-XXXX-XXXX-XXXX" />
+      <input name="newPassword" type="password" required minlength="6" maxlength="128" placeholder="Nowe hasło" autocomplete="new-password" />
+      <button type="submit" class="btn primary small">Zmień hasło</button>
+    </form>
+  </div>
+
+  <div id="acc-user-view" hidden>
+    <p style="margin:0 0 6px;">Zalogowano jako: <strong id="acc-user-nick"></strong></p>
+    <p id="acc-sync-meta" class="row-meta" style="margin:0 0 10px;">Synchronizacja automatyczna w tle.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn primary small" id="acc-sync-btn">Synchronizuj teraz</button>
+      <button type="button" class="btn small" id="acc-logout-btn">Wyloguj</button>
+    </div>
+  </div>
+
+  <div id="acc-recovery-box" hidden style="margin-top:12px;padding:10px;border:1px solid var(--warn);">
+    <div class="row-meta" style="color:var(--warn);">Zapisz ten jednorazowy kod odzyskiwania:</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;">
+      <code id="acc-recovery-code" class="mono" style="font-size:1rem;font-weight:700;"></code>
+      <button type="button" class="btn small" id="acc-copy-recovery">Kopiuj</button>
+    </div>
+  </div>
+
+  <p id="acc-status" class="row-meta" style="margin:10px 0 0;" aria-live="polite"></p>
+</dialog>
+
+<style>
+  .acc-dialog {
+    width: min(92vw, 420px);
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line-strong);
+    padding: 14px 16px;
+  }
+  .acc-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .acc-form { display: flex; flex-direction: column; gap: 8px; }
+  .acc-form input {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 7px 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--fg);
+  }
+</style>
+
+<script>
+  import { initAccountModal } from "../lib/accountClient.js";
+  initAccountModal();
+</script>

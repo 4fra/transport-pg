@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Transport PG", item: "https://transport.404fra.pl/" },
+    { "@type": "ListItem", position: 2, name: "Propozycje", item: "https://transport.404fra.pl/propozycje" },
+  ],
+};
+---
+<BaseLayout
+  title="Propozycje i błędy | Transport PG"
+  description="Tablica feedbacku od studentów: zgłaszaj błędy, proponuj nowe shortsy i podcasty oraz głosuj na najważniejsze tematy."
+  jsonLd={breadcrumbJsonLd}
+>
+  <p style="margin-top:0;"><a href="/" class="muted">← Przedmioty</a></p>
+
+  <section class="card">
+    <div class="section-head">
+      <h1 style="font-size:1.25rem;text-transform:none;opacity:1;margin:0;">Propozycje i zgłoszenia błędów</h1>
+    </div>
+    <p class="muted" style="margin:0 0 10px;">Napisz, jakiego shortsa, podcastu albo poprawki brakuje. Bez logowania.</p>
+
+    <form id="sug-form" style="display:flex;flex-direction:column;gap:8px;max-width:720px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:center;">
+        <select name="category" class="search-input" style="height:38px;">
+          <option value="short">Zaproponuj shortsa</option>
+          <option value="podcast">Zaproponuj podcast / temat</option>
+          <option value="blad">Zgłoś błąd w materiale</option>
+          <option value="pomysl">Pomysł na stronę</option>
+        </select>
+        <input id="sug-nick" name="nick" type="text" maxlength="24" placeholder="Nick (opcjonalnie)" class="search-input" style="height:38px;" />
+        <span id="sug-user-badge" class="row-meta" hidden style="display:inline-flex;align-items:center;height:38px;padding:0 6px;"></span>
+        <input id="sug-ctx" name="contextPath" type="text" maxlength="140" placeholder="Dotyczy (np. /shorts?ep=...)" class="search-input" style="height:38px;" />
+      </div>
+      <script is:inline>
+        try {
+          var n = localStorage.getItem("tpg:authNick");
+          if (n) {
+            var ni = document.getElementById("sug-nick");
+            var ub = document.getElementById("sug-user-badge");
+            if (ni) ni.hidden = true;
+            if (ub) { ub.textContent = "Jako: " + n; ub.hidden = false; }
+          }
+        } catch {}
+      </script>
+      <input id="sug-trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;" />
+      <input name="title" type="text" required minlength="4" maxlength="100" placeholder="Krótki tytuł (np. Short z metody linii odnośnej)" class="search-input" />
+      <textarea name="body" required minlength="5" maxlength="600" rows="3" placeholder="Opisz konkretnie, co dodać albo co poprawić..." class="search-input"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="btn primary small" type="submit">Wyślij propozycję</button>
+        <span id="sug-msg" class="row-meta" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>Tablica roku (głosuj +1)</h2>
+      <div id="sug-filters" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn small active" data-cat="all">Wszystkie</button>
+        <button type="button" class="btn small" data-cat="short">Shortsy</button>
+        <button type="button" class="btn small" data-cat="podcast">Podcasty</button>
+        <button type="button" class="btn small" data-cat="blad">Błędy</button>
+        <button type="button" class="btn small" data-cat="pomysl">Pomysły</button>
+      </div>
+    </div>
+    <ul class="row-list" id="sug-list"></ul>
+  </section>
+
+  <script>
+    import { initFeedbackPage } from "../lib/feedbackClient.js";
+    initFeedbackPage();
+  </script>
+</BaseLayout>

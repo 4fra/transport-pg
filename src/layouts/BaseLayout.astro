@@ -1,10 +1,12 @@
 ---
 import "../styles/xoss.css";
+import AccountModal from "../components/AccountModal.astro";
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  bare?: boolean;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -12,6 +14,7 @@ const {
   title,
   description = "Wszystkie materiały na 1. semestr Transportu PG: krótkie ściągi, zadania krok po kroku, quizy, fiszki, podcasty i terminy zaliczeń.",
   noindex = false,
+  bare = false,
   jsonLd,
 } = Astro.props;
 
@@ -22,7 +25,7 @@ const ogImageUrl = `${siteOrigin}/og-default.png?v=5`;
 const umamiUrl = (import.meta.env.PUBLIC_UMAMI_URL ?? "").trim().replace(/\/$/, "");
 const umamiWebsiteId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? "").trim();
 const umamiEnabled = Boolean(umamiUrl && umamiWebsiteId);
-const issueUrl = `https://github.com/4fra/transport-pg/issues/new?title=${encodeURIComponent(`[Błąd] ${Astro.url.pathname}`)}&body=${encodeURIComponent(`Strona: ${canonicalUrl}\nOpis błędu:\n`)}`;
+const issueUrl = `/propozycje?from=${encodeURIComponent(Astro.url.pathname)}`;
 const buildStamp = new Intl.DateTimeFormat("pl-PL", {
   timeZone: "Europe/Warsaw",
   day: "2-digit",
@@ -71,14 +74,21 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
     <script defer src={`${umamiUrl}/script.js`} data-website-id={umamiWebsiteId}></script>
   )}
 </head>
-<body>
+<body class={bare ? "is-bare" : undefined}>
+  {bare ? (
+    <slot />
+  ) : (
+    <>
   <a class="skip-link" href="#main-content">Przejdź do treści</a>
   <header class="site-header">
     <div class="container header-row">
       <a class="brand" href="/">TRANSPORT PG<small>Semestr 1</small></a>
       <nav class="header-nav" aria-label="Nawigacja główna">
+        <a href="/shorts" aria-current={path.startsWith("/shorts") ? "page" : undefined}>Shortsy</a>
         <a href="/podcasty" aria-current={path.startsWith("/podcasty") ? "page" : undefined}>Podcasty</a>
         <a href="/radar" aria-current={path.startsWith("/radar") ? "page" : undefined}>Terminy</a>
+        <a href="/propozycje" aria-current={path.startsWith("/propozycje") ? "page" : undefined}>Propozycje</a>
+        <button type="button" class="btn small" id="acc-open-btn" style="min-height:30px;padding:3px 9px;">Konto</button>
       </nav>
       <div class="search-box" role="search">
         <input
@@ -93,6 +103,13 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
       </div>
     </div>
   </header>
+  <script is:inline>
+    try {
+      var n = localStorage.getItem("tpg:authNick");
+      var b = document.getElementById("acc-open-btn");
+      if (n && b) b.textContent = n;
+    } catch {}
+  </script>
 
   <main class="container" id="main-content" tabindex="-1" data-pagefind-body>
     <p id="tpg-storage-warn" role="alert" hidden style="margin:0 0 12px;padding:8px 10px;border:1px solid var(--warn);color:var(--warn);font-size:0.84rem;">
@@ -109,18 +126,22 @@ const buildStamp = new Intl.DateTimeFormat("pl-PL", {
           <span class="mono" style="opacity:0.85;">Aktualizacja: {buildStamp}</span>
         </div>
         <nav aria-label="Stopka" style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/shorts">shortsy</a>
           <a href="/podcasty">podcasty</a>
           <a href="/radar">terminarz</a>
-          <a href={issueUrl} target="_blank" rel="noopener" data-umami-event="error_report_click">zgłoś błąd</a>
+          <a href={issueUrl} data-umami-event="error_report_click">zgłoś błąd / propozycję</a>
           <a href="https://github.com/4fra/transport-pg" target="_blank" rel="noopener">github</a>
         </nav>
       </div>
       <p style="margin:8px 0 0;font-size:0.74rem;opacity:0.78;line-height:1.45;">
-        Nieoficjalny, niekomercyjny projekt studencki (niepowiązany z władzami Politechniki Gdańskiej). Autorskie notatki i wtórne opracowania ogólnych zagadnień programu studiów tworzone z udziałem AI; serwis nie publikuje oryginalnych slajdów, nagrań ani arkuszy zaliczeniowych. Nie zastępuje oficjalnych wytycznych przedmiotu. Kontakt w sprawie korekty lub usunięcia treści: <a href="mailto:404fra.dev@gmail.com">404fra.dev@gmail.com</a> lub <a href={issueUrl} target="_blank" rel="noopener">zgłoś błąd</a>.{umamiEnabled ? " Anonimowe statystyki odwiedzin bez cookies." : ""}
+        Nieoficjalny, niekomercyjny projekt studencki (niepowiązany z władzami Politechniki Gdańskiej). Autorskie notatki i wtórne opracowania ogólnych zagadnień programu studiów tworzone z udziałem AI; serwis nie publikuje oryginalnych slajdów ani arkuszy zaliczeniowych. Nie zastępuje oficjalnych wytycznych przedmiotu. Kontakt w sprawie korekty lub usunięcia treści: <a href="mailto:404fra.dev@gmail.com">404fra.dev@gmail.com</a> lub <a href={issueUrl} target="_blank" rel="noopener">zgłoś błąd</a>.{umamiEnabled ? " Anonimowe statystyki odwiedzin bez cookies." : ""}
       </p>
     </div>
   </footer>
+    </>
+  )}
 
+  <AccountModal />
   <script is:inline>
     (() => {
       window.__tpgWarnStorage = () => {

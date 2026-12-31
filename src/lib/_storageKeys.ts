@@ -8,6 +8,12 @@ export const AUDIO_AUTO_NEXT_KEY = "tpg:audioAutoNext";
 export const LAST_VISITED_KEY = "tpg:lastVisited";
 export const GEO_DONE_KEY = "tpg:geo:done";
 export const GEO_TUT_CLOSED_KEY = "tpg:geo:tutClosed";
+export const SHORTS_STATE_KEY = "tpg:shorts:state";
+export const SHORTS_STREAK_KEY = "tpg:shorts:streak";
+export const SHORTS_PREFS_KEY = "tpg:shorts:prefs";
+export const DEVICE_ID_KEY = "tpg:deviceId";
+export const GUEST_NICK_KEY = "tpg:guestNick";
+export const AUTH_NICK_KEY = "tpg:authNick";
 
 export function arenaStorageKey(subjectKey: string): string {
   return `tpg:arena:${subjectKey}`;

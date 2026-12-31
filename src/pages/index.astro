@@ -5,8 +5,9 @@ import ContinueBar from "../components/ContinueBar.astro";
 import PodcastStrip from "../components/PodcastStrip.astro";
 import SurvivalRadar from "../components/SurvivalRadar.astro";
 import SubjectTable from "../components/SubjectTable.astro";
+import ChangelogCard from "../components/ChangelogCard.astro";
 import ProgressBackup from "../components/ProgressBackup.astro";
-import { loadCatalog } from "../lib/catalog.js";
+import { loadCatalog, loadChangelog } from "../lib/catalog.js";
 import { listSemesterPodcasts } from "../lib/podcasts.js";
 import { GCAL_SUBSCRIBE_URL, loadRadarSeed } from "../lib/radarSeed.js";
 
@@ -14,6 +15,7 @@ const catalog = loadCatalog();
 const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semesters[0]!;
 const radar = loadRadarSeed();
 const podcasts = listSemesterPodcasts(activeSemester);
+const changelog = loadChangelog();
 const siteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -44,6 +46,8 @@ const siteJsonLd = {
         semesterSlug={activeSemester.slug}
         gcalSubscribeUrl={GCAL_SUBSCRIBE_URL}
       />
+
+      <ChangelogCard entries={changelog.entries} />
 
       <section class="card">
         {catalog.essentials.length > 0 && (

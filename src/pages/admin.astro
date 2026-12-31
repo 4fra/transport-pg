@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Panel admina | Transport PG" description="Moderacja i statystyki" noindex={true}>
+  <section class="card" id="adm-login-card" style="max-width:420px;">
+    <h2 style="margin:0 0 8px;font-size:1.2rem;">Panel admina</h2>
+    <form id="adm-login-form" style="display:flex;flex-direction:column;gap:8px;">
+      <input name="password" type="password" required placeholder="Hasło admina" class="search-input" />
+      <button type="submit" class="btn primary small">Zaloguj</button>
+      <span id="adm-login-msg" class="row-meta" style="color:var(--danger);"></span>
+    </form>
+  </section>
+
+  <section id="adm-panel" hidden>
+    <div class="card">
+      <div class="section-head">
+        <h1 style="margin:0;font-size:1.2rem;text-transform:none;opacity:1;">Kokpit moderacji</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn small" href="/api/admin/backup">Backup JSON</a>
+          <button type="button" class="btn small" id="adm-tg-test">Test Telegram</button>
+          <button type="button" class="btn small" id="adm-logout">Wyloguj</button>
+        </div>
+      </div>
+      <div id="adm-stats" class="row-meta" style="margin-bottom:8px;"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label class="row-meta" for="adm-guest-mode">Tryb komentarzy gości:</label>
+        <select id="adm-guest-mode" class="btn small" style="background:var(--bg);color:var(--fg);">
+          <option value="open">Otwarte (od razu)</option>
+          <option value="queue">Kolejka akceptacji</option>
+          <option value="accounts_only">Tylko zalogowani</option>
+          <option value="off">Wyłączone</option>
+        </select>
+        <span id="adm-msg" class="row-meta" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="btn small active" data-adm-tab="comments">Komentarze</button>
+      <button type="button" class="btn small" data-adm-tab="suggestions">Propozycje</button>
+      <button type="button" class="btn small" data-adm-tab="radar">Radar shortsów</button>
+      <button type="button" class="btn small" data-adm-tab="system">Changelog i bany</button>
+    </div>
+
+    <section class="card" data-adm-panel="comments"><ul class="row-list" id="adm-comments-list"></ul></section>
+    <section class="card" data-adm-panel="suggestions" hidden><ul class="row-list" id="adm-suggestions-list"></ul></section>
+    <section class="card" data-adm-panel="radar" hidden style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;text-align:left;">
+        <thead><tr class="row-meta"><th>#</th><th>Tytuł</th><th>Przedmiot</th><th>?!</th><th>OK</th><th>Kom</th><th>Wyśw</th><th>End%</th><th>Skip%</th></tr></thead>
+        <tbody id="adm-radar-body"></tbody>
+      </table>
+    </section>
+    <section class="card" data-adm-panel="system" hidden>
+      <h2 style="margin-top:0;font-size:0.95rem;">Dodaj szybki wpis do changeloga</h2>
+      <form id="adm-changelog-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <select name="tag" class="btn small" style="background:var(--bg);color:var(--fg);">
+          <option value="NOWE">NOWE</option>
+          <option value="POPRAWKA">POPRAWKA</option>
+          <option value="ULEPSZENIE">ULEPSZENIE</option>
+        </select>
+        <input name="text" type="text" required placeholder="Krótki opis zmiany" class="search-input" style="flex:1;min-width:220px;" />
+        <input name="href" type="text" placeholder="/shorts (opcjonalnie)" class="search-input" style="max-width:180px;" />
+        <button type="submit" class="btn primary small">Dodaj</button>
+      </form>
+      <ul class="row-list" id="adm-changelog-list"></ul>
+      <h2 style="margin:14px 0 6px;font-size:0.95rem;">Aktywne bany IP</h2>
+      <ul class="row-list" id="adm-bans-list"></ul>
+    </section>
+  </section>
+
+  <script>
+    import { initAdminPage } from "../lib/adminClient.js";
+    initAdminPage();
+  </script>
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import type { ChangelogEntry } from "../schemas/content.js";
+
+interface Props {
+  entries: ChangelogEntry[];
+}
+
+const { entries } = Astro.props;
+const visible = entries.slice(0, 4);
+const older = entries.slice(4);
+const tagClass = (tag: string) =>
+  tag === "NOWE" ? "badge badge-zaliczenie" : tag === "POPRAWKA" ? "badge badge-poprawka" : "badge badge-kolokwium";
+---
+<section class="card" id="changelog-card">
+  <div class="section-head">
+    <h2>Ostatnie zmiany</h2>
+    <a class="btn small" href="/propozycje">Zaproponuj →</a>
+  </div>
+  <ul class="row-list" id="changelog-list">
+    {visible.map((e) => (
+      <li style="align-items:flex-start;">
+        <div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px;">
+            <span class={tagClass(e.tag)}>{e.tag}</span>
+            <span class="row-meta">{e.date}</span>
+          </div>
+          <div style="font-size:0.88rem;">
+            {e.href ? <a class="cl-link" href={e.href}>{e.text} <span class="muted">→</span></a> : e.text}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  {older.length > 0 && (
+    <details class="fold" style="margin-top:6px;">
+      <summary>Wcześniejsze zmiany ({older.length})</summary>
+      <ul class="row-list" style="margin-top:6px;">
+        {older.map((e) => (
+          <li style="align-items:flex-start;">
+            <div>
+              <span class={tagClass(e.tag)}>{e.tag}</span> <span class="row-meta">{e.date}</span>
+              <div style="font-size:0.86rem;margin-top:2px;">{e.href ? <a class="cl-link" href={e.href}>{e.text} <span class="muted">→</span></a> : e.text}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+</section>
+
+<style>
+  .cl-link { text-decoration: none; }
+  .cl-link:hover { text-decoration: underline; }
+</style>
+
+<script>
+  const listEl = document.getElementById("changelog-list");
+  if (listEl) {
+    fetch("/api/changelog")
+      .then((r) => (r.ok ? r.json() : { entries: [] }))
+      .then((data) => {
+        const extra = (data.entries || []) as Array<{ date: string; tag: string; text: string; href?: string }>;
+        if (!extra.length) return;
+        for (const e of [...extra].reverse().slice(0, 3)) {
+          const li = document.createElement("li");
+          li.style.alignItems = "flex-start";
+          const wrap = document.createElement("div");
+          const top = document.createElement("div");
+          top.style.cssText = "display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px;";
+          const badge = document.createElement("span");
+          badge.className = e.tag === "NOWE" ? "badge badge-zaliczenie" : e.tag === "POPRAWKA" ? "badge badge-poprawka" : "badge badge-kolokwium";
+          badge.textContent = e.tag;
+          const dt = document.createElement("span");
+          dt.className = "row-meta";
+          dt.textContent = e.date;
+          top.append(badge, dt);
+          const body = document.createElement("div");
+          body.style.fontSize = "0.88rem";
+          if (e.href && e.href.startsWith("/")) {
+            const a = document.createElement("a");
+            a.className = "cl-link";
+            a.href = e.href;
+            a.textContent = `${e.text} →`;
+            body.appendChild(a);
+          } else {
+            body.textContent = e.text;
+          }
+          wrap.append(top, body);
+          li.appendChild(wrap);
+          listEl.prepend(li);
+        }
+      })
+      .catch(() => {});
+  }
+</script>
