@@ -7,6 +7,7 @@ export interface SlideCallbacks {
   getMuted: () => boolean;
   getAutoNext: () => boolean;
   onToggleMute: () => void;
+  onUnmute: () => void;
   onReact: (short: ShortItem, kind: "like" | "confused", btn: HTMLButtonElement, cntEl: HTMLElement) => void;
   onOpenComments: (short: ShortItem, reasonTag: string) => void;
   onComplete: (short: ShortItem) => void;
@@ -48,7 +49,7 @@ export function createShortSlide(
   unmutePill.appendChild(createIcon("volumeOff", 16));
   unmutePill.addEventListener("click", (e) => {
     e.stopPropagation();
-    cb.onToggleMute();
+    cb.onUnmute();
   });
 
   const pauseInd = document.createElement("div");

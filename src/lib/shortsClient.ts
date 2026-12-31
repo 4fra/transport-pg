@@ -1,7 +1,7 @@
 import type { ShortItem } from "../schemas/content.js";
 import type { RadarEvent } from "../schemas/radar.js";
+import { createShortsAudioController, type ShortsPrefs } from "./_shortsAudio.js";
 import { createCommentsDrawer } from "./_shortsComments.js";
-import { createIcon } from "./_shortsIcons.js";
 import { bindShortsLive } from "./_shortsLive.js";
 import { renderOptsProgress, renderSubjectChips } from "./_shortsProgressUi.js";
 import { createShortSlide } from "./_shortsSlide.js";
@@ -36,8 +36,8 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
   let filterSubject = qs.get("subject") || "all";
   let startEp = qs.get("ep") || null;
   let onlyUnwatched = false;
-  const prefs = readJson<{ muted: boolean; autoNext: boolean; order: "smart" | "linear" }>(SHORTS_PREFS_KEY, {
-    muted: true,
+  const prefs = readJson<ShortsPrefs>(SHORTS_PREFS_KEY, {
+    muted: false,
     autoNext: false,
     order: "smart",
   });
@@ -63,21 +63,7 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
     onCountSet: setCommentBadge,
   });
 
-  const applyMuteUi = () => {
-    feedEl.querySelectorAll<HTMLVideoElement>("video").forEach((v) => { v.muted = prefs.muted; });
-    feedEl.querySelectorAll<HTMLButtonElement>("[data-mute-btn]").forEach((b) => {
-      b.textContent = "";
-      b.classList.toggle("active", !prefs.muted);
-      const lbl = document.createElement("span");
-      lbl.textContent = prefs.muted ? "Wycisz." : "Dźwięk";
-      b.append(createIcon(prefs.muted ? "volumeOff" : "volumeOn", 19), lbl);
-    });
-  };
-  const toggleMute = () => {
-    prefs.muted = !prefs.muted;
-    writeJson(SHORTS_PREFS_KEY, prefs);
-    applyMuteUi();
-  };
+  const audioCtrl = createShortsAudioController(feedEl, prefs, () => activeIdx);
 
   let activeSubjLabel = "Dla Ciebie";
   const updateTriggerLabel = (open: boolean) => {
@@ -119,9 +105,8 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
       } else if (video.getAttribute("src")) {
         video.pause(); video.removeAttribute("src"); video.load();
       }
-      video.muted = prefs.muted;
-      if (i === idx) video.play().catch(() => {});
-      else video.pause();
+      if (i === idx) audioCtrl.playWithFallback(video);
+      else { video.muted = audioCtrl.isEffectivelyMuted(); video.pause(); }
     });
   };
 
@@ -152,9 +137,10 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
     startEp = null;
     feedEl.textContent = "";
     const cb = {
-      getMuted: () => prefs.muted,
+      getMuted: audioCtrl.isEffectivelyMuted,
       getAutoNext: () => prefs.autoNext,
-      onToggleMute: toggleMute,
+      onToggleMute: audioCtrl.toggleMute,
+      onUnmute: audioCtrl.forceUnmute,
       onReact: react,
       onOpenComments: (short: ShortItem, reasonTag: string) => drawer.open(short, reasonTag),
       onComplete: (short: ShortItem) => {
@@ -250,7 +236,7 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
     if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); feedEl.querySelector(`.short-slide[data-idx="${activeIdx + 1}"]`)?.scrollIntoView({ behavior: "smooth" }); }
     else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); feedEl.querySelector(`.short-slide[data-idx="${Math.max(0, activeIdx - 1)}"]`)?.scrollIntoView({ behavior: "smooth" }); }
     else if (e.key === " ") { e.preventDefault(); (feedEl.querySelector(`.short-slide[data-idx="${activeIdx}"] video`) as HTMLVideoElement | null)?.click(); }
-    else if (e.key.toLowerCase() === "m") toggleMute();
+    else if (e.key.toLowerCase() === "m") audioCtrl.toggleMute();
   });
 
   window.addEventListener("tpg:auth-change", (e) => {
