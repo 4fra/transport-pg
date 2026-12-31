@@ -1,13 +1,52 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import AudioPlayer from "../components/AudioPlayer.astro";
+import "../styles/podcasts.css";
+import { SHORT_SUBJECT_LABELS } from "../lib/_shortsSubjects.js";
 import { loadCatalog } from "../lib/catalog.js";
 import { listSemesterPodcasts, totalPodcastMinutes } from "../lib/podcasts.js";
+import { loadRadarSeed } from "../lib/radarSeed.js";
 
 const catalog = loadCatalog();
 const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semesters[0]!;
 const podcasts = listSemesterPodcasts(activeSemester);
 const totalMin = totalPodcastMinutes(podcasts);
+const allSrcs = podcasts.map((p) => p.src);
+const radarEvents = loadRadarSeed().events;
+
+const srcsBySubj = new Map<string, string[]>();
+const titleBySubj = new Map<string, string>();
+for (const p of podcasts) {
+  titleBySubj.set(p.subjectSlug, SHORT_SUBJECT_LABELS[p.subjectSlug] || p.subjectTitle);
+  const arr = srcsBySubj.get(p.subjectSlug) ?? [];
+  arr.push(p.src);
+  srcsBySubj.set(p.subjectSlug, arr);
+}
+
+const nextExamBySlug = new Map<string, number>();
+const cutoffMs = Date.now() - 6 * 3600_000;
+for (const ev of radarEvents) {
+  if (!ev.subjectSlug || ev.badge === "INFO") continue;
+  const ts = new Date(ev.allDay ? `${ev.startIso}T23:59:59+01:00` : ev.startIso).getTime();
+  if (Number.isNaN(ts) || ts < cutoffMs) continue;
+  const prev = nextExamBySlug.get(ev.subjectSlug);
+  if (prev === undefined || ts < prev) nextExamBySlug.set(ev.subjectSlug, ts);
+}
+
+const filterSubjects = [...srcsBySubj.entries()]
+  .map(([slug, srcs]) => ({
+    slug,
+    label: titleBySubj.get(slug) ?? slug,
+    srcs,
+    nextExamMs: nextExamBySlug.get(slug) ?? null,
+  }))
+  .sort((a, b) => {
+    const aHas = a.nextExamMs !== null;
+    const bHas = b.nextExamMs !== null;
+    if (aHas && bHas && a.nextExamMs !== b.nextExamMs) return a.nextExamMs! - b.nextExamMs!;
+    if (aHas !== bHas) return aHas ? -1 : 1;
+    if (a.srcs.length !== b.srcs.length) return b.srcs.length - a.srcs.length;
+    return a.label.localeCompare(b.label, "pl");
+  });
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -20,41 +59,113 @@ const breadcrumbJsonLd = {
 ---
 <BaseLayout
   title="Podcasty | Transport PG"
-  description={`${podcasts.length} odcinków audio (~${totalMin} min) do nauki w drodze na kierunku Transport PG. Sterowanie na ekranie blokady, pamięć miejsca i tempa.`}
+  description={`${podcasts.length} odcinków audio (~${totalMin} min) do nauki w drodze na kierunku Transport PG. Sortowanie od najnowszych, filtr przedmiotów.`}
   jsonLd={breadcrumbJsonLd}
 >
-  <p style="margin-top:0;"><a href="/" class="muted">← Transport PG</a></p>
+  <p style="margin-top:0;"><a href="/" class="muted">← Przedmioty</a></p>
 
   <section class="card">
     <div class="section-head">
       <h1 style="font-size:1.3rem;text-transform:none;opacity:1;margin:0;">Podcasty</h1>
-      <span class="row-meta">{podcasts.length} odcinków, ~{totalMin} min</span>
+      <span class="row-meta"><span id="pod-progress-total" class="mono">0/{podcasts.length}</span> odsłuchanych, ~{totalMin} min</span>
     </div>
-    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;margin-bottom:8px;">
-      <input type="checkbox" id="audio-auto-next" checked />
-      <span>Odtwarzaj kolejny automatycznie</span>
-    </label>
 
-    <ul class="row-list" style="margin-top:8px;">
+    <div id="pod-filters" class="pod-filters">
+      <button
+        type="button"
+        class="btn small active"
+        data-pod-subj="all"
+        data-pod-label="Wszystkie"
+        data-pod-srcs={JSON.stringify(allSrcs)}
+      >
+        Wszystkie (0/{podcasts.length})
+      </button>
+      {filterSubjects.map((s) => (
+        <button
+          type="button"
+          class="btn small"
+          data-pod-subj={s.slug}
+          data-pod-label={s.label}
+          data-pod-srcs={JSON.stringify(s.srcs)}
+        >
+          {s.label} (0/{s.srcs.length})
+        </button>
+      ))}
+    </div>
+
+    <div class="pod-toggles">
+      <label>
+        <input type="checkbox" id="audio-auto-next" checked />
+        <span>Auto-dalej</span>
+      </label>
+      <label>
+        <input type="checkbox" id="pod-only-unheard" />
+        <span>Tylko nieodsłuchane</span>
+      </label>
+    </div>
+
+    <p id="pod-empty" class="row-meta" hidden style="margin:12px 0 4px;">Wszystkie odcinki w tym widoku są już odsłuchane.</p>
+
+    <ul class="pod-list" id="pod-list">
       {podcasts.map((item) => (
-        <li style="display:block;padding:14px 0;">
-          <div>
-            <strong>{item.title}</strong>
-            <div class="row-meta" style="margin-top:2px;">
+        <li
+          class="pod-row"
+          id={item.id}
+          data-pod-item={item.subjectSlug}
+          data-pod-src={item.src}
+          data-pod-title={item.title}
+          data-pod-subj-title={item.subjectTitle}
+          data-pod-dur-min={item.durationMin ?? 0}
+        >
+          <button type="button" class="pod-play-btn" aria-label={`Odtwórz: ${item.title}`}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5L19 12L7 19.5V4.5Z" /></svg>
+          </button>
+          <div class="pod-info">
+            <div class="pod-title">{item.title}</div>
+            <div class="pod-meta">
               <a href={item.subjectHref}>{item.subjectTitle}</a>
-              {item.durationMin ? ` (~${item.durationMin} min)` : ""}
+              {item.publishedAt && <span>{item.publishedAt}</span>}
+              <span class="pod-row-state"></span>
             </div>
           </div>
-          <AudioPlayer
-            src={item.src}
-            title={item.title}
-            durationMin={item.durationMin}
-            subjectTitle={item.subjectTitle}
-            trackId={item.id}
-            defaultOpen={true}
-          />
+          <div class="pod-row-right">
+            {item.durationMin && <span class="pod-dur">~{item.durationMin}m</span>}
+            <a class="pod-dl" href={item.src} download aria-label={`Pobierz: ${item.title}`} title="Pobierz .opus">↓</a>
+          </div>
+          <div class="pod-row-prog" aria-hidden="true"><i></i></div>
         </li>
       ))}
     </ul>
   </section>
+
+  <div class="pod-dock" id="pod-dock" role="region" aria-label="Odtwarzacz podcastów">
+    <audio id="pod-audio" preload="none"></audio>
+    <div class="pod-scrub" id="pod-scrub" aria-label="Pozycja odtwarzania">
+      <div class="pod-scrub-track"><i id="pod-scrub-fill"></i></div>
+    </div>
+    <div class="pod-dock-inner">
+      <div class="pod-dock-now">
+        <div class="pod-dock-title" id="pod-dock-title">{podcasts[0]?.title ?? "Podcasty"}</div>
+        <div class="pod-dock-sub" id="pod-dock-sub">{podcasts[0]?.subjectTitle ?? ""}</div>
+      </div>
+      <div class="pod-dock-ctrls">
+        <button type="button" class="pod-dock-btn" id="pod-dock-back" aria-label="Cofnij o 15 sekund">-15s</button>
+        <button type="button" class="pod-dock-btn primary" id="pod-dock-play" aria-label="Odtwórz">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5L19 12L7 19.5V4.5Z" /></svg>
+        </button>
+        <button type="button" class="pod-dock-btn" id="pod-dock-fwd" aria-label="Przewiń o 15 sekund">+15s</button>
+        <button type="button" class="pod-dock-btn" id="pod-dock-next" aria-label="Następny odcinek" title="Następny odcinek">⏭</button>
+      </div>
+      <div class="pod-dock-extra">
+        <span class="pod-dock-time mono" id="pod-dock-time">0:00 / --:--</span>
+        <button type="button" class="pod-dock-btn" id="pod-dock-rate" aria-label="Zmień tempo odtwarzania" title="Tempo odtwarzania">1.0x</button>
+        <a class="pod-dock-btn pod-dock-dl" id="pod-dock-dl" href={podcasts[0]?.src ?? "#"} download aria-label="Pobierz odcinek">↓</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { initPodcastsPage } from "../lib/podcastsClient.js";
+    initPodcastsPage();
+  </script>
 </BaseLayout>

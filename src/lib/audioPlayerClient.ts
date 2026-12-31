@@ -44,6 +44,44 @@ function writePosition(src: string, entry: SavedPos): void {
   const map = readPositions();
   map[src] = entry;
   writeStorage(AUDIO_POS_KEY, JSON.stringify(map));
+  window.dispatchEvent(new CustomEvent("tpg:audio-progress"));
+}
+
+export function countDoneAudio(srcs: string[]): number {
+  const map = readPositions();
+  let done = 0;
+  for (const s of srcs) {
+    if (map[s]?.done) done += 1;
+  }
+  return done;
+}
+
+function syncAudioHeadings(): void {
+  for (const el of document.querySelectorAll<HTMLElement>("[data-audio-heading-srcs]")) {
+    try {
+      const srcs = JSON.parse(el.dataset.audioHeadingSrcs || "[]") as string[];
+      if (!Array.isArray(srcs) || !srcs.length) continue;
+      const done = countDoneAudio(srcs);
+      el.textContent = done > 0 ? `Podcasty (${done}/${srcs.length})` : `Podcasty (${srcs.length})`;
+    } catch {
+      // Ignore malformed heading metadata.
+    }
+  }
+}
+
+let audioGlobalBound = false;
+function ensureAudioGlobalListeners(): void {
+  if (audioGlobalBound) return;
+  audioGlobalBound = true;
+  window.addEventListener("tpg:audio-progress", syncAudioHeadings);
+  window.addEventListener("tpg:sync-applied", () => {
+    const map = readPositions();
+    for (const root of document.querySelectorAll<HTMLElement>("[data-audio-player]")) {
+      const src = root.querySelector<HTMLAudioElement>("[data-audio-el]")?.getAttribute("src") || "";
+      updateStatusBadge(root.querySelector<HTMLElement>("[data-audio-status]"), map[src]);
+    }
+    syncAudioHeadings();
+  });
 }
 
 function updateStatusBadge(el: HTMLElement | null, entry: SavedPos | undefined): void {
@@ -91,6 +129,8 @@ function initAutoNextToggle(): void {
 
 export function initAudioPlayers(): void {
   initAutoNextToggle();
+  ensureAudioGlobalListeners();
+  syncAudioHeadings();
   let savedRate = 1;
   try {
     savedRate = parseSavedRate(localStorage.getItem(AUDIO_RATE_KEY));
