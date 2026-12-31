@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderTableCell } from "./katex.js";
+import { renderRichText, renderTableCell } from "./katex.js";
 
 describe("renderTableCell", () => {
   it("renders raw LaTeX formula cells with KaTeX", () => {
@@ -17,5 +17,13 @@ describe("renderTableCell", () => {
     const html = renderTableCell("Zasada 7W <optymalizacja>", false);
     expect(html).not.toContain("katex");
     expect(html).toContain("&lt;optymalizacja&gt;");
+  });
+
+  it("parses safe Polish *italic* words without breaking multiplication stars", () => {
+    const html = renderRichText("EWZ odpowiada *ile* zamówić, ROP *kiedy* (d * L, 2*μ_n)");
+    expect(html).toContain("<em>ile</em>");
+    expect(html).toContain("<em>kiedy</em>");
+    expect(html).toContain("d * L");
+    expect(html).toContain("2*μ_n");
   });
 });

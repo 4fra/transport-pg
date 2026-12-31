@@ -15,32 +15,43 @@ const h2 = isTheory ? "Co musisz wyjaśnić swoimi słowami" : "Algorytm krok po
 const h3 = isTheory ? "Pułapki na zaliczeniu (X vs Y)" : "Najczęstsze pułapki";
 ---
 <div class="card">
-  <h3 style="margin-top:0;">{h1}</h3>
-  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
-    {coreFormulas.map((f) => (
-      <div
-        class={isTheory ? undefined : "formula-box"}
-        style={isTheory ? "padding:10px 12px;border:1px solid var(--line);background:var(--soft);line-height:1.5;overflow-wrap:break-word;" : undefined}
-        set:html={renderRichText(f)}
-      />
-    ))}
+  <h2 class="row-meta mono" style="margin:0 0 8px;text-transform:uppercase;letter-spacing:0.04em;">{h1}</h2>
+  {isTheory ? (
+    <ul style="list-style:none;margin:0;padding:0;max-width:78ch;">
+      {coreFormulas.map((f, i) => (
+        <li
+          style={i === 0
+            ? "padding:2px 0 9px;line-height:1.55;overflow-wrap:break-word;"
+            : "padding:9px 0;border-top:1px solid var(--line);line-height:1.55;overflow-wrap:break-word;"}
+          set:html={renderRichText(f)}
+        />
+      ))}
+    </ul>
+  ) : (
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      {coreFormulas.map((f) => (
+        <div class="formula-box" set:html={renderRichText(f)} />
+      ))}
+    </div>
+  )}
+
+  <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);max-width:78ch;">
+    <h2 class="row-meta mono" style="margin:0 0 8px;text-transform:uppercase;letter-spacing:0.04em;">{h2}</h2>
+    <ol style="padding-left:20px;margin:0;line-height:1.55;overflow-x:auto;max-width:100%;">
+      {algorithmSteps.map((step) => (
+        <li style="margin-bottom:6px;" set:html={renderRichText(step)} />
+      ))}
+    </ol>
   </div>
 
-  <h3>{h2}</h3>
-  <ol style="padding-left:20px;margin:8px 0 16px;overflow-x:auto;max-width:100%;">
-    {algorithmSteps.map((step) => (
-      <li style="margin-bottom:6px;" set:html={renderRichText(step)} />
-    ))}
-  </ol>
-
   {pitfalls.length > 0 && (
-    <>
-      <h3>{h3}</h3>
-      <ul style="padding-left:20px;margin:8px 0 0;overflow-x:auto;max-width:100%;">
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);max-width:78ch;">
+      <h2 class="row-meta mono" style="margin:0 0 8px;text-transform:uppercase;letter-spacing:0.04em;">{h3}</h2>
+      <ul style="padding-left:20px;margin:0;line-height:1.55;overflow-x:auto;max-width:100%;">
         {pitfalls.map((p) => (
           <li style="margin-bottom:6px;" set:html={renderRichText(p)} />
         ))}
       </ul>
-    </>
+    </div>
   )}
 </div>

@@ -11,6 +11,10 @@ function escapeHtml(text: string): string {
 function renderInlineFormatting(escapedText: string): string {
   return escapedText
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(
+      /(^|[\s(„"'])\*([A-Za-zĄąĆćĘęŁłŃńÓóŚśŹźŻż][^*\n]*?[A-Za-zĄąĆćĘęŁłŃńÓóŚśŹźŻż0-9])\*([\s).,;:!?"”]|$)/g,
+      "$1<em>$2</em>$3",
+    )
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 

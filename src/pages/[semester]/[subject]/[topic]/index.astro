@@ -40,12 +40,6 @@ const doneKey = `${semester.slug}/${subject.slug}/${mod.slug}`;
 const hasPractice = Boolean(problemSet);
 const hasQuiz = Boolean(quiz);
 const hasFlashcards = Boolean(flashcards);
-let stepNum = 0;
-const cheatNum = mod.cheatSheet ? ++stepNum : 0;
-const reportNum = mod.interactiveReportPath ? ++stepNum : 0;
-const practiceNum = hasPractice ? ++stepNum : 0;
-const quizNum = hasQuiz ? ++stepNum : 0;
-const flashNum = hasFlashcards ? ++stepNum : 0;
 const topicJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -72,14 +66,16 @@ const topicJsonLd = {
     <span class="muted">~{mod.estMinutes} min</span>
   </div>
 
-  <nav style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;" aria-label="Etapy nauki">
-    {mod.cheatSheet && <button class="btn small active" type="button" data-tab="cheat">{cheatNum}. Ściąga 90s</button>}
+  <nav style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;" aria-label="Etapy nauki">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      {mod.cheatSheet && <button class="btn small active" type="button" data-tab="cheat">Ściąga 90s</button>}
+      {hasPractice && <button class="btn small" type="button" data-tab="practice">Zadania ({problemSet!.problems.length})</button>}
+      {hasQuiz && <button class="btn small" type="button" data-tab="quiz">Quiz ({quiz!.questions.length})</button>}
+      {hasFlashcards && <button class="btn small" type="button" data-tab="flashcards">Fiszki ({flashcards!.cards.length})</button>}
+    </div>
     {mod.interactiveReportPath && (
-      <a class="btn small" href={mod.interactiveReportPath}>{reportNum}. Wizualizacja ↗</a>
+      <a class="btn small" href={mod.interactiveReportPath} style="margin-left:auto;">Wizualizacja ↗</a>
     )}
-    {hasPractice && <button class="btn small" type="button" data-tab="practice">{practiceNum}. Zadania ({problemSet!.problems.length})</button>}
-    {hasQuiz && <button class="btn small" type="button" data-tab="quiz">{quizNum}. Quiz ({quiz!.questions.length})</button>}
-    {hasFlashcards && <button class="btn small" type="button" data-tab="flashcards">{flashNum}. Fiszki ({flashcards!.cards.length})</button>}
   </nav>
 
   {mod.cheatSheet && (
@@ -90,14 +86,6 @@ const topicJsonLd = {
         algorithmSteps={mod.cheatSheet.algorithmSteps}
         pitfalls={mod.cheatSheet.pitfalls}
       />
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-        {mod.interactiveReportPath && (
-          <a class="btn primary" href={mod.interactiveReportPath}>Otwórz interaktywną wizualizację →</a>
-        )}
-        {hasPractice && (
-          <button class="btn" type="button" data-go-tab="practice">Przejdź do zadań →</button>
-        )}
-      </div>
     </section>
   )}
 
@@ -109,27 +97,12 @@ const topicJsonLd = {
         arenaSubjectKey={`${semester.slug}/${subject.slug}`}
         moduleSlug={mod.slug}
       />
-      {hasQuiz && (
-        <div style="display:flex;justify-content:flex-end;">
-          <button class="btn primary" type="button" data-go-tab="quiz">Przejdź do quizu →</button>
-        </div>
-      )}
-      {!hasQuiz && hasFlashcards && (
-        <div style="display:flex;justify-content:flex-end;">
-          <button class="btn primary" type="button" data-go-tab="flashcards">Przejdź do fiszek →</button>
-        </div>
-      )}
     </section>
   )}
 
   {hasQuiz && (
     <section data-pane="quiz" hidden={Boolean(mod.cheatSheet || hasPractice)}>
       <QuizRunner quiz={quiz!} storageKey={doneKey} />
-      {hasFlashcards && (
-        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-          <button class="btn" type="button" data-go-tab="flashcards">Przejdź do fiszek →</button>
-        </div>
-      )}
     </section>
   )}
 
@@ -139,21 +112,26 @@ const topicJsonLd = {
     </section>
   )}
 
-  <div class="card" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-    <button
-      id="mark-done-btn"
-      class="btn"
-      type="button"
-      data-done-key={doneKey}
-      data-topic-title={mod.title}
-      data-subject-title={subject.title}
-    >Oznacz dział jako ukończony</button>
+  <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button
+        id="mark-done-btn"
+        class="btn small"
+        type="button"
+        data-done-key={doneKey}
+        data-topic-title={mod.title}
+        data-subject-title={subject.title}
+      >Oznacz dział jako ukończony</button>
+      {mod.interactiveReportPath && (
+        <a class="btn small" href={mod.interactiveReportPath}>Wizualizacja ↗</a>
+      )}
+    </div>
     {nextModule ? (
-      <a class="btn primary" href={`/${semester.slug}/${subject.slug}/${nextModule.slug}`} id="next-module-btn" data-done-key={doneKey}>
-        ✓ Dalej: {nextModule.title} →
+      <a class="btn small primary" href={`/${semester.slug}/${subject.slug}/${nextModule.slug}`} id="next-module-btn" data-done-key={doneKey}>
+        Następny dział: {nextModule.title} →
       </a>
     ) : (
-      <a class="btn primary" href={`/${semester.slug}/${subject.slug}`}>Wróć do roadmapy →</a>
+      <a class="btn small primary" href={`/${semester.slug}/${subject.slug}`}>Wróć do przedmiotu →</a>
     )}
   </div>
 </BaseLayout>
@@ -168,7 +146,6 @@ const topicJsonLd = {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
     tabBtns.forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
-    document.querySelectorAll("[data-go-tab]").forEach((b) => b.addEventListener("click", () => show(b.dataset.goTab)));
 
     const doneBtn = document.getElementById("mark-done-btn");
     const nextBtn = document.getElementById("next-module-btn");
