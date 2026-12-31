@@ -38,10 +38,7 @@ const past = radar.events.filter((e) => !upcoming.includes(e)).reverse();
   <section class="card">
     <div class="section-head">
       <h1 style="font-size:1.3rem;text-transform:none;opacity:1;margin:0;">Terminarz: {radar.calendarName}</h1>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn small primary" href={GCAL_SUBSCRIBE_URL} target="_blank" rel="noopener">+ Google Calendar</a>
-        <a class="btn small" href="/radar.ics">Subskrybuj .ics</a>
-      </div>
+      <a class="btn small primary" href={GCAL_SUBSCRIBE_URL} target="_blank" rel="noopener">+ Google Calendar</a>
     </div>
 
     <ul class="row-list">

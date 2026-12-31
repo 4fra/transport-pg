@@ -42,10 +42,7 @@ function fmtDate(ev: RadarEvent): string {
 <section class="card" id="radar-card" data-semester={semesterSlug}>
   <div class="section-head">
     <h2>Terminarz</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn small" href={gcalSubscribeUrl} target="_blank" rel="noopener">+ Google Calendar</a>
-      <a class="btn small" href="/radar.ics">.ics</a>
-    </div>
+    <a class="btn small" href={gcalSubscribeUrl} target="_blank" rel="noopener">+ Google Calendar</a>
   </div>
 
   <ul class="row-list" id="radar-list">
