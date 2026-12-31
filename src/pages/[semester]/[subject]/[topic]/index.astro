@@ -77,16 +77,21 @@ const resourceJsonLd = buildLearningResourceJsonLd({
     <span class="muted">~{mod.estMinutes} min</span>
   </div>
 
-  <nav style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;" aria-label="Etapy nauki">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      {mod.cheatSheet && <button class="btn small active" type="button" data-tab="cheat">Ściąga 90s</button>}
-      {hasPractice && <button class="btn small" type="button" data-tab="practice">Zadania ({problemSet!.problems.length})</button>}
-      {hasQuiz && <button class="btn small" type="button" data-tab="quiz">Quiz ({quiz!.questions.length})</button>}
-      {hasFlashcards && <button class="btn small" type="button" data-tab="flashcards">Fiszki ({flashcards!.cards.length})</button>}
-    </div>
-    {mod.interactiveReportPath && (
-      <a class="btn small" href={mod.interactiveReportPath} style="margin-left:auto;">Wizualizacja ↗</a>
-    )}
+  {mod.interactiveReportPath && (
+    <a class="viz-callout" href={mod.interactiveReportPath}>
+      <div class="viz-callout-copy">
+        <span class="viz-callout-kicker mono">WIZUALIZACJA</span>
+        <strong class="viz-callout-title">Interaktywne opracowanie: schematy, wykresy i przykłady</strong>
+      </div>
+      <span class="viz-callout-cta">Otwórz wizualizację ↗</span>
+    </a>
+  )}
+
+  <nav style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px;" aria-label="Etapy nauki">
+    {mod.cheatSheet && <button class="btn small active" type="button" data-tab="cheat">Ściąga 90s</button>}
+    {hasPractice && <button class="btn small" type="button" data-tab="practice">Zadania ({problemSet!.problems.length})</button>}
+    {hasQuiz && <button class="btn small" type="button" data-tab="quiz">Quiz ({quiz!.questions.length})</button>}
+    {hasFlashcards && <button class="btn small" type="button" data-tab="flashcards">Fiszki ({flashcards!.cards.length})</button>}
   </nav>
 
   {mod.cheatSheet && (
@@ -134,7 +139,7 @@ const resourceJsonLd = buildLearningResourceJsonLd({
         data-subject-title={subject.title}
       >Oznacz dział jako ukończony</button>
       {mod.interactiveReportPath && (
-        <a class="btn small" href={mod.interactiveReportPath}>Wizualizacja ↗</a>
+        <a class="btn small btn-viz" href={mod.interactiveReportPath}>Wizualizacja ↗</a>
       )}
     </div>
     {nextModule ? (

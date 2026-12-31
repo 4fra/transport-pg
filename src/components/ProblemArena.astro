@@ -160,9 +160,9 @@ const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).l
               </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              {mod.reportHref && <a class="btn small btn-viz" href={mod.reportHref}>Wizualizacja ↗</a>}
               <button class="btn small primary" type="button" data-arena-mod={mod.slug}>Rozwiązuj</button>
               <a class="btn small" href={mod.href}>Ściąga</a>
-              {mod.reportHref && <a class="btn small" href={mod.reportHref}>Wizualizacja ↗</a>}
             </div>
           </li>
         ))}

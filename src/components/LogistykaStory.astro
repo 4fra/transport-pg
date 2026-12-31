@@ -8,6 +8,7 @@ const steps = [
     title: "Klient klika Kup",
     desc: "Cała logistyka ma dowieźć właściwą rzecz, do właściwej osoby, w dobrej ilości, jakości, czasie, miejscu i koszcie.",
     href: "/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja",
+    reportHref: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html",
   },
   {
     num: "02",
@@ -17,6 +18,7 @@ const steps = [
     title: "Skąd wziąć ramy i przerzutki",
     desc: "Robisz część samemu (insourcing) czy kupujesz od dostawcy (outsourcing), oceniając cenę, jakość i terminowość.",
     href: "/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja",
+    reportHref: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html",
   },
   {
     num: "03",
@@ -26,6 +28,7 @@ const steps = [
     title: "Ile trzymać na półce",
     desc: "ABC to wartość w złotówkach, XYZ to regularność popytu. Zapas bezpieczeństwa ratuje przy opóźnieniu dostawy.",
     href: "/s1/podstawy-logistyki/podstawy-i-zapasy",
+    reportHref: "/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html",
   },
   {
     num: "04",
@@ -35,6 +38,7 @@ const steps = [
     title: "Jak złożyć rower na piątek",
     desc: "BOM to lista części. MRP liczy wstecz od daty gotowości. Push działa pod prognozę, Pull na sygnał zużycia.",
     href: "/s1/podstawy-logistyki/produkcja-i-mrp",
+    reportHref: "/reports/s1/podstawy-logistyki/produkcja-i-mrp.html",
   },
   {
     num: "05",
@@ -44,6 +48,7 @@ const steps = [
     title: "Jak dowieźć paczkę do klienta",
     desc: "Dystrybucja bezpośrednia idzie z zakładu, pośrednia przez magazyny. Cross-docking przerzuca paczkę z auta do auta.",
     href: "/s1/podstawy-logistyki/transport-i-logistyka-zwrotna",
+    reportHref: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html",
   },
   {
     num: "06",
@@ -53,6 +58,7 @@ const steps = [
     title: "Klient odsyła zły rozmiar",
     desc: "Logistyka zwrotna prowadzi towar z powrotem: ocena, naprawa, ponowna sprzedaż, recykling albo upcycling.",
     href: "/s1/podstawy-logistyki/transport-i-logistyka-zwrotna",
+    reportHref: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html",
   },
 ];
 ---
@@ -60,15 +66,15 @@ const steps = [
   <div class="section-head">
     <h2>Historia jednej paczki: cały przedmiot w 2 minuty</h2>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a class="btn small primary" href="/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html">Logistyka po ludzku ↗</a>
+      <a class="btn small btn-viz" href="/reports/s1/podstawy-logistyki/logistyka-po-ludzku.html">Logistyka po ludzku ↗</a>
       <a class="btn small" href="#pojedynek-pojec">Pojedynek X vs Y</a>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px;">
     {steps.map((s) => (
       <a
-        href={s.href}
-        style="display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;"
+        href={s.reportHref}
+        style="display:flex;flex-direction:column;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;"
       >
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
           <span class="badge badge-tier-a mono">{s.mod}</span>
@@ -76,7 +82,8 @@ const steps = [
         </div>
         <strong style="display:block;margin-bottom:3px;">{s.num}. {s.title}</strong>
         <span class="mono" style="display:inline-block;font-size:0.74rem;color:var(--accent);font-weight:700;margin-bottom:4px;">KOTWICA: {s.anchor}</span>
-        <span class="muted" style="font-size:0.84rem;display:block;line-height:1.4;">{s.desc}</span>
+        <span class="muted" style="font-size:0.84rem;display:block;line-height:1.4;margin-bottom:6px;">{s.desc}</span>
+        <span style="margin-top:auto;font-size:0.78rem;font-weight:600;color:var(--accent);">Wizualizacja ↗</span>
       </a>
     ))}
   </div>
