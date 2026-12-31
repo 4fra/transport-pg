@@ -1,5 +1,15 @@
 version: 1
 entries:
+  - id: "2026-12-31-viz-prominence"
+    date: "2026-12-31"
+    tag: "ULEPSZENIE"
+    text: "Wyróżniono dostęp do interaktywnych wizualizacji w działach i na listach przedmiotów."
+    href: "/s1/podstawy-logistyki"
+  - id: "2026-12-31-shorts-gestures"
+    date: "2026-12-31"
+    tag: "ULEPSZENIE"
+    text: "Shortsy startują z dźwiękiem i mają podwójne kliknięcie do lajkowania."
+    href: "/shorts"
   - id: "2026-12-31-v02"
     date: "2026-12-31"
     tag: "NOWE"

@@ -8,10 +8,10 @@
       "bytes": 63342
     },
     "content/changelog.yaml": {
-      "sha256": "236c48ef19c3d0c5c17a187d7cba308361a5a1cd0a3a4b38c4090b0f33c7f573",
+      "sha256": "63ef5fba7c8523915b34352e526025ac6e3ce60b579ea6396c1e48e267d1afbe",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 1154
+      "bytes": 1564
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
