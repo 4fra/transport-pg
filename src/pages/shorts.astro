@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/shorts.css";
+import "../styles/shorts-panel.css";
+import "../styles/shorts-comments.css";
+import { loadShorts } from "../lib/catalog.js";
+import { loadRadarSeed } from "../lib/radarSeed.js";
+import { buildOrderedShortSubjects } from "../lib/_shortsSubjects.js";
+
+const shortsCatalog = loadShorts();
+const radar = loadRadarSeed();
+const subjects = [
+  { slug: "all", label: "Dla Ciebie" },
+  ...buildOrderedShortSubjects(shortsCatalog.items, radar.events),
+];
+const payloadJson = JSON.stringify({ shorts: shortsCatalog.items, radarEvents: radar.events });
+---
+<BaseLayout
+  title="Shortsy | Transport PG"
+  description={`${shortsCatalog.items.length} krótkich wizualizacji 3D do szybkiej powtórki na kierunku Transport PG.`}
+  bare={true}
+>
+  <div class="shorts-shell">
+    <h1 class="sr-only">Shortsy - Transport PG</h1>
+    <div class="shorts-top-scrim" aria-hidden="true"></div>
+    <div class="shorts-bottom-scrim" aria-hidden="true"></div>
+    <header class="shorts-head">
+      <div class="shorts-head-left">
+        <a class="shorts-nav-btn shorts-home-link" href="/" aria-label="Strona główna">← <span class="shorts-home-txt">Strona główna</span></a>
+        <button class="shorts-nav-btn shorts-subj-trigger" type="button" id="shorts-subj-trigger" aria-expanded="false" aria-controls="shorts-filters">Dla Ciebie ▾</button>
+      </div>
+      <div class="shorts-head-right">
+        <button class="shorts-nav-btn" type="button" id="shorts-opts-btn" aria-controls="shorts-opts-pop">Opcje</button>
+        <button class="shorts-nav-btn" type="button" id="acc-open-btn">Konto</button>
+      </div>
+    </header>
+    <script is:inline>
+      try {
+        var n = localStorage.getItem("tpg:authNick");
+        var b = document.getElementById("acc-open-btn");
+        if (n && b) b.textContent = n;
+      } catch {}
+    </script>
+
+    <div class="shorts-opts-pop" id="shorts-opts-pop" hidden>
+      <div class="opts-row">
+        <span>Tylko nieobejrzane</span>
+        <button class="shorts-chip" type="button" id="shorts-unwatched">WYŁ</button>
+      </div>
+      <div class="opts-row">
+        <span>Kolejność w dziale</span>
+        <button class="shorts-chip" type="button" id="shorts-order">Smart</button>
+      </div>
+      <div class="opts-row">
+        <span>Auto-dalej po końcu</span>
+        <button class="shorts-chip" type="button" id="shorts-autonext">WYŁ</button>
+      </div>
+      <div class="opts-progress" id="shorts-opts-progress">
+        <div class="opts-progress-head">
+          <span>Postęp</span>
+          <span class="mono" id="shorts-progress-total">0/{shortsCatalog.items.length}</span>
+        </div>
+        <div class="opts-progress-list" id="shorts-progress-list"></div>
+      </div>
+    </div>
+
+    <nav class="shorts-filters" aria-label="Filtr przedmiotów" id="shorts-filters">
+      {subjects.map((s) => (
+        <button class="shorts-chip" type="button" data-subject={s.slug}>{s.label}</button>
+      ))}
+    </nav>
+
+    <main class="shorts-workspace">
+      <div class="shorts-feed" id="shorts-feed" aria-live="polite"></div>
+
+      <div class="comments-backdrop" id="comments-backdrop" hidden></div>
+      <aside class="comments-panel" id="comments-drawer" hidden aria-label="Komentarze">
+        <div class="cd-handle" id="cd-handle" aria-hidden="true"><span></span></div>
+        <div class="cd-meta-desktop" id="cd-meta-desktop">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:6px;">
+            <span class="short-tag" id="cd-tag">NOWE</span>
+            <a id="cd-subj" class="short-subj-link" href="/shorts">Przedmiot</a>
+          </div>
+          <h2 id="cd-title" style="margin:0 0 4px;font-size:1rem;line-height:1.25;">Shortsy</h2>
+          <p id="cd-summary" style="margin:0;font-size:0.82rem;color:#b0b0b0;line-height:1.35;"></p>
+        </div>
+
+        <div class="cd-head-row" id="cd-head-row">
+          <div class="cd-head-title">
+            <strong style="font-size:0.9rem;flex:0 0 auto;">Komentarze</strong>
+            <span id="cd-count" class="mono" style="font-size:0.78rem;color:#999;flex:0 0 auto;">0</span>
+            <span id="cd-mobile-title" class="cd-mobile-title"></span>
+          </div>
+          <button class="cd-close-btn" type="button" id="cd-close" aria-label="Zamknij komentarze">×</button>
+        </div>
+
+        <div id="cd-mode" class="cd-mode-note" hidden></div>
+        <div class="comments-list" id="cd-list"></div>
+
+        <form class="comments-form" id="cd-form">
+          <input id="cd-nick" type="text" maxlength="24" placeholder="Twój nick (np. Kuba)" autocomplete="nickname" />
+          <input id="cd-trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;" />
+          <div class="cd-composer-row">
+            <input id="cd-body" type="text" maxlength="500" placeholder="Dodaj komentarz..." required autocomplete="off" />
+            <button class="btn primary small cd-send-btn" id="cd-send" type="submit">Wyślij</button>
+          </div>
+          <div class="cd-form-foot">
+            <span id="cd-msg" style="font-size:0.76rem;" aria-live="polite"></span>
+            <span id="cd-char-count" class="cd-char-count mono" hidden>0/500</span>
+          </div>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script type="application/json" id="shorts-payload" set:html={payloadJson} />
+  <script>
+    import { initShortsApp } from "../lib/shortsClient.js";
+    const el = document.getElementById("shorts-payload");
+    if (el?.textContent) {
+      const data = JSON.parse(el.textContent);
+      initShortsApp(data.shorts || [], data.radarEvents || []);
+    }
+  </script>
+</BaseLayout>

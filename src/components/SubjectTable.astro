@@ -1,6 +1,6 @@
 ---
 import type { Catalog } from "../schemas/content.js";
-import { countSubjectArtifacts, loadProblemSet, loadQuiz } from "../lib/catalog.js";
+import { countSubjectArtifacts, loadProblemSet, loadQuiz, loadShorts } from "../lib/catalog.js";
 import { arenaStorageKey, GEO_DONE_KEY, isArenaSubjectSlug } from "../lib/_storageKeys.js";
 import { GEO_CONSTRUCTION_IDS } from "../lib/geo/index.js";
 
@@ -9,6 +9,12 @@ interface Props {
 }
 
 const { semester } = Astro.props;
+const shortsBySubj = new Map<string, string[]>();
+for (const s of loadShorts().items) {
+  const arr = shortsBySubj.get(s.subjectSlug) ?? [];
+  arr.push(s.id);
+  shortsBySubj.set(s.subjectSlug, arr);
+}
 ---
 <section class="card">
   <div class="section-head">
@@ -37,13 +43,18 @@ const { semester } = Astro.props;
       }
       const uniquePids = [...new Set(pids)];
       const showPct = isGeo ? true : isArena ? uniquePids.length > 0 : qids.length > 0;
+      const shortIds = shortsBySubj.get(subj.slug) ?? [];
+      const shortsCount = shortIds.length;
+      const audioSrcs = [
+        ...(subj.audioPath ? [subj.audioPath] : []),
+        ...(subj.extraAudio ?? []).map((a) => a.path),
+      ];
       const badges = [
         stats.modules ? `${stats.modules} dz.` : "w przygotowaniu",
         isGeo ? `${GEO_CONSTRUCTION_IDS.length} konstr.` : "",
         stats.problems ? `${stats.problems} zad.` : "",
         qids.length ? `${qids.length} pyt.` : "",
         stats.flashcards ? `${stats.flashcards} fiszek` : "",
-        stats.audio ? `${stats.audio} audio` : "",
       ].filter(Boolean);
       return (
         <li
@@ -62,6 +73,12 @@ const { semester } = Astro.props;
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:3px;" class="row-meta">
               {badges.map((b) => <span>{b}</span>)}
+              {audioSrcs.length > 0 && (
+                <span data-audio-srcs={JSON.stringify(audioSrcs)}>{audioSrcs.length} audio</span>
+              )}
+              {shortsCount > 0 && (
+                <span data-shorts-ids={JSON.stringify(shortIds)}>{shortsCount} shortsów</span>
+              )}
             </div>
           </div>
           <a class="btn small" href={`/${semester.slug}/${subj.slug}`}>
@@ -107,6 +124,28 @@ const { semester } = Astro.props;
         }
         const passPct = Number(row.dataset.passPct || 51);
         if (pct >= passPct) { el.style.borderColor = "var(--ok)"; el.style.color = "var(--ok)"; }
+      }
+      const aPos = JSON.parse(localStorage.getItem("tpg:audioPos") || "{}");
+      const aMap = aPos && typeof aPos === "object" ? aPos : {};
+      for (const aEl of document.querySelectorAll("[data-audio-srcs]")) {
+        const srcs = JSON.parse(aEl.getAttribute("data-audio-srcs") || "[]");
+        if (!srcs.length) continue;
+        const done = srcs.filter((s) => Boolean(aMap[s]?.done)).length;
+        if (done > 0) {
+          aEl.textContent = `${done}/${srcs.length} audio`;
+          if (done >= srcs.length) aEl.style.color = "var(--ok)";
+        }
+      }
+      const ss = JSON.parse(localStorage.getItem("tpg:shorts:state") || "{}");
+      const sById = ss && typeof ss.byId === "object" && ss.byId ? ss.byId : {};
+      for (const sEl of document.querySelectorAll("[data-shorts-ids]")) {
+        const ids = JSON.parse(sEl.getAttribute("data-shorts-ids") || "[]");
+        if (!ids.length) continue;
+        const done = ids.filter((id) => Number(sById[id]?.watchedPct || 0) >= 82).length;
+        if (done > 0) {
+          sEl.textContent = `${done}/${ids.length} shortsów`;
+          if (done >= ids.length) sEl.style.color = "var(--ok)";
+        }
       }
     } catch {}
   })();

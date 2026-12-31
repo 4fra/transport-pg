@@ -8,9 +8,10 @@ import LogistykaStory from "../../../components/LogistykaStory.astro";
 import MindMapTree from "../../../components/MindMapTree.astro";
 import ProblemArena from "../../../components/ProblemArena.astro";
 import DataTableView from "../../../components/DataTableView.astro";
+import SubjectShortsLink from "../../../components/SubjectShortsLink.astro";
 import SubjectDrill, { type RawDrillQuestion } from "../../../components/SubjectDrill.astro";
 import { loadArenaData } from "../../../lib/_arenaData.js";
-import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap, loadQuiz } from "../../../lib/catalog.js";
+import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap, loadQuiz, loadShorts } from "../../../lib/catalog.js";
 import { loadRadarSeed } from "../../../lib/radarSeed.js";
 import type { Catalog } from "../../../schemas/content.js";
 
@@ -120,6 +121,7 @@ const audioItems = [
   ...(subject.audioPath ? [{ path: subject.audioPath, title: subject.audioTitle ?? `Powtórka: ${subject.title}`, durationMin: subject.audioDurationMin }] : []),
   ...(subject.extraAudio ?? []),
 ];
+const subjectShortIds = loadShorts().items.filter((s) => s.subjectSlug === subject.slug).map((s) => s.id);
 const hasLibrary = audioItems.length > 0 || subjectDecks.length > 0 || Boolean(mindMap) || Boolean(tableRows) || Boolean(subject.infographicPath) || problemCount > 0;
 const cardTotal = subjectDecks.reduce((acc, d) => acc + d.deck.cards.length, 0);
 const subjParts = [
@@ -145,7 +147,10 @@ const subjJsonLd = {
   description={subjDescription}
   jsonLd={subjJsonLd}
 >
-  <p style="margin-top:0;"><a href="/" class="muted">← Transport PG / {semester.title}</a></p>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;">
+    <a href="/" class="muted">← Transport PG / {semester.title}</a>
+    <SubjectShortsLink subjectSlug={subject.slug} shortIds={subjectShortIds} />
+  </div>
 
   {sorted.length === 0 ? (
     <section class="card">
@@ -191,7 +196,7 @@ const subjJsonLd = {
       {subject.slug === "podstawy-logistyki" && audioItems.length > 0 && (
         <section class="card">
           <div class="section-head">
-            <h2>Podcasty ({audioItems.length})</h2>
+            <h2 data-audio-heading-srcs={JSON.stringify(audioItems.map((a) => a.path))}>Podcasty ({audioItems.length})</h2>
             <a class="btn small" href="/podcasty">Wszystkie podcasty →</a>
           </div>
           {audioItems.map((aud) => (

@@ -1,0 +1,198 @@
+.comments-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.comments-panel {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 80;
+  height: 68dvh;
+  min-height: 300px;
+  max-height: 82dvh;
+  background: #0d0d0d;
+  border-top: 1px solid #303030;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px calc(10px + env(safe-area-inset-bottom));
+  animation: cd-slide-up 160ms ease-out;
+}
+.comments-panel[hidden] { display: none !important; }
+
+@keyframes cd-slide-up {
+  from { transform: translateY(20px); opacity: 0.9; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.cd-handle {
+  flex: 0 0 auto;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+.cd-handle > span {
+  display: block;
+  width: 36px;
+  height: 4px;
+  background: #444;
+}
+
+.cd-meta-desktop { display: none; }
+
+.cd-head-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #242424;
+  touch-action: none;
+}
+.cd-head-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.cd-mobile-title {
+  font-size: 0.76rem;
+  color: #8f8f8f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.cd-close-btn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2f2f2f;
+  background: #141414;
+  color: #f4f4f4;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cd-close-btn:hover { background: #1e1e1e; border-color: #4a4a4a; }
+
+.cd-mode-note { font-size: 0.76rem; color: #e3b341; padding: 6px 0 0; }
+
+.comments-list {
+  flex: 1 1 auto;
+  min-height: 64px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.comment-item {
+  border-top: 1px solid #1f1f1f;
+  padding: 10px 0;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  transition: border-color 300ms ease, padding-left 200ms ease;
+}
+.comment-item:first-child { border-top: 0; }
+.comment-item.is-new {
+  border-left: 2px solid #58a6ff;
+  padding-left: 8px;
+}
+.comment-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.74rem;
+  color: #8f8f8f;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+}
+.comment-head strong { color: #f4f4f4; font-size: 0.8rem; }
+.comment-guest-lbl { color: #7e7e7e; font-size: 0.72rem; }
+.comment-body { color: #e8e8e8; word-break: break-word; }
+
+.comments-form {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid #242424;
+  padding-top: 10px;
+}
+.cd-composer-row { display: flex; gap: 6px; align-items: stretch; }
+.comments-form input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  font: inherit;
+  font-size: 16px;
+  padding: 0 10px;
+  border: 1px solid #303030;
+  background: #080808;
+  color: #f4f4f4;
+}
+.comments-form input[type="text"]:focus {
+  outline: none;
+  border-color: #58a6ff;
+}
+.comments-form input[type="text"]::placeholder { color: #7e7e7e; }
+.cd-send-btn {
+  flex: 0 0 auto;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 14px;
+}
+.cd-send-btn:disabled { opacity: 0.55; cursor: default; }
+.cd-form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 16px;
+}
+.cd-char-count {
+  font-size: 0.72rem;
+  color: #8f8f8f;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (min-width: 1180px) {
+  .comments-backdrop { display: none !important; }
+  .comments-panel,
+  .comments-panel[hidden] {
+    position: static;
+    display: flex !important;
+    flex: 0 0 340px;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    border-top: 0;
+    border-left: 1px solid #242424;
+    padding: 14px;
+    animation: none;
+  }
+  .cd-handle,
+  .cd-mobile-title,
+  #cd-close { display: none; }
+  .cd-head-row { min-height: 28px; touch-action: auto; }
+  .cd-meta-desktop {
+    display: block;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #242424;
+  }
+  .comments-form input[type="text"] { font-size: 0.86rem; height: 38px; }
+  .cd-send-btn { height: 38px; min-height: 38px; }
+}
