@@ -140,10 +140,10 @@
       "bytes": 14037
     },
     "content/s1/matematyka/meta/mindmap.json": {
-      "sha256": "087baf95952d42edb7e86525ac220ed2ebefd32c69bb9b06b07ed75e1225719f",
+      "sha256": "75c2ea2b35e0696aa80e09336d14d1d10777b8ef9243a0011aca27db5cd4aa86",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 7115
+      "bytes": 7035
     },
     "content/s1/matematyka/meta/wzory.csv": {
       "sha256": "0a4ba402d5371bffacb8351d1ec340d8a984107bb9b80c62a06411d3430f9800",
@@ -332,16 +332,16 @@
       "bytes": 10223
     },
     "content/s1/podstawy-logistyki/flashcards/dystrybucja-i-zwrotna.json": {
-      "sha256": "026d22c86c6ad1c216ae70e1d22986bc33572f4e5b2b140b166237dcf3b952fd",
+      "sha256": "617c1e58bfab97f69d9f3fc8bd1f928ce94b19edd4d20091ade9a3ebd7c29658",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 11111
+      "bytes": 11093
     },
     "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json": {
-      "sha256": "3035a76e855f92add7defa4790df5954e1135b3d280fffa48d3b634d16dd6650",
+      "sha256": "ade5c8d871da0969ccba58a876f0f4e92d4b097e27ec8d541e17fc73127f0a84",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 12403
+      "bytes": 12408
     },
     "content/s1/podstawy-logistyki/flashcards/produkcja-i-mrp.json": {
       "sha256": "73fa5eb9d0e17528f2af4f85126c3f2075d3c810b84d32fe25effaa6491d9db8",
@@ -356,10 +356,10 @@
       "bytes": 15231
     },
     "content/s1/podstawy-logistyki/flashcards/zaopatrzenie-i-7w.json": {
-      "sha256": "934019ee48f4299ea4c75131cbbb0931154917d984631af157833e196c53aeec",
+      "sha256": "0bc4717fe84061500455c2f15389ad0743ca88b599f0eab86aab54bdb2c67fc2",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 8516
+      "bytes": 8503
     },
     "content/s1/podstawy-logistyki/meta/mindmap.json": {
       "sha256": "1ea317d5819ece508d95ce7b573202e40960726e3214efa0d3b51d56a0120899",
@@ -368,10 +368,10 @@
       "bytes": 6132
     },
     "content/s1/podstawy-logistyki/meta/wzory.csv": {
-      "sha256": "8e0d7f88af08281726335c0eddcf6d4c75e1f5acb362cc71a33a1ead250b97bf",
+      "sha256": "1bcfd9a327c6b9fc6b2f142382cf827c878645baeb5aced6d5d7e8cdf7af212c",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 6988
+      "bytes": 6999
     },
     "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-1.json": {
       "sha256": "26690f0e09a861af72e598af28a14596e39bb484e688da9cf01427889417cd71",
@@ -428,10 +428,10 @@
       "bytes": 10374
     },
     "content/s1/podstawy-logistyki/quizzes/wskazniki-i-relacje-wyklad.json": {
-      "sha256": "ab6a883f76740d937e549298aea5ef6826b923dcd024880ea5a1f9914c0a9439",
+      "sha256": "7c88ae095e6977bb16905cc60abf31a9de1515a9774d26c703bd7f178ecd8e81",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 7587
+      "bytes": 7539
     },
     "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json": {
       "sha256": "de1123d540071edf011b42402b2ec45e11753e4c90265e87488b89ce4a4999fb",
@@ -530,28 +530,28 @@
       "bytes": 9278
     },
     "public/reports/s1/fizyka/bryla-sztywna.html": {
-      "sha256": "1443b6e6827f208e86716c277fa31ad1ae919e7332e53290d3a5af077e18334b",
+      "sha256": "2ecf8368fe3937b24efee2a94b8ca64809c9cfed524f9f3230879483b960120a",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 126882
+      "bytes": 126867
     },
     "public/reports/s1/fizyka/dynamika.html": {
-      "sha256": "4570f5fb463e81a070f18fea5fe7c028c3abc257882ed163c29c1300d48b8466",
+      "sha256": "d7c731ce47d2674d301202cc7c4e5b75aa24bd8065a85c65bb8f752df463b482",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 144686
+      "bytes": 144656
     },
     "public/reports/s1/fizyka/fale-mechaniczne.html": {
-      "sha256": "3a21c93b659bd8bdf7780f67e0224367e78c4f18657805fcf9409078dac74b77",
+      "sha256": "0391ca7f8ec97cb5194ba3a712f7ee29dad4f7e9517fa39479ebfe4289dfc9e1",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 116338
+      "bytes": 116345
     },
     "public/reports/s1/fizyka/kinematyka.html": {
-      "sha256": "40936b801d8490634c97cbca1846f98c0024ab1c64196c1c3d0afb97ba252073",
+      "sha256": "15bfbb153ea7acbff281e7e6051443db2316c9bc5b04e88fad37f47ac65ea6ad",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 137113
+      "bytes": 137092
     },
     "public/reports/s1/fizyka/ruch-drgajacy.html": {
       "sha256": "a5915dce700b2c8e6d745e53f2d26f6826192d84c733505fc1e87ce537ddc859",
@@ -578,10 +578,10 @@
       "bytes": 104099
     },
     "public/reports/s1/geometria-wykreslna/rzuty-cechowane.html": {
-      "sha256": "5bd6dead6211fe6ea65e455b9b435fb2c2a5285eedc3afc37d68de4e85d84dac",
+      "sha256": "3dab107af74bdce4bdd2e8b4bbd24677176adedfc0368ff9bfb02051a211d282",
       "normalizerVersion": "1.0.0",
       "kind": "report-html",
-      "bytes": 105007
+      "bytes": 104965
     },
     "public/reports/s1/matematyka/funkcje-elementarne.html": {
       "sha256": "bef02dd205fcd3ad72212f95ad2c852c95467aff492d653857cab5c768f72b71",

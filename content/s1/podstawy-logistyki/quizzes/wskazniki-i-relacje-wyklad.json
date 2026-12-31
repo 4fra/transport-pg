@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "title": "Wskaźniki, ilorazy i relacje z wykładów (bez obliczeń)",
+  "title": "Wskaźniki, ilorazy i relacje logistyczne (bez obliczeń)",
   "topic": "podstawy-i-zapasy",
   "questions": [
     {
       "id": "wr-1",
-      "prompt": "Zgodnie z prezentacją PL#9-10 (Logistyka w dystrybucji), jak definiuje się ogólny miernik efektywności?",
+      "prompt": "W logistyce dystrybucji, jak definiuje się ogólny miernik efektywności?",
       "options": [
         "Jako iloraz wyniku rzeczywistego i wyniku standardowego pomnożony przez 100%.",
         "Jako różnicę między przychodem ze sprzedaży a kosztem pracy przewozowej w okresie.",
@@ -13,7 +13,7 @@
         "Jako iloczyn liczby zrealizowanych zamówień oraz średniej odległości przewozu do klienta."
       ],
       "correctIndex": 0,
-      "explanation": "Na slajdach PL#9-10 miernik efektywności to stosunek wyniku rzeczywistego do standardowego wyrażony w procentach."
+      "explanation": "W dystrybucji miernik efektywności to stosunek wyniku rzeczywistego do standardowego wyrażony w procentach."
     },
     {
       "id": "wr-2",
@@ -53,7 +53,7 @@
     },
     {
       "id": "wr-5",
-      "prompt": "W zestawie mierników pięć \"R\" dla logistyki zwrotnej (PL#11-12), wskaźnik odsprzedaży (reselling) wyraża iloraz:",
+      "prompt": "W zestawie mierników pięć \"R\" w logistyce zwrotnej, wskaźnik odsprzedaży (reselling) wyraża iloraz:",
       "options": [
         "Sztuk sprzedanych ponownie do całkowitej liczby sztuk zwróconych.",
         "Sztuk zwróconych przez klientów do całkowitej liczby sztuk sprzedanych.",
@@ -73,7 +73,7 @@
         "Ilorazem czasu kontroli jakości do czasu pierwszej dostawy do klienta."
       ],
       "correctIndex": 1,
-      "explanation": "W tabeli PL#11-12 wskaźnik napraw (repairs) to koszt naprawy dzielony przez odzyskaną wartość."
+      "explanation": "W logistyce zwrotnej wskaźnik napraw (repairs) to koszt naprawy dzielony przez odzyskaną wartość."
     },
     {
       "id": "wr-7",
@@ -121,7 +121,7 @@
         "Grupa B to ok. 20% pozycji i 50% wartości, a wyższy poziom obsługi likwiduje potrzebę ROP."
       ],
       "correctIndex": 1,
-      "explanation": "Według slajdu PL#5-6 grupa A to 20% zapasów / 80% wartości (B: 50%/15%, C: 30%/5%), a podniesienie poziomu obsługi z 95% na 99% podnosi współczynnik Z z 1,65 na 2,33."
+      "explanation": "W klasycznym modelu ABC grupa A to 20% zapasów / 80% wartości (B: 50%/15%, C: 30%/5%), a podniesienie poziomu obsługi z 95% na 99% podnosi współczynnik Z z 1,65 na 2,33."
     }
   ]
 }

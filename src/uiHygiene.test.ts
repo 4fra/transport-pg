@@ -60,4 +60,22 @@ describe("UI & Content Anti-Slop Hygiene", () => {
       expect(text, `${mod.slug} must not contain LaTeX`).not.toMatch(/\$|\\frac|\\sqrt|\\sum|\\text/);
     }
   });
+
+  it("enforces Zero-Sus hygiene (no lecturer names, slide codes, or exam leak labels)", () => {
+    const violations: string[] = [];
+    const rules: [string, RegExp][] = [
+      ["slide-code", /\bPL#\d|\bGW_[A-Z0-9]+|\bCW\d{2}|\bKIT\d|\bZ[1-3]_[A-Z]/],
+      ["lecturer-name", /\b(dr|dra|prof|hab|mgr|doc)\.?\s+[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+/],
+      ["leak-label", /wejściówk[a-ząćęłńóśźż]*|na\s+wykładzie\s+\d|z\s+wykładu\s+\d|według\s+slajdu|na\s+slajdach|prezentacj[a-ząćęłńóśźż]*\s+PL/i],
+    ];
+    for (const rel of [...walk("content", CONTENT_EXTS), ...walk("public/reports", new Set([".html"]))]) {
+      if (rel === "content/lock.json") continue;
+      const txt = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      for (const [label, re] of rules) {
+        const m = txt.match(re);
+        if (m) violations.push(`${rel} [${label}]: ${m[0]}`);
+      }
+    }
+    expect(violations).toEqual([]);
+  });
 });
