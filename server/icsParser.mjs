@@ -13,6 +13,29 @@ export function unfoldIcs(raw) {
   return raw.replace(/\r?\n[ \t]/g, "");
 }
 
+const TITLE_CHAIN = "(?:(?:prof|dr|dra|hab|inż|arch|mgr|doc)\\.?\\s+)+";
+const NAME_CHAIN =
+  "[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+(?:-[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+)?(?:\\s+[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+(?:-[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+)?){1,2}(?:,\\s*prof\\.(?:\\s*(?:PG|ucz\\.))?)?";
+const PAREN_LECTURER_RE = new RegExp(`\\s*\\(\\s*(?:Prowadząc[yae]\\s*:\\s*)?${TITLE_CHAIN}${NAME_CHAIN}\\s*\\.?\\s*\\)`, "g");
+const DASH_LECTURER_RE = new RegExp(`\\s*[-\\u2013\\u2014]\\s*(?:Prowadząc[yae]\\s*:\\s*)?${TITLE_CHAIN}${NAME_CHAIN}\\.?`, "g");
+const LABEL_LECTURER_RE = new RegExp(`\\s*Prowadząc[yae]\\s*:\\s*${TITLE_CHAIN}${NAME_CHAIN}\\.?`, "g");
+const BARE_LECTURER_RE = new RegExp(`${TITLE_CHAIN}${NAME_CHAIN}\\.?`, "g");
+
+export function sanitizeRadarText(text) {
+  if (!text) return "";
+  return text
+    .replace(PAREN_LECTURER_RE, "")
+    .replace(DASH_LECTURER_RE, "")
+    .replace(LABEL_LECTURER_RE, "")
+    .replace(BARE_LECTURER_RE, "")
+    .replace(/[ \t]+\./g, ".")
+    .replace(/\.{2,}/g, ".")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/^[ \t]*[-\u2013\u2014,][ \t]*/gm, "")
+    .replace(/[ \t]*[-\u2013\u2014,][ \t]*$/gm, "")
+    .trim();
+}
+
 export function unescapeIcsText(value) {
   return value
     .replace(/\\n/gi, "\n")
@@ -97,8 +120,10 @@ export function parseIcsCalendar(rawIcs, options = {}) {
     const parsedEnd = dtEndProp ? parseIcsDate(dtEndProp.params, dtEndProp.value) : null;
     const locationProp = readProp(block, "LOCATION");
     const descProp = readProp(block, "DESCRIPTION");
-    const summary = unescapeIcsText(summaryProp.value);
-    const description = descProp ? unescapeIcsText(descProp.value) : "";
+    const rawSummary = unescapeIcsText(summaryProp.value);
+    const rawDescription = descProp ? unescapeIcsText(descProp.value) : "";
+    const summary = sanitizeRadarText(rawSummary);
+    const description = sanitizeRadarText(rawDescription);
     const location = locationProp ? unescapeIcsText(locationProp.value) : "";
     events.push({
       uid: uidProp.value.trim(),
@@ -109,7 +134,7 @@ export function parseIcsCalendar(rawIcs, options = {}) {
       location,
       description,
       badge: classifyBadge(summary),
-      subjectSlug: matchSubjectSlug(`${summary}\n${description}`),
+      subjectSlug: matchSubjectSlug(`${rawSummary}\n${rawDescription}`),
     });
   }
 

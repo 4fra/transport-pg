@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseIcsCalendar } from "./radarParser.js";
+import { parseIcsCalendar, sanitizeRadarText } from "./radarParser.js";
 
 const SAMPLE_ICS = [
   "BEGIN:VCALENDAR",
@@ -71,5 +71,16 @@ describe("radarParser", () => {
   it("throws on malformed or empty ICS feed", () => {
     expect(() => parseIcsCalendar("<html>error</html>")).toThrow(/VCALENDAR/);
     expect(() => parseIcsCalendar("BEGIN:VCALENDAR\r\nEND:VCALENDAR")).toThrow(/VEVENT/);
+  });
+
+  it("strips lecturer names and academic titles while keeping room and exam details", () => {
+    expect(sanitizeRadarText("Zaliczenie. Prowadzący: dr hab. Jan Kowalski, prof. PG.")).toBe("Zaliczenie.");
+    expect(sanitizeRadarText("Kolokwium (dr inż. arch. Anna Nowak). W godzinie wykładu.")).toBe("Kolokwium. W godzinie wykładu.");
+    expect(sanitizeRadarText("Egzamin (dr hab. inż. Piotr Zieliński). Zwolnienie przy ocenie > 4,5.")).toBe("Egzamin. Zwolnienie przy ocenie > 4,5.");
+    expect(sanitizeRadarText("Zaliczenie – dr hab. Jan Kowalski, prof. PG.")).toBe("Zaliczenie");
+    expect(sanitizeRadarText("Prowadząca: dr hab. Ewa Wiśniewska-Kowalczyk.")).toBe("");
+    expect(sanitizeRadarText("Egzamin (dr Jan Nowak). Sala 200 GG potwierdzona przez Dziekanat. Rzędy parzyste.")).toBe(
+      "Egzamin. Sala 200 GG potwierdzona przez Dziekanat. Rzędy parzyste.",
+    );
   });
 });

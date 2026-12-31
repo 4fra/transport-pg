@@ -76,6 +76,13 @@ describe("UI & Content Anti-Slop Hygiene", () => {
         if (m) violations.push(`${rel} [${label}]: ${m[0]}`);
       }
     }
+    const seedPath = path.join(ROOT, "public/radar-seed.json");
+    if (fs.existsSync(seedPath)) {
+      const seedTxt = fs.readFileSync(seedPath, "utf8");
+      const lecRule = rules.find(([label]) => label === "lecturer-name")![1];
+      const m = seedTxt.match(lecRule);
+      if (m) violations.push(`public/radar-seed.json [lecturer-name]: ${m[0]}`);
+    }
     expect(violations).toEqual([]);
   });
 });
