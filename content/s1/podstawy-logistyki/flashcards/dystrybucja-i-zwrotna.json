@@ -88,44 +88,8 @@
       "back": "MRP planuje zapotrzebowanie na materiały w produkcji, a DRP planuje zapotrzebowanie w sieci dystrybucji."
     },
     {
-      "front": "Jaki jest wzór na całkowity roczny koszt utrzymania zapasów i zamawiania?",
-      "back": "$K_c = (\\frac{Q}{2}) \\cdot H + (\\frac{D}{Q}) \\cdot S$"
-    },
-    {
-      "front": "We wzorze na koszty zapasów symbol $H$ oznacza _____.",
-      "back": "roczny koszt utrzymania jednostki zapasu"
-    },
-    {
-      "front": "We wzorze na koszty zapasów symbol $S$ oznacza _____.",
-      "back": "koszt złożenia jednego zamówienia"
-    },
-    {
-      "front": "Co przedstawia wyrażenie $(\\frac{Q}{2}) \\cdot H$ we wzorze na koszty całkowite zapasów?",
-      "back": "Roczny koszt utrzymania zapasu średniego (cyklicznego)."
-    },
-    {
-      "front": "Co przedstawia wyrażenie $(\\frac{D}{Q}) \\cdot S$ we wzorze na koszty całkowite zapasów?",
-      "back": "Roczny koszt składania zamówień."
-    },
-    {
-      "front": "Jaki warunek równowagi kosztów wyznacza Ekonomiczną Wielkość Zamówienia (EWZ)?",
-      "back": "Równość rocznego kosztu utrzymania zapasów i rocznego kosztu zamawiania: $(\\frac{Q}{2}) \\cdot H = (\\frac{D}{Q}) \\cdot S$."
-    },
-    {
-      "front": "Jaki jest wzór na Ekonomiczną Wielkość Zamówienia ($EWZ$)?",
-      "back": "$EWZ = \\sqrt{\\frac{2DS}{H}}$"
-    },
-    {
       "front": "Co oznacza skrót ROP w zarządzaniu zapasami?",
       "back": "Reorder Point (Punkt Ponownego Zamawiania)."
-    },
-    {
-      "front": "Jaki jest podstawowy wzór na punkt ponownego zamawiania (ROP) przy stałym popycie i stałym czasie dostawy?",
-      "back": "$ROP = d \\cdot L$, gdzie $d$ to popyt dzienny, a $L$ to czas realizacji zamówienia."
-    },
-    {
-      "front": "Dlaczego w praktyce poziom ROP ustala się wyżej niż wartość $d \\cdot L$?",
-      "back": "Aby uwzględnić zapas bezpieczeństwa ($SS$) chroniący przed zmiennością popytu i czasu realizacji."
     },
     {
       "front": "Czym jest zapas bezpieczeństwa ($SS$)?",
@@ -150,14 +114,6 @@
     {
       "front": "Czym charakteryzują się towary z grupy Z w analizie XYZ?",
       "back": "Nieregularnym, sporadycznym zużyciem i dużą zmiennością."
-    },
-    {
-      "front": "Jaki wskaźnik statystyczny decyduje o przypisaniu towaru do grupy X, Y lub Z?",
-      "back": "Współczynnik rozproszenia (współczynnik zmienności $X_z$)."
-    },
-    {
-      "front": "Jak oblicza się współczynnik rozproszenia $X_z$?",
-      "back": "Jako stosunek odchylenia standardowego popytu do średniego popytu: $X_z = \\frac{\\sigma}{\\bar{x}}$."
     },
     {
       "front": "Co oznacza połączona klasa AX w macierzy ABC-XYZ?",
@@ -220,20 +176,60 @@
       "back": "Obniżenie kosztów ostatniej mili dzięki konsolidacji przesyłek w jednym miejscu."
     },
     {
-      "front": "Jaki wpływ na planowanie zapasów ma niski współczynnik rozproszenia $X_z$?",
-      "back": "Pozwala na dokładniejsze prognozowanie i utrzymywanie niższego zapasu bezpieczeństwa."
-    },
-    {
-      "front": "Jak wpływa czas realizacji zamówienia ($L$) na poziom punktu ponownego zamawiania ($ROP$)?",
-      "back": "Dłuższy czas realizacji zamówienia zwiększa wymagany poziom $ROP$."
-    },
-    {
       "front": "Jak wprowadzanie opłat za zwroty kurierskie wpływa na logistykę e-commerce?",
       "back": "Przesuwa zwroty do sklepów stacjonarnych, zmniejszając koszty transportu i obsługi zwrotów w sieci."
     },
     {
       "front": "Czym jest dark store w dystrybucji miejskiej?",
       "back": "Magazynem zamkniętym dla klientów detalicznych, przeznaczonym wyłącznie do szybkiej kompletacji zamówień internetowych."
+    },
+    {
+      "front": "Jaka jest ogólna relacja efektywności sieci dostaw (PL#9-10)?",
+      "back": "Wyniki łańcucha (sprzedaż, obrót, produkcja, praca przewozowa) dzielone przez wykorzystane zasoby (nakłady)."
+    },
+    {
+      "front": "Jak wyraża się miernik efektywności na wykładzie PL#9-10?",
+      "back": "Iloraz wyniku rzeczywistego i wyniku standardowego pomnożony przez 100%."
+    },
+    {
+      "front": "Co mierzy OTIF w dystrybucji?",
+      "back": "Procent zamówień dostarczonych na czas i w pełnej ilości."
+    },
+    {
+      "front": "Czym różni się fill rate od OTIF?",
+      "back": "Fill rate to procent popytu obsłużonego od razu z zapasu; OTIF sprawdza terminowość i kompletność całego zamówienia."
+    },
+    {
+      "front": "Co oznacza click-to-door w miernikach dystrybucji?",
+      "back": "Czas cyklu zamówienia liczony od chwili złożenia zamówienia przez klienta do doręczenia."
+    },
+    {
+      "front": "Jak wyrażamy koszt dostawy na zamówienie?",
+      "back": "Jako iloraz całkowitego kosztu dystrybucji i liczby zrealizowanych zamówień."
+    },
+    {
+      "front": "Jak wyrażamy rotację zapasu w sieci dystrybucji?",
+      "back": "Jako iloraz sprzedaży i średniego zapasu utrzymywanego w węzłach sieci."
+    },
+    {
+      "front": "5 \"R\" w logistyce zwrotnej: co mierzy returns (zwroty)?",
+      "back": "Iloraz liczby sztuk zwróconych i liczby sztuk sprzedanych."
+    },
+    {
+      "front": "5 \"R\" w logistyce zwrotnej: co mierzy reselling (odsprzedaż)?",
+      "back": "Iloraz sztuk sprzedanych ponownie i sztuk zwróconych."
+    },
+    {
+      "front": "5 \"R\" w logistyce zwrotnej: co mierzy repairs (naprawy)?",
+      "back": "Iloraz kosztu naprawy i odzyskanej dzięki niej wartości."
+    },
+    {
+      "front": "5 \"R\" w logistyce zwrotnej: co mierzy replacements (wymiany)?",
+      "back": "Iloraz sztuk wymienionych na nowe i sztuk sprzedanych."
+    },
+    {
+      "front": "5 \"R\" w logistyce zwrotnej: co mierzy recycling (recykling)?",
+      "back": "Iloraz sztuk zagospodarowanych właściwie i sztuk zwróconych."
     }
   ]
 }

@@ -47,4 +47,41 @@ describe("Podstawy logistyki quality gates", () => {
     }
     expect(bad).toEqual([]);
   });
+
+  it("keeps podstawy-logistyki free of calculation problem sets and out-of-scope terms", () => {
+    const problemsDir = path.join(process.cwd(), "content/s1/podstawy-logistyki/problems");
+    expect(fs.existsSync(problemsDir)).toBe(false);
+
+    const catalog = fs.readFileSync(path.join(process.cwd(), "content/catalog.yaml"), "utf8");
+    const logBlock = catalog.split("slug: podstawy-logistyki")[1]?.split("slug: podstawy-systemow-transportowych")[0] ?? "";
+    expect(logBlock).not.toContain("problemSetPath:");
+
+    const forbidden = [
+      /\bTCO\b/,
+      /względn[a-ząćęłńóśźż]*\s+koszt[a-ząćęłńóśźż]*\s+reklamacj/i,
+      /Perfect Order/i,
+      /\bEI_/,
+      /\bSR_/,
+      /wzór Wilsona|wielkość Wilsona|Model Wilsona|EOQ Wilsona/i,
+      /ocen[a-ząćęłńóśźż]*\s+punktow[a-ząćęłńóśźż]*\s+dostawc/i,
+      /wykorzystani[a-ząćęłńóśźż]*\s+powierzchni\s+magazyn/i,
+    ];
+    const violations: string[] = [];
+    const scanDir = (dir: string) => {
+      if (!fs.existsSync(dir)) return;
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) scanDir(p);
+        else if (/\.(json|csv|html)$/.test(e.name)) {
+          const txt = fs.readFileSync(p, "utf8");
+          for (const re of forbidden) {
+            if (re.test(txt)) violations.push(`${path.relative(process.cwd(), p)}: ${re}`);
+          }
+        }
+      }
+    };
+    scanDir(path.join(process.cwd(), "content/s1/podstawy-logistyki"));
+    scanDir(LOG_REPORTS);
+    expect(violations).toEqual([]);
+  });
 });

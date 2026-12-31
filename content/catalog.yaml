@@ -465,6 +465,7 @@ semesters:
             title: "10 pułapek w definicjach (bez wzorów)"
             durationMin: 6
         extraQuizPaths:
+          - "content/s1/podstawy-logistyki/quizzes/wskazniki-i-relacje-wyklad.json"
           - "content/s1/podstawy-logistyki/quizzes/luki-zakresu-2026.json"
           - "content/s1/podstawy-logistyki/quizzes/slowne-fundamenty-i-zaopatrzenie.json"
           - "content/s1/podstawy-logistyki/quizzes/slowne-zapasy-i-produkcja.json"
@@ -497,23 +498,22 @@ semesters:
                 - "**Popyt pierwotny/wtórny/uzupełniający (zaopatrzenie):** nie myl z samym podziałem niezależny/zależny (zapasy i produkcja)."
                 - "**Najtańszy dostawca** potrafi podnieść koszt całkowity przez opóźnienia, reklamacje i przestoje."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html"
-            problemSetPath: "content/s1/podstawy-logistyki/problems/zaopatrzenie-ocena-dostawcow.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/zaopatrzenie-i-7w.json"
             updatedAt: "2026-12-30"
           - slug: podstawy-i-zapasy
-            title: "Zarządzanie zapasami: ABC-XYZ, EOQ i ROP"
+            title: "Zarządzanie zapasami: ABC-XYZ, EWZ i ROP"
             order: 2
             tier: "S"
             estMinutes: 35
-            summary: "Analiza ABC-XYZ, optymalna wielkość zamówienia Wilsona (EOQ), punkt ROP i zapas bezpieczeństwa."
+            summary: "Analiza ABC-XYZ, ekonomiczna wielkość zamówienia (EWZ), punkt ROP i zapas bezpieczeństwa."
             cheatSheet:
               mode: "theory"
               coreFormulas:
                 - "**Cele i 3 grupy kosztów zapasów:** cel główny to wysoki poziom obsługi przy niskich kosztach (ochrona przed wahaniami, korzyści skali, osłona cen/walut). Koszty: **utrzymania** (magazyn, kapitał, ubezpieczenie, ubytki), **zamawiania** (obsługa, transport, rozładunek), **braku** (utracona marża, klienci, przestoje, zakupy awaryjne)."
                 - "**5 rodzajów zapasów:** **cykliczny** (bieżąca sprzedaż), **bezpieczeństwa** (codzienne wahania popytu i dostaw), **antycypacyjny** (znany sezon), **asekuracyjny** (rzadkie kryzysy: strajk, klęska, wojna), **w drodze** (towar w transporcie zamrażający kapitał)."
                 - "**ABC i XYZ (reguła Pareto):** **ABC** jest statyczne i dzieli po **wartości sprzedaży** (mała część pozycji daje większość obrotu); **XYZ** jest dynamiczne i dzieli po **regularności popytu** (X stały, Z skokowy)."
-                - "**2 metody zamawiania + EOQ, ROP i poziom obsługi:** **stałego okresu** (stałe odstępy czasu do progu uzupełnienia) vs **stałej wielkości** (ciągła kontrola i stała partia po osiągnięciu ROP). **EOQ** odpowiada *ile* zamówić (najniższy łączny koszt utrzymania i zamawiania), **ROP** odpowiada *kiedy* (żeby towar zdążył dojechać). **Poziom obsługi** to szansa, że nie zabraknie towaru."
+                - "**2 metody zamawiania + EWZ, ROP i poziom obsługi:** **stałego okresu** (stałe odstępy czasu do progu uzupełnienia) vs **stałej wielkości** (ciągła kontrola i stała partia po osiągnięciu ROP). **EWZ** odpowiada *ile* zamówić (najniższy łączny koszt utrzymania i zamawiania), **ROP** odpowiada *kiedy* (żeby towar zdążył dojechać). **Poziom obsługi** to szansa, że nie zabraknie towaru."
               algorithmSteps:
                 - "Wyjaśnij, dlaczego najpierw robimy klasyfikację (ABC-XYZ), a dopiero potem dobieramy metodę zarządzania zapasem."
                 - "Opisz równowagę kosztów: większa partia zwiększa koszt utrzymania, ale zmniejsza roczny koszt zamawiania."
@@ -523,7 +523,6 @@ semesters:
                 - "**Grupa A vs grupa X:** A to duże pieniądze (nie musi schodzić równo), X to stabilny popyt (nie musi być drogi)."
                 - "**OTIF** to miernik z **dystrybucji** (na czas i w pełnej ilości), a w zapasach kluczową miarą jest **poziom obsługi klienta**."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html"
-            problemSetPath: "content/s1/podstawy-logistyki/problems/zapasy-eoq-abc.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
             updatedAt: "2026-12-30"
@@ -549,7 +548,6 @@ semesters:
                 - "**Brutto vs netto:** pełny zapas w magazynie albo dostawa w drodze zeruje potrzebę netto."
                 - "**PMZ vs PWZ:** w PMZ klient wpływa dopiero na końcowy montaż i wykończenie; w PWZ personalizacja zaczyna się wcześniej."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/produkcja-i-mrp.html"
-            problemSetPath: "content/s1/podstawy-logistyki/problems/produkcja-mrp.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/produkcja-i-mrp.json"
             updatedAt: "2026-12-30"
@@ -575,7 +573,6 @@ semesters:
                 - "**DRP vs MRP:** DRP idzie z sieci sprzedaży w górę (popyt pull), MRP cofa się w produkcji od MPS."
                 - "**Recykling vs downcycling vs upcycling (+ pętla):** zbliżona jakość vs niższa jakość vs wyższa wartość; pętla zamknięta wraca do tego samego produktu, otwarta do innej branży."
             interactiveReportPath: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html"
-            problemSetPath: "content/s1/podstawy-logistyki/problems/dystrybucja-i-magazyn.json"
             quizPath: "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/dystrybucja-i-zwrotna.json"
             updatedAt: "2026-12-30"

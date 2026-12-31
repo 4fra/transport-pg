@@ -71,6 +71,8 @@ export function mountSubjectDrill(root: HTMLElement): void {
   const subjectSlug = (root.dataset.subjectKey || "").split("/")[1] || "";
   const daysRaw = root.dataset.examDays ?? "";
   const daysUntilExam = daysRaw !== "" ? Number(daysRaw) : null;
+  const passThreshold = Number(root.dataset.passThreshold || 51);
+  const examCount = Number(root.dataset.examCount || 10);
   const audio = createTone();
 
   const soundBtn = document.getElementById("drill-sound-btn");
@@ -156,7 +158,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
     }
     const mastery = readJson<MasteryMap>("tpg:mastery", {});
     if (custom?.length) queue = custom.map((q) => prepareQ(q));
-    else if (nextMode === "exam") queue = shuffleOptions(pool, 0).options.slice(0, Math.min(10, pool.length)).map((q) => prepareQ(q));
+    else if (nextMode === "exam") queue = shuffleOptions(pool, 0).options.slice(0, Math.min(examCount, pool.length)).map((q) => prepareQ(q));
     else queue = selectDrillBatch(pool, mastery, Date.now(), 8, modSlug).map((q) => prepareQ(q));
     if (!queue.length) return;
     mode = nextMode; idx = 0; answered = false; streak = 0; correctFirst = 0;
@@ -192,7 +194,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
       ? `<div style="margin:12px 0;padding:10px;border:1px solid var(--warn);"><strong>Do poprawy:</strong> ${weak.title} (${weak.c} bł.)<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"><a class="btn small" href="/s1/${subjectSlug}/${weak.slug}">Ściąga</a>${weak.report ? `<a class="btn small" href="${weak.report}">Wizualizacja ↗</a>` : ""}</div></div>`
       : "";
     const fourth = mode === "exam"
-      ? `<div><div class="row-meta mono">OCENA PG</div><strong style="font-size:1.35rem;color:${acc >= 50 ? "var(--ok)" : "var(--danger)"};">${grade}</strong></div>`
+      ? `<div><div class="row-meta mono">OCENA PG</div><strong style="font-size:1.35rem;color:${acc >= passThreshold ? "var(--ok)" : "var(--danger)"};">${grade}</strong></div>`
       : `<div><div class="row-meta mono">NOWO OPANOWANE</div><strong style="font-size:1.35rem;">+${Math.max(0, after.mastered - beforeDone)}</strong></div>`;
     sum.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px;padding:12px;border:1px solid var(--line);background:var(--soft);"><div><div class="row-meta mono">TRAFNOŚĆ</div><strong style="font-size:1.35rem;">${acc}%</strong></div><div><div class="row-meta mono">CZAS</div><strong style="font-size:1.35rem;">${fmtTime(elapsed)}</strong></div>${fourth}<div><div class="row-meta mono">GOTOWOŚĆ</div><strong style="font-size:1.35rem;">${after.percent}%</strong></div></div>${weakHtml}<div style="display:flex;gap:8px;flex-wrap:wrap;">${wrongQs.length ? `<button class="btn primary" id="sum-retry-wrong" type="button">TRENUJ BŁĘDY (${wrongQs.length})</button>` : ""}<button class="btn ${wrongQs.length ? "" : "primary"}" id="sum-next" type="button">KOLEJNE 8 PYTAŃ</button><button class="btn" id="sum-back" type="button">Wróć do przedmiotu</button></div>`;
     sum.hidden = false;

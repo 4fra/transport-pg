@@ -1129,19 +1129,19 @@
         </div>
 
         <div class="formula-card">
-          <div class="coord-label">2. Zapotrzebowanie netto ($ZN_t$)</div>
+          <div class="coord-label">2. Zapotrzebowanie netto</div>
           <p style="font-size: 0.93rem; color: var(--on-surface-variant);">
-            Rzeczywisty niedobór w okresie $t$ po odjęciu zapasu z poprzedniego okresu ($EI_{t-1}$) i uzgodnionych dostaw ($SR_t$). Jeśli wynik jest $\le 0$, nie zamawiamy ($ZN_t = 0$).
+            Rzeczywisty niedobór w okresie po odjęciu zapasu w magazynie, dostaw w toku oraz ewentualnego odzysku ze zwrotów. Jeśli wynik jest zero lub mniej, nie składamy zamówienia.
           </p>
-          <div class="formula-math">$$ZN_t = \max\left(0,\; ZB_t - EI_{t-1} - SR_t\right)$$</div>
+          <div class="formula-math">potrzeby netto = potrzeby brutto - zapas w magazynie - dostawy w toku - odzysk ze zwrotów</div>
         </div>
 
         <div class="formula-card">
-          <div class="coord-label">3. Planowane dostawy ($PD_t$) i zapas ($EI_t$)</div>
+          <div class="coord-label">3. Planowane dostawy i zapas na koniec okresu</div>
           <p style="font-size: 0.93rem; color: var(--on-surface-variant);">
-            Gdy $ZN_t > 0$, dostawa musi spełnić minimum logistyczne ($MOQ$). Nadwyżka ponad $ZN_t$ zasila stan końcowy zapasów ($EI_t$) i przechodzi do okresu $t+1$.
+            Gdy pojawia się dodatnie zapotrzebowanie netto, dostawa musi spełnić minimum logistyczne (MOQ). Ewentualna nadwyżka przechodzi jako zapas do kolejnego okresu.
           </p>
-          <div class="formula-math">$$PD_t = \begin{cases} \max(ZN_t,\, MOQ) & ZN_t > 0 \\ 0 & ZN_t = 0 \end{cases} \quad EI_t = EI_{t-1} + SR_t + PD_t - ZB_t$$</div>
+          <div class="formula-math">zapas końcowy = zapas początkowy + dostawy - potrzeby brutto</div>
         </div>
 
         <div class="formula-card">

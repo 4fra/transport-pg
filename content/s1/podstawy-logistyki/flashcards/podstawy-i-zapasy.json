@@ -80,10 +80,6 @@
       "back": "Wyradzają się nieregularnym, sporadycznym zużyciem oraz bardzo niską dokładnością lub brakiem możliwości wiarygodnego prognozowania."
     },
     {
-      "front": "Jaki wskaźnik statystyczny służy do przyporządkowania produktów do grup X, Y i Z?",
-      "back": "Współczynnik zmienności (rozproszenia) $X_z$, stanowiący stosunek odchylenia standardowego do średniej wartości zapotrzebowania."
-    },
-    {
       "front": "Ile kombinacji klas powstaje w wyniku połączenia klasyfikacji ABC oraz XYZ?",
       "back": "Powstaje macierz 3×3 zawierająca 9 połączonych klas (AX, AY, AZ, BX, BY, BZ, CX, CY, CZ)."
     },
@@ -96,20 +92,12 @@
       "back": "Pozycje z grupy CZ generują znikomy obrót i mają nieregularny popyt; często dąży się do ich wyeliminowania z magazynu lub sprowadzania wyłącznie na indywidualne zamówienie."
     },
     {
-      "front": "Co oznacza skrót EWZ (ang. EOQ) w zarządzaniu zapasami?",
+      "front": "Co oznacza skrót EWZ w zarządzaniu zapasami?",
       "back": "Optymalna wielkość pojedynczej dostawy minimalizująca roczny koszt utrzymania i zamawiania."
     },
     {
       "front": "Jakie dwie przeciwstawne kategorie kosztów bilansuje model Ekonomicznej Wielkości Zamówienia (EWZ)?",
       "back": "1. Koszty utrzymania zapasów (rosnące wraz ze wzrostem wielkości zamówienia $Q$)\n2. Koszty zamawiania (malejące wraz ze wzrostem wielkości zamówienia $Q$)"
-    },
-    {
-      "front": "Jak brzmi wzór na całkowity roczny koszt utrzymania zapasów i zamawiania?",
-      "back": "$K_c = \\frac{Q}{2}H + \\frac{D}{Q}S$ ($Q$ partia, $H$ koszt utrzymania, $D$ popyt, $S$ koszt zamówienia)."
-    },
-    {
-      "front": "Jakie warunki kosztowe zachodzą dokłanie w punkcie wyznaczającym Ekonomiczną Wielkość Zamówienia (EWZ)?",
-      "back": "Roczny koszt utrzymania zapasów zrównuje się z rocznym kosztem zamawiania:\n$\\left(\\frac{Q}{2}\\right)H = \\left(\\frac{D}{Q}\\right)S$"
     },
     {
       "front": "W podanym wzorze modelu EWZ symbol $D$ oznacza _____.",
@@ -124,11 +112,7 @@
       "back": "Koszt ponoszony przy złożeniu pojedynczego zamówienia (koszt zamawiania)."
     },
     {
-      "front": "Jak brzmi wzór matematyczny na Ekonomiczną Wielkość Zamówienia ($Q_{EWZ}$)?",
-      "back": "$Q_{EWZ} = \\sqrt{\\frac{2DS}{H}}$"
-    },
-    {
-      "front": "Na jakie kluczowe pytanie z zakresu zarządzania zapasami odpowiada model EWZ (EOQ)?",
+      "front": "Na jakie kluczowe pytanie z zakresu zarządzania zapasami odpowiada model EWZ?",
       "back": "Odpowiada na pytanie: **ILE** towaru należy jednorazowo zamówić."
     },
     {
@@ -196,12 +180,28 @@
       "back": "Funkcje `LICZ.WARUNKI` (do zliczania liczby produktów w danej klasie) oraz `SUMA.WARUNKÓW` (do zliczania łącznej wartości lub udziału procentowego)."
     },
     {
-      "front": "Jakie funkcje w programie Excel wykorzystuje się do obliczenia współczynnika zmienności $X_z$ w metodzie XYZ?",
-      "back": "Funkcję `ODCH.STAND.POPUL` (lub `ODCH.STAND.A`) dzieloną przez funkcję `ŚREDNIA` z szeregu czasowego wielkości sprzedaży."
-    },
-    {
       "front": "Jaki jest główny cel optymalizacji dróg transportowych na hali magazynowej?",
       "back": "Bezpieczne i sprawne rozplanowanie sekcji, tak aby ścieżki przejazdu środków transportu wewnętrznego nie przecinały się i nie powodowały kolizji ani wąskich gardeł."
+    },
+    {
+      "front": "Jak wyrażamy punkt ponownego zamawiania (ROP) bez zmienności?",
+      "back": "Jako iloczyn popytu w jednostce czasu i czasu realizacji dostawy (d * L). Przy zmienności podnosimy go o zapas bezpieczeństwa (SS)."
+    },
+    {
+      "front": "Jak liczy się wielkość zamówienia w metodzie stałego okresu?",
+      "back": "Q = R - I, czyli granica uzupełniania minus zapas dostępny w chwili kontroli."
+    },
+    {
+      "front": "Jakie są orientacyjne progi klasyfikacji ABC na slajdzie PL#5-6?",
+      "back": "Grupa A: ok. 20% pozycji / 80% wartości; grupa B: 50% / 15%; grupa C: 30% / 5%."
+    },
+    {
+      "front": "Co dzieje się z partią EWZ, gdy rośnie koszt utrzymania H?",
+      "back": "Optymalna partia maleje, więc lepiej zamawiać mniejsze dostawy częściej."
+    },
+    {
+      "front": "Co dzieje się z zapasem bezpieczeństwa przy wzroście poziomu obsługi z 95% na 99%?",
+      "back": "Silnie rośnie, bo rośnie współczynnik Z (z ok. 1,65 do 2,33)."
     }
   ]
 }

@@ -48,6 +48,7 @@ const { semester } = Astro.props;
       return (
         <li
           data-subject-row={`${semester.slug}/${subj.slug}`}
+          data-pass-pct={subj.slug === "podstawy-logistyki" ? "60" : "51"}
           data-arena-key={isArena ? arenaStorageKey(`${semester.slug}/${subj.slug}`) : ""}
           data-geo-key={isGeo ? GEO_DONE_KEY : ""}
           data-geo-ids={isGeo ? JSON.stringify(GEO_CONSTRUCTION_IDS) : ""}
@@ -104,7 +105,8 @@ const { semester } = Astro.props;
           pct = Math.round((done / qids.length) * 100);
           el.textContent = `${pct}%`;
         }
-        if (pct >= 51) { el.style.borderColor = "var(--ok)"; el.style.color = "var(--ok)"; }
+        const passPct = Number(row.dataset.passPct || 51);
+        if (pct >= passPct) { el.style.borderColor = "var(--ok)"; el.style.color = "var(--ok)"; }
       }
     } catch {}
   })();

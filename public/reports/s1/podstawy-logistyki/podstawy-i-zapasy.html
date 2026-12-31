@@ -930,7 +930,7 @@
       <div class="coord-label">Podręcznik akademicki   Zarządzanie przepływami, zapasami i siecią dostaw</div>
       <div>
         <h1>Podstawy <em>logistyki</em> w ujęciu analitycznym</h1>
-        <p class="deck-brass" style="margin-top: var(--space-sm);">Od definicji łańcucha dostaw przez analizę ABC–XYZ, modele EOQ, ROP i MRP po logistykę zwrotną</p>
+        <p class="deck-brass" style="margin-top: var(--space-sm);">Od definicji łańcucha dostaw przez analizę ABC–XYZ, modele EWZ, ROP i MRP po logistykę zwrotną</p>
       </div>
       <p class="hero-lede">
         Logistyka nie sprowadza się wyłącznie do transportu i składowania. Jest zintegrowanym systemem planowania, realizacji i kontroli przepływów materiałowych oraz informacyjnych, w którym każda decyzja  -  od wyboru dostawcy po politykę zwrotów  -  bezpośrednio kształtuje zamrożony kapitał, ciągłość produkcji i poziom obsługi klienta.
@@ -943,9 +943,9 @@
           <span class="kpi-note">obrotu generowane przez 6 z 20 indeksów grupy A w studium przypadków</span>
         </div>
         <div class="kpi-card">
-          <span class="muted-label">Optymalizacja partii (EOQ)</span>
+          <span class="muted-label">Optymalizacja partii (EWZ)</span>
           <span class="kpi-num">−68,2%</span>
-          <span class="kpi-note">redukcji kosztów zapasów i zamawiania po przejściu na wielkość Wilsona</span>
+          <span class="kpi-note">redukcji kosztów zapasów i zamawiania po przejściu na optymalną wielkość partii</span>
         </div>
         <div class="kpi-card">
           <span class="muted-label">Ryzyko popytu (AY + AZ)</span>
@@ -976,7 +976,7 @@
           </a>
           <a class="toc-link" href="#rozdzial-4">
             <span class="coord-label">Rozdział 04</span>
-            <span class="toc-title">Model EOQ Wilsona, punkt ROP i zapas SS</span>
+            <span class="toc-title">Model EWZ, punkt ROP i zapas SS</span>
           </a>
           <a class="toc-link" href="#rozdzial-5">
             <span class="coord-label">Rozdział 05</span>
@@ -1288,16 +1288,16 @@
     <section id="rozdzial-4" class="chapter reveal">
       <div class="chapter-head">
         <span class="coord-label">Rozdział 04   Modele sterowania zapasami</span>
-        <h2>Model Wilsona wyznacza optymalną wielkość partii, a punkt ROP moment zamówienia</h2>
+        <h2>Model EWZ wyznacza optymalną wielkość partii, a punkt ROP moment zamówienia</h2>
       </div>
 
       <div class="chapter-body-split">
         <div class="prose-col">
           <p>
-            W systemie ciągłego przeglądu stanu zapasów (<em>Q-system</em>) poziom rezerw monitorowany jest bez przerwy. Gdy zapas spadnie do ustalonego <strong>punktu ponownego zamawiania ($ROP$)</strong>, składane jest zamówienie o stałej wielkości równej <strong>ekonomicznej wielkości zamówienia ($EWZ$ / $EOQ$)</strong>.
+            W systemie ciągłego przeglądu stanu zapasów (<em>Q-system</em>) poziom rezerw monitorowany jest bez przerwy. Gdy zapas spadnie do ustalonego <strong>punktu ponownego zamawiania ($ROP$)</strong>, składane jest zamówienie o stałej wielkości równej <strong>ekonomicznej wielkości zamówienia ($EWZ$)</strong>.
           </p>
           <div class="formula-box">
-            <span class="deck-brass">Równanie kosztów i wzór Wilsona</span>
+            <span class="deck-brass">Równanie kosztów i wzór na EWZ</span>
             <div class="formula-math">$$TC(Q) = \frac{Q}{2}H + \frac{D}{Q}S \qquad \Longrightarrow \qquad EWZ = Q^* = \sqrt{\frac{2DS}{H}}$$</div>
             <div class="formula-desc">
               gdzie $D$  -  roczny popyt, $S$  -  koszt złożenia jednego zamówienia (obsługa, transport, rozładunek), $H$  -  roczny koszt utrzymania jednej sztuki zapasu (powierzchnia magazynowa i zamrożony kapitał). Minimum kosztu całkowitego zachodzi wtedy, gdy koszt utrzymania zrówna się z kosztem zamawiania.
@@ -1315,7 +1315,7 @@
         <div class="panel">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
             <div>
-              <span class="deck-brass">Optymalizator EOQ (Wilsona)</span>
+              <span class="deck-brass">Optymalizator EWZ</span>
               <h3 style="margin-top: 2px;">Analiza kosztów i test rabatu ilościowego</h3>
             </div>
             <button type="button" class="btn" onclick="resetEoqDefaults()">Przykład bazowy (AGD)</button>
@@ -1640,7 +1640,7 @@
   <footer class="site-footer">
     <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-md);">
       <span>Podstawy logistyki  -  autorskie kompendium dydaktyczne i modele analityczne przepływów.</span>
-      <span class="muted-label">ABC–XYZ   EOQ Wilsona   ROP   MRP   DRP   Logistyka zwrotna</span>
+      <span class="muted-label">ABC–XYZ   EWZ   ROP   MRP   DRP   Logistyka zwrotna</span>
     </div>
   </footer>
 
@@ -1680,7 +1680,7 @@
         badge: `02   Logistyka zaopatrzenia`,
         title: `Zakup, transport wejściowy i odbiór`,
         body: `Organizuje dopływ materiałów do przedsiębiorstwa, odbiór w magazynie zaopatrzeniowym, czynności manipulacyjne, kontrolę jakości wejściowej oraz ewentualne reklamacje. Łączy plany sprzedaży z planami zakupów.`,
-        kpis: [`Koszt transportu zaopatrzeniowego`, `Kapitał zamrożony w zapasach w drodze`, `Punkt ponownego zamawiania (ROP) i EOQ`]
+        kpis: [`Koszt transportu zaopatrzeniowego`, `Kapitał zamrożony w zapasach w drodze`, `Punkt ponownego zamawiania (ROP) i EWZ`]
       },
       {
         badge: `03   Logistyka produkcji i magazynowania`,

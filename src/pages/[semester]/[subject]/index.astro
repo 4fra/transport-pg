@@ -180,6 +180,8 @@ const subjJsonLd = {
           daysUntilExam={daysUntilExam}
           questions={drillQuestions}
           modules={modRows}
+          passThreshold={subject.slug === "podstawy-logistyki" ? 60 : 51}
+          examCount={subject.slug === "podstawy-logistyki" ? 20 : 10}
         />
       )}
 

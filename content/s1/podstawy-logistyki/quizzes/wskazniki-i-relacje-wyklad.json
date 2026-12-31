@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Wskaźniki, ilorazy i relacje z wykładów (bez obliczeń)",
+  "topic": "podstawy-i-zapasy",
+  "questions": [
+    {
+      "id": "wr-1",
+      "prompt": "Zgodnie z prezentacją PL#9-10 (Logistyka w dystrybucji), jak definiuje się ogólny miernik efektywności?",
+      "options": [
+        "Jako iloraz wyniku rzeczywistego i wyniku standardowego pomnożony przez 100%.",
+        "Jako różnicę między przychodem ze sprzedaży a kosztem pracy przewozowej w okresie.",
+        "Jako sumę kosztów magazynowania, transportu oraz reklamacji przypadającą na jeden dzień.",
+        "Jako iloczyn liczby zrealizowanych zamówień oraz średniej odległości przewozu do klienta."
+      ],
+      "correctIndex": 0,
+      "explanation": "Na slajdach PL#9-10 miernik efektywności to stosunek wyniku rzeczywistego do standardowego wyrażony w procentach."
+    },
+    {
+      "id": "wr-2",
+      "prompt": "Który iloraz poprawnie opisuje wskaźnik rotacji zapasu w sieci dystrybucji?",
+      "options": [
+        "Koszt dystrybucji podzielony przez łączną liczbę węzłów w całej sieci sprzedaży.",
+        "Sprzedaż podzielona przez średni poziom zapasu utrzymywany w węzłach sieci.",
+        "Liczba sztuk zwróconych podzielona przez liczbę sztuk wysłanych z magazynu.",
+        "Średni czas dostawy podzielony przez liczbę punktów odbioru typu PUDO."
+      ],
+      "correctIndex": 1,
+      "explanation": "Rotacja zapasu w sieci pokazuje, ile razy średni zapas obraca się przez sprzedaż w danym okresie (sprzedaż / średni zapas w węzłach)."
+    },
+    {
+      "id": "wr-3",
+      "prompt": "Jak definiuje się koszt dostawy na zamówienie w tabeli mierników efektywności dystrybucji?",
+      "options": [
+        "Iloraz łącznego czasu od kliknięcia do doręczenia oraz liczby przejechanych kilometrów.",
+        "Iloraz wartości zapasu bezpieczeństwa oraz liczby magazynów regionalnych.",
+        "Iloraz całkowitego kosztu dystrybucji oraz liczby zrealizowanych zamówień.",
+        "Iloraz liczby przesyłek uszkodzonych oraz wartości rocznych zakupów firmy."
+      ],
+      "correctIndex": 2,
+      "explanation": "Koszt dostawy na zamówienie liczy się jako iloraz całkowitego kosztu dystrybucji przez liczbę zamówień."
+    },
+    {
+      "id": "wr-4",
+      "prompt": "Czym różni się miernik OTIF od wskaźnika fill rate w dystrybucji?",
+      "options": [
+        "OTIF dotyczy wyłącznie kosztów zwrotu, a fill rate wyłącznie czasu ostatniej mili.",
+        "OTIF ocenia tylko cenę przewozu, a fill rate sprawdza poprawność wystawionych faktur.",
+        "OTIF stosuje się w produkcji, a fill rate wyłącznie przy zakupie surowców w zaopatrzeniu.",
+        "OTIF sprawdza dostawy na czas i w pełnej ilości, a fill rate popyt obsłużony od razu z zapasu."
+      ],
+      "correctIndex": 3,
+      "explanation": "OTIF mierzy odsetek zamówień dostarczonych terminowo i kompletnie, natomiast fill rate to procent popytu zaspokojonego natychmiast z zapasu."
+    },
+    {
+      "id": "wr-5",
+      "prompt": "W zestawie mierników pięć \"R\" dla logistyki zwrotnej (PL#11-12), wskaźnik odsprzedaży (reselling) wyraża iloraz:",
+      "options": [
+        "Sztuk sprzedanych ponownie do całkowitej liczby sztuk zwróconych.",
+        "Sztuk zwróconych przez klientów do całkowitej liczby sztuk sprzedanych.",
+        "Kosztu naprawy uszkodzonego towaru do wartości odzyskanego surowca.",
+        "Sztuk wymienionych na nowe egzemplarze do liczby sztuk zakupionych."
+      ],
+      "correctIndex": 0,
+      "explanation": "Reselling pokazuje, jaka część zwróconych towarów wróciła do sprzedaży (sprzedane ponownie / zwrócone). Relacja zwrócone / sprzedane to returns."
+    },
+    {
+      "id": "wr-6",
+      "prompt": "W zestawie pięć \"R\" logistyki zwrotnej, czym jest wskaźnik napraw (repairs)?",
+      "options": [
+        "Ilorazem liczby reklamacji uznanych do łącznej liczby przesyłek wysłanych.",
+        "Ilorazem kosztu naprawy do wartości odzyskanej dzięki naprawieniu towaru.",
+        "Ilorazem sztuk poddanych recyklingowi do sztuk przekazanych na składowisko.",
+        "Ilorazem czasu kontroli jakości do czasu pierwszej dostawy do klienta."
+      ],
+      "correctIndex": 1,
+      "explanation": "W tabeli PL#11-12 wskaźnik napraw (repairs) to koszt naprawy dzielony przez odzyskaną wartość."
+    },
+    {
+      "id": "wr-7",
+      "prompt": "Jakie jest podstawowe znaczenie punktu ponownego zamawiania (ROP) przy stałym popycie i stałym czasie dostawy?",
+      "options": [
+        "Jest różnicą między rocznym popytem a kosztem złożenia pojedynczego zamówienia.",
+        "Jest ilorazem wielkości zamówienia i rocznego kosztu utrzymania jednej sztuki.",
+        "Jest iloczynem popytu w jednostce czasu oraz czasu realizacji zamówienia (d * L).",
+        "Jest sumą kosztów utrzymania powierzchni oraz kary za brak towaru na półce."
+      ],
+      "correctIndex": 2,
+      "explanation": "ROP = d * L odpowiada na pytanie, kiedy złożyć zamówienie, aby towar dotarł zanim zapas się wyczerpie. Przy zmienności podnosi się go o zapas bezpieczeństwa."
+    },
+    {
+      "id": "wr-8",
+      "prompt": "W metodzie stałego okresu zamawiania wielkość zamówienia Q wyznacza się jako Q = R - I. Co oznaczają te symbole?",
+      "options": [
+        "R to roczny popyt firmy, a I to liczba zamówień składanych w jednym roku.",
+        "R to koszt reklamacji, a I to procent towarów zwróconych przez klientów.",
+        "R to czas realizacji dostawy, a I to średnia dzienna sprzedaż produktu.",
+        "R to granica uzupełniania, a I to stan zapasu w chwili wykonywania kontroli."
+      ],
+      "correctIndex": 3,
+      "explanation": "W metodzie stałego okresu sprawdza się stan zapasu I w stałych odstępach czasu i domawia tyle, by wrócić do wyznaczonej granicy uzupełniania R."
+    },
+    {
+      "id": "wr-9",
+      "prompt": "Bez wykonywania obliczeń: jak zmieni się ekonomiczna wielkość zamówienia (EWZ), jeśli wyraźnie wzrośnie roczny koszt utrzymania jednej sztuki zapasu H?",
+      "options": [
+        "EWZ zmaleje, więc opłaca się zamawiać mniejsze partie częściej.",
+        "EWZ wzrośnie, więc opłaca się zamawiać większe partie rzadziej.",
+        "EWZ nie ulegnie zmianie, bo nie zależy od kosztów utrzymania zapasu.",
+        "EWZ stanie się zawsze równe rocznemu popytowi niezależnie od parametru S."
+      ],
+      "correctIndex": 0,
+      "explanation": "W EWZ koszt utrzymania H stoi w mianowniku. Gdy drożeje trzymanie towaru w magazynie, minimalizacja kosztu wymusza mniejsze i częstsze dostawy."
+    },
+    {
+      "id": "wr-10",
+      "prompt": "Które zestawienie prawidłowo oddaje orientacyjne progi klasyfikacji ABC oraz wpływ wzrostu poziomu obsługi z 95% na 99%?",
+      "options": [
+        "Grupa A to ok. 80% pozycji i 20% wartości, a wyższy poziom obsługi obniża bufor SS.",
+        "Grupa A to ok. 20% pozycji i 80% wartości, a wzrost z 95% na 99% silnie podnosi zapas SS.",
+        "Grupa C to ok. 50% pozycji i 30% wartości, a współczynnik Z nie zależy od poziomu obsługi.",
+        "Grupa B to ok. 20% pozycji i 50% wartości, a wyższy poziom obsługi likwiduje potrzebę ROP."
+      ],
+      "correctIndex": 1,
+      "explanation": "Według slajdu PL#5-6 grupa A to 20% zapasów / 80% wartości (B: 50%/15%, C: 30%/5%), a podniesienie poziomu obsługi z 95% na 99% podnosi współczynnik Z z 1,65 na 2,33."
+    }
+  ]
+}

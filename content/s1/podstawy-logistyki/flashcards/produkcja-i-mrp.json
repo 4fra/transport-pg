@@ -32,26 +32,6 @@
       "back": "Cofaniu się w czasie od planowanej daty ukończenia wyrobu końcowego o czas realizacji dostaw/produkcji poszczególnych komponentów."
     },
     {
-      "front": "Czym jest zapotrzebowanie brutto ($ZB$) w metodzie MRP?",
-      "back": "Całkowitą liczbą elementów potrzebnych w danym okresie, bez uwzględniania aktualnego zapasu i planowanych dostaw."
-    },
-    {
-      "front": "Jaki jest wzór na zapotrzebowanie netto ($ZN_t$) w okresie $t$?",
-      "back": "$ZN_t = ZB_t - EI_{t-1} - SR_t$"
-    },
-    {
-      "front": "Co oznacza symbol $EI_{t-1}$ we wzorze na zapotrzebowanie netto w procedurze MRP?",
-      "back": "Zapas końcowy z poprzedniego okresu (tygodnia) $t-1$."
-    },
-    {
-      "front": "Co oznacza symbol $SR_t$ we wzorze na zapotrzebowanie netto w procedurze MRP?",
-      "back": "Uzgodnione dostawy przewidziane do odbioru w okresie $t$."
-    },
-    {
-      "front": "W jakim przypadku zapotrzebowanie netto ($ZN_t$) wynosi $0$?",
-      "back": "Gdy dostępny zapas z poprzedniego okresu oraz uzgodnione dostawy są wystarczające do pokrycia zapotrzebowania brutto."
-    },
-    {
       "front": "Czym jest czas realizacji (lead time / CR) w kontekście MRP?",
       "back": "Czas potrzebny na wyprodukowanie lub sprowadzenie danego komponentu od momentu złożenia zamówienia."
     },
@@ -104,40 +84,12 @@
       "back": "Nieregularnym, sporadycznym zapotrzebowaniem i brakiem przewidywalności popytu."
     },
     {
-      "front": "Jaki wskaźnik statystyczny wyznacza przynależność towaru do grup X, Y lub Z w analizie XYZ?",
-      "back": "Współczynnik zmienności (rozproszenia) $X_z$, bazujący na odchyleniu standardowym populacji."
-    },
-    {
       "front": "Co charakteryzuje towary zaliczone do połączonej klasy AX?",
       "back": "Wysoki udział w obrocie przedsiębiorstwa oraz bardzo wysoka regularność i przewidywalność popytu."
     },
     {
       "front": "Co charakteryzuje towary zaliczone do połączonej klasy CZ?",
       "back": "Niski udział w obrocie oraz sporadyczny, trudny do przewidzenia popyt."
-    },
-    {
-      "front": "Jaki jest wzór na roczny całkowity koszt utrzymania zapasów i zamawiania?",
-      "back": "$(\\frac{Q}{2})H + (\\frac{D}{Q})S$"
-    },
-    {
-      "front": "Co oznacza symbol $Q$ we wzorze na całkowity koszt utrzymania i zamawiania zapasów?",
-      "back": "Wielkość jednorazowego zamówienia."
-    },
-    {
-      "front": "Co oznacza symbol $H$ we wzorze na całkowity koszt zapasów?",
-      "back": "Roczny koszt utrzymania jednostki zapasu."
-    },
-    {
-      "front": "Co oznacza symbol $D$ we wzorze na koszty zapasów i zamawiania?",
-      "back": "Roczny popyt na dany produkt."
-    },
-    {
-      "front": "Co oznacza symbol $S$ we wzorze na koszty zapasów?",
-      "back": "Koszt złożenia jednego zamówienia."
-    },
-    {
-      "front": "Przy jakiej zależności kosztów osiąga się Ekonomiczną Wielkość Zamówienia (EWZ)?",
-      "back": "Gdy roczny koszt utrzymania zapasów równa się rocznemu kosztowi zamawiania: $(\\frac{Q}{2})H = (\\frac{D}{Q})S$."
     },
     {
       "front": "Czym jest logistyka zwrotna?",
@@ -222,6 +174,26 @@
     {
       "front": "W jakich trzech polach tabeli przestawnej umieszcza się odpowiednio parametry ABC, XYZ oraz nazwy produktów?",
       "back": "Grupa ABC w polach Wierszy, Grupa XYZ w polach Kolumn, a nazwy/ilości w polach Wartości."
+    },
+    {
+      "front": "Czym różnią się potrzeby brutto od potrzeb netto w MRP?",
+      "back": "Brutto to pełne zapotrzebowanie z planu i BOM. Netto to brakująca część po odjęciu zapasu w magazynie, dostaw w toku i odzysku ze zwrotów."
+    },
+    {
+      "front": "Kiedy potrzeby netto w danym okresie wynoszą zero?",
+      "back": "Gdy zapas w magazynie i dostawy w toku w całości pokrywają potrzeby brutto tego okresu."
+    },
+    {
+      "front": "Co rozdziela punkt indywidualizacji w produkcji?",
+      "back": "Górny bieg (stabilny, standardowy, bez wpływu klienta) od dolnego biegu (konfigurowanego lub wykonywanego pod zamówienie)."
+    },
+    {
+      "front": "Wymień 4 poziomy indywidualizacji produkcji od najszybszego.",
+      "back": "PWM (na magazyn), PMZ (montaż na zamówienie), PWZ (produkcja na zamówienie), PPZ (projekt na zamówienie)."
+    },
+    {
+      "front": "Czym różni się planowanie (MRP) od sterowania (Kanban, JiT)?",
+      "back": "MRP układa harmonogram wstecz na bazie prognoz i MPS (push). Kanban i JiT sterują bieżącym przepływem na sygnał zużycia (pull)."
     }
   ]
 }

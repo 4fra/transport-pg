@@ -31,7 +31,7 @@
               "name": "Kryterium: Regularność popytu i przewidywalność"
             },
             {
-              "name": "Współczynnik zmienności (Xz): Średnia i Odchylenie standardowe"
+              "name": "Uzupełnienie klasyfikacji ABC (stały, okresowy lub nieregularny popyt)"
             },
             {
               "name": "Grupa X: Stały popyt, wysoka przewidywalność"
@@ -76,15 +76,15 @@
               "name": "Struktura: Lista materiałowa (BOM) i Drzewo struktury produktu"
             },
             {
-              "name": "Pojęcia: Zapotrzebowanie brutto (ZB) i Zapotrzebowanie netto (ZN)"
+              "name": "Pojęcia: Zapotrzebowanie brutto (z przepisu) i netto (po odjęciu zapasu i dostaw)"
             },
             {
-              "name": "Wzór ZN: ZNt = ZBt - EIt-1 - SRt"
+              "name": "Logika netto: brutto minus zapas w magazynie, dostawy w toku i odzysk ze zwrotów"
             }
           ]
         },
         {
-          "name": "Ekonomiczna Wielkość Zamówienia (EWZ / EOQ)",
+          "name": "Ekonomiczna Wielkość Zamówienia (EWZ)",
           "children": [
             {
               "name": "Cel: Minimalizacja łącznego kosztu utrzymania zapasów i zamawiania"
@@ -154,7 +154,7 @@
               "name": "Analiza punktu obojętności kosztów (Koszty stałe vs Koszty zmienne)"
             },
             {
-              "name": "Wskaźnik bezbłędnych zamówień: Iloczyn punktualności, kompletności, braku uszkodzeń i fakturowania"
+              "name": "Miernik OTIF: procent zamówień dostarczonych na czas i w pełnej ilości"
             }
           ]
         }

@@ -56,60 +56,8 @@
       "back": "Cena, jakość produktów, terminowość dostaw, warunki płatności, elastyczność oraz obsługa reklamacji."
     },
     {
-      "front": "Na czym polega metoda oceny punktowej dostawców?",
-      "back": "Na przypisaniu wag poszczególnym kryteriom i przyznaniu ocen dostawcom, a następnie obliczeniu ważonej sumy punktów."
-    },
-    {
       "front": "Dlaczego precyzyjne sformułowanie wymagań wobec dostawcy jest konieczne?",
       "back": "Brak precyzji skutkuje otrzymaniem towaru lub usługi odpowiadającej wyłącznie uznaniu dostawcy, a nie potrzebom zamawiającego."
-    },
-    {
-      "front": "Co oznacza skrót TCO w kontekście zakupów logistycznych?",
-      "back": "Total Cost of Ownership (Całkowity Koszt Posiadania)."
-    },
-    {
-      "front": "Czym różni się podejście TCO od wyboru dostawcy wyłącznie na podstawie ceny zakupu?",
-      "back": "TCO uwzględnia cenę zakupu oraz wszystkie koszty towarzyszące: transport, zamawianie, magazynowanie, eksploatację, jakość i utylizację."
-    },
-    {
-      "front": "Z jakich dwóch głównych składników kosztowych składa się roczny model kosztów zapasów w koncepcji EWZ?",
-      "back": "Z rocznego kosztu utrzymania zapasów oraz rocznego kosztu zamawiania."
-    },
-    {
-      "front": "Jaki jest wzór na całkowity roczny koszt utrzymania zapasów i zamawiania?",
-      "back": "$\\left(\\frac{Q}{2}\\right)H + \\left(\\frac{D}{Q}\\right)S$"
-    },
-    {
-      "front": "Co oznacza zmienna $Q$ we wzorze na roczny koszt zapasów?",
-      "back": "Wielkość pojedynczego zamówienia."
-    },
-    {
-      "front": "Co oznacza zmienna $H$ we wzorze na roczny koszt zapasów?",
-      "back": "Roczny koszt utrzymania jednostki zapasu."
-    },
-    {
-      "front": "Co oznacza zmienna $D$ we wzorze na koszty zapasów?",
-      "back": "Roczny popyt (zapotrzebowanie) na dany produkt."
-    },
-    {
-      "front": "Co oznacza zmienna $S$ we wzorze na koszty zapasów?",
-      "back": "Koszt złożenia jednego zamówienia."
-    },
-    {
-      "front": "Jak wyznacza się punkt Ekonomicznej Wielkości Zamówienia (EWZ) w graficznym modelu kosztów?",
-      "back": "Jako punkt przecięcia krzywej kosztów utrzymania zapasów i krzywej kosztów zamawiania, gdzie obie wartości są równe."
-    },
-    {
-      "front": "Jaki jest wzór na Ekonomiczną Wielkość Zamówienia (EWZ)?",
-      "back": "$EWZ = \\sqrt{\\frac{2DS}{H}}$"
-    },
-    {
-      "front": "Jak reaguje roczny koszt utrzymania zapasów na wzrost wielkości zamówienia $Q$?",
-      "back": "Liniowo rośnie, ponieważ wzrasta średni stan zapasu w magazynie równy $\\frac{Q}{2}$."
-    },
-    {
-      "front": "Jak reaguje roczny koszt zamawiania na wzrost wielkości zamówienia $Q$?",
-      "back": "Spada, ponieważ maleje roczna liczba koniecznych zamówień równa $\\frac{D}{Q}$."
     },
     {
       "front": "Na czym polega kryterium podziału produktów w analizie ABC?",
@@ -132,16 +80,8 @@
       "back": "Towary o najwyższym udziale w wartości sprzedaży i jednocześnie bardzo stabilnym, przewidywalnym popycie."
     },
     {
-      "front": "Jaki miernik statystyczny wyznacza współczynnik zmienności $X_z$ stosowany w analizie XYZ?",
-      "back": "Iloraz odchylenia standardowego populacji i średniej wartości popytu."
-    },
-    {
       "front": "Czym jest zamówienie bezbłędne (zamówienie doskonałe)?",
       "back": "Zamówieniem zrealizowanym punktualnie, w pełni kompletnym, nieuszkodzonym i poprawnie zfakturowanym."
-    },
-    {
-      "front": "Jak oblicza się wskaźnik zamówień doskonałych (Perfect Order Index)?",
-      "back": "Jako iloczyn procentowych wskaźników bezbłędności dla punktualności, kompletności, braku uszkodzeń i prawidłowego fakturowania."
     },
     {
       "front": "Na czym polega metoda odnawiania zapasów o stałym okresie zamawiania?",
@@ -180,14 +120,6 @@
       "back": "Dodatkową ilością zapasu utrzymywaną w celu ochrony przed opóźnieniami w dostawach lub nagłym wzrostem popytu."
     },
     {
-      "front": "Jak wylicza się roczną liczbę zamówień w modelu EWZ?",
-      "back": "Jako iloraz rocznego popytu $D$ i wielkości zamówienia $Q$, czyli $\\frac{D}{Q}$."
-    },
-    {
-      "front": "Jak wylicza się średni stan zapasu w cyklu odnawiania przy równomiernym zużyciu?",
-      "back": "Jako połowę wielkości zamówienia, czyli $\\frac{Q}{2}$."
-    },
-    {
       "front": "Czym charakteryzuje się prosta tabela przestawna w Excelu w kontekście analizy ABC/XYZ?",
       "back": "Umożliwia szybkie zestawienie grup ABC w wierszach oraz XYZ w kolumnach w celu wyznaczenia liczby produktów i ich udziału % w obrocie."
     },
@@ -202,6 +134,26 @@
     {
       "front": "Jaki jest główny cel integrowania planów zakupu z planami sprzedaży?",
       "back": "Zapewnienie ciągłości materiałowej dla realizowanych zamówień bez tworzenia nadmiernych zapasów."
+    },
+    {
+      "front": "Jakie są 3 tryby wyboru dostawcy omawiane na wykładzie PL#3-4?",
+      "back": "Lista preferowanych dostawców, przetarg oraz bezpośrednie negocjacje."
+    },
+    {
+      "front": "Jakie są 4 sposoby opisu zamówienia w zaopatrzeniu?",
+      "back": "Według normy lub gatunku, marki, szczegółowej specyfikacji albo charakterystyki wyniku."
+    },
+    {
+      "front": "Czym różni się pozyskiwanie od zaopatrzenia?",
+      "back": "Pozyskiwanie to decyzja strategiczna (robić samemu czy kupić). Zaopatrzenie to działania wykonawcze (wybór dostawcy, negocjacje, kontrola)."
+    },
+    {
+      "front": "Jakie są 3 rodzaje popytu w zaopatrzeniu?",
+      "back": "Pierwotny (wyroby gotowe dla klienta), wtórny (materiały do produkcji) i uzupełniający (materiały pomocnicze)."
+    },
+    {
+      "front": "Jakie kryteria wyboru dostawcy pojawiają się na slajdach PL#3-4?",
+      "back": "Cena, oddalenie, terminowość i rytmiczność, gwarantowana ilość/jakość/asortyment, warunki negocjacji i sposób dostarczania."
     }
   ]
 }
