@@ -74,7 +74,26 @@ export function createShortSlide(
   track.appendChild(fill);
   bar.appendChild(track);
 
-  attachVideoGestures({ video, pauseInd, speedPill, bar, fill, scrubTime });
+  let onDoubleTapLike: (() => void) | null = null;
+  attachVideoGestures({
+    video,
+    wrap,
+    pauseInd,
+    speedPill,
+    bar,
+    fill,
+    scrubTime,
+    onDoubleTap: (xPx, yPx) => {
+      const burst = document.createElement("div");
+      burst.className = "short-heart-burst";
+      burst.style.left = `${xPx}px`;
+      burst.style.top = `${yPx}px`;
+      burst.appendChild(createIcon("like", 76));
+      wrap.appendChild(burst);
+      window.setTimeout(() => burst.remove(), 660);
+      onDoubleTapLike?.();
+    },
+  });
 
   let markedDone = false;
   video.addEventListener("timeupdate", () => {
@@ -153,6 +172,13 @@ export function createShortSlide(
   const like = mkStatBtn("like", st.likes, "Lubię to", " is-heart", st.myLike);
   like.cnt.dataset.likeCount = short.id;
   like.btn.addEventListener("click", () => cb.onReact(short, "like", like.btn, like.cnt));
+  onDoubleTapLike = () => {
+    if (!like.btn.classList.contains("active")) {
+      cb.onReact(short, "like", like.btn, like.cnt);
+    }
+    like.btn.classList.add("is-pop");
+    window.setTimeout(() => like.btn.classList.remove("is-pop"), 200);
+  };
 
   const conf = mkStatBtn("confused", st.confused, "Nie czaję", " warn", st.myConfused);
   conf.cnt.dataset.confusedCount = short.id;

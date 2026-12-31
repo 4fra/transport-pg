@@ -75,6 +75,23 @@
 .sact-btn.is-heart.active svg { fill: #ff4d6d; stroke: #ff4d6d; }
 .sact-btn.is-pop { transform: scale(1.14); transition: transform 180ms ease; }
 
+.short-heart-burst {
+  position: absolute;
+  z-index: 9;
+  color: #ff4d6d;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.5);
+  animation: short-heart-pop 620ms ease-out forwards;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+}
+.short-heart-burst svg { fill: #ff4d6d; stroke: #ff4d6d; display: block; }
+@keyframes short-heart-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  22% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  60% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -68%) scale(1.18); }
+}
+
 .short-nav-pair { display: none; }
 
 @media (max-width: 959px) {

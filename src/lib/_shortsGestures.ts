@@ -6,15 +6,19 @@ function formatTime(sec: number): string {
 
 export function attachVideoGestures(opts: {
   video: HTMLVideoElement;
+  wrap: HTMLElement;
   pauseInd: HTMLElement;
   speedPill: HTMLElement;
   bar: HTMLElement;
   fill: HTMLElement;
   scrubTime: HTMLElement;
+  onDoubleTap: (xPx: number, yPx: number) => void;
 }): void {
-  const { video, pauseInd, speedPill, bar, fill, scrubTime } = opts;
+  const { video, wrap, pauseInd, speedPill, bar, fill, scrubTime, onDoubleTap } = opts;
 
   let holdTimer: number | null = null;
+  let tapTimer: number | null = null;
+  let lastTapAt = 0;
   let startY = 0;
   let longPressActive = false;
   let suppressNextClick = false;
@@ -30,6 +34,7 @@ export function attachVideoGestures(opts: {
       speedPill.hidden = true;
       longPressActive = false;
       suppressNextClick = true;
+      lastTapAt = 0;
       window.setTimeout(() => { suppressNextClick = false; }, 120);
     }
   };
@@ -57,18 +62,46 @@ export function attachVideoGestures(opts: {
   video.addEventListener("pointercancel", stopHold);
   video.addEventListener("pointerleave", stopHold);
 
-  video.addEventListener("click", () => {
+  video.addEventListener("click", (e) => {
     if (suppressNextClick) {
       suppressNextClick = false;
       return;
     }
-    if (video.paused) {
-      video.play().catch(() => {});
-      pauseInd.hidden = true;
-    } else {
-      video.pause();
-      pauseInd.hidden = false;
+    const now = Date.now();
+    if (e.isTrusted && now - lastTapAt < 280) {
+      if (tapTimer !== null) {
+        window.clearTimeout(tapTimer);
+        tapTimer = null;
+      }
+      lastTapAt = 0;
+      const rect = wrap.getBoundingClientRect();
+      const xPx = Math.max(36, Math.min(rect.width - 36, e.clientX - rect.left));
+      const yPx = Math.max(36, Math.min(rect.height - 36, e.clientY - rect.top));
+      onDoubleTap(xPx, yPx);
+      return;
     }
+    if (!e.isTrusted) {
+      if (video.paused) {
+        video.play().catch(() => {});
+        pauseInd.hidden = true;
+      } else {
+        video.pause();
+        pauseInd.hidden = false;
+      }
+      return;
+    }
+    lastTapAt = now;
+    if (tapTimer !== null) window.clearTimeout(tapTimer);
+    tapTimer = window.setTimeout(() => {
+      tapTimer = null;
+      if (video.paused) {
+        video.play().catch(() => {});
+        pauseInd.hidden = true;
+      } else {
+        video.pause();
+        pauseInd.hidden = false;
+      }
+    }, 240);
   });
 
   const seekAt = (clientX: number) => {
