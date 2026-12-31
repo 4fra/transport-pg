@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://transport.404fra.pl/sitemap.xml
+Sitemap: https://transport.404fra.pl/video-sitemap.xml

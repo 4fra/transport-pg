@@ -3,6 +3,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApiRequest } from "./api/router.mjs";
+import { injectShortOg } from "./_shortOg.mjs";
 import { loadShortsIndex, openDatabase } from "./db.mjs";
 import { getConfig } from "./env.mjs";
 import { createRadarCache } from "./radarCache.mjs";
@@ -185,6 +186,17 @@ const server = http.createServer(async (req, res) => {
   const mime = MIME[ext] || "application/octet-stream";
   const immutable = url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/katex/fonts/") || url.pathname.startsWith("/pagefind/");
   const cacheControl = immutable ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate";
+  if ((url.pathname === "/shorts" || url.pathname === "/shorts/") && ext === ".html") {
+    const ep = url.searchParams.get("ep");
+    const shortItem = ep ? shortsIndex.get(ep) : null;
+    if (shortItem) {
+      const html = injectShortOg(fs.readFileSync(filePath, "utf8"), shortItem, config.publicOrigin);
+      const buf = Buffer.from(html, "utf8");
+      res.writeHead(200, { "Content-Type": mime, "Content-Length": buf.length, "Cache-Control": cacheControl, ...securityHeaders });
+      res.end(method === "HEAD" ? undefined : buf);
+      return;
+    }
+  }
   res.writeHead(200, { "Content-Type": mime, "Cache-Control": cacheControl, ...securityHeaders });
   if (method === "HEAD") { res.end(); return; }
   fs.createReadStream(filePath).pipe(res);

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { EventEmitter } from "node:events";
+import { injectShortOg } from "./_shortOg.mjs";
 import { openDatabase } from "./db.mjs";
 import {
   broadcastCommentCreated,
@@ -140,4 +141,40 @@ test("liveEvents formats SSE frames and cleans up closed clients", () => {
   req.emit("close");
   assert.equal(getLiveClientCount(), 0);
   closeAllLiveClients();
+});
+
+test("injectShortOg rewrites title, OG, and Twitter tags for shared ?ep= links", () => {
+  const sampleHtml = [
+    '<title>Shortsy | Transport PG</title>',
+    '<meta name="description" content="Old" />',
+    '<meta property="og:title" content="Old" />',
+    '<meta property="og:description" content="Old" />',
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:url" content="https://transport.404fra.pl/shorts" />',
+    '<meta property="og:image" content="https://transport.404fra.pl/og-default.png?v=5" />',
+    '<meta property="og:image:secure_url" content="https://transport.404fra.pl/og-default.png?v=5" />',
+    '<meta property="og:image:type" content="image/png" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="Old" />',
+    '<meta name="twitter:title" content="Old" />',
+    '<meta name="twitter:description" content="Old" />',
+    '<meta name="twitter:image" content="https://transport.404fra.pl/og-default.png?v=5" />',
+    '<meta name="twitter:image:alt" content="Old" />',
+  ].join("\n");
+  const out = injectShortOg(
+    sampleHtml,
+    {
+      id: "ep24_geometria_slady",
+      subjectTitle: "Geometria wykreślna",
+      title: 'Ślady prostej "H" & V',
+      summary: "Jak znaleźć ślady prostej na rzutniach.",
+      posterPath: "/media/shorts/s1/ep24_geometria_slady.webp",
+    },
+    "https://transport.404fra.pl",
+  );
+  assert.match(out, /<title>Ślady prostej &quot;H&quot; &amp; V \(Geometria wykreślna\) \| Transport PG<\/title>/);
+  assert.match(out, /property="og:image" content="https:\/\/transport\.404fra\.pl\/media\/shorts\/s1\/ep24_geometria_slady\.webp"/);
+  assert.match(out, /property="og:type" content="video\.other"/);
+  assert.match(out, /property="og:url" content="https:\/\/transport\.404fra\.pl\/shorts\/ep24_geometria_slady"/);
 });

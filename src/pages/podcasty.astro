@@ -5,6 +5,7 @@ import { SHORT_SUBJECT_LABELS } from "../lib/_shortsSubjects.js";
 import { loadCatalog } from "../lib/catalog.js";
 import { listSemesterPodcasts, totalPodcastMinutes } from "../lib/podcasts.js";
 import { loadRadarSeed } from "../lib/radarSeed.js";
+import { buildPodcastSeriesJsonLd } from "../lib/seo.js";
 
 const catalog = loadCatalog();
 const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semesters[0]!;
@@ -48,19 +49,21 @@ const filterSubjects = [...srcsBySubj.entries()]
     return a.label.localeCompare(b.label, "pl");
   });
 
+const base = (Astro.site?.toString() ?? "https://transport.404fra.pl").replace(/\/$/, "");
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Transport PG", item: "https://transport.404fra.pl/" },
-    { "@type": "ListItem", position: 2, name: "Podcasty", item: "https://transport.404fra.pl/podcasty" },
+    { "@type": "ListItem", position: 1, name: "Transport PG", item: `${base}/` },
+    { "@type": "ListItem", position: 2, name: "Podcasty", item: `${base}/podcasty` },
   ],
 };
+const seriesJsonLd = buildPodcastSeriesJsonLd(base, podcasts, totalMin);
 ---
 <BaseLayout
-  title="Podcasty | Transport PG"
-  description={`${podcasts.length} odcinków audio (~${totalMin} min) do nauki w drodze na kierunku Transport PG. Sortowanie od najnowszych, filtr przedmiotów.`}
-  jsonLd={breadcrumbJsonLd}
+  title={`Podcasty do nauki (${podcasts.length} odcinków audio) | Transport PG`}
+  description={`${podcasts.length} odcinków audio (~${totalMin} min) do powtórki w drodze na kierunku Transport PG (Politechnika Gdańska). Sortowanie od najnowszych, filtr przedmiotów i pamięć pozycji.`}
+  jsonLd={[breadcrumbJsonLd, seriesJsonLd]}
 >
   <p style="margin-top:0;"><a href="/" class="muted">← Przedmioty</a></p>
 

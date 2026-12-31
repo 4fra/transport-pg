@@ -28,10 +28,19 @@ const upcoming = radar.events.filter((e) => {
   return t >= now - 6 * 3600_000;
 });
 const past = radar.events.filter((e) => !upcoming.includes(e)).reverse();
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Transport PG", item: "https://transport.404fra.pl/" },
+    { "@type": "ListItem", position: 2, name: "Terminarz", item: "https://transport.404fra.pl/radar" },
+  ],
+};
 ---
 <BaseLayout
-  title="Terminarz | Transport PG"
-  description="Pełna oś czasu ważnych terminów, kolokwiów, zaliczeń i egzaminów kierunku Transport PG."
+  title="Terminarz zaliczeń i egzaminów | Transport PG"
+  description="Aktualna oś czasu kolokwiów, zaliczeń i egzaminów dla 1. semestru kierunku Transport na Politechnice Gdańskiej."
+  jsonLd={breadcrumbJsonLd}
 >
   <p style="margin-top:0;"><a href="/" class="muted">← Przedmioty</a></p>
 

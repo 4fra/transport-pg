@@ -5,6 +5,7 @@ import ProblemSetViewer from "../../../../components/ProblemSetViewer.astro";
 import QuizRunner from "../../../../components/QuizRunner.astro";
 import FlashcardDeck from "../../../../components/FlashcardDeck.astro";
 import { loadCatalog, loadFlashcards, loadProblemSet, loadQuiz } from "../../../../lib/catalog.js";
+import { buildLearningResourceJsonLd } from "../../../../lib/seo.js";
 import type { Catalog } from "../../../../schemas/content.js";
 
 export function getStaticPaths() {
@@ -40,20 +41,30 @@ const doneKey = `${semester.slug}/${subject.slug}/${mod.slug}`;
 const hasPractice = Boolean(problemSet);
 const hasQuiz = Boolean(quiz);
 const hasFlashcards = Boolean(flashcards);
+const base = (Astro.site?.toString() ?? "https://transport.404fra.pl").replace(/\/$/, "");
+const pageUrl = `${base}/${semester.slug}/${subject.slug}/${mod.slug}`;
+const pageDesc = mod.summary ?? `${mod.title}: ściąga 90 s, wizualizacja, zadania i quiz z przedmiotu ${subject.title}.`;
 const topicJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Transport PG", item: "https://transport.404fra.pl/" },
-    { "@type": "ListItem", position: 2, name: subject.title, item: `https://transport.404fra.pl/${semester.slug}/${subject.slug}` },
-    { "@type": "ListItem", position: 3, name: mod.title, item: `https://transport.404fra.pl/${semester.slug}/${subject.slug}/${mod.slug}` },
+    { "@type": "ListItem", position: 1, name: "Transport PG", item: `${base}/` },
+    { "@type": "ListItem", position: 2, name: subject.title, item: `${base}/${semester.slug}/${subject.slug}` },
+    { "@type": "ListItem", position: 3, name: mod.title, item: pageUrl },
   ],
 };
+const resourceJsonLd = buildLearningResourceJsonLd({
+  base,
+  url: pageUrl,
+  title: `${mod.title} (${subject.title})`,
+  description: pageDesc,
+  subjectTitle: subject.title,
+});
 ---
 <BaseLayout
   title={`${mod.title} | ${subject.title} | Transport PG`}
-  description={mod.summary ?? `${mod.title}: ściąga 90s, wizualizacja, zadania i quiz z przedmiotu ${subject.title}.`}
-  jsonLd={topicJsonLd}
+  description={pageDesc}
+  jsonLd={[topicJsonLd, resourceJsonLd]}
 >
   <p style="margin-top:0;">
     <a href={`/${semester.slug}/${subject.slug}`} class="muted">← {subject.title} / Krok {mod.order}/{total}</a>

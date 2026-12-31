@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadShorts } from "../../lib/catalog.js";
+import { buildShortVideoJsonLd } from "../../lib/seo.js";
+import type { ShortItem } from "../../schemas/content.js";
+
+export function getStaticPaths() {
+  const items = loadShorts().items;
+  return items.map((item, idx) => ({
+    params: { id: item.id },
+    props: {
+      item,
+      prevItem: idx > 0 ? items[idx - 1]! : null,
+      nextItem: idx < items.length - 1 ? items[idx + 1]! : null,
+    },
+  }));
+}
+
+interface Props {
+  item: ShortItem;
+  prevItem: ShortItem | null;
+  nextItem: ShortItem | null;
+}
+
+const { item, prevItem, nextItem } = Astro.props;
+const base = (Astro.site?.toString() ?? "https://transport.404fra.pl").replace(/\/$/, "");
+const title = `${item.title} (${item.subjectTitle}) | Transport PG`;
+const description = `${item.summary} Krótka wizualizacja 3D (${Math.round(item.durationSec)} s) z przedmiotu ${item.subjectTitle} na kierunku Transport PG.`;
+const subjectHref = `/s1/${item.subjectSlug}`;
+const moduleHref = item.moduleSlug ? `/s1/${item.subjectSlug}/${item.moduleSlug}` : null;
+const playerHref = `/shorts?ep=${encodeURIComponent(item.id)}&subject=${encodeURIComponent(item.subjectSlug)}`;
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Transport PG", item: `${base}/` },
+    { "@type": "ListItem", position: 2, name: "Shortsy", item: `${base}/shorts` },
+    { "@type": "ListItem", position: 3, name: item.title, item: `${base}/shorts/${item.id}` },
+  ],
+};
+const videoJsonLd = buildShortVideoJsonLd(base, item);
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={item.posterPath}
+  ogImageAlt={`${item.title} (${item.subjectTitle})`}
+  ogType="video.other"
+  ogImageWidth={720}
+  ogImageHeight={1280}
+  jsonLd={[breadcrumbJsonLd, videoJsonLd]}
+>
+  <p style="margin-top:0;">
+    <a href="/shorts" class="muted">← Shortsy</a>
+  </p>
+
+  <section class="card">
+    <div class="short-landing">
+      <div class="short-landing-media">
+        <video
+          controls
+          preload="metadata"
+          playsinline
+          poster={item.posterPath}
+          src={item.videoPath}
+          width="720"
+          height="1280"
+        ></video>
+      </div>
+
+      <div class="short-landing-copy">
+        <div class="row-meta" style="margin-bottom:6px;">
+          <a href={subjectHref}>{item.subjectTitle}</a> | Short #{item.num} | {Math.round(item.durationSec)} s
+        </div>
+        <h1 style="margin:0 0 8px;font-size:1.3rem;text-transform:none;opacity:1;">{item.title}</h1>
+        <p style="margin:0 0 16px;line-height:1.5;max-width:54ch;">{item.summary}</p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+          <a class="btn primary small" href={playerHref}>Otwórz w odtwarzaczu →</a>
+          <a class="btn small" href={subjectHref}>Materiały: {item.subjectTitle}</a>
+          {moduleHref && <a class="btn small" href={moduleHref}>Przejdź do działu →</a>}
+        </div>
+
+        <nav class="short-landing-nav" aria-label="Sąsiednie odcinki">
+          {prevItem ? (
+            <a class="muted" href={`/shorts/${prevItem.id}`}>← #{prevItem.num} {prevItem.title}</a>
+          ) : <span></span>}
+          {nextItem && (
+            <a class="muted" href={`/shorts/${nextItem.id}`}>#{nextItem.num} {nextItem.title} →</a>
+          )}
+        </nav>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .short-landing {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .short-landing-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    background: #000;
+    border: 1px solid var(--line-strong);
+  }
+  .short-landing-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+  }
+  @media (max-width: 719px) {
+    .short-landing {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .short-landing-media {
+      max-width: 340px;
+      margin: 0 auto;
+      width: 100%;
+    }
+  }
+</style>
