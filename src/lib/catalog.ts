@@ -3,15 +3,19 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import {
   catalogSchema,
+  changelogFileSchema,
   flashcardsSchema,
   mindMapNodeSchema,
   problemSetSchema,
   quizSchema,
+  shortsCatalogSchema,
   type Catalog,
+  type ChangelogFile,
   type Flashcards,
   type MindMapNode,
   type ProblemSet,
   type Quiz,
+  type ShortsCatalog,
 } from "../schemas/content.js";
 
 const ROOT = process.cwd();
@@ -50,6 +54,18 @@ export function loadFlashcards(relPath: string | undefined): Flashcards | null {
 export function loadMindMap(relPath: string | undefined): MindMapNode | null {
   const data = readJsonFile(relPath);
   return data ? mindMapNodeSchema.parse(data) : null;
+}
+
+export function loadShorts(): ShortsCatalog {
+  const data = readJsonFile("content/shorts.json");
+  return data ? shortsCatalogSchema.parse(data) : { version: 1, items: [] };
+}
+
+export function loadChangelog(): ChangelogFile {
+  const abs = path.join(ROOT, "content/changelog.yaml");
+  if (!fs.existsSync(abs)) return { version: 1, entries: [] };
+  const raw = fs.readFileSync(abs, "utf8");
+  return changelogFileSchema.parse(parseYaml(raw));
 }
 
 export function loadDataTableCsv(relPath: string | undefined): string[][] | null {

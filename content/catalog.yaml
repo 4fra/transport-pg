@@ -272,6 +272,11 @@ semesters:
         shortTitle: "Geometria"
         mindMapPath: "content/s1/geometria-wykreslna/meta/mindmap.json"
         dataTablePath: "content/s1/geometria-wykreslna/meta/wzory.csv"
+        extraAudio:
+          - path: "/media/audio/s1/p10-geometria-monge-slady.opus"
+            title: "Rzuty Monge'a i ślady prostej (powtórka audio)"
+            durationMin: 36
+            publishedAt: "2026-12-31"
         modules:
           - slug: monge-punkty-proste
             title: "Rzuty Monge'a: punkty, ćwiartki i transformacje"
@@ -458,12 +463,34 @@ semesters:
         audioTitle: "Przegląd semestru - Podstawy logistyki"
         audioDurationMin: 6
         extraAudio:
+          - path: "/media/audio/s1/p09-logistyka-symulacja-20q.opus"
+            title: "Symulacja egzaminu (20 pytań)"
+            durationMin: 28
+            publishedAt: "2026-12-31"
+          - path: "/media/audio/s1/p04-logistyka-dzial4-dystrybucja-zwroty.opus"
+            title: "Dział 4: Dystrybucja i logistyka zwrotna"
+            durationMin: 22
+            publishedAt: "2026-12-31"
+          - path: "/media/audio/s1/p03-logistyka-dzial3-debata-mrp-vs-jit.opus"
+            title: "Dział 3: Debata MRP vs JiT i Kanban"
+            durationMin: 13
+            publishedAt: "2026-12-31"
+          - path: "/media/audio/s1/p02-logistyka-dzial2-zapasy-abc-ewz-rop.opus"
+            title: "Dział 2: Zapasy, ABC-XYZ, EWZ i ROP"
+            durationMin: 17
+            publishedAt: "2026-12-31"
+          - path: "/media/audio/s1/p01-logistyka-dzial1-7w-zaopatrzenie.opus"
+            title: "Dział 1: Zasada 7W i zaopatrzenie"
+            durationMin: 17
+            publishedAt: "2026-12-31"
           - path: "/media/audio/s1/podstawy-logistyki-quiz-show.opus"
             title: "Quiz Show (10 pytań z zaliczenia)"
             durationMin: 6
+            publishedAt: "2026-12-30"
           - path: "/media/audio/s1/podstawy-logistyki-pulapki.opus"
             title: "10 pułapek w definicjach (bez wzorów)"
             durationMin: 6
+            publishedAt: "2026-12-30"
         extraQuizPaths:
           - "content/s1/podstawy-logistyki/quizzes/wskazniki-i-relacje-wyklad.json"
           - "content/s1/podstawy-logistyki/quizzes/luki-zakresu-2026.json"
@@ -584,6 +611,11 @@ semesters:
         audioPath: "/media/audio/s1/podstawy-systemow-transportowych.opus"
         audioTitle: "Przegląd semestru - Podstawy systemów transportowych"
         audioDurationMin: 6
+        extraAudio:
+          - path: "/media/audio/s1/p05-pst-system-potrzeby-sieci.opus"
+            title: "System transportowy, potrzeby i sieci"
+            durationMin: 12
+            publishedAt: "2026-12-31"
         modules:
           - slug: system-i-potrzeby
             title: "System transportowy, potrzeby i mobilność"
@@ -741,6 +773,15 @@ semesters:
         audioPath: "/media/audio/s1/nauka-o-materialach.opus"
         audioTitle: "Przegląd ćwiczeń - Nauka o materiałach"
         audioDurationMin: 5
+        extraAudio:
+          - path: "/media/audio/s1/p08-nom-cw-hb-kcv-zeliwa.opus"
+            title: "Badania HB, KCV, żeliwa i znakowanie (pełne omówienie)"
+            durationMin: 80
+            publishedAt: "2026-12-31"
+          - path: "/media/audio/s1/p07-nom-cw-krzywe-fe3c.opus"
+            title: "Krzywe chłodzenia i układ Fe-Fe3C"
+            durationMin: 19
+            publishedAt: "2026-12-31"
         modules:
           - slug: krzywe-chlodzenia-i-wykresy
             title: "Analiza cieplna, krzywe chłodzenia i wykresy fazowe"

@@ -2,10 +2,16 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "0548b14c71c55cad08bbaf13ddd302fbed292735a630801f23b67cf1788e4a2c",
+      "sha256": "490c822ab3434f2f53a4503f6cec571f449612592ad813ed92bfa09c2c8b89e1",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 61403
+      "bytes": 63342
+    },
+    "content/changelog.yaml": {
+      "sha256": "236c48ef19c3d0c5c17a187d7cba308361a5a1cd0a3a4b38c4090b0f33c7f573",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 1154
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -23,7 +29,7 @@
       "sha256": "049397a8f98195a14b3ea88a7012a0753319bd51f638917f2b219f7a4ab7815c",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 4619
+      "bytes": 4588
     },
     "content/s1/fizyka/problems/bryla-sztywna.json": {
       "sha256": "93cc5bedf6fe4405a1f04ac295ec37c823a590e2e1e1e302ea6f774ccf2af32e",
@@ -528,6 +534,12 @@
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
       "bytes": 9278
+    },
+    "content/shorts.json": {
+      "sha256": "8d0aeb57c03d8ac5602b10a466272ee718be2a662a4d22fd519f82cf0e4fd2c8",
+      "normalizerVersion": "1.0.0",
+      "kind": "media",
+      "bytes": 43917
     },
     "public/reports/s1/fizyka/bryla-sztywna.html": {
       "sha256": "2ecf8368fe3937b24efee2a94b8ca64809c9cfed524f9f3230879483b960120a",

@@ -5,11 +5,15 @@ export interface PodcastItem {
   src: string;
   title: string;
   durationMin?: number;
+  publishedAt?: string;
+  isNew?: boolean;
   subjectSlug: string;
   subjectTitle: string;
   subjectHref: string;
   semesterSlug: string;
 }
+
+const NEWEST_THRESHOLD = "2026-12-31";
 
 function makeTrackId(src: string): string {
   const file = src.split("/").pop() ?? src;
@@ -25,11 +29,14 @@ export function listSemesterPodcasts(semester: Catalog["semesters"][number]): Po
   for (const subj of semester.subjects) {
     const subjectHref = `/${semester.slug}/${subj.slug}`;
     if (subj.audioPath) {
+      const pub = subj.audioPublishedAt ?? "2026-12-30";
       items.push({
         id: makeTrackId(subj.audioPath),
         src: subj.audioPath,
         title: subj.audioTitle ?? `Powtórka: ${subj.title}`,
         durationMin: subj.audioDurationMin,
+        publishedAt: pub,
+        isNew: pub >= NEWEST_THRESHOLD,
         subjectSlug: subj.slug,
         subjectTitle: subj.title,
         subjectHref,
@@ -37,11 +44,14 @@ export function listSemesterPodcasts(semester: Catalog["semesters"][number]): Po
       });
     }
     for (const extra of subj.extraAudio ?? []) {
+      const pub = extra.publishedAt ?? "2026-12-30";
       items.push({
         id: makeTrackId(extra.path),
         src: extra.path,
         title: extra.title,
         durationMin: extra.durationMin,
+        publishedAt: pub,
+        isNew: pub >= NEWEST_THRESHOLD,
         subjectSlug: subj.slug,
         subjectTitle: subj.title,
         subjectHref,
@@ -50,9 +60,12 @@ export function listSemesterPodcasts(semester: Catalog["semesters"][number]): Po
     }
   }
   return items.sort((a, b) => {
+    const dateCmp = (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "");
+    if (dateCmp !== 0) return dateCmp;
     const aPri = a.subjectSlug === "podstawy-logistyki" ? 0 : 1;
     const bPri = b.subjectSlug === "podstawy-logistyki" ? 0 : 1;
-    return aPri - bPri;
+    if (aPri !== bPri) return aPri - bPri;
+    return a.id.localeCompare(b.id);
   });
 }
 

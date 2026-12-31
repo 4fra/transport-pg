@@ -42,6 +42,7 @@ export const extraAudioSchema = z.object({
   path: z.string().startsWith("/media/"),
   title: z.string().min(1),
   durationMin: z.number().int().positive().optional(),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 
 export const subjectSchema = z.object({
@@ -54,6 +55,7 @@ export const subjectSchema = z.object({
   audioPath: z.string().startsWith("/media/").optional(),
   audioTitle: z.string().min(1).optional(),
   audioDurationMin: z.number().int().positive().optional(),
+  audioPublishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   extraAudio: z.array(extraAudioSchema).default([]),
   extraQuizPaths: z.array(z.string()).default([]),
   extraFlashcardsPaths: z.array(z.string()).default([]),
@@ -152,6 +154,38 @@ export const lockfileSchema = z.object({
   files: z.record(z.string(), lockEntrySchema),
 });
 
+export const shortItemSchema = z.object({
+  id: z.string().regex(/^[a-z0-9_]+$/),
+  num: z.number().int().positive(),
+  subjectSlug: z.string().regex(/^[a-z0-9-]+$/),
+  subjectTitle: z.string().min(1),
+  moduleSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  durationSec: z.number().positive(),
+  videoPath: z.string().startsWith("/media/"),
+  posterPath: z.string().startsWith("/media/"),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+export const shortsCatalogSchema = z.object({
+  version: z.literal(1),
+  items: z.array(shortItemSchema).min(1),
+});
+
+export const changelogEntrySchema = z.object({
+  id: z.string().min(1),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  tag: z.enum(["NOWE", "POPRAWKA", "ULEPSZENIE"]),
+  text: z.string().min(1),
+  href: z.string().optional(),
+});
+
+export const changelogFileSchema = z.object({
+  version: z.literal(1),
+  entries: z.array(changelogEntrySchema),
+});
+
 export type Catalog = z.infer<typeof catalogSchema>;
 export type ProblemSet = z.infer<typeof problemSetSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
@@ -159,3 +193,7 @@ export type Flashcards = z.infer<typeof flashcardsSchema>;
 export type Guide = z.infer<typeof guideSchema>;
 export type Lockfile = z.infer<typeof lockfileSchema>;
 export type LockEntry = z.infer<typeof lockEntrySchema>;
+export type ShortItem = z.infer<typeof shortItemSchema>;
+export type ShortsCatalog = z.infer<typeof shortsCatalogSchema>;
+export type ChangelogEntry = z.infer<typeof changelogEntrySchema>;
+export type ChangelogFile = z.infer<typeof changelogFileSchema>;
