@@ -57,14 +57,23 @@ export function loadDrillQuestions(
       });
     });
   }
+  const modBySlug = new Map(sorted.map((m) => [m.slug, m]));
   (subject.extraQuizPaths ?? []).forEach((qp, qi) => {
     const quiz = loadQuiz(qp);
     if (!quiz) return;
     quiz.questions.forEach((q) => {
+      const targetSlug =
+        q.moduleSlug && modBySlug.has(q.moduleSlug)
+          ? q.moduleSlug
+          : modBySlug.has(quiz.topic)
+            ? quiz.topic
+            : (sorted[0]?.slug ?? "egzamin");
+      const targetMod = modBySlug.get(targetSlug);
       questions.push({
         qid: `${semesterSlug}/${subject.slug}/extra-${qi}:${q.id}`,
-        moduleSlug: sorted[0]?.slug ?? "egzamin",
-        moduleTitle: quiz.title,
+        moduleSlug: targetSlug,
+        moduleTitle: targetMod?.title ?? quiz.title,
+        reportHref: targetMod?.interactiveReportPath,
         prompt: q.prompt,
         options: q.options,
         correctIndex: q.correctIndex,

@@ -6,6 +6,7 @@ import {
   intervalDaysForBox,
   requeueWrong,
   selectDrillBatch,
+  selectExamBatch,
   shuffleOptions,
 } from "./drillEngine.js";
 
@@ -17,6 +18,28 @@ describe("drillEngine", () => {
     expect(computePgGrade(7, 10)).toBe("4.0");
     expect(computePgGrade(8, 10)).toBe("4.5");
     expect(computePgGrade(9, 10)).toBe("5.0");
+  });
+
+  it("computes Polish PG grades accurately for 60% pass threshold", () => {
+    expect(computePgGrade(11, 20, 60)).toBe("2.0");
+    expect(computePgGrade(12, 20, 60)).toBe("3.0");
+    expect(computePgGrade(14, 20, 60)).toBe("3.5");
+    expect(computePgGrade(16, 20, 60)).toBe("4.0");
+    expect(computePgGrade(17, 20, 60)).toBe("4.5");
+    expect(computePgGrade(19, 20, 60)).toBe("5.0");
+  });
+
+  it("samples stratified exam batches evenly across modules without duplicates", () => {
+    const mods = ["m1", "m2", "m3", "m4"];
+    const pool = mods.flatMap((m) =>
+      Array.from({ length: 10 }, (_, i) => ({ qid: `${m}:${i}`, moduleSlug: m })),
+    );
+    const batch = selectExamBatch(pool, 20, () => 0.42);
+    expect(batch).toHaveLength(20);
+    expect(new Set(batch.map((q) => q.qid)).size).toBe(20);
+    for (const m of mods) {
+      expect(batch.filter((q) => q.moduleSlug === m)).toHaveLength(5);
+    }
   });
 
   it("compresses Leitner intervals when exam is within 3 days", () => {

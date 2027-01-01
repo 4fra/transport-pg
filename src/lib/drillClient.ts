@@ -4,6 +4,7 @@ import {
   computeSubjectReadiness,
   requeueWrong,
   selectDrillBatch,
+  selectExamBatch,
   shuffleOptions,
   type MasteryMap,
 } from "./drillEngine.js";
@@ -158,7 +159,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
     }
     const mastery = readJson<MasteryMap>("tpg:mastery", {});
     if (custom?.length) queue = custom.map((q) => prepareQ(q));
-    else if (nextMode === "exam") queue = shuffleOptions(pool, 0).options.slice(0, Math.min(examCount, pool.length)).map((q) => prepareQ(q));
+    else if (nextMode === "exam") queue = selectExamBatch(pool, examCount).map((q) => prepareQ(q));
     else queue = selectDrillBatch(pool, mastery, Date.now(), 8, modSlug).map((q) => prepareQ(q));
     if (!queue.length) return;
     mode = nextMode; idx = 0; answered = false; streak = 0; correctFirst = 0;
@@ -182,7 +183,7 @@ export function mountSubjectDrill(root: HTMLElement): void {
     const elapsed = Math.floor((Date.now() - startMs) / 1000);
     const after = refreshStats();
     const acc = Math.round((correctFirst / Math.max(1, initialTotal)) * 100);
-    const grade = computePgGrade(correctFirst, initialTotal);
+    const grade = computePgGrade(correctFirst, initialTotal, passThreshold);
     trackEvent("drill_finish", { subject: subjectSlug, mode, acc });
     audio.play(523, 0.14);
     window.setTimeout(() => audio.play(659, 0.14), 100);

@@ -110,6 +110,7 @@ export const problemSetSchema = z.object({
 
 export const quizQuestionSchema = z.object({
   id: z.string().min(1),
+  moduleSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
   prompt: z.string().min(1),
   options: z.array(z.string().min(1)).min(2),
   correctIndex: z.number().int().nonnegative(),

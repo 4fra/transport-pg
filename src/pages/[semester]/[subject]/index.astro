@@ -9,9 +9,10 @@ import MindMapTree from "../../../components/MindMapTree.astro";
 import ProblemArena from "../../../components/ProblemArena.astro";
 import DataTableView from "../../../components/DataTableView.astro";
 import SubjectShortsLink from "../../../components/SubjectShortsLink.astro";
-import SubjectDrill, { type RawDrillQuestion } from "../../../components/SubjectDrill.astro";
+import SubjectDrill from "../../../components/SubjectDrill.astro";
 import { loadArenaData } from "../../../lib/_arenaData.js";
-import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap, loadQuiz, loadShorts } from "../../../lib/catalog.js";
+import { loadDrillQuestions } from "../../../lib/_renderPayloads.js";
+import { loadCatalog, loadDataTableCsv, loadFlashcards, loadMindMap, loadShorts } from "../../../lib/catalog.js";
 import { loadRadarSeed } from "../../../lib/radarSeed.js";
 import type { Catalog } from "../../../schemas/content.js";
 
@@ -49,51 +50,18 @@ const subjectDecks = flashcardPaths
   .map((p) => ({ path: p, deck: loadFlashcards(p) }))
   .filter((x): x is { path: string; deck: NonNullable<typeof x.deck> } => Boolean(x.deck));
 
-const drillQuestions: RawDrillQuestion[] = [];
-const modRows = sorted.map((mod) => {
-  const quiz = loadQuiz(mod.quizPath);
-  if (quiz) {
-    quiz.questions.forEach((q) => {
-      drillQuestions.push({
-        qid: `${semester.slug}/${subject.slug}/${mod.slug}:${q.id}`,
-        moduleSlug: mod.slug,
-        moduleTitle: mod.title,
-        reportHref: mod.interactiveReportPath,
-        prompt: q.prompt,
-        options: q.options,
-        correctIndex: q.correctIndex,
-        explanation: q.explanation,
-      });
-    });
-  }
-  return {
-    slug: mod.slug,
-    title: mod.title,
-    order: mod.order,
-    tier: mod.tier,
-    estMinutes: mod.estMinutes,
-    summary: mod.summary,
-    href: `/${semester.slug}/${subject.slug}/${mod.slug}`,
-    reportHref: mod.interactiveReportPath,
-    qCount: quiz ? quiz.questions.length : 0,
-  };
-});
-
-(subject.extraQuizPaths ?? []).forEach((qp, qi) => {
-  const quiz = loadQuiz(qp);
-  if (!quiz) return;
-  quiz.questions.forEach((q) => {
-    drillQuestions.push({
-      qid: `${semester.slug}/${subject.slug}/extra-${qi}:${q.id}`,
-      moduleSlug: sorted[0]?.slug ?? "egzamin",
-      moduleTitle: quiz.title,
-      prompt: q.prompt,
-      options: q.options,
-      correctIndex: q.correctIndex,
-      explanation: q.explanation,
-    });
-  });
-});
+const drillQuestions = loadDrillQuestions(semester.slug, subject);
+const modRows = sorted.map((mod) => ({
+  slug: mod.slug,
+  title: mod.title,
+  order: mod.order,
+  tier: mod.tier,
+  estMinutes: mod.estMinutes,
+  summary: mod.summary,
+  href: `/${semester.slug}/${subject.slug}/${mod.slug}`,
+  reportHref: mod.interactiveReportPath,
+  qCount: drillQuestions.filter((q) => q.moduleSlug === mod.slug).length,
+}));
 
 const isArenaSubject = subject.slug === "matematyka" || subject.slug === "fizyka";
 const isGeoSubject = subject.slug === "geometria-wykreslna";

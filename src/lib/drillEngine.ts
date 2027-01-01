@@ -54,9 +54,17 @@ export function applyAnswer(
   };
 }
 
-export function computePgGrade(correct: number, total: number): string {
+export function computePgGrade(correct: number, total: number, passThreshold = 51): string {
   if (total <= 0) return "2.0";
   const pct = (correct / total) * 100;
+  if (passThreshold >= 60) {
+    if (pct >= 92) return "5.0";
+    if (pct >= 85) return "4.5";
+    if (pct >= 78) return "4.0";
+    if (pct >= 70) return "3.5";
+    if (pct >= 60) return "3.0";
+    return "2.0";
+  }
   if (pct >= 90) return "5.0";
   if (pct >= 80) return "4.5";
   if (pct >= 70) return "4.0";
@@ -141,6 +149,38 @@ export function requeueWrong<T>(queue: readonly T[], currentIndex: number, offse
   const insertAt = Math.min(next.length, currentIndex + 1 + offset);
   next.splice(insertAt, 0, item);
   return next;
+}
+
+export function selectExamBatch<T extends DrillQuestionRef>(
+  questions: readonly T[],
+  count: number,
+  rng: () => number = Math.random,
+): T[] {
+  const target = Math.min(Math.max(0, count), questions.length);
+  if (target === 0) return [];
+  const buckets = new Map<string, T[]>();
+  for (const q of questions) {
+    const arr = buckets.get(q.moduleSlug) ?? [];
+    arr.push(q);
+    buckets.set(q.moduleSlug, arr);
+  }
+  const shuffle = <U>(arr: U[]): U[] => {
+    const out = [...arr];
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rng() * (i + 1));
+      [out[i], out[j]] = [out[j]!, out[i]!];
+    }
+    return out;
+  };
+  const groups = shuffle([...buckets.values()].map((arr) => shuffle(arr)));
+  const picked: T[] = [];
+  let cursor = 0;
+  while (picked.length < target && groups.some((g) => g.length > 0)) {
+    const g = groups[cursor % groups.length]!;
+    if (g.length > 0) picked.push(g.shift()!);
+    cursor += 1;
+  }
+  return shuffle(picked);
 }
 
 export function shuffleOptions<T>(
