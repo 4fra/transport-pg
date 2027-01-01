@@ -1,5 +1,10 @@
 version: 1
 entries:
+  - id: "2027-01-01-reports-latex-fix"
+    date: "2027-01-01"
+    tag: "POPRAWKA"
+    text: "Naprawiono wyświetlanie wzorów LaTeX, wykresów i ikon we wszystkich interaktywnych wizualizacjach (lokalny KaTeX, działa też offline)."
+    href: "/s1/fizyka"
   - id: "2026-12-31-viz-prominence"
     date: "2026-12-31"
     tag: "ULEPSZENIE"

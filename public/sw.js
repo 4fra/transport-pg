@@ -1,5 +1,13 @@
-const CACHE_NAME = "tpg-static-v1";
-const PRECACHE = ["/", "/radar", "/favicon.svg", "/manifest.webmanifest", "/katex/katex.min.css"];
+const CACHE_NAME = "tpg-static-v2";
+const PRECACHE = [
+  "/",
+  "/radar",
+  "/favicon.svg",
+  "/manifest.webmanifest",
+  "/katex/katex.min.css",
+  "/katex/katex.min.js",
+  "/katex/contrib/auto-render.min.js",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -38,6 +46,7 @@ self.addEventListener("fetch", (event) => {
   const cacheFirst =
     url.pathname.startsWith("/_astro/") ||
     url.pathname.startsWith("/katex/") ||
+    url.pathname.startsWith("/vendor/") ||
     url.pathname === "/favicon.svg" ||
     url.pathname === "/og-default.png";
 

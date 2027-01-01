@@ -91,10 +91,10 @@
       "id": "q8",
       "prompt": "Koło o promieniu $R$ i momencie bezwładności $I$ obraca się początkowo z częstotliwością $n$ obrotów na sekundę. Do jego obwodu dociśnięto klocek hamulcowy stałą siłą nacisku $F$, powodując zatrzymanie koła po czasie $t_h$. Jaki jest wzór na współczynnik tarcia kinetycznego $\\mu$ między klockiem a kołem?",
       "options": [
-        "\\mu = \\frac{2 \\pi n I}{F R t_h}",
-        "\\mu = \\frac{n I R}{2 \\pi F t_h^2}",
-        "\\mu = \\frac{2 \\pi F R t_h}{n I}",
-        "\\mu = \\frac{\\pi n I t_h}{F R^2}"
+        "$\\mu = \\frac{2 \\pi n I}{F R t_h}$",
+        "$\\mu = \\frac{n I R}{2 \\pi F t_h^2}$",
+        "$\\mu = \\frac{2 \\pi F R t_h}{n I}$",
+        "$\\mu = \\frac{\\pi n I t_h}{F R^2}$"
       ],
       "correctIndex": 0,
       "explanation": "Początkowa prędkość kątowa to $\\omega_0 = 2\\pi n$. Opóźnienie kątowe wynosi $\\epsilon = \\frac{2\\pi n}{t_h}$. Z równania ruchu obrotowego $M = I \\epsilon \\implies (\\mu F) R = I \\frac{2\\pi n}{t_h}$, skąd wyznaczamy $\\mu = \\frac{2\\pi n I}{F R t_h}$."
@@ -115,10 +115,10 @@
       "id": "q10",
       "prompt": "Koło zamachowe o momencie bezwładności $I$ wyhamowuje ze stałym momentem oporu $M_{\\text{op}}$. Jeżeli początkowa prędkość kątowa wynosiła $\\omega_0$, to po jakim czasie $t$ koło całkowicie się zatrzyma?",
       "options": [
-        "t = \\frac{I \\omega_0}{M_{\\text{op}}}",
-        "t = \\frac{M_{\\text{op}} \\omega_0}{I}",
-        "t = \\frac{I \\omega_0^2}{2 M_{\\text{op}}}",
-        "t = \\frac{M_{\\text{op}}}{I \\omega_0}"
+        "$t = \\frac{I \\omega_0}{M_{\\text{op}}}$",
+        "$t = \\frac{M_{\\text{op}} \\omega_0}{I}$",
+        "$t = \\frac{I \\omega_0^2}{2 M_{\\text{op}}}$",
+        "$t = \\frac{M_{\\text{op}}}{I \\omega_0}$"
       ],
       "correctIndex": 0,
       "explanation": "Z drugiej zasady dynamiki dla ruchu obrotowego $M_{\\text{op}} = I \\epsilon$. Przy stałym opóźnieniu $\\epsilon = \\frac{\\omega_0}{t}$, co po podstawieniu daje $t = \\frac{I \\omega_0}{M_{\\text{op}}}$."

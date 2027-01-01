@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="/katex/katex.min.css">
+  <script defer src="/katex/katex.min.js"></script>
+  <script defer src="/katex/contrib/auto-render.min.js"></script>
 
   <style>
     :root {
@@ -1258,7 +1258,7 @@
           <div class="control-group">
             <label class="control-label" for="stab-type">Typ konstrukcji oporowej</label>
             <select id="stab-type" onchange="updateStability()">
-              <option value="gravity">Ściana grawitacyjna masywna (beton $\gamma_b = 24\text{ kN/m}^3$)</option>
+              <option value="gravity">Ściana grawitacyjna masywna (beton γ_b = 24 kN/m³)</option>
               <option value="cantilever">Ściana kątowa żelbetowa typu L (ciężar gruntu na pięcie)</option>
             </select>
           </div>
