@@ -23,11 +23,11 @@ function walk(dir: string, ext: string): string[] {
 }
 
 describe("LaTeX & Local Report Assets Integrity", () => {
-  it("keeps all required self-hosted KaTeX, Chart.js, and Lucide files in place", () => {
+  it("keeps all required KaTeX sources (copied by copy-katex.mjs) and vendored libs in place", () => {
     const required = [
-      "public/katex/katex.min.css",
-      "public/katex/katex.min.js",
-      "public/katex/contrib/auto-render.min.js",
+      "node_modules/katex/dist/katex.min.css",
+      "node_modules/katex/dist/katex.min.js",
+      "node_modules/katex/dist/contrib/auto-render.min.js",
       "public/vendor/chart.umd.min.js",
       "public/vendor/lucide.min.js",
     ];
@@ -36,6 +36,10 @@ describe("LaTeX & Local Report Assets Integrity", () => {
       expect(fs.existsSync(abs), `missing ${rel}`).toBe(true);
       expect(fs.statSync(abs).size, `${rel} is empty`).toBeGreaterThan(1000);
     }
+    const copyScript = fs.readFileSync(path.join(ROOT, "scripts/copy-katex.mjs"), "utf8");
+    expect(copyScript).toContain("katex.min.css");
+    expect(copyScript).toContain("katex.min.js");
+    expect(copyScript).toContain("auto-render.min.js");
   });
 
   it("forbids external CDN URLs for KaTeX/Chart.js/Lucide in all standalone HTML reports", () => {
