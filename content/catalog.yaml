@@ -1,5 +1,5 @@
 version: 1
-updatedAt: "2026-12-30"
+updatedAt: "2027-01-01"
 semesters:
   - slug: s1
     title: "Semestr 1"
@@ -492,6 +492,7 @@ semesters:
             durationMin: 6
             publishedAt: "2026-12-30"
         extraQuizPaths:
+          - "content/s1/podstawy-logistyki/quizzes/wyklady-2026-uzupelnienie.json"
           - "content/s1/podstawy-logistyki/quizzes/wskazniki-i-relacje-wyklad.json"
           - "content/s1/podstawy-logistyki/quizzes/luki-zakresu-2026.json"
           - "content/s1/podstawy-logistyki/quizzes/slowne-fundamenty-i-zaopatrzenie.json"
@@ -527,7 +528,7 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/zaopatrzenie-i-dystrybucja.html"
             quizPath: "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/zaopatrzenie-i-7w.json"
-            updatedAt: "2026-12-30"
+            updatedAt: "2027-01-01"
           - slug: podstawy-i-zapasy
             title: "Zarządzanie zapasami: ABC-XYZ, EWZ i ROP"
             order: 2
@@ -552,7 +553,7 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/podstawy-i-zapasy.html"
             quizPath: "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json"
-            updatedAt: "2026-12-30"
+            updatedAt: "2027-01-01"
           - slug: produkcja-i-mrp
             title: "Logistyka produkcji, struktura BOM i metoda MRP"
             order: 3
@@ -577,11 +578,11 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/produkcja-i-mrp.html"
             quizPath: "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/produkcja-i-mrp.json"
-            updatedAt: "2026-12-30"
+            updatedAt: "2027-01-01"
           - slug: transport-i-logistyka-zwrotna
             title: "Dystrybucja, DRP i logistyka zwrotna"
             order: 4
-            tier: "A"
+            tier: "S"
             estMinutes: 25
             summary: "Sieci dystrybucji, planowanie DRP, magazynowanie, przewozy i logistyka zwrotna (recykling, zwroty)."
             cheatSheet:
@@ -602,7 +603,7 @@ semesters:
             interactiveReportPath: "/reports/s1/podstawy-logistyki/transport-i-logistyka-zwrotna.html"
             quizPath: "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json"
             flashcardsPath: "content/s1/podstawy-logistyki/flashcards/dystrybucja-i-zwrotna.json"
-            updatedAt: "2026-12-30"
+            updatedAt: "2027-01-01"
       - slug: podstawy-systemow-transportowych
         title: "Podstawy systemów transportowych"
         shortTitle: "Systemy transp."

@@ -1,22 +1,24 @@
 {
   "schemaVersion": 1,
-  "title": "Zaliczenie - część 1 (7W, ABC-XYZ, EOQ, ROP)",
-  "topic": "podstawy-i-zapasy",
+  "title": "Zaliczenie - część 1 (7W, łańcuch, zaopatrzenie, ABC-XYZ)",
+  "topic": "zaopatrzenie-i-dystrybucja",
   "questions": [
     {
       "id": "q4",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "W dwukryteriowej analizie zapasów połączenie metod ABC i XYZ pozwala na precyzyjny podział asortymentu. Na jakich parametrach opierają się odpowiednio klasyfikacja ABC oraz klasyfikacja XYZ?",
       "options": [
-        "Automatyzację uzupełniania, niski bufor i ścisłą kontrolę stanów.",
-        "Zaniechanie kontroli zapasów i bardzo rzadkie zamówienia w dużych partiach buforowych.",
-        "Całkowitą likwidację magazynu i zakupy wyłącznie w trybie awaryjnym po wystąpieniu braku.",
-        "Zamawianie maksymalnej ilości towaru na zapas bez analizy zamrożonego kapitału."
+        "ABC: regularność i zmienność popytu; XYZ: udział w wartości rocznego zużycia.",
+        "ABC: udział w wartości zużycia; XYZ: regularność i przewidywalność popytu.",
+        "ABC: waga i objętość ładunku w magazynie; XYZ: średnia cena zakupu jednej sztuki.",
+        "ABC: czas realizacji dostawy przez dostawcę; XYZ: liczba alternatywnych dostawców."
       ],
-      "correctIndex": 0,
-      "explanation": "Metoda ABC dzieli asortyment według kryterium wartościowego (np. udziału w wartości sprzedaży), a metoda XYZ według dynamiki zużycia i dokładności prognozowania."
+      "correctIndex": 1,
+      "explanation": "Metoda ABC dzieli asortyment według kryterium wartościowego (udział w wartości sprzedaży/zużycia), a metoda XYZ według regularności popytu i dokładności prognozowania."
     },
     {
       "id": "q5",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
       "prompt": "Firma logistyczna dostarczyła towar dokładnie pod wskazany adres klienta, o wyznaczonej godzinie, zachowując uzgodniony koszt oraz wymagany stan techniczny (jakość) i wolumen dostawy. Okazało się jednak, że dostarczono inny model urządzenia niż zamawiany. Który element zasady 7W został naruszony?",
       "options": [
         "Właściwy produkt",
@@ -29,6 +31,7 @@
     },
     {
       "id": "q6",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
       "prompt": "Zarządzanie logistyczne ewoluowało od prostego transferu dóbr do zintegrowanych łańcuchów dostaw. Co stanowi kluczową cechę odróżniającą logistykę w obrębie jednego przedsiębiorstwa od zarządzania łańcuchem dostaw (SCM)?",
       "options": [
         "Firma koordynuje swoje działy, a łańcuch łączy niezależne podmioty.",
@@ -41,6 +44,7 @@
     },
     {
       "id": "q7",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
       "prompt": "Przedsiębiorstwo zamawiające produkcję opakowań podało w zapytaniu ofertowym dokładny skład chemiczny tworzywa, grubość ścianek oraz wytyczne dotyczące parametrów procesu wytłaczania. Jaki sposób opisu zamówienia zastosowano?",
       "options": [
         "Opis według specyfikacji",
@@ -53,27 +57,29 @@
     },
     {
       "id": "q8",
-      "prompt": "Sieć handlowa z sektora e-commerce wprowadziła opłatę za zwroty realizowane za pośrednictwem kuriera, pozostawiając opcję bezpłatnego zwrotu w sklepach stacjonarnych. Jaki jest główny cel logistyczny takiego działania?",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
+      "prompt": "W ekonomii i logistyce wyróżnia się cztery rodzaje użyteczności ekonomicznej produktu dla klienta. Który zestaw poprawnie je wymienia?",
       "options": [
-        "Kierowanie zwrotów do własnych punktów, by ciąć koszt i czas odsprzedaży.",
-        "Całkowite wyeliminowanie możliwości dokonywania zwrotów przez klientów detalicznych.",
-        "Zwiększenie liczby odrzuconych zwrotów konsumenckich ze względów czysto formalnych.",
-        "Rezygnacja z konieczności dokonywania oceny stanu technicznego zwracanego towaru."
+        "Użyteczność ceny, reklamy, gwarancji oraz dystrybucji hurtowej.",
+        "Użyteczność surowca, maszyny, magazynu oraz środka transportu.",
+        "Użyteczność formy, miejsca, czasu oraz dysponowania.",
+        "Użyteczność zakupu, produkcji, pakowania oraz recyklingu."
       ],
-      "correctIndex": 0,
-      "explanation": "Optymalizacja logistyki odzysku zmierza do kontroli kanału i czasu zwrotu, co obniża koszty wykonawcze i skraca cykl odnawiania zapasu."
+      "correctIndex": 2,
+      "explanation": "Cztery użyteczności ekonomiczne to: formy (np. wielkość i opakowanie), miejsca (dowóz do popytu), czasu (właściwy moment) i dysponowania (warunki do zakupu)."
     },
     {
       "id": "q10",
-      "prompt": "Zgodnie z zasadami logistyki zaopatrzenia, od czego w pierwszej kolejności powinien zależeć stopień złożoności i rozbudowania procedur oceny dostawców?",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
+      "prompt": "Kiedy według czterech warunków wyboru między insourcingiem a outsourcingiem przedsiębiorstwo powinno wybrać insourcing (wytwarzanie samodzielne)?",
       "options": [
-        "Od złożoności i wartości produktu lub usługi oraz planowanego charakteru relacji z dostawcą.",
-        "Od odległości geograficznej magazynu firmy od najbliższego węzła kolejowego.",
-        "Wyłącznie od liczby zatrudnionych pracowników w dziale marketingu dostawcy.",
-        "Od wysokości stawki podatku od nieruchomości opłacanej przez dostawcę."
+        "Gdy niepewność otoczenia jest duża, a rynek dostawców bardzo konkurencyjny.",
+        "Gdy produkt ma niewielki związek z kompetencjami firmy, a kontrola dostawcy jest łatwa.",
+        "Gdy firma chce ograniczyć ryzyko inwestycyjne na zmiennym i niepewnym rynku.",
+        "Gdy niepewność jest mała, konkurencja dostawców niska, a produkt jest kluczowy dla firmy."
       ],
-      "correctIndex": 0,
-      "explanation": "Stopień skomplikowania systemu oceny dostawców rośnie proporcjonalnie do wartości przedmiotu zakupu, jego złożoności technicznej oraz strategicznego wymiaru współpracy."
+      "correctIndex": 3,
+      "explanation": "Insourcing jest korzystny przy małej niepewności otoczenia, niewielkiej konkurencji dostawców, ograniczonej kontroli wydajności dostawcy i bliskim związku z kluczowymi kompetencjami."
     }
   ]
 }

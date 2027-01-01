@@ -84,4 +84,27 @@ describe("Podstawy logistyki quality gates", () => {
     scanDir(LOG_REPORTS);
     expect(violations).toEqual([]);
   });
+
+  it("keeps podstawy-logistyki quizzes strictly single-choice, deduplicated, and EOQ-free", () => {
+    const seenPrompts = new Map<string, string>();
+    const issues: string[] = [];
+    for (const file of fs.readdirSync(LOG_QUIZZES).filter((f) => f.endsWith(".json"))) {
+      const data = JSON.parse(fs.readFileSync(path.join(LOG_QUIZZES, file), "utf8")) as QuizFile;
+      for (const q of data.questions) {
+        if (/zaznacz wszystkie|wszystkie prawidłowe/i.test(q.prompt)) {
+          issues.push(`${file}:${q.id}: multi-select wording in single-choice engine`);
+        }
+        const norm = q.prompt.toLowerCase().replace(/[^a-ząćęłńóśźż0-9]+/g, " ").trim();
+        if (seenPrompts.has(norm)) {
+          issues.push(`${file}:${q.id}: duplicate prompt of ${seenPrompts.get(norm)}`);
+        } else {
+          seenPrompts.set(norm, `${file}:${q.id}`);
+        }
+        if (/\bEOQ\b/.test(JSON.stringify(q))) {
+          issues.push(`${file}:${q.id}: contains EOQ instead of EWZ`);
+        }
+      }
+    }
+    expect(issues).toEqual([]);
+  });
 });

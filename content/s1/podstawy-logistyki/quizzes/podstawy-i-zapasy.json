@@ -17,15 +17,15 @@
     },
     {
       "id": "q4",
-      "prompt": "Przedsiębiorstwo stosuje macierz klasyfikacyjną ABC-XYZ do ustalenia polityki magazynowej. Produkty z których grup wymagają ścisłego, indywidualnego nadzoru oraz ciągłego monitorowania stanów ze względu na wartość obrotu lub trudność w prognozowaniu? (Zaznacz wszystkie prawidłowe odpowiedzi).",
+      "prompt": "W macierzy klasyfikacyjnej ABC-XYZ dla której grupy najlepszą strategią jest utrzymywanie niskiego poziomu zapasów i stosowanie dostaw Just in Time?",
       "options": [
-        "Grupa AX",
-        "Grupa AZ",
-        "Grupa CZ",
-        "Grupa CX"
+        "Grupa AX (wysoka wartość, regularny popyt)",
+        "Grupa AZ (wysoka wartość, losowy popyt)",
+        "Grupa CZ (niska wartość, losowy popyt)",
+        "Grupa CY (niska wartość, sezonowy popyt)"
       ],
       "correctIndex": 0,
-      "explanation": "Towary z grupy AX odpowiadają za największą część przychodów przy stałym popycie, co wymusza ścisłą kontrolę w celu uniknięcia kosztownych braków."
+      "explanation": "Grupa AX łączy wysoką wartość obrotu z wysoką dokładnością prognozy, co pozwala ograniczać zapas i uzupełniać go częstymi dostawami w trybie Just in Time."
     },
     {
       "id": "q6",
@@ -41,15 +41,15 @@
     },
     {
       "id": "q8",
-      "prompt": "Rozważając decyzję typu 'Make or Buy' (insourcing vs outsourcing w logistyce zaopatrzenia), które z poniższych czynników przedsiębiorstwo powinno uwzględnić w analizie? (Zaznacz wszystkie prawidłowe odpowiedzi).",
+      "prompt": "Które zjawisko bezpośrednio opisuje niepewność podaży sprzyjającą gromadzeniu zapasów w firmie?",
       "options": [
-        "Ochronę kluczowych kompetencji technologicznych i unikalnego know-how firmy.",
-        "Analizę kosztów stałych i zmiennych własnej produkcji w porównaniu z ceną dostawcy zewnętrznego.",
-        "Niezawodność oraz ryzyko terminowości dostaw ze strony podmiotów zewnętrznych.",
-        "Liczbę zwrotów konsumenckich w kanale dystrybucji detalicznej wyrobów gotowych."
+        "Nagły, nieprzewidywalny wzrost liczby zamówień od klientów detalicznych w jednym tygodniu.",
+        "Stały, przewidywalny spadek sprzedaży zimowej dla produktów o charakterze letnim.",
+        "Niepewność czasów dostaw, nieoczekiwane niedobory towarów i wahania jakości u dostawców.",
+        "Wprowadzenie sezonowej promocji cenowej zaplanowanej z trzymiesięcznym wyprzedzeniem."
       ],
-      "correctIndex": 0,
-      "explanation": "Zachowanie produkcji wewnątrz firmy (insourcing) zapobiega wyciekowi kluczowych technologii do konkurencji."
+      "correctIndex": 2,
+      "explanation": "Niepewność podaży dotyczy ryzyka przerw i zakłóceń po stronie dostawców (czas realizacji, braki, wahania cen i jakości), w odróżnieniu od niepewności popytu po stronie rynku."
     },
     {
       "id": "q9",

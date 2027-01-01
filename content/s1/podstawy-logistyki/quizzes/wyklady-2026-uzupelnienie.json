@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "title": "Uzupełnienie z wykładów 2026/2027 (słownie)",
+  "topic": "transport-i-logistyka-zwrotna",
+  "questions": [
+    {
+      "id": "wu-1",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
+      "prompt": "Firma nagle zmienia dostawcę i harmonogram dostaw opakowań z powodu zakłócenia u dotychczasowego partnera. Jaki typ zakupu w logistyce zaopatrzenia opisuje ta sytuacja?",
+      "options": [
+        "Zakup rutynowy bez zmian warunków.",
+        "Zakup modyfikowany wymuszony zakłóceniem.",
+        "Zakup nowy dla nieznanego produktu.",
+        "Zakup spekulacyjny pod zmianę kursu walut."
+      ],
+      "correctIndex": 1,
+      "explanation": "Zakupy modyfikowane oznaczają zmianę asortymentu, dostawcy, terminów lub wielkości dostaw; mogą być planowane albo awaryjne."
+    },
+    {
+      "id": "wu-2",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
+      "prompt": "Kiedy w procesie wyboru dostawcy przedsiębiorstwo powinno zastosować negocjacje zamiast przetargu?",
+      "options": [
+        "Gdy produkt jest standardowy i o wyborze decyduje wyłącznie cena.",
+        "Gdy wartość zamówienia jest niska i można ją łatwo porównać.",
+        "Gdy wyrób jest nowy, złożony i specyfikacja jest ogólna.",
+        "Gdy firma nie chce omawiać ryzyka z potencjalnym dostawcą."
+      ],
+      "correctIndex": 2,
+      "explanation": "Negocjacje stosuje się przy złożonych, nowych produktach, ogólnej specyfikacji i konieczności uzgodnienia kryteriów innych niż cena."
+    },
+    {
+      "id": "wu-3",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
+      "prompt": "Która grupa potrzeb w planowaniu zaopatrzenia materiałowego odpowiada pojęciu popytu uzupełniającego?",
+      "options": [
+        "Gotowe wyroby sprzedawane bezpośrednio na rynku zewnętrznym.",
+        "Surowce główne wynikające wprost z listy materiałowej BOM.",
+        "Części zamienne do montażu końcowego według planu MPS.",
+        "Materiały eksploatacyjne, narzędzia, paliwa i usługi obce."
+      ],
+      "correctIndex": 3,
+      "explanation": "Popyt uzupełniający obejmuje materiały pomocnicze i usługi pośrednio warunkujące produkcję lub zdolność świadczenia usług."
+    },
+    {
+      "id": "wu-4",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
+      "prompt": "Który zestaw wymienia trzy kluczowe warunki sprawnego stosowania systemu MRP w przedsiębiorstwie?",
+      "options": [
+        "Dyscyplina organizacyjna, dokładność danych i redukcja niepewności.",
+        "Wysoki zapas bezpieczeństwa, przetargi roczne i brak prognoz.",
+        "Wyłączna produkcja na magazyn, brak BOM i długi czas dostaw.",
+        "Rezygnacja z harmonogramu MPS, outsourcing i brak kontroli."
+      ],
+      "correctIndex": 0,
+      "explanation": "MRP wymaga dyscypliny organizacyjnej użytkowników, dokładnych danych w MPS/BOM oraz ograniczania wahań czasów i jakości dostaw."
+    },
+    {
+      "id": "wu-5",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
+      "prompt": "Jaka zależność zachodzi w procesach logistycznych między wyborem środka transportu a pakowaniem towarów?",
+      "options": [
+        "Środek transportu nigdy nie wpływa na sposób pakowania.",
+        "Zależność jest dwustronna i wspiera ją identyfikacja kodowa.",
+        "Opakowanie decyduje wyłącznie o strategii ceny detalicznej.",
+        "Kody kreskowe zastępują potrzebę zabezpieczenia ładunku."
+      ],
+      "correctIndex": 1,
+      "explanation": "Wybór środka transportu wpływa na dobór opakowań i odwrotnie, a kody kreskowe ułatwiają identyfikację w całym przepływie."
+    },
+    {
+      "id": "wu-6",
+      "moduleSlug": "podstawy-i-zapasy",
+      "prompt": "Jakie cztery główne czynniki decydują o wymaganej wielkości zapasu bezpieczeństwa (SS) w magazynie?",
+      "options": [
+        "Cena najmu biura, liczba działów, marka i rabat sezonowy.",
+        "Długość kanału, liczba pośredników, podatek i koszt reklamy.",
+        "Zmienność popytu i czasu dostaw, średni czas i poziom obsługi.",
+        "Wielkość partii EWZ, liczba palet, waga towaru i typ wózka."
+      ],
+      "correctIndex": 2,
+      "explanation": "Zapas bezpieczeństwa rośnie wraz ze zmiennością popytu, zmiennością czasu realizacji, przeciętnym czasem dostaw i poziomem obsługi."
+    },
+    {
+      "id": "wu-7",
+      "moduleSlug": "podstawy-i-zapasy",
+      "prompt": "Czym różni się zapas asekuracyjny od klasycznego zapasu bezpieczeństwa w zarządzaniu ryzykiem?",
+      "options": [
+        "Asekuracyjny dotyczy towaru jadącego aktualnie w ciężarówce.",
+        "Asekuracyjny pokrywa zwykłą sprzedaż między dwiema dostawami.",
+        "Asekuracyjny tworzy się wyłącznie pod pewny sezon świąteczny.",
+        "Asekuracyjny chroni przed rzadkimi kryzysami jak strajk lub wojna."
+      ],
+      "correctIndex": 3,
+      "explanation": "Zapas asekuracyjny to szczególna forma bufora na zdarzenia trudne do przewidzenia, które mogą zakłócić strategiczne działanie firmy."
+    },
+    {
+      "id": "wu-8",
+      "moduleSlug": "podstawy-i-zapasy",
+      "prompt": "Które zestawienie prawidłowo łączy rodzaj popytu z typowymi metodami zarządzania zapasami?",
+      "options": [
+        "Niezależny: prognozy, EWZ, DRP; zależny: MRP i JiT.",
+        "Niezależny: BOM, MRP, Kanban; zależny: prognozy i EWZ.",
+        "Oba rodzaje popytu zawsze planuje się wyłącznie metodą ROP.",
+        "Oba rodzaje popytu obsługuje się wyłącznie bez prognoz."
+      ],
+      "correctIndex": 0,
+      "explanation": "Popyt niezależny wymaga prognozowania (EWZ, DRP), natomiast popyt zależny wylicza się z zapotrzebowania na wyrób gotowy (MRP, JiT)."
+    },
+    {
+      "id": "wu-9",
+      "moduleSlug": "produkcja-i-mrp",
+      "prompt": "Czym według zakresu logistyki produkcji ta dziedzina bezpośrednio się NIE zajmuje?",
+      "options": [
+        "Transportem wewnętrznym surowców i produkcji w toku.",
+        "Technologią samych procesów wytwórczych i obróbki.",
+        "Zasilaniem stanowisk oraz minimalizacją zapasów w toku.",
+        "Przekazywaniem gotowych wyrobów do magazynu dystrybucji."
+      ],
+      "correctIndex": 1,
+      "explanation": "Logistyka produkcji organizuje przepływy i otoczenie magazynowo-transportowe; technologia procesów należy do inżynierii produkcji."
+    },
+    {
+      "id": "wu-10",
+      "moduleSlug": "produkcja-i-mrp",
+      "prompt": "W dwukartowym systemie Kanban jaką rolę pełnią odpowiednio karta ruchu (R) oraz karta produkcji (P)?",
+      "options": [
+        "R uruchamia prognozę MPS, a P zamyka dostawę u klienta.",
+        "R mierzy poziom obsługi, a P wyznacza punkt zamówienia.",
+        "R zleca przemieszczenie materiału, a P produkcję w gnieździe.",
+        "R określa klasę ABC, a P kontroluje jakość zwrotów."
+      ],
+      "correctIndex": 2,
+      "explanation": "Karta ruchu (R) sygnalizuje potrzebę przewozu materiału do następnego gniazda, a karta produkcji (P) zleca wytworzenie partii."
+    },
+    {
+      "id": "wu-11",
+      "moduleSlug": "produkcja-i-mrp",
+      "prompt": "Dlaczego zadania górnego biegu (przed punktem indywidualizacji) pomagają skrócić czas realizacji zamówienia?",
+      "options": [
+        "Ponieważ klient bezpośrednio projektuje każdy etap produkcji.",
+        "Ponieważ eliminują potrzebę jakichkolwiek dostaw surowców.",
+        "Ponieważ przenoszą cały proces montażu do sklepu detalicznego.",
+        "Ponieważ nie podlegają zmienności narzucanej przez klienta."
+      ],
+      "correctIndex": 3,
+      "explanation": "W górnym biegu wymagania klienta nie wpływają na przebieg prac, więc można utrzymać stabilność i skrócić czas reakcji."
+    },
+    {
+      "id": "wu-12",
+      "moduleSlug": "produkcja-i-mrp",
+      "prompt": "Który zestaw wymienia realne problemy i bariery związane z wdrażaniem systemu Just in Time?",
+      "options": [
+        "Duże nakłady, długie wdrażanie, zależność od jakości i stres.",
+        "Nadmiar zapasów w hali, brak wymagań jakości i niskie tempo.",
+        "Rezygnacja z umów długoterminowych i wzrost liczby dostawców.",
+        "Eliminacja potrzeby informacji oraz niska dyscyplina załogi."
+      ],
+      "correctIndex": 0,
+      "explanation": "JiT wymaga dużych inwestycji, długiego czasu wdrożenia, niezawodnej informacji, wysokiej jakości i wiąże się z wysokim stresem załogi."
+    },
+    {
+      "id": "wu-13",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Czym różni się kanał dystrybucji zintegrowany pionowo od kanału konwencjonalnego?",
+      "options": [
+        "W konwencjonalnym jeden właściciel steruje całą siecią dostaw.",
+        "W zintegrowanym uczestnicy są koordynowani lub mają właściciela.",
+        "Kanały zintegrowane występują wyłącznie w sprzedaży internetowej.",
+        "Kanał konwencjonalny wyklucza udział niezależnych hurtowni."
+      ],
+      "correctIndex": 1,
+      "explanation": "W kanale konwencjonalnym firmy działają osobno; w zintegrowanym pionowo koordynację daje wspólna własność, spółdzielnia lub franczyza."
+    },
+    {
+      "id": "wu-14",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Co oznaczają zjawiska dezintermediacji (D2C) oraz reintermediacji we współczesnej dystrybucji?",
+      "options": [
+        "Likwidację wszystkich funkcji logistycznych w całym łańcuchu.",
+        "Przejście wyłącznie na transport lotniczy między zakładami.",
+        "Pominięcie hurtu oraz pojawienie się nowych platform i 3PL.",
+        "Zastąpienie automatów paczkowych tradycyjnymi hurtowniami."
+      ],
+      "correctIndex": 2,
+      "explanation": "Dezintermediacja usuwa pośrednika handlowego, lecz nie jego funkcje; reintermediacja wprowadza platformy i operatorów fulfillment."
+    },
+    {
+      "id": "wu-15",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Zgodnie z regułą pierwiastka kwadratowego Z(n) = Z(1) * sqrt(n), jak zmieni się łączny zapas po przejściu z 1 do 4 magazynów?",
+      "options": [
+        "Zmaleje o połowę dzięki lepszemu podziałowi zadań w sieci.",
+        "Pozostanie dokładnie taki sam jak w jednym magazynie.",
+        "Wzrośnie czterokrotnie proporcjonalnie do liczby obiektów.",
+        "Wzrośnie około dwukrotnie przy tym samym poziomie popytu."
+      ],
+      "correctIndex": 3,
+      "explanation": "Przy czterech magazynach pierwiastek z 4 wynosi 2, więc rozproszenie zapasów mniej więcej podwaja łączny zapas w sieci."
+    },
+    {
+      "id": "wu-16",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Jaka jest kluczowa różnica między współpracą VMI a CPFR w planowaniu uzupełniania zapasów?",
+      "options": [
+        "W VMI dostawca steruje zapasem; w CPFR firmy dzielą prognozę.",
+        "W VMI nie ma przepływu danych, a CPFR służy tylko do zwrotów.",
+        "VMI dotyczy wyłącznie produkcji, a CPFR wyłącznie transportu.",
+        "VMI zawsze zwiększa efekt bicza, a CPFR zamyka magazyny."
+      ],
+      "correctIndex": 0,
+      "explanation": "W VMI dostawca decyduje o uzupełnianiu na bazie stanów odbiorcy, a CPFR łączy wspólne planowanie, prognozowanie i uzupełnianie."
+    },
+    {
+      "id": "wu-17",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Która charakterystyka poprawnie opisuje model wysyłki ze sklepu (zamiast z magazynu centralnego) w logistyce omnichannel?",
+      "options": [
+        "Dostawca wysyła paczkę prosto z własnego magazynu do klienta.",
+        "Sklep kompletuje i wysyła zamówienie online ze swojego zapasu.",
+        "Klient zamawia w sieci i odbiera towar osobiście w sklepie.",
+        "Centrum wysyła towar zbiorczo do sklepu pod odbiór klienta."
+      ],
+      "correctIndex": 1,
+      "explanation": "Wysyłka ze sklepu wykorzystuje lokalny zapas placówki do realizacji dostaw pod adres lub do automatu; odbiór w sklepie to usługa zamów online i odbierz."
+    },
+    {
+      "id": "wu-18",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Jaka zmienna najsilniej decyduje o opłacalności i koszcie ostatniej mili w e-commerce i quick commerce?",
+      "options": [
+        "Szerokość asortymentu w centralnym magazynie producenta.",
+        "Liczba poziomów w drzewie materiałowym BOM wyrobu.",
+        "Gęstość doręczeń na przystanek i na kilometr trasy.",
+        "Wysokość kaucji pobieranej za palety drewniane EPAL."
+      ],
+      "correctIndex": 2,
+      "explanation": "Wyższa gęstość doręczeń obniża koszt na paczkę; bez niej bardzo szybka dostawa z dark store'ów poza dużymi miastami jest nieopłacalna."
+    },
+    {
+      "id": "wu-19",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Czym różni się zachowanie konsumenckie nazywane bracketing od zjawiska wardrobing?",
+      "options": [
+        "Bracketing to reklamacja wady, a wardrobing to brak odbioru.",
+        "Bracketing to naprawa, a wardrobing to wymiana opakowania.",
+        "Bracketing to zwrot palet, a wardrobing to odbiór w punkcie.",
+        "Bracketing to zakup kilku rozmiarów; wardrobing użycie i zwrot."
+      ],
+      "correctIndex": 3,
+      "explanation": "Bracketing polega na zamawianiu kilku wariantów z zamiarem odesłania reszty, a wardrobing na zwrocie po jednorazowym użyciu."
+    },
+    {
+      "id": "wu-20",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Pełna rozbiórka zużytej skrzyni biegów i odbudowa jej do parametrów nowego wyrobu (z depozytem za rdzeń) to:",
+      "options": [
+        "Regeneracja (remanufacturing) odzyskująca parametry nowego.",
+        "Zwykła naprawa polegająca na doraźnym usunięciu usterki.",
+        "Downcycling obniżający jakość surowca do niższej klasy.",
+        "Unieszkodliwianie termiczne z odzyskiem samej energii."
+      ],
+      "correctIndex": 0,
+      "explanation": "Regeneracja (remanufacturing) daje najwyższy poziom ingerencji i odzysku wartości; często wymaga depozytu za zwracaną zużytą część."
+    },
+    {
+      "id": "wu-21",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "W hybrydowej sieci zwrotów (sklep plus centrum zwrotów), która klasa stanu towaru powinna zostać od razu w sklepie?",
+      "options": [
+        "Klasa D (brak możliwości użycia, odzysk części lub odpad).",
+        "Klasa A (towar jak nowy, opakowanie całe, powrót na półkę).",
+        "Klasa C (uszkodzony towar wymagający serwisu lub naprawy).",
+        "Klasa B (towar wymagający prania, prasowania i przepakowania)."
+      ],
+      "correctIndex": 1,
+      "explanation": "W modelu hybrydowym klasa A wraca bezpośrednio na półkę sklepu, a klasy B i C wymagające pracy trafiają do wyspecjalizowanego centrum."
+    },
+    {
+      "id": "wu-22",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
+      "prompt": "Jakie jest pierwsze sprawdzenie w drzewie decyzji o przeznaczeniu zwracanego towaru i jak usprawnia się transport zwrotów?",
+      "options": [
+        "Najpierw szuka się kupca na outlet, wożąc każdą sztukę osobno.",
+        "Najpierw wysyła się do naprawy, unikając łączenia tras dostaw.",
+        "Najpierw ocenia się bezpieczeństwo; w trasie wykorzystuje powrót.",
+        "Najpierw sprawdza się kolor pudełka i odkłada towar do centrum."
+      ],
+      "correctIndex": 2,
+      "explanation": "Towar niebezpieczny od razu trafia do utylizacji, a następnie wybiera się drogę o najwyższej wartości; transport poprawiają puste przebiegi i milk run."
+    }
+  ]
+}

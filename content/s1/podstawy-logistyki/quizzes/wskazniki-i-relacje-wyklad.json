@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": "wr-1",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "W logistyce dystrybucji, jak definiuje się ogólny miernik efektywności?",
       "options": [
         "Jako iloraz wyniku rzeczywistego i wyniku standardowego pomnożony przez 100%.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "wr-2",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Który iloraz poprawnie opisuje wskaźnik rotacji zapasu w sieci dystrybucji?",
       "options": [
         "Koszt dystrybucji podzielony przez łączną liczbę węzłów w całej sieci sprzedaży.",
@@ -29,6 +31,7 @@
     },
     {
       "id": "wr-3",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Jak definiuje się koszt dostawy na zamówienie w tabeli mierników efektywności dystrybucji?",
       "options": [
         "Iloraz łącznego czasu od kliknięcia do doręczenia oraz liczby przejechanych kilometrów.",
@@ -41,6 +44,7 @@
     },
     {
       "id": "wr-4",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Czym różni się miernik OTIF od wskaźnika fill rate w dystrybucji?",
       "options": [
         "OTIF dotyczy wyłącznie kosztów zwrotu, a fill rate wyłącznie czasu ostatniej mili.",
@@ -53,6 +57,7 @@
     },
     {
       "id": "wr-5",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "W zestawie mierników pięć \"R\" w logistyce zwrotnej, wskaźnik odsprzedaży (reselling) wyraża iloraz:",
       "options": [
         "Sztuk sprzedanych ponownie do całkowitej liczby sztuk zwróconych.",
@@ -65,6 +70,7 @@
     },
     {
       "id": "wr-6",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "W zestawie pięć \"R\" logistyki zwrotnej, czym jest wskaźnik napraw (repairs)?",
       "options": [
         "Ilorazem liczby reklamacji uznanych do łącznej liczby przesyłek wysłanych.",
@@ -77,6 +83,7 @@
     },
     {
       "id": "wr-7",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Jakie jest podstawowe znaczenie punktu ponownego zamawiania (ROP) przy stałym popycie i stałym czasie dostawy?",
       "options": [
         "Jest różnicą między rocznym popytem a kosztem złożenia pojedynczego zamówienia.",
@@ -89,6 +96,7 @@
     },
     {
       "id": "wr-8",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "W metodzie stałego okresu zamawiania wielkość zamówienia Q wyznacza się jako Q = R - I. Co oznaczają te symbole?",
       "options": [
         "R to roczny popyt firmy, a I to liczba zamówień składanych w jednym roku.",
@@ -101,6 +109,7 @@
     },
     {
       "id": "wr-9",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Bez wykonywania obliczeń: jak zmieni się ekonomiczna wielkość zamówienia (EWZ), jeśli wyraźnie wzrośnie roczny koszt utrzymania jednej sztuki zapasu H?",
       "options": [
         "EWZ zmaleje, więc opłaca się zamawiać mniejsze partie częściej.",
@@ -113,6 +122,7 @@
     },
     {
       "id": "wr-10",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Które zestawienie prawidłowo oddaje orientacyjne progi klasyfikacji ABC oraz wpływ wzrostu poziomu obsługi z 95% na 99%?",
       "options": [
         "Grupa A to ok. 80% pozycji i 20% wartości, a wyższy poziom obsługi obniża bufor SS.",

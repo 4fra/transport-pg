@@ -176,10 +176,6 @@
       "back": "MTS produkuje z góry na magazyn pod prognozę; MTO startuje dopiero po zamówieniu klienta."
     },
     {
-      "front": "Jakie funkcje Excela pozwalają na wyznaczenie wartości w tabeli podsumowującej macierz ABC-XYZ bez używania tabel przestawnych?",
-      "back": "Funkcje `LICZ.WARUNKI` (do zliczania liczby produktów w danej klasie) oraz `SUMA.WARUNKÓW` (do zliczania łącznej wartości lub udziału procentowego)."
-    },
-    {
       "front": "Jaki jest główny cel optymalizacji dróg transportowych na hali magazynowej?",
       "back": "Bezpieczne i sprawne rozplanowanie sekcji, tak aby ścieżki przejazdu środków transportu wewnętrznego nie przecinały się i nie powodowały kolizji ani wąskich gardeł."
     },

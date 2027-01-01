@@ -168,14 +168,6 @@
       "back": "Sales and Operations Planning (planowanie sprzedaży i operacji), ustala ogólną wielkość produkcji, zatrudnienia i zapasów."
     },
     {
-      "front": "Jaka jest zaleta stosowania tabel z formułami zamiennie z tabelami przestawnymi w Excelu przy wymianie plików z innymi programami?",
-      "back": "Zwykłe formuły nie ulegają uszkodzeniu ani przeliczeniu przy otwieraniu w alternatywnych pakietach biurowych (np. LibreOffice Calc czy Arkusze Google)."
-    },
-    {
-      "front": "W jakich trzech polach tabeli przestawnej umieszcza się odpowiednio parametry ABC, XYZ oraz nazwy produktów?",
-      "back": "Grupa ABC w polach Wierszy, Grupa XYZ w polach Kolumn, a nazwy/ilości w polach Wartości."
-    },
-    {
       "front": "Czym różnią się potrzeby brutto od potrzeb netto w MRP?",
       "back": "Brutto to pełne zapotrzebowanie z planu i BOM. Netto to brakująca część po odjęciu zapasu w magazynie, dostaw w toku i odzysku ze zwrotów."
     },

@@ -53,6 +53,7 @@
     },
     {
       "id": "sl-fz-8",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Klient kupuje ubrania w sklepie internetowym, ale część z nich postanawia zwrócić bezpłatnie w punkcie stacjonarnym. Do jakiego obszaru zadań logistycznych zalicza się obsługa zwrotów produktów i opakowań?",
       "options": [
         "Dystrybucja oraz obsługa przepływów odwróconych (logistyka zwrotna).",

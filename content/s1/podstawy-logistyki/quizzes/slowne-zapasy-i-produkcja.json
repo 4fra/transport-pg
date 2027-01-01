@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": "sl-zp-1",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Osiedlowy sklep Żabka zamawia co dwa dni stałą dostawę mleka na potrzeby bieżącej sprzedaży. Kierownik decyduje się również trzymać na zapleczu dodatkową rezerwę kartonów na wypadek opóźnienia dostawcy lub nagłego skoku zakupów. Jakie funkcje pełnią te dwa rodzaje zapasów?",
       "options": [
         "Dostawa co dwa dni tworzy zapas cykliczny, natomiast dodatkowa rezerwa na zapleczu to zapas bezpieczeństwa.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "sl-zp-2",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "W fabryce rowerów przeprowadzono klasyfikację asortymentu. Ramy tytanowe generują najwyższy udział w wartości sprzedaży, ale popyt na nie jest skokowy i trudny do przewidzenia. Do jakiej grupy w połączonej macierzy ABC-XYZ zostaną przypisane te ramy?",
       "options": [
         "Grupa AZ",
@@ -29,6 +31,7 @@
     },
     {
       "id": "sl-zp-4",
+      "moduleSlug": "produkcja-i-mrp",
       "prompt": "Fabryka rowerów otrzymała zamówienie na gotowy rower (poziom 0 w strukturze wyrobu), który ma trafić do klienta w tygodniu 6. Montaż końcowy roweru z ramy i kół trwa 1 tydzień, a wyprodukowanie samej ramy z rur stalowych wymaga 2 tygodni. W którym tygodniu należy rozpocząć produkcję ramy, stosując logikę MRP?",
       "options": [
         "W tygodniu 3",
@@ -41,6 +44,7 @@
     },
     {
       "id": "sl-zp-6",
+      "moduleSlug": "produkcja-i-mrp",
       "prompt": "Kiedy w sieci Żabka lub fabryce rowerów stosowany jest system typu Pull (ssący), np. Kanban lub Just-in-Time, co stanowi bezpośredni impuls do uruchomienia nowej dostawy lub produkcji?",
       "options": [
         "Faktyczne zużycie lub zgłoszenie zapotrzebowania przez klienta na dalszym etapie procesu.",
@@ -53,6 +57,7 @@
     },
     {
       "id": "sl-zp-8",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Sklep Żabka analizuje sprzedaż napojów. Grupa towarów X charakteryzuje się stałą sprzedażą przez cały rok, grupa Y ma wyraźne skoki w okresie letnim, a grupa Z wykazuje pojedyncze, trudne do przewidzenia zakupy. Kiedy uzupełnianie zapasów na podstawie stałych harmonogramów jest najbardziej uzasadnione?",
       "options": [
         "Dla grupy X, ponieważ wysoka stabilność popytu gwarantuje niskie ryzyko błędu prognozy.",
@@ -65,6 +70,7 @@
     },
     {
       "id": "sl-zp-10",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Dlaczego utrzymywanie nadmiernie wysokich zapasów w magazynie fabryki rowerów lub na zapleczu Żabki jest traktowane jako potencjalne źródło strat, mimo że chroni przed brakiem towaru?",
       "options": [
         "Zamraża kapitał obrotowy oraz generuje koszty magazynowania i ryzyko uszkodzenia towaru.",

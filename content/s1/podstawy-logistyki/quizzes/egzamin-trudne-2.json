@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": "q3",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Jaka jest główna różnica w sposobie wyznaczania zapotrzebowania ilościowego pomiędzy systemem MRP (Material Requirement Planning) a DRP (Distribution Requirements Planning)?",
       "options": [
         "W systemie MRP zapotrzebowanie wynika ze struktury produktu (BOM), natomiast w DRP jest ono kumulowane w górę sieci dystrybucji na podstawie prognoz popytu u odbiorców.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "q5",
+      "moduleSlug": "produkcja-i-mrp",
       "prompt": "W podsystemie produkcji sterowanym metodą KANBAN wykorzystuje się regułę ssącą (pull). Co stanowi bezpośredni sygnał do rozpoczęcia produkcji lub przemieszczenia materiału na dany etap roboczy w systemie jednokartowym?",
       "options": [
         "Pojawienie się zgłoszonego popytu lub opróżnienie pojemnika na stanowisku następnym.",
@@ -29,6 +31,7 @@
     },
     {
       "id": "q6",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Przedsiębiorstwo logistyczne decyduje się na zastąpienie tradycyjnego składowania towarów w centrum dystrybucyjnym operacją typu cross-docking. Na czym polega kluczowa różnica funkcjonalna tego rozwiązania?",
       "options": [
         "Przesyłki są przyjmowane, sortowane i bezpośrednio przeładowywane na środki transportu wyjazdowego bez ich składowania.",
@@ -41,6 +44,7 @@
     },
     {
       "id": "q7",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "W wyniku przeprowadzenia dwuczynnikowej analizy macierzowej ABC/XYZ, dany asortyment został przypisany do grupy AZ. Jaka charakterystyka i wnioski decyzyjne odpowiadają tej klasie produktów?",
       "options": [
         "Produkt generuje wysoki udział w wartości obrotu, ale odznacza się dużą nieregularnością i trudną do przewidzenia zmiennością popytu.",
@@ -53,6 +57,7 @@
     },
     {
       "id": "q8",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Firma z branży e-commerce wprowadza płatne zwroty przesyłką kurierską, pozostawiając opcję bezpłatnego zwrotu towaru w sklepach stacjonarnych. Jaki jest główny cel logistyczny z punktu widzenia optymalizacji kanału zwrotów?",
       "options": [
         "Skierowanie strumienia zwrotów do węzłów o niższych kosztach jednostkowych obsługi oraz stymulowanie ponownej sprzedaży w sklepie.",
@@ -65,6 +70,7 @@
     },
     {
       "id": "q9",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "W gospodarce magazynowej stosuje się m.in. metodę stałego okresu zamawiania oraz metodę stałej wielkości zamówienia. Dla jakiej charakterystyki popytu i zapasu najbardziej odpowiednia jest metoda stałego okresu zamawiania?",
       "options": [
         "Dla zapasu cyklicznego o regularnym zużyciu i łatwym prognozowaniu, uzupełnianego w stałych interwałach czasowych.",
@@ -77,11 +83,12 @@
     },
     {
       "id": "q10",
+      "moduleSlug": "produkcja-i-mrp",
       "prompt": "Zgodnie z hierarchią systemów planowania i sterowania produkcją, czym różni się zakres funkcjonalny systemu MRP II od systemu MRP I?",
       "options": [
         "MRP I planuje wyłącznie potrzeby materiałowe, a MRP II rozszerza ten proces o planowanie wszystkich zasobów przedsiębiorstwa (np. maszyn, ludzi, finansów).",
         "MRP I odpowiada za sterowanie przepływem materiałów kartami KANBAN, a MRP II realizuje prognozowanie dystrybucyjne DRP.",
-        "MRP I służy do ustalania rocznych planów sprzedaży S&OP, podczas gdy MRP II służy do wyznaczania ekonomicznej wielkości zamówienia EOQ.",
+        "MRP I służy do ustalania rocznych planów sprzedaży S&OP, podczas gdy MRP II służy do wyznaczania ekonomicznej wielkości zamówienia EWZ.",
         "MRP I ogranicza się tylko do produktów o popycie niezależnym, natomiast MRP II obsługuje wyłącznie dostawy Just-in-Time."
       ],
       "correctIndex": 0,

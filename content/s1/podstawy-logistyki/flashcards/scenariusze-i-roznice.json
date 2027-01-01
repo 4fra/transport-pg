@@ -216,12 +216,28 @@
       "back": "Logistyka wewnątrzmagazynowa odpowiada za przemieszczanie towarów w obiekcie. Transport zewnętrzny przewozi ładunki między różnymi węzłami w sieci."
     },
     {
-      "front": "Korzystając z poniższego schematu sieci dystrybucji:\n[image: null]\nKtóry obiekt znajduje się bezpośrednio przed punktem odbioru?",
-      "back": "Jest to mikrohub lub dark store. Odpowiada za przechowywanie małego zapasu blisko klienta końcowego."
+      "front": "Który obiekt w sieci dystrybucji znajduje się bezpośrednio przed punktem odbioru lub klientem w mieście?",
+      "back": "Mikrohub lub dark store. Przechowuje mały zapas blisko klienta albo realizuje szybki przeładunek."
     },
     {
       "front": "Jaka jest rola integracji informacyjnej w funkcjonowaniu łańcucha dostaw?",
       "back": "Łączy uczestników łańcucha i pozwala na wspólne planowanie dostaw. Dzięki temu cały łańcuch dostaw działa jak jedna sprawna organizacja."
+    },
+    {
+      "front": "Wymień 4 rodzaje użyteczności ekonomicznej produktu w logistyce.",
+      "back": "Użyteczność formy (opakowanie, wielkość), miejsca (dowóz do popytu), czasu (właściwy moment) i dysponowania (możliwość zakupu)."
+    },
+    {
+      "front": "Jakie 4 warunki sprzyjają wyborowi insourcingu zamiast outsourcingu?",
+      "back": "Mała niepewność otoczenia, niska konkurencja dostawców, ograniczona kontrola dostawcy i bliski związek z kluczowymi kompetencjami."
+    },
+    {
+      "front": "W systemie Kanban: czym różni się karta ruchu (R) od karty produkcji (P)?",
+      "back": "Karta R zleca przemieszczenie materiału do następnego gniazda. Karta P zleca wytworzenie partii w danym gnieździe."
+    },
+    {
+      "front": "Czym różni się kanał konwencjonalny od zintegrowanego pionowo?",
+      "back": "W konwencjonalnym niezależne firmy dbają o własny wynik. W zintegrowanym pionowo spaja je własność, umowa lub franczyza."
     }
   ]
 }

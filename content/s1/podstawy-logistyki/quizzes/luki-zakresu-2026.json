@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": "lk-1",
+      "moduleSlug": "zaopatrzenie-i-dystrybucja",
       "prompt": "Firma wysyła gotowy ładunek wynajętą ciężarówką z punktu A do punktu B bez planowania zakupów i zapasów u partnerów. Jakie pojęcie najlepiej opisuje tę sytuację?",
       "options": [
         "Zintegrowany łańcuch dostaw obejmujący współpracę dostawców, magazynów i sieci sprzedaży.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "lk-2",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Producent zabawek buduje duży zapas towaru już we wrześniu, aby spokojnie obsłużyć pewny szczyt sprzedaży przed świętami w grudniu. Jaki to rodzaj zapasu?",
       "options": [
         "Zapas w drodze znajdujący się w trakcie fizycznego przewozu między zakładami.",
@@ -29,6 +31,7 @@
     },
     {
       "id": "lk-3",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Które zjawisko bezpośrednio opisuje koszt braku zapasów w handlu detalicznym takim jak sieć Żabka?",
       "options": [
         "Opłata za wynajem dodatkowej powierzchni magazynowej i ogrzewanie regałów.",
@@ -41,6 +44,7 @@
     },
     {
       "id": "lk-4",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "Kierownik magazynu podnosi docelowy poziom obsługi klienta z 95% na 99% przy niezmiennej zmienności popytu. Co dzieje się w praktyce z zapasem bezpieczeństwa i kosztem?",
       "options": [
         "Zapas bezpieczeństwa i koszt jego utrzymania rosną nieproporcjonalnie szybko wraz z wymogiem niezawodności.",
@@ -53,6 +57,7 @@
     },
     {
       "id": "lk-5",
+      "moduleSlug": "podstawy-i-zapasy",
       "prompt": "W modelu ekonomicznej wielkości zamówienia przedsiębiorstwo decyduje się zamawiać znacznie rzadziej, ale w dużo większych partiach jednorazowych. Jaki jest bezpośredni skutek tej decyzji?",
       "options": [
         "Rośnie roczny koszt składania zamówień, natomiast maleje koszt utrzymania zapasu w magazynie.",
@@ -65,6 +70,7 @@
     },
     {
       "id": "lk-6",
+      "moduleSlug": "produkcja-i-mrp",
       "prompt": "Fabryka mebli trzyma w magazynie standardowe nogi i blaty, a krzesło skręca i tapiceruje dopiero po wyborze tkaniny przez klienta. Jak nazywa się ten model indywidualizacji?",
       "options": [
         "PWM (produkty wytwarzane do magazynu z pełnym wyrobem gotowym na półce).",
@@ -77,6 +83,7 @@
     },
     {
       "id": "lk-7",
+      "moduleSlug": "produkcja-i-mrp",
       "prompt": "Most kolejowy powstaje wyłącznie według unikalnego projektu technicznego tworzonego pod konkretną lokalizację i warunki gruntowe. Który model produkcji opisuje ten przypadek?",
       "options": [
         "PPZ (produkty projektowane i wykonywane pod konkretne, jednorazowe zamówienie).",
@@ -89,6 +96,7 @@
     },
     {
       "id": "lk-8",
+      "moduleSlug": "produkcja-i-mrp",
       "prompt": "Który zestaw zjawisk w całości należy do 8 klasycznych źródeł marnotrawstwa w koncepcji Just in Time?",
       "options": [
         "Prognozowanie sprzedaży, planowanie potrzeb, ocena dostawców i analiza ABC.",
@@ -101,6 +109,7 @@
     },
     {
       "id": "lk-9",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Sieć handlowa sprzedaje te same buty przez stronę internetową, aplikację mobilną i sklep stacjonarny ze wspólnym stanem magazynowym i możliwością zwrotu w dowolnym kanale. Jak nazywa się takie podejście?",
       "options": [
         "Dystrybucja wyłączna polegająca na ograniczeniu oferty do jednego partnera handlowego.",
@@ -113,6 +122,7 @@
     },
     {
       "id": "lk-10",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Sklep internetowy likwiduje cztery małe magazyny regionalne i przenosi cały zapas bezpieczeństwa do jednego magazynu centralnego. Jaki jest główny efekt takiej centralizacji?",
       "options": [
         "Spada łączny poziom zapasów bezpieczeństwa, ale wydłuża się droga ostatniej mili.",
@@ -125,6 +135,7 @@
     },
     {
       "id": "lk-11",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "Która kolejność poprawnie oddaje 5-stopniową hierarchię postępowania z odpadami od najbardziej do najmniej pożądanego działania?",
       "options": [
         "Recykling, składowanie, ponowne użycie, odzysk energii i zapobieganie powstawaniu.",
@@ -137,6 +148,7 @@
     },
     {
       "id": "lk-12",
+      "moduleSlug": "transport-i-logistyka-zwrotna",
       "prompt": "W którym przypadku mamy do czynienia z zamkniętą pętlą obiegu materiałów w logistyce zwrotnej?",
       "options": [
         "Zużyte plastikowe butelki zostają przerobione na włókna polarowe dla branży odzieżowej.",

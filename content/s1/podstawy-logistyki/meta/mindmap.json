@@ -1,198 +1,150 @@
 {
-  "name": "Podstawy Logistyki i Decyzje Logistyczne",
+  "name": "Podstawy Logistyki (6 bloków wykładowych)",
   "children": [
     {
-      "name": "Metody Analizy Zapasów",
+      "name": "1. Zakres logistyki i zasada 7W",
       "children": [
         {
-          "name": "Klasyfikacja ABC (Wartość)",
-          "children": [
-            {
-              "name": "Kryterium: Wartość sprzedaży (Obrót)"
-            },
-            {
-              "name": "Grupa A: Wysoka wartość (do 80% narastająco)"
-            },
-            {
-              "name": "Grupa B: Średnia wartość (80%-95% narastająco)"
-            },
-            {
-              "name": "Grupa C: Niska wartość (95%-100% narastająco)"
-            },
-            {
-              "name": "Kroki w Excelu: SUMA, Wartość=Cena*Ilość, Sortowanie malejące, Udział %, Suma narastająca %"
-            }
-          ]
+          "name": "Użyteczność ekonomiczna: formy, miejsca, czasu, dysponowania"
         },
         {
-          "name": "Klasyfikacja XYZ (Regularność)",
-          "children": [
-            {
-              "name": "Kryterium: Regularność popytu i przewidywalność"
-            },
-            {
-              "name": "Uzupełnienie klasyfikacji ABC (stały, okresowy lub nieregularny popyt)"
-            },
-            {
-              "name": "Grupa X: Stały popyt, wysoka przewidywalność"
-            },
-            {
-              "name": "Grupa Y: Popyt sezonowy / zmienny"
-            },
-            {
-              "name": "Grupa Z: Popyt nieregularny, losowy"
-            }
-          ]
+          "name": "Zasada 7W: klient, produkt, ilość, jakość, czas, miejsce, koszt"
         },
         {
-          "name": "Macierz Połączona (ABC-XYZ)",
-          "children": [
-            {
-              "name": "Grupa AX: Kluczowe produkty, stała sprzedaż, mały zapas bezpieczeństwa"
-            },
-            {
-              "name": "Grupy AY/AZ: Wysoka wartość, ryzyko braku stanów, wymagane dokładne prognozy"
-            },
-            {
-              "name": "Grupa CZ: Niska wartość, nieregularny popyt, zamawianie pod klienta"
-            },
-            {
-              "name": "Narzędzia: Tabela przestawna, COUNTIFS, SUMIFS"
-            }
-          ]
+          "name": "3 poziomy skali: transfer dóbr, przepływy w firmie, łańcuch dostaw"
+        },
+        {
+          "name": "Łańcuch dostaw (firmy i relacje) vs łańcuch logistyczny (fizyczna sieć)"
+        },
+        {
+          "name": "Procesy: transport, magazynowanie, pakowanie, manipulacje, prognozy, obsługa"
         }
       ]
     },
     {
-      "name": "Logistyka Zaopatrzenia i Planowanie (MRP/EWZ)",
+      "name": "2. System zaopatrzenia i MRP",
       "children": [
         {
-          "name": "Planowanie Potrzeb Materiałowych (MRP)",
-          "children": [
-            {
-              "name": "Zasada: Planowanie wsteczne od daty wyrobu gotowego"
-            },
-            {
-              "name": "Struktura: Lista materiałowa (BOM) i Drzewo struktury produktu"
-            },
-            {
-              "name": "Pojęcia: Zapotrzebowanie brutto (z przepisu) i netto (po odjęciu zapasu i dostaw)"
-            },
-            {
-              "name": "Logika netto: brutto minus zapas w magazynie, dostawy w toku i odzysk ze zwrotów"
-            }
-          ]
+          "name": "Pozyskiwanie (strategia) vs zaopatrzenie (wykonanie)"
         },
         {
-          "name": "Ekonomiczna Wielkość Zamówienia (EWZ)",
-          "children": [
-            {
-              "name": "Cel: Minimalizacja łącznego kosztu utrzymania zapasów i zamawiania"
-            },
-            {
-              "name": "Koszt utrzymania: (Q / 2) * H"
-            },
-            {
-              "name": "Koszt zamawiania: (D / Q) * S"
-            },
-            {
-              "name": "Punkt równowagi: (Q/2)H = (D/Q)S"
-            }
-          ]
+          "name": "Make or Buy: insourcing vs outsourcing (4 warunki wyboru)"
         },
         {
-          "name": "Decyzje Zaopatrzeniowe",
-          "children": [
-            {
-              "name": "Make or Buy: Insourcing vs Outsourcing"
-            },
-            {
-              "name": "Modułowe składanie (np. branża motoryzacyjna, AGD, elektronika)"
-            },
-            {
-              "name": "Wymagania: Jakość, kompletność, terminowość, rytmiczność"
-            }
-          ]
+          "name": "Typy zakupów: rutynowe, modyfikowane, nowe zakupy"
+        },
+        {
+          "name": "4 opisy zamówienia: norma, marka, specyfikacja, charakterystyka wyniku"
+        },
+        {
+          "name": "Wybór dostawcy: preferowani, przetarg (cena), negocjacje (złożoność)"
+        },
+        {
+          "name": "3 popyty: pierwotny, wtórny, uzupełniający"
+        },
+        {
+          "name": "MRP: MPS, BOM, planowanie wsteczne, dyscyplina i dokładność danych"
         }
       ]
     },
     {
-      "name": "Logistyka Wewnątrzfirmowa i Produkcja",
+      "name": "3. Zarządzanie zapasami",
       "children": [
         {
-          "name": "Przepływy Materialne",
-          "children": [
-            {
-              "name": "Dopływ materiałów do magazynów zaopatrzeniowych"
-            },
-            {
-              "name": "Transport wewnętrzny i czynności manipulacyjne"
-            },
-            {
-              "name": "Przepływ na linie produkcyjne i do punktów zbytu"
-            }
-          ]
+          "name": "Koszty: utrzymania, zamawiania, braku zapasów"
         },
         {
-          "name": "Konstrukcja Systemu i Indywidualizacja",
-          "children": [
-            {
-              "name": "Koncepcja Just-in-Time (JIT): Dostawy na czas, eliminacja zapasów"
-            },
-            {
-              "name": "Współczynnik rozproszenia i drogi transportowe w magazynie"
-            },
-            {
-              "name": "Poziomy indywidualizacji: Produkcja na magazyn vs Projektowanie na zamówienie"
-            }
-          ]
+          "name": "Niepewność podaży vs niepewność popytu"
         },
         {
-          "name": "Ocena Decyzji i Wydajności",
-          "children": [
-            {
-              "name": "Analiza punktu obojętności kosztów (Koszty stałe vs Koszty zmienne)"
-            },
-            {
-              "name": "Miernik OTIF: procent zamówień dostarczonych na czas i w pełnej ilości"
-            }
-          ]
+          "name": "5 rodzajów: cykliczny, bezpieczeństwa, antycypacyjny, asekuracyjny, w drodze"
+        },
+        {
+          "name": "ABC (wartość: A~80%/20%) vs XYZ (regularność: X stały, Z losowy)"
+        },
+        {
+          "name": "Stały okres (Q = R - I) vs stała wielkość (EWZ i ROP = d*L + SS)"
+        },
+        {
+          "name": "Poziom obsługi (90%, 95%, 99%, 99,9%) i współczynnik Z"
         }
       ]
     },
     {
-      "name": "Dystrybucja i Logistyka Zwrotna (Reverse Logistics)",
+      "name": "4. Logistyka w produkcji",
       "children": [
         {
-          "name": "Dystrybucja i DRP",
-          "children": [
-            {
-              "name": "Planowanie potrzeb dystrybucyjnych (DRP)"
-            },
-            {
-              "name": "Wybór transportu: Samochodowy (tani, wolniejszy) vs Lotniczy (droższy, szybki)"
-            },
-            {
-              "name": "Koszty zapasu w tranzycie oraz w zakładach"
-            }
-          ]
+          "name": "Cel: ciągłość produkcji (nie technologia, to inżynieria produkcji)"
         },
         {
-          "name": "Logistyka Zwrotna",
-          "children": [
-            {
-              "name": "Definicja: Przepływ od miejsca konsumpcji do pochodzenia"
-            },
-            {
-              "name": "Cele: Odzysk wartości (naprawa, ponowna sprzedaż) lub bezpieczne unieszkodliwienie"
-            },
-            {
-              "name": "Zwroty w E-commerce: Wysoki odsetek zwrotów, opłaty za zwrot kurierski"
-            },
-            {
-              "name": "Opakowania zwrotne: Wynajem z puli, kaucja, wymiana palet (np. EPAL)"
-            }
-          ]
+          "name": "4 poziomy indywidualizacji: PWM, PMZ, PWZ, PPZ"
+        },
+        {
+          "name": "Punkt indywidualizacji: górny bieg (stabilny) vs dolny bieg (pod klienta)"
+        },
+        {
+          "name": "Just in Time: 0 zapasów, wysoka jakość, 8 źródeł marnotrawstwa, bariery"
+        },
+        {
+          "name": "Kanban (sterowanie pull): karta ruchu (R) i karta produkcji (P)"
+        }
+      ]
+    },
+    {
+      "name": "5. Dystrybucja, omnichannel i DRP",
+      "children": [
+        {
+          "name": "Kanały: konwencjonalne vs zintegrowane pionowo (korporacyjne, franczyza)"
+        },
+        {
+          "name": "Długość (pośrednicy) vs szerokość (intensywna, selektywna, wyłączna)"
+        },
+        {
+          "name": "Single -> Multi -> Cross -> Omnichannel (OMS, wspólna pula zapasów)"
+        },
+        {
+          "name": "Realizacja: dostawa do domu, PUDO, odbiór w sklepie, wysyłka ze sklepu, dropshipping"
+        },
+        {
+          "name": "Dezintermediacja (D2C) vs reintermediacja (platformy, fulfillment)"
+        },
+        {
+          "name": "Sieć: reguła pierwiastka Z(n) = Z(1) * sqrt(n) i gęstość doręczeń"
+        },
+        {
+          "name": "DRP (pull w sieci) oraz współpraca VMI i CPFR"
+        },
+        {
+          "name": "Mierniki: OTIF, fill rate, click-to-door, rotacja, koszt na zamówienie"
+        }
+      ]
+    },
+    {
+      "name": "6. Logistyka zwrotna i obieg zamknięty",
+      "children": [
+        {
+          "name": "Przepływ wstecz (wiele -> jedno, niepewność) i źródła zwrotów"
+        },
+        {
+          "name": "Polityka zwrotów: bracketing vs wardrobing; opakowania (EPAL, kaucja)"
+        },
+        {
+          "name": "5 kroków obsługi i klasy sortowania A, B, C, D (model hybrydowy)"
+        },
+        {
+          "name": "Naprawa vs odnowienie (refurbishing) vs regeneracja (remanufacturing)"
+        },
+        {
+          "name": "Koszt całkowity: pierwsza dostawa, powrót, kontrola, utrata wartości"
+        },
+        {
+          "name": "Mierniki 5 R: returns, reselling, repairs, replacements, recycling"
+        },
+        {
+          "name": "Hierarchia odpadów (5 kroków) oraz pętla zamknięta vs otwarta"
+        },
+        {
+          "name": "Recykling (ta sama jakość) vs downcycling vs upcycling"
         }
       ]
     }

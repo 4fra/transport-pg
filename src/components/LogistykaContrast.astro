@@ -18,6 +18,21 @@ const duels = [
   { scenario: "Każdy most powstaje według unikalnego projektu tworzonego od zera pod dane miejsce.", x: "PWM (na magazyn)", ax: "GOTOWE Z PÓŁKI", y: "PPZ (projekt)", ay: "PROJEKT OD ZERA", ans: 1 },
   { scenario: "Szklana butelka wraca do rozlewni i ponownie trafia na półkę jako taka sama butelka.", x: "Pętla zamknięta", ax: "TEN SAM PRODUKT", y: "Pętla otwarta", ay: "INNA BRANŻA", ans: 0 },
   { scenario: "Firma zamyka 4 małe magazyny regionalne i trzyma cały bufor w jednym obiekcie centralnym.", x: "Centralizacja zapasów", ax: "MNIEJ BUFORA", y: "Decentralizacja", ay: "BLIŻEJ KLIENTA", ans: 0 },
+  { scenario: "Klient zamawia trzy rozmiary tych samych butów online, żeby przymierzyć i odesłać dwa.", x: "Bracketing", ax: "KILKA ROZMIARÓW", y: "Wardrobing", ay: "PO JEDNYM UŻYCIU", ans: 0 },
+  { scenario: "Klientka zakłada sukienkę na jedną imprezę z metką, a potem zwraca ją do e-sklepu.", x: "Bracketing", ax: "KILKA ROZMIARÓW", y: "Wardrobing", ay: "PO JEDNYM UŻYCIU", ans: 1 },
+  { scenario: "Zużyta skrzynia biegów przechodzi pełną rozbiórkę i odbudowę do parametrów nowej części.", x: "Odnowienie (Refurbishing)", ax: "WYMIANA MODUŁÓW", y: "Regeneracja (Remanufacturing)", ay: "PARAMETRY NOWEGO", ans: 1 },
+  { scenario: "Producent rezygnuje z hurtowni i zaczyna sprzedawać bezpośrednio przez własny e-sklep.", x: "Dezintermediacja (D2C)", ax: "POMINIĘCIE POŚREDNIKA", y: "Reintermediacja", ay: "NOWY OPERATOR / PLATFORMA", ans: 0 },
+  { scenario: "Mały sprzedawca oddaje magazyn, pakowanie i zwroty operatorowi fulfillment w ramach platformy.", x: "Dezintermediacja (D2C)", ax: "POMINIĘCIE POŚREDNIKA", y: "Reintermediacja", ay: "NOWY OPERATOR / PLATFORMA", ans: 1 },
+  { scenario: "Odbiorca udostępnia stany i sprzedaż, a dostawca sam decyduje, kiedy i ile dowieźć.", x: "VMI", ax: "DOSTAWCA STERUJE ZAPASEM", y: "CPFR", ay: "WSPÓLNA PROGNOZA", ans: 0 },
+  { scenario: "Sieć handlowa i producent wspólnie ustalają jedną prognozę, żeby uniknąć efektu bicza.", x: "VMI", ax: "DOSTAWCA STERUJE ZAPASEM", y: "CPFR", ay: "WSPÓLNA PROGNOZA", ans: 1 },
+  { scenario: "W systemie Kanban pojawia się sygnał, żeby przewieźć gotowe pojemniki na następne gniazdo.", x: "Karta ruchu (R)", ax: "PRZEMIEŚĆ MATERIAŁ", y: "Karta produkcji (P)", ay: "WYTWÓRZ PARTIĘ", ans: 0 },
+  { scenario: "Firma trzyma dodatkową rezerwę kluczowego surowca wyłącznie na wypadek strajku lub wojny.", x: "Zapas bezpieczeństwa", ax: "CODZIENNE WAHANIA", y: "Zapas asekuracyjny", ay: "RZADKIE KRYZYSY", ans: 1 },
+  { scenario: "Wyrób jest nowy i złożony technologicznie, więc wybór dostawcy wymaga rozmów poza ceną.", x: "Przetarg", ax: "DECYDUJE CENA", y: "Negocjacje", ay: "ZŁOŻONY PRODUKT", ans: 1 },
+  { scenario: "Franczyzodawca zapewnia markę, system IT i dostawy, a franczyzobiorca prowadzi sklep Żabka.", x: "Kanał konwencjonalny", ax: "NIEZALEŻNE FIRMY", y: "Kanał zintegrowany pionowo", ay: "WSPÓLNA KONTROLA", ans: 1 },
+  { scenario: "Pracownik sklepu pakuje towar z półki i przekazuje go kurierowi dla klienta z internetu.", x: "BOPIS (Click & Collect)", ax: "ODBIÓR W SKLEPIE", y: "Ship-from-store", ay: "WYSYŁKA ZE SKLEPU", ans: 1 },
+  { scenario: "Produkcja półproduktów idzie stabilnym rytmem, zanim jeszcze spłyną życzenia klienta.", x: "Górny bieg (przed punktem)", ax: "NIEZALEŻNY OD KLIENTA", y: "Dolny bieg (po punkcie)", ay: "POD ZAMÓWIENIE", ans: 0 },
+  { scenario: "Fabryka wysyła duże, jednorodne partie palet z zakładu do centralnego centrum dystrybucji.", x: "Dystrybucja pierwotna", ax: "DUŻE JEDNORODNE PARTIE", y: "Dystrybucja wtórna", ay: "KOMPLETACJA DO SKLEPÓW", ans: 0 },
+  { scenario: "Dział zaopatrzenia zamawia paliwo, smary, narzędzia oraz usługi obce dla utrzymania zakładu.", x: "Popyt wtórny", ax: "MATERIAŁY PODSTAWOWE", y: "Popyt uzupełniający", ay: "POMOCNICZE I PALIWA", ans: 1 },
 ];
 const uid = "pulapki-duel";
 ---

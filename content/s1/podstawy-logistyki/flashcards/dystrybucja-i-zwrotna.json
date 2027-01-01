@@ -230,6 +230,38 @@
     {
       "front": "5 \"R\" w logistyce zwrotnej: co mierzy recycling (recykling)?",
       "back": "Iloraz sztuk zagospodarowanych właściwie i sztuk zwróconych."
+    },
+    {
+      "front": "Co mówi reguła pierwiastka kwadratowego przy decentralizacji zapasów?",
+      "back": "Z(n) = Z(1) * sqrt(n). Zwiększenie liczby magazynów z 1 do 4 podwaja łączny zapas w sieci przy tym samym popycie."
+    },
+    {
+      "front": "Czym różni się VMI od CPFR?",
+      "back": "W VMI dostawca sam steruje zapasem u odbiorcy. W CPFR partnerzy wspólnie planują i dzielą jedną prognozę."
+    },
+    {
+      "front": "Co oznacza dezintermediacja i reintermediacja w dystrybucji?",
+      "back": "Dezintermediacja usuwa pośrednika handlowego (np. D2C). Reintermediacja dodaje nowego pośrednika logistyczno-informacyjnego (platforma, fulfillment)."
+    },
+    {
+      "front": "Wymień 4 klasy stanu towaru w sortowaniu zwrotów (A do D).",
+      "back": "A: jak nowy (wraca na półkę), B: drobne ślady (odświeżenie), C: uszkodzony (serwis/outlet), D: nieużytkowy (części lub materiał)."
+    },
+    {
+      "front": "Czym różni się bracketing od wardrobingu?",
+      "back": "Bracketing to zamawianie kilku rozmiarów, by odesłać resztę. Wardrobing to zwrot towaru po jednorazowym użyciu."
+    },
+    {
+      "front": "Czym różni się naprawa od odnowienia (refurbishing) i regeneracji (remanufacturing)?",
+      "back": "Naprawa usuwa usterkę, odnowienie wymienia moduły i poprawia wygląd, a regeneracja odbudowuje wyrób do parametrów nowego."
+    },
+    {
+      "front": "Jakie są 5 zasad projektowania pod kątem zwrotu?",
+      "back": "Łatwy demontaż, mało różnych materiałów, jasne oznaczenia, części wymienne oraz opakowanie przystosowane do zwrotu."
+    },
+    {
+      "front": "Czym jest gęstość doręczeń na ostatniej mili?",
+      "back": "Liczba przesyłek przypadająca na jeden przystanek i kilometr trasy; główny czynnik decydujący o koszcie ostatniej mili."
     }
   ]
 }
