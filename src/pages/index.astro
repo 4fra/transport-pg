@@ -7,7 +7,7 @@ import SurvivalRadar from "../components/SurvivalRadar.astro";
 import SubjectTable from "../components/SubjectTable.astro";
 import ChangelogCard from "../components/ChangelogCard.astro";
 import ProgressBackup from "../components/ProgressBackup.astro";
-import { loadCatalog, loadChangelog } from "../lib/catalog.js";
+import { loadCatalog, loadChangelog, loadShorts } from "../lib/catalog.js";
 import { listSemesterPodcasts } from "../lib/podcasts.js";
 import { GCAL_SUBSCRIBE_URL, loadRadarSeed } from "../lib/radarSeed.js";
 
@@ -16,6 +16,7 @@ const activeSemester = catalog.semesters.find((s) => s.active) ?? catalog.semest
 const radar = loadRadarSeed();
 const podcasts = listSemesterPodcasts(activeSemester);
 const changelog = loadChangelog();
+const shortsCount = loadShorts().items.length;
 const siteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -28,7 +29,7 @@ const siteJsonLd = {
 ---
 <BaseLayout
   title="Transport PG (Politechnika Gdańska): notatki, zadania, quizy i terminy"
-  description="Wszystkie materiały na 1. semestr Transportu na Politechnice Gdańskiej: ściągi 90 s, zadania krok po kroku, quizy, fiszki, 100 shortsów 3D, podcasty i terminy zaliczeń."
+  description={`Wszystkie materiały na 1. semestr Transportu na Politechnice Gdańskiej: ściągi 90 s, zadania krok po kroku, quizy, fiszki, ${shortsCount} shortsów 3D, podcasty i terminy zaliczeń.`}
   jsonLd={siteJsonLd}
 >
   <NextDeadlineBar events={radar.events} semesterSlug={activeSemester.slug} />

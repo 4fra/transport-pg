@@ -1,5 +1,10 @@
 version: 1
 entries:
+  - id: "2027-01-01-logistyka-shorts-v2"
+    date: "2027-01-01"
+    tag: "NOWE"
+    text: "Podstawy logistyki: 41 shortsów v2 z aktywnym mikro-quizem A vs B, wykresami i etykietami 3D (21 nowych odcinków i przebudowa 20 dotychczasowych)."
+    href: "/shorts"
   - id: "2027-01-01-logistyka-audit-closure"
     date: "2027-01-01"
     tag: "ULEPSZENIE"
