@@ -1,5 +1,10 @@
 version: 1
 entries:
+  - id: "2027-01-01-logistyka-audit-closure"
+    date: "2027-01-01"
+    tag: "ULEPSZENIE"
+    text: "Podstawy logistyki: poprawiono klucze i podział pytań na 4 działy, warstwowe próbne zaliczenie (próg 60%), 22 nowe pytania, 33 pojedynki X vs Y, czystą mapę pojęć i nową planszę ratunkową."
+    href: "/s1/podstawy-logistyki"
   - id: "2027-01-01-reports-latex-fix"
     date: "2027-01-01"
     tag: "POPRAWKA"

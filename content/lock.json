@@ -2,16 +2,16 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "490c822ab3434f2f53a4503f6cec571f449612592ad813ed92bfa09c2c8b89e1",
+      "sha256": "ae756b146bdccdfbed23cdedc7bac7420b556e43de8107a8ba49126e423ffcd0",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 63342
+      "bytes": 63425
     },
     "content/changelog.yaml": {
-      "sha256": "32e65add2c6fae3a10e93e7805ea15f5d58b8ccd7574040612d5bfbb9cab0dd3",
+      "sha256": "370e2f3e335bc55f3502953db7860f6a282b1da4f96b0deb9a83aa3bed80eeb0",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 1821
+      "bytes": 2159
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
@@ -338,70 +338,70 @@
       "bytes": 10223
     },
     "content/s1/podstawy-logistyki/flashcards/dystrybucja-i-zwrotna.json": {
-      "sha256": "617c1e58bfab97f69d9f3fc8bd1f928ce94b19edd4d20091ade9a3ebd7c29658",
+      "sha256": "dfc29ecdca45ae5ad87650f2f8a6185fd90b2ee4b7cb3c9ea48c843b8704ebee",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 11093
+      "bytes": 12945
     },
     "content/s1/podstawy-logistyki/flashcards/podstawy-i-zapasy.json": {
-      "sha256": "ade5c8d871da0969ccba58a876f0f4e92d4b097e27ec8d541e17fc73127f0a84",
+      "sha256": "6cddf7aba7cb0262b2c89ac4ea4da556be0b330d152fbfa75b1d32082dbcbef4",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 12408
+      "bytes": 12074
     },
     "content/s1/podstawy-logistyki/flashcards/produkcja-i-mrp.json": {
-      "sha256": "73fa5eb9d0e17528f2af4f85126c3f2075d3c810b84d32fe25effaa6491d9db8",
+      "sha256": "605c5baf6d53a021d18bb518246f0b295188b2e46aadd6d126c8946b95f62a58",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 10608
+      "bytes": 10024
     },
     "content/s1/podstawy-logistyki/flashcards/scenariusze-i-roznice.json": {
-      "sha256": "c79c6fc85b4ec728df60915bd19b84753fa2a4f5a8cc6fd0e67e223c3b9b35b4",
+      "sha256": "1036622a0a790f4e0a860888a6f2daa2ccaaa8f85a32e1fe912581db4336c406",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 15231
+      "bytes": 16191
     },
     "content/s1/podstawy-logistyki/flashcards/zaopatrzenie-i-7w.json": {
-      "sha256": "0bc4717fe84061500455c2f15389ad0743ca88b599f0eab86aab54bdb2c67fc2",
+      "sha256": "27e287728d8ad854bb8d7f05262cb3ec7b86112c7e3ad3853b0cc61239d4081b",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 8503
+      "bytes": 8228
     },
     "content/s1/podstawy-logistyki/meta/mindmap.json": {
-      "sha256": "1ea317d5819ece508d95ce7b573202e40960726e3214efa0d3b51d56a0120899",
+      "sha256": "a9835b18802feca42517e9ddddc80769d845e4f3fe8065ab897136cb8a60dce4",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 6132
+      "bytes": 4798
     },
     "content/s1/podstawy-logistyki/meta/wzory.csv": {
-      "sha256": "1bcfd9a327c6b9fc6b2f142382cf827c878645baeb5aced6d5d7e8cdf7af212c",
+      "sha256": "fe05f5aa71dde11423b491e144e1622e7e5bffef1d5be9edf780c6af574dfd61",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 6999
+      "bytes": 8901
     },
     "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-1.json": {
-      "sha256": "26690f0e09a861af72e598af28a14596e39bb484e688da9cf01427889417cd71",
+      "sha256": "3457589ce9bad7e3bfdcafa0c0f901fb87bf0bbc642be9e2560b4f58bffb8221",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 5094
+      "bytes": 5269
     },
     "content/s1/podstawy-logistyki/quizzes/egzamin-trudne-2.json": {
-      "sha256": "307b28093c84f2898db2cc3c04f2505005190e9bc56efc5abf145117265f812e",
+      "sha256": "ee32719aee531f40edb59c51432721e680c0992b7bb9bb3d24b1984d80d1925d",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 7354
+      "bytes": 7673
     },
     "content/s1/podstawy-logistyki/quizzes/luki-zakresu-2026.json": {
-      "sha256": "3c84113dbdf1f35d27b11718d3073ae7685044149bbc901427daeb91137ace7c",
+      "sha256": "b34e84e50d12edcbf886c3b4460ccae5101ffec9944d5caf03b635082d6f339f",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 10443
+      "bytes": 10986
     },
     "content/s1/podstawy-logistyki/quizzes/podstawy-i-zapasy.json": {
-      "sha256": "aeaf54988eab278d54f7dc51a84ea4438cf4e3ba17243bbbef234ca9f404378f",
+      "sha256": "e78e1033d1900c5be4f65f1d8f6452aeb4f881fd5b184b72d3d61b33956db849",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 4737
+      "bytes": 4695
     },
     "content/s1/podstawy-logistyki/quizzes/produkcja-i-mrp.json": {
       "sha256": "c9e3d4f17ca6c9bb57633136f21932e4a60bae4511b7a1803b71bd3ca0293ee6",
@@ -416,16 +416,16 @@
       "bytes": 5389
     },
     "content/s1/podstawy-logistyki/quizzes/slowne-fundamenty-i-zaopatrzenie.json": {
-      "sha256": "7019036e6279d34dc7a3bdfae9988e185a1acdd16690148180eb1c80b025ba48",
+      "sha256": "a7e0f89ae0f8671d8afd92218b4b6c1a58220ae032617d12d171aebca812c695",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 5239
+      "bytes": 5292
     },
     "content/s1/podstawy-logistyki/quizzes/slowne-zapasy-i-produkcja.json": {
-      "sha256": "0cebfb53e06519a0160fb3a5beea981ee0f7b6289bdd042cdbc89d6bce8dc453",
+      "sha256": "b28dc425540316ea0f48c622eb161b2e36da0f0b930d3dcd21a212737219d81d",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 6040
+      "bytes": 6282
     },
     "content/s1/podstawy-logistyki/quizzes/transport-i-logistyka-zwrotna.json": {
       "sha256": "cad7123b0db9c727fdffb260330db3dba49bdfb7870542c0a0cd09703761f8b1",
@@ -434,10 +434,16 @@
       "bytes": 10374
     },
     "content/s1/podstawy-logistyki/quizzes/wskazniki-i-relacje-wyklad.json": {
-      "sha256": "7c88ae095e6977bb16905cc60abf31a9de1515a9774d26c703bd7f178ecd8e81",
+      "sha256": "c222d4a797db8ed4a75c375563d08c3f0b1d4c07d71cb2bc5f660425e73e7386",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 7539
+      "bytes": 8021
+    },
+    "content/s1/podstawy-logistyki/quizzes/wyklady-2026-uzupelnienie.json": {
+      "sha256": "85aaf5580833a2708cd2dd7fb7a7582e7b0b471ad08162e4964a3d274d9181ac",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 15826
     },
     "content/s1/podstawy-logistyki/quizzes/zaopatrzenie-i-dystrybucja.json": {
       "sha256": "de1123d540071edf011b42402b2ec45e11753e4c90265e87488b89ce4a4999fb",
