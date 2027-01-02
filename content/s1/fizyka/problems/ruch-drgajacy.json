@@ -1,232 +1,270 @@
 {
   "schemaVersion": 1,
   "id": "fiz-ruch-drgajacy",
-  "title": "Ruch drgający i tłumienie - zadania",
+  "title": "Ruch drgający i tłumienie - zadania symboliczne",
   "topic": "ruch-drgajacy",
   "problems": [
     {
-      "id": "okres-oscylatora",
+      "id": "oscylator-podstawy",
       "difficulty": 1,
-      "statementMd": "Ciało $m = 0{,}5\\text{ kg}$ wisi na sprężynie $k = 50\\text{ N/m}$. Oblicz $\\omega_0$ i okres $T$.",
+      "statementMd": "Ciało o masie $m$ wykonuje drgania harmoniczne na idealnej sprężynie o stałej sprężystości $k$ z amplitudą $A$.\n**a)** Wyznacz częstość kołową $\\omega_0$ i okres drgań $T$.\n**b)** Wyznacz maksymalną szybkość $v_{\\max}$ oraz maksymalne przyspieszenie $a_{\\max}$.",
+      "givenSymbols": ["$m$", "$k$", "$A$"],
       "formulasMd": [
-        "$\\omega_0 = \\sqrt{\\frac{k}{m}},\\; T = \\frac{2\\pi}{\\omega_0}$"
+        "$x(t) = A\\cos(\\omega_0 t), \\quad \\omega_0 = \\sqrt{\\frac{k}{m}}$"
       ],
       "hints": [
-        "Najpierw $\\omega_0 = \\sqrt{100} = 10\\text{ rad/s}$."
+        "Zróżniczkuj $x(t)$ raz i dwa razy po czasie, aby odczytać amplitudy prędkości i przyspieszenia."
       ],
       "solutionStepsMd": [
-        "$\\omega_0 = 10\\text{ rad/s}$, $T = \\frac{\\pi}{5} \\approx 0{,}628\\text{ s}$."
+        "**a)** $\\omega_0 = \\sqrt{\\frac{k}{m}}$, stąd okres $T = \\frac{2\\pi}{\\omega_0} = 2\\pi\\sqrt{\\frac{m}{k}}$.",
+        "**b)** $v_{\\max} = A\\omega_0 = A\\sqrt{\\frac{k}{m}}$ oraz $a_{\\max} = A\\omega_0^2 = \\frac{kA}{m}$."
       ],
-      "answerMd": "$\\omega_0 = 10\\text{ rad/s},\\; T = \\frac{\\pi}{5}\\text{ s}$",
-      "verificationPy": "import sympy as sp\nw0 = sp.sqrt(50/sp.Rational(1,2))\nassert w0 == 10 and 2*sp.pi/w0 == sp.pi/5"
+      "answerMd": "**a)** $\\omega_0 = \\sqrt{\\frac{k}{m}},\\; T = 2\\pi\\sqrt{\\frac{m}{k}}$\n**b)** $v_{\\max} = A\\sqrt{\\frac{k}{m}},\\; a_{\\max} = \\frac{kA}{m}$",
+      "sanityCheckMd": "Jednostki SI: $[\\omega_0] = \\text{rad/s}$, $[T] = \\text{s}$, $[v_{\\max}] = \\text{m/s}$, $[a_{\\max}] = \\text{N/kg} = \\text{m/s}^2$. Granica: dla $A = 0$ mamy $v_{\\max} = a_{\\max} = 0$.",
+      "verificationPy": "m, k, A, t = sp.symbols('m k A t', positive=True)\nw0 = sp.sqrt(k/m)\nT = 2*sp.pi/w0\nvmax = A*w0\namax = A*w0**2\nassert sp.simplify(T - 2*sp.pi*sp.sqrt(m/k)) == 0\nassert sp.simplify(amax - k*A/m) == 0"
     },
     {
-      "id": "zmiana-masy-okres",
+      "id": "skalowanie-masy-okres",
       "difficulty": 1,
-      "statementMd": "Jak zmieni się okres drgań masy na sprężynie, gdy masę zwiększymy $4$ razy (przy stałym $k$)?",
+      "statementMd": "Oscylator masa-sprężyna o stałej $k$ i masie $m_1$ ma okres $T_1$. Następnie masę zmieniono na $m_2 = \\eta m_1$ ($\\eta > 0$).\n**a)** Wyznacz iloraz okresów $\\frac{T_2}{T_1}$.\n**b)** Wyznacz iloraz częstości własnych $\\frac{\\omega_2}{\\omega_1}$.",
+      "givenSymbols": ["$\\eta$"],
       "formulasMd": [
-        "$T = 2\\pi\\sqrt{\\frac{m}{k}}$"
+        "$T = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad \\omega_0 = \\sqrt{\\frac{k}{m}}$"
       ],
       "hints": [
-        "$T$ rośnie proporcjonalnie do $\\sqrt{m}$."
+        "W ilorazach stałe $2\\pi$, $k$ oraz $m_1$ skracają się całkowicie."
       ],
       "solutionStepsMd": [
-        "$\\frac{T_2}{T_1} = \\sqrt{4} = 2$ (okres wzrośnie dwukrotnie)."
+        "**a)** $\\frac{T_2}{T_1} = \\frac{2\\pi\\sqrt{\\eta m_1/k}}{2\\pi\\sqrt{m_1/k}} = \\sqrt{\\eta}$.",
+        "**b)** $\\frac{\\omega_2}{\\omega_1} = \\frac{T_1}{T_2} = \\frac{1}{\\sqrt{\\eta}}$."
       ],
-      "answerMd": "Wzrośnie $2$ razy",
-      "verificationPy": "import math\nassert math.sqrt(4) == 2"
+      "answerMd": "**a)** $\\frac{T_2}{T_1} = \\sqrt{\\eta}$\n**b)** $\\frac{\\omega_2}{\\omega_1} = \\frac{1}{\\sqrt{\\eta}}$",
+      "sanityCheckMd": "Jednostki SI: oba ilorazy i parametr $\\eta$ są bezwymiarowe. Granice: dla $\\eta = 1$ mamy $T_2 = T_1$; dla $\\eta = 4$ okres podwaja się.",
+      "verificationPy": "m1, k, eta = sp.symbols('m1 k eta', positive=True)\nT1 = 2*sp.pi*sp.sqrt(m1/k)\nT2 = 2*sp.pi*sp.sqrt(eta*m1/k)\nassert sp.simplify(T2/T1 - sp.sqrt(eta)) == 0\nassert sp.simplify((T1/T2) - 1/sp.sqrt(eta)) == 0"
     },
     {
-      "id": "vmax-amax-energia",
+      "id": "polaczenie-sprezyn",
       "difficulty": 1,
-      "statementMd": "Oscylator drga z $A = 0{,}1\\text{ m}$ i $\\omega_0 = 10\\text{ rad/s}$. Oblicz $v_{\\max}$ oraz $a_{\\max}$.",
+      "statementMd": "Dwie idealne sprężyny o stałych $k_1$ i $k_2$ obciążono masą $m$.\n**a)** Wyznacz stałą zastępczą $k_r$ i częstość własną $\\omega_r$ dla połączenia równoległego.\n**b)** Wyznacz stałą zastępczą $k_s$ i częstość własną $\\omega_s$ dla połączenia szeregowego.",
+      "givenSymbols": ["$m$", "$k_1$", "$k_2$"],
       "formulasMd": [
-        "$v_{\\max} = A\\omega_0,\\; a_{\\max} = A\\omega_0^2$"
+        "Równoległe: $k_r = k_1 + k_2$; szeregowe: $\\frac{1}{k_s} = \\frac{1}{k_1} + \\frac{1}{k_2}$"
       ],
       "hints": [
-        "Podstaw wprost $A$ i $\\omega_0$."
+        "Podstaw wyznaczone stałe zastępcze do wzoru $\\omega_0 = \\sqrt{k_{\\text{zast}}/m}$."
       ],
       "solutionStepsMd": [
-        "$v_{\\max} = 1\\text{ m/s}$, $a_{\\max} = 10\\text{ m/s}^2$."
+        "**a)** Połączenie równoległe: $k_r = k_1 + k_2$, więc $\\omega_r = \\sqrt{\\frac{k_1 + k_2}{m}}$.",
+        "**b)** Połączenie szeregowe: $k_s = \\frac{k_1 k_2}{k_1 + k_2}$, więc $\\omega_s = \\sqrt{\\frac{k_1 k_2}{m(k_1 + k_2)}}$."
       ],
-      "answerMd": "$v_{\\max} = 1\\text{ m/s},\\; a_{\\max} = 10\\text{ m/s}^2$",
-      "verificationPy": "assert round(0.1*10, 6) == 1 and round(0.1*100, 6) == 10"
+      "answerMd": "**a)** $k_r = k_1 + k_2,\\; \\omega_r = \\sqrt{\\frac{k_1 + k_2}{m}}$\n**b)** $k_s = \\frac{k_1 k_2}{k_1 + k_2},\\; \\omega_s = \\sqrt{\\frac{k_1 k_2}{m(k_1 + k_2)}}$",
+      "sanityCheckMd": "Jednostki SI: $[k_r] = [k_s] = \\text{N/m}$, $[\\omega] = \\text{rad/s}$. Dla $k_1 = k_2 = k$: $k_r = 2k$, $k_s = k/2$, więc $\\omega_r = 2\\omega_s$.",
+      "verificationPy": "m, k1, k2, k = sp.symbols('m k1 k2 k', positive=True)\nkr = k1 + k2\nks = sp.simplify(1/(1/k1 + 1/k2))\nassert sp.simplify(ks - k1*k2/(k1 + k2)) == 0\nassert sp.simplify(sp.sqrt(kr/m).subs({k1: k, k2: k}) / sp.sqrt(ks/m).subs({k1: k, k2: k}) - 2) == 0"
     },
     {
-      "id": "wahadlo-matematyczne",
+      "id": "podzial-energii-oscylator",
       "difficulty": 2,
-      "statementMd": "Jaką długość $l$ powinno mieć wahadło matematyczne, aby miało okres $T = 2\\text{ s}$ ($g = \\pi^2\\text{ m/s}^2$)?",
+      "statementMd": "Oscylator harmoniczny drga z amplitudą $A$ (stała sprężystości $k$). Niech $\\eta > 0$ będzie liczbą rzeczywistą.\n**a)** Wyznacz wartość bezwzględną wychylenia $|x|$, przy którym energia kinetyczna jest $\\eta$ razy większa od energii potencjalnej ($E_k = \\eta E_p$).\n**b)** Wyznacz wartość tego wychylenia dla szczególnego przypadku równych energii ($\\eta = 1$).",
+      "givenSymbols": ["$A$", "$\\eta$"],
       "formulasMd": [
-        "$T = 2\\pi\\sqrt{\\frac{l}{g}}$"
+        "$E = \\frac{1}{2}kA^2 = E_k + E_p, \\quad E_p = \\frac{1}{2}kx^2$"
       ],
       "hints": [
-        "Wstaw $g = \\pi^2$, aby $\\pi$ się skróciło."
+        "Wstaw $E_k = \\eta E_p$ do zasady zachowania energii $E_k + E_p = E$."
       ],
       "solutionStepsMd": [
-        "$2 = 2\\pi\\frac{\\sqrt{l}}{\\pi} = 2\\sqrt{l} \\implies l = 1\\text{ m}$."
+        "Korzystając z $E_k + E_p = E$ otrzymujemy $(\\eta + 1)E_p = E$.",
+        "**a)** $(\\eta + 1)\\cdot\\frac{1}{2}kx^2 = \\frac{1}{2}kA^2 \\implies |x| = \\frac{A}{\\sqrt{1 + \\eta}}$.",
+        "**b)** Dla $\\eta = 1$ ($E_k = E_p$): $|x| = \\frac{A}{\\sqrt{2}}$."
       ],
-      "answerMd": "$l = 1\\text{ m}$",
-      "verificationPy": "import sympy as sp\nl = sp.Symbol('l', positive=True)\nassert sp.solve(2*sp.pi*sp.sqrt(l/sp.pi**2) - 2, l) == [1]",
+      "answerMd": "**a)** $|x| = \\frac{A}{\\sqrt{1 + \\eta}}$\n**b)** Dla $\\eta = 1$: $|x| = \\frac{A}{\\sqrt{2}}$",
+      "sanityCheckMd": "Jednostki SI: $\\eta$ bezwymiarowe, $[x] = [A] = \\text{m}$. Granice: dla $\\eta \\to 0$ ($E_k = 0$) mamy $|x| = A$; dla $\\eta \\to \\infty$ ($E_p = 0$) mamy $x = 0$.",
+      "verificationPy": "A, eta, x = sp.symbols('A eta x', positive=True)\nsol = sp.solve((eta + 1)*x**2 - A**2, x)[0]\nassert sp.simplify(sol - A/sp.sqrt(1 + eta)) == 0\nassert sp.simplify(sol.subs(eta, 1) - A/sp.sqrt(2)) == 0\nassert sp.simplify(sol.subs(eta, 0) - A) == 0",
       "strategyPrompt": {
         "options": [
-          "Podnieść wzór na okres wahadła do kwadratu",
-          "Użyć wzoru na sprężynę",
-          "Tw. Steinera"
+          "Wstawić $E_k = \\eta E_p$ do bilansu $E_k + E_p = \\frac{1}{2}kA^2$",
+          "Przyjąć liniową zależność $|x| = A/(1 + \\eta)$",
+          "Zróżniczkować energię potencjalną po czasie"
         ],
         "correctIndex": 0,
-        "why": "Długość sekundowego wahadła to klasyczne $l \\approx 1\\text{ m}$."
+        "why": "Energia potencjalna zależy od $x^2$, dlatego pojawia się pierwiastek $\\sqrt{1 + \\eta}$."
       }
     },
     {
-      "id": "energia-ek-ep-rowne",
+      "id": "wahadlo-fizyczne-pret",
       "difficulty": 2,
-      "statementMd": "W jakim wychyleniu $x$ energia kinetyczna oscylatora harmonicznego jest równa jego energii potencjalnej?",
+      "statementMd": "Jednorodny pręt o masie $m$ i długości $L$ wykonuje małe drgania w pionowej płaszczyźnie wokół osi prostopadłej przechodzącej przez jego koniec ($I_k = \\frac{1}{3}mL^2$).\n**a)** Wyznacz okres małych drgań $T$ tego wahadła fizycznego.\n**b)** Wyznacz długość zredukowaną $l_{\\text{zr}}$ równoważnego wahadła matematycznego.",
+      "givenSymbols": ["$L$", "$g$"],
       "formulasMd": [
-        "$\\frac{1}{2}kx^2 = \\frac{1}{2}\\left(\\frac{1}{2}kA^2\\right)$"
+        "$T = 2\\pi\\sqrt{\\frac{I}{mgd}}, \\quad T_{\\text{mat}} = 2\\pi\\sqrt{\\frac{l_{\\text{zr}}}{g}}$"
       ],
       "hints": [
-        "Wstaw $E_p = E_k \\implies 2 \\cdot \\frac{1}{2}kx^2 = \\frac{1}{2}kA^2$."
+        "Odległość osi zawieszenia od środka masy jednorodnego pręta wynosi $d = L/2$."
       ],
       "solutionStepsMd": [
-        "$x^2 = \\frac{A^2}{2} \\implies x = \\pm \\frac{A}{\\sqrt{2}}$."
+        "Dla osi na końcu pręta mamy $I = \\frac{1}{3}mL^2$ oraz ramię środka masy $d = \\frac{L}{2}$.",
+        "**a)** $T = 2\\pi\\sqrt{\\frac{\\frac{1}{3}mL^2}{mg\\frac{L}{2}}} = 2\\pi\\sqrt{\\frac{2L}{3g}}$.",
+        "**b)** Porównując z wahadłem matematycznym $T = 2\\pi\\sqrt{l_{\\text{zr}}/g}$: $l_{\\text{zr}} = \\frac{I}{md} = \\frac{2}{3}L$."
       ],
-      "answerMd": "$x = \\pm \\frac{A}{\\sqrt{2}}$",
-      "verificationPy": "import sympy as sp\nA, x = sp.symbols('A x', positive=True)\nassert sp.solve(2*x**2 - A**2, x) == [A/sp.sqrt(2)]",
+      "answerMd": "**a)** $T = 2\\pi\\sqrt{\\frac{2L}{3g}}$\n**b)** $l_{\\text{zr}} = \\frac{2}{3}L$",
+      "sanityCheckMd": "Jednostki SI: $[T] = \\sqrt{\\frac{\\text{m}}{\\text{m/s}^2}} = \\text{s}$, $[l_{\\text{zr}}] = [L] = \\text{m}$. Masa $m$ skraca się całkowicie; $l_{\\text{zr}} < L$.",
+      "verificationPy": "m, L, g = sp.symbols('m L g', positive=True)\nI = sp.Rational(1, 3)*m*L**2\nd = L/2\nT = sp.simplify(2*sp.pi*sp.sqrt(I/(m*g*d)))\nlzr = sp.simplify(I/(m*d))\nassert sp.simplify(T - 2*sp.pi*sp.sqrt(2*L/(3*g))) == 0\nassert sp.simplify(lzr - sp.Rational(2, 3)*L) == 0",
       "strategyPrompt": {
         "options": [
-          "Zrównać $E_p = \\frac{1}{2}E_{\\text{całk}}$",
-          "Przyjąć $x = A/2$",
-          "Policzyć pochodną"
+          "Wstawić $I = \\frac{1}{3}mL^2$ i $d = L/2$ do wzoru na okres wahadła fizycznego",
+          "Podstawić $L$ bezpośrednio do wzoru na wahadło matematyczne",
+          "Użyć momentu bezwładności względem środka masy bez Steinera"
         ],
         "correctIndex": 0,
-        "why": "Energia zależy od $x^2$, więc połowa energii to $A/\\sqrt{2}$, nie $A/2$!"
-      }
-    },
-    {
-      "id": "dekrement-amplituda",
-      "difficulty": 2,
-      "statementMd": "W drganiach tłumionych stosunek dwóch kolejnych amplitud wynosi $\\frac{A_1}{A_2} = e^{0{,}5}$, a okres $T = 2\\text{ s}$. Oblicz dekrement $\\Lambda$ i współczynnik tłumienia $\\beta$.",
-      "formulasMd": [
-        "$\\Lambda = \\ln\\frac{A_n}{A_{n+1}} = \\beta T$"
-      ],
-      "hints": [
-        "$\\Lambda = \\ln(e^{0{,}5}) = 0{,}5$."
-      ],
-      "solutionStepsMd": [
-        "$\\Lambda = 0{,}5$, $\\beta = \\frac{\\Lambda}{T} = \\frac{0{,}5}{2} = 0{,}25\\text{ s}^{-1}$."
-      ],
-      "answerMd": "$\\Lambda = 0{,}5,\\; \\beta = 0{,}25\\text{ s}^{-1}$",
-      "verificationPy": "import math\nL = math.log(math.exp(0.5)); assert round(L, 6) == 0.5 and round(L/2, 6) == 0.25",
-      "strategyPrompt": {
-        "options": [
-          "Obliczyć logarytm naturalny stosunku amplitud i podzielić przez $T$",
-          "Policzyć $\\sqrt{k/m}$",
-          "Zastosować efekt Dopplera"
-        ],
-        "correctIndex": 0,
-        "why": "Dekrement $\\Lambda = \\beta T$ wprost łączy logarytm amplitud z czasem okresu."
+        "why": "W wahadle fizycznym oś leży na końcu pręta, więc potrzebne jest $I_k = \\frac{1}{3}mL^2$ i $d = L/2$."
       }
     },
     {
       "id": "czas-relaksacji-energia",
       "difficulty": 2,
-      "statementMd": "Dla drgań tłumionych współczynnik $\\beta = 0{,}2\\text{ s}^{-1}$. Po jakim czasie amplituda zmaleje $e$ razy, a po jakim energia zmaleje $e$ razy?",
+      "statementMd": "Amplituda słabo tłumionego oscylatora zanika zgodnie z $A(t) = A_0 e^{-\\beta t}$, gdzie $\\beta > 0$ jest współczynnikiem tłumienia.\n**a)** Wyznacz czas relaksacji amplitudy $\\tau_A$ (spadek $e$ razy) oraz czas relaksacji energii $\\tau_E$.\n**b)** Wyznacz stosunek $\\tau_A / \\tau_E$ i wyjaśnij przyczynę różnicy.",
+      "givenSymbols": ["$\\beta$"],
       "formulasMd": [
-        "$A(t) = A_0 e^{-\\beta t},\\; E(t) = E_0 e^{-2\\beta t}$"
+        "$A(t) = A_0 e^{-\\beta t}, \\quad E(t) = E_0 e^{-2\\beta t}$"
       ],
       "hints": [
-        "Czas relaksacji dla amplitudy to $\\tau = 1/\\beta$."
+        "Przyrównaj wykładniki $-\\beta\\tau_A = -1$ oraz $-2\\beta\\tau_E = -1$."
       ],
       "solutionStepsMd": [
-        "Amplituda: $t_A = \\frac{1}{0{,}2} = 5\\text{ s}$.",
-        "Energia: $t_E = \\frac{1}{2 \\cdot 0{,}2} = 2{,}5\\text{ s}$."
+        "**a)** Dla $A(\\tau_A) = A_0/e$: $e^{-\\beta\\tau_A} = e^{-1} \\implies \\tau_A = \\frac{1}{\\beta}$. Dla energii $E(\\tau_E) = E_0/e$: $e^{-2\\beta\\tau_E} = e^{-1} \\implies \\tau_E = \\frac{1}{2\\beta}$.",
+        "**b)** Iloraz: $\\frac{\\tau_A}{\\tau_E} = 2$. Energia jest proporcjonalna do kwadratu amplitudy ($E \\propto A^2$), więc zanika dwukrotnie szybciej."
       ],
-      "answerMd": "$t_A = 5\\text{ s},\\; t_E = 2{,}5\\text{ s}$",
-      "verificationPy": "b = 0.2; assert round(1/b, 6) == 5 and round(1/(2*b), 6) == 2.5",
+      "answerMd": "**a)** $\\tau_A = \\frac{1}{\\beta},\\; \\tau_E = \\frac{1}{2\\beta}$\n**b)** $\\frac{\\tau_A}{\\tau_E} = 2$ (ponieważ $E \\propto A^2$)",
+      "sanityCheckMd": "Jednostki SI: $[\\beta] = \\text{s}^{-1}$, więc $[\\tau_A] = [\\tau_E] = \\text{s}$. Granica: dla $\\beta \\to 0$ oba czasy dążą do $\\infty$.",
+      "verificationPy": "beta, t = sp.symbols('beta t', positive=True)\ntA = sp.solve(sp.exp(-beta*t) - sp.exp(-1), t)[0]\ntE = sp.solve(sp.exp(-2*beta*t) - sp.exp(-1), t)[0]\nassert sp.simplify(tA - 1/beta) == 0\nassert sp.simplify(tE - 1/(2*beta)) == 0\nassert sp.simplify(tA/tE - 2) == 0",
       "strategyPrompt": {
         "options": [
-          "Porównać wykładniki $-\\beta t = -1$ oraz $-2\\beta t = -1$",
-          "Użyć wzoru na okres",
-          "Policzyć poziom w dB"
+          "Wykorzystać $E \\propto A^2$ i porównać wykładniki $-\\beta t$ oraz $-2\\beta t$ z $-1$",
+          "Przyjąć, że amplituda i energia zanikają w tym samym tempie",
+          "Rozwiązać liniowe równanie $A_0(1 - \\beta t) = A_0/e$"
         ],
         "correctIndex": 0,
-        "why": "Energia zależy od kwadratu amplitudy, więc zanika dwa razy szybciej!"
+        "why": "Kwadrat amplitudy podwaja wykładnik zaniku energii."
       }
     },
     {
-      "id": "drgania-tlumione-beta",
+      "id": "dekrement-z-amplitud",
       "difficulty": 2,
-      "statementMd": "Układ $m = 2\\text{ kg}$, $k = 50\\text{ N/m}$ poddano tłumieniu $b = 12\\text{ kg/s}$. Oblicz $\\beta$ i częstość drgań tłumionych $\\omega$.",
+      "statementMd": "W słabo tłumionych drganiach o okresie $T$ iloraz dwóch kolejnych maksymalnych amplitud w tym samym kierunku wynosi $\\frac{A_n}{A_{n+1}} = \\kappa > 1$.\n**a)** Wyznacz logarytmiczny dekrement tłumienia $\\Lambda$ oraz współczynnik tłumienia $\\beta$.\n**b)** Wyznacz liczbę pełnych okresów $N$, po których amplituda zmaleje dokładnie $e$ razy.",
+      "givenSymbols": ["$\\kappa$", "$T$"],
       "formulasMd": [
-        "$\\beta = \\frac{b}{2m},\\; \\omega_0 = \\sqrt{\\frac{k}{m}},\\; \\omega = \\sqrt{\\omega_0^2 - \\beta^2}$"
+        "$\\Lambda = \\ln\\frac{A_n}{A_{n+1}} = \\beta T, \\quad A(t) = A_0 e^{-\\beta t}$"
       ],
       "hints": [
-        "$\\beta = 3\\text{ s}^{-1}$, $\\omega_0 = 5\\text{ rad/s}$."
+        "W podpunkcie b) zapisz $A(NT) = A_0 e^{-\\beta NT} = A_0 e^{-N\\Lambda} = A_0 e^{-1}$."
       ],
       "solutionStepsMd": [
-        "$\\omega = \\sqrt{25 - 9} = 4\\text{ rad/s}$."
+        "**a)** Ze wzoru definicyjnego: $\\Lambda = \\ln\\kappa$. Stąd współczynnik tłumienia: $\\beta = \\frac{\\Lambda}{T} = \\frac{\\ln\\kappa}{T}$.",
+        "**b)** Warunek $e^{-N\\Lambda} = e^{-1}$ daje $N\\Lambda = 1 \\implies N = \\frac{1}{\\Lambda} = \\frac{1}{\\ln\\kappa}$."
       ],
-      "answerMd": "$\\beta = 3\\text{ s}^{-1},\\; \\omega = 4\\text{ rad/s}$",
-      "verificationPy": "import math\nassert math.sqrt(50/2 - (12/4)**2) == 4",
+      "answerMd": "**a)** $\\Lambda = \\ln\\kappa,\\; \\beta = \\frac{\\ln\\kappa}{T}$\n**b)** $N = \\frac{1}{\\ln\\kappa}$",
+      "sanityCheckMd": "Jednostki SI: $\\Lambda$ i $N$ bezwymiarowe, $[\\beta] = \\text{s}^{-1}$. Granica: dla $\\kappa = e$ mamy $\\Lambda = 1$ i dokładnie $N = 1$ okres.",
+      "verificationPy": "kap, T, N = sp.symbols('kappa T N', positive=True)\nLam = sp.log(kap)\nbeta = Lam/T\nN_s = sp.solve(sp.exp(-beta*N*T) - sp.exp(-1), N)[0]\nassert sp.simplify(N_s - 1/sp.log(kap)) == 0\nassert sp.simplify(N_s.subs(kap, sp.E) - 1) == 0",
       "strategyPrompt": {
         "options": [
-          "Policzyć osobno $\\omega_0$ i $\\beta$, potem $\\sqrt{\\omega_0^2 - \\beta^2}$",
-          "Odjąć $\\omega_0 - \\beta$",
-          "Zasada zachowania energii"
+          "Policzyć $\\Lambda = \\ln\\kappa$, następnie $\\beta = \\Lambda/T$ oraz $N = 1/\\Lambda$",
+          "Zastosować logarytm dziesiętny jak w decybelach",
+          "Przyjąć liniowy spadek $N = \\kappa$"
         ],
         "correctIndex": 0,
-        "why": "To klasyczna trójka pitagorejska $3, 4, 5$!"
+        "why": "Logarytm naturalny przekształca zanik wykładniczy w prostą zależność $\\Lambda = \\beta T$."
       }
     },
     {
-      "id": "duze-tlumienie-dekrement",
+      "id": "zawieszenie-tlumione",
       "difficulty": 3,
-      "statementMd": "Drgania tłumione mają dekrement $\\Lambda = 2\\pi$ i okres $T = 2\\text{ s}$. Wyznacz współczynnik $\\beta$ oraz częstość własną nietłumioną $\\omega_0$.",
+      "statementMd": "Model zawieszenia pojazdu tworzy masa $m$, sprężyna o stałej $k$ oraz tłumik o współczynniku oporu lepkiego $b$ ($F_{\\text{op}} = -bv$).\n**a)** Wyznacz częstość własną $\\omega_0$, współczynnik tłumienia $\\beta$ oraz podaj warunek drgań słabo tłumionych na parametr $b$.\n**b)** Wyznacz częstość kołową drgań tłumionych $\\omega$ i okres drgań tłumionych $T$.\n**c)** Wyznacz logarytmiczny dekrement tłumienia $\\Lambda$.",
+      "givenSymbols": ["$m$", "$k$", "$b$"],
       "formulasMd": [
-        "$\\beta = \\frac{\\Lambda}{T},\\; \\omega = \\frac{2\\pi}{T},\\; \\omega_0 = \\sqrt{\\omega^2 + \\beta^2}$"
+        "$m\\ddot{x} + b\\dot{x} + kx = 0$",
+        "$\\omega_0 = \\sqrt{\\frac{k}{m}}, \\quad \\beta = \\frac{b}{2m}, \\quad \\omega = \\sqrt{\\omega_0^2 - \\beta^2}$"
       ],
       "hints": [
-        "$\\beta = \\pi\\text{ s}^{-1}$ i $\\omega = \\pi\\text{ rad/s}$."
+        "Drgania oscylacyjne zachodzą wtedy, gdy wyrażenie pod pierwiastkiem w $\\omega$ jest ściśle dodatnie ($\\beta < \\omega_0$)."
       ],
       "solutionStepsMd": [
-        "$\\omega_0 = \\sqrt{\\pi^2 + \\pi^2} = \\pi\\sqrt{2}\\text{ rad/s}$."
+        "Dzieląc równanie ruchu przez $m$: $\\ddot{x} + 2\\beta\\dot{x} + \\omega_0^2 x = 0$.",
+        "**a)** $\\omega_0 = \\sqrt{\\frac{k}{m}}$ oraz $\\beta = \\frac{b}{2m}$. Warunek słabego tłumienia $\\beta < \\omega_0$ daje $\\frac{b}{2m} < \\sqrt{\\frac{k}{m}} \\implies b < 2\\sqrt{km}$ (tłumienie krytyczne $b_{\\text{kr}} = 2\\sqrt{km}$).",
+        "**b)** $\\omega = \\sqrt{\\frac{k}{m} - \\frac{b^2}{4m^2}}$ oraz $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{\\sqrt{\\frac{k}{m} - \\frac{b^2}{4m^2}}}$.",
+        "**c)** Dekrement: $\\Lambda = \\beta T = \\frac{\\pi b}{m\\sqrt{\\frac{k}{m} - \\frac{b^2}{4m^2}}} = \\frac{2\\pi b}{\\sqrt{4km - b^2}}$."
       ],
-      "answerMd": "$\\beta = \\pi\\text{ s}^{-1},\\; \\omega_0 = \\pi\\sqrt{2}\\text{ rad/s}$",
-      "verificationPy": "import sympy as sp\nb = 2*sp.pi/2; w = 2*sp.pi/2\nassert sp.simplify(sp.sqrt(w**2 + b**2) - sp.pi*sp.sqrt(2)) == 0",
+      "answerMd": "**a)** $\\omega_0 = \\sqrt{\\frac{k}{m}},\\; \\beta = \\frac{b}{2m}$; warunek: $b < 2\\sqrt{km}$\n**b)** $\\omega = \\sqrt{\\frac{k}{m} - \\frac{b^2}{4m^2}},\\; T = \\frac{2\\pi}{\\sqrt{\\frac{k}{m} - \\frac{b^2}{4m^2}}}$\n**c)** $\\Lambda = \\frac{2\\pi b}{\\sqrt{4km - b^2}}$",
+      "sanityCheckMd": "Jednostki SI: $[b] = \\text{kg/s}$, $[\\sqrt{km}] = \\sqrt{(\\text{kg/s}^2)\\text{kg}} = \\text{kg/s}$, więc $\\Lambda$ jest bezwymiarowe. Granica: dla $b = 0$ mamy $\\omega = \\omega_0$ i $\\Lambda = 0$.",
+      "verificationPy": "m, k, b = sp.symbols('m k b', positive=True)\nw0 = sp.sqrt(k/m)\nbeta = b/(2*m)\nw = sp.sqrt(w0**2 - beta**2)\nT = 2*sp.pi/w\nLam = sp.simplify(beta*T)\nassert sp.simplify(Lam - 2*sp.pi*b/sp.sqrt(4*k*m - b**2)) == 0\nassert sp.simplify(w.subs(b, 0) - w0) == 0\nassert Lam.subs(b, 0) == 0",
       "strategyPrompt": {
         "options": [
-          "Z $\\Lambda$ i $T$ policzyć $\\beta$ i $\\omega$, a potem $\\omega_0 = \\sqrt{\\omega^2 + \\beta^2}$",
-          "Przyjąć $\\omega_0 = \\omega$",
-          "Zastosować tw. Steinera"
+          "Wyznaczyć $\\omega_0$ i $\\beta = b/(2m)$, sprawdzić $\\beta < \\omega_0$, potem obliczyć $\\omega, T, \\Lambda$",
+          "Przyjąć $\\omega = \\omega_0 - \\beta$",
+          "Wyznaczyć $\\Lambda$ jako iloczyn $\\beta\\omega_0$"
         ],
         "correctIndex": 0,
-        "why": "Przy dużym tłumieniu $\\omega_0$ jest istotnie większe niż $\\omega$!"
+        "why": "Częstość tłumiona spełnia zależność pitagorejską $\\omega^2 + \\beta^2 = \\omega_0^2$, a nie liniową."
       }
     },
     {
-      "id": "spadek-energii-10-okresow",
+      "id": "duze-tlumienie-odwrotne",
       "difficulty": 3,
-      "statementMd": "Amplituda oscylatora tłumionego spadła z $10\\text{ cm}$ do $5\\text{ cm}$ w czasie $t = 4\\text{ s}$. Ile razy spadnie energia w tym samym czasie i jaka będzie amplituda po kolejnych $4\\text{ s}$?",
+      "statementMd": "W eksperymencie z tłumionym oscylatorem zmierzono okres drgań tłumionych $T$ oraz logarytmiczny dekrement tłumienia $\\Lambda$. Niech $\\gamma \\in (0, 1)$ będzie wybranym ułamkiem energii początkowej.\n**a)** Wyznacz współczynnik tłumienia $\\beta$ oraz częstość kołową drgań tłumionych $\\omega$.\n**b)** Wyznacz częstość kołową drgań własnych (nietłumionych) $\\omega_0$.\n**c)** Wyznacz czas $t_\\gamma$, po którym energia mechaniczna spadnie do wartości $\\gamma E_0$.",
+      "givenSymbols": ["$\\Lambda$", "$T$", "$\\gamma$"],
       "formulasMd": [
-        "$A(t) = A_0 e^{-\\beta t},\\; E \\propto A^2$"
+        "$\\Lambda = \\beta T, \\quad \\omega = \\frac{2\\pi}{T}, \\quad \\omega^2 = \\omega_0^2 - \\beta^2$",
+        "$E(t) = E_0 e^{-2\\beta t}$"
       ],
       "hints": [
-        "Po $4\\text{ s}$ amplituda maleje $2$ razy, więc po $8\\text{ s}$ zmaleje $4$ razy."
+        "Wyraź $\\omega_0$ jako $\\sqrt{\\omega^2 + \\beta^2}$ i nie zaniedbuj $\\beta^2$ przy ogólnym tłumieniu."
       ],
       "solutionStepsMd": [
-        "Energia maleje $2^2 = 4$ razy.",
-        "Amplituda po kolejnych $4\\text{ s}$: $5 / 2 = 2{,}5\\text{ cm}$."
+        "**a)** Ze wzorów definicyjnych: $\\beta = \\frac{\\Lambda}{T}$ oraz $\\omega = \\frac{2\\pi}{T}$.",
+        "**b)** Z $\\omega^2 = \\omega_0^2 - \\beta^2$: $\\omega_0 = \\sqrt{\\omega^2 + \\beta^2} = \\frac{1}{T}\\sqrt{4\\pi^2 + \\Lambda^2}$.",
+        "**c)** Z $E_0 e^{-2\\beta t_\\gamma} = \\gamma E_0$: $-2\\beta t_\\gamma = \\ln\\gamma \\implies t_\\gamma = \\frac{-\\ln\\gamma}{2\\beta} = \\frac{T\\ln(1/\\gamma)}{2\\Lambda} > 0$."
       ],
-      "answerMd": "Energia maleje $4$ razy; $A(8) = 2{,}5\\text{ cm}$",
-      "verificationPy": "assert (10/5)**2 == 4 and 5/2 == 2.5",
+      "answerMd": "**a)** $\\beta = \\frac{\\Lambda}{T},\\; \\omega = \\frac{2\\pi}{T}$\n**b)** $\\omega_0 = \\frac{1}{T}\\sqrt{4\\pi^2 + \\Lambda^2}$\n**c)** $t_\\gamma = \\frac{T\\ln(1/\\gamma)}{2\\Lambda}$",
+      "sanityCheckMd": "Jednostki SI: $[\\omega_0] = \\text{rad/s}$, $[t_\\gamma] = [T] = \\text{s}$ (bo $\\gamma \\in (0,1)$, więc $\\ln(1/\\gamma) > 0$). Granica: dla $\\Lambda \\to 0$ mamy $\\omega_0 \\to 2\\pi/T$ i $t_\\gamma \\to \\infty$.",
+      "verificationPy": "Lam, T, gam, t = sp.symbols('Lambda T gamma t', positive=True)\nbeta = Lam/T\nw = 2*sp.pi/T\nw0 = sp.simplify(sp.sqrt(w**2 + beta**2))\ntg = sp.solve(sp.exp(-2*beta*t) - gam, t)[0]\nassert sp.simplify(w0 - sp.sqrt(4*sp.pi**2 + Lam**2)/T) == 0\nassert sp.simplify(tg - T*sp.log(1/gam)/(2*Lam)) == 0\nassert sp.simplify(w0.subs(Lam, 0) - 2*sp.pi/T) == 0",
       "strategyPrompt": {
         "options": [
-          "Skorzystać z proporcjonalności $E \\propto A^2$ i wykładniczego zaniku",
-          "Odjąć liniowo $5\\text{ cm}$",
-          "Policzyć siłę tarcia"
+          "Wyznaczyć $\\beta$ i $\\omega$ z $\\Lambda$ i $T$, potem $\\omega_0 = \\sqrt{\\omega^2 + \\beta^2}$",
+          "Przyjąć zawsze $\\omega_0 = \\omega$",
+          "Zaniedbać czynnik $2$ w wykładniku zaniku energii"
         ],
         "correctIndex": 0,
-        "why": "Zanik wykładniczy mnoży amplitudę przez ten sam ułamek w równych odstępach czasu!"
+        "why": "Dla dowolnego tłumienia trzeba użyć dokładnej relacji $\\omega_0^2 = \\omega^2 + \\beta^2$ oraz wykładnika $-2\\beta t$ dla energii."
+      }
+    },
+    {
+      "id": "warunki-poczatkowe-shm",
+      "difficulty": 3,
+      "statementMd": "Oscylator harmoniczny o masie $m$ i stałej sprężystości $k$ startuje w chwili $t = 0$ z położenia $x_0 > 0$ i prędkością $v_0 > 0$. Ruch opisujemy jako $x(t) = A\\cos(\\omega_0 t + \\varphi_0)$.\n**a)** Wyznacz częstość własną $\\omega_0$ oraz amplitudę $A$.\n**b)** Wyznacz tangens fazy początkowej $\\operatorname{tg}\\varphi_0$ (oraz określ ćwiartkę kąta $\\varphi_0$).\n**c)** Wyznacz całkowitą energię mechaniczną $E$ oraz maksymalną szybkość $v_{\\max}$.",
+      "givenSymbols": ["$m$", "$k$", "$x_0$", "$v_0$"],
+      "formulasMd": [
+        "$x(0) = A\\cos\\varphi_0 = x_0, \\quad v(0) = -A\\omega_0\\sin\\varphi_0 = v_0$",
+        "$E = \\frac{1}{2}mv_0^2 + \\frac{1}{2}kx_0^2$"
+      ],
+      "hints": [
+        "Podnieś do kwadratu $x_0$ i $v_0/\\omega_0$, a potem dodaj, aby wykorzystać jedynkę trygonometryczną."
+      ],
+      "solutionStepsMd": [
+        "Z warunków początkowych: $\\cos\\varphi_0 = \\frac{x_0}{A}$ oraz $\\sin\\varphi_0 = -\\frac{v_0}{A\\omega_0}$.",
+        "**a)** $\\omega_0 = \\sqrt{\\frac{k}{m}}$. Z jedynki trygonometrycznej: $A = \\sqrt{x_0^2 + \\left(\\frac{v_0}{\\omega_0}\\right)^2} = \\sqrt{x_0^2 + \\frac{m}{k}v_0^2}$.",
+        "**b)** Dzieląc $\\sin\\varphi_0$ przez $\\cos\\varphi_0$: $\\operatorname{tg}\\varphi_0 = -\\frac{v_0}{\\omega_0 x_0} = -\\frac{v_0}{x_0}\\sqrt{\\frac{m}{k}}$. Ponieważ $\\cos\\varphi_0 > 0$ i $\\sin\\varphi_0 < 0$, faza leży w IV ćwiartce ($-\\frac{\\pi}{2} < \\varphi_0 < 0$).",
+        "**c)** $E = \\frac{1}{2}kA^2 = \\frac{1}{2}kx_0^2 + \\frac{1}{2}mv_0^2$ oraz $v_{\\max} = A\\omega_0 = \\sqrt{v_0^2 + \\frac{k}{m}x_0^2}$."
+      ],
+      "answerMd": "**a)** $\\omega_0 = \\sqrt{\\frac{k}{m}},\\; A = \\sqrt{x_0^2 + \\frac{m}{k}v_0^2}$\n**b)** $\\operatorname{tg}\\varphi_0 = -\\frac{v_0}{x_0}\\sqrt{\\frac{m}{k}}$ (IV ćwiartka)\n**c)** $E = \\frac{1}{2}kx_0^2 + \\frac{1}{2}mv_0^2,\\; v_{\\max} = \\sqrt{v_0^2 + \\frac{k}{m}x_0^2}$",
+      "sanityCheckMd": "Jednostki SI: $\\left[\\frac{m}{k}v_0^2\\right] = \\text{s}^2\\cdot\\frac{\\text{m}^2}{\\text{s}^2} = \\text{m}^2$, więc $[A] = \\text{m}$. Granica: dla $v_0 = 0$ mamy $A = x_0$ i $\\varphi_0 = 0$.",
+      "verificationPy": "m, k, x0, v0 = sp.symbols('m k x0 v0', positive=True)\nw0 = sp.sqrt(k/m)\nA = sp.sqrt(x0**2 + (v0/w0)**2)\nE = sp.simplify(sp.Rational(1, 2)*k*A**2)\nvmax = sp.simplify(A*w0)\nassert sp.simplify(E - (sp.Rational(1, 2)*k*x0**2 + sp.Rational(1, 2)*m*v0**2)) == 0\nassert sp.simplify(vmax - sp.sqrt(v0**2 + k*x0**2/m)) == 0\nassert sp.simplify(A.subs(v0, 0) - x0) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Wykorzystać $x(0), v(0)$ i jedynkę trygonometryczną do wyznaczenia $A$ i $\\varphi_0$",
+          "Przyjąć zawsze $A = x_0$ niezależnie od prędkości początkowej $v_0$",
+          "Użyć wzoru na drgania tłumione"
+        ],
+        "correctIndex": 0,
+        "why": "Dodatkowa prędkość początkowa zwiększa energię całkowitą, więc amplituda $A > x_0$."
       }
     }
   ]

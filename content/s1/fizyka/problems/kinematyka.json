@@ -1,233 +1,278 @@
 {
   "schemaVersion": 1,
   "id": "fiz-kinematyka",
-  "title": "Kinematyka i rzuty 2D - zadania",
+  "title": "Kinematyka i rzuty 2D - zadania symboliczne",
   "topic": "kinematyka",
   "problems": [
     {
       "id": "hamowanie-pociagu",
       "difficulty": 1,
-      "statementMd": "Pociąg jedzie z prędkością $v_0 = 20\\text{ m/s}$ i hamuje z opóźnieniem $a = 2\\text{ m/s}^2$. Oblicz czas i drogę hamowania.",
+      "statementMd": "Pociąg jedzie po prostym torze z prędkością początkową $v_0$ i rozpoczyna hamowanie ze stałym opóźnieniem o wartości $b > 0$.\n**a)** Wyznacz czas hamowania $t_h$ do zatrzymania.\n**b)** Wyznacz drogę hamowania $s_h$.",
+      "givenSymbols": ["$v_0$", "$b$"],
       "formulasMd": [
-        "$v = v_0 - at$",
-        "$s = \\frac{v_0^2}{2a}$"
+        "$v(t) = v_0 - bt$",
+        "$s(t) = v_0 t - \\frac{1}{2}bt^2$"
       ],
       "hints": [
-        "Na końcu hamowania $v = 0$."
+        "Na końcu hamowania $v(t_h) = 0$. Wyznacz $t_h$ i wstaw do wzoru na drogę."
       ],
       "solutionStepsMd": [
-        "$t = \\frac{v_0}{a} = 10\\text{ s}$.",
-        "$s = \\frac{20^2}{2 \\cdot 2} = 100\\text{ m}$."
+        "Równania ruchu: $v(t) = v_0 - bt$ oraz $s(t) = v_0 t - \\frac{1}{2}bt^2$.",
+        "**a)** Z warunku zatrzymania $v(t_h) = 0$: $t_h = \\frac{v_0}{b}$.",
+        "**b)** Po podstawieniu $t_h$: $s_h = v_0\\frac{v_0}{b} - \\frac{1}{2}b\\left(\\frac{v_0}{b}\\right)^2 = \\frac{v_0^2}{2b}$."
       ],
-      "answerMd": "$t = 10\\text{ s},\\; s = 100\\text{ m}$",
-      "verificationPy": "v0, a = 20, 2\nassert v0/a == 10 and v0**2/(2*a) == 100"
+      "answerMd": "**a)** $t_h = \\frac{v_0}{b}$\n**b)** $s_h = \\frac{v_0^2}{2b}$",
+      "sanityCheckMd": "Jednostki SI: $[t_h] = \\frac{\\text{m/s}}{\\text{m/s}^2} = \\text{s}$, $[s_h] = \\frac{\\text{m}^2/\\text{s}^2}{\\text{m/s}^2} = \\text{m}$. Granica: dla $b \\to 0$ mamy $t_h \\to \\infty$ i $s_h \\to \\infty$ (brak hamowania).",
+      "verificationPy": "v0, b, t = sp.symbols('v0 b t', positive=True)\nth = sp.solve(v0 - b*t, t)[0]\nsh = sp.simplify(v0*th - sp.Rational(1, 2)*b*th**2)\nassert sp.simplify(th - v0/b) == 0\nassert sp.simplify(sh - v0**2/(2*b)) == 0\nassert sp.limit(sh, b, 0, '+') == sp.oo"
     },
     {
       "id": "pochodna-polozenia",
       "difficulty": 1,
-      "statementMd": "Położenie punktu opisuje $x(t) = t^3 - 6t^2 + 9t$ $[\\text{m}]$. Oblicz prędkość i przyspieszenie w chwili $t = 2\\text{ s}$.",
+      "statementMd": "Położenie punktu na osi $x$ opisuje zależność $x(t) = \\alpha t^3 - \\beta t^2$, gdzie $\\alpha, \\beta > 0$ są stałymi.\n**a)** Wyznacz prędkość $v(t)$ oraz przyspieszenie $a(t)$.\n**b)** Wyznacz chwilę $t_0 > 0$, w której przyspieszenie punktu znika.",
+      "givenSymbols": ["$\\alpha$", "$\\beta$", "$t$"],
       "formulasMd": [
-        "$v(t) = \\frac{dx}{dt},\\; a(t) = \\frac{dv}{dt}$"
+        "$v(t) = \\frac{dx}{dt}, \\quad a(t) = \\frac{dv}{dt}$"
       ],
       "hints": [
-        "Zróżniczkuj $x(t)$ raz (prędkość) i drugi raz (przyspieszenie)."
+        "Zróżniczkuj $x(t)$ dwukrotnie względem czasu $t$, a następnie rozwiąż $a(t_0) = 0$."
       ],
       "solutionStepsMd": [
-        "$v(t) = 3t^2 - 12t + 9 \\implies v(2) = -3\\text{ m/s}$.",
-        "$a(t) = 6t - 12 \\implies a(2) = 0\\text{ m/s}^2$."
+        "**a)** Pierwsza pochodna: $v(t) = \\frac{dx}{dt} = 3\\alpha t^2 - 2\\beta t$.",
+        "Druga pochodna: $a(t) = \\frac{dv}{dt} = 6\\alpha t - 2\\beta$.",
+        "**b)** Z warunku $6\\alpha t_0 - 2\\beta = 0$: $t_0 = \\frac{\\beta}{3\\alpha}$."
       ],
-      "answerMd": "$v(2) = -3\\text{ m/s},\\; a(2) = 0\\text{ m/s}^2$",
-      "verificationPy": "import sympy as sp\nt = sp.Symbol('t'); x = t**3 - 6*t**2 + 9*t\nassert sp.diff(x, t).subs(t, 2) == -3 and sp.diff(x, t, 2).subs(t, 2) == 0"
+      "answerMd": "**a)** $v(t) = 3\\alpha t^2 - 2\\beta t,\\; a(t) = 6\\alpha t - 2\\beta$\n**b)** $t_0 = \\frac{\\beta}{3\\alpha}$",
+      "sanityCheckMd": "Jednostki SI: $[\\alpha] = \\text{m/s}^3$, $[\\beta] = \\text{m/s}^2$, więc $[t_0] = \\frac{\\text{m/s}^2}{\\text{m/s}^3} = \\text{s}$. Dla $t < t_0$ przyspieszenie jest ujemne, dla $t > t_0$ dodatnie.",
+      "verificationPy": "a, b, t = sp.symbols('alpha beta t', positive=True)\nx = a*t**3 - b*t**2\nv = sp.diff(x, t)\nacc = sp.diff(v, t)\nt0 = sp.solve(acc, t)[0]\nassert sp.simplify(v - (3*a*t**2 - 2*b*t)) == 0\nassert sp.simplify(acc - (6*a*t - 2*b)) == 0\nassert sp.simplify(t0 - b/(3*a)) == 0"
     },
     {
       "id": "spadek-swobodny",
       "difficulty": 1,
-      "statementMd": "Z wysokości $H = 45\\text{ m}$ upuszczono kulkę ($g = 10\\text{ m/s}^2$). Oblicz czas spadania i prędkość końcową.",
+      "statementMd": "Z wysokości $H$ upuszczono ze spoczynku ładunek (pomiń opór powietrza, przyjmij przyspieszenie ziemskie $g$).\n**a)** Wyznacz czas spadania $t_s$.\n**b)** Wyznacz wartość prędkości końcowej $v_k$ tuż przed uderzeniem w podłoże.",
+      "givenSymbols": ["$H$", "$g$"],
       "formulasMd": [
-        "$H = \\frac{1}{2}gt^2,\\; v = gt$"
+        "$y(t) = H - \\frac{1}{2}gt^2, \\quad v(t) = gt$"
       ],
       "hints": [
-        "Wyznacz czas z $H = \\frac{1}{2}gt^2$."
+        "W chwili uderzenia $y(t_s) = 0$."
       ],
       "solutionStepsMd": [
-        "$t = \\sqrt{\\frac{90}{10}} = 3\\text{ s}$.",
-        "$v = 10 \\cdot 3 = 30\\text{ m/s}$."
+        "Układ osi: $y(0) = H$, oś $y$ skierowana w górę, $y(t) = H - \\frac{1}{2}gt^2$.",
+        "**a)** Z $H - \\frac{1}{2}gt_s^2 = 0$: $t_s = \\sqrt{\\frac{2H}{g}}$.",
+        "**b)** Prędkość końcowa: $v_k = g t_s = g\\sqrt{\\frac{2H}{g}} = \\sqrt{2gH}$."
       ],
-      "answerMd": "$t = 3\\text{ s},\\; v = 30\\text{ m/s}$",
-      "verificationPy": "import sympy as sp\nH, g = 45, 10; t = sp.sqrt(sp.Rational(2*H, g))\nassert t == 3 and g*t == 30"
+      "answerMd": "**a)** $t_s = \\sqrt{\\frac{2H}{g}}$\n**b)** $v_k = \\sqrt{2gH}$",
+      "sanityCheckMd": "Jednostki SI: $[t_s] = \\sqrt{\\frac{\\text{m}}{\\text{m/s}^2}} = \\text{s}$, $[v_k] = \\sqrt{\\frac{\\text{m}^2}{\\text{s}^2}} = \\text{m/s}$. Granica: dla $H = 0$ otrzymujemy $t_s = 0$ i $v_k = 0$.",
+      "verificationPy": "H, g, t = sp.symbols('H g t', positive=True)\nts = sp.solve(H - sp.Rational(1, 2)*g*t**2, t)[0]\nvk = sp.simplify(g*ts)\nassert sp.simplify(ts - sp.sqrt(2*H/g)) == 0\nassert sp.simplify(vk - sp.sqrt(2*g*H)) == 0\nassert vk.subs(H, 0) == 0"
     },
     {
-      "id": "rzut-ukosny-zasieg",
-      "difficulty": 1,
-      "statementMd": "Ciało wyrzucono z prędkością $v_0 = 20\\text{ m/s}$ pod kątem $\\alpha = 30^\\circ$ ($g = 10\\text{ m/s}^2$). Oblicz maksymalną wysokość i zasięg.",
-      "formulasMd": [
-        "$h_{\\max} = \\frac{v_0^2\\sin^2\\alpha}{2g},\\; Z = \\frac{v_0^2\\sin 2\\alpha}{g}$"
-      ],
-      "hints": [
-        "Pamiętaj $\\sin 30^\\circ = \\frac{1}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$."
-      ],
-      "solutionStepsMd": [
-        "$h_{\\max} = \\frac{400 \\cdot 1/4}{20} = 5\\text{ m}$.",
-        "$Z = \\frac{400 \\cdot \\sqrt{3}/2}{10} = 20\\sqrt{3}\\text{ m}$."
-      ],
-      "answerMd": "$h_{\\max} = 5\\text{ m},\\; Z = 20\\sqrt{3}\\text{ m}$",
-      "verificationPy": "import sympy as sp\nv0, g = 20, 10; a = sp.pi/6\nassert v0**2*sp.sin(a)**2/(2*g) == 5 and sp.simplify(v0**2*sp.sin(2*a)/g - 20*sp.sqrt(3)) == 0"
-    },
-    {
-      "id": "rzut-pionowy-polowa-v",
+      "id": "rzut-pionowy-ulamek-v",
       "difficulty": 2,
-      "statementMd": "Ciało spada swobodnie z wysokości $H = 80\\text{ m}$ ($g = 10\\text{ m/s}^2$). Na jakiej wysokości jego prędkość jest równa połowie prędkości uderzenia?",
+      "statementMd": "Ciało spada swobodnie ze spoczynku z wysokości $H$ przy przyspieszeniu ziemskim $g$. Niech $n > 1$ będzie stałą liczbą.\n**a)** Wyznacz prędkość uderzenia $v_k$ oraz drogę $s$, po której prędkość osiągnie $v_k/n$.\n**b)** Wyznacz wysokość $h$ nad podłożem w tej chwili.",
+      "givenSymbols": ["$H$", "$n$", "$g$"],
       "formulasMd": [
-        "$v^2 = 2g(H - h)$"
+        "$v^2 = 2gs$"
       ],
       "hints": [
-        "Gdy prędkość maleje $2$ razy, przebyta droga spada $4$ razy."
+        "Wyeliminuj czas ze wzoru bezczasowego $v^2 = 2gs$."
       ],
       "solutionStepsMd": [
-        "Droga do połowy prędkości: $s = \\frac{H}{4} = 20\\text{ m}$.",
-        "Wysokość nad ziemią: $h = 80 - 20 = 60\\text{ m}$."
+        "Wybieramy opis bez czasu: $v^2 = 2gs$, gdzie $s = H - h$ jest przebytą drogą.",
+        "**a)** Dla całej wysokości $v_k^2 = 2gH \\implies v_k = \\sqrt{2gH}$. Dla $v = v_k/n$: $\\frac{v_k^2}{n^2} = 2gs \\implies s = \\frac{H}{n^2}$.",
+        "**b)** Wysokość nad podłożem: $h = H - s = H\\left(1 - \\frac{1}{n^2}\\right)$."
       ],
-      "answerMd": "$h = 60\\text{ m}$",
-      "verificationPy": "H = 80; assert H - H/4 == 60",
+      "answerMd": "**a)** $v_k = \\sqrt{2gH},\\; s = \\frac{H}{n^2}$\n**b)** $h = H\\left(1 - \\frac{1}{n^2}\\right)$",
+      "sanityCheckMd": "Jednostki SI: $n$ jest bezwymiarowe, więc $[s] = [h] = [H] = \\text{m}$. Granice: dla $n = 1$ mamy $s = H, h = 0$; dla $n \\to \\infty$ mamy $h \\to H$ (początek spadku).",
+      "verificationPy": "H, n, g, s = sp.symbols('H n g s', positive=True)\nvk = sp.sqrt(2*g*H)\ns_sol = sp.solve((vk/n)**2 - 2*g*s, s)[0]\nh_sol = sp.simplify(H - s_sol)\nassert sp.simplify(s_sol - H/n**2) == 0\nassert sp.simplify(h_sol - H*(1 - 1/n**2)) == 0\nassert h_sol.subs(n, 1) == 0",
       "strategyPrompt": {
         "options": [
-          "Zależność bez czasu $v^2 = 2gs$",
-          "Rzut ukośny z zasięgiem",
-          "Zasada pędu"
+          "Użyć zależności bezczasowej $v^2 = 2gs$",
+          "Rozłożyć ruch na składową poziomą i pionową",
+          "Zastosować zasadę zachowania pędu"
         ],
         "correctIndex": 0,
-        "why": "Energia/wzór bez czasu natychmiast daje $(v_k/2)^2 = v_k^2/4$."
+        "why": "Czas nie występuje w pytaniu, więc $v^2 = 2gs$ od razu daje $s \\propto v^2$."
       }
     },
     {
       "id": "rzut-poziomy-wieza",
       "difficulty": 2,
-      "statementMd": "Z wieży $H = 20\\text{ m}$ rzucono ciało poziomo z prędkością $v_0 = 15\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Oblicz zasięg i wartość prędkości przy uderzeniu.",
+      "statementMd": "Z krawędzi o wysokości $H$ wyrzucono ciało poziomo z prędkością $v_0$ (pomiń opór powietrza).\n**a)** Wyznacz czas lotu $t_l$ oraz zasięg poziomy $Z$.\n**b)** Wyznacz wartość prędkości $v_k$ przy uderzeniu w ziemię oraz kąt $\\varphi$ jej nachylenia do poziomu.",
+      "givenSymbols": ["$H$", "$v_0$", "$g$"],
       "formulasMd": [
-        "$H = \\frac{1}{2}gt^2,\\; Z = v_0 t,\\; v = \\sqrt{v_0^2 + (gt)^2}$"
+        "$x(t) = v_0 t, \\quad y(t) = H - \\frac{1}{2}gt^2$",
+        "$v_x = v_0, \\quad v_y = -gt$"
       ],
       "hints": [
-        "Policz czas lotu $t = 2\\text{ s}$, potem $Z$ i $v_y = gt$."
+        "Składowa pozioma prędkości jest stała; kąt spełnia $\\operatorname{tg}\\varphi = |v_y|/v_x$."
       ],
       "solutionStepsMd": [
-        "$t = \\sqrt{40/10} = 2\\text{ s}$, $Z = 15 \\cdot 2 = 30\\text{ m}$.",
-        "$v_y = 20\\text{ m/s}$, $v = \\sqrt{15^2 + 20^2} = 25\\text{ m/s}$."
+        "Równania ruchu: $x(t) = v_0 t$, $y(t) = H - \\frac{1}{2}gt^2$.",
+        "**a)** Z $y(t_l) = 0$: $t_l = \\sqrt{\\frac{2H}{g}}$, więc zasięg $Z = v_0\\sqrt{\\frac{2H}{g}}$.",
+        "**b)** Przy uderzeniu $|v_y| = gt_l = \\sqrt{2gH}$, zatem $v_k = \\sqrt{v_0^2 + 2gH}$ oraz $\\operatorname{tg}\\varphi = \\frac{\\sqrt{2gH}}{v_0}$."
       ],
-      "answerMd": "$Z = 30\\text{ m},\\; v = 25\\text{ m/s}$",
-      "verificationPy": "import math\nH, v0, g = 20, 15, 10; t = math.sqrt(2*H/g)\nassert t == 2 and v0*t == 30 and math.hypot(v0, g*t) == 25",
+      "answerMd": "**a)** $t_l = \\sqrt{\\frac{2H}{g}},\\; Z = v_0\\sqrt{\\frac{2H}{g}}$\n**b)** $v_k = \\sqrt{v_0^2 + 2gH},\\; \\varphi = \\operatorname{arctg}\\left(\\frac{\\sqrt{2gH}}{v_0}\\right)$",
+      "sanityCheckMd": "Jednostki SI: $[Z] = (\\text{m/s})\\cdot\\text{s} = \\text{m}$, $[v_k] = \\text{m/s}$, argument $\\operatorname{arctg}$ bezwymiarowy. Granica: dla $v_0 \\to 0$ mamy $Z \\to 0$, $v_k \\to \\sqrt{2gH}$ i $\\varphi \\to 90^\\circ$.",
+      "verificationPy": "H, v0, g, t = sp.symbols('H v0 g t', positive=True)\ntl = sp.solve(H - sp.Rational(1, 2)*g*t**2, t)[0]\nZ = sp.simplify(v0*tl)\nvk = sp.simplify(sp.sqrt(v0**2 + (g*tl)**2))\nassert sp.simplify(Z - v0*sp.sqrt(2*H/g)) == 0\nassert sp.simplify(vk - sp.sqrt(v0**2 + 2*g*H)) == 0\nassert sp.simplify(vk.subs(v0, 0) - sp.sqrt(2*g*H)) == 0",
       "strategyPrompt": {
         "options": [
-          "Rozdzielić ruch na poziomy ($v_0$) i pionowy ($gt$)",
-          "Tw. Steinera",
-          "Zasada zachowania momentu pędu"
+          "Rozdzielić ruch na poziomy ($v_0 = \\text{const}$) i pionowy (spadek swobodny)",
+          "Przyjąć stałe przyspieszenie styczne wzdłuż toru",
+          "Zastosować zasadę zachowania momentu pędu"
         ],
         "correctIndex": 0,
-        "why": "Składowe $x$ i $y$ są od siebie całkowicie niezależne."
+        "why": "Składowe pozioma i pionowa są niezależne, a łączy je wspólny czas lotu $t_l$."
       }
     },
     {
       "id": "przyspieszenie-okrag",
       "difficulty": 2,
-      "statementMd": "Punkt rusza ze spoczynku po okręgu o promieniu $R = 4\\text{ m}$ z przyspieszeniem stycznym $a_s = 2\\text{ m/s}^2$. Oblicz przyspieszenie całkowite po $t = 2\\text{ s}$.",
+      "statementMd": "Punkt rusza ze spoczynku po okręgu o promieniu $R$ ze stałym przyspieszeniem stycznym $a_s > 0$.\n**a)** Wyznacz przyspieszenie normalne $a_n(t)$ oraz całkowite $a(t)$.\n**b)** Wyznacz chwilę $t^*$, w której wektor przyspieszenia całkowitego tworzy kąt $45^\\circ$ ze styczną do okręgu.",
+      "givenSymbols": ["$R$", "$a_s$", "$t$"],
       "formulasMd": [
-        "$v = a_s t,\\; a_n = \\frac{v^2}{R},\\; a = \\sqrt{a_s^2 + a_n^2}$"
+        "$v(t) = a_s t, \\quad a_n = \\frac{v^2}{R}, \\quad \\vec{a} = \\vec{a}_s + \\vec{a}_n$"
       ],
       "hints": [
-        "Najpierw prędkość $v(2) = 4\\text{ m/s}$, potem $a_n = v^2/R$."
+        "Kąt $45^\\circ$ ze styczną zachodzi dokładnie wtedy, gdy $a_n(t^*) = a_s$."
       ],
       "solutionStepsMd": [
-        "$v = 2 \\cdot 2 = 4\\text{ m/s}$, $a_n = \\frac{16}{4} = 4\\text{ m/s}^2$.",
-        "$a = \\sqrt{2^2 + 4^2} = 2\\sqrt{5}\\text{ m/s}^2$."
+        "Prędkość liniowa rośnie liniowo: $v(t) = a_s t$.",
+        "**a)** Przyspieszenie normalne: $a_n(t) = \\frac{v^2}{R} = \\frac{a_s^2 t^2}{R}$. Ponieważ $\\vec{a}_s \\perp \\vec{a}_n$, mamy $a(t) = \\sqrt{a_s^2 + a_n^2} = a_s\\sqrt{1 + \\frac{a_s^2 t^4}{R^2}}$.",
+        "**b)** Warunek $\\operatorname{tg} 45^\\circ = \\frac{a_n(t^*)}{a_s} = 1 \\implies \\frac{a_s t^{*2}}{R} = 1 \\implies t^* = \\sqrt{\\frac{R}{a_s}}$."
       ],
-      "answerMd": "$a = 2\\sqrt{5}\\text{ m/s}^2$",
-      "verificationPy": "import sympy as sp\nas_, R, t = 2, 4, 2; v = as_*t; an = sp.Rational(v**2, R)\nassert sp.simplify(sp.sqrt(as_**2 + an**2) - 2*sp.sqrt(5)) == 0",
+      "answerMd": "**a)** $a_n(t) = \\frac{a_s^2 t^2}{R},\\; a(t) = a_s\\sqrt{1 + \\frac{a_s^2 t^4}{R^2}}$\n**b)** $t^* = \\sqrt{\\frac{R}{a_s}}$",
+      "sanityCheckMd": "Jednostki SI: $\\left[\\frac{a_s^2 t^4}{R^2}\\right] = \\frac{(\\text{m/s}^2)^2\\text{s}^4}{\\text{m}^2} = 1$, $[t^*] = \\sqrt{\\frac{\\text{m}}{\\text{m/s}^2}} = \\text{s}$. Dla $t = 0$ mamy $a(0) = a_s$.",
+      "verificationPy": "R, as_, t = sp.symbols('R as t', positive=True)\nv = as_*t\nan = v**2/R\na_tot = sp.simplify(sp.sqrt(as_**2 + an**2))\nt_star = sp.solve(an - as_, t)[0]\nassert sp.simplify(a_tot - as_*sp.sqrt(1 + as_**2*t**4/R**2)) == 0\nassert sp.simplify(t_star - sp.sqrt(R/as_)) == 0\nassert a_tot.subs(t, 0) == as_",
       "strategyPrompt": {
         "options": [
-          "Policzyć $a_s$ i $a_n$ osobno i złożyć z Pitagorasa",
-          "Dodać algebraicznie $a_s + a_n$",
-          "Użyć wzoru Dopplera"
+          "Wyznaczyć $a_n = v^2/R$ i złożyć prostopadłe składowe z Pitagorasa",
+          "Dodać skalarnie $a = a_s + a_n$",
+          "Przyjąć $a_s = 0$ w ruchu przyspieszonym"
         ],
         "correctIndex": 0,
-        "why": "Składowa styczna i normalna są do siebie prostopadłe!"
+        "why": "Składowa styczna i normalna są zawsze wzajemnie prostopadłe."
       }
     },
     {
-      "id": "rzut-ukosny-polozenie",
+      "id": "rzut-ukosny-tor",
       "difficulty": 2,
-      "statementMd": "Ciało wyrzucono pod kątem $\\alpha = 45^\\circ$ z prędkością $v_0 = 20\\sqrt{2}\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Wyznacz $(x, y)$ po czasie $t = 1\\text{ s}$.",
+      "statementMd": "Ciało wyrzucono z poziomu ziemi z prędkością $v_0$ pod kątem $\\alpha \\in (0, \\frac{\\pi}{2})$ do poziomu.\n**a)** Wyznacz równanie toru $y(x)$ eliminując czas $t$.\n**b)** Wyznacz maksymalną wysokość $h_{\\max}$ oraz zasięg poziomy $Z$.",
+      "givenSymbols": ["$v_0$", "$\\alpha$", "$g$", "$x$"],
       "formulasMd": [
-        "$x(t) = v_0\\cos\\alpha \\cdot t$",
-        "$y(t) = v_0\\sin\\alpha \\cdot t - \\frac{1}{2}gt^2$"
+        "$x(t) = v_0 t\\cos\\alpha, \\quad y(t) = v_0 t\\sin\\alpha - \\frac{1}{2}gt^2$"
       ],
       "hints": [
-        "Wstaw $v_{0x} = v_{0y} = 20\\text{ m/s}$ i $t = 1\\text{ s}$."
+        "Wyznacz $t = \\frac{x}{v_0\\cos\\alpha}$ i podstaw do $y(t)$. Zasięg dostaniesz z $y(Z) = 0$."
       ],
       "solutionStepsMd": [
-        "$x(1) = 20 \\cdot 1 = 20\\text{ m}$.",
-        "$y(1) = 20 \\cdot 1 - 5 \\cdot 1 = 15\\text{ m}$."
+        "Układ osi: start w $(0,0)$, $x(t) = v_0 t\\cos\\alpha$, $y(t) = v_0 t\\sin\\alpha - \\frac{1}{2}gt^2$.",
+        "**a)** Podstawiając $t = \\frac{x}{v_0\\cos\\alpha}$: $y(x) = x\\operatorname{tg}\\alpha - \\frac{g}{2v_0^2\\cos^2\\alpha}x^2$.",
+        "**b)** Na szczycie $v_y = 0 \\implies t_w = \\frac{v_0\\sin\\alpha}{g}$, więc $h_{\\max} = \\frac{v_0^2\\sin^2\\alpha}{2g}$. Z $y(Z) = 0$ ($Z > 0$): $Z = \\frac{v_0^2\\sin 2\\alpha}{g}$."
       ],
-      "answerMd": "$x = 20\\text{ m},\\; y = 15\\text{ m}$",
-      "verificationPy": "vx, vy, g, t = 20, 20, 10, 1\nassert vx*t == 20 and vy*t - 0.5*g*t**2 == 15",
+      "answerMd": "**a)** $y(x) = x\\operatorname{tg}\\alpha - \\frac{g x^2}{2v_0^2\\cos^2\\alpha}$\n**b)** $h_{\\max} = \\frac{v_0^2\\sin^2\\alpha}{2g},\\; Z = \\frac{v_0^2\\sin 2\\alpha}{g}$",
+      "sanityCheckMd": "Jednostki SI: $\\left[\\frac{gx^2}{v_0^2}\\right] = \\frac{(\\text{m/s}^2)\\text{m}^2}{\\text{m}^2/\\text{s}^2} = \\text{m}$, $[h_{\\max}] = [Z] = \\text{m}$. Granice: dla $\\alpha \\to 0$ mamy $Z = 0, h_{\\max} = 0$; maksimum zasięgu dla $\\alpha = \\pi/4$.",
+      "verificationPy": "v0, a, g, x, t = sp.symbols('v0 alpha g x t', positive=True)\nt_x = x/(v0*sp.cos(a))\nyx = sp.simplify(v0*t_x*sp.sin(a) - sp.Rational(1, 2)*g*t_x**2)\nZ = sp.simplify([r for r in sp.solve(yx, x) if r != 0][0])\ntw = sp.solve(v0*sp.sin(a) - g*t, t)[0]\nhm = sp.simplify(v0*tw*sp.sin(a) - sp.Rational(1, 2)*g*tw**2)\nassert sp.simplify(yx - (x*sp.tan(a) - g*x**2/(2*v0**2*sp.cos(a)**2))) == 0\nassert sp.simplify(Z - v0**2*sp.sin(2*a)/g) == 0\nassert sp.simplify(hm - v0**2*sp.sin(a)**2/(2*g)) == 0",
       "strategyPrompt": {
         "options": [
-          "Rozpisać składowe $v_{0x} = v_{0y} = 20\\text{ m/s}$",
-          "Użyć wzoru na zasięg",
-          "Zasada zachowania pędu"
+          "Wyznaczyć $t(x)$ z osi poziomej i wstawić do równania pionowego",
+          "Użyć zasady zachowania pędu na szczycie",
+          "Przyjąć $v_x = 0$ w najwyższym punkcie"
         ],
         "correctIndex": 0,
-        "why": "Dla $45^\\circ$ obie składowe prędkości początkowej są równe $20\\text{ m/s}$."
+        "why": "Tor $y(x)$ to parabola otrzymana przez wyeliminowanie parametru czasu $t$."
+      }
+    },
+    {
+      "id": "hamowanie-czas-reakcji",
+      "difficulty": 3,
+      "statementMd": "Pojazd jedzie po prostym, poziomym odcinku drogi z prędkością $v_0$. Kierowca zauważa przeszkodę w odległości $d$. Przez czas reakcji $t_r$ pojazd porusza się ze stałą prędkością, a następnie hamuje ze stałym opóźnieniem o wartości $b > 0$. Rozpatrz teoretyczną drogę zatrzymania, pomijając ewentualne zderzenie.\n**a)** Wyznacz całkowity czas $t_c$ od dostrzeżenia przeszkody do zatrzymania.\n**b)** Wyznacz drogę reakcji $s_r$, drogę hamowania $s_h$ i całkowitą drogę zatrzymania $s_c$.\n**c)** Podaj warunek zatrzymania przed przeszkodą oraz wyrażenie na zapas odległości $\\Delta d$.",
+      "givenSymbols": ["$v_0$", "$d$", "$t_r$", "$b$"],
+      "formulasMd": [
+        "Etap 1 ($0 \\le t \\le t_r$): $v = v_0 = \\text{const}$",
+        "Etap 2: $v = v_0 - b\\tau, \\quad s = v_0\\tau - \\frac{1}{2}b\\tau^2$"
+      ],
+      "hints": [
+        "Rozdziel ruch na dwa etapy: jednostajny w czasie $t_r$ i jednostajnie opóźniony do $v = 0$.",
+        "Zapas odległości to różnica między odległością przeszkody $d$ a drogą $s_c$."
+      ],
+      "solutionStepsMd": [
+        "Rozbijamy ruch na etap reakcji (stałe $v_0$, czas $t_r$) oraz etap hamowania (stałe opóźnienie $b > 0$).",
+        "**a)** Czas hamowania z $v_0 - bt_h = 0$ wynosi $t_h = \\frac{v_0}{b}$. Całkowity czas: $t_c = t_r + t_h = t_r + \\frac{v_0}{b}$.",
+        "**b)** Droga reakcji: $s_r = v_0 t_r$. Droga hamowania: $s_h = v_0 t_h - \\frac{1}{2}bt_h^2 = \\frac{v_0^2}{2b}$. Całkowita droga zatrzymania: $s_c = s_r + s_h = v_0 t_r + \\frac{v_0^2}{2b}$.",
+        "**c)** Pojazd zatrzyma się przed przeszkodą, gdy $s_c \\le d$, czyli $v_0 t_r + \\frac{v_0^2}{2b} \\le d$. Zapas odległości (gdy warunek jest spełniony): $\\Delta d = d - s_c = d - v_0 t_r - \\frac{v_0^2}{2b} \\ge 0$."
+      ],
+      "answerMd": "**a)** $t_c = t_r + \\frac{v_0}{b}$\n**b)** $s_r = v_0 t_r,\\; s_h = \\frac{v_0^2}{2b},\\; s_c = v_0 t_r + \\frac{v_0^2}{2b}$\n**c)** Warunek: $v_0 t_r + \\frac{v_0^2}{2b} \\le d$; zapas: $\\Delta d = d - v_0 t_r - \\frac{v_0^2}{2b}$",
+      "sanityCheckMd": "Jednostki SI: $[s_r] = (\\text{m/s})\\text{s} = \\text{m}$, $[s_h] = \\frac{(\\text{m/s})^2}{\\text{m/s}^2} = \\text{m}$, $[t_c] = \\text{s}$. Granica: dla $t_r = 0$ wracamy do klasycznego $t_c = v_0/b$ i $s_c = v_0^2/(2b)$.",
+      "verificationPy": "v0, d, tr, b, tau = sp.symbols('v0 d tr b tau', positive=True)\nth = sp.solve(v0 - b*tau, tau)[0]\ntc = tr + th\nsr = v0*tr\nsh = sp.simplify(v0*th - sp.Rational(1, 2)*b*th**2)\nsc = sr + sh\ndd = d - sc\nassert sp.simplify(tc - (tr + v0/b)) == 0\nassert sp.simplify(sc - (v0*tr + v0**2/(2*b))) == 0\nassert sp.simplify(sc.subs(tr, 0) - v0**2/(2*b)) == 0\nassert sp.simplify(dd + sc - d) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Podzielić ruch na 2 etapy: jednostajny ($t_r$) i opóźniony ($b$), potem porównać $s_c$ z $d$",
+          "Policz drogę wyłącznie ze wzoru $s = v_0^2/(2b)$",
+          "Użyć zasady zachowania energii z tarciem bez etapu reakcji"
+        ],
+        "correctIndex": 0,
+        "why": "W czasie reakcji prędkość nie maleje, więc trzeba zsumować $s_r = v_0 t_r$ i $s_h = v_0^2/(2b)$."
       }
     },
     {
       "id": "zderzenie-w-powietrzu",
       "difficulty": 3,
-      "statementMd": "Z wieży $H = 45\\text{ m}$ rzucono ciało poziomo z $v_1 = 10\\text{ m/s}$. Z ziemi w odległości $x_0 = 20\\text{ m}$ jednocześnie wyrzucono pionowo drugie ciało. Jaką prędkość $v_2$ musi mieć drugie ciało, aby się spotkały ($g = 10\\text{ m/s}^2$)?",
+      "statementMd": "Z wieży o wysokości $H$ wyrzucono ciało poziomo z prędkością $v_1$. Jednocześnie z podłoża, w odległości poziomej $x_0$ od podstawy wieży, wyrzucono pionowo w górę drugie ciało z prędkością $v_2$. Pomiń opór powietrza.\n**a)** Wyznacz czas $t_s$ potrzebny do spotkania obu ciał.\n**b)** Wyznacz wymaganą prędkość początkową $v_2$.\n**c)** Podaj warunek, aby spotkanie nastąpiło nad ziemią ($y_s > 0$).",
+      "givenSymbols": ["$H$", "$v_1$", "$x_0$", "$g$"],
       "formulasMd": [
-        "$x_1(t) = x_2(t) \\land y_1(t) = y_2(t)$"
+        "$x_1(t) = v_1 t, \\quad y_1(t) = H - \\frac{1}{2}gt^2$",
+        "$x_2(t) = x_0, \\quad y_2(t) = v_2 t - \\frac{1}{2}gt^2$"
       ],
       "hints": [
-        "Z osi $x$: $v_1 t = x_0 \\implies t = 2\\text{ s}$. Następnie zrównaj $y_1(t) = y_2(t)$."
+        "W chwili spotkania spełnione są oba równania jednocześnie: $x_1(t_s) = x_2(t_s)$ oraz $y_1(t_s) = y_2(t_s)$."
       ],
       "solutionStepsMd": [
-        "$t = \\frac{20}{10} = 2\\text{ s}$.",
-        "$H - \\frac{1}{2}gt^2 = v_2 t - \\frac{1}{2}gt^2 \\implies v_2 = \\frac{H}{t} = 22{,}5\\text{ m/s}$."
+        "Przyjmujemy początek układu u podstawy wieży ($y = 0$). Ciała mają te same współrzędne w chwili $t_s$.",
+        "**a)** Z równania na osi poziomej: $v_1 t_s = x_0 \\implies t_s = \\frac{x_0}{v_1}$.",
+        "**b)** Z równania na osi pionowej: $H - \\frac{1}{2}gt_s^2 = v_2 t_s - \\frac{1}{2}gt_s^2$. Człony z $g$ się skracają, więc $v_2 = \\frac{H}{t_s} = \\frac{H v_1}{x_0}$.",
+        "**c)** Wysokość spotkania wynosi $y_s = H - \\frac{g x_0^2}{2v_1^2}$. Warunek $y_s > 0$ daje $v_1 > x_0\\sqrt{\\frac{g}{2H}}$ (czyli $t_s < \\sqrt{\\frac{2H}{g}}$)."
       ],
-      "answerMd": "$v_2 = 22{,}5\\text{ m/s}$ (spotkanie po $t = 2\\text{ s}$)",
-      "verificationPy": "H, v1, x0 = 45, 10, 20; t = x0/v1; v2 = H/t\nassert t == 2 and v2 == 22.5 and (H - 5*t**2) > 0",
+      "answerMd": "**a)** $t_s = \\frac{x_0}{v_1}$\n**b)** $v_2 = \\frac{H v_1}{x_0}$\n**c)** Warunek: $v_1 > x_0\\sqrt{\\frac{g}{2H}}$ (równoważnie $y_s = H - \\frac{g x_0^2}{2v_1^2} > 0$)",
+      "sanityCheckMd": "Jednostki SI: $[t_s] = \\frac{\\text{m}}{\\text{m/s}} = \\text{s}$, $[v_2] = \\frac{\\text{m}\\cdot\\text{m/s}}{\\text{m}} = \\text{m/s}$. Co ciekawe, wartość $v_2$ nie zależy od $g$ (zależy od niego tylko warunek $y_s > 0$).",
+      "verificationPy": "H, v1, x0, g, t, v2 = sp.symbols('H v1 x0 g t v2', positive=True)\nts = sp.solve(v1*t - x0, t)[0]\nv2_sol = sp.solve((H - sp.Rational(1, 2)*g*ts**2) - (v2*ts - sp.Rational(1, 2)*g*ts**2), v2)[0]\nys = sp.simplify(H - sp.Rational(1, 2)*g*ts**2)\nv1_min = sp.solve(ys, v1)[0]\nassert sp.simplify(ts - x0/v1) == 0\nassert sp.simplify(v2_sol - H*v1/x0) == 0\nassert sp.simplify(v1_min - x0*sp.sqrt(g/(2*H))) == 0",
       "strategyPrompt": {
         "options": [
-          "Zrównać współrzędne $(x_1, y_1)$ i $(x_2, y_2)$ w tym samym czasie $t$",
-          "Zasada zachowania pędu",
-          "Tw. Steinera"
+          "Zrównać współrzędne $(x_1, y_1) = (x_2, y_2)$ w tym samym czasie $t_s$",
+          "Użyć zasady zachowania energii dla zderzenia",
+          "Przyjąć, że drugie ciało spotyka pierwsze dokładnie w chwili $v_{2y} = 0$"
         ],
         "correctIndex": 0,
-        "why": "Warunek spotkania daje najpierw czas $t$ z osi $x$, potem $v_2$ z osi $y$."
+        "why": "Oś $x$ natychmiast wyznacza czas $t_s$, a w osi $y$ człon grawitacyjny się znosi."
       }
     },
     {
-      "id": "dwa-ciala-opoznienie",
+      "id": "poscig-opoznienie",
       "difficulty": 3,
-      "statementMd": "Z wysokiej wieży upuszczono kulkę A, a po czasie $\\Delta t = 1\\text{ s}$ kulkę B ($g = 10\\text{ m/s}^2$). Jaka będzie odległość między nimi w chwili $t = 3\\text{ s}$ od puszczenia A?",
+      "statementMd": "Dwa pojazdy ruszają ze spoczynku z tego samego miejsca po prostym torze. Pojazd A rusza w chwili $t = 0$ ze stałym przyspieszeniem $a_A$, a po opóźnieniu $\\Delta t > 0$ rusza pojazd B ze stałym przyspieszeniem $a_B$. Rozważ ruch dla $t > \\Delta t$.\n**a)** Zapisz równania położenia $s_A(t)$ i $s_B(t)$.\n**b)** Wyznacz odległość $\\Delta s(t) = s_A(t) - s_B(t)$ oraz sprawdź przypadek równych przyspieszeń $a_A = a_B = a$.\n**c)** Dla $a_B > a_A$ wyznacz chwilę $t_z > \\Delta t$, w której pojazd B dogoni pojazd A.",
+      "givenSymbols": ["$a_A$", "$a_B$", "$\\Delta t$", "$t$"],
       "formulasMd": [
-        "$s_A(t) = \\frac{1}{2}gt^2,\\; s_B(t) = \\frac{1}{2}g(t - \\Delta t)^2$"
+        "$s_A(t) = \\frac{1}{2}a_A t^2, \\quad s_B(t) = \\frac{1}{2}a_B(t - \\Delta t)^2$"
       ],
       "hints": [
-        "$s_A = \\frac{1}{2}g \\cdot 3^2$, $s_B = \\frac{1}{2}g \\cdot 2^2$."
+        "W podpunkcie c) zrównaj $s_A(t_z) = s_B(t_z)$ i wyciągnij pierwiastek pamiętając, że $t_z > \\Delta t$."
       ],
       "solutionStepsMd": [
-        "$s_A = 45\\text{ m}$, $s_B = 20\\text{ m}$.",
-        "Odległość $\\Delta s = 45 - 20 = 25\\text{ m}$."
+        "Pojazd B jedzie krócej o $\\Delta t$, więc jego czas ruchu wynosi $(t - \\Delta t)$.",
+        "**a)** $s_A(t) = \\frac{1}{2}a_A t^2$ oraz $s_B(t) = \\frac{1}{2}a_B(t - \\Delta t)^2$ dla $t > \\Delta t$.",
+        "**b)** Różnica położeń: $\\Delta s(t) = \\frac{1}{2}a_A t^2 - \\frac{1}{2}a_B(t - \\Delta t)^2$. Dla $a_A = a_B = a$: $\\Delta s(t) = a\\Delta t\\left(t - \\frac{\\Delta t}{2}\\right)$ (odległość rośnie liniowo z czasem).",
+        "**c)** Zrównując $a_A t_z^2 = a_B(t_z - \\Delta t)^2$ i biorąc pierwiastki dodatnie ($t_z > \\Delta t$): $\\sqrt{a_A}t_z = \\sqrt{a_B}(t_z - \\Delta t)$, skąd $t_z = \\frac{\\sqrt{a_B}}{\\sqrt{a_B} - \\sqrt{a_A}}\\Delta t$."
       ],
-      "answerMd": "$\\Delta s = 25\\text{ m}$",
-      "verificationPy": "g = 10; assert 0.5*g*3**2 - 0.5*g*2**2 == 25",
+      "answerMd": "**a)** $s_A(t) = \\frac{1}{2}a_A t^2,\\; s_B(t) = \\frac{1}{2}a_B(t - \\Delta t)^2$\n**b)** $\\Delta s(t) = \\frac{1}{2}a_A t^2 - \\frac{1}{2}a_B(t - \\Delta t)^2$; dla $a_A=a_B=a$: $a\\Delta t\\left(t - \\frac{\\Delta t}{2}\\right)$\n**c)** $t_z = \\frac{\\sqrt{a_B}}{\\sqrt{a_B} - \\sqrt{a_A}}\\Delta t$ (dla $a_B > a_A$)",
+      "sanityCheckMd": "Jednostki SI: stosunek $\\frac{\\sqrt{a_B}}{\\sqrt{a_B}-\\sqrt{a_A}}$ jest bezwymiarowy, więc $[t_z] = [\\Delta t] = \\text{s}$. Granica: dla $a_B \\to a_A^+$ mamy $t_z \\to \\infty$, a dla $a_B \\to \\infty$ mamy $t_z \\to \\Delta t$.",
+      "verificationPy": "aA, aB, dt, t, a = sp.symbols('aA aB dt t a', positive=True)\nsA = sp.Rational(1, 2)*aA*t**2\nsB = sp.Rational(1, 2)*aB*(t - dt)**2\nds_eq = sp.simplify((sA - sB).subs({aA: a, aB: a}))\nassert sp.simplify(ds_eq - a*dt*(t - dt/2)) == 0\ntz = sp.sqrt(aB)/(sp.sqrt(aB) - sp.sqrt(aA))*dt\nassert sp.simplify((sA - sB).subs(t, tz)) == 0",
       "strategyPrompt": {
         "options": [
-          "Policz osobno drogi $s_A(3)$ i $s_B(2)$ i odejmij",
-          "Użyć wzoru na prędkość średnią",
-          "Zastosować efekt Dopplera"
+          "Zapisać osobne czasy ruchu $t$ oraz $(t - \\Delta t)$ i przyrównać położenia",
+          "Zastąpić ruch jednostajnie przyspieszony prędkością średnią z początku",
+          "Odjąć $\\frac{1}{2}(a_B - a_A)(t - \\Delta t)^2$ ignorując przewagę startową"
         ],
         "correctIndex": 0,
-        "why": "Kulka B spada krócej o $\\Delta t = 1\\text{ s}$, więc ma $t_B = 2\\text{ s}$."
+        "why": "Wspólny czas zegara $t$ daje dwa przesunięte równania kwadratowe; pierwiastkowanie upraszcza wyznaczenie $t_z$."
       }
     }
   ]

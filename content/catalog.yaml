@@ -1,5 +1,5 @@
 version: 1
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 semesters:
   - slug: s1
     title: "Semestr 1"
@@ -37,33 +37,58 @@ semesters:
             flashcardsPath: "content/s1/fizyka/flashcards/kinematyka-dynamika.json"
             updatedAt: "2026-12-30"
           - slug: dynamika
-            title: "Dynamika i zasady zachowania"
+            title: "Dynamika, równia i tarcie"
             order: 2
             tier: "S"
-            estMinutes: 40
-            summary: "Zasady Newtona, równia pochyła, tarcie, praca, energia i pęd."
+            estMinutes: 35
+            summary: "Zasady Newtona, równia pochyła, tarcie, układy ciał połączonych i układy nieinercjalne."
             cheatSheet:
               coreFormulas:
-                - "$\\sum \\vec{F} = m\\vec{a}, \\quad T_k = \\mu N$"
-                - "$E_k = \\frac{1}{2}mv^2, \\quad E_p = mgh + \\frac{1}{2}kx^2$"
-                - "$\\vec{p} = m\\vec{v}, \\quad \\Delta \\vec{p} = \\vec{F}\\Delta t$"
+                - "$\\sum \\vec{F} = m\\vec{a}, \\quad T_k = \\mu N, \\quad T_s \\le \\mu_s N$"
+                - "$N = mg\\cos\\alpha, \\quad F_z = mg\\sin\\alpha$"
+                - "$\\vec{F}_b = -m\\vec{a}_u, \\quad a_n = \\frac{v^2}{R}$"
               algorithmSteps:
-                - "Narysuj wszystkie siły działające na każde ciało osobno (ciężkość, reakcja, tarcie, naciąg)."
+                - "Narysuj schemat sił dla każdego ciała osobno (ciężkość, reakcja normalna, tarcie, naciąg)."
                 - "Wybierz oś $x$ wzdłuż przewidywanego ruchu i zapisz $\\sum F_x = ma$, $\\sum F_y = 0$."
-                - "Gdy pojawiają się wysokości, sprężyny lub prędkości przed/po - najpierw sprawdź zasadę zachowania energii."
-                - "W zderzeniach zawsze zacznij od zasady zachowania pędu; energię kinetyczną zachowują tylko zderzenia sprężyste."
+                - "Wyznacz nacisk $N$ z równania na osi $y$, podstaw do $T_k = \\mu N$, a następnie wyznacz $a$ i naciąg $S$."
+                - "Podaj warunek fizyczny na zwrot przyspieszenia lub brak poślizgu i sprawdź jednostki SI wyniku."
               pitfalls:
                 - "Siły akcji i reakcji (III zasada Newtona) działają na dwa różne ciała i nigdy się nie znoszą."
-                - "Siła nacisku na równi pochyłej wynosi $N = mg\\cos\\alpha$, a nie $mg$."
+                - "Siła nacisku na równi pochyłej wynosi $N = mg\\cos\\alpha$, a przy sile pod kątem zmienia się o $\\mp F\\sin\\beta$."
                 - "Tarcie statyczne spełnia $T_s \\le \\mu_s N$ - równość zachodzi dopiero na granicy ruszenia."
             interactiveReportPath: "/reports/s1/fizyka/dynamika.html"
             problemSetPath: "content/s1/fizyka/problems/dynamika.json"
             quizPath: "content/s1/fizyka/quizzes/dynamika.json"
             flashcardsPath: "content/s1/fizyka/flashcards/kinematyka-dynamika.json"
-            updatedAt: "2026-12-30"
-          - slug: bryla-sztywna
-            title: "Bryła sztywna i ruch obrotowy"
+            updatedAt: "2027-01-02"
+          - slug: zasady-zachowania
+            title: "Praca, energia, pęd i zderzenia"
             order: 3
+            tier: "S"
+            estMinutes: 35
+            summary: "Praca, moc, energia mechaniczna, twierdzenie o pracy i energii, pęd i zderzenia 1D."
+            cheatSheet:
+              coreFormulas:
+                - "$W = \\int \\vec{F}\\cdot d\\vec{r}, \\quad P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v}$"
+                - "$E_k = \\frac{1}{2}mv^2, \\quad E_p = mgh + \\frac{1}{2}kx^2, \\quad \\Delta E_m = W_{\\text{niezach}}$"
+                - "$\\vec{p} = m\\vec{v}, \\quad \\sum \\vec{p}_{\\text{przed}} = \\sum \\vec{p}_{\\text{po}}$"
+              algorithmSteps:
+                - "Gdy w zadaniu występują wysokości, sprężyny i prędkości (bez pytania o czas), zapisz bilans energii z pracą tarcia $W_T = -T_k s$."
+                - "W zderzeniach rozdziel etapy: w chwili zderzenia zawsze stosuj zasadę zachowania pędu na wybranej osi."
+                - "Dla zderzeń niesprężystych energię kinetyczną porównuj dopiero po wyznaczeniu prędkości wspólnej $u$."
+                - "W zadaniach dwuetapowych (np. wahadło balistyczne) połącz ZZP dla zderzenia z ZZE dla ruchu po zderzeniu."
+              pitfalls:
+                - "W zderzeniu niesprężystym energia kinetyczna NIE jest zachowana (zamienia się w ciepło, odkształcenie i dźwięk)."
+                - "Nie stosuj zasady zachowania energii przez moment niesprężystego zderzenia."
+                - "Pęd jest wektorem - dla ciał jadących naprzeciw musisz uwzględnić przeciwne znaki prędkości."
+            interactiveReportPath: "/reports/s1/fizyka/dynamika.html"
+            problemSetPath: "content/s1/fizyka/problems/zasady-zachowania.json"
+            quizPath: "content/s1/fizyka/quizzes/zasady-zachowania.json"
+            flashcardsPath: "content/s1/fizyka/flashcards/kinematyka-dynamika.json"
+            updatedAt: "2027-01-02"
+          - slug: bryla-sztywna
+            title: "Bryła sztywna, toczenie i statyka"
+            order: 4
             tier: "S"
             estMinutes: 35
             summary: "Moment bezwładności, twierdzenie Steinera, toczenie bez poślizgu i moment pędu."
@@ -87,7 +112,7 @@ semesters:
             updatedAt: "2026-12-30"
           - slug: ruch-drgajacy
             title: "Ruch drgający i tłumienie"
-            order: 4
+            order: 5
             tier: "A"
             estMinutes: 25
             summary: "Ruch harmoniczny prosty, energia oscylatora, drgania tłumione i rezonans."
@@ -109,7 +134,7 @@ semesters:
             updatedAt: "2026-12-30"
           - slug: fale-mechaniczne
             title: "Fale mechaniczne i akustyka"
-            order: 5
+            order: 6
             tier: "A"
             estMinutes: 25
             summary: "Równanie fali harmonicznej, fale na strunie, fala stojąca i efekt Dopplera."

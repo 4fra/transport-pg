@@ -1,234 +1,278 @@
 {
   "schemaVersion": 1,
   "id": "fiz-bryla-sztywna",
-  "title": "Bryła sztywna, toczenie i statyka - zadania",
+  "title": "Bryła sztywna, toczenie i statyka - zadania symboliczne",
   "topic": "bryla-sztywna",
   "problems": [
     {
-      "id": "moment-steinera-pret",
+      "id": "steiner-pret",
       "difficulty": 1,
-      "statementMd": "Jednorodny pręt ($m = 3\\text{ kg}$, $L = 2\\text{ m}$) obraca się wokół osi prostopadłej przechodzącej przez jego koniec. Oblicz $I$.",
+      "statementMd": "Jednorodny cienki pręt o masie $m$ i długości $L$ ma moment bezwładności $I_0 = \\frac{1}{12}mL^2$ względem osi prostopadłej przechodzącej przez jego środek.\n**a)** Wyznacz moment bezwładności $I_d$ względem równoległej osi oddalonej od środka o odległość $d$.\n**b)** Wyznacz moment bezwładności $I_k$ względem osi przechodzącej przez koniec pręta ($d = L/2$).",
+      "givenSymbols": ["$m$", "$L$", "$d$"],
       "formulasMd": [
-        "$I = I_0 + md^2,\\; I_0 = \\frac{1}{12}mL^2$"
+        "$I = I_0 + md^2, \\quad I_0 = \\frac{1}{12}mL^2$"
       ],
       "hints": [
-        "Przesunięcie osi wynosi $d = L/2$."
+        "W podpunkcie b) podstaw odległość między środkiem a końcem pręta $d = L/2$."
       ],
       "solutionStepsMd": [
-        "$I = \\frac{1}{12}mL^2 + m\\frac{L^2}{4} = \\frac{1}{3}mL^2 = \\frac{1}{3}\\cdot 3 \\cdot 4 = 4\\text{ kg}\\cdot\\text{m}^2$."
+        "**a)** Z twierdzenia Steinera: $I_d = \\frac{1}{12}mL^2 + md^2$.",
+        "**b)** Dla $d = \\frac{L}{2}$: $I_k = \\frac{1}{12}mL^2 + m\\frac{L^2}{4} = \\frac{4}{12}mL^2 = \\frac{1}{3}mL^2$."
       ],
-      "answerMd": "$I = 4\\text{ kg}\\cdot\\text{m}^2$",
-      "verificationPy": "m, L = 3, 2; assert m*L**2/12 + m*(L/2)**2 == 4"
+      "answerMd": "**a)** $I_d = \\frac{1}{12}mL^2 + md^2$\n**b)** $I_k = \\frac{1}{3}mL^2$",
+      "sanityCheckMd": "Jednostki SI: $[I] = \\text{kg}\\cdot\\text{m}^2$. Granice: dla $d = 0$ odzyskujemy $I_0 = \\frac{1}{12}mL^2$; $I_k = 4I_0 > I_0$ (oddalenie masy zawsze zwiększa $I$).",
+      "verificationPy": "m, L, d = sp.symbols('m L d', positive=True)\nI0 = sp.Rational(1, 12)*m*L**2\nId = I0 + m*d**2\nIk = sp.simplify(Id.subs(d, L/2))\nassert sp.simplify(Ik - sp.Rational(1, 3)*m*L**2) == 0\nassert sp.simplify(Id.subs(d, 0) - I0) == 0"
     },
     {
       "id": "kolo-zamachowe-moment",
       "difficulty": 1,
-      "statementMd": "Koło zamachowe ($I = 5\\text{ kg}\\cdot\\text{m}^2$) rozpędza stały moment $M = 10\\text{ N}\\cdot\\text{m}$. Oblicz $\\varepsilon$ i $\\omega$ po $t = 4\\text{ s}$.",
+      "statementMd": "Koło zamachowe o momencie bezwładności $I$ rusza ze spoczynku pod działaniem stałego momentu siły $M$.\n**a)** Wyznacz przyspieszenie kątowe $\\varepsilon$ oraz prędkość kątową $\\omega(t)$.\n**b)** Wyznacz kąt obrotu $\\varphi(t)$ po czasie $t$.",
+      "givenSymbols": ["$I$", "$M$", "$t$"],
       "formulasMd": [
-        "$M = I\\varepsilon,\\; \\omega = \\varepsilon t$"
+        "$M = I\\varepsilon, \\quad \\omega = \\varepsilon t, \\quad \\varphi = \\frac{1}{2}\\varepsilon t^2$"
       ],
       "hints": [
-        "Wyznacz $\\varepsilon = M/I$ i pomnóż przez $t$."
+        "Wyznacz stałe $\\varepsilon = M/I$ i podstaw do kinematyki ruchu obrotowego."
       ],
       "solutionStepsMd": [
-        "$\\varepsilon = 2\\text{ rad/s}^2$, $\\omega = 8\\text{ rad/s}$."
+        "**a)** Z II zasady dynamiki dla obrotu: $\\varepsilon = \\frac{M}{I}$, więc $\\omega(t) = \\frac{M}{I}t$.",
+        "**b)** Kąt obrotu ze spoczynku: $\\varphi(t) = \\frac{1}{2}\\varepsilon t^2 = \\frac{Mt^2}{2I}$."
       ],
-      "answerMd": "$\\varepsilon = 2\\text{ rad/s}^2,\\; \\omega = 8\\text{ rad/s}$",
-      "verificationPy": "assert 10/5 == 2 and 2*4 == 8"
+      "answerMd": "**a)** $\\varepsilon = \\frac{M}{I},\\; \\omega(t) = \\frac{Mt}{I}$\n**b)** $\\varphi(t) = \\frac{Mt^2}{2I}$",
+      "sanityCheckMd": "Jednostki SI: $[\\varepsilon] = \\frac{\\text{N}\\cdot\\text{m}}{\\text{kg}\\cdot\\text{m}^2} = \\text{rad/s}^2$, $[\\omega] = \\text{rad/s}$, $[\\varphi] = \\text{rad}$. Granica: dla $M = 0$ mamy brak ruchu.",
+      "verificationPy": "I, M, t, eps = sp.symbols('I M t eps', positive=True)\ne_s = sp.solve(M - I*eps, eps)[0]\nw_s = e_s*t\nphi_s = sp.Rational(1, 2)*e_s*t**2\nassert sp.simplify(w_s - M*t/I) == 0\nassert sp.simplify(phi_s - M*t**2/(2*I)) == 0"
     },
     {
-      "id": "energia-toczenia-walca",
+      "id": "energia-toczenia-bryly",
       "difficulty": 1,
-      "statementMd": "Walec pełny ($m = 4\\text{ kg}$) toczy się bez poślizgu z prędkością $v = 3\\text{ m/s}$. Oblicz jego całkowitą energię kinetyczną.",
+      "statementMd": "Okrągła bryła o masie $m$, promieniu $R$ i momencie bezwładności $I_0 = \\kappa mR^2$ (gdzie $\\kappa > 0$ zależy od kształtu) toczy się bez poślizgu z prędkością środka masy $v$.\n**a)** Wyznacz całkowitą energię kinetyczną $E_k$.\n**b)** Wyznacz udział energii ruchu obrotowego w energii całkowitej: $\\frac{E_{\\text{obr}}}{E_k}$.",
+      "givenSymbols": ["$m$", "$v$", "$\\kappa$"],
       "formulasMd": [
-        "$E_k = \\frac{1}{2}mv^2 + \\frac{1}{2}I_0\\omega^2,\\; I_0 = \\frac{1}{2}mR^2$"
+        "$E_k = \\frac{1}{2}mv^2 + \\frac{1}{2}I_0\\omega^2, \\quad v = \\omega R$"
       ],
       "hints": [
-        "Dla walca pełnego $E_k = \\frac{3}{4}mv^2$."
+        "Wstaw $I_0 = \\kappa mR^2$ i $\\omega = v/R$, dzięki czemu $R$ się uprości."
       ],
       "solutionStepsMd": [
-        "$E_k = \\frac{3}{4} \\cdot 4 \\cdot 9 = 27\\text{ J}$."
+        "**a)** Energia obrotowa: $E_{\\text{obr}} = \\frac{1}{2}(\\kappa mR^2)\\frac{v^2}{R^2} = \\frac{1}{2}\\kappa mv^2$. Całkowita energia: $E_k = \\frac{1}{2}(1 + \\kappa)mv^2$.",
+        "**b)** Udział obrotu: $\\frac{E_{\\text{obr}}}{E_k} = \\frac{\\kappa}{1 + \\kappa}$."
       ],
-      "answerMd": "$E_k = 27\\text{ J}$",
-      "verificationPy": "assert 0.75*4*9 == 27"
+      "answerMd": "**a)** $E_k = \\frac{1}{2}(1 + \\kappa)mv^2$\n**b)** $\\frac{E_{\\text{obr}}}{E_k} = \\frac{\\kappa}{1 + \\kappa}$",
+      "sanityCheckMd": "Jednostki SI: $[E_k] = \\text{J}$, ułamek jest bezwymiarowy. Dla walca pełnego ($\\kappa = 1/2$): $E_k = \\frac{3}{4}mv^2$ i udział obrotu $\\frac{1}{3}$; dla obręczy ($\\kappa = 1$): $E_k = mv^2$ i udział $\\frac{1}{2}$.",
+      "verificationPy": "m, R, v, kap = sp.symbols('m R v kappa', positive=True)\nI0 = kap*m*R**2\nEobr = sp.Rational(1, 2)*I0*(v/R)**2\nEk = sp.simplify(sp.Rational(1, 2)*m*v**2 + Eobr)\nassert sp.simplify(Ek - sp.Rational(1, 2)*(1 + kap)*m*v**2) == 0\nassert sp.simplify(Eobr/Ek - kap/(1 + kap)) == 0\nassert sp.simplify(Ek.subs(kap, sp.Rational(1, 2)) - sp.Rational(3, 4)*m*v**2) == 0"
     },
     {
       "id": "ciezarek-na-walcu",
       "difficulty": 2,
-      "statementMd": "Ciężarek $m = 2\\text{ kg}$ opada na nici nawiniętej na walec ($M = 4\\text{ kg}$, $R = 0{,}2\\text{ m}$, $I = \\frac{1}{2}MR^2$, $g = 10\\text{ m/s}^2$). Oblicz przyspieszenie $a$.",
+      "statementMd": "Ciężarek o masie $m$ opada na nieważkiej nici nawiniętej na jednorodny pełny walec o masie $M$ i promieniu $R$ ($I = \\frac{1}{2}MR^2$) mogący obracać się bez tarcia wokół stałej osi.\n**a)** Wyznacz przyspieszenie liniowe $a$ opadającego ciężarka.\n**b)** Wyznacz siłę naciągu nici $S$.",
+      "givenSymbols": ["$m$", "$M$", "$g$"],
+      "diagramId": "falling-mass-cylinder",
       "formulasMd": [
-        "$mg - N = ma,\\; NR = I\\varepsilon,\\; a = \\varepsilon R$"
+        "$mg - S = ma, \\quad SR = I\\varepsilon, \\quad a = \\varepsilon R$"
       ],
       "hints": [
-        "Wstaw $N = \\frac{I}{R^2}a = \\frac{1}{2}Ma$ do pierwszego równania."
+        "Z równania obrotowego wyznacz $S = \\frac{I}{R^2}a = \\frac{1}{2}Ma$ i podstaw do równania ciężarka."
       ],
       "solutionStepsMd": [
-        "$a = \\frac{mg}{m + M/2} = \\frac{20}{2 + 2} = 5\\text{ m/s}^2$."
+        "Oś ruchu ciężarka pionowo w dół; więz kinematyczny braku poślizgu nici to $a = \\varepsilon R$.",
+        "**a)** $S = \\frac{I\\varepsilon}{R} = \\frac{1}{2}Ma$. Wstawiając do $mg - S = ma$: $a\\left(m + \\frac{M}{2}\\right) = mg \\implies a = \\frac{mg}{m + M/2} = \\frac{2m}{2m + M}g$.",
+        "**b)** Naciąg nici: $S = \\frac{1}{2}Ma = \\frac{mM}{2m + M}g$."
       ],
-      "answerMd": "$a = 5\\text{ m/s}^2$",
-      "verificationPy": "m, M, g = 2, 4, 10; assert m*g/(m + M/2) == 5",
+      "answerMd": "**a)** $a = \\frac{2m}{2m + M}g$\n**b)** $S = \\frac{mM}{2m + M}g$",
+      "sanityCheckMd": "Jednostki SI: $[a] = \\text{m/s}^2$, $[S] = \\text{N}$. Granice: dla $M \\to 0$ mamy $a \\to g$ i $S \\to 0$ (swobodny spadek); dla $M \\gg m$ mamy $a \\to 0$ i $S \\to mg$.",
+      "verificationPy": "m, M, R, g, a, S, eps = sp.symbols('m M R g a S eps', positive=True)\nI = sp.Rational(1, 2)*M*R**2\nsol = sp.solve([m*g - S - m*a, S*R - I*eps, a - eps*R], [a, S, eps])\nassert sp.simplify(sol[a] - 2*m*g/(2*m + M)) == 0\nassert sp.simplify(sol[S] - m*M*g/(2*m + M)) == 0\nassert sp.simplify(sol[a].subs(M, 0) - g) == 0",
       "strategyPrompt": {
         "options": [
-          "Układ równań ruchu postępowego dla $m$ i obrotowego dla walca",
-          "Wyłącznie zasada zachowania pędu",
-          "Prawo Hooke'a"
+          "Połączyć równanie ruchu postępowego $m$, obrotowego walca i więz $a = \\varepsilon R$",
+          "Przyjąć $S = mg$ i brak bezwładności walca",
+          "Zastosować zasadę zachowania pędu układu"
         ],
         "correctIndex": 0,
-        "why": "Masa walca działa jak dodatkowa bezwładność $\\frac{1}{2}M$!"
+        "why": "Rozpędzanie walca wymaga momentu siły $SR$, więc $S < mg$ i efektywna bezwładność rośnie o $M/2$."
       }
     },
     {
       "id": "moment-pedu-karuzela",
       "difficulty": 2,
-      "statementMd": "Układ ma $I_1 = 6\\text{ kg}\\cdot\\text{m}^2$ i $\\omega_1 = 2\\text{ rad/s}$. Po ściągnięciu ramion $I_2 = 2\\text{ kg}\\cdot\\text{m}^2$. Oblicz $\\omega_2$.",
+      "statementMd": "Obracająca się platforma z osobą ma początkowy moment bezwładności $I_1$ i prędkość kątową $\\omega_1$. Po przesunięciu mas bliżej osi moment bezwładności maleje do $I_2 < I_1$ (brak zewnętrznych momentów sił).\n**a)** Wyznacz nową prędkość kątową $\\omega_2$.\n**b)** Wyznacz stosunek końcowej energii obrotowej do początkowej $\\frac{E_{k2}}{E_{k1}}$ i wyjaśnij źródło zmiany.",
+      "givenSymbols": ["$I_1$", "$I_2$", "$\\omega_1$"],
       "formulasMd": [
-        "$I_1\\omega_1 = I_2\\omega_2$"
+        "$I_1\\omega_1 = I_2\\omega_2, \\quad E_k = \\frac{1}{2}I\\omega^2$"
       ],
       "hints": [
-        "Oblicz $\\omega_2 = \\frac{I_1 \\omega_1}{I_2}$."
+        "Wyznacz $\\omega_2 = \\frac{I_1}{I_2}\\omega_1$ i podstaw do ilorazu energii kinetycznych."
       ],
       "solutionStepsMd": [
-        "$\\omega_2 = \\frac{6 \\cdot 2}{2} = 6\\text{ rad/s}$."
+        "Brak zewnętrznego momentu sił oznacza zachowanie momentu pędu $L = I\\omega = \\text{const}$.",
+        "**a)** $\\omega_2 = \\frac{I_1}{I_2}\\omega_1$ (ponieważ $I_2 < I_1$, prędkość kątowa rośnie).",
+        "**b)** $\\frac{E_{k2}}{E_{k1}} = \\frac{I_2\\omega_2^2}{I_1\\omega_1^2} = \\frac{I_1}{I_2} > 1$. Wzrost energii kinetycznej pochodzi z pracy wykonanej przez siły wewnętrzne (np. mięśnie) przy przyciąganiu mas."
       ],
-      "answerMd": "$\\omega_2 = 6\\text{ rad/s}$",
-      "verificationPy": "assert (6*2)/2 == 6",
+      "answerMd": "**a)** $\\omega_2 = \\frac{I_1}{I_2}\\omega_1$\n**b)** $\\frac{E_{k2}}{E_{k1}} = \\frac{I_1}{I_2} > 1$ (źródło: praca sił wewnętrznych)",
+      "sanityCheckMd": "Jednostki SI: $[\\omega_2] = [\\omega_1] = \\text{rad/s}$, iloraz energii bezwymiarowy. Granica: dla $I_2 = I_1$ mamy $\\omega_2 = \\omega_1$ i $E_{k2}/E_{k1} = 1$.",
+      "verificationPy": "I1, I2, w1, w2 = sp.symbols('I1 I2 w1 w2', positive=True)\nw2_s = sp.solve(I1*w1 - I2*w2, w2)[0]\nratio = sp.simplify((sp.Rational(1, 2)*I2*w2_s**2)/(sp.Rational(1, 2)*I1*w1**2))\nassert sp.simplify(w2_s - I1*w1/I2) == 0\nassert sp.simplify(ratio - I1/I2) == 0\nassert ratio.subs(I2, I1) == 1",
       "strategyPrompt": {
         "options": [
-          "Zasada zachowania momentu pędu",
-          "II zasada dynamiki dla tarcia",
-          "Zasada zachowania energii"
+          "Zastosować zasadę zachowania momentu pędu $I_1\\omega_1 = I_2\\omega_2$",
+          "Zastosować zasadę zachowania energii kinetycznej obrotu",
+          "Użyć równania toczenia bez poślizgu"
         ],
         "correctIndex": 0,
-        "why": "Brak zewnętrznego momentu sił zachowuje $L = I\\omega$ (energia rośnie!)."
-      }
-    },
-    {
-      "id": "statyka-drabina",
-      "difficulty": 2,
-      "statementMd": "Jednorodna drabina ($m = 10\\text{ kg}$, $g = 10\\text{ m/s}^2$) stoi pod kątem $\\alpha = 45^\\circ$ przy gładkiej ścianie i szorstkiej podłodze. Oblicz minimalne $\\mu_s$, aby nie zsunęła się.",
-      "formulasMd": [
-        "$\\sum F_x = 0,\\; \\sum F_y = 0,\\; \\sum M = 0$"
-      ],
-      "hints": [
-        "Na podłodze $N = mg$, tarcie $T = R_s$. Moment względem stopy: $R_s L\\sin\\alpha = mg\\frac{L}{2}\\cos\\alpha$."
-      ],
-      "solutionStepsMd": [
-        "$R_s = \\frac{mg}{2\\operatorname{tg} 45^\\circ} = 50\\text{ N}$.",
-        "$\\mu_s = \\frac{R_s}{mg} = \\frac{50}{100} = 0{,}5$."
-      ],
-      "answerMd": "$\\mu_s = 0{,}5$",
-      "verificationPy": "import sympy as sp\nassert sp.Rational(1,2)/sp.tan(sp.pi/4) == sp.Rational(1,2)",
-      "strategyPrompt": {
-        "options": [
-          "Zapisać równowagę sił i momentów względem oparcia na podłodze",
-          "Zasada zachowania energii",
-          "Zasada zachowania pędu"
-        ],
-        "correctIndex": 0,
-        "why": "Dla kąta $\\alpha$ moment względem podłogi od razu daje $R_s = \\frac{mg}{2\\operatorname{tg}\\alpha}$."
+        "why": "Siły wewnętrzne nie zmieniają momentu pędu, ale wykonują pracę i zwiększają energię obrotową."
       }
     },
     {
       "id": "pocisk-w-tarczy",
       "difficulty": 2,
-      "statementMd": "Kulka $m = 0{,}5\\text{ kg}$ ($v = 10\\text{ m/s}$) trafia stycznie w brzeg nieruchomej tarczy ($M = 2\\text{ kg}$, $R = 0{,}5\\text{ m}$, $I_0 = \\frac{1}{2}MR^2$) i wbija się w nią. Oblicz $\\omega$.",
+      "statementMd": "Kulka o masie $m$ lecąca z prędkością $v$ trafia stycznie w brzeg nieruchomej jednorodnej tarczy o masie $M$ i promieniu $R$ ($I_0 = \\frac{1}{2}MR^2$), mogącej obracać się wokół stałej osi przechodzącej przez środek, i wbija się w nią.\n**a)** Wyznacz prędkość kątową $\\omega$ tarczy z kulką po zderzeniu.\n**b)** Wyznacz stosunek końcowej energii kinetycznej układu do początkowej energii kulki.",
+      "givenSymbols": ["$m$", "$M$", "$v$", "$R$"],
       "formulasMd": [
-        "$mvR = (I_0 + mR^2)\\omega$"
+        "$mvR = (I_0 + mR^2)\\omega, \\quad I_0 = \\frac{1}{2}MR^2$"
       ],
       "hints": [
-        "Policz $I_0 = 0{,}25$, $mR^2 = 0{,}125$, $L = mvR = 2{,}5$."
+        "Moment bezwładności układu po wbiciu to suma $I_0$ tarczy i $mR^2$ kulki na promieniu $R$."
       ],
       "solutionStepsMd": [
-        "$I_{\\text{całk}} = 0{,}375\\text{ kg}\\cdot\\text{m}^2$.",
-        "$\\omega = \\frac{2{,}5}{0{,}375} = \\frac{20}{3} \\approx 6{,}67\\text{ rad/s}$."
+        "Względem osi tarczy nie działa żaden moment sił zewnętrznych, więc moment pędu jest zachowany.",
+        "**a)** $mvR = \\left(\\frac{1}{2}MR^2 + mR^2\\right)\\omega \\implies \\omega = \\frac{2m}{M + 2m}\\cdot\\frac{v}{R}$.",
+        "**b)** $E_{k0} = \\frac{1}{2}mv^2$, $E_{k1} = \\frac{1}{2}\\left(\\frac{M}{2} + m\\right)R^2\\omega^2 = \\frac{m^2 v^2}{M + 2m}$, skąd $\\frac{E_{k1}}{E_{k0}} = \\frac{2m}{M + 2m} < 1$."
       ],
-      "answerMd": "$\\omega = \\frac{20}{3}\\text{ rad/s}$",
-      "verificationPy": "import sympy as sp\nm, v, M, R = sp.Rational(1,2), 10, 2, sp.Rational(1,2)\nassert (m*v*R)/(sp.Rational(1,2)*M*R**2 + m*R**2) == sp.Rational(20, 3)",
+      "answerMd": "**a)** $\\omega = \\frac{2mv}{(M + 2m)R}$\n**b)** $\\frac{E_{k1}}{E_{k0}} = \\frac{2m}{M + 2m}$",
+      "sanityCheckMd": "Jednostki SI: $[\\omega] = \\frac{\\text{m/s}}{\\text{m}} = \\text{rad/s}$, iloraz energii bezwymiarowy. Granica: dla $M \\to 0$ mamy $\\omega \\to v/R$ i brak straty energii.",
+      "verificationPy": "m, M, v, R, w = sp.symbols('m M v R w', positive=True)\nIc = sp.Rational(1, 2)*M*R**2 + m*R**2\nw_s = sp.solve(m*v*R - Ic*w, w)[0]\nEk0 = sp.Rational(1, 2)*m*v**2\nEk1 = sp.Rational(1, 2)*Ic*w_s**2\nassert sp.simplify(w_s - 2*m*v/((M + 2*m)*R)) == 0\nassert sp.simplify(Ek1/Ek0 - 2*m/(M + 2*m)) == 0\nassert sp.simplify((Ek1/Ek0).subs(M, 0) - 1) == 0",
       "strategyPrompt": {
         "options": [
-          "Zasada zachowania momentu pędu względem osi tarczy",
-          "Zasada zachowania energii",
-          "Statyka"
+          "Zasada zachowania momentu pędu względem osi obrotu tarczy",
+          "Zasada zachowania energii kinetycznej przez zderzenie",
+          "Zwykła zasada zachowania pędu liniowego"
         ],
         "correctIndex": 0,
-        "why": "Zderzenie niesprężyste: pęd kątowy jest zachowany!"
+        "why": "Reakcja na osi tarczy psuje zachowanie pędu liniowego, ale ma zerowe ramię i zachowuje moment pędu."
       }
     },
     {
-      "id": "walec-rownia",
-      "difficulty": 3,
-      "statementMd": "Jednorodny walec pełny stacza się bez poślizgu z równi o kącie $\\alpha = 30^\\circ$ ($g = 10\\text{ m/s}^2$). Oblicz przyspieszenie środka masy $a$.",
+      "id": "hamowanie-kola-klockiem",
+      "difficulty": 2,
+      "statementMd": "Koło o momencie bezwładności $I$ i promieniu $R$ obraca się początkowo z prędkością kątową $\\omega_0$. Do jego obwodu dociśnięto klocek hamulcowy stałą siłą nacisku $F$ (współczynnik tarcia kinetycznego $\\mu$).\n**a)** Wyznacz wartość opóźnienia kątowego $\\varepsilon$ i czas hamowania $t_h$ do zatrzymania.\n**b)** Wyznacz liczbę pełnych obrotów $N$ wykonanych przez koło do zatrzymania.",
+      "givenSymbols": ["$I$", "$R$", "$\\omega_0$", "$F$", "$\\mu$"],
       "formulasMd": [
-        "$a = \\frac{g\\sin\\alpha}{1 + I_0/(mR^2)}$"
+        "$M_{\\text{ham}} = T_k R = \\mu F R = I\\varepsilon$",
+        "$\\omega_0 = \\varepsilon t_h, \\quad \\varphi = \\frac{\\omega_0^2}{2\\varepsilon}, \\quad N = \\frac{\\varphi}{2\\pi}$"
       ],
       "hints": [
-        "Dla walca pełnego $I_0/(mR^2) = \\frac{1}{2}$."
+        "Wyznacz najpierw $\\varepsilon = \\frac{\\mu F R}{I}$, potem $t_h$ i kąt $\\varphi$, na końcu podziel przez $2\\pi$."
       ],
       "solutionStepsMd": [
-        "$a = \\frac{2}{3} \\cdot 10 \\cdot 0{,}5 = \\frac{10}{3} \\approx 3{,}33\\text{ m/s}^2$."
+        "Siła tarcia na obwodzie wynosi $T_k = \\mu F$, a jej moment hamujący $M_{\\text{ham}} = \\mu F R$.",
+        "**a)** Opóźnienie kątowe: $\\varepsilon = \\frac{\\mu F R}{I}$. Czas zatrzymania: $t_h = \\frac{\\omega_0}{\\varepsilon} = \\frac{I\\omega_0}{\\mu F R}$.",
+        "**b)** Kąt obrotu do zatrzymania: $\\varphi = \\frac{\\omega_0^2}{2\\varepsilon} = \\frac{I\\omega_0^2}{2\\mu F R}$, więc liczba obrotów $N = \\frac{\\varphi}{2\\pi} = \\frac{I\\omega_0^2}{4\\pi\\mu F R}$."
       ],
-      "answerMd": "$a = \\frac{10}{3}\\text{ m/s}^2$",
-      "verificationPy": "import sympy as sp\nassert sp.Rational(2,3)*10*sp.Rational(1,2) == sp.Rational(10,3)",
+      "answerMd": "**a)** $\\varepsilon = \\frac{\\mu F R}{I},\\; t_h = \\frac{I\\omega_0}{\\mu F R}$\n**b)** $N = \\frac{I\\omega_0^2}{4\\pi\\mu F R}$",
+      "sanityCheckMd": "Jednostki SI: $[t_h] = \\frac{(\\text{kg}\\cdot\\text{m}^2)(\\text{s}^{-1})}{\\text{N}\\cdot\\text{m}} = \\text{s}$, $[N] = \\frac{\\text{J}}{\\text{J}} = 1$. Granica: dla $\\mu \\to 0$ mamy $t_h \\to \\infty$ i $N \\to \\infty$.",
+      "verificationPy": "I, R, w0, F, mu, eps = sp.symbols('I R w0 F mu eps', positive=True)\ne_s = sp.solve(mu*F*R - I*eps, eps)[0]\nth = sp.simplify(w0/e_s)\nN_rot = sp.simplify(w0**2/(2*e_s)/(2*sp.pi))\nassert sp.simplify(th - I*w0/(mu*F*R)) == 0\nassert sp.simplify(N_rot - I*w0**2/(4*sp.pi*mu*F*R)) == 0\nassert sp.limit(th, mu, 0, '+') == sp.oo",
       "strategyPrompt": {
         "options": [
-          "Równania ruchu postępowego i obrotowego z więzem $a = \\varepsilon R$",
-          "Zastosować tylko $a = g\\sin\\alpha$",
-          "Zasada zachowania pędu"
+          "Wyznaczyć moment tarcia $\\mu F R$, potem $\\varepsilon$, $t_h$ i kąt $\\varphi = \\omega_0^2/(2\\varepsilon)$",
+          "Przyjąć, że tarcie hamuje bezpośrednio z opóźnieniem $a = \\mu g$",
+          "Zastosować zasadę zachowania momentu pędu mimo działania klocka"
         ],
         "correctIndex": 0,
-        "why": "Część energii idzie w obrót, więc $a = \\frac{2}{3}g\\sin\\alpha$."
+        "why": "Moment hamujący klocka jest zewnętrzny i stały, więc daje stałe opóźnienie kątowe $\\varepsilon$."
       }
     },
     {
-      "id": "wyscig-kula-walec",
+      "id": "toczenie-walca-rampa",
       "difficulty": 3,
-      "statementMd": "Kula pełna ($I_0 = \\frac{2}{5}mR^2$) i walec pełny ($I_0 = \\frac{1}{2}mR^2$) staczają się bez poślizgu z wysokości $h = 7\\text{ m}$ ($g = 10\\text{ m/s}^2$). Oblicz prędkość kuli na dole i porównaj z walcem.",
+      "statementMd": "Jednorodny pełny walec o masie $m$ i promieniu $R$ stacza się ze spoczynku bez poślizgu po rampie nachylonej pod kątem $\\alpha$ do poziomu. Moment bezwładności względem osi symetrii wynosi $I = \\frac{1}{2}mR^2$. Pomiń opór toczenia i powietrza.\n**a)** Zapisz równania dynamiki ruchu postępowego i obrotowego oraz warunek toczenia bez poślizgu.\n**b)** Wyznacz przyspieszenie środka masy $a$ i siłę tarcia statycznego $T_s$ (wartość, zwrot oraz minimalne $\\mu_s$).\n**c)** Wyznacz prędkość kątową $\\omega$ po przebyciu drogi $s$ wzdłuż rampy.",
+      "givenSymbols": ["$m$", "$R$", "$\\alpha$", "$s$", "$g$"],
+      "diagramId": "rolling-ramp",
       "formulasMd": [
-        "$mgh = \\frac{1}{2}mv^2\\left(1 + \\frac{I_0}{mR^2}\\right)$"
+        "$ma = mg\\sin\\alpha - T_s, \\quad I\\varepsilon = T_s R, \\quad a = \\varepsilon R$",
+        "$v^2 = 2as, \\quad v = \\omega R$"
       ],
       "hints": [
-        "Dla kuli $1 + \\frac{2}{5} = \\frac{7}{5}$; dla walca $\\frac{3}{2}$."
+        "Wyeliminuj $\\varepsilon$ i $T_s$ używając $T_s = \\frac{I}{R^2}a = \\frac{1}{2}ma$.",
+        "Aby nie było poślizgu, musi zachodzić $T_s \\le \\mu_s N = \\mu_s mg\\cos\\alpha$."
       ],
       "solutionStepsMd": [
-        "Kula: $v_k = \\sqrt{\\frac{10}{7}gh} = \\sqrt{100} = 10\\text{ m/s}$.",
-        "Walec: $v_w = \\sqrt{\\frac{4}{3}gh} \\approx 9{,}66\\text{ m/s} < v_k$."
+        "Oś $x$ kierujemy w dół rampy. Na walec działają: ciężar $mg$, reakcja normalna $N$ oraz tarcie statyczne $T_s$ skierowane w górę rampy (tworzy moment rozpędzający obrót).",
+        "**a)** Ruch postępowy: $ma = mg\\sin\\alpha - T_s$ (oraz $N = mg\\cos\\alpha$). Ruch obrotowy wokół osi symetrii: $I\\varepsilon = T_s R$, gdzie $I = \\frac{1}{2}mR^2$. Więz braku poślizgu: $a = \\varepsilon R$.",
+        "**b)** Z równań obrotowych $T_s = \\frac{1}{2}ma$. Podstawiając do równania postępowego: $\\frac{3}{2}ma = mg\\sin\\alpha \\implies a = \\frac{2}{3}g\\sin\\alpha$. Stąd $T_s = \\frac{1}{3}mg\\sin\\alpha$ (zwrot: **w górę rampy**). Warunek braku poślizgu $T_s \\le \\mu_s mg\\cos\\alpha$ daje $\\mu_s \\ge \\frac{1}{3}\\operatorname{tg}\\alpha$.",
+        "**c)** Po drodze $s$: $v = \\sqrt{2as} = \\sqrt{\\frac{4}{3}gs\\sin\\alpha}$, więc $\\omega = \\frac{v}{R} = \\frac{1}{R}\\sqrt{\\frac{4}{3}gs\\sin\\alpha}$."
       ],
-      "answerMd": "Kula $v_k = 10\\text{ m/s}$ (szybsza niż walec $\\approx 9{,}66\\text{ m/s}$)",
-      "verificationPy": "import math\nassert math.sqrt(10/7*10*7) == 10 and 10 > math.sqrt(4/3*10*7)",
+      "answerMd": "**a)** $ma = mg\\sin\\alpha - T_s,\\; \\frac{1}{2}mR^2\\varepsilon = T_s R,\\; a = \\varepsilon R$\n**b)** $a = \\frac{2}{3}g\\sin\\alpha,\\; T_s = \\frac{1}{3}mg\\sin\\alpha$ (zwrot w górę rampy; brak poślizgu dla $\\mu_s \\ge \\frac{1}{3}\\operatorname{tg}\\alpha$)\n**c)** $\\omega = \\frac{1}{R}\\sqrt{\\frac{4}{3}gs\\sin\\alpha}$",
+      "sanityCheckMd": "Jednostki SI: $[a] = \\text{m/s}^2$, $[T_s] = \\text{N}$, $[\\omega] = \\frac{1}{\\text{m}}\\cdot\\frac{\\text{m}}{\\text{s}} = \\text{rad/s}$. Granica: dla $\\alpha = 0$ mamy $a = 0, T_s = 0, \\omega = 0$; $a < g\\sin\\alpha$ bo część energii idzie w obrót.",
+      "verificationPy": "m, R, al, s, g, a, Ts, eps = sp.symbols('m R alpha s g a Ts eps', positive=True)\nI = sp.Rational(1, 2)*m*R**2\nsol = sp.solve([m*a - (m*g*sp.sin(al) - Ts), I*eps - Ts*R, a - eps*R], [a, Ts, eps])\nw_s = sp.simplify(sp.sqrt(2*sol[a]*s)/R)\nassert sp.simplify(sol[a] - sp.Rational(2, 3)*g*sp.sin(al)) == 0\nassert sp.simplify(sol[Ts] - sp.Rational(1, 3)*m*g*sp.sin(al)) == 0\nassert sp.simplify(w_s - sp.sqrt(sp.Rational(4, 3)*g*s*sp.sin(al))/R) == 0\nassert sp.simplify(sol[a].subs(al, 0)) == 0",
       "strategyPrompt": {
         "options": [
-          "Zasada zachowania energii z częścią obrotową",
-          "II zasada Newtona bez obrotu",
-          "Zasada pędu"
+          "Zapisać równania ruchu postępowego, obrotowego i więz $a = \\varepsilon R$",
+          "Przyjąć, że tarcie wynosi $T_s = \\mu_s mg\\cos\\alpha$ w każdym momencie toczenia",
+          "Pominąć moment bezwładności i zapisać $a = g\\sin\\alpha$"
         ],
         "correctIndex": 0,
-        "why": "Mniejszy współczynnik $\\frac{I_0}{mR^2}$ daje większą prędkość, więc kula wygrywa!"
+        "why": "Tarcie statyczne nie osiąga automatycznie wartości $\\mu_s N$ - wynika wprost z równań ruchu ($\\frac{1}{3}mg\\sin\\alpha$)."
       }
     },
     {
-      "id": "wozek-4-kola",
+      "id": "statyka-drabina",
       "difficulty": 3,
-      "statementMd": "Wózek o masie korpusu $M = 8\\text{ kg}$ na $4$ pełnych kołach (walce po $m = 1\\text{ kg}$) stacza się bez poślizgu z $h = 3{,}5\\text{ m}$ ($g = 10\\text{ m/s}^2$). Oblicz prędkość na dole.",
+      "statementMd": "Jednorodna drabina o masie $m$ i długości $L$ stoi oparta pod kątem $\\alpha$ do poziomu przy gładkiej pionowej ścianie i szorstkiej poziomej podłodze (współczynnik tarcia statycznego $\\mu_s$).\n**a)** Zapisz trzy równania równowagi statycznej (momenty policz względem punktu oparcia na podłodze).\n**b)** Wyznacz reakcję podłogi $N_1$, reakcję ściany $N_2$ oraz siłę tarcia statycznego $T_s$.\n**c)** Wyznacz minimalny współczynnik tarcia $\\mu_{s,\\min}$, aby drabina nie zsunęła się.",
+      "givenSymbols": ["$m$", "$L$", "$\\alpha$", "$g$"],
+      "diagramId": "ladder-wall",
       "formulasMd": [
-        "$(M + 4m)gh = \\frac{1}{2}(M + 4m)v^2 + 4 \\cdot \\frac{1}{2}\\left(\\frac{1}{2}mR^2\\right)\\frac{v^2}{R^2}$"
+        "$\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum M_O = 0$"
       ],
       "hints": [
-        "Zsumuj energię postępową masy $12\\text{ kg}$ i obrotową $4$ kół."
+        "W punkcie oparcia na podłodze zerują się ramiona sił $N_1$ i $T_s$, więc równanie momentów zawiera tylko $N_2$ i $mg$."
       ],
       "solutionStepsMd": [
-        "$(8 + 4) \\cdot 10 \\cdot 3{,}5 = 420\\text{ J}$.",
-        "$\\frac{1}{2}(8 + 4 + 2)v^2 = 7v^2 = 420 \\implies v^2 = 60 \\implies v = 2\\sqrt{15}\\text{ m/s}$."
+        "Na drabinę działają: ciężar $mg$ w środku ($L/2$), pozioma reakcja gładkiej ściany $N_2$ (brak tarcia o ścianę), pionowa reakcja podłogi $N_1$ i tarcie statyczne $T_s$ w stronę ściany.",
+        "**a)** $\\sum F_x = 0: N_2 - T_s = 0$; $\\sum F_y = 0: N_1 - mg = 0$; $\\sum M_O = 0: N_2 L\\sin\\alpha - mg\\frac{L}{2}\\cos\\alpha = 0$.",
+        "**b)** Z równań sił: $N_1 = mg$ oraz $T_s = N_2$. Z równania momentów (skraca się $L$): $N_2 = T_s = \\frac{mg}{2\\operatorname{tg}\\alpha} = \\frac{mg}{2}\\operatorname{ctg}\\alpha$.",
+        "**c)** Z warunku $T_s \\le \\mu_s N_1$: $\\frac{mg}{2\\operatorname{tg}\\alpha} \\le \\mu_s mg \\implies \\mu_{s,\\min} = \\frac{1}{2\\operatorname{tg}\\alpha} = \\frac{\\operatorname{ctg}\\alpha}{2}$."
       ],
-      "answerMd": "$v = 2\\sqrt{15}\\text{ m/s}$",
-      "verificationPy": "import sympy as sp\nE = (8 + 4)*10*sp.Rational(7,2); v = sp.sqrt(2*E/14)\nassert sp.simplify(v - 2*sp.sqrt(15)) == 0",
+      "answerMd": "**a)** $N_2 = T_s,\\; N_1 = mg,\\; N_2 L\\sin\\alpha = mg\\frac{L}{2}\\cos\\alpha$\n**b)** $N_1 = mg,\\; N_2 = T_s = \\frac{mg}{2\\operatorname{tg}\\alpha}$\n**c)** $\\mu_{s,\\min} = \\frac{1}{2\\operatorname{tg}\\alpha}$",
+      "sanityCheckMd": "Jednostki SI: $[N_1] = [N_2] = [T_s] = \\text{N}$, $\\mu_{s,\\min}$ jest bezwymiarowe. Granice: dla $\\alpha \\to 90^\\circ$ (pion) mamy $\\mu_{s,\\min} \\to 0$; dla małych kątów $\\alpha \\to 0$ wymagane tarcie rośnie do $\\infty$.",
+      "verificationPy": "m, L, al, g, N1, N2, Ts = sp.symbols('m L alpha g N1 N2 Ts', positive=True)\nsol = sp.solve([N2 - Ts, N1 - m*g, N2*L*sp.sin(al) - m*g*(L/2)*sp.cos(al)], [N1, N2, Ts])\nmu_min = sp.simplify(sol[Ts]/sol[N1])\nassert sp.simplify(sol[N1] - m*g) == 0\nassert sp.simplify(sol[N2] - m*g/(2*sp.tan(al))) == 0\nassert sp.simplify(mu_min - 1/(2*sp.tan(al))) == 0",
       "strategyPrompt": {
         "options": [
-          "Zasada zachowania energii (postępowa wszystkiego + obrotowa 4 kół)",
-          "Traktować koła jak ślizgające się",
-          "Zasada zachowania pędu"
+          "Policzyć momenty sił względem oparcia na podłodze, aby wyeliminować $N_1$ i $T_s$",
+          "Zastosować zasadę zachowania energii",
+          "Przyjąć $N_1 = 0$ na gładkiej podłodze"
         ],
         "correctIndex": 0,
-        "why": "Masa efektywna to $M + 4m + 2m = 14\\text{ kg}$!"
+        "why": "Dobór osi momentów w punkcie $O$ usuwa od razu dwie niewiadome ($N_1$ i $T_s$)."
+      }
+    },
+    {
+      "id": "wozek-kola-rampa",
+      "difficulty": 3,
+      "statementMd": "Wózek o masie korpusu $M$ osadzony na $n$ identycznych kołach w kształcie pełnych walców (każde o masie $m$ i promieniu $R$, $I_0 = \\frac{1}{2}mR^2$) stacza się ze spoczynku bez poślizgu z rampy o wysokości $h$ i kącie nachylenia $\\alpha$.\n**a)** Zapisz całkowitą energię kinetyczną wózka $E_k$ i wyznacz jego masę efektywną $M_{\\text{ef}}$.\n**b)** Wyznacz prędkość $v$ na dole rampy i porównaj ją z prędkością klocka ślizgającego się bez tarcia.\n**c)** Wyznacz przyspieszenie $a$ wózka wzdłuż rampy.",
+      "givenSymbols": ["$M$", "$m$", "$n$", "$h$", "$\\alpha$", "$g$"],
+      "diagramId": "rolling-ramp",
+      "formulasMd": [
+        "$E_k = \\frac{1}{2}(M + nm)v^2 + n\\cdot\\frac{1}{2}I_0\\omega^2, \\quad v = \\omega R$",
+        "$(M + nm)gh = E_k$"
+      ],
+      "hints": [
+        "Energia obrotowa jednego koła to $\\frac{1}{4}mv^2$, więc dla $n$ kół otrzymasz $\\frac{1}{4}nmv^2$."
+      ],
+      "solutionStepsMd": [
+        "Całkowita masa grawitacyjna wózka to $M_c = M + nm$; tarcie statyczne nie wykonuje pracy.",
+        "**a)** $E_k = \\frac{1}{2}(M + nm)v^2 + n\\cdot\\frac{1}{2}\\left(\\frac{1}{2}mR^2\\right)\\frac{v^2}{R^2} = \\frac{1}{2}\\left(M + \\frac{3}{2}nm\\right)v^2$. Masa efektywna: $M_{\\text{ef}} = M + \\frac{3}{2}nm$.",
+        "**b)** Z bilansu energii: $(M + nm)gh = \\frac{1}{2}M_{\\text{ef}}v^2 \\implies v = \\sqrt{\\frac{2(M + nm)}{M + \\frac{3}{2}nm}gh} < \\sqrt{2gh}$ (wolniejszy niż klocek, bo część energii idzie w obrót kół).",
+        "**c)** Różniczkując $v^2 = 2as$ przy $h = s\\sin\\alpha$: $a = \\frac{M + nm}{M + \\frac{3}{2}nm}g\\sin\\alpha$."
+      ],
+      "answerMd": "**a)** $E_k = \\frac{1}{2}\\left(M + \\frac{3}{2}nm\\right)v^2,\\; M_{\\text{ef}} = M + \\frac{3}{2}nm$\n**b)** $v = \\sqrt{\\frac{2(M + nm)}{M + \\frac{3}{2}nm}gh} < \\sqrt{2gh}$\n**c)** $a = \\frac{M + nm}{M + \\frac{3}{2}nm}g\\sin\\alpha$",
+      "sanityCheckMd": "Jednostki SI: $[M_{\\text{ef}}] = \\text{kg}$, $[v] = \\text{m/s}$, $[a] = \\text{m/s}^2$. Granice: dla $m = 0$ (nieważkie koła) wracamy do $v = \\sqrt{2gh}$ i $a = g\\sin\\alpha$; dla $M = 0$ (sam walec) dostajemy $a = \\frac{2}{3}g\\sin\\alpha$.",
+      "verificationPy": "M, m, n, R, h, al, g, v = sp.symbols('M m n R h alpha g v', positive=True)\nI0 = sp.Rational(1, 2)*m*R**2\nEk = sp.Rational(1, 2)*(M + n*m)*v**2 + n*sp.Rational(1, 2)*I0*(v/R)**2\nMef = sp.simplify(2*Ek/v**2)\nv_s = sp.solve((M + n*m)*g*h - Ek, v)[0]\na_s = sp.simplify((v_s**2/(2*h/sp.sin(al))))\nassert sp.simplify(Mef - (M + sp.Rational(3, 2)*n*m)) == 0\nassert sp.simplify(a_s - (M + n*m)*g*sp.sin(al)/(M + sp.Rational(3, 2)*n*m)) == 0\nassert sp.simplify(a_s.subs(M, 0) - sp.Rational(2, 3)*g*sp.sin(al)) == 0\nassert sp.simplify(a_s.subs(m, 0) - g*sp.sin(al)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Zsumować energię postępową $(M + nm)$ oraz energię obrotową $n$ kół",
+          "Policzyć energię wyłącznie dla masy korpusu $M$",
+          "Przyjąć, że koła mają energię równą $(M + nm)v^2/2$ bez członu obrotowego"
+        ],
+        "correctIndex": 0,
+        "why": "Każde z $n$ obracających się kół dokłada do bezwładności dodatkową połowę swojej masy ($\\frac{1}{2}m$)."
       }
     }
   ]

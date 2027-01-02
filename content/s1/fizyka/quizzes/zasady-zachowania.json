@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Praca, energia, pęd i zderzenia - quiz kontrolny",
+  "topic": "zasady-zachowania",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Ile wynosi praca wykonana przez stałą siłę skierowaną dokładnie prostopadle do wektora przemieszczenia ciała?",
+      "options": [
+        "Praca jest równa zero.",
+        "Praca jest maksymalna i dodatnia.",
+        "Praca jest równa iloczynowi siły i drogi.",
+        "Praca jest ujemna i równa sile tarcia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Iloczyn skalarny $W = \\vec{F} \\cdot \\vec{s} = Fs\\cos 90^\\circ = 0$, ponieważ siła prostopadła nie zmienia energii kinetycznej."
+    },
+    {
+      "id": "q2",
+      "prompt": "Która cecha jednoznacznie wyróżnia siłę zachowawczą (np. ciężkości lub sprężystości)?",
+      "options": [
+        "Jej praca na drodze zamkniętej jest równa zero.",
+        "Jej wartość rośnie wraz z prędkością ciała.",
+        "Zawsze działa przeciwnie do kierunku ruchu ciała.",
+        "Jej praca zależy od kształtu wybranego toru."
+      ],
+      "correctIndex": 0,
+      "explanation": "Praca siły zachowawczej zależy wyłącznie od położenia początkowego i końcowego, dlatego po pętli zamkniętej wynosi zero."
+    },
+    {
+      "id": "q3",
+      "prompt": "Co orzeka twierdzenie o pracy i energii kinetycznej dla dowolnego układu sił (w tym sił tarcia)?",
+      "options": [
+        "Zmiana energii kinetycznej równa się pracy siły wypadkowej.",
+        "Zmiana energii kinetycznej zawsze jest równa zero.",
+        "Energia kinetyczna rośnie tylko przy stałym pędzie.",
+        "Praca siły ciężkości musi być zawsze dodatnia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Równość $\\Delta E_k = W_{\\text{wyp}}$ obowiązuje zawsze, również wtedy, gdy na ciało działają siły niezachowawcze."
+    },
+    {
+      "id": "q4",
+      "prompt": "Jak zmienia się całkowita energia mechaniczna ciała zsuwającego się po szorstkiej równi pochyłej?",
+      "options": [
+        "Maleje o wartość bezwzględną pracy siły tarcia.",
+        "Rośnie proporcjonalnie do długości przebytej drogi.",
+        "Pozostaje ściśle stała niezależnie od tarcia.",
+        "Zależy wyłącznie od kąta nachylenia równi."
+      ],
+      "correctIndex": 0,
+      "explanation": "Siła tarcia wykonuje ujemną pracę $W_T = -T_k s$, więc $\\Delta E_m = W_T < 0$ i część energii mechanicznej zamienia się w ciepło."
+    },
+    {
+      "id": "q5",
+      "prompt": "Jak wyraża się moc chwilowa $P$ siły $\\vec{F}$ działającej na ciało poruszające się z prędkością chwilową $\\vec{v}$?",
+      "options": [
+        "Jako iloczyn skalarny $P = \\vec{F} \\cdot \\vec{v}$.",
+        "Jako iloczyn wektorowy $P = \\vec{F} \\times \\vec{v}$.",
+        "Jako iloraz wartości siły przez prędkość $P = F/v$.",
+        "Jako iloczyn siły przez kwadrat prędkości $P = Fv^2$."
+      ],
+      "correctIndex": 0,
+      "explanation": "Moc chwilowa to pochodna pracy po czasie: $P = dW/dt = (\\vec{F}\\cdot d\\vec{r})/dt = \\vec{F}\\cdot\\vec{v}$."
+    },
+    {
+      "id": "q6",
+      "prompt": "Czym jest popęd (impuls) stałej siły wypadkowej $\\vec{F}$ działającej w czasie $\\Delta t$?",
+      "options": [
+        "Iloczynem $\\vec{F}\\Delta t$, równym zmianie pędu ciała.",
+        "Iloczynem $\\vec{F}\\Delta t$, równym zmianie energii kinetycznej.",
+        "Ilorazem $\\vec{F}/\\Delta t$, równym prędkości początkowej.",
+        "Iloczynem masy i drogi przebytej przez ciało."
+      ],
+      "correctIndex": 0,
+      "explanation": "Z II zasady Newtona $\\vec{F} = d\\vec{p}/dt$ wynika wprost, że $\\Delta \\vec{p} = \\vec{F}\\Delta t$ dla stałej siły."
+    },
+    {
+      "id": "q7",
+      "prompt": "Kiedy całkowity wektor pędu układu dwóch ciał jest ściśle zachowany?",
+      "options": [
+        "Gdy wypadkowa sił zewnętrznych działających na układ wynosi zero.",
+        "Wyłącznie wtedy, gdy ciała zderzają się sprężyście.",
+        "Tylko wtedy, gdy oba ciała mają jednakowe masy.",
+        "Gdy temperatura układu nie zmienia się w czasie."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zasada zachowania pędu dotyczy układu izolowanego (lub osi, na której składowa siły zewnętrznej znika) niezależnie od rodzaju zderzenia."
+    },
+    {
+      "id": "q8",
+      "prompt": "Co zachodzi podczas zderzenia doskonale niesprężystego (np. sprzęgania dwóch wagonów)?",
+      "options": [
+        "Pęd układu jest zachowany, a energia kinetyczna maleje.",
+        "Energia kinetyczna jest zachowana, a pęd maleje.",
+        "Zarówno pęd, jak i energia kinetyczna są zachowane.",
+        "Pęd układu rośnie proporcjonalnie do straty ciepła."
+      ],
+      "correctIndex": 0,
+      "explanation": "W zderzeniu niesprężystym pęd zachowuje się zawsze, a część energii kinetycznej ulega przemianie w energię wewnętrzną, odkształcenia i dźwięk."
+    },
+    {
+      "id": "q9",
+      "prompt": "Co dzieje się w centralnym zderzeniu doskonale sprężystym dwóch kul o jednakowych masach, gdy druga kula spoczywa?",
+      "options": [
+        "Kula pierwsza zatrzymuje się, a druga przejmuje jej prędkość.",
+        "Obie kule łączą się i jadą razem z połową prędkości.",
+        "Kula pierwsza odbija się wstecz z podwójną prędkością.",
+        "Obie kule zatrzymują się całkowicie w miejscu zderzenia."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla $m_1 = m_2$ równania zachowania pędu i energii kinetycznej dają całkowitą wymianę prędkości: $u_1 = 0$, $u_2 = v_1$."
+    },
+    {
+      "id": "q10",
+      "prompt": "Dlaczego w zadaniu z wahadłem balistycznym nie wolno stosować zasady zachowania energii przez moment wbicia pocisku?",
+      "options": [
+        "Ponieważ wbicie jest zderzeniem niesprężystym z dużymi stratami energii.",
+        "Ponieważ grawitacja nie działa na pocisk wewnątrz klocka.",
+        "Ponieważ zasada zachowania pędu zakazuje używania energii.",
+        "Ponieważ prędkość klocka po wbiciu jest zawsze równa zero."
+      ],
+      "correctIndex": 0,
+      "explanation": "Podczas wbijania występują silne tarcia i odkształcenia plastyczne; energię stosujemy dopiero w drugim etapie wzniosu układu."
+    }
+  ]
+}

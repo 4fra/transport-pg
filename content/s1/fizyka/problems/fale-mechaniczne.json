@@ -1,230 +1,270 @@
 {
   "schemaVersion": 1,
   "id": "fiz-fale-mechaniczne",
-  "title": "Fale mechaniczne i akustyka - zadania",
+  "title": "Fale mechaniczne i akustyka - zadania symboliczne",
   "topic": "fale-mechaniczne",
   "problems": [
     {
-      "id": "predkosc-fazowa-fali",
+      "id": "parametry-fali-harmonicznej",
       "difficulty": 1,
-      "statementMd": "Równanie fali ma postać $y(x,t) = 0{,}05\\sin(20\\pi t - 4\\pi x)\\text{ m}$. Oblicz $f$, $\\lambda$ oraz prędkość fazową $v$.",
+      "statementMd": "Płaska fala harmoniczna biegnąca wzdłuż osi $+x$ ma postać $y(x, t) = A\\sin(\\omega t - kx)$, gdzie $A, \\omega, k > 0$.\n**a)** Wyznacz częstotliwość $f$, okres $T$, długość fali $\\lambda$ oraz prędkość fazową $v$.\n**b)** Wyznacz maksymalną prędkość poprzeczną cząstki ośrodka $v_{y,\\max}$ i porównaj z $v$.",
+      "givenSymbols": ["$A$", "$\\omega$", "$k$"],
       "formulasMd": [
-        "$\\omega = 2\\pi f,\\; k = \\frac{2\\pi}{\\lambda},\\; v = \\frac{\\omega}{k}$"
+        "$\\omega = 2\\pi f = \\frac{2\\pi}{T}, \\quad k = \\frac{2\\pi}{\\lambda}, \\quad v_y = \\frac{\\partial y}{\\partial t}$"
       ],
       "hints": [
-        "Odczytaj $\\omega = 20\\pi$ i $k = 4\\pi$."
+        "Prędkość fazowa fali to $\\omega/k$, a prędkość drgań cząstki to pochodna cząstkowa $\\partial y/\\partial t$."
       ],
       "solutionStepsMd": [
-        "$f = 10\\text{ Hz}$, $\\lambda = 0{,}5\\text{ m}$, $v = 5\\text{ m/s}$."
+        "**a)** $f = \\frac{\\omega}{2\\pi}$, $T = \\frac{2\\pi}{\\omega}$, $\\lambda = \\frac{2\\pi}{k}$ oraz $v = \\lambda f = \\frac{\\omega}{k}$.",
+        "**b)** $v_y(x,t) = A\\omega\\cos(\\omega t - kx)$, stąd $v_{y,\\max} = A\\omega$. Stosunek: $\\frac{v_{y,\\max}}{v} = Ak$ (niezależny od $\\omega$)."
       ],
-      "answerMd": "$f = 10\\text{ Hz},\\; \\lambda = 0{,}5\\text{ m},\\; v = 5\\text{ m/s}$",
-      "verificationPy": "assert 20/2 == 10 and 2/4 == 0.5 and 20/4 == 5"
+      "answerMd": "**a)** $f = \\frac{\\omega}{2\\pi},\\; T = \\frac{2\\pi}{\\omega},\\; \\lambda = \\frac{2\\pi}{k},\\; v = \\frac{\\omega}{k}$\n**b)** $v_{y,\\max} = A\\omega,\\; \\frac{v_{y,\\max}}{v} = Ak$",
+      "sanityCheckMd": "Jednostki SI: $[v] = \\frac{\\text{s}^{-1}}{\\text{m}^{-1}} = \\text{m/s}$, $[v_{y,\\max}] = \\text{m}\\cdot\\text{s}^{-1} = \\text{m/s}$, $[Ak] = \\text{m}\\cdot\\text{m}^{-1} = 1$.",
+      "verificationPy": "A, w, k, x, t = sp.symbols('A w k x t', positive=True)\nf = w/(2*sp.pi)\nlam = 2*sp.pi/k\nv = sp.simplify(lam*f)\nvymax = A*w\nassert sp.simplify(v - w/k) == 0\nassert sp.simplify(vymax/v - A*k) == 0"
     },
     {
-      "id": "wezly-fala-stojaca",
+      "id": "fala-stojaca-wezly",
       "difficulty": 1,
-      "statementMd": "W fali stojącej odległość między sąsiednimi węzłami wynosi $0{,}25\\text{ m}$. Oblicz długość fali $\\lambda$ i odległość węzła od sąsiedniej strzałki.",
+      "statementMd": "W ośrodku powstała fala stojąca utworzona z fal o długości $\\lambda$ i prędkości fazowej $v$.\n**a)** Wyznacz odległość między sąsiednimi węzłami $d_{ww}$ oraz między węzłem a sąsiednią strzałką $d_{ws}$.\n**b)** Wyznacz częstotliwość drgań $f$ tej fali.",
+      "givenSymbols": ["$\\lambda$", "$v$"],
       "formulasMd": [
-        "$d_{ww} = \\frac{\\lambda}{2},\\; d_{ws} = \\frac{\\lambda}{4}$"
+        "$v = \\lambda f, \\quad d_{ww} = \\frac{\\lambda}{2}$"
       ],
       "hints": [
-        "Między sąsiednimi węzłami mieści się pół długości fali."
+        "Strzałka leży dokładnie w połowie drogi między dwoma sąsiednimi węzłami."
       ],
       "solutionStepsMd": [
-        "$\\lambda = 2 \\cdot 0{,}25 = 0{,}5\\text{ m}$, $d_{ws} = 0{,}125\\text{ m}$."
+        "**a)** Odległość między sąsiednimi węzłami to $d_{ww} = \\frac{\\lambda}{2}$, a między węzłem i sąsiednią strzałką $d_{ws} = \\frac{d_{ww}}{2} = \\frac{\\lambda}{4}$.",
+        "**b)** Z podstawowej relacji falowej: $f = \\frac{v}{\\lambda}$."
       ],
-      "answerMd": "$\\lambda = 0{,}5\\text{ m},\\; d_{ws} = 0{,}125\\text{ m}$",
-      "verificationPy": "assert 2*0.25 == 0.5 and 0.5/4 == 0.125"
+      "answerMd": "**a)** $d_{ww} = \\frac{\\lambda}{2},\\; d_{ws} = \\frac{\\lambda}{4}$\n**b)** $f = \\frac{v}{\\lambda}$",
+      "sanityCheckMd": "Jednostki SI: $[d_{ww}] = [d_{ws}] = \\text{m}$, $[f] = \\frac{\\text{m/s}}{\\text{m}} = \\text{Hz}$.",
+      "verificationPy": "lam, v = sp.symbols('lambda v', positive=True)\ndww = lam/2\ndws = dww/2\nassert sp.simplify(dws - lam/4) == 0\nassert sp.simplify(v/lam - v/(2*dww)) == 0"
     },
     {
-      "id": "predkosc-dzwieku-dlugosc",
+      "id": "fala-w-precie",
       "difficulty": 1,
-      "statementMd": "Fala dźwiękowa ($v = 340\\text{ m/s}$) ma częstotliwość $f = 680\\text{ Hz}$. Oblicz jej długość $\\lambda$ i okres $T$.",
+      "statementMd": "W cienkim jednorodnym pręcie o długości $L$, gęstości $\\rho$ i module Younga $E$ rozchodzi się podłużna fala sprężysta o częstotliwości $f$.\n**a)** Wyznacz prędkość $v$ i długość fali $\\lambda$ w pręcie.\n**b)** Wyznacz czas $t$ potrzebny fali na przebycie całej długości pręta.",
+      "givenSymbols": ["$E$", "$\\rho$", "$f$", "$L$"],
       "formulasMd": [
-        "$v = \\lambda f,\\; T = \\frac{1}{f}$"
+        "$v = \\sqrt{\\frac{E}{\\rho}}, \\quad v = \\lambda f, \\quad t = \\frac{L}{v}$"
       ],
       "hints": [
-        "Podziel $v$ przez $f$."
+        "Wstaw prędkość podłużnej fali w pręcie $v = \\sqrt{E/\\rho}$ do wzorów na $\\lambda$ i $t$."
       ],
       "solutionStepsMd": [
-        "$\\lambda = 0{,}5\\text{ m}$, $T = \\frac{1}{680}\\text{ s}$."
+        "**a)** $v = \\sqrt{\\frac{E}{\\rho}}$, długość fali: $\\lambda = \\frac{v}{f} = \\frac{1}{f}\\sqrt{\\frac{E}{\\rho}}$.",
+        "**b)** Czas przebycia odcinka $L$: $t = \\frac{L}{v} = L\\sqrt{\\frac{\\rho}{E}}$."
       ],
-      "answerMd": "$\\lambda = 0{,}5\\text{ m},\\; T = \\frac{1}{680}\\text{ s}$",
-      "verificationPy": "assert 340/680 == 0.5"
+      "answerMd": "**a)** $v = \\sqrt{\\frac{E}{\\rho}},\\; \\lambda = \\frac{1}{f}\\sqrt{\\frac{E}{\\rho}}$\n**b)** $t = L\\sqrt{\\frac{\\rho}{E}}$",
+      "sanityCheckMd": "Jednostki SI: $[E/\\rho] = \\frac{\\text{N/m}^2}{\\text{kg/m}^3} = \\frac{\\text{m}^2}{\\text{s}^2}$, więc $[v] = \\text{m/s}$, $[\\lambda] = \\text{m}$, $[t] = \\text{s}$. Im sztywniejszy pręt (większe $E$), tym krótszy czas $t$.",
+      "verificationPy": "E, rho, f, L = sp.symbols('E rho f L', positive=True)\nv = sp.sqrt(E/rho)\nlam = sp.simplify(v/f)\nt = sp.simplify(L/v)\nassert sp.simplify(lam - sp.sqrt(E/rho)/f) == 0\nassert sp.simplify(t - L*sp.sqrt(rho/E)) == 0"
     },
     {
-      "id": "fala-stojaca-struna",
+      "id": "fala-na-strunie",
       "difficulty": 2,
-      "statementMd": "Struna ($L = 1\\text{ m}$, $\\mu = 0{,}01\\text{ kg/m}$) jest napięta siłą $F_n = 100\\text{ N}$. Oblicz $v$ oraz częstotliwość podstawową $f_1$ i drugą harmoniczną $f_2$.",
+      "statementMd": "Struna o długości $L$ i całkowitej masie $m$, utwierdzona na obu końcach, jest napięta siłą $F_n$.\n**a)** Wyznacz gęstość liniową $\\mu$ oraz prędkość fali poprzecznej $v$ na strunie.\n**b)** Wyznacz częstotliwość $f_n$ $n$-tej harmonicznej fali stojącej ($n = 1, 2, 3, \\dots$).",
+      "givenSymbols": ["$F_n$", "$m$", "$L$", "$n$"],
       "formulasMd": [
-        "$v = \\sqrt{\\frac{F_n}{\\mu}},\\; f_n = \\frac{nv}{2L}$"
+        "$\\mu = \\frac{m}{L}, \\quad v = \\sqrt{\\frac{F_n}{\\mu}}, \\quad L = n\\frac{\\lambda_n}{2}$"
       ],
       "hints": [
-        "$v = \\sqrt{100 / 0{,}01} = 100\\text{ m/s}$."
+        "Wstaw $v = \\sqrt{F_n L/m}$ do warunku harmonicznych $f_n = nv/(2L)$."
       ],
       "solutionStepsMd": [
-        "$f_1 = \\frac{100}{2} = 50\\text{ Hz}$, $f_2 = 100\\text{ Hz}$."
+        "**a)** Gęstość liniowa: $\\mu = \\frac{m}{L}$. Prędkość fali: $v = \\sqrt{\\frac{F_n}{\\mu}} = \\sqrt{\\frac{F_n L}{m}}$.",
+        "**b)** Na długości $L$ mieści się $n$ półfal ($\\lambda_n = \\frac{2L}{n}$), więc $f_n = \\frac{v}{\\lambda_n} = \\frac{n}{2L}\\sqrt{\\frac{F_n L}{m}} = \\frac{n}{2}\\sqrt{\\frac{F_n}{mL}}$."
       ],
-      "answerMd": "$v = 100\\text{ m/s},\\; f_1 = 50\\text{ Hz},\\; f_2 = 100\\text{ Hz}$",
-      "verificationPy": "import math\nv = math.sqrt(100/0.01); assert v == 100 and v/2 == 50 and v == 100",
+      "answerMd": "**a)** $\\mu = \\frac{m}{L},\\; v = \\sqrt{\\frac{F_n L}{m}}$\n**b)** $f_n = \\frac{n}{2}\\sqrt{\\frac{F_n}{mL}}$",
+      "sanityCheckMd": "Jednostki SI: $[F_n/(mL)] = \\frac{\\text{N}}{\\text{kg}\\cdot\\text{m}} = \\text{s}^{-2}$, więc $[f_n] = \\text{Hz}$. Zwiększenie naciągu $4\\times$ podwaja częstotliwość tonu.",
+      "verificationPy": "Fn, m, L, n = sp.symbols('Fn m L n', positive=True)\nmu = m/L\nv = sp.sqrt(Fn/mu)\nfn = sp.simplify(n*v/(2*L))\nassert sp.simplify(fn - (n/2)*sp.sqrt(Fn/(m*L))) == 0",
       "strategyPrompt": {
         "options": [
-          "Policzyć prędkość fali na strunie, potem harmoniczne $f_n$",
-          "Zastosować efekt Dopplera",
-          "Policzyć poziom dB"
+          "Policzyć $\\mu = m/L$, prędkość $v = \\sqrt{F_n/\\mu}$ i zastosować $L = n\\lambda_n/2$",
+          "Zastosować wzór na prędkość dźwięku w powietrzu",
+          "Użyć efektu Dopplera"
         ],
         "correctIndex": 0,
-        "why": "Napięcie i masa na metr decydują o prędkości fali na strunie."
-      }
-    },
-    {
-      "id": "efekt-dopplera-zblizanie",
-      "difficulty": 2,
-      "statementMd": "Pojazd jedzie z $v_Z = 34\\text{ m/s}$ w stronę nieruchomego obserwatora i trąbi ($f = 900\\text{ Hz}$, $v = 340\\text{ m/s}$). Oblicz słyszaną częstotliwość.",
-      "formulasMd": [
-        "$f' = f\\frac{v}{v - v_Z}$"
-      ],
-      "hints": [
-        "Wstaw $v - v_Z = 306\\text{ m/s}$."
-      ],
-      "solutionStepsMd": [
-        "$f' = 900 \\cdot \\frac{340}{306} = 1000\\text{ Hz}$."
-      ],
-      "answerMd": "$f' = 1000\\text{ Hz}$",
-      "verificationPy": "assert 900*340/(340 - 34) == 1000",
-      "strategyPrompt": {
-        "options": [
-          "Zbliżanie źródła daje minus w mianowniku (wyższe $f'$)",
-          "Plus w mianowniku",
-          "Zasada zachowania pędu"
-        ],
-        "correctIndex": 0,
-        "why": "Zawsze sprawdź sens: zbliżanie podnosi ton!"
-      }
-    },
-    {
-      "id": "efekt-dopplera-oddalanie",
-      "difficulty": 2,
-      "statementMd": "Ten sam pojazd ($f = 900\\text{ Hz}$, $v_Z = 20\\text{ m/s}$, $v = 340\\text{ m/s}$) oddala się od nieruchomego obserwatora. Oblicz słyszaną częstotliwość.",
-      "formulasMd": [
-        "$f' = f\\frac{v}{v + v_Z}$"
-      ],
-      "hints": [
-        "Wstaw $v + v_Z = 360\\text{ m/s}$."
-      ],
-      "solutionStepsMd": [
-        "$f' = 900 \\cdot \\frac{340}{360} = 850\\text{ Hz}$."
-      ],
-      "answerMd": "$f' = 850\\text{ Hz}$",
-      "verificationPy": "assert 900*340/(340 + 20) == 850",
-      "strategyPrompt": {
-        "options": [
-          "Oddalanie źródła daje plus w mianowniku (niższe $f'$)",
-          "Minus w mianowniku",
-          "Policzyć dekrement tłumienia"
-        ],
-        "correctIndex": 0,
-        "why": "Oddalanie rozciąga fale, więc ton spada!"
-      }
-    },
-    {
-      "id": "poziom-natezenia-dzwieku",
-      "difficulty": 2,
-      "statementMd": "Natężenie dźwięku wynosi $I = 10^{-5}\\text{ W/m}^2$ ($I_0 = 10^{-12}\\text{ W/m}^2$). Oblicz poziom natężenia $\\beta$ w dB.",
-      "formulasMd": [
-        "$\\beta = 10\\log_{10}\\frac{I}{I_0}$"
-      ],
-      "hints": [
-        "$I/I_0 = 10^7$."
-      ],
-      "solutionStepsMd": [
-        "$\\beta = 10 \\cdot 7 = 70\\text{ dB}$."
-      ],
-      "answerMd": "$\\beta = 70\\text{ dB}$",
-      "verificationPy": "import math\nassert round(10*math.log10(1e-5/1e-12), 6) == 70",
-      "strategyPrompt": {
-        "options": [
-          "Policzyć logarytm dziesiętny stosunku $I/I_0$ i pomnożyć przez $10$",
-          "Użyć logarytmu naturalnego",
-          "Pomnożyć $I \\cdot I_0$"
-        ],
-        "correctIndex": 0,
-        "why": "Każdy rząd wielkości to dokładnie $+10\\text{ dB}$!"
+        "why": "Dla struny zamocowanej na obu końcach zawsze na długości $L$ mieści się całkowita liczba półfal."
       }
     },
     {
       "id": "natezenie-od-odleglosci",
       "difficulty": 2,
-      "statementMd": "Źródło izotropowe emituje moc $P = 4\\pi \\cdot 10^{-3}\\text{ W}$. Oblicz natężenie dźwięku $I$ w odległości $r = 10\\text{ m}$.",
+      "statementMd": "Izotropowe punktowe źródło emituje falę akustyczną o stałej mocy $P$ bez tłumienia w ośrodku. Rozważ dwie odległości $r_2 > r_1 > 0$.\n**a)** Wyznacz natężenie dźwięku $I(r_1)$ oraz iloraz $\\frac{I(r_2)}{I(r_1)}$.\n**b)** Wyznacz spadek poziomu natężenia dźwięku $\\Delta\\beta = \\beta(r_1) - \\beta(r_2)$ w decybelach.",
+      "givenSymbols": ["$P$", "$r_1$", "$r_2$"],
       "formulasMd": [
-        "$I = \\frac{P}{4\\pi r^2}$"
+        "$I(r) = \\frac{P}{4\\pi r^2}, \\quad \\beta = 10\\log_{10}\\frac{I}{I_0}$"
       ],
       "hints": [
-        "Wstaw $4\\pi r^2 = 400\\pi$."
+        "W różnicy poziomów $\\beta(r_1) - \\beta(r_2)$ próg $I_0$ i moc $P$ skracają się w logarytmie ilorazu."
       ],
       "solutionStepsMd": [
-        "$I = \\frac{4\\pi \\cdot 10^{-3}}{400\\pi} = 10^{-5}\\text{ W/m}^2$."
+        "Moc rozkłada się równomiernie na powierzchnię sfery $4\\pi r^2$.",
+        "**a)** $I(r_1) = \\frac{P}{4\\pi r_1^2}$, iloraz: $\\frac{I(r_2)}{I(r_1)} = \\left(\\frac{r_1}{r_2}\\right)^2$.",
+        "**b)** $\\Delta\\beta = 10\\log_{10}\\frac{I(r_1)}{I(r_2)} = 10\\log_{10}\\left(\\frac{r_2}{r_1}\\right)^2 = 20\\log_{10}\\frac{r_2}{r_1}$ [dB]."
       ],
-      "answerMd": "$I = 10^{-5}\\text{ W/m}^2$",
-      "verificationPy": "import sympy as sp\nassert sp.simplify((4*sp.pi*sp.Rational(1,1000))/(4*sp.pi*100) - sp.Rational(1,100000)) == 0",
+      "answerMd": "**a)** $I(r_1) = \\frac{P}{4\\pi r_1^2},\\; \\frac{I(r_2)}{I(r_1)} = \\left(\\frac{r_1}{r_2}\\right)^2$\n**b)** $\\Delta\\beta = 20\\log_{10}\\frac{r_2}{r_1}$ [dB]",
+      "sanityCheckMd": "Jednostki SI: $[I] = \\text{W/m}^2$, $\\Delta\\beta$ w $\\text{dB}$. Granica: dla $r_2 = 2r_1$ mamy spadek $20\\log_{10} 2 \\approx 6\\text{ dB}$; dla $r_2 = r_1$ mamy $\\Delta\\beta = 0$.",
+      "verificationPy": "P, r1, r2 = sp.symbols('P r1 r2', positive=True)\nI1 = P/(4*sp.pi*r1**2)\nI2 = P/(4*sp.pi*r2**2)\ndb = sp.simplify(10*sp.log(I1/I2, 10) - 20*sp.log(r2/r1, 10))\nassert sp.simplify(I2/I1 - (r1/r2)**2) == 0\nassert db == 0",
       "strategyPrompt": {
         "options": [
-          "Podzielić moc przez pole sfery $4\\pi r^2$",
-          "Podzielić przez $r$",
-          "Użyć wzoru na falę stojącą"
+          "Użyć pola sfery $4\\pi r^2$ i własności logarytmu $\\log(x^2) = 2\\log x$",
+          "Przyjąć liniowy spadek natężenia $I \\propto 1/r$",
+          "Dodać $P$ bezpośrednio do decybeli"
         ],
         "correctIndex": 0,
-        "why": "Moc rozchodzi się na sferę, więc $I$ maleje z kwadratem odległości."
+        "why": "Spadek z kwadratem odległości oznacza czynnik $20$ (nie $10$) przed logarytmem ilorazu promieni."
       }
     },
     {
-      "id": "doppler-oba-ruchome",
-      "difficulty": 3,
-      "statementMd": "Pociąg ($f = 600\\text{ Hz}$, $v_Z = 40\\text{ m/s}$) jedzie w stronę samochodu jadącego naprzeciw z $v_O = 20\\text{ m/s}$ ($v = 340\\text{ m/s}$). Oblicz słyszaną częstotliwość.",
+      "id": "n-identycznych-zrodel",
+      "difficulty": 2,
+      "statementMd": "Pojedyncze urządzenie generuje w punkcie pomiarowym poziom natężenia dźwięku $\\beta_1$ (wyrażony w decybelach). Uruchamiamy jednocześnie $n$ identycznych, nieskorelowanych urządzeń w tej samej odległości.\n**a)** Wyznacz całkowite natężenie $I_n$ wyrażone przez natężenie pojedynczego źródła $I_1$.\n**b)** Wyznacz przyrost poziomu $\\Delta\\beta = \\beta_n - \\beta_1$ oraz nowy poziom $\\beta_n$.",
+      "givenSymbols": ["$\\beta_1$", "$n$"],
       "formulasMd": [
-        "$f' = f\\frac{v + v_O}{v - v_Z}$"
+        "$\\beta = 10\\log_{10}\\frac{I}{I_0}, \\quad I_n = n I_1$"
       ],
       "hints": [
-        "Wstaw $340 + 20 = 360$ oraz $340 - 40 = 300$."
+        "Sumujemy natężenia akustyczne $I$, a nigdy same decybele."
       ],
       "solutionStepsMd": [
-        "$f' = 600 \\cdot \\frac{360}{300} = 720\\text{ Hz}$."
+        "**a)** Dla źródeł nieskorelowanych sumują się natężenia: $I_n = n I_1$.",
+        "**b)** $\\Delta\\beta = 10\\log_{10}\\frac{n I_1}{I_1} = 10\\log_{10}(n)$ [dB], zatem $\\beta_n = \\beta_1 + 10\\log_{10}(n)$."
       ],
-      "answerMd": "$f' = 720\\text{ Hz}$",
-      "verificationPy": "assert 600*(340 + 20)/(340 - 40) == 720",
+      "answerMd": "**a)** $I_n = n I_1$ (gdzie $I_1 = I_0 \\cdot 10^{\\beta_1/10}$)\n**b)** $\\Delta\\beta = 10\\log_{10}(n),\\; \\beta_n = \\beta_1 + 10\\log_{10}(n)$ [dB]",
+      "sanityCheckMd": "Granice: dla $n = 1$ mamy $\\Delta\\beta = 0$; dla $n = 2$ przyrost $\\approx +3\\text{ dB}$; dla $n = 10$ przyrost dokładnie $+10\\text{ dB}$.",
+      "verificationPy": "b1, n, I1, I0 = sp.symbols('beta1 n I1 I0', positive=True)\nbn = 10*sp.log(n*I1/I0, 10)\nb1_expr = 10*sp.log(I1/I0, 10)\nassert sp.simplify(bn - b1_expr - 10*sp.log(n, 10)) == 0\nassert sp.simplify((10*sp.log(n, 10)).subs(n, 10) - 10) == 0",
       "strategyPrompt": {
         "options": [
-          "Oba ciała zbliżają się: góra $+v_O$, dół $-v_Z$",
-          "Oba znaki plus",
-          "Oba znaki minus"
+          "Dodać natężenia $I_n = n I_1$ i wyliczyć różnicę $\\Delta\\beta = 10\\log_{10}(n)$",
+          "Pomnożyć poziom w decybelach przez $n$",
+          "Dodać $20\\log_{10}(n)$"
         ],
         "correctIndex": 0,
-        "why": "Każde zbliżanie podnosi ton: większy licznik, mniejszy mianownik!"
+        "why": "Skala decybelowa jest logarytmiczna, więc mnożenie natężeń zamienia się w dodawanie $10\\log_{10}(n)$."
       }
     },
     {
-      "id": "poziom-db-10-zrodel",
-      "difficulty": 3,
-      "statementMd": "Jedna maszyna generuje poziom głośności $\\beta_1 = 60\\text{ dB}$. Ile wynosi poziom głośności $\\beta_{10}$ dla $10$ identycznych maszyn pracujących naraz?",
+      "id": "doppler-podstawowy",
+      "difficulty": 2,
+      "statementMd": "Źródło dźwięku o częstotliwości własnej $f_0$ porusza się ze stałą prędkością $v_Z < v$ względem nieruchomego obserwatora (prędkość dźwięku w ośrodku wynosi $v$).\n**a)** Wyznacz częstotliwości słyszane przy zbliżaniu $f_{\\text{zbl}}$ i oddalaniu $f_{\\text{odd}}$.\n**b)** Wyznacz skok (różnicę) częstotliwości $\\Delta f = f_{\\text{zbl}} - f_{\\text{odd}}$ podczas minięcia obserwatora.",
+      "givenSymbols": ["$f_0$", "$v$", "$v_Z$"],
       "formulasMd": [
-        "$\\Delta\\beta = 10\\log_{10}\\frac{I_2}{I_1}$"
+        "$f' = f_0\\frac{v}{v \\mp v_Z}$"
       ],
       "hints": [
-        "$I_{10} = 10 I_1$, więc $\\beta_{10} = \\beta_1 + 10\\log_{10}(10)$."
+        "Zbliżanie daje minus w mianowniku (wyższy ton), oddalanie daje plus (niższy ton). Sprowadź różnicę do wspólnego mianownika."
       ],
       "solutionStepsMd": [
-        "$\\beta_{10} = 60 + 10 = 70\\text{ dB}$."
+        "**a)** Przy zbliżaniu: $f_{\\text{zbl}} = f_0\\frac{v}{v - v_Z}$. Przy oddalaniu: $f_{\\text{odd}} = f_0\\frac{v}{v + v_Z}$.",
+        "**b)** Różnica: $\\Delta f = f_0 v\\left(\\frac{1}{v - v_Z} - \\frac{1}{v + v_Z}\\right) = f_0\\frac{2v v_Z}{v^2 - v_Z^2}$."
       ],
-      "answerMd": "$\\beta_{10} = 70\\text{ dB}$",
-      "verificationPy": "import math\nassert round(60 + 10*math.log10(10), 6) == 70",
+      "answerMd": "**a)** $f_{\\text{zbl}} = f_0\\frac{v}{v - v_Z},\\; f_{\\text{odd}} = f_0\\frac{v}{v + v_Z}$\n**b)** $\\Delta f = \\frac{2f_0 v v_Z}{v^2 - v_Z^2}$",
+      "sanityCheckMd": "Jednostki SI: $[\\Delta f] = [f_0]\\frac{\\text{m}^2/\\text{s}^2}{\\text{m}^2/\\text{s}^2} = \\text{Hz}$. Granice: dla $v_Z = 0$ mamy $\\Delta f = 0$; dla $v_Z \\ll v$ mamy $\\Delta f \\approx 2f_0\\frac{v_Z}{v}$.",
+      "verificationPy": "f0, v, vZ = sp.symbols('f0 v vZ', positive=True)\nfz = f0*v/(v - vZ)\nfo = f0*v/(v + vZ)\ndf = sp.simplify(fz - fo)\nassert sp.simplify(df - 2*f0*v*vZ/(v**2 - vZ**2)) == 0\nassert df.subs(vZ, 0) == 0",
       "strategyPrompt": {
         "options": [
-          "Dodać $10\\log_{10}(10) = 10\\text{ dB}$ do $\\beta_1$",
-          "Pomnożyć $60\\text{ dB}$ przez $10$",
-          "Dodać $3\\text{ dB}$"
+          "Zastosować $(v - v_Z)$ przy zbliżaniu oraz $(v + v_Z)$ przy oddalaniu i odjąć ułamki",
+          "Zamienić znaki w mianownikach (plus przy zbliżaniu)",
+          "Użyć wzoru dla ruchomego obserwatora $f_0(v \\pm v_Z)/v$"
         ],
         "correctIndex": 0,
-        "why": "Decybele są skalą logarytmiczną: $10\\times$ większe natężenie to $+10\\text{ dB}$, nie $600\\text{ dB}$!"
+        "why": "Dla ruchomego źródła prędkość $v_Z$ stoi w mianowniku, a zbliżanie musi podnosić częstotliwość."
+      }
+    },
+    {
+      "id": "doppler-pociag-predkosc",
+      "difficulty": 3,
+      "statementMd": "Pociąg jadący ze stałą prędkością $v_Z < v$ i emitujący ciągły sygnał o nieznanej częstotliwości $f_0$ mija nieruchomego obserwatora przy torze. Obserwator mierzy częstotliwość $f_1$ podczas zbliżania oraz $f_2 < f_1$ podczas oddalania. Prędkość dźwięku w powietrzu wynosi $v$.\n**a)** Zapisz wyrażenia na $f_1$ i $f_2$ poprzez $f_0, v, v_Z$.\n**b)** Wyznacz prędkość pociągu $v_Z$ wyłącznie przez $f_1, f_2, v$.\n**c)** Wyznacz rzeczywistą częstotliwość sygnału $f_0$ poprzez $f_1$ i $f_2$.",
+      "givenSymbols": ["$f_1$", "$f_2$", "$v$"],
+      "formulasMd": [
+        "$f_1 = f_0\\frac{v}{v - v_Z}, \\quad f_2 = f_0\\frac{v}{v + v_Z}$"
+      ],
+      "hints": [
+        "W podpunkcie b) podziel równania stronami, aby wyeliminować $f_0$.",
+        "W podpunkcie c) zauważ, że $\\frac{1}{f_1} + \\frac{1}{f_2}$ natychmiast eliminuje $v_Z$."
+      ],
+      "solutionStepsMd": [
+        "Mamy układ dwóch równań Dopplera z dwiema niewiadomymi $v_Z$ i $f_0$.",
+        "**a)** $f_1 = f_0\\frac{v}{v - v_Z}$ oraz $f_2 = f_0\\frac{v}{v + v_Z}$.",
+        "**b)** Dzieląc równania: $\\frac{f_1}{f_2} = \\frac{v + v_Z}{v - v_Z} \\implies f_1(v - v_Z) = f_2(v + v_Z) \\implies v_Z = v\\frac{f_1 - f_2}{f_1 + f_2}$.",
+        "**c)** Dodając odwrotności: $\\frac{1}{f_1} + \\frac{1}{f_2} = \\frac{v - v_Z + v + v_Z}{f_0 v} = \\frac{2}{f_0}$, stąd średnia harmoniczna $f_0 = \\frac{2f_1 f_2}{f_1 + f_2}$."
+      ],
+      "answerMd": "**a)** $f_1 = f_0\\frac{v}{v - v_Z},\\; f_2 = f_0\\frac{v}{v + v_Z}$\n**b)** $v_Z = v\\frac{f_1 - f_2}{f_1 + f_2}$\n**c)** $f_0 = \\frac{2f_1 f_2}{f_1 + f_2}$",
+      "sanityCheckMd": "Jednostki SI: $[v_Z] = [v] = \\text{m/s}$, $[f_0] = \\text{Hz}$. Granice: dla $f_1 = f_2$ mamy $v_Z = 0$ i $f_0 = f_1$; zauważ, że $f_0$ to średnia harmoniczna (nie arytmetyczna) $f_1$ i $f_2$.",
+      "verificationPy": "f0, f1, f2, v, vZ = sp.symbols('f0 f1 f2 v vZ', positive=True)\nsol = sp.solve([f1 - f0*v/(v - vZ), f2 - f0*v/(v + vZ)], [vZ, f0])\nassert sp.simplify(sol[vZ] - v*(f1 - f2)/(f1 + f2)) == 0\nassert sp.simplify(sol[f0] - 2*f1*f2/(f1 + f2)) == 0\nassert sp.simplify(sol[vZ].subs(f2, f1)) == 0\nassert sp.simplify(sol[f0].subs(f2, f1) - f1) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Podzielić równania na $f_1, f_2$ (dostając $v_Z$) i dodać odwrotności (dostając $f_0$)",
+          "Obliczyć średnią arytmetyczną $f_0 = (f_1 + f_2)/2$",
+          "Przyjąć $f_1 = f_0(v + v_Z)/v$"
+        ],
+        "correctIndex": 0,
+        "why": "Iloraz $f_1/f_2$ natychmiast eliminuje $f_0$, a $f_0$ okazuje się średnią harmoniczną, nie arytmetyczną."
+      }
+    },
+    {
+      "id": "doppler-echo-sciana",
+      "difficulty": 3,
+      "statementMd": "Pojazd porusza się z prędkością $v_Z < v$ prostopadle w stronę dużej nieruchomej ściany i wysyła ultradźwięki o częstotliwości $f_0$. Prędkość dźwięku w powietrzu wynosi $v$.\n**a)** Wyznacz częstotliwość $f_1$ fali padającej na ścianę.\n**b)** Traktując ścianę jak nieruchome źródło emitujące falę o częstotliwości $f_1$, wyznacz częstotliwość echa $f_2$ odbieranego przez pojazd.\n**c)** Wyznacz dokładną zmianę $\\Delta f = f_2 - f_0$ oraz jej przybliżenie liniowe dla $v_Z \\ll v$.",
+      "givenSymbols": ["$f_0$", "$v$", "$v_Z$"],
+      "formulasMd": [
+        "Etap 1 (pojazd = źródło): $f_1 = f_0\\frac{v}{v - v_Z}$",
+        "Etap 2 (pojazd = obserwator): $f_2 = f_1\\frac{v + v_Z}{v}$"
+      ],
+      "hints": [
+        "Efekt Dopplera zachodzi dwukrotnie: raz przy emisji przez ruchomy pojazd, drugi raz przy odbiorze echa przez ten sam pojazd."
+      ],
+      "solutionStepsMd": [
+        "Rozdzielamy zjawisko na odbiór na ścianie i odbiór fali odbitej przez jadący pojazd.",
+        "**a)** Ściana jest nieruchomym obserwatorem, źródło się zbliża: $f_1 = f_0\\frac{v}{v - v_Z}$.",
+        "**b)** Ściana emituje falę $f_1$, a pojazd jest obserwatorem zbliżającym się do niej: $f_2 = f_1\\frac{v + v_Z}{v} = f_0\\frac{v + v_Z}{v - v_Z}$.",
+        "**c)** Dokładna zmiana: $\\Delta f = f_2 - f_0 = f_0\\frac{2v_Z}{v - v_Z}$. Dla $v_Z \\ll v$ ($v - v_Z \\approx v$): $\\Delta f \\approx 2f_0\\frac{v_Z}{v}$ (podwójne przesunięcie Dopplera, baza radaru prędkości)."
+      ],
+      "answerMd": "**a)** $f_1 = f_0\\frac{v}{v - v_Z}$\n**b)** $f_2 = f_0\\frac{v + v_Z}{v - v_Z}$\n**c)** $\\Delta f = f_0\\frac{2v_Z}{v - v_Z}$, a dla $v_Z \\ll v$: $\\Delta f \\approx \\frac{2v_Z}{v}f_0$",
+      "sanityCheckMd": "Jednostki SI: $[f_1] = [f_2] = [\\Delta f] = \\text{Hz}$. Granica: dla $v_Z = 0$ mamy $f_2 = f_0$ i $\\Delta f = 0$; dla $v_Z \\ll v$ odzyskujemy liniowe przybliżenie radaru.",
+      "verificationPy": "f0, v, vZ = sp.symbols('f0 v vZ', positive=True)\nf1 = f0*v/(v - vZ)\nf2 = sp.simplify(f1*(v + vZ)/v)\ndf = sp.simplify(f2 - f0)\napprox_lin = sp.series(df, vZ, 0, 2).removeO()\nassert sp.simplify(f2 - f0*(v + vZ)/(v - vZ)) == 0\nassert sp.simplify(df - 2*f0*vZ/(v - vZ)) == 0\nassert sp.simplify(approx_lin - 2*f0*vZ/v) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Zastosować efekt Dopplera dwukrotnie (pojazd jako źródło, potem jako obserwator)",
+          "Użyć wzoru na pojedyncze zbliżanie $f_0 v/(v - v_Z)$",
+          "Przyjąć, że odbicie od ściany nie zmienia częstotliwości względem pojazdu"
+        ],
+        "correctIndex": 0,
+        "why": "Dwukrotne zbliżanie daje czynnik $(v + v_Z)/(v - v_Z)$ i podwójne przesunięcie dla małych $v_Z$."
+      }
+    },
+    {
+      "id": "struna-z-ciezarkiem",
+      "difficulty": 3,
+      "statementMd": "Pozioma struna o długości $L$ i gęstości liniowej $\\mu$ jest zamocowana na jednym końcu, a jej drugi koniec przechodzi przez idealny bloczek i jest obciążony wiszącym ciężarkiem o masie $M$.\n**a)** Wyznacz siłę naciągu $F_n$ oraz prędkość fali poprzecznej $v$ na strunie.\n**b)** Wyznacz częstotliwość $f_n$ $n$-tej harmonicznej drgań stojących.\n**c)** Masę ciężarka zwiększono do $\\kappa M$ ($\\kappa > 1$). Wyznacz iloraz nowych i starych częstotliwości $\\frac{f_1'}{f_1}$ oraz zmianę względną $\\frac{f_1' - f_1}{f_1}$.",
+      "givenSymbols": ["$L$", "$\\mu$", "$M$", "$n$", "$\\kappa$", "$g$"],
+      "formulasMd": [
+        "$F_n = Mg, \\quad v = \\sqrt{\\frac{F_n}{\\mu}}, \\quad f_n = \\frac{nv}{2L}$"
+      ],
+      "hints": [
+        "W stanie równowagi ciężarka naciąg nici wynosi $F_n = Mg$.",
+        "W podpunkcie c) wszystkie stałe ($L, \\mu, g, M$) skracają się w ilorazie."
+      ],
+      "solutionStepsMd": [
+        "Ciężarek spoczywa, więc siła naciągu w strunie wynosi $F_n = Mg$.",
+        "**a)** $F_n = Mg$ oraz $v = \\sqrt{\\frac{Mg}{\\mu}}$.",
+        "**b)** Częstotliwość $n$-tej harmonicznej: $f_n = \\frac{nv}{2L} = \\frac{n}{2L}\\sqrt{\\frac{Mg}{\\mu}}$.",
+        "**c)** Dla masy $\\kappa M$: $\\frac{f_1'}{f_1} = \\sqrt{\\frac{\\kappa M}{M}} = \\sqrt{\\kappa}$. Zmiana względna: $\\frac{f_1' - f_1}{f_1} = \\sqrt{\\kappa} - 1$."
+      ],
+      "answerMd": "**a)** $F_n = Mg,\\; v = \\sqrt{\\frac{Mg}{\\mu}}$\n**b)** $f_n = \\frac{n}{2L}\\sqrt{\\frac{Mg}{\\mu}}$\n**c)** $\\frac{f_1'}{f_1} = \\sqrt{\\kappa},\\; \\frac{f_1' - f_1}{f_1} = \\sqrt{\\kappa} - 1$",
+      "sanityCheckMd": "Jednostki SI: $[Mg/\\mu] = \\frac{\\text{N}}{\\text{kg/m}} = \\frac{\\text{m}^2}{\\text{s}^2}$, więc $[v] = \\text{m/s}$ i $[f_n] = \\text{Hz}$. Granica: dla $\\kappa = 1$ zmiana względna wynosi $0$; dla $\\kappa = 4$ ton rośnie o $100\\%$ (oktawa w górę).",
+      "verificationPy": "L, mu, M, n, kap, g = sp.symbols('L mu M n kappa g', positive=True)\nv = sp.sqrt(M*g/mu)\nfn = n*v/(2*L)\nf1 = fn.subs(n, 1)\nf1p = f1.subs(M, kap*M)\nassert sp.simplify(f1p/f1 - sp.sqrt(kap)) == 0\nassert sp.simplify((f1p - f1)/f1 - (sp.sqrt(kap) - 1)) == 0\nassert sp.simplify(((f1p - f1)/f1).subs(kap, 1)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Wyznaczyć naciąg $F_n = Mg$, potem prędkość $v$, harmoniczne $f_n$ i stosunek pierwiastków",
+          "Przyjąć liniową proporcjonalność $f_1' = \\kappa f_1$",
+          "Zastąpić gęstość liniową $\\mu$ masą wiszącego ciężarka $M$"
+        ],
+        "correctIndex": 0,
+        "why": "Częstotliwość zależy od pierwiastka z naciągu, dlatego $4$-krotny wzrost masy daje tylko $2$-krotny wzrost $f_1$."
       }
     }
   ]

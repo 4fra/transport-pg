@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "fiz-zasady-zachowania",
+  "title": "Praca, energia, pęd i zderzenia - zadania symboliczne",
+  "topic": "zasady-zachowania",
+  "problems": [
+    {
+      "id": "praca-i-moc-sily",
+      "difficulty": 1,
+      "statementMd": "Stała siła $F$ przyłożona pod kątem $\\alpha$ do poziomu przesuwa skrzynię na drodze $s$ w czasie $t$.\n**a)** Wyznacz pracę $W$ wykonaną przez siłę $F$.\n**b)** Wyznacz średnią moc $P_{\\text{śr}}$ rozwijaną przez tę siłę.",
+      "givenSymbols": ["$F$", "$s$", "$\\alpha$", "$t$"],
+      "formulasMd": [
+        "$W = \\vec{F}\\cdot\\vec{s}, \\quad P_{\\text{śr}} = \\frac{W}{t}$"
+      ],
+      "hints": [
+        "W pracy uczestniczy wyłącznie składowa siły równoległa do przemieszczenia."
+      ],
+      "solutionStepsMd": [
+        "**a)** Praca stałej siły: $W = Fs\\cos\\alpha$.",
+        "**b)** Średnia moc: $P_{\\text{śr}} = \\frac{W}{t} = \\frac{Fs\\cos\\alpha}{t}$."
+      ],
+      "answerMd": "**a)** $W = Fs\\cos\\alpha$\n**b)** $P_{\\text{śr}} = \\frac{Fs\\cos\\alpha}{t}$",
+      "sanityCheckMd": "Jednostki SI: $[W] = \\text{N}\\cdot\\text{m} = \\text{J}$, $[P_{\\text{śr}}] = \\text{J/s} = \\text{W}$. Granica: dla $\\alpha = 90^\\circ$ mamy $W = 0$ i $P_{\\text{śr}} = 0$.",
+      "verificationPy": "F, s, al, t = sp.symbols('F s alpha t', positive=True)\nW = F*s*sp.cos(al)\nP = W/t\nassert W.subs(al, sp.pi/2) == 0\nassert sp.simplify(P - F*s*sp.cos(al)/t) == 0"
+    },
+    {
+      "id": "zderzak-sprezynowy",
+      "difficulty": 1,
+      "statementMd": "Wózek o masie $m$ jedzie po gładkim poziomym torze z prędkością $v_0$ i uderza w idealny zderzak sprężynowy o stałej sprężystości $k$. Pomiń straty energii.\n**a)** Zapisz bilans energii w chwili maksymalnego ugięcia sprężyny.\n**b)** Wyznacz maksymalne ugięcie $x_{\\max}$.",
+      "givenSymbols": ["$m$", "$v_0$", "$k$"],
+      "formulasMd": [
+        "$E_k = \\frac{1}{2}mv^2, \\quad E_p = \\frac{1}{2}kx^2$"
+      ],
+      "hints": [
+        "W chwili maksymalnego ugięcia prędkość wózka wynosi chwilowo zero."
+      ],
+      "solutionStepsMd": [
+        "**a)** Cała energia kinetyczna zamienia się w energię potencjalną sprężystości: $\\frac{1}{2}mv_0^2 = \\frac{1}{2}kx_{\\max}^2$.",
+        "**b)** Wyznaczając $x_{\\max}$: $x_{\\max} = v_0\\sqrt{\\frac{m}{k}}$."
+      ],
+      "answerMd": "**a)** $\\frac{1}{2}mv_0^2 = \\frac{1}{2}kx_{\\max}^2$\n**b)** $x_{\\max} = v_0\\sqrt{\\frac{m}{k}}$",
+      "sanityCheckMd": "Jednostki SI: $\\left[\\sqrt{m/k}\\right] = \\sqrt{\\frac{\\text{kg}}{\\text{N/m}}} = \\text{s}$, więc $[x_{\\max}] = (\\text{m/s})\\text{s} = \\text{m}$. Granica: dla $k \\to \\infty$ mamy $x_{\\max} \\to 0$.",
+      "verificationPy": "m, v0, k, x = sp.symbols('m v0 k x', positive=True)\nsol = sp.solve(sp.Rational(1, 2)*m*v0**2 - sp.Rational(1, 2)*k*x**2, x)[0]\nassert sp.simplify(sol - v0*sp.sqrt(m/k)) == 0\nassert sp.limit(sol, k, sp.oo) == 0"
+    },
+    {
+      "id": "zderzenie-ze-spoczywajacym",
+      "difficulty": 1,
+      "statementMd": "Wagon o masie $m_1$ jedzie z prędkością $v_1$ i zderza się doskonale niesprężyście ze spoczywającym wagonem o masie $m_2$ na poziomym torze bez oporów.\n**a)** Wyznacz prędkość wspólną $u$ sprzęgniętych wagonów.\n**b)** Wyznacz stosunek energii kinetycznej po zderzeniu do początkowej.",
+      "givenSymbols": ["$m_1$", "$m_2$", "$v_1$"],
+      "diagramId": "collision-wagons",
+      "formulasMd": [
+        "$m_1 v_1 = (m_1 + m_2)u, \\quad E_k = \\frac{1}{2}mv^2$"
+      ],
+      "hints": [
+        "Wstaw wyznaczone $u$ do wyrażenia $E_{k,\\text{po}} = \\frac{1}{2}(m_1 + m_2)u^2$."
+      ],
+      "solutionStepsMd": [
+        "**a)** Z zasady zachowania pędu: $m_1 v_1 = (m_1 + m_2)u \\implies u = \\frac{m_1}{m_1 + m_2}v_1$.",
+        "**b)** $E_{k,\\text{przed}} = \\frac{1}{2}m_1 v_1^2$, $E_{k,\\text{po}} = \\frac{1}{2}(m_1+m_2)u^2 = \\frac{m_1^2 v_1^2}{2(m_1+m_2)}$, więc $\\frac{E_{k,\\text{po}}}{E_{k,\\text{przed}}} = \\frac{m_1}{m_1 + m_2} < 1$."
+      ],
+      "answerMd": "**a)** $u = \\frac{m_1}{m_1 + m_2}v_1$\n**b)** $\\frac{E_{k,\\text{po}}}{E_{k,\\text{przed}}} = \\frac{m_1}{m_1 + m_2}$",
+      "sanityCheckMd": "Jednostki SI: $[u] = [v_1] = \\text{m/s}$, stosunek energii bezwymiarowy. Granice: dla $m_2 = 0$ mamy $u = v_1$ i brak straty; dla $m_1 = m_2$ zostaje połowa energii.",
+      "verificationPy": "m1, m2, v1, u = sp.symbols('m1 m2 v1 u', positive=True)\nu_sol = sp.solve(m1*v1 - (m1 + m2)*u, u)[0]\nEk1 = sp.Rational(1, 2)*m1*v1**2\nEk2 = sp.Rational(1, 2)*(m1 + m2)*u_sol**2\nratio = sp.simplify(Ek2/Ek1)\nassert sp.simplify(u_sol - m1*v1/(m1 + m2)) == 0\nassert sp.simplify(ratio - m1/(m1 + m2)) == 0\nassert ratio.subs(m2, 0) == 1"
+    },
+    {
+      "id": "hamowanie-praca-tarcia",
+      "difficulty": 2,
+      "statementMd": "Klocek o masie $m$ rusza ze spoczynku z wysokości $h$ po równi nachylonej pod kątem $\\alpha$ do poziomu (współczynnik tarcia kinetycznego $\\mu$).\n**a)** Wyznacz pracę siły tarcia $W_T$ wzdłuż całej równi.\n**b)** Z twierdzenia o pracy i energii wyznacz szybkość $v$ klocka u podnóża równi (oraz warunek zsuwania).",
+      "givenSymbols": ["$m$", "$h$", "$\\alpha$", "$\\mu$", "$g$"],
+      "diagramId": "ramp-slide-down",
+      "formulasMd": [
+        "$\\Delta E_m = W_T = -T_k s, \\quad s = \\frac{h}{\\sin\\alpha}$"
+      ],
+      "hints": [
+        "Wyraź długość równi $s$ przez wysokość $h$ i kąt $\\alpha$, a następnie użyj $T_k = \\mu mg\\cos\\alpha$."
+      ],
+      "solutionStepsMd": [
+        "Długość równi wynosi $s = \\frac{h}{\\sin\\alpha}$, a nacisk $N = mg\\cos\\alpha$.",
+        "**a)** Praca tarcia: $W_T = -\\mu mg\\cos\\alpha\\cdot\\frac{h}{\\sin\\alpha} = -\\mu mgh\\operatorname{ctg}\\alpha$.",
+        "**b)** Z bilansu energii: $\\frac{1}{2}mv^2 = mgh + W_T = mgh(1 - \\mu\\operatorname{ctg}\\alpha) \\implies v = \\sqrt{2gh(1 - \\mu\\operatorname{ctg}\\alpha)}$, pod warunkiem $\\operatorname{tg}\\alpha > \\mu$."
+      ],
+      "answerMd": "**a)** $W_T = -\\mu mgh\\operatorname{ctg}\\alpha$ (gdzie $m$ to masa klocka)\n**b)** $v = \\sqrt{2gh(1 - \\mu\\operatorname{ctg}\\alpha)}$ (dla $\\operatorname{tg}\\alpha > \\mu$)",
+      "sanityCheckMd": "Jednostki SI: $[W_T] = \\text{J}$, $[v] = \\sqrt{(\\text{m/s}^2)\\text{m}} = \\text{m/s}$. Granica: dla $\\mu = 0$ odzyskujemy $v = \\sqrt{2gh}$ niezależne od kąta $\\alpha$.",
+      "verificationPy": "m, h, al, mu, g, v2 = sp.symbols('m h alpha mu g v2', positive=True)\ns = h/sp.sin(al)\nWT = -mu*m*g*sp.cos(al)*s\nv2_sol = sp.solve(sp.Rational(1, 2)*m*v2 - (m*g*h + WT), v2)[0]\nassert sp.trigsimp(v2_sol - 2*g*h*(1 - mu/sp.tan(al))) == 0\nassert sp.simplify(v2_sol.subs(mu, 0) - 2*g*h) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Zastosować bilans energii mechanicznej z ujemną pracą tarcia $W_T = -T_k s$",
+          "Zastosować zasadę zachowania energii bez tarcia",
+          "Zastosować zasadę zachowania pędu klocka"
+        ],
+        "correctIndex": 0,
+        "why": "Ubytkiem energii mechanicznej jest dokładnie praca tarcia wzdłuż drogi $s = h/\\sin\\alpha$."
+      }
+    },
+    {
+      "id": "petla-minimalna-wysokosc",
+      "difficulty": 2,
+      "statementMd": "Kulka zsuwa się bez tarcia ze spoczynku z wysokości $h$ i wjeżdża na pionową pętlę kołową o promieniu $R$.\n**a)** Wyznacz minimalną prędkość $v_{\\min}$ w najwyższym punkcie pętli, aby kulka nie oderwała się od toru.\n**b)** Wyznacz minimalną wysokość startową $h_{\\min}$.",
+      "givenSymbols": ["$R$", "$g$"],
+      "formulasMd": [
+        "Na szczycie pętli: $mg + N = \\frac{mv^2}{R}$",
+        "$mgh = mg(2R) + \\frac{1}{2}mv^2$"
+      ],
+      "hints": [
+        "Granica oderwania w najwyższym punkcie odpowiada zerowemu naciskowi $N = 0$."
+      ],
+      "solutionStepsMd": [
+        "Na szczycie pętli (wysokość $2R$) obie siły $mg$ i $N$ działają pionowo w dół.",
+        "**a)** Dla granicy oderwania $N = 0$: $mg = \\frac{mv_{\\min}^2}{R} \\implies v_{\\min} = \\sqrt{gR}$.",
+        "**b)** Z zasady zachowania energii: $mgh_{\\min} = 2mgR + \\frac{1}{2}m(gR) = \\frac{5}{2}mgR \\implies h_{\\min} = \\frac{5}{2}R$."
+      ],
+      "answerMd": "**a)** $v_{\\min} = \\sqrt{gR}$\n**b)** $h_{\\min} = \\frac{5}{2}R$",
+      "sanityCheckMd": "Jednostki SI: $[v_{\\min}] = \\text{m/s}$, $[h_{\\min}] = [R] = \\text{m}$. Wynik jest uniwersalny (nie zależy od masy kulki ani od $g$).",
+      "verificationPy": "m, R, g, v, h = sp.symbols('m R g v h', positive=True)\nvmin = sp.solve(m*g - m*v**2/R, v)[0]\nhmin = sp.solve(m*g*h - (2*m*g*R + sp.Rational(1, 2)*m*vmin**2), h)[0]\nassert sp.simplify(vmin - sp.sqrt(g*R)) == 0\nassert sp.simplify(hmin - sp.Rational(5, 2)*R) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Połączyć warunek nacisku $N = 0$ na szczycie z zasadą zachowania energii",
+          "Przyjąć $v = 0$ na szczycie pętli i dostać $h = 2R$",
+          "Użyć zasady zachowania pędu"
+        ],
+        "correctIndex": 0,
+        "why": "Dla $h = 2R$ kulka miałaby $v = 0$ i odpadłaby wcześniej; potrzeba dodatkowych $\\frac{1}{2}R$."
+      }
+    },
+    {
+      "id": "zderzenie-sprezyste-1d",
+      "difficulty": 2,
+      "statementMd": "Kulka o masie $m_1$ porusza się z prędkością $v_1$ i zderza centralnie, doskonale sprężyście ze spoczywającą kulką o masie $m_2$.\n**a)** Wyznacz prędkości $u_1$ i $u_2$ po zderzeniu.\n**b)** Przedyskutuj znak $u_1$ dla $m_1 > m_2$, $m_1 = m_2$ oraz $m_1 < m_2$.",
+      "givenSymbols": ["$m_1$", "$m_2$", "$v_1$"],
+      "diagramId": "collision-wagons",
+      "formulasMd": [
+        "$m_1 v_1 = m_1 u_1 + m_2 u_2$",
+        "$\\frac{1}{2}m_1 v_1^2 = \\frac{1}{2}m_1 u_1^2 + \\frac{1}{2}m_2 u_2^2$"
+      ],
+      "hints": [
+        "W zderzeniu sprężystym 1D różnica prędkości zmienia znak: $v_1 = u_2 - u_1$."
+      ],
+      "solutionStepsMd": [
+        "Z połączenia zasad zachowania pędu i energii wynika liniowy warunek $v_1 = u_2 - u_1$.",
+        "**a)** Rozwiązując układ z $m_1 v_1 = m_1 u_1 + m_2 u_2$: $u_1 = \\frac{m_1 - m_2}{m_1 + m_2}v_1$ oraz $u_2 = \\frac{2m_1}{m_1 + m_2}v_1$.",
+        "**b)** Dla $m_1 > m_2$: $u_1 > 0$ (jedzie dalej w przód). Dla $m_1 = m_2$: $u_1 = 0, u_2 = v_1$ (pełna wymiana prędkości). Dla $m_1 < m_2$: $u_1 < 0$ (odbicie wstecz)."
+      ],
+      "answerMd": "**a)** $u_1 = \\frac{m_1 - m_2}{m_1 + m_2}v_1,\\; u_2 = \\frac{2m_1}{m_1 + m_2}v_1$\n**b)** $m_1 > m_2 \\Rightarrow u_1 > 0$; $m_1 = m_2 \\Rightarrow u_1 = 0, u_2 = v_1$; $m_1 < m_2 \\Rightarrow u_1 < 0$",
+      "sanityCheckMd": "Jednostki SI: współczynniki masowe są bezwymiarowe, $[u_1] = [u_2] = [v_1]$. Granica: dla $m_2 \\to \\infty$ mamy $u_1 \\to -v_1$ i $u_2 \\to 0$ (odbicie od ściany).",
+      "verificationPy": "m1, m2, v1, u1, u2 = sp.symbols('m1 m2 v1 u1 u2', positive=True)\nsol = sp.solve([m1*v1 - m1*u1 - m2*u2, v1 - (u2 - u1)], [u1, u2])\nassert sp.simplify(sol[u1] - (m1 - m2)*v1/(m1 + m2)) == 0\nassert sp.simplify(sol[u2] - 2*m1*v1/(m1 + m2)) == 0\nassert sp.simplify(sol[u1].subs(m2, m1)) == 0\nassert sp.simplify(sol[u2].subs(m2, m1) - v1) == 0\nassert sp.limit(sol[u1], m2, sp.oo) == -v1",
+      "strategyPrompt": {
+        "options": [
+          "Użyć jednocześnie zasady zachowania pędu i energii kinetycznej (lub $v_1 = u_2 - u_1$)",
+          "Użyć wyłącznie zasady zachowania pędu jak przy sprzęgnięciu",
+          "Przyjąć $u_1 = u_2$ po zderzeniu"
+        ],
+        "correctIndex": 0,
+        "why": "W zderzeniu doskonale sprężystym obie zasady zachowania są spełnione jednocześnie."
+      }
+    },
+    {
+      "id": "odrzut-platformy",
+      "difficulty": 2,
+      "statementMd": "Na spoczywającej platformie o masie $M$ (poziomy tor bez tarcia) znajduje się ładunek o masie $m$. Ładunek zostaje pchnięty tak, że opuszcza platformę z prędkością $v_w$ względem platformy.\n**a)** Wyznacz prędkość odrzutu $V$ platformy względem toru.\n**b)** Wyznacz energię kinetyczną uzyskaną przez cały układ.",
+      "givenSymbols": ["$M$", "$m$", "$v_w$"],
+      "formulasMd": [
+        "$0 = MV + m v_{\\text{abs}}, \\quad v_{\\text{abs}} = v_w + V$"
+      ],
+      "hints": [
+        "Prędkość ładunku względem toru (zakładając zwrot $v_w$ w prawo) to $v_{\\text{abs}} = v_w + V$, przy czym $V$ wyjdzie ujemne."
+      ],
+      "solutionStepsMd": [
+        "Układ jest izolowany w poziomie, więc początkowy i końcowy pęd wynoszą zero.",
+        "**a)** $MV + m(v_w + V) = 0 \\implies V = -\\frac{m}{M + m}v_w$ (zwrot przeciwny do wyrzutu). Wartość bezwzględna: $|V| = \\frac{m}{M + m}v_w$.",
+        "**b)** Prędkość ładunku względem toru: $v_{\\text{abs}} = \\frac{M}{M + m}v_w$. Energia całkowita: $E_k = \\frac{1}{2}MV^2 + \\frac{1}{2}mv_{\\text{abs}}^2 = \\frac{mM}{2(M + m)}v_w^2$."
+      ],
+      "answerMd": "**a)** $V = -\\frac{m}{M + m}v_w$ (przeciwnie do $v_w$)\n**b)** $E_k = \\frac{mM}{2(M + m)}v_w^2$",
+      "sanityCheckMd": "Jednostki SI: $[V] = \\text{m/s}$, $[E_k] = \\text{kg}\\cdot\\text{m}^2/\\text{s}^2 = \\text{J}$. Granica: dla $M \\gg m$ mamy $V \\to 0$ i $E_k \\to \\frac{1}{2}mv_w^2$.",
+      "verificationPy": "M, m, vw = sp.symbols('M m vw', positive=True)\nV = sp.Symbol('V', real=True)\nV_sol = sp.solve(M*V + m*(vw + V), V)[0]\nvabs = sp.simplify(vw + V_sol)\nEk = sp.simplify(sp.Rational(1, 2)*M*V_sol**2 + sp.Rational(1, 2)*m*vabs**2)\nassert sp.simplify(V_sol + m*vw/(M + m)) == 0\nassert sp.simplify(Ek - m*M*vw**2/(2*(M + m))) == 0\nassert sp.simplify(sp.limit(Ek, M, sp.oo) - sp.Rational(1, 2)*m*vw**2) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Wyrazić prędkość ładunku względem toru ($v_w + V$) i zastosować ZZP",
+          "Podstawić wprost $v_w$ jako prędkość względem toru",
+          "Zastosować zasadę zachowania energii z zerową pracą mięśni"
+        ],
+        "correctIndex": 0,
+        "why": "Zasada zachowania pędu wymaga prędkości obu ciał w tym samym inercjalnym układzie toru."
+      }
+    },
+    {
+      "id": "sprzeganie-wagonow",
+      "difficulty": 3,
+      "statementMd": "Dwa wagony o masach $m_1$ i $m_2$ poruszają się po tym samym poziomym torze naprzeciw siebie z szybkościami odpowiednio $v_1$ i $v_2$. Po zderzeniu wagony łączą się.\n**a)** Wyznacz prędkość połączonych wagonów $u$ i podaj warunki określające jej zwrot.\n**b)** Wyznacz energię kinetyczną układu przed zderzeniem i po nim.\n**c)** Wyznacz ubytek energii kinetycznej $\\Delta E_k$ i wyjaśnij, na co została ona zamieniona.",
+      "givenSymbols": ["$m_1$", "$m_2$", "$v_1$", "$v_2$"],
+      "diagramId": "collision-wagons",
+      "formulasMd": [
+        "$p_{\\text{przed}} = m_1 v_1 - m_2 v_2, \\quad p_{\\text{po}} = (m_1 + m_2)u$"
+      ],
+      "hints": [
+        "Wybierz oś $x$ wzdłuż prędkości pierwszego wagonu ($+v_1$, $-v_2$).",
+        "Uprość różnicę $\\Delta E_k = E_{k,\\text{przed}} - E_{k,\\text{po}}$ do wspólnego mianownika $2(m_1 + m_2)$."
+      ],
+      "solutionStepsMd": [
+        "Wybieramy oś $x$ zgodnie ze zwrotem ruchu wagonu $m_1$. Wtedy $v_{1x} = +v_1$, $v_{2x} = -v_2$.",
+        "**a)** Z zasady zachowania pędu: $m_1 v_1 - m_2 v_2 = (m_1 + m_2)u \\implies u = \\frac{m_1 v_1 - m_2 v_2}{m_1 + m_2}$. Zwrot: w stronę ruchu $m_1$ dla $m_1 v_1 > m_2 v_2$; w stronę ruchu $m_2$ dla $m_1 v_1 < m_2 v_2$; zatrzymanie ($u = 0$) dla $m_1 v_1 = m_2 v_2$.",
+        "**b)** Przed zderzeniem: $E_{k,\\text{przed}} = \\frac{1}{2}m_1 v_1^2 + \\frac{1}{2}m_2 v_2^2$. Po zderzeniu: $E_{k,\\text{po}} = \\frac{1}{2}(m_1 + m_2)u^2 = \\frac{(m_1 v_1 - m_2 v_2)^2}{2(m_1 + m_2)}$.",
+        "**c)** Ubytek energii: $\\Delta E_k = E_{k,\\text{przed}} - E_{k,\\text{po}} = \\frac{m_1 m_2 (v_1 + v_2)^2}{2(m_1 + m_2)} > 0$. Utracona energia kinetyczna zamieniła się w energię wewnętrzną (ciepło), pracę odkształceń trwałych i dźwięk."
+      ],
+      "answerMd": "**a)** $u = \\frac{m_1 v_1 - m_2 v_2}{m_1 + m_2}$ (w stronę $m_1$ gdy $m_1 v_1 > m_2 v_2$, w stronę $m_2$ gdy $<$, zero gdy $=$)\n**b)** $E_{k,\\text{przed}} = \\frac{m_1 v_1^2 + m_2 v_2^2}{2},\\; E_{k,\\text{po}} = \\frac{(m_1 v_1 - m_2 v_2)^2}{2(m_1 + m_2)}$\n**c)** $\\Delta E_k = \\frac{m_1 m_2 (v_1 + v_2)^2}{2(m_1 + m_2)}$ (zamieniona w ciepło, odkształcenia i falę akustyczną)",
+      "sanityCheckMd": "Jednostki SI: $[\\Delta E_k] = \\frac{\\text{kg}^2}{\\text{kg}}\\cdot(\\text{m/s})^2 = \\text{J}$. Granica: dla $m_1 v_1 = m_2 v_2$ mamy $u = 0$, $E_{k,\\text{po}} = 0$ i $\\Delta E_k = E_{k,\\text{przed}}$ (cała energia rozproszona).",
+      "verificationPy": "m1, m2, v1, v2, u = sp.symbols('m1 m2 v1 v2 u', positive=True)\nu_sol = sp.solve(m1*v1 - m2*v2 - (m1 + m2)*u, u)[0]\nEk_pre = sp.Rational(1, 2)*m1*v1**2 + sp.Rational(1, 2)*m2*v2**2\nEk_post = sp.Rational(1, 2)*(m1 + m2)*u_sol**2\ndEk = sp.simplify(Ek_pre - Ek_post)\nassert sp.simplify(u_sol - (m1*v1 - m2*v2)/(m1 + m2)) == 0\nassert sp.simplify(dEk - m1*m2*(v1 + v2)**2/(2*(m1 + m2))) == 0\nassert sp.simplify(u_sol.subs({m2: m1, v2: v1})) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Przyjąć oś $x$ z przeciwnymi znakami $v_1$ i $-v_2$, wyznaczyć $u$ z ZZP, potem $\\Delta E_k$",
+          "Dodać pędy $m_1 v_1 + m_2 v_2$ mimo ruchu naprzeciw",
+          "Przyjąć $\\Delta E_k = 0$ jak dla zderzenia sprężystego"
+        ],
+        "correctIndex": 0,
+        "why": "Pęd jest wektorem - dla ciał jadących naprzeciw składowe prędkości mają przeciwne znaki."
+      }
+    },
+    {
+      "id": "wahadlo-balistyczne",
+      "difficulty": 3,
+      "statementMd": "Pocisk o masie $m$ lecący poziomo z prędkością $v$ wbija się niesprężyście w spoczywający, wiszący na nici o długości $l$ klocek o masie $M$.\n**a)** Wyznacz prędkość $u$ układu tuż po wbiciu pocisku.\n**b)** Wyznacz maksymalny wznios $h$ układu oraz $\\cos\\theta$ maksymalnego kąta wychylenia nici.\n**c)** Wyznacz ułamek początkowej energii kinetycznej utracony podczas wbicia: $\\frac{\\Delta E_k}{E_{k0}}$.",
+      "givenSymbols": ["$m$", "$M$", "$v$", "$l$", "$g$"],
+      "formulasMd": [
+        "Etap 1 (zderzenie): $mv = (m + M)u$",
+        "Etap 2 (wznios): $\\frac{1}{2}(m + M)u^2 = (m + M)gh$"
+      ],
+      "hints": [
+        "Rozdziel zadanie ściśle na 2 etapy: w pierwszym zachowany jest tylko pęd, w drugim tylko energia mechaniczna."
+      ],
+      "solutionStepsMd": [
+        "W czasie krótkiego wbicia nić pozostaje pionowa, więc pęd poziomy jest zachowany.",
+        "**a)** $mv = (m + M)u \\implies u = \\frac{m}{m + M}v$.",
+        "**b)** Po wbiciu (brak oporu powietrza) zachowana jest energia mechaniczna: $h = \\frac{u^2}{2g} = \\frac{m^2 v^2}{2g(m + M)^2}$. Z geometrii wahadła $h = l(1 - \\cos\\theta) \\implies \\cos\\theta = 1 - \\frac{m^2 v^2}{2gl(m + M)^2}$.",
+        "**c)** $E_{k0} = \\frac{1}{2}mv^2$, $E_{k1} = \\frac{m^2 v^2}{2(m + M)}$, więc $\\frac{\\Delta E_k}{E_{k0}} = 1 - \\frac{m}{m + M} = \\frac{M}{m + M}$."
+      ],
+      "answerMd": "**a)** $u = \\frac{m}{m + M}v$\n**b)** $h = \\frac{m^2 v^2}{2g(m + M)^2},\\; \\cos\\theta = 1 - \\frac{m^2 v^2}{2gl(m + M)^2}$\n**c)** $\\frac{\\Delta E_k}{E_{k0}} = \\frac{M}{m + M}$",
+      "sanityCheckMd": "Jednostki SI: $[h] = \\frac{(\\text{m/s})^2}{\\text{m/s}^2} = \\text{m}$, $\\cos\\theta$ i ułamek strat są bezwymiarowe. Granica: dla $M \\gg m$ prawie cała energia pocisku zamienia się w ciepło ($\\Delta E_k / E_{k0} \\to 1$).",
+      "verificationPy": "m, M, v, l, g, u, h = sp.symbols('m M v l g u h', positive=True)\nu_sol = sp.solve(m*v - (m + M)*u, u)[0]\nh_sol = sp.solve(sp.Rational(1, 2)*(m + M)*u_sol**2 - (m + M)*g*h, h)[0]\nEk0 = sp.Rational(1, 2)*m*v**2\nEk1 = sp.Rational(1, 2)*(m + M)*u_sol**2\nfrac = sp.simplify((Ek0 - Ek1)/Ek0)\nassert sp.simplify(u_sol - m*v/(m + M)) == 0\nassert sp.simplify(h_sol - m**2*v**2/(2*g*(m + M)**2)) == 0\nassert sp.simplify(frac - M/(m + M)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Rozdzielić na 2 etapy: ZZP dla zderzenia, potem ZZE dla wzniosu wahadła",
+          "Zastosować od razu $mgh = \\frac{1}{2}mv^2$",
+          "Przyjąć, że pęd jest zachowany aż do maksymalnego wychylenia"
+        ],
+        "correctIndex": 0,
+        "why": "W zderzeniu niesprężystym tracimy część energii, a podczas wzniosu ciężar i napięcie nici zmieniają pęd."
+      }
+    },
+    {
+      "id": "zjazd-rampa-tarcie-sprezyna",
+      "difficulty": 3,
+      "statementMd": "Ładunek o masie $m$ zsuwa się ze spoczynku z gładkiej rampy o wysokości $h$, następnie przebywa szorstki odcinek poziomy o długości $L$ i współczynniku tarcia kinetycznego $\\mu$, po czym uderza w idealną sprężynę o stałej $k$.\n**a)** Wyznacz szybkość ładunku $v_1$ na końcu gładkiej rampy.\n**b)** Podaj warunek dotarcia ładunku do sprężyny i szybkość $v_2$ tuż przed sprężyną.\n**c)** Wyznacz maksymalne ugięcie sprężyny $x_{\\max}$ (przy założeniu braku tarcia pod samą sprężyną).",
+      "givenSymbols": ["$m$", "$h$", "$L$", "$\\mu$", "$k$", "$g$"],
+      "diagramId": "ramp-slide-down",
+      "formulasMd": [
+        "$mgh + W_T = \\frac{1}{2}mv^2 + \\frac{1}{2}kx^2, \\quad W_T = -\\mu mgL$"
+      ],
+      "hints": [
+        "W punkcie b) sprawdź, kiedy energia potencjalna $mgh$ jest większa od wartości bezwzględnej pracy tarcia $\\mu mgL$."
+      ],
+      "solutionStepsMd": [
+        "Dzielimy trasę na gładką rampę, odcinek z tarciem ($W_T = -\\mu mgL$) oraz hamowanie sprężyną.",
+        "**a)** Na gładkiej rampie: $mgh = \\frac{1}{2}mv_1^2 \\implies v_1 = \\sqrt{2gh}$.",
+        "**b)** Po odcinku długości $L$: $\\frac{1}{2}mv_2^2 = mgh - \\mu mgL \\implies v_2 = \\sqrt{2g(h - \\mu L)}$. Warunek dotarcia do sprężyny: $h > \\mu L$.",
+        "**c)** Zamiana pozostałej energii na sprężystość: $\\frac{1}{2}kx_{\\max}^2 = mg(h - \\mu L) \\implies x_{\\max} = \\sqrt{\\frac{2mg(h - \\mu L)}{k}}$."
+      ],
+      "answerMd": "**a)** $v_1 = \\sqrt{2gh}$\n**b)** Warunek: $h > \\mu L$; $v_2 = \\sqrt{2g(h - \\mu L)}$\n**c)** $x_{\\max} = \\sqrt{\\frac{2mg(h - \\mu L)}{k}}$",
+      "sanityCheckMd": "Jednostki SI: $[\\mu L] = [h] = \\text{m}$, $\\left[\\sqrt{mgh/k}\\right] = \\sqrt{\\text{J}/(\\text{N/m})} = \\text{m}$. Granica: dla $h = \\mu L$ mamy $v_2 = 0$ i $x_{\\max} = 0$.",
+      "verificationPy": "m, h, L, mu, k, g, v1, v2, x = sp.symbols('m h L mu k g v1 v2 x', positive=True)\nv1_s = sp.solve(m*g*h - sp.Rational(1, 2)*m*v1**2, v1)[0]\nv2_s = sp.solve(sp.Rational(1, 2)*m*v1_s**2 - mu*m*g*L - sp.Rational(1, 2)*m*v2**2, v2)[0]\nx_s = sp.solve(sp.Rational(1, 2)*m*v2_s**2 - sp.Rational(1, 2)*k*x**2, x)[0]\nassert sp.simplify(v1_s - sp.sqrt(2*g*h)) == 0\nassert sp.simplify(v2_s - sp.sqrt(2*g*(h - mu*L))) == 0\nassert sp.simplify(x_s - sp.sqrt(2*m*g*(h - mu*L)/k)) == 0\nassert sp.simplify(x_s.subs(h, mu*L)) == 0",
+      "strategyPrompt": {
+        "options": [
+          "Zastosować twierdzenie o energii mechanicznej z pracą tarcia $W_T = -\\mu mgL$",
+          "Zastosować zasadę zachowania energii bez odejmowania pracy tarcia",
+          "Zastosować zasadę zachowania pędu na odcinku z tarciem"
+        ],
+        "correctIndex": 0,
+        "why": "Ujęcie energetyczne od razu daje próg dotarcia $h > \\mu L$ oraz ugięcie sprężyny bez liczenia czasu."
+      }
+    }
+  ]
+}
