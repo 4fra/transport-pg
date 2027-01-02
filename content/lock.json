@@ -8,10 +8,10 @@
       "bytes": 65441
     },
     "content/changelog.yaml": {
-      "sha256": "90a35b0323ed4311bc459ddb67c40562f948fce9342127babe915c0ef28f6203",
+      "sha256": "6cc91d3e831ef7a7d8d4f88198491cc614469e6a22869eb4e902fefe43fe6fca",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 3113
+      "bytes": 3493
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
       "sha256": "0dcbc67313b7152e5e078642fac24f20167e3ba25e3242829ed5f299ce4fc2fc",
@@ -554,10 +554,10 @@
       "bytes": 9278
     },
     "content/shorts.json": {
-      "sha256": "b62203ef619d65c06b01b9be12bf85b324c81e4b2cfb41517f760cedc97f44d4",
+      "sha256": "1023aeec166e2b08673d8423ae8a6fec1275d78146455ac99f5a687b7bff4409",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 63627
+      "bytes": 75198
     },
     "public/reports/s1/fizyka/bryla-sztywna.html": {
       "sha256": "b114d5401e585d53c40a3d59ebf073382f37ed6808335dd188776ec2027a0c40",

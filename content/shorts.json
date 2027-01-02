@@ -1821,6 +1821,342 @@
         "optB": "Downcycling i energia",
         "correct": "B"
       }
+    },
+    {
+      "id": "ep122_logistyka_pozyskiwanie_kryteria",
+      "num": 122,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Pozyskiwanie vs zaopatrzenie",
+      "summary": "Decyzja strategiczna szefa vs codzienne zakupy",
+      "durationSec": 33.5,
+      "videoPath": "/media/shorts/s1/ep122_logistyka_pozyskiwanie_kryteria.mp4",
+      "posterPath": "/media/shorts/s1/ep122_logistyka_pozyskiwanie_kryteria.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 6.24,
+        "revealAt": 8.74,
+        "t1": 10.59,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Szef vs zakupy",
+        "optB": "To samo słowo",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep123_logistyka_3pulapki_wstep",
+      "num": 123,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Szybsze biuro i 3 pułapki",
+      "summary": "Czemu szybkie zamówienia obniżają koszt transportu",
+      "durationSec": 33.0,
+      "videoPath": "/media/shorts/s1/ep123_logistyka_3pulapki_wstep.mp4",
+      "posterPath": "/media/shorts/s1/ep123_logistyka_3pulapki_wstep.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 4.75,
+        "revealAt": 7.25,
+        "t1": 9.1,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Droższy transport",
+        "optB": "Tańszy transport",
+        "correct": "B"
+      }
+    },
+    {
+      "id": "ep124_logistyka_prod_gm_toyota",
+      "num": 124,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "GM vs Toyota (Just in Time)",
+      "summary": "2 godziny zapasu zamiast 2 tygodni i mniej bubli",
+      "durationSec": 28.0,
+      "videoPath": "/media/shorts/s1/ep124_logistyka_prod_gm_toyota.mp4",
+      "posterPath": "/media/shorts/s1/ep124_logistyka_prod_gm_toyota.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "2 godziny",
+        "optB": "2 tygodnie",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep125_logistyka_funkcje_6modeli",
+      "num": 125,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "2 funkcje dystrybucji i 6 modeli",
+      "summary": "Koordynacja (głowa) vs organizacja (ręce)",
+      "durationSec": 32.5,
+      "videoPath": "/media/shorts/s1/ep125_logistyka_funkcje_6modeli.mp4",
+      "posterPath": "/media/shorts/s1/ep125_logistyka_funkcje_6modeli.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 6.15,
+        "revealAt": 8.65,
+        "t1": 10.5,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Koordynacyjna",
+        "optB": "Organizacyjna",
+        "correct": "B"
+      }
+    },
+    {
+      "id": "ep126_logistyka_przemysl_nike",
+      "num": 126,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Nike D2C i dobra przemysłowe",
+      "summary": "Czemu Nike wróciło do hurtu i czemu autobus idzie krótko",
+      "durationSec": 32.5,
+      "videoPath": "/media/shorts/s1/ep126_logistyka_przemysl_nike.mp4",
+      "posterPath": "/media/shorts/s1/ep126_logistyka_przemysl_nike.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 6.41,
+        "revealAt": 8.91,
+        "t1": 10.76,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Przemysłowe",
+        "optB": "Konsumpcyjne",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep127_logistyka_centralizacja_porown",
+      "num": 127,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Centralizacja: wysyłka vs zwroty",
+      "summary": "Reguła pierwiastka vs centrum zwrotów pod Poznaniem",
+      "durationSec": 33.0,
+      "videoPath": "/media/shorts/s1/ep127_logistyka_centralizacja_porown.mp4",
+      "posterPath": "/media/shorts/s1/ep127_logistyka_centralizacja_porown.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 5.67,
+        "revealAt": 8.17,
+        "t1": 10.02,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Więcej roboty sklepu",
+        "optB": "Niższy koszt sztuki",
+        "correct": "B"
+      }
+    },
+    {
+      "id": "ep128_logistyka_5zrodel_ue2026",
+      "num": 128,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Recall i 5 źródeł zwrotów UE",
+      "summary": "Śledzenie partii oraz prawo do naprawy od 2026",
+      "durationSec": 35.0,
+      "videoPath": "/media/shorts/s1/ep128_logistyka_5zrodel_ue2026.mp4",
+      "posterPath": "/media/shorts/s1/ep128_logistyka_5zrodel_ue2026.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 5.93,
+        "revealAt": 8.43,
+        "t1": 10.28,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Śledzenie partii",
+        "optB": "Większa reklama",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep129_logistyka_koszt_zwrotu_56",
+      "num": 129,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "56% zwrotów i 5 kosztów",
+      "summary": "Czemu zły rozmiar niszczy marżę w obie strony",
+      "durationSec": 33.5,
+      "videoPath": "/media/shorts/s1/ep129_logistyka_koszt_zwrotu_56.mp4",
+      "posterPath": "/media/shorts/s1/ep129_logistyka_koszt_zwrotu_56.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 6.19,
+        "revealAt": 8.69,
+        "t1": 10.54,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Kolor pudełka",
+        "optB": "Zły rozmiar",
+        "correct": "B"
+      }
+    },
+    {
+      "id": "ep130_logistyka_zwroty_mrp_wms",
+      "num": 130,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Zwroty w MRP, WMS, ERP i SS",
+      "summary": "Mniej zamówień netto, ale większy zapas awaryjny",
+      "durationSec": 38.5,
+      "videoPath": "/media/shorts/s1/ep130_logistyka_zwroty_mrp_wms.mp4",
+      "posterPath": "/media/shorts/s1/ep130_logistyka_zwroty_mrp_wms.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 6.79,
+        "revealAt": 9.29,
+        "t1": 11.14,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Rośnie (niepewność)",
+        "optB": "Spada do zera",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep131_logistyka_epr_petle",
+      "num": 131,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "EPR i pętla otwarta vs zamknięta",
+      "summary": "Płacisz za śmieci i projektujesz pod demontaż",
+      "durationSec": 31.5,
+      "videoPath": "/media/shorts/s1/ep131_logistyka_epr_petle.mp4",
+      "posterPath": "/media/shorts/s1/ep131_logistyka_epr_petle.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 5.07,
+        "revealAt": 7.57,
+        "t1": 9.42,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Zamknięta",
+        "optB": "Otwarta",
+        "correct": "B"
+      }
+    },
+    {
+      "id": "ep132_logistyka_podatnosc_opak",
+      "num": 132,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Opakowanie a transport",
+      "summary": "Dwustronna zależność i 4 filary techniki na hali",
+      "durationSec": 31.0,
+      "videoPath": "/media/shorts/s1/ep132_logistyka_podatnosc_opak.mp4",
+      "posterPath": "/media/shorts/s1/ep132_logistyka_podatnosc_opak.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 6.05,
+        "revealAt": 8.55,
+        "t1": 10.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Tak, dwustronna",
+        "optB": "Nie, jednostronna",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep133_logistyka_ocena_dostawcow",
+      "num": 133,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Jak mocno oceniać dostawcę",
+      "summary": "Rutyna na luzie vs głęboki audyt kluczowych partnerów",
+      "durationSec": 28.0,
+      "videoPath": "/media/shorts/s1/ep133_logistyka_ocena_dostawcow.mp4",
+      "posterPath": "/media/shorts/s1/ep133_logistyka_ocena_dostawcow.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Przy zakupie długopisów",
+        "optB": "Przy ważnym zakupie",
+        "correct": "B"
+      }
+    },
+    {
+      "id": "ep134_logistyka_zapas_cykliczny",
+      "num": 134,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Zapas cykliczny (ząb piły)",
+      "summary": "Normalny rytm vs koło zapasowe na niespodziankę",
+      "durationSec": 33.0,
+      "videoPath": "/media/shorts/s1/ep134_logistyka_zapas_cykliczny.mp4",
+      "posterPath": "/media/shorts/s1/ep134_logistyka_zapas_cykliczny.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 5.31,
+        "revealAt": 7.81,
+        "t1": 9.66,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Cykliczny",
+        "optB": "Awaryjny",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep135_logistyka_bopis_dropship",
+      "num": 135,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Click & Collect, PUDO i Dropshipping",
+      "summary": "Skróty wysyłki po ludzku: sklep, automat czy brak hali",
+      "durationSec": 35.5,
+      "videoPath": "/media/shorts/s1/ep135_logistyka_bopis_dropship.mp4",
+      "posterPath": "/media/shorts/s1/ep135_logistyka_bopis_dropship.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 5.67,
+        "revealAt": 8.17,
+        "t1": 10.02,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Click & Collect (sklep)",
+        "optB": "Dropshipping",
+        "correct": "B"
+      }
+    },
+    {
+      "id": "ep136_logistyka_fulfillment_allegro",
+      "num": 136,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Fulfillment i operator 3PL",
+      "summary": "Wynajęty magazyn, ale cena i towar zostają twoje",
+      "durationSec": 32.0,
+      "videoPath": "/media/shorts/s1/ep136_logistyka_fulfillment_allegro.mp4",
+      "posterPath": "/media/shorts/s1/ep136_logistyka_fulfillment_allegro.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 6.46,
+        "revealAt": 8.96,
+        "t1": 10.81,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Sprzedawca (Ty)",
+        "optB": "Firma 3PL",
+        "correct": "A"
+      }
+    },
+    {
+      "id": "ep137_logistyka_kaucja_bilans",
+      "num": 137,
+      "subjectSlug": "podstawy-logistyki",
+      "subjectTitle": "Podstawy logistyki",
+      "title": "Pułapka % zwrotów i system kaucyjny",
+      "summary": "Ciuchy vs lodówki, zgniatarka i bilans pustych butelek",
+      "durationSec": 48.0,
+      "videoPath": "/media/shorts/s1/ep137_logistyka_kaucja_bilans.mp4",
+      "posterPath": "/media/shorts/s1/ep137_logistyka_kaucja_bilans.webp",
+      "publishedAt": "2027-01-02",
+      "quiz": {
+        "t0": 8.04,
+        "revealAt": 10.54,
+        "t1": 12.39,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Tak, 10x gorzej",
+        "optB": "Nie, inna branża i liczenie",
+        "correct": "B"
+      }
     }
   ]
 }

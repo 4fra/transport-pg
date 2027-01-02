@@ -1,5 +1,10 @@
 version: 1
 entries:
+  - id: "2027-01-02-logistyka-shorts-v3"
+    date: "2027-01-02"
+    tag: "NOWE"
+    text: "Podstawy logistyki: dodano 16 nowych shortsów v3 (ep122 do ep137) z luźnym komentarzem studenckim, rozwinięciem wszystkich skrótów (MRP, WMS, ERP, SS, EPR, D2C, Click & Collect, PUDO, 3PL, Fulfillment), dioramami 3D bez migotania i klikalnym mikro-quizem A vs B."
+    href: "/shorts"
   - id: "2027-01-02-shorts-clickable-quiz"
     date: "2027-01-02"
     tag: "NOWE"
