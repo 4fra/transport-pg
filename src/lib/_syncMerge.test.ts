@@ -103,6 +103,24 @@ describe("cross-device sync merge", () => {
       lastCompletedDate: "2026-12-31",
     });
 
+    const quizRes = mergeSyncPayloads({
+      localKeys: {
+        "tpg:shorts:quiz": JSON.stringify({
+          byId: { ep01: { attempts: 1, hits: 1, lastOk: true, updatedAt: 100 } },
+          streak: 1, bestStreak: 1, updatedAt: 100,
+        }),
+      },
+      remoteKeys: {
+        "tpg:shorts:quiz": JSON.stringify({
+          byId: { ep01: { attempts: 2, hits: 1, lastOk: false, updatedAt: 200 } },
+          streak: 0, bestStreak: 3, updatedAt: 200,
+        }),
+      },
+      localDirtyAtMs: 100,
+      remoteUpdatedAtMs: 200,
+    });
+    expect(JSON.parse(quizRes.merged["tpg:shorts:quiz"]!).bestStreak).toBe(3);
+
     const olderLocal = mergeSyncPayloads({
       localKeys: {
         "tpg:shorts:streak": JSON.stringify({

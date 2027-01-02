@@ -155,6 +155,16 @@ export const lockfileSchema = z.object({
   files: z.record(z.string(), lockEntrySchema),
 });
 
+export const shortQuizSchema = z.object({
+  t0: z.number().nonnegative(),
+  revealAt: z.number().positive(),
+  t1: z.number().positive(),
+  prompt: z.string().min(1),
+  optA: z.string().min(1),
+  optB: z.string().min(1),
+  correct: z.enum(["A", "B"]),
+});
+
 export const shortItemSchema = z.object({
   id: z.string().regex(/^[a-z0-9_]+$/),
   num: z.number().int().positive(),
@@ -167,6 +177,7 @@ export const shortItemSchema = z.object({
   videoPath: z.string().startsWith("/media/"),
   posterPath: z.string().startsWith("/media/"),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  quiz: shortQuizSchema.optional(),
 });
 
 export const shortsCatalogSchema = z.object({
@@ -194,6 +205,7 @@ export type Flashcards = z.infer<typeof flashcardsSchema>;
 export type Guide = z.infer<typeof guideSchema>;
 export type Lockfile = z.infer<typeof lockfileSchema>;
 export type LockEntry = z.infer<typeof lockEntrySchema>;
+export type ShortQuiz = z.infer<typeof shortQuizSchema>;
 export type ShortItem = z.infer<typeof shortItemSchema>;
 export type ShortsCatalog = z.infer<typeof shortsCatalogSchema>;
 export type ChangelogEntry = z.infer<typeof changelogEntrySchema>;

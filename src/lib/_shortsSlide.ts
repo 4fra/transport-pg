@@ -1,11 +1,14 @@
 import type { ShortItem } from "../schemas/content.js";
 import { attachVideoGestures } from "./_shortsGestures.js";
 import { createIcon } from "./_shortsIcons.js";
+import { attachShortQuiz } from "./_shortsQuizUi.js";
 import type { FeedPick, ShortCrowdStat } from "./shortsFeedEngine.js";
 
 export interface SlideCallbacks {
   getMuted: () => boolean;
   getAutoNext: () => boolean;
+  getQuizStreak: () => number;
+  onQuizAnswer: (short: ShortItem, ok: boolean) => void;
   onToggleMute: () => void;
   onUnmute: () => void;
   onReact: (short: ShortItem, kind: "like" | "confused", btn: HTMLButtonElement, cntEl: HTMLElement) => void;
@@ -111,6 +114,16 @@ export function createShortSlide(
   });
 
   wrap.append(video, unmutePill, speedPill, pauseInd, scrubTime, bar);
+  const quizCtrl = attachShortQuiz({
+    wrap,
+    video,
+    short,
+    getStreak: cb.getQuizStreak,
+    onAnswer: cb.onQuizAnswer,
+  });
+  if (quizCtrl) {
+    (slide as HTMLElement & { __quizPick?: (k: "A" | "B") => boolean }).__quizPick = quizCtrl.triggerKey;
+  }
 
   const actionBar = document.createElement("div");
   actionBar.className = "short-bar";

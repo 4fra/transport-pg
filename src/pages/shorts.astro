@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/shorts.css";
 import "../styles/shorts-panel.css";
 import "../styles/shorts-comments.css";
+import "../styles/shorts-quiz.css";
 import { loadShorts } from "../lib/catalog.js";
 import { loadRadarSeed } from "../lib/radarSeed.js";
 import { buildOrderedShortSubjects } from "../lib/_shortsSubjects.js";
@@ -54,6 +55,10 @@ const payloadJson = JSON.stringify({ shorts: shortsCatalog.items, radarEvents: r
       <div class="opts-row">
         <span>Auto-dalej po końcu</span>
         <button class="shorts-chip" type="button" id="shorts-autonext">WYŁ</button>
+      </div>
+      <div class="opts-row">
+        <span>Mikro-quizy</span>
+        <span class="mono" id="shorts-quiz-stat">0/0</span>
       </div>
       <div class="opts-progress" id="shorts-opts-progress">
         <div class="opts-progress-head">

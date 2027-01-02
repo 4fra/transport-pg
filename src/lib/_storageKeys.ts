@@ -11,6 +11,7 @@ export const GEO_TUT_CLOSED_KEY = "tpg:geo:tutClosed";
 export const SHORTS_STATE_KEY = "tpg:shorts:state";
 export const SHORTS_STREAK_KEY = "tpg:shorts:streak";
 export const SHORTS_PREFS_KEY = "tpg:shorts:prefs";
+export const SHORTS_QUIZ_KEY = "tpg:shorts:quiz";
 export const DEVICE_ID_KEY = "tpg:deviceId";
 export const GUEST_NICK_KEY = "tpg:guestNick";
 export const AUTH_NICK_KEY = "tpg:authNick";

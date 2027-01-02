@@ -11,7 +11,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep01_logistyka_7w.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep01_logistyka_7w.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Jakość i koszt",
+        "optB": "Stan i najniższa cena",
+        "correct": "A"
+      }
     },
     {
       "id": "ep02_logistyka_3przeplywy",
@@ -23,7 +32,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep02_logistyka_3przeplywy.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep02_logistyka_3przeplywy.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Informacja",
+        "optB": "Dobra materialne",
+        "correct": "B"
+      }
     },
     {
       "id": "ep03_logistyka_4fazy",
@@ -35,7 +53,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep03_logistyka_4fazy.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep03_logistyka_4fazy.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Nie, są jeszcze zwroty",
+        "optB": "Tak, to koniec procesu",
+        "correct": "A"
+      }
     },
     {
       "id": "ep04_logistyka_tradeoff",
@@ -47,7 +74,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep04_logistyka_tradeoff.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep04_logistyka_tradeoff.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Tak, wystarczy plan",
+        "optB": "Nie, to konflikt celów",
+        "correct": "B"
+      }
     },
     {
       "id": "ep05_logistyka_make_or_buy",
@@ -59,7 +95,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep05_logistyka_make_or_buy.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep05_logistyka_make_or_buy.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Nie, chronisz ją (Make)",
+        "optB": "Tak, zawsze taniej (Buy)",
+        "correct": "A"
+      }
     },
     {
       "id": "ep06_logistyka_zapas_bezp",
@@ -71,7 +116,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep06_logistyka_zapas_bezp.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep06_logistyka_zapas_bezp.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Zapas bezpieczeństwa",
+        "optB": "Zapas asekuracyjny",
+        "correct": "B"
+      }
     },
     {
       "id": "ep07_logistyka_antycypacyjny",
@@ -83,7 +137,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep07_logistyka_antycypacyjny.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep07_logistyka_antycypacyjny.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Antycypacyjny",
+        "optB": "W drodze",
+        "correct": "A"
+      }
     },
     {
       "id": "ep08_logistyka_ax",
@@ -95,7 +158,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep08_logistyka_ax.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep08_logistyka_ax.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Tak, to grupa A",
+        "optB": "Nie, może być AZ",
+        "correct": "B"
+      }
     },
     {
       "id": "ep09_logistyka_jit_ax",
@@ -107,7 +179,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep09_logistyka_jit_ax.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep09_logistyka_jit_ax.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Grupa AX",
+        "optB": "Grupa CZ",
+        "correct": "A"
+      }
     },
     {
       "id": "ep10_logistyka_ewz_rop",
@@ -119,7 +200,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep10_logistyka_ewz_rop.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep10_logistyka_ewz_rop.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "EWZ",
+        "optB": "ROP",
+        "correct": "B"
+      }
     },
     {
       "id": "ep11_logistyka_ewz_koszty",
@@ -131,7 +221,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep11_logistyka_ewz_koszty.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep11_logistyka_ewz_koszty.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "EWZ maleje",
+        "optB": "EWZ rośnie",
+        "correct": "A"
+      }
     },
     {
       "id": "ep12_logistyka_poziom_obslugi",
@@ -143,7 +242,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep12_logistyka_poziom_obslugi.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep12_logistyka_poziom_obslugi.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Minimalnie (+4%)",
+        "optB": "Gwałtownie (skok Z)",
+        "correct": "B"
+      }
     },
     {
       "id": "ep13_logistyka_2metody",
@@ -155,7 +263,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep13_logistyka_2metody.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep13_logistyka_2metody.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Nie, zmienną (R - I)",
+        "optB": "Tak, zawsze stałą",
+        "correct": "A"
+      }
     },
     {
       "id": "ep14_logistyka_bullwhip",
@@ -167,7 +284,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep14_logistyka_bullwhip.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep14_logistyka_bullwhip.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "W sklepie detalicznym",
+        "optB": "Na początku (dostawca)",
+        "correct": "B"
+      }
     },
     {
       "id": "ep15_logistyka_bom",
@@ -179,7 +305,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep15_logistyka_bom.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep15_logistyka_bom.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Popyt zależny",
+        "optB": "Popyt niezależny",
+        "correct": "A"
+      }
     },
     {
       "id": "ep16_logistyka_mrp_kanban",
@@ -191,7 +326,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep16_logistyka_mrp_kanban.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep16_logistyka_mrp_kanban.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "MRP (planuje)",
+        "optB": "Kanban (steruje)",
+        "correct": "B"
+      }
     },
     {
       "id": "ep17_logistyka_lead_time",
@@ -203,7 +347,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep17_logistyka_lead_time.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep17_logistyka_lead_time.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "W tygodniu 3",
+        "optB": "W tygodniu 4",
+        "correct": "A"
+      }
     },
     {
       "id": "ep18_logistyka_muda_8",
@@ -215,7 +368,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep18_logistyka_muda_8.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep18_logistyka_muda_8.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Zbędne ruchy",
+        "optB": "Nadprodukcja",
+        "correct": "B"
+      }
     },
     {
       "id": "ep19_logistyka_crossdock",
@@ -227,7 +389,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep19_logistyka_crossdock.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep19_logistyka_crossdock.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Nie, od razu przeładunek",
+        "optB": "Tak, na długi sezon",
+        "correct": "A"
+      }
     },
     {
       "id": "ep20_logistyka_otif_5r",
@@ -239,7 +410,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep20_logistyka_otif_5r.mp4?v=3",
       "posterPath": "/media/shorts/s1/ep20_logistyka_otif_5r.webp?v=3",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Nie, OTIF to dystrybucja",
+        "optB": "Tak, oba mierzą magazyn",
+        "correct": "A"
+      }
     },
     {
       "id": "ep21_geometria_monge",
@@ -1211,7 +1391,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep101_logistyka_3poziomy_lancuch.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep101_logistyka_3poziomy_lancuch.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Tak, to synonimy",
+        "optB": "Nie, dostaw jest szerszy",
+        "correct": "B"
+      }
     },
     {
       "id": "ep102_logistyka_4uzytecznosci",
@@ -1223,7 +1412,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep102_logistyka_4uzytecznosci.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep102_logistyka_4uzytecznosci.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Miejsca i czasu",
+        "optB": "Ceny i reklamy",
+        "correct": "A"
+      }
     },
     {
       "id": "ep103_logistyka_4warunki_makebuy",
@@ -1235,7 +1433,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep103_logistyka_4warunki_makebuy.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep103_logistyka_4warunki_makebuy.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Przy małej konkurencji",
+        "optB": "Przy dużej konkurencji",
+        "correct": "B"
+      }
     },
     {
       "id": "ep104_logistyka_3popyty_zakupy",
@@ -1247,7 +1454,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep104_logistyka_3popyty_zakupy.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep104_logistyka_3popyty_zakupy.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Popyt uzupełniający",
+        "optB": "Popyt wtórny",
+        "correct": "A"
+      }
     },
     {
       "id": "ep105_logistyka_4opisy_przetarg",
@@ -1259,7 +1475,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep105_logistyka_4opisy_przetarg.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep105_logistyka_4opisy_przetarg.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Przetarg",
+        "optB": "Negocjacje",
+        "correct": "B"
+      }
     },
     {
       "id": "ep106_logistyka_hierarchia_mrp",
@@ -1271,7 +1496,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep106_logistyka_hierarchia_mrp.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep106_logistyka_hierarchia_mrp.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "MRP",
+        "optB": "DRP",
+        "correct": "A"
+      }
     },
     {
       "id": "ep107_logistyka_koszty_niepewnosc",
@@ -1283,7 +1517,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep107_logistyka_koszty_niepewnosc.mp4",
       "posterPath": "/media/shorts/s1/ep107_logistyka_koszty_niepewnosc.webp",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Utrzymania",
+        "optB": "Braku zapasu",
+        "correct": "B"
+      }
     },
     {
       "id": "ep108_logistyka_pierwiastek",
@@ -1295,7 +1538,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep108_logistyka_pierwiastek.mp4",
       "posterPath": "/media/shorts/s1/ep108_logistyka_pierwiastek.webp",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.2,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "2 razy (√4)",
+        "optB": "4 razy (liniowo)",
+        "correct": "A"
+      }
     },
     {
       "id": "ep109_logistyka_4czynniki_ss",
@@ -1307,7 +1559,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep109_logistyka_4czynniki_ss.mp4",
       "posterPath": "/media/shorts/s1/ep109_logistyka_4czynniki_ss.webp",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Tak, obniża SS",
+        "optB": "Nie, podnosi SS",
+        "correct": "A"
+      }
     },
     {
       "id": "ep110_logistyka_4poziomy_indyw",
@@ -1319,7 +1580,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep110_logistyka_4poziomy_indyw.mp4",
       "posterPath": "/media/shorts/s1/ep110_logistyka_4poziomy_indyw.webp",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "PWM (do magazynu)",
+        "optB": "PPZ (projekt od zera)",
+        "correct": "B"
+      }
     },
     {
       "id": "ep111_logistyka_zwroty_abcd",
@@ -1331,7 +1601,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep111_logistyka_zwroty_abcd.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep111_logistyka_zwroty_abcd.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.5,
+        "revealAt": 6.9,
+        "t1": 8.6,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Bracketing",
+        "optB": "Wardrobing",
+        "correct": "A"
+      }
     },
     {
       "id": "ep112_logistyka_kanban_rp",
@@ -1343,7 +1622,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep112_logistyka_kanban_rp.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep112_logistyka_kanban_rp.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Karta ruchu (R)",
+        "optB": "Karta produkcji (P)",
+        "correct": "A"
+      }
     },
     {
       "id": "ep113_logistyka_jit_bariery",
@@ -1355,7 +1643,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep113_logistyka_jit_bariery.mp4",
       "posterPath": "/media/shorts/s1/ep113_logistyka_jit_bariery.webp",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Tak, działa od razu",
+        "optB": "Nie, duże koszty i stres",
+        "correct": "B"
+      }
     },
     {
       "id": "ep114_logistyka_kanaly_pionowe",
@@ -1367,7 +1664,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep114_logistyka_kanaly_pionowe.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep114_logistyka_kanaly_pionowe.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Zintegrowany pionowo",
+        "optB": "Konwencjonalny",
+        "correct": "A"
+      }
     },
     {
       "id": "ep115_logistyka_omnichannel_oms",
@@ -1379,7 +1685,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep115_logistyka_omnichannel_oms.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep115_logistyka_omnichannel_oms.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Omnichannel",
+        "optB": "Multichannel",
+        "correct": "B"
+      }
     },
     {
       "id": "ep116_logistyka_d2c_fulfillment",
@@ -1391,7 +1706,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep116_logistyka_d2c_fulfillment.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep116_logistyka_d2c_fulfillment.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Nie, ktoś je przejmuje",
+        "optB": "Tak, znikają całkowicie",
+        "correct": "A"
+      }
     },
     {
       "id": "ep117_logistyka_ostatnia_mila",
@@ -1403,7 +1727,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep117_logistyka_ostatnia_mila.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep117_logistyka_ostatnia_mila.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Kolor opakowania",
+        "optB": "Gęstość doręczeń",
+        "correct": "B"
+      }
     },
     {
       "id": "ep118_logistyka_drp_vmi_cpfr",
@@ -1415,7 +1748,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep118_logistyka_drp_vmi_cpfr.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep118_logistyka_drp_vmi_cpfr.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Nie, prognozy sieci",
+        "optB": "Tak, z listy BOM",
+        "correct": "A"
+      }
     },
     {
       "id": "ep119_logistyka_przeplyw_wstecz",
@@ -1427,7 +1769,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep119_logistyka_przeplyw_wstecz.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep119_logistyka_przeplyw_wstecz.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Cenę w outlecie",
+        "optB": "Bezpieczeństwo towaru",
+        "correct": "B"
+      }
     },
     {
       "id": "ep120_logistyka_reman_epal",
@@ -1439,7 +1790,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep120_logistyka_reman_epal.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep120_logistyka_reman_epal.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Regeneracja",
+        "optB": "Zwykła naprawa",
+        "correct": "A"
+      }
     },
     {
       "id": "ep121_logistyka_hierarchia_upcycling",
@@ -1451,7 +1811,16 @@
       "durationSec": 28.0,
       "videoPath": "/media/shorts/s1/ep121_logistyka_hierarchia_upcycling.mp4?v=2",
       "posterPath": "/media/shorts/s1/ep121_logistyka_hierarchia_upcycling.webp?v=2",
-      "publishedAt": "2027-01-01"
+      "publishedAt": "2027-01-01",
+      "quiz": {
+        "t0": 4.3,
+        "revealAt": 6.7,
+        "t1": 8.4,
+        "prompt": "WYBIERZ [A] LUB [B]",
+        "optA": "Recykling zamknięty",
+        "optB": "Downcycling i energia",
+        "correct": "B"
+      }
     }
   ]
 }

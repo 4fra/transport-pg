@@ -4,10 +4,16 @@ import { createShortsAudioController, type ShortsPrefs } from "./_shortsAudio.js
 import { createCommentsDrawer } from "./_shortsComments.js";
 import { bindShortsLive } from "./_shortsLive.js";
 import { renderOptsProgress, renderSubjectChips } from "./_shortsProgressUi.js";
+import {
+  emptyShortsQuizState,
+  getShortQuizStats,
+  recordShortQuizAnswer,
+  type ShortsQuizState,
+} from "./_shortsQuiz.js";
 import { createShortSlide } from "./_shortsSlide.js";
 import { defaultStat, getDeviceId, readJson, sendShortSignal, writeJson } from "./_shortsState.js";
 import { buildOrderedShortSubjects, countWatchedBySubject } from "./_shortsSubjects.js";
-import { SHORTS_PREFS_KEY, SHORTS_STATE_KEY } from "./_storageKeys.js";
+import { SHORTS_PREFS_KEY, SHORTS_QUIZ_KEY, SHORTS_STATE_KEY } from "./_storageKeys.js";
 import {
   buildFeed,
   emptyLocalState,
@@ -28,6 +34,7 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
   const autoNextBtn = document.getElementById("shorts-autonext");
   const progTotalEl = document.getElementById("shorts-progress-total");
   const progListEl = document.getElementById("shorts-progress-list");
+  const quizStatEl = document.getElementById("shorts-quiz-stat");
   if (!feedEl) return;
 
   const qs = new URLSearchParams(window.location.search);
@@ -42,6 +49,7 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
     order: "smart",
   });
   let localState: ShortsLocalState = readJson(SHORTS_STATE_KEY, emptyLocalState());
+  let quizState: ShortsQuizState = readJson(SHORTS_QUIZ_KEY, emptyShortsQuizState());
   let crowdMap: Record<string, ShortCrowdStat> = {};
   let currentUserNick: string | null = null;
   let feed: FeedPick[] = [];
@@ -84,6 +92,12 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
   const renderProgress = () => {
     const counts = countWatchedBySubject(shorts, localState);
     renderOptsProgress(progTotalEl, progListEl, orderedSubjects, counts, filterSubject, selectSubject);
+    if (quizStatEl) {
+      const qsStats = getShortQuizStats(quizState);
+      quizStatEl.textContent = qsStats.streak > 0
+        ? `${qsStats.totalHits}/${qsStats.totalAttempts} (seria ${qsStats.streak})`
+        : `${qsStats.totalHits}/${qsStats.totalAttempts}`;
+    }
   };
   const syncToggleBtns = () => {
     if (unwatchedBtn) { unwatchedBtn.textContent = onlyUnwatched ? "WŁ" : "WYŁ"; unwatchedBtn.classList.toggle("active", onlyUnwatched); }
@@ -139,6 +153,16 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
     const cb = {
       getMuted: audioCtrl.isEffectivelyMuted,
       getAutoNext: () => prefs.autoNext,
+      getQuizStreak: () => quizState.streak,
+      onQuizAnswer: (short: ShortItem, ok: boolean) => {
+        quizState = recordShortQuizAnswer(quizState, short.id, ok);
+        writeJson(SHORTS_QUIZ_KEY, quizState);
+        if (!ok) {
+          localState = recordWatchSignal(localState, short, "confused_on");
+          writeJson(SHORTS_STATE_KEY, localState);
+        }
+        renderProgress();
+      },
       onToggleMute: audioCtrl.toggleMute,
       onUnmute: audioCtrl.forceUnmute,
       onReact: react,
@@ -237,6 +261,13 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
     else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); feedEl.querySelector(`.short-slide[data-idx="${Math.max(0, activeIdx - 1)}"]`)?.scrollIntoView({ behavior: "smooth" }); }
     else if (e.key === " ") { e.preventDefault(); (feedEl.querySelector(`.short-slide[data-idx="${activeIdx}"] video`) as HTMLVideoElement | null)?.click(); }
     else if (e.key.toLowerCase() === "m") audioCtrl.toggleMute();
+    else if (e.key === "1" || e.key.toLowerCase() === "a") {
+      const slide = feedEl.querySelector(`.short-slide[data-idx="${activeIdx}"]`) as (HTMLElement & { __quizPick?: (k: "A" | "B") => boolean }) | null;
+      slide?.__quizPick?.("A");
+    } else if (e.key === "2" || e.key.toLowerCase() === "b") {
+      const slide = feedEl.querySelector(`.short-slide[data-idx="${activeIdx}"]`) as (HTMLElement & { __quizPick?: (k: "A" | "B") => boolean }) | null;
+      slide?.__quizPick?.("B");
+    }
   });
 
   window.addEventListener("tpg:auth-change", (e) => {
@@ -244,6 +275,7 @@ export function initShortsApp(shorts: ShortItem[], initialRadarEvents: RadarEven
   });
   window.addEventListener("tpg:sync-applied", () => {
     localState = readJson(SHORTS_STATE_KEY, emptyLocalState());
+    quizState = readJson(SHORTS_QUIZ_KEY, emptyShortsQuizState());
     renderProgress();
   });
   bindShortsLive({ feedEl, getCrowdMap: () => crowdMap, setCommentBadge, onLiveComment: drawer.onLiveComment, onLiveCommentDeleted: drawer.onLiveCommentDeleted });

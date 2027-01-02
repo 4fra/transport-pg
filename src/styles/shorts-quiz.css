@@ -1,0 +1,136 @@
+.short-quiz-dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 26px;
+  z-index: 8;
+  background: #0b0b0b;
+  border: 1px solid #3a3a3a;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.short-quiz-dock[hidden] {
+  display: none !important;
+}
+
+.sq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e3b341;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.sq-head.is-ok {
+  color: #3fb950;
+}
+
+.sq-head.is-bad {
+  color: #ff7b72;
+}
+
+.sq-head.is-reveal {
+  color: #58a6ff;
+}
+
+.sq-streak {
+  color: #d4d4d4;
+}
+
+.sq-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.sq-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #3a3a3a;
+  background: #141414;
+  color: #f4f4f4;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sq-btn:hover:not(:disabled) {
+  background: #1f1f1f;
+  border-color: #58a6ff;
+}
+
+.sq-btn:focus-visible {
+  outline: 2px solid #58a6ff;
+  outline-offset: 1px;
+}
+
+.sq-btn:disabled {
+  cursor: default;
+}
+
+.sq-key {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid #4a4a4a;
+  background: #0b0b0b;
+  color: #9ecbff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.sq-btn.is-ok {
+  border-color: #3fb950;
+  background: rgba(63, 185, 80, 0.2);
+  color: #d8ffe4;
+}
+
+.sq-btn.is-ok .sq-key {
+  border-color: #3fb950;
+  background: #3fb950;
+  color: #08120b;
+}
+
+.sq-btn.is-bad {
+  border-color: #ff7b72;
+  background: rgba(255, 123, 114, 0.2);
+  color: #ffd9d6;
+}
+
+.sq-btn.is-bad .sq-key {
+  border-color: #ff7b72;
+  background: #ff7b72;
+  color: #160706;
+}
+
+.sq-btn.is-dim {
+  opacity: 0.48;
+}
+
+@media (max-width: 959px) {
+  .short-quiz-dock {
+    left: 10px;
+    right: 66px;
+    bottom: 44px;
+  }
+}

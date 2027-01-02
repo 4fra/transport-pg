@@ -1,5 +1,10 @@
 version: 1
 entries:
+  - id: "2027-01-02-shorts-clickable-quiz"
+    date: "2027-01-02"
+    tag: "NOWE"
+    text: "Shortsy: dodano klikalny mikro-quiz A vs B na żywo podczas odtwarzania wszystkich 41 odcinków z Podstaw logistyki, ze zliczaniem serii i automatyczną powtórką po pomyłce."
+    href: "/shorts"
   - id: "2027-01-02-fizyka-symbolic-kolokwium"
     date: "2027-01-02"
     tag: "ULEPSZENIE"

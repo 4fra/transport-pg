@@ -1,3 +1,5 @@
+import { mergeShortsQuizRaw } from "./_shortsQuiz.js";
+
 export const SYNC_META_KEY = "tpg:_syncMeta";
 
 export interface SyncMeta {
@@ -211,6 +213,8 @@ export function mergeSyncPayloads(input: MergeSyncInput): MergeSyncResult {
         smart = mergeShortsState(localRaw, remoteRaw, remoteNewer);
       } else if (key === "tpg:shorts:streak") {
         smart = mergeShortsStreak(localRaw, remoteRaw);
+      } else if (key === "tpg:shorts:quiz") {
+        smart = mergeShortsQuizRaw(localRaw, remoteRaw);
       } else if (key === "tpg:audioPos") {
         smart = mergeAudioPos(localRaw, remoteRaw, remoteNewer);
       }
