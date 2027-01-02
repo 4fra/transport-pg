@@ -6,11 +6,14 @@ export interface ClientProblem {
   moduleTitle: string;
   difficulty: 1 | 2 | 3;
   statementHtml: string;
+  givenSymbolsHtml: string[];
+  diagramSvg: string;
   formulasHtml: string[];
   strategy: { optionsHtml: string[]; correctIndex: number; whyHtml: string } | null;
   hintsHtml: string[];
   stepsHtml: string[];
   answerHtml: string;
+  sanityCheckHtml: string;
 }
 
 export const DIFF_LABEL: Record<1 | 2 | 3, string> = {

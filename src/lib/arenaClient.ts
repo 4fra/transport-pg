@@ -2,6 +2,7 @@ import { computeArenaStats, pickDailySet, type ArenaProblemRef } from "./arenaEn
 import { createArenaTone, DIFF_CLASS, DIFF_LABEL, readArenaState, saveArenaState, todayWarsaw, type ClientProblem } from "./_arenaHelpers.js";
 import { loadCachedJson } from "./_jsonLoader.js";
 import { renderArenaProblem } from "./_arenaSession.js";
+import { mountArenaExam } from "./_arenaExam.js";
 import { trackEvent } from "./analytics.js";
 
 type ProblemRefWithTitle = ArenaProblemRef & { moduleTitle: string };
@@ -21,6 +22,7 @@ export function mountProblemArena(root: HTMLElement): void {
   const mods = byId("arena-modules");
   const picker = byId("arena-picker");
   const sess = byId("arena-session");
+  const examEl = byId("arena-exam");
   const dailyListEl = byId("arena-daily-list");
   const retryBtn = byId("arena-retry-failed") as HTMLButtonElement | null;
   const scopeSum = byId("arena-scope-summary");
@@ -204,6 +206,21 @@ export function mountProblemArena(root: HTMLElement): void {
   root.querySelectorAll<HTMLButtonElement>("[data-arena-mod]").forEach((btn) => {
     btn.addEventListener("click", () => openModulePicker(btn.dataset.arenaMod || ""));
   });
+
+  const hideMain = () => { if (dash) dash.hidden = true; if (mods) mods.hidden = true; if (picker) picker.hidden = true; if (sess) sess.hidden = true; };
+  if (root.dataset.mockExam === "1" && examEl) {
+    const exam = mountArenaExam({
+      examEl,
+      problemRefs,
+      ensureProblems,
+      storageKey,
+      today,
+      playTone: audio.play,
+      onHideOthers: hideMain,
+      onExit: showHome,
+    });
+    byId("arena-open-exam")?.addEventListener("click", () => exam.open());
+  }
 
   renderDashboard();
 }

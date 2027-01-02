@@ -41,9 +41,13 @@ export function renderArenaProblem(opts: {
 
   let stepIdx = 0;
   const strat = buildStrategyBlock(p);
+  const symbolsBar = p.givenSymbolsHtml.length
+    ? `<div class="symbol-bar"><span class="row-meta mono">DANE SYMBOLE (użyj w wyniku):</span>${p.givenSymbolsHtml.map((s) => `<span class="symbol-chip">${s}</span>`).join("")}</div>`
+    : "";
 
   body.innerHTML = `
-    <div class="formula-box" style="margin-bottom:10px;font-size:1rem;">${p.statementHtml}</div>
+    <div class="formula-box" style="margin-bottom:${symbolsBar ? "6px" : "10px"};font-size:1rem;">${p.statementHtml}</div>
+    ${symbolsBar}
     ${strat.html}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
       ${p.formulasHtml.length || p.hintsHtml.length ? `<button class="btn small" type="button" id="as-btn-help">Wzory i podpowiedź</button>` : ""}
@@ -85,7 +89,10 @@ export function renderArenaProblem(opts: {
     const box = byId("as-box-ans");
     if (!box) return;
     box.hidden = toggle ? !box.hidden : false;
-    box.innerHTML = `<div class="row-meta mono" style="color:var(--ok);">ODPOWIEDŹ</div><div style="margin-top:4px;overflow-x:auto;">${p.answerHtml}</div>`;
+    const sanity = p.sanityCheckHtml
+      ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);"><div class="row-meta mono" style="color:var(--accent);">SPRAWDŹ WZÓR (JEDNOSTKI SI I GRANICE)</div><div style="margin-top:4px;overflow-x:auto;">${p.sanityCheckHtml}</div></div>`
+      : "";
+    box.innerHTML = `<div class="row-meta mono" style="color:var(--ok);">ODPOWIEDŹ</div><div style="margin-top:4px;overflow-x:auto;">${p.answerHtml}</div>${sanity}`;
   };
   const paintSteps = () => {
     const box = byId("as-box-steps");
@@ -95,7 +102,13 @@ export function renderArenaProblem(opts: {
     const showAll = stepIdx < p.stepsHtml.length
       ? `<button class="btn small" type="button" id="as-btn-all" style="margin-top:8px;">Pokaż wszystkie kroki</button>`
       : "";
-    box.innerHTML = `<div class="row-meta mono" style="margin-bottom:4px;">ROZWIĄZANIE (${stepIdx}/${p.stepsHtml.length})</div><ol style="margin:4px 0 0 18px;padding:0;">${p.stepsHtml.slice(0, stepIdx).map((s) => `<li style="margin:6px 0;overflow-x:auto;">${s}</li>`).join("")}</ol>${showAll}`;
+    const stepItems = p.stepsHtml.slice(0, stepIdx).map((s, si) => {
+      const fbd = si === 0 && p.diagramSvg
+        ? `<div class="fbd-frame"><div class="row-meta mono" style="margin-bottom:4px;">SCHEMAT SIŁ I OSI</div>${p.diagramSvg}</div>`
+        : "";
+      return `<li style="margin:6px 0;overflow-x:auto;">${fbd}${s}</li>`;
+    }).join("");
+    box.innerHTML = `<div class="row-meta mono" style="margin-bottom:4px;">ROZWIĄZANIE (${stepIdx}/${p.stepsHtml.length})</div><ol style="margin:4px 0 0 18px;padding:0;">${stepItems}</ol>${showAll}`;
     byId("as-btn-all")?.addEventListener("click", () => { stepIdx = p.stepsHtml.length; paintSteps(); showAns(false); });
     if (sb) sb.textContent = stepIdx < p.stepsHtml.length ? `Krok ${stepIdx + 1} z ${p.stepsHtml.length}` : "Gotowe (wszystkie kroki)";
   };

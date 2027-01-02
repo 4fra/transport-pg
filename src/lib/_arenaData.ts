@@ -7,6 +7,8 @@ export interface RawArenaProblem {
   moduleTitle: string;
   difficulty: 1 | 2 | 3;
   statementMd: string;
+  givenSymbols: string[];
+  diagramId?: string;
   formulasMd: string[];
   strategyPrompt?: {
     options: string[];
@@ -16,6 +18,7 @@ export interface RawArenaProblem {
   hints: string[];
   solutionStepsMd: string[];
   answerMd: string;
+  sanityCheckMd?: string;
 }
 
 export interface ArenaModuleRow {
@@ -55,11 +58,14 @@ export function loadArenaData(
         moduleTitle: m.title,
         difficulty: p.difficulty,
         statementMd: p.statementMd,
+        givenSymbols: p.givenSymbols ?? [],
+        diagramId: p.diagramId,
         formulasMd: p.formulasMd ?? [],
         strategyPrompt: p.strategyPrompt,
         hints: p.hints ?? [],
         solutionStepsMd: p.solutionStepsMd,
         answerMd: p.answerMd,
+        sanityCheckMd: p.sanityCheckMd,
       });
     }
   }

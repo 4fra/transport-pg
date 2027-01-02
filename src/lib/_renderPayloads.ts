@@ -1,5 +1,6 @@
 import { loadQuiz } from "./catalog.js";
 import { renderRichText } from "./katex.js";
+import { renderPhysicsDiagram } from "./physics/diagrams.js";
 import type { RawArenaProblem } from "./_arenaData.js";
 import type { Catalog } from "../schemas/content.js";
 
@@ -21,6 +22,8 @@ export function renderArenaProblems(problems: RawArenaProblem[]) {
     moduleTitle: p.moduleTitle,
     difficulty: p.difficulty,
     statementHtml: renderRichText(p.statementMd),
+    givenSymbolsHtml: p.givenSymbols.map((s) => renderRichText(s)),
+    diagramSvg: p.diagramId ? renderPhysicsDiagram(p.diagramId, `fbd-${p.pid.replace(/[^a-z0-9-]/gi, "-")}`) : "",
     formulasHtml: p.formulasMd.map((f) => renderRichText(f)),
     strategy: p.strategyPrompt
       ? {
@@ -32,6 +35,7 @@ export function renderArenaProblems(problems: RawArenaProblem[]) {
     hintsHtml: p.hints.map((h) => renderRichText(h)),
     stepsHtml: p.solutionStepsMd.map((s) => renderRichText(s)),
     answerHtml: renderRichText(p.answerMd),
+    sanityCheckHtml: p.sanityCheckMd ? renderRichText(p.sanityCheckMd) : "",
   }));
 }
 

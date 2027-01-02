@@ -1,0 +1,76 @@
+.symbol-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.symbol-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--soft);
+  font-size: 0.92rem;
+}
+
+.fbd-frame {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--soft);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.fbd-svg {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.exam-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.exam-timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-timer.low {
+  color: var(--danger);
+}
+
+.exam-score-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.exam-score-btn {
+  min-width: 40px;
+  min-height: 36px;
+  justify-content: center;
+}
+
+@media (pointer: coarse) {
+  .exam-score-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

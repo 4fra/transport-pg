@@ -139,6 +139,7 @@ const subjJsonLd = {
           subjectTitle={subject.title}
           mode="hub"
           dailyHref={`/${semester.slug}/${subject.slug}/dzis`}
+          enableMockExam={subject.slug === "fizyka"}
           deadlineLabel={deadlineLabel}
           deadlineBadge={nextEvent?.badge}
           problems={arenaProblems}

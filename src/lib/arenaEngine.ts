@@ -162,3 +162,32 @@ export function pickDailySet<T extends ArenaProblemRef>(
 
   return chosen;
 }
+
+export type MockExamPreset = "kolokwium-1" | "kolokwium-2" | "all";
+
+const K1_SLUGS = ["kinematyka", "dynamika", "zasady-zachowania", "bryla-sztywna"];
+
+export function pickMockExamSet<T extends ArenaProblemRef>(
+  problems: readonly T[],
+  preset: MockExamPreset,
+  salt = 0,
+): T[] {
+  const seed = hashSeed(`mock:${preset}:${salt}`);
+  const order = (a: T, b: T) =>
+    b.difficulty - a.difficulty || (hashSeed(`${a.pid}:${seed}`) % 999_999) - (hashSeed(`${b.pid}:${seed}`) % 999_999);
+  const pickFrom = (slug: string, count: number, used: Set<string>): T[] => {
+    const pool = problems.filter((p) => p.moduleSlug === slug && !used.has(p.pid)).sort(order);
+    const picked = pool.slice(0, count);
+    picked.forEach((p) => used.add(p.pid));
+    return picked;
+  };
+  const used = new Set<string>();
+  if (preset === "kolokwium-1") return K1_SLUGS.flatMap((slug) => pickFrom(slug, 1, used));
+  if (preset === "kolokwium-2") {
+    return [...pickFrom("ruch-drgajacy", 2, used), ...pickFrom("fale-mechaniczne", 2, used)];
+  }
+  const slugs = [...new Set(problems.map((p) => p.moduleSlug))].sort(
+    (a, b) => (hashSeed(`${a}:${seed}`) % 999_999) - (hashSeed(`${b}:${seed}`) % 999_999),
+  );
+  return slugs.slice(0, 4).flatMap((slug) => pickFrom(slug, 1, used));
+}

@@ -4,6 +4,7 @@ import {
   countActiveLast7Days,
   emptyArenaState,
   pickDailySet,
+  pickMockExamSet,
   recordArenaAttempt,
   type ArenaProblemRef,
 } from "./arenaEngine.js";
@@ -73,5 +74,33 @@ describe("arenaEngine (zero-shame cumulative mastery + daily set)", () => {
     expect(afterMutedAttempt.mutedModules).toEqual(["m1"]);
     const afterUnmutedAttempt = recordArenaAttempt({ ...emptyArenaState(), mutedModules: [] }, "m1-1", "solo", "2026-12-30");
     expect(afterUnmutedAttempt.mutedModules).toEqual([]);
+  });
+
+  it("picks 4 kolokwium-level mock exam tasks for all 3 presets", () => {
+    const mk = (slug: string): ArenaProblemRef[] => [1, 2, 3].map((d) => ({
+      pid: `${slug}-${d}`,
+      moduleSlug: slug,
+      difficulty: d as 1 | 2 | 3,
+    }));
+    const bank = [
+      ...mk("kinematyka"),
+      ...mk("dynamika"),
+      ...mk("zasady-zachowania"),
+      ...mk("bryla-sztywna"),
+      ...mk("ruch-drgajacy"),
+      ...mk("fale-mechaniczne"),
+    ];
+    const k1 = pickMockExamSet(bank, "kolokwium-1", 0);
+    expect(k1.map((p) => p.moduleSlug)).toEqual(["kinematyka", "dynamika", "zasady-zachowania", "bryla-sztywna"]);
+    expect(k1.every((p) => p.difficulty === 3)).toBe(true);
+
+    const k2 = pickMockExamSet(bank, "kolokwium-2", 0);
+    expect(k2.length).toBe(4);
+    expect(k2.filter((p) => p.moduleSlug === "ruch-drgajacy").length).toBe(2);
+    expect(k2.filter((p) => p.moduleSlug === "fale-mechaniczne").length).toBe(2);
+
+    const all = pickMockExamSet(bank, "all", 3);
+    expect(all.length).toBe(4);
+    expect(new Set(all.map((p) => p.moduleSlug)).size).toBe(4);
   });
 });

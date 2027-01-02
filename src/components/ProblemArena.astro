@@ -1,4 +1,5 @@
 ---
+import "../styles/arena.css";
 import type { RawArenaProblem } from "../lib/_arenaData.js";
 
 interface ModuleRow {
@@ -16,6 +17,7 @@ interface Props {
   subjectTitle: string;
   mode?: "hub" | "daily";
   dailyHref?: string;
+  enableMockExam?: boolean;
   deadlineLabel?: string;
   deadlineBadge?: string;
   problems: RawArenaProblem[];
@@ -27,6 +29,7 @@ const {
   subjectTitle,
   mode = "hub",
   dailyHref,
+  enableMockExam = false,
   deadlineLabel,
   deadlineBadge,
   problems,
@@ -44,7 +47,7 @@ const defaultMuted = subjectKey === "s1/matematyka" ? ["macierze-i-uklady"] : []
 const defaultMutedSet = new Set(defaultMuted);
 const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).length;
 ---
-<section class="card" id="arena-root" data-mode={mode} data-subject-key={subjectKey} data-default-muted={JSON.stringify(defaultMuted)} data-problem-refs={JSON.stringify(problemRefs)} data-problems-url={problemsUrl}>
+<section class="card" id="arena-root" data-mode={mode} data-mock-exam={enableMockExam ? "1" : "0"} data-subject-key={subjectKey} data-default-muted={JSON.stringify(defaultMuted)} data-problem-refs={JSON.stringify(problemRefs)} data-problems-url={problemsUrl}>
   <div class="section-head" style="gap:10px;align-items:flex-start;">
     <div>
       <h1 style="font-size:1.3rem;text-transform:none;opacity:1;margin:0;">
@@ -86,6 +89,11 @@ const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).l
         <a class="btn primary" href={dailyHref} style="flex:1 1 240px;min-height:48px;justify-content:center;text-align:center;font-size:0.96rem;">
           Generator zestawów dziennych →
         </a>
+        {enableMockExam && (
+          <button class="btn" type="button" id="arena-open-exam" style="flex:1 1 220px;min-height:48px;justify-content:center;">
+            Kolokwium próbne (4 zad., 90 min)
+          </button>
+        )}
         <button class="btn" type="button" id="arena-retry-failed" hidden style="min-height:48px;">Tylko błędne (0)</button>
       </div>
     )}
@@ -140,6 +148,8 @@ const initialActiveCount = modules.filter((m) => !defaultMutedSet.has(m.slug)).l
     </div>
     <div id="as-body"></div>
   </div>
+
+  <div id="arena-exam" hidden style="border-top:1px solid var(--line);padding-top:14px;margin-top:10px;"></div>
 
   {mode === "hub" && (
     <div id="arena-modules" style="margin-top:8px;">

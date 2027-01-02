@@ -1,6 +1,8 @@
 ---
+import "../styles/arena.css";
 import type { ProblemSet } from "../schemas/content.js";
 import { renderRichText } from "../lib/katex.js";
+import { renderPhysicsDiagram } from "../lib/physics/diagrams.js";
 
 interface Props {
   problemSet: ProblemSet;
@@ -39,6 +41,13 @@ const arenaKey = arenaSubjectKey ? `tpg:arena:${arenaSubjectKey}` : "";
 
       <div style="margin-bottom:10px;overflow-x:auto;max-width:100%;" set:html={renderRichText(p.statementMd)} />
 
+      {p.givenSymbols.length > 0 && (
+        <div class="symbol-bar">
+          <span class="row-meta mono">DANE SYMBOLE (użyj w wyniku):</span>
+          {p.givenSymbols.map((sym) => <span class="symbol-chip" set:html={renderRichText(sym)} />)}
+        </div>
+      )}
+
       {p.hints.length > 0 && (
         <details class="fold">
           <summary>Pokaż wskazówki ({p.hints.length})</summary>
@@ -58,7 +67,15 @@ const arenaKey = arenaSubjectKey ? `tpg:arena:${arenaSubjectKey}` : "";
         </div>
         <ol style="padding-left:20px;margin:10px 0 0;overflow-x:auto;max-width:100%;" data-steps-list>
           {p.solutionStepsMd.map((s, si) => (
-            <li data-step-idx={si} hidden style="margin-bottom:6px;" set:html={renderRichText(s)} />
+            <li data-step-idx={si} hidden style="margin-bottom:6px;">
+              {si === 0 && p.diagramId && (
+                <div class="fbd-frame">
+                  <div class="row-meta mono" style="margin-bottom:4px;">SCHEMAT SIŁ I OSI</div>
+                  <div set:html={renderPhysicsDiagram(p.diagramId, `fbd-pv-${moduleSlug ?? "m"}-${p.id}`)} />
+                </div>
+              )}
+              <div set:html={renderRichText(s)} />
+            </li>
           ))}
         </ol>
       </div>
@@ -66,6 +83,12 @@ const arenaKey = arenaSubjectKey ? `tpg:arena:${arenaSubjectKey}` : "";
       <details class="fold">
         <summary>Pokaż końcowy wynik</summary>
         <div style="margin-top:8px;font-weight:650;overflow-x:auto;max-width:100%;" set:html={renderRichText(p.answerMd)} />
+        {p.sanityCheckMd && (
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
+            <div class="row-meta mono" style="color:var(--accent);">SPRAWDŹ WZÓR (JEDNOSTKI SI I GRANICE)</div>
+            <div style="margin-top:4px;overflow-x:auto;" set:html={renderRichText(p.sanityCheckMd)} />
+          </div>
+        )}
       </details>
     </article>
   ))}

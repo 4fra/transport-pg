@@ -2,19 +2,16 @@ import { z } from "zod";
 
 export const tierSchema = z.enum(["S", "A", "B", "C"]);
 export type Tier = z.infer<typeof tierSchema>;
-
 export const cheatSheetSchema = z.object({
   mode: z.enum(["formulas", "theory"]).default("formulas"),
   coreFormulas: z.array(z.string().min(1)).min(1),
   algorithmSteps: z.array(z.string().min(1)).min(1),
   pitfalls: z.array(z.string().min(1)).default([]),
 });
-
 export interface MindMapNode {
   name: string;
   children?: MindMapNode[];
 }
-
 export const mindMapNodeSchema: z.ZodType<MindMapNode> = z.lazy(() =>
   z.object({
     name: z.string().min(1),
@@ -92,11 +89,14 @@ export const problemItemSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   statementMd: z.string().min(1),
+  givenSymbols: z.array(z.string().min(1)).default([]),
+  diagramId: z.string().regex(/^[a-z0-9-]+$/).optional(),
   formulasMd: z.array(z.string().min(1)).default([]),
   strategyPrompt: strategyPromptSchema.optional(),
   hints: z.array(z.string().min(1)).default([]),
   solutionStepsMd: z.array(z.string().min(1)).min(1),
   answerMd: z.string().min(1),
+  sanityCheckMd: z.string().min(1).optional(),
   verificationPy: z.string().min(1).optional(),
 });
 
