@@ -1,5 +1,10 @@
 version: 1
 entries:
+  - id: "2027-01-02-fizyka-symbolic-kolokwium"
+    date: "2027-01-02"
+    tag: "ULEPSZENIE"
+    text: "Fizyka I: rozdzielono dział Praca, energia, pęd i zderzenia (6 działów), przebudowano wszystkie 60 zadań na 100% symboliczne (z paskiem symboli, schematami sił SVG w Kroku 1 i sprawdzaniem jednostek SI) oraz dodano tryb Kolokwium próbnego (4 zadania, 90 min, 20 pkt)."
+    href: "/s1/fizyka"
   - id: "2027-01-01-logistyka-shorts-v2"
     date: "2027-01-01"
     tag: "NOWE"

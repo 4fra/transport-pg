@@ -176,8 +176,8 @@
       "back": "$t = \\frac{l}{v_1 \\sqrt{1 - \\frac{v_2^2 \\sin^2\\alpha}{v_1^2}} - v_2 \\cos\\alpha}$"
     },
     {
-      "front": "[image: null]\nO ile poniżej zamierzonego celu lotka trafia w tarczę? (Przyjąć $g = 10\\text{ m/s}^2$).",
-      "back": "Lotka trafi $0,288\\text{ m}$ ($28,8\\text{ cm}$) poniżej celu.\n\nObliczenia:\n1. Czas lotu: $t = \\frac{d}{v_0} = \\frac{2,4}{10} = 0,24\\text{ s}$\n2. Obniżenie pionowe: $h = \\frac{1}{2} g t^2 = \\frac{1}{2} \\cdot 10 \\cdot (0,24)^2 = 0,288\\text{ m}$"
+      "front": "Lotka wystrzelona poziomo z prędkością $v_0$ leci do tarczy w odległości $d$ (przy przyspieszeniu ziemskim $g$). O jaką wysokość $h$ opadnie poniżej linii celowania?",
+      "back": "$h = \\frac{1}{2}g\\left(\\frac{d}{v_0}\\right)^2 = \\frac{gd^2}{2v_0^2}$\n\n(Czas lotu wynosi $t = \\frac{d}{v_0}$, a obniżenie pionowe $h = \\frac{1}{2}gt^2$.)"
     },
     {
       "front": "W jakich jednostkach układu SI wyraża się przyspieszenie liniowe?",

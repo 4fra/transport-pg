@@ -2,22 +2,22 @@
   "version": 1,
   "files": {
     "content/catalog.yaml": {
-      "sha256": "ae756b146bdccdfbed23cdedc7bac7420b556e43de8107a8ba49126e423ffcd0",
+      "sha256": "301102856c7b5f974040b27cb455445763210eee30733bc1618b8f0a43335de4",
       "normalizerVersion": "1.0.0",
       "kind": "catalog",
-      "bytes": 63425
+      "bytes": 65441
     },
     "content/changelog.yaml": {
-      "sha256": "ba4a0d255df8f11fdde7dfe45d3e760f1265466c6dc135b90aaed87cdfd89848",
+      "sha256": "0e631e1aa27a76071260b698fd1dbb62851c0fb9e282cd2e7e36798a2a124a7d",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 2420
+      "bytes": 2822
     },
     "content/s1/fizyka/flashcards/kinematyka-dynamika.json": {
-      "sha256": "adf4ca56b56ea4013fb8a95c254ff89910dfb651db6305386a022bb25a52e238",
+      "sha256": "0dcbc67313b7152e5e078642fac24f20167e3ba25e3242829ed5f299ce4fc2fc",
       "normalizerVersion": "1.0.0",
       "kind": "flashcards",
-      "bytes": 13603
+      "bytes": 13574
     },
     "content/s1/fizyka/meta/mindmap.json": {
       "sha256": "bdd76ca58f37c7817fee0c0c2bbfa2968d10860cb311aa740551baa68e1baab0",
@@ -26,52 +26,58 @@
       "bytes": 1851
     },
     "content/s1/fizyka/meta/wzory.csv": {
-      "sha256": "049397a8f98195a14b3ea88a7012a0753319bd51f638917f2b219f7a4ab7815c",
+      "sha256": "4f65f7aa46f65112f2e119b1e46d3657920546be17f4d755df605b9766353bc5",
       "normalizerVersion": "1.0.0",
       "kind": "media",
-      "bytes": 4588
+      "bytes": 4624
     },
     "content/s1/fizyka/problems/bryla-sztywna.json": {
-      "sha256": "93cc5bedf6fe4405a1f04ac295ec37c823a590e2e1e1e302ea6f774ccf2af32e",
+      "sha256": "901d688c1f8f9fd34c7367e14ba26e3c77316cd9f24bb5487e20755d1b764d93",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 10176
+      "bytes": 25039
     },
     "content/s1/fizyka/problems/dynamika.json": {
-      "sha256": "5b60521d15089412603f8da857114882067cb19e9e85cd87f0d941a580fa8dd5",
+      "sha256": "04be36a4e5c48db49cc82001c1e32b37412fd5c8dace40ab12cdd212de7fee97",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 10455
+      "bytes": 25078
     },
     "content/s1/fizyka/problems/fale-mechaniczne.json": {
-      "sha256": "6bac524adf13446c81ce7f7344c0384820afcbd63e0d68dccc546febf18c0ede",
+      "sha256": "b44ae285a7ee28fe2ef4c5a2f68f2e821915ad9fa7a256e121ea14eeaf3bfa41",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 9031
+      "bytes": 21964
     },
     "content/s1/fizyka/problems/kinematyka.json": {
-      "sha256": "0414dfd6ddc16dd130c460242ce1969503d154c6f5bceffe861e4c5d3e3a6d30",
+      "sha256": "a3c925672191f2362381c7c3fbfbc25721650fb443701f815119b5a2e304edf7",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 10171
+      "bytes": 22948
     },
     "content/s1/fizyka/problems/ruch-drgajacy.json": {
-      "sha256": "feb9af331735f14d8182988d243ef0b3752985fd67a6ce3387bfa66a27fd48ee",
+      "sha256": "a8f180570f375ba322d37c648bccd026d43b38de86b5af023353541a03e64016",
       "normalizerVersion": "1.0.0",
       "kind": "problem-set",
-      "bytes": 9819
+      "bytes": 22048
+    },
+    "content/s1/fizyka/problems/zasady-zachowania.json": {
+      "sha256": "8899528ded5ea1841386d342a2a06a1a284442c4c838eaa9aeb2e6c0ad195be9",
+      "normalizerVersion": "1.0.0",
+      "kind": "problem-set",
+      "bytes": 23448
     },
     "content/s1/fizyka/quizzes/bryla-sztywna.json": {
-      "sha256": "fc790b359e3ebeb25ad1c4089fde69e341e2cbf7b4254bb1a0efd2112ab9719b",
+      "sha256": "80cd553572aafd7d67130672ced2fd9b14bf900d6cecbf43d73a656b01336785",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 9444
+      "bytes": 9447
     },
     "content/s1/fizyka/quizzes/dynamika.json": {
-      "sha256": "9c4113e440091a76a8d3d5aa17bc6e0a0df891af90c77589a26c7a058e10494d",
+      "sha256": "8c26e30e7f248365bf74fb476d0ba76b6bc40ca3235a36b5ee671cc88e0e06ac",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 7797
+      "bytes": 7798
     },
     "content/s1/fizyka/quizzes/fale-mechaniczne.json": {
       "sha256": "265ebfc910f0275d455482385db56705507e93d2673371bfd175f6ad869c70b9",
@@ -86,10 +92,16 @@
       "bytes": 5778
     },
     "content/s1/fizyka/quizzes/ruch-drgajacy.json": {
-      "sha256": "6dc9d92e83c8b42d80ad64442e06acfe65de1687bd81a77d363257c0ada94326",
+      "sha256": "0a6ca363473ac6f1be21d1a440a20baa14a987a798dc56b75fb6ad50feed1ae0",
       "normalizerVersion": "1.0.0",
       "kind": "quiz",
-      "bytes": 10546
+      "bytes": 10551
+    },
+    "content/s1/fizyka/quizzes/zasady-zachowania.json": {
+      "sha256": "15d52f23ec227d8e66425cffe85fae254d46575bd8c60b10ce2505246fb6e788",
+      "normalizerVersion": "1.0.0",
+      "kind": "quiz",
+      "bytes": 6415
     },
     "content/s1/geometria-wykreslna/flashcards/geometria-s1.json": {
       "sha256": "dbcf0400c6f1b802d845261f9bba29de784890f0df000b3ee6c88b65166a6bbb",

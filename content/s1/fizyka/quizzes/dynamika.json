@@ -79,7 +79,7 @@
       "id": "q7",
       "prompt": "Jak zachowuje się siła tarcia statycznego w miarę zwiększania siły ciągnącej ciało, zanim ciało zdoła się poruszyć?",
       "options": [
-        "Rśnie liniowo, przyjmując wartość równą sile zewnętrznej, aż osiągnie wartość maksymalną.",
+        "Rośnie liniowo, przyjmując wartość równą sile zewnętrznej, aż osiągnie wartość maksymalną.",
         "Ma stałą wartość niezależną od przyłożonej siły zewnętrznej.",
         "Od razu przyjmuje wartość tarcia kinetycznego.",
         "Maleje do zera wraz ze wzrostem siły zewnętrznej."

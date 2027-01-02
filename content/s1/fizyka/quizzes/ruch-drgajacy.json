@@ -85,7 +85,7 @@
         "$A(t) = \\frac{A_0}{\\beta t}$"
       ],
       "correctIndex": 0,
-      "explanation": "W drganiach słabo tłumionych czynnik $A(t) = A_0 e^{-\\beta t}$ stanowi obwiednię wykresów oscylacji i definiuje czasowy, Wykładniczy zanik amplitudy."
+      "explanation": "W drganiach słabo tłumionych czynnik $A(t) = A_0 e^{-\\beta t}$ stanowi obwiednię wykresów oscylacji i definiuje czasowy, wykładniczy zanik amplitudy."
     },
     {
       "id": "q8",
@@ -109,7 +109,7 @@
         "Jest równy logarytmowi dziesiętnemu ze stosunku amplitudy początkowej do całkowitego czasu drgań."
       ],
       "correctIndex": 0,
-      "explanation": "Logarytmiczny dekrement tłumienia miarą szybkości zaniku drgań w czasie jednego okresu i wylicza się go ze wzoru $\\Lambda = \\ln\\left(\\frac{A_0 e^{-\\beta t}}{A_0 e^{-\\beta (t+T)}}\\right) = \\beta T$."
+      "explanation": "Logarytmiczny dekrement tłumienia jest miarą szybkości zaniku drgań w czasie jednego okresu i wylicza się go ze wzoru $\\Lambda = \\ln\\left(\\frac{A_0 e^{-\\beta t}}{A_0 e^{-\\beta (t+T)}}\\right) = \\beta T$."
     },
     {
       "id": "q10",

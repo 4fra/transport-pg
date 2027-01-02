@@ -65,7 +65,7 @@
     },
     {
       "id": "q6",
-      "prompt": "Wjaki sposób kąt $\\alpha$ między wektorem ramienia $\\vec{r}$ a wektorem przyłożonej siły $\\vec{F}$ wpływa na wartość wytworzonego momentu siły $M$ względem osi obrotu?",
+      "prompt": "W jaki sposób kąt $\\alpha$ między wektorem ramienia $\\vec{r}$ a wektorem przyłożonej siły $\\vec{F}$ wpływa na wartość wytworzonego momentu siły $M$ względem osi obrotu?",
       "options": [
         "Moment siły osiąga wartość maksymalną przy kącie $\\alpha = 90^\\circ$, ponieważ zależy od iloczynu $r F \\sin\\alpha$.",
         "Moment siły jest najmniejszy przy $\\alpha = 90^\\circ$, gdyż siła jest wtedy prostopadła do ramienia.",
@@ -73,7 +73,7 @@
         "Wartość momentu siły jest stała i nie zależy od kąta przyłożenia siły."
       ],
       "correctIndex": 0,
-      "explanation": "Definicja wektorowa momentu siły $\\vec{M} = \\vec{r} \\times \\vec{F}$ prowadzi do zależności skalarnej z funkcja sinus, która przyjmuje wartość maksymalną rewną 1 dla kąta prostego."
+      "explanation": "Definicja wektorowa momentu siły $\\vec{M} = \\vec{r} \\times \\vec{F}$ prowadzi do zależności skalarnej z funkcją sinus, która przyjmuje wartość maksymalną równą 1 dla kąta prostego."
     },
     {
       "id": "q7",
