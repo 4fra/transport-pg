@@ -1,21 +1,56 @@
+.problem-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  margin-bottom: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.problem-prose {
+  max-width: 82ch;
+  line-height: 1.62;
+  font-size: 1rem;
+}
+
+.problem-subpart {
+  display: block;
+  margin-top: 8px;
+}
+
 .symbol-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 8px 0 10px;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
 }
 
 .symbol-chip {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  border: 1px solid var(--line-strong);
-  background: var(--soft);
+  padding: 1px 7px;
+  border: 0;
+  background: var(--bg);
   font-size: 0.92rem;
+}
+
+.arena-strat {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  background: var(--soft);
+}
+
+.arena-strat-btn,
+button.btn.arena-strat-btn {
+  display: inline-block;
+  text-align: left;
+  line-height: 1.45;
+  white-space: normal;
 }
 
 .fbd-frame {

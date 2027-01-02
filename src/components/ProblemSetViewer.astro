@@ -2,6 +2,7 @@
 import "../styles/arena.css";
 import type { ProblemSet } from "../schemas/content.js";
 import { renderRichText } from "../lib/katex.js";
+import { formatProblemHtml } from "../lib/_arenaHelpers.js";
 import { renderPhysicsDiagram } from "../lib/physics/diagrams.js";
 
 interface Props {
@@ -39,14 +40,15 @@ const arenaKey = arenaSubjectKey ? `tpg:arena:${arenaSubjectKey}` : "";
         </div>
       </div>
 
-      <div style="margin-bottom:10px;overflow-x:auto;max-width:100%;" set:html={renderRichText(p.statementMd)} />
-
-      {p.givenSymbols.length > 0 && (
-        <div class="symbol-bar">
-          <span class="row-meta mono">DANE SYMBOLE (użyj w wyniku):</span>
-          {p.givenSymbols.map((sym) => <span class="symbol-chip" set:html={renderRichText(sym)} />)}
-        </div>
-      )}
+      <div class="problem-card">
+        <div set:html={formatProblemHtml(renderRichText(p.statementMd))} />
+        {p.givenSymbols.length > 0 && (
+          <div class="symbol-bar">
+            <span class="row-meta mono">SYMBOLE W WYNIKU:</span>
+            {p.givenSymbols.map((sym) => <span class="symbol-chip" set:html={renderRichText(sym)} />)}
+          </div>
+        )}
+      </div>
 
       {p.hints.length > 0 && (
         <details class="fold">
@@ -82,11 +84,11 @@ const arenaKey = arenaSubjectKey ? `tpg:arena:${arenaSubjectKey}` : "";
 
       <details class="fold">
         <summary>Pokaż końcowy wynik</summary>
-        <div style="margin-top:8px;font-weight:650;overflow-x:auto;max-width:100%;" set:html={renderRichText(p.answerMd)} />
+        <div class="problem-prose" style="margin-top:8px;font-weight:650;overflow-x:auto;max-width:100%;" set:html={formatProblemHtml(renderRichText(p.answerMd))} />
         {p.sanityCheckMd && (
           <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
             <div class="row-meta mono" style="color:var(--accent);">SPRAWDŹ WZÓR (JEDNOSTKI SI I GRANICE)</div>
-            <div style="margin-top:4px;overflow-x:auto;" set:html={renderRichText(p.sanityCheckMd)} />
+            <div class="problem-prose" style="margin-top:4px;overflow-x:auto;" set:html={renderRichText(p.sanityCheckMd)} />
           </div>
         )}
       </details>

@@ -28,6 +28,13 @@ export const DIFF_CLASS: Record<1 | 2 | 3, string> = {
   3: "badge-egzamin",
 };
 
+export function formatProblemHtml(html: string): string {
+  const parts = html.split(/<br>(?=<strong>[a-c]\)<\/strong>)/);
+  return parts
+    .map((part, i) => `<div class="problem-prose${i > 0 ? " problem-subpart" : ""}">${part}</div>`)
+    .join("");
+}
+
 export function todayWarsaw(): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Warsaw",

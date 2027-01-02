@@ -6,7 +6,7 @@ import {
   type MockExamPreset,
 } from "./arenaEngine.js";
 import { trackEvent } from "./analytics.js";
-import { readArenaState, saveArenaState, type ClientProblem } from "./_arenaHelpers.js";
+import { formatProblemHtml, readArenaState, saveArenaState, type ClientProblem } from "./_arenaHelpers.js";
 
 type RefWithTitle = ArenaProblemRef & { moduleTitle: string };
 
@@ -59,7 +59,7 @@ export function mountArenaExam(opts: {
 
   const symbolsHtml = (p: ClientProblem) =>
     p.givenSymbolsHtml.length
-      ? `<div class="symbol-bar"><span class="row-meta mono">DANE SYMBOLE (użyj w wyniku):</span>${p.givenSymbolsHtml.map((s) => `<span class="symbol-chip">${s}</span>`).join("")}</div>`
+      ? `<div class="symbol-bar"><span class="row-meta mono">SYMBOLE W WYNIKU:</span>${p.givenSymbolsHtml.map((s) => `<span class="symbol-chip">${s}</span>`).join("")}</div>`
       : "";
 
   function renderSetup(): void {
@@ -108,10 +108,9 @@ export function mountArenaExam(opts: {
       <div class="row-meta mono" style="margin-bottom:8px;">
         Wyniki podaj symbolicznie, używając wyłącznie danych z treści. Sprawdź jednostki SI. (4 zadania x 5 pkt = 20 pkt, próg 50% = 10 pkt)
       </div>
-      <div style="padding:10px 12px;border:1px solid var(--line-strong);background:var(--soft);">
+      <div class="problem-card">
         <div class="row-meta mono" style="margin-bottom:6px;">ZADANIE ${activeIdx + 1} / ${chosen.length} (5 PKT)</div>
-        <div class="formula-box" style="font-size:1rem;background:var(--bg);">${p.statementHtml}</div>
-        ${symbolsHtml(p)}
+        ${formatProblemHtml(p.statementHtml)}${symbolsHtml(p)}
       </div>`;
     examEl.querySelectorAll<HTMLButtonElement>("[data-ex-tab]").forEach((b) => {
       b.addEventListener("click", () => { activeIdx = Number(b.dataset.exTab); renderWriting(); });
@@ -143,13 +142,12 @@ export function mountArenaExam(opts: {
           <strong>Zadanie ${i + 1}: ${p.moduleTitle}</strong>
           <span class="badge mono">${scores[i] ?? 0} / 5 pkt</span>
         </div>
-        <div class="formula-box" style="margin-bottom:6px;">${p.statementHtml}</div>
-        ${symbolsHtml(p)}
+        <div class="problem-card">${formatProblemHtml(p.statementHtml)}${symbolsHtml(p)}</div>
         <details class="fold" open><summary>Rozwiązanie wzorcowe i sprawdzenie</summary>
           <ol style="margin:8px 0 8px 18px;padding:0;">${steps}</ol>
           <div style="padding:10px;border:1px solid var(--ok);background:var(--soft);">
             <div class="row-meta mono" style="color:var(--ok);">ODPOWIEDŹ</div>
-            <div style="margin-top:4px;overflow-x:auto;">${p.answerHtml}</div>${sanity}
+            <div class="problem-prose" style="margin-top:4px;overflow-x:auto;">${formatProblemHtml(p.answerHtml)}</div>${sanity}
           </div>
         </details>
         <div class="exam-score-row"><span class="row-meta mono">OCENA (PKT):</span>${btns}</div>

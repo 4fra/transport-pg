@@ -49,6 +49,10 @@ export function axis(id: string, x1: number, y1: number, x2: number, y2: number,
   return `${vec(id, x1, y1, x2, y2, "fg", 1.1).replace("stroke=", 'opacity="0.55" stroke=')}${label(lx, ly, text, "fg", "middle", 11)}`;
 }
 
+export function sub(base: string, idx: string): string {
+  return `${base}<tspan dy="3" font-size="8.5">${idx}</tspan><tspan dy="-3"></tspan>`;
+}
+
 export function label(
   x: number,
   y: number,

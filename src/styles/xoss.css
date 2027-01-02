@@ -103,6 +103,7 @@ a { color: inherit; text-underline-offset: 3px; }
   font-weight: 600;
 }
 .header-nav a { text-decoration: none; padding: 4px 0; opacity: 0.84; }
+.header-nav .btn { white-space: nowrap; flex-shrink: 0; }
 .header-nav a:hover, .header-nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 
 .search-box {
